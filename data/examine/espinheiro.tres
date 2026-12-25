@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Seco, fechado e cheio de espinho. Isso aqui vai queimar que é uma beleza.",
+&"dodo": "Espinheiro. Plural: espinheiros. Recomendação: não encostar.",
+&"daniel": "Isso dá dano por contato, certeza. Não vou testar."
+})

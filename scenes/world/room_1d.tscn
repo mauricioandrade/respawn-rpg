@@ -13,6 +13,12 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_pac"]
 [ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_scr"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point"]
+[ext_resource type="Resource" path="res://data/examine/bomba.tres" id="examine_bomba"]
+[ext_resource type="Resource" path="res://data/examine/lanterna.tres" id="examine_lanterna"]
+[ext_resource type="Resource" path="res://data/examine/bloco.tres" id="examine_bloco"]
+[ext_resource type="Resource" path="res://data/examine/espinheiro.tres" id="examine_espinheiro"]
+[ext_resource type="Resource" path="res://data/examine/grade.tres" id="examine_grade"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 18)
@@ -147,3 +153,33 @@ transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 2)
 
 [node name="RoomCamera" parent="."]
 limit_x = 9.0
+
+[node name="GasPump" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0, -2.6)
+script = ExtResource("examine_point")
+data = ExtResource("examine_bomba")
+radius = 2.6
+
+[node name="Lantern" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -5)
+script = ExtResource("examine_point")
+data = ExtResource("examine_lanterna")
+radius = 2.0
+
+[node name="Boulder" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -5.8)
+script = ExtResource("examine_point")
+data = ExtResource("examine_bloco")
+radius = 2.0
+
+[node name="Thorns" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -5.8)
+script = ExtResource("examine_point")
+data = ExtResource("examine_espinheiro")
+radius = 2.0
+
+[node name="Bars" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -5.8)
+script = ExtResource("examine_point")
+data = ExtResource("examine_grade")
+radius = 2.0

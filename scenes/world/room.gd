@@ -6,6 +6,12 @@ extends Node3D
 @export var camera: RoomCamera
 
 
+func _ready() -> void:
+	var points: Array[ExaminePoint] = []
+	points.assign($ExaminePoints.get_children())
+	($ExamineUI as ExamineUI).setup(hero, camera, points)
+
+
 func place_hero(spawn: StringName, facing: Facing.Direction) -> void:
 	var marker: Marker3D = get_node_or_null("Spawns/%s" % spawn)
 	if marker == null:

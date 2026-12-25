@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Uma bomba de gasolina? Aqui? Isso tem cheiro de segunda-feira.",
+&"dodo": "Alguém da Terra passou por aqui antes de mim. Isso cai na prova.",
+&"daniel": "Até no outro mundo tem posto. Aposto que a gasolina tá cara igual."
+})

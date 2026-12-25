@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/examine_ui.gd" id="main"]
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+
+[node name="ExamineUI" type="CanvasLayer"]
+script = ExtResource("main")
+
+[node name="Prompt" type="Control" parent="."]
+visible = false
+texture_filter = 1
+offset_right = 112.0
+offset_bottom = 18.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("panel")
+
+[node name="Label" type="Label" parent="Prompt"]
+offset_top = 5.0
+offset_right = 112.0
+offset_bottom = 13.0
+text = "[E] Examinar"
+horizontal_alignment = 1
+
+[node name="Box" type="Control" parent="."]
+visible = false
+texture_filter = 1
+offset_left = 6.0
+offset_top = 192.0
+offset_right = 474.0
+offset_bottom = 264.0
+mouse_filter = 2
+theme = ExtResource("theme")
+script = ExtResource("panel")
+
+[node name="Portrait" type="TextureRect" parent="Box"]
+offset_left = 6.0
+offset_top = -28.0
+offset_right = 102.0
+offset_bottom = 68.0
+mouse_filter = 2
+
+[node name="HeroName" type="Label" parent="Box"]
+offset_left = 112.0
+offset_top = 12.0
+offset_right = 456.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+
+[node name="Text" type="Label" parent="Box"]
+offset_left = 112.0
+offset_top = 27.0
+offset_right = 456.0
+offset_bottom = 59.0
+autowrap_mode = 2
+visible_characters_behavior = 1

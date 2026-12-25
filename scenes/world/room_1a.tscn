@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_pac"]
 [ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_scr"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point"]
+[ext_resource type="Resource" path="res://data/examine/castelo.tres" id="examine_castelo"]
+[ext_resource type="Resource" path="res://data/examine/ruinas.tres" id="examine_ruinas"]
+[ext_resource type="Resource" path="res://data/examine/lanterna.tres" id="examine_lanterna"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 16)
@@ -136,3 +140,21 @@ transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -7, 0, 1.5)
 
 [node name="RoomCamera" parent="."]
 limit_x = 5.0
+
+[node name="Castle" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, -5)
+script = ExtResource("examine_point")
+data = ExtResource("examine_castelo")
+radius = 2.4
+
+[node name="Ruins" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -4.2)
+script = ExtResource("examine_point")
+data = ExtResource("examine_ruinas")
+radius = 2.4
+
+[node name="Lantern" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3.4)
+script = ExtResource("examine_point")
+data = ExtResource("examine_lanterna")
+radius = 2.0

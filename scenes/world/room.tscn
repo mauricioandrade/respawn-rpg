@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/texturas/ground.png" id="ground_tex"]
 [ext_resource type="PackedScene" path="res://scenes/world/hero.tscn" id="hero_pac"]
 [ext_resource type="Script" path="res://scenes/world/room_camera.gd" id="room_camera_scr"]
+[ext_resource type="PackedScene" path="res://scenes/ui/examine_ui.tscn" id="examine_ui"]
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
 size = Vector2(56, 28)
@@ -60,3 +61,7 @@ fov = 26.0
 far = 200.0
 script = ExtResource("room_camera_scr")
 target = NodePath("../Hero")
+
+[node name="ExaminePoints" type="Node3D" parent="."]
+
+[node name="ExamineUI" parent="." instance=ExtResource("examine_ui")]

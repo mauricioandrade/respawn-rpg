@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Tem uma alavanca do outro lado. Fecharam por dentro.",
+&"dodo": "A alavanca ficou do lado de lá. Planejamento: nota dois.",
+&"daniel": "Alavanca atrás da grade. Eu não passo, mas conheço um fantasma que passa."
+})
