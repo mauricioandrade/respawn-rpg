@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Regera todos os sprites, tiles e telas de exemplo.
+set -euo pipefail
+cd "$(dirname "$0")"
+python3 herois.py
+python3 scenes.py
+python3 texturas_3d.py
