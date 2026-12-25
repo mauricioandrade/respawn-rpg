@@ -19,6 +19,11 @@
 [ext_resource type="Resource" path="res://data/examine/bloco.tres" id="examine_bloco"]
 [ext_resource type="Resource" path="res://data/examine/espinheiro.tres" id="examine_espinheiro"]
 [ext_resource type="Resource" path="res://data/examine/grade.tres" id="examine_grade"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data"]
+[ext_resource type="Resource" path="res://data/enemies/lobo_cinzento.tres" id="lobo_cinzento"]
+[ext_resource type="Resource" path="res://data/enemies/corvo_ladrao.tres" id="corvo_ladrao"]
+[ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 18)
@@ -183,3 +188,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -5.8)
 script = ExtResource("examine_point")
 data = ExtResource("examine_grade")
 radius = 2.0
+
+[node name="Wolf" parent="Encounters" instance=ExtResource("encounter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3.6)
+id = &"1d_lobo"
+enemies = Array[ExtResource("enemy_data")]([ExtResource("lobo_cinzento")])
+
+[node name="CrowAndSlime" parent="Encounters" instance=ExtResource("encounter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 0.6)
+id = &"1d_corvo_gosma"
+enemies = Array[ExtResource("enemy_data")]([ExtResource("corvo_ladrao"), ExtResource("gosma_de_musgo")])

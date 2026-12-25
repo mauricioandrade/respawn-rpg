@@ -40,6 +40,8 @@ func _open(path: String) -> Room:
 	# Sem as saídas, para o teste não trocar de sala.
 	for exit: Area3D in room.get_node("Exits").get_children():
 		exit.monitoring = false
+	for encounter: Area3D in room.get_node("Encounters").get_children():
+		encounter.monitoring = false
 	add_child_autofree(room)
 	return room
 

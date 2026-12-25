@@ -2,6 +2,9 @@ class_name Room
 extends Node3D
 ## Sala do mapa. Os pontos de chegada são os Marker3D dentro de Spawns.
 
+const STEP_BACK: float = 2.5
+const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
+
 @export var hero: Hero
 @export var camera: RoomCamera
 
@@ -21,3 +24,26 @@ func place_hero(spawn: StringName, facing: Facing.Direction) -> void:
 	hero.reset_physics_interpolation()
 	hero.facing = facing
 	camera.snap_to_target()
+
+
+## Depois da luta. Quem fugiu volta um pouco afastado do inimigo.
+func resume_after_battle(request: BattleRequest, outcome: Battle.Outcome) -> void:
+	hero.global_position = request.hero_position
+	if outcome == Battle.Outcome.FLED:
+		var away: Vector3 = request.hero_position - request.encounter_position
+		away.y = 0.0
+		away = away.normalized() if away.length() > 0.1 else Vector3.LEFT
+		# Para antes de qualquer obstáculo no caminho.
+		hero.move_and_collide(away * STEP_BACK)
+		for encounter: Encounter in $Encounters.get_children():
+			encounter.rest()
+	hero.reset_physics_interpolation()
+	camera.snap_to_target()
+
+
+# Atalho de desenvolvimento: enfrenta o Javali com o herói e o modo atuais.
+func _unhandled_key_input(event: InputEvent) -> void:
+	var key := event as InputEventKey
+	if OS.is_debug_build() and key.pressed and not key.echo and key.physical_keycode == KEY_F9:
+		var boss: Array[EnemyData] = [load(TEST_BOSS)]
+		SceneRouter.go_to_battle(BattleRequest.new(boss, scene_file_path, hero.global_position))

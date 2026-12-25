@@ -8,12 +8,17 @@ const FIRST_SPAWN: StringName = &"Start"
 
 var hero: HeroData
 var mode: ModeData
+## Batalha que a cena de batalha deve abrir.
+var battle: BattleRequest
+## Encontros já vencidos. Voltam ao recarregar a campanha.
+var defeated: Array[StringName] = []
 var saves := SaveRepository.new(SAVE_DIRECTORY)
 
 
 func begin(chosen_hero: HeroData, chosen_mode: ModeData) -> void:
 	hero = chosen_hero
 	mode = chosen_mode
+	defeated.clear()
 
 
 ## Lê o save e confere também se a sala dele ainda existe.

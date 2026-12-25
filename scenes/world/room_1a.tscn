@@ -14,6 +14,9 @@
 [ext_resource type="Resource" path="res://data/examine/castelo.tres" id="examine_castelo"]
 [ext_resource type="Resource" path="res://data/examine/ruinas.tres" id="examine_ruinas"]
 [ext_resource type="Resource" path="res://data/examine/lanterna.tres" id="examine_lanterna"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data"]
+[ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 16)
@@ -158,3 +161,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -3.4)
 script = ExtResource("examine_point")
 data = ExtResource("examine_lanterna")
 radius = 2.0
+
+[node name="Slime" parent="Encounters" instance=ExtResource("encounter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 1.2)
+id = &"1a_gosma"
+enemies = Array[ExtResource("enemy_data")]([ExtResource("gosma_de_musgo")])

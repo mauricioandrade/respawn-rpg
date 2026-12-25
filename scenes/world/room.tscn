@@ -65,3 +65,5 @@ target = NodePath("../Hero")
 [node name="ExaminePoints" type="Node3D" parent="."]
 
 [node name="ExamineUI" parent="." instance=ExtResource("examine_ui")]
+
+[node name="Encounters" type="Node3D" parent="."]

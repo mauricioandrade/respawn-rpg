@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/encounter.gd" id="script"]
+
+[sub_resource type="CylinderShape3D" id="shape"]
+height = 2.0
+radius = 1.1
+
+[node name="Encounter" type="Area3D"]
+script = ExtResource("script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("shape")
