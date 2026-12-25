@@ -24,7 +24,7 @@ Um frentista, um professor e um gamer morrem no mesmo dia. Você escolhe um dele
 - **Feito para zerar três vezes:** as mesmas regiões, com rotas e história próprias de cada herói.
 
 ## Estado atual
-Em desenvolvimento, ainda sem batalhas. As fases 0 a 3 estão prontas: você escolhe o herói e o modo de dificuldade, anda por duas salas da primeira região e continua de onde parou, com um save por herói. As regras de batalha já existem e são testadas, mas ainda sem tela: ela é a próxima fase. Veja o [roadmap](docs/ROADMAP.md).
+Em desenvolvimento, ainda sem batalhas. As fases 0 a 3 estão prontas: você escolhe o herói e o modo de dificuldade, anda por duas salas da primeira região, examina o cenário e continua de onde parou, com um save por herói. As regras de batalha já existem e são testadas, mas ainda sem tela: ela é a próxima fase. Veja o [roadmap](docs/ROADMAP.md).
 
 ## Como rodar
 Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão, sem .NET) e de uma placa de vídeo com suporte a Vulkan ou Direct3D 12.
@@ -34,7 +34,7 @@ Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão,
    git clone https://github.com/mauricioandrade/respawn-rpg.git
    ```
 2. No Godot, clique em **Importar** e escolha o `project.godot`.
-3. Aperte **F5**, escolha o herói com as setas e Enter e ande com as setas ou WASD.
+3. Aperte **F5**, escolha o herói com as setas e Enter e ande com as setas ou WASD. A tecla **E** examina o que estiver por perto.
 
 ## Testes
 No editor, abra o painel **GUT** e clique em **Run All**. Pelo terminal, com o executável do Godot disponível como `godot`:

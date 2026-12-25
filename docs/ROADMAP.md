@@ -10,6 +10,8 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   *Pronto quando:* cada um dos três entra no mapa sozinho e o save volta certo.
 - [x] **3. Regras de batalha.** Só `core/` e testes: 2 ações por turno, intenção do inimigo, os três recursos, os modos. Portar `tools/simular_combate.py`.
   *Pronto quando:* a simulação em GDScript fica a até 5 pontos das tabelas de `DIFICULDADE.md`.
+- [x] **3.5. Mapa vivo.** Examinar pontos do mapa com a fala de cada herói, grama e lanternas que reagem.
+  *Pronto quando:* os três heróis comentam todos os pontos das salas 1A e 1D.
 - [ ] **4. Tela de batalha.** Cena que anima os eventos de `core/`, com os quadros de ataque prontos.
   *Pronto quando:* dá para vencer, perder e fugir de uma batalha da região 1.
 - [ ] **5. Fatia vertical.** Prólogo do Binga, salão do Deus, região 1 inteira, Javali de Musgo.
