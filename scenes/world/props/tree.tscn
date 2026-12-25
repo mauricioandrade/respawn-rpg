@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/leaf.tres" id="leaf_mat"]
+[ext_resource type="Script" path="res://scenes/world/props/foliage.gd" id="foliage_scr"]
+
+[sub_resource type="CylinderMesh" id="Trunk_mesh"]
+material = ExtResource("wood_mat")
+top_radius = 0.24
+bottom_radius = 0.46
+height = 3
+radial_segments = 7
+rings = 1
+
+
+[sub_resource type="CylinderShape3D" id="body_shape"]
+height = 2
+radius = 0.55
+
+
+[node name="Tree" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("Trunk_mesh")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")
+
+[node name="Leaves" type="MultiMeshInstance3D" parent="."]
+material_override = ExtResource("leaf_mat")
+script = ExtResource("foliage_scr")
+blobs = Array[Vector4]([Vector4(0, 4.6, 0, 1.55), Vector4(-1.15, 3.7, 0.2, 1.2), Vector4(1.15, 3.8, 0.1, 1.2), Vector4(0, 3.5, 0.7, 1.15), Vector4(-0.5, 5.5, 0, 1), Vector4(0.6, 5.3, 0.2, 1)])

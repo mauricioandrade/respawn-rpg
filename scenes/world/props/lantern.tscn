@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/flame.tres" id="flame_mat"]
+
+[sub_resource type="CylinderMesh" id="Pole_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.08
+bottom_radius = 0.13
+height = 3.6
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Flame_mesh"]
+material = ExtResource("flame_mat")
+top_radius = 0.3
+bottom_radius = 0.2
+height = 0.62
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Roof_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0
+bottom_radius = 0.46
+height = 0.42
+radial_segments = 6
+rings = 1
+
+
+[node name="Lantern" type="Node3D"]
+
+[node name="Base" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 0.25, 0)
+use_collision = true
+size = Vector3(1, 0.5, 1)
+material = ExtResource("slab_mat")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("Pole_mesh")
+
+[node name="Flame" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 4.3, 0)
+mesh = SubResource("Flame_mesh")
+cast_shadow = 0
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 4.82, 0)
+mesh = SubResource("Roof_mesh")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 4.1, 0.5)
+light_color = Color(1, 0.71, 0.35, 1)
+light_energy = 4.0
+omni_range = 11.0

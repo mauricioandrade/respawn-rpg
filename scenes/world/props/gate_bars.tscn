@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/brick.tres" id="brick_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_mat"]
+
+[sub_resource type="CylinderMesh" id="Bar1_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.5
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Bar2_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.5
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Bar3_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.5
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Bar4_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.5
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Bar5_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.5
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Bar6_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 3.5
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Lever_mesh"]
+material = ExtResource("iron_mat")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 1.3
+radial_segments = 6
+rings = 1
+
+
+[sub_resource type="BoxShape3D" id="closed_shape"]
+size = Vector3(2.8, 2, 0.8)
+
+
+[node name="GateBars" type="Node3D"]
+
+[node name="PillarLeft" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -1.75, 1.8, 0)
+use_collision = true
+size = Vector3(0.9, 3.6, 0.9)
+material = ExtResource("brick_mat")
+
+[node name="PillarRight" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 1.75, 1.8, 0)
+use_collision = true
+size = Vector3(0.9, 3.6, 0.9)
+material = ExtResource("brick_mat")
+
+[node name="Lintel" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 3.9, 0)
+size = Vector3(5, 0.6, 1.1)
+material = ExtResource("slab_mat")
+
+[node name="Pier" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, -0.26, -4.6)
+size = Vector3(2.6, 0.5, 9)
+material = ExtResource("slab_mat")
+
+[node name="Bar1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -1.1, 1.75, 0)
+mesh = SubResource("Bar1_mesh")
+
+[node name="Bar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -0.66, 1.75, 0)
+mesh = SubResource("Bar2_mesh")
+
+[node name="Bar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -0.22, 1.75, 0)
+mesh = SubResource("Bar3_mesh")
+
+[node name="Bar4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0.22, 1.75, 0)
+mesh = SubResource("Bar4_mesh")
+
+[node name="Bar5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0.66, 1.75, 0)
+mesh = SubResource("Bar5_mesh")
+
+[node name="Bar6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 1.1, 1.75, 0)
+mesh = SubResource("Bar6_mesh")
+
+[node name="Cross1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 0.8, 0)
+size = Vector3(2.7, 0.12, 0.12)
+material = ExtResource("iron_mat")
+
+[node name="Cross2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 2.6, 0)
+size = Vector3(2.7, 0.12, 0.12)
+material = ExtResource("iron_mat")
+
+[node name="LeverBase" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0.4, 0.25, -2.2)
+size = Vector3(0.5, 0.5, 0.5)
+material = ExtResource("slab_mat")
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.90631, 0.42262, 0, -0.42262, 0.90631, 0, -0, -0, 1, 0.6, 1, -2.2)
+mesh = SubResource("Lever_mesh")
+
+[node name="Closed" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Closed"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("closed_shape")

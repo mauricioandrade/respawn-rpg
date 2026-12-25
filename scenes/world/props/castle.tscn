@@ -1,0 +1,228 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/castle.tres" id="castle_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/castle_window.tres" id="castle_window_mat"]
+
+[sub_resource type="QuadMesh" id="window_mesh"]
+material = ExtResource("castle_window_mat")
+size = Vector2(0.55, 1.3)
+
+
+[sub_resource type="CylinderMesh" id="Tower1_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 2.1
+bottom_radius = 2.415
+height = 17
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Spire1_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 0
+bottom_radius = 2.835
+height = 8
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Tower2_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 1.5
+bottom_radius = 1.725
+height = 11
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Spire2_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 0
+bottom_radius = 2.025
+height = 5.5
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Tower3_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 1.6
+bottom_radius = 1.84
+height = 12.5
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Spire3_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 0
+bottom_radius = 2.16
+height = 6
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Tower4_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 1.3
+bottom_radius = 1.495
+height = 7
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Spire4_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 0
+bottom_radius = 1.755
+height = 4
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Tower5_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 1.3
+bottom_radius = 1.495
+height = 8
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="CylinderMesh" id="Spire5_mesh"]
+material = ExtResource("castle_mat")
+top_radius = 0
+bottom_radius = 1.755
+height = 4
+radial_segments = 8
+rings = 1
+
+
+[sub_resource type="SphereMesh" id="island_mesh"]
+material = ExtResource("castle_mat")
+radius = 20.0
+height = 40.0
+radial_segments = 24
+rings = 10
+
+
+[node name="Castle" type="Node3D"]
+
+[node name="Keep" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 3, 0)
+size = Vector3(20, 6, 2)
+material = ExtResource("castle_mat")
+
+[node name="Tower1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 8.5, 0)
+mesh = SubResource("Tower1_mesh")
+
+[node name="Spire1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 21, 0)
+mesh = SubResource("Spire1_mesh")
+
+[node name="Window1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 13.26, 2.52)
+mesh = SubResource("window_mesh")
+
+[node name="Tower2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -5, 5.5, 0)
+mesh = SubResource("Tower2_mesh")
+
+[node name="Spire2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -5, 13.75, 0)
+mesh = SubResource("Spire2_mesh")
+
+[node name="Window2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -5, 8.58, 1.8)
+mesh = SubResource("window_mesh")
+
+[node name="Tower3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 5.4, 6.25, 0)
+mesh = SubResource("Tower3_mesh")
+
+[node name="Spire3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 5.4, 15.5, 0)
+mesh = SubResource("Spire3_mesh")
+
+[node name="Window3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 5.4, 9.75, 1.92)
+mesh = SubResource("window_mesh")
+
+[node name="Tower4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -9.5, 3.5, 0)
+mesh = SubResource("Tower4_mesh")
+
+[node name="Spire4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -9.5, 9, 0)
+mesh = SubResource("Spire4_mesh")
+
+[node name="Window4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -9.5, 5.46, 1.56)
+mesh = SubResource("window_mesh")
+
+[node name="Tower5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 9.8, 4, 0)
+mesh = SubResource("Tower5_mesh")
+
+[node name="Spire5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 9.8, 10, 0)
+mesh = SubResource("Spire5_mesh")
+
+[node name="Window5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 9.8, 6.24, 1.56)
+mesh = SubResource("window_mesh")
+
+[node name="Merlon1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -9, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -7, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -5, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -3, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon5" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -1, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon6" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 1, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon7" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 3, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon8" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 5, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon9" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 7, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Merlon10" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 9, 6.4, 0)
+size = Vector3(1, 1.1, 2)
+material = ExtResource("castle_mat")
+
+[node name="Island" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.22, 0, 0, 0, 0.2, 0, -2.6, 0)
+mesh = SubResource("island_mesh")

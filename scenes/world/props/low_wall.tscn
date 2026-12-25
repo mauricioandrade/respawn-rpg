@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_mat"]
+
+[sub_resource type="BoxShape3D" id="wall_shape"]
+size = Vector3(5, 2, 0.55)
+
+
+[node name="LowWall" type="Node3D"]
+
+[node name="Rail" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 1.12, 0)
+size = Vector3(5, 0.24, 0.55)
+material = ExtResource("slab_mat")
+
+[node name="Post1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -1.9, 0.5, 0)
+size = Vector3(0.42, 1, 0.42)
+material = ExtResource("slab_mat")
+
+[node name="Post2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, 0)
+size = Vector3(0.42, 1, 0.42)
+material = ExtResource("slab_mat")
+
+[node name="Post3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 1.9, 0.5, 0)
+size = Vector3(0.42, 1, 0.42)
+material = ExtResource("slab_mat")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("wall_shape")

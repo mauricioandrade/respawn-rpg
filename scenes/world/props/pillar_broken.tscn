@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/brick.tres" id="brick_mat"]
+
+[sub_resource type="CylinderMesh" id="Shaft_mesh"]
+material = ExtResource("brick_mat")
+top_radius = 0.48
+bottom_radius = 0.54
+height = 1.7
+radial_segments = 10
+rings = 1
+
+
+[node name="Pillar" type="Node3D"]
+
+[node name="Foot" type="CSGBox3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 0.225, 0)
+use_collision = true
+size = Vector3(1.5, 0.45, 1.5)
+material = ExtResource("slab_mat")
+
+[node name="Shaft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 1.3, 0)
+mesh = SubResource("Shaft_mesh")

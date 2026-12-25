@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/leaf.tres" id="leaf_mat"]
+[ext_resource type="Script" path="res://scenes/world/props/foliage.gd" id="foliage_scr"]
+
+[sub_resource type="CylinderShape3D" id="body_shape"]
+height = 1.5
+radius = 0.6
+
+
+[node name="Bush" type="Node3D"]
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, 0)
+shape = SubResource("body_shape")
+
+[node name="Leaves" type="MultiMeshInstance3D" parent="."]
+material_override = ExtResource("leaf_mat")
+script = ExtResource("foliage_scr")
+blobs = Array[Vector4]([Vector4(0, 0.45, 0, 0.55), Vector4(-0.55, 0.35, 0.1, 0.45), Vector4(0.55, 0.35, 0.1, 0.45)])
+leaves_per_radius = 22
