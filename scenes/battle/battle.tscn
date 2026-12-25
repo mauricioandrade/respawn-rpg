@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/battle_scene.gd" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_ui.tscn" id="ui"]
+[ext_resource type="PackedScene" path="res://scenes/world/ambience.tscn" id="ambience"]
+[ext_resource type="Material" path="res://scenes/world/materials/ground.tres" id="ground"]
+[ext_resource type="Material" path="res://scenes/world/materials/tuft.tres" id="tuft"]
+[ext_resource type="Script" path="res://scenes/world/props/grass.gd" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/texturas/ground.png" id="ground_texture"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/low_wall.tscn" id="low_wall"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/pillar.tscn" id="pillar"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/pillar_broken.tscn" id="pillar_broken"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree"]
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(56, 28)
+
+[sub_resource type="CameraAttributesPractical" id="lens"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 27.0
+dof_blur_far_transition = 40.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 20.0
+dof_blur_near_transition = 4.0
+dof_blur_amount = 0.08
+
+[node name="Battle" type="Node3D"]
+script = ExtResource("main")
+
+[node name="Ambience" parent="." instance=ExtResource("ambience")]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+mesh = SubResource("ground_mesh")
+surface_material_override/0 = ExtResource("ground")
+
+[node name="Grass" type="MultiMeshInstance3D" parent="."]
+material_override = ExtResource("tuft")
+cast_shadow = 0
+script = ExtResource("grass")
+ground = ExtResource("ground_texture")
+area = Rect2(-26, -7, 52, 14)
+amount = 420
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="LowWall1" parent="Props" instance=ExtResource("low_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -6.6)
+
+[node name="LowWall2" parent="Props" instance=ExtResource("low_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6, 0, -6.6)
+
+[node name="LowWall3" parent="Props" instance=ExtResource("low_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0, -6.6)
+
+[node name="LowWall4" parent="Props" instance=ExtResource("low_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -6.6)
+
+[node name="LowWall5" parent="Props" instance=ExtResource("low_wall")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -6.6)
+
+[node name="Lantern6" parent="Props" instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -4.2)
+
+[node name="Lantern7" parent="Props" instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 0, -4)
+
+[node name="PillarBroken8" parent="Props" instance=ExtResource("pillar_broken")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, -5)
+
+[node name="Pillar9" parent="Props" instance=ExtResource("pillar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -4.8)
+
+[node name="Tree10" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -13.5, 0, -4)
+
+[node name="Tree11" parent="Props" instance=ExtResource("tree")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 15.5, 0, -3)
+
+[node name="Bush12" parent="Props" instance=ExtResource("bush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -5.4)
+
+[node name="Bush13" parent="Props" instance=ExtResource("bush")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 5.2, 0, -5.2)
+
+[node name="Units" type="Node3D" parent="."]
+
+[node name="Flash" type="OmniLight3D" parent="."]
+light_energy = 0.0
+omni_range = 7.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.1, 23)
+attributes = SubResource("lens")
+current = true
+fov = 26.0
+far = 200.0
+
+[node name="BattleUI" parent="." instance=ExtResource("ui")]

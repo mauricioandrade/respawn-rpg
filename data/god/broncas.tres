@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="ScoldData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/scold_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Array[String](["De novo? Eu nem terminei de arquivar a sua primeira morte.", "Vou te devolver, mas isso vai constar na sua ficha.", "O golpe estava anunciado. Eu vi daqui. Você não viu?", "Sabe quantos formulários eu preencho cada vez que você cai?", "Defender não é vergonha. Vergonha é essa fila atrás de você."])

@@ -1,0 +1,59 @@
+class_name EnemyPlate
+extends Control
+## Acima do inimigo: o golpe que ele vai usar e a barra de vida.
+
+const WIDTH: float = 60.0
+const NORMAL := Color("f6f8ff")
+const BACKDROP := Color(0.047, 0.039, 0.086, 0.72)
+const HEAVY := Color("ff8d5a")
+const LIFE := Color("e2503f")
+const INK := Color("0c0a16")
+const POINTER := Color("ffe27a")
+
+var is_targeted: bool = false:
+	set(value):
+		is_targeted = value
+		queue_redraw()
+
+var _ratio: float = 1.0
+var _label := Label.new()
+
+
+func _ready() -> void:
+	size = Vector2(120, 22)
+	mouse_filter = MOUSE_FILTER_IGNORE
+	_label.size = Vector2(120, 8)
+	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_label)
+
+
+func show_intent(move: EnemyMoveData) -> void:
+	_label.text = "! %s !" % move.display_name if move.is_heavy else move.display_name
+	_label.add_theme_color_override("font_color", HEAVY if move.is_heavy else NORMAL)
+	queue_redraw()
+
+
+func clear_intent() -> void:
+	_label.text = ""
+	queue_redraw()
+
+
+func set_life(ratio: float) -> void:
+	_ratio = ratio
+	queue_redraw()
+
+
+func _draw() -> void:
+	if _label.text != "":
+		var width: float = _label.text.length() * 8.0 + 6.0
+		draw_rect(Rect2((size.x - width) / 2.0, -2.0, width, 12.0), BACKDROP)
+	var box := Rect2((size.x - WIDTH) / 2.0, 11.0, WIDTH, 5.0)
+	draw_rect(box, INK)
+	var inside: Rect2 = box.grow(-1.0)
+	inside.size.x = ceilf(inside.size.x * _ratio)
+	draw_rect(inside, LIFE)
+	if is_targeted:
+		for i: int in 7:
+			draw_rect(Rect2(size.x / 2.0 - 7.0 + i, 17.0 + i, 14.0 - i * 2.0, 1.0), INK)
+		for i: int in 5:
+			draw_rect(Rect2(size.x / 2.0 - 5.0 + i, 18.0 + i, 10.0 - i * 2.0, 1.0), POINTER)

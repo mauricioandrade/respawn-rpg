@@ -1,0 +1,109 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/battle_ui.gd" id="main"]
+[ext_resource type="Script" path="res://scenes/battle/battle_menu.gd" id="menu"]
+[ext_resource type="Script" path="res://scenes/battle/battle_status.gd" id="status"]
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+
+[node name="BattleUI" type="CanvasLayer"]
+script = ExtResource("main")
+
+[node name="Screen" type="Control" parent="."]
+texture_filter = 1
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="MessageBox" type="Control" parent="Screen"]
+visible = false
+offset_left = 60.0
+offset_top = 6.0
+offset_right = 420.0
+offset_bottom = 26.0
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="Message" type="Label" parent="Screen/MessageBox"]
+offset_left = 0.0
+offset_top = 6.0
+offset_right = 360.0
+offset_bottom = 14.0
+horizontal_alignment = 1
+
+[node name="Panel" type="Control" parent="Screen"]
+offset_left = 6.0
+offset_top = 190.0
+offset_right = 474.0
+offset_bottom = 264.0
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="HeroName" type="Label" parent="Screen"]
+offset_left = 14.0
+offset_top = 198.0
+offset_right = 174.0
+offset_bottom = 206.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+
+[node name="Status" type="Control" parent="Screen"]
+offset_left = 14.0
+offset_top = 210.0
+offset_right = 184.0
+offset_bottom = 262.0
+mouse_filter = 2
+script = ExtResource("status")
+
+[node name="Menu" type="Control" parent="Screen"]
+visible = false
+offset_left = 192.0
+offset_top = 199.0
+offset_right = 320.0
+offset_bottom = 259.0
+mouse_filter = 2
+script = ExtResource("menu")
+
+[node name="Description" type="Label" parent="Screen"]
+offset_left = 326.0
+offset_top = 199.0
+offset_right = 468.0
+offset_bottom = 257.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+theme_override_constants/line_spacing = 3
+autowrap_mode = 2
+
+[node name="Ending" type="Control" parent="Screen"]
+visible = false
+offset_left = 70.0
+offset_top = 70.0
+offset_right = 410.0
+offset_bottom = 142.0
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="Title" type="Label" parent="Screen/Ending"]
+offset_left = 0.0
+offset_top = 12.0
+offset_right = 340.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Screen/Ending"]
+offset_left = 14.0
+offset_top = 27.0
+offset_right = 326.0
+offset_bottom = 47.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Hint" type="Label" parent="Screen/Ending"]
+offset_left = 0.0
+offset_top = 56.0
+offset_right = 340.0
+offset_bottom = 64.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+horizontal_alignment = 1
