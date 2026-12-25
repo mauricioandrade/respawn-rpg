@@ -16,6 +16,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
+GameState="*res://autoload/game_state.gd"
 SceneRouter="*res://autoload/scene_router.gd"
 
 [display]

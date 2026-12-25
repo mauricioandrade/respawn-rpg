@@ -19,6 +19,8 @@ var _walk_time: float = 0.0
 
 
 func _ready() -> void:
+	if GameState.hero != null:
+		_sprite.texture = GameState.hero.walk_sheet
 	_show_frame()
 
 

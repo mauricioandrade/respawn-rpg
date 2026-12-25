@@ -28,6 +28,7 @@ func go_to_room(room_path: String, spawn: StringName, facing: Facing.Direction) 
 		await get_tree().scene_changed
 		var room: Room = get_tree().current_scene
 		room.place_hero(spawn, facing)
+		GameState.record_arrival(room_path, spawn)
 	else:
 		push_error("Não consegui abrir a sala %s: %s" % [room_path, error_string(error)])
 	get_tree().paused = false
