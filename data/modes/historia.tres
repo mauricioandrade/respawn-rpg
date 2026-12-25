@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ModeData" format=3]
+
+[ext_resource type="Script" path="res://core/modes/mode_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"historia"
+display_name = "História"
+description = "Inimigos mais fracos e uma
+força extra se você perder."
+is_default = false
+enemy_life_multiplier = 0.85
+enemy_damage_multiplier = 0.75
+retry_life_bonus = 0.2
+extra_boss_hits = 0
+camp_heals_fully = true

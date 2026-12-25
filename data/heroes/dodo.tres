@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/dodo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/dodo.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"dodo"
+display_name = "Dodo"
+class_label = "Guerreiro"
+tagline = "Professor na Terra,
+paredão no outro mundo."
+difficulty_label = "Fácil"
+walk_sheet = ExtResource("2")
+portrait = ExtResource("3")
+accent = Color(0.4471, 0.7176, 1, 1)
+accent_light = Color(0.7255, 0.8784, 1, 1)
+life_bars = 9
+magic_bars = 2
+defense_bars = 8

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/binga.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/binga.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+id = &"binga"
+display_name = "Binga"
+class_label = "Mago"
+tagline = "Frentista na Terra,
+incendiário no outro mundo."
+difficulty_label = "Média"
+walk_sheet = ExtResource("2")
+portrait = ExtResource("3")
+accent = Color(0.4902, 0.4353, 0.8157, 1)
+accent_light = Color(0.6745, 0.6353, 0.9412, 1)
+life_bars = 3
+magic_bars = 9
+defense_bars = 2

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ModeData" format=3]
+
+[ext_resource type="Script" path="res://core/modes/mode_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"isekai_raiz"
+display_name = "Isekai Raiz"
+description = "Inimigos mais fortes, chefe
+com golpe extra. Boa sorte."
+is_default = false
+enemy_life_multiplier = 1.05
+enemy_damage_multiplier = 1.12
+retry_life_bonus = 0.0
+extra_boss_hits = 1
+camp_heals_fully = false
