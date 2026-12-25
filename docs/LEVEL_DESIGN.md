@@ -1,0 +1,74 @@
+# Level design
+
+Meta por campanha: 5 regiões de 45 a 60 minutos, 4 a 5 horas no total.
+
+## Regra 70/30
+70% de cada região é igual para os três. 30% só existe para o herói escolhido. As passagens dos outros dois ficam **visíveis e fechadas**: é o convite para jogar de novo. O caminho principal nunca depende delas de um jeito que trave alguém.
+
+## Estrutura de uma região
+```
+ Chegada -> Lição -> Variação -> Encruzilhada -> Acampamento -> Prova -> Chefe
+                                  | rota Dodo    (empurrar, quebrar)
+                                  | rota Binga   (queimar, iluminar)
+                                  | rota Daniel  (atravessar com o espírito)
+```
+| Sala | Função | Batalhas |
+|---|---|---|
+| Chegada | Mostra o destino ao longe e o clima do lugar | 0 |
+| Lição | Apresenta a mecânica da região sem risco | 1 fácil |
+| Variação | A mesma mecânica com pressão | 2 |
+| Encruzilhada | Cada herói abre a própria rota, com uma sala exclusiva e a habilidade escondida | 1 a 2 |
+| Acampamento | Salvar, curar, melhorar, conversar | 0 |
+| Prova | Mecânica e inimigos juntos | 2, uma de elite |
+| Chefe | Cobra tudo que a região ensinou | 1 |
+
+Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, no máximo 2 seguidas sem respiro.
+
+## Regiões
+
+### 1. Beira do Lago e Ruínas (a cena do protótipo)
+- **Mecânica:** ler a intenção do inimigo e defender na hora certa.
+- **Dodo** empurra o bloco caído e passa por baixo do arco. **Binga** queima os espinheiros. **Daniel** manda o espírito puxar a alavanca atrás da grade.
+- **Inimigos:** gosma de musgo, lobo cinzento, corvo ladrão.
+- **Chefe, Javali de Musgo:** a cada 3 turnos anuncia uma Investida que dói o dobro. Dodo bloqueia e devolve. Binga seca o musgo encharcando e queimando. Daniel usa os espíritos como isca.
+- **Gancho:** uma bomba de gasolina antiga. Alguém da Terra já esteve aqui.
+
+### 2. Vila do Recreio e Academia Abandonada
+- **Mecânica:** interromper magia antes que ela saia.
+- **Dodo** arromba portas de sala. **Binga** acende os candelabros que mostram o caminho. **Daniel** conversa com os alunos fantasmas.
+- **Chefe, Diretora Espectral:** proíbe uma ação diferente a cada fase.
+
+### 3. Deserto de Óleo Negro
+- **Mecânica:** o chão pega fogo e vale para os dois lados.
+- **Dodo** abre válvulas emperradas. **Binga** incendeia poças para criar ponte de vidro. **Daniel** atravessa a tempestade com o espírito como guia.
+- **Chefe, Verme da Refinaria:** mergulha no óleo; o fogo errado machuca você também.
+
+### 4. Torre dos Espíritos
+- **Mecânica:** gerir recurso em sequência, 3 batalhas sem acampamento.
+- **Dodo** segura plataformas. **Binga** queima selos de papel. **Daniel** negocia passagem.
+- **Chefe, O Rival:** copia as habilidades do herói escolhido. É a prova de que você entendeu a sua classe.
+
+### 5. Castelo do Rei Demônio
+- **Mecânica:** as quatro anteriores combinadas, uma por ala.
+- Cada herói entra por um lado: Dodo pelo portão, Binga pelas fornalhas, Daniel pela cripta.
+- **Chefe, Rei Demônio:** 3 fases. A última muda de acordo com o herói.
+
+## Primeira região, sala a sala
+Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
+
+| Sala | Tamanho | Conteúdo |
+|---|---|---|
+| 1A Margem | 24 x 12 | Herói acorda, castelo no horizonte, sem inimigo |
+| 1B Trilha | 32 x 12 | Uma gosma, primeira batalha guiada |
+| 1C Clareira | 28 x 16 | Lobo e corvo, baú atrás de uma volta opcional |
+| 1D Posto antigo | 32 x 14 | A bomba de gasolina, encruzilhada das três rotas |
+| 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida |
+| 1F Acampamento | 16 x 12 | Fogueira, save, vendedor |
+| 1G Ruínas | 36 x 16 | Duas batalhas, uma com lobo de elite |
+| 1H Arena | 24 x 14 | Javali de Musgo |
+
+## Checklist de sala
+- [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco
+- [ ] Nada em primeiro plano cobre o herói
+- [ ] Tem um motivo para olhar em volta
+- [ ] Foi jogada com os três heróis

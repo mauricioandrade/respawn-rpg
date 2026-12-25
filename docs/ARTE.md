@@ -1,0 +1,57 @@
+# Guia de arte
+
+Estilo: **HD-2D**. A referência principal é o protótipo em `docs/prototipo-hd2d/` (`docs/mockups/hd2d.png` é uma captura dele).
+`docs/mockups/selecao.png` vale para interface e seleção.
+
+## Por que HD-2D
+- Luz, sombra e profundidade vêm do motor. No 2D iluminado, no estilo Sea of Stars, a arte precisa ser preparada para reagir à luz.
+- O cenário nasce de formas simples com texturas de 32 px, que o Claude Code consegue montar.
+- O custo: câmera, colisão e desempenho em 3D dão mais trabalho que num mapa 2D.
+
+## Medidas
+| Item | Tamanho | Arquivo |
+|---|---|---|
+| Interface | 480x270 (4x = 1080p) | |
+| Escala dos personagens | 24 px = 1 unidade | |
+| Escala do cenário | 16 px = 1 unidade | |
+| Texturas do cenário 3D | 32x32, repetidas | `docs/prototipo-hd2d/tex/` |
+| Tile | 32x32 | `assets/tiles/base.png` |
+| Caminhada | 80x96 por quadro, pé em y=91 | `assets/herois/<nome>.png` |
+| Caminhada com roupa da Terra | 80x96 por quadro | `assets/herois/<nome>_terra.png` |
+| Batalha | 128x96 por quadro, pé em y=91 | `assets/herois/<nome>_batalha.png` |
+| Retrato | 96x96 | `assets/retratos/<nome>.png` |
+| Fonte | 8 px (Press Start 2P, licença OFL) | `assets/fonts/` |
+
+## Folha de batalha (768x96)
+Virado para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano. Para a direita, espelhar.
+
+## Folha de caminhada (320x384)
+Colunas: parado, passo A, parado, passo B. Linhas: baixo, esquerda, direita, cima. Uns 8 quadros por segundo.
+
+## Tiles em `base.png` (8 colunas)
+Linha 1: grama ×4 (a quarta tem flores), terra ×3, água. Linha 2: piso de pedra ×3, parede ×3, laje ×2.
+O chão do protótipo é uma textura única (`tex/ground.png`) com as bordas já misturadas, gerada por `tools/texturas_3d.py`.
+
+## Estilo
+- Luz sempre do alto, à esquerda
+- Contorno dos personagens na cor escura da própria roupa, não preto puro
+- Rampas de 4 a 6 cores por material, definidas em `tools/pixelkit.py`
+- Pontilhado só no cenário; personagens em cores chapadas
+- Cor de identidade: Binga roxo e dourado, Dodo prata, azul e vermelho, Daniel grafite e verde-água
+- Proporção de umas 3 cabeças de altura
+
+## Traços que não podem sumir
+- **Binga:** cabelo preto cheio com franja repicada, sem barba, chapéu de mago
+- **Dodo:** topete, barba cheia e escura, ombreiras largas
+- **Daniel:** cabelo crespo curto, testa alta, bigode e barba rala, contas e fantasma
+
+## Regerar
+```
+python3 -m venv .venv && . .venv/bin/activate
+pip install -r tools/requirements.txt
+./tools/gerar_tudo.sh
+```
+Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
+
+## Falta criar
+Animação de magia e de queda, ataque com roupa da Terra, inimigos, Deus, Rei Demônio, NPCs, cenários dos prólogos, efeitos, ícones.

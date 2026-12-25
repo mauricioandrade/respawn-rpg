@@ -1,0 +1,50 @@
+# Roadmap
+
+Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um herói.
+
+- [ ] **0. Base.** Projeto Godot, pastas, cena de teste com luz, sombra, glow e desfoque, Binga em `Sprite3D`, GUT rodando.
+  *Pronto quando:* o sprite aparece nítido, projeta sombra e o teste da fórmula de dano passa.
+- [ ] **1. Andar.** Salas 1A e 1D de `LEVEL_DESIGN.md`, com colisão, câmera e o Binga nas 4 direções.
+  *Pronto quando:* dá para atravessar as salas sem travar em quina, a 60 quadros por segundo.
+- [ ] **2. Seleção.** Tela do mockup, herói e modo de dificuldade, um save por herói.
+  *Pronto quando:* cada um dos três entra no mapa sozinho e o save volta certo.
+- [ ] **3. Regras de batalha.** Só `core/` e testes: 2 ações por turno, intenção do inimigo, os três recursos, os modos. Portar `tools/simular_combate.py`.
+  *Pronto quando:* a simulação em GDScript fica a até 5 pontos das tabelas de `DIFICULDADE.md`.
+- [ ] **4. Tela de batalha.** Cena que anima os eventos de `core/`, com os quadros de ataque prontos.
+  *Pronto quando:* dá para vencer, perder e fugir de uma batalha da região 1.
+- [ ] **5. Fatia vertical.** Prólogo do Binga, salão do Deus, região 1 inteira, Javali de Musgo.
+  *Pronto quando:* alguém que nunca viu o jogo termina sem ajuda.
+- [ ] **6. Dodo e Daniel na região 1.** Prólogos e rotas exclusivas.
+- [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os três antes de passar para a próxima.
+- [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
+
+## Primeiro prompt para o Claude Code
+```
+Você vai começar o desenvolvimento do Respawn, um JRPG solo em HD-2D feito em Godot 4.
+
+Antes de qualquer código, leia CLAUDE.md e todos os .md de docs/. Depois olhe as imagens em docs/mockups/ e o protótipo em docs/prototipo-hd2d/index.html: ele é a referência de aparência, câmera e luz.
+
+Nesta sessão, faça SOMENTE a fase 0 do docs/ROADMAP.md:
+1. Se o git ainda não existir, inicie o repositório.
+2. Crie o projeto Godot na raiz, com a estrutura de pastas do CLAUDE.md.
+3. Monte scenes/world/teste_luz.tscn: chão, uma parede, uma lanterna, sol baixo vindo do fundo com sombra, glow e desfoque.
+4. Coloque o Binga (assets/herois/binga.png) como Sprite3D, parado, projetando sombra.
+5. Instale o GUT e escreva um primeiro teste em tests/, para a fórmula de dano do docs/GDD.md, implementada em core/.
+
+Regras:
+- Me mostre o plano em até 10 linhas e espere meu ok antes de criar arquivos.
+- Use a arte que já está em assets/. Não recrie nem altere nenhum PNG.
+- Não adiante nada das fases seguintes.
+- Se algo em docs/ estiver ambíguo ou contraditório, pergunte em vez de supor.
+
+Ao terminar: rode os testes, abra a cena para checar erros, me diga exatamente como conferir na tela, marque a fase 0 no ROADMAP e sugira os commits (convencionais, em inglês, um assunto por commit). Só faça commit depois que eu aprovar.
+```
+
+## Prompt para as fases seguintes
+```
+Leia CLAUDE.md e os docs ligados à próxima fase aberta do ROADMAP. Faça só essa fase.
+Plano em até 10 linhas primeiro, espere meu ok. No fim: testes, como conferir na tela, ROADMAP marcado e commits sugeridos.
+```
+
+## 📚 Estudo: por que separar `core/` das cenas
+É a mesma ideia da Clean Architecture. `core/` é o domínio: calcula dano sem saber que existe tela. A cena de batalha faz o papel do controller: recebe a entrada, chama a regra e mostra o resultado. `data/` funciona como um repositório de Records imutáveis. O ganho é rodar milhares de batalhas em segundos para balancear, sem abrir o jogo.
