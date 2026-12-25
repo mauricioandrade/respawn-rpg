@@ -1,0 +1,296 @@
+class_name Battle
+extends RefCounted
+## Batalha por turnos de um herói contra 1 a 3 inimigos.
+## Cada chamada devolve os eventos do que aconteceu, na ordem.
+
+enum Outcome { ONGOING, VICTORY, DEFEAT, FLED }
+
+const MAX_ENEMIES: int = 3
+
+var hero: BattleHero
+var enemies: Array[BattleEnemy] = []
+var items: Dictionary[ItemData, int]
+var turn: int = 0
+var actions_left: int = 0
+var outcome: Outcome = Outcome.ONGOING
+
+var _mode: ModeData
+var _config: CombatConfig
+var _calculator: DamageCalculator
+var _events: Array[BattleEvent] = []
+
+
+## is_retry vale para a nova tentativa depois de uma derrota, que em alguns modos dá mais vida.
+func _init(
+	hero_data: HeroBattleData,
+	carried_items: Dictionary[ItemData, int],
+	enemy_list: Array[EnemyData],
+	mode: ModeData,
+	config: CombatConfig,
+	rng: RandomNumberGenerator,
+	is_retry: bool = false
+) -> void:
+	assert(enemy_list.size() >= 1 and enemy_list.size() <= MAX_ENEMIES, "São de 1 a 3 inimigos.")
+	hero = BattleHero.new(hero_data, 1.0 + mode.retry_life_bonus if is_retry else 1.0)
+	items = carried_items.duplicate()
+	for enemy_data: EnemyData in enemy_list:
+		enemies.append(BattleEnemy.new(enemy_data, mode.enemy_life_multiplier))
+	_mode = mode
+	_config = config
+	_calculator = DamageCalculator.new(config, rng)
+
+
+func start() -> Array[BattleEvent]:
+	assert(turn == 0, "A batalha já começou.")
+	_announce_intents()
+	_begin_turn()
+	return _take_events()
+
+
+## Faz uma ação do herói. Na última do turno, espíritos e inimigos agem em seguida.
+func act(action: BattleAction) -> Array[BattleEvent]:
+	if not is_valid(action):
+		push_error("Ação inválida na batalha.")
+		return []
+	actions_left -= 1
+	match action.kind:
+		BattleAction.Kind.SKILL:
+			_use_skill(action.skill, action.target)
+		BattleAction.Kind.ITEM:
+			_use_item(action.item)
+		BattleAction.Kind.DEFEND:
+			hero.is_defending = true
+			_emit(BattleEvent.Type.DEFENDED)
+		BattleAction.Kind.FLEE:
+			_flee()
+	if outcome == Outcome.ONGOING and actions_left == 0:
+		_finish_turn()
+	return _take_events()
+
+
+func is_valid(action: BattleAction) -> bool:
+	if outcome != Outcome.ONGOING or actions_left <= 0:
+		return false
+	match action.kind:
+		BattleAction.Kind.SKILL:
+			return _can_use(action.skill) and (not action.skill.needs_target() or _is_target(action.target))
+		BattleAction.Kind.ITEM:
+			return items.get(action.item, 0) > 0
+		BattleAction.Kind.FLEE:
+			return can_flee()
+	return true
+
+
+## Fugir gasta o turno todo, então só vale antes da primeira ação.
+func can_flee() -> bool:
+	if actions_left < _config.actions_per_turn:
+		return false
+	return not enemies.any(func(enemy: BattleEnemy) -> bool: return enemy.data.is_boss)
+
+
+## Todas as ações possíveis agora, menos fugir.
+func valid_actions() -> Array[BattleAction]:
+	var candidates: Array[BattleAction] = [BattleAction.defend()]
+	for item: ItemData in items:
+		candidates.append(BattleAction.use_item(item))
+	var skills: Array[SkillData] = [hero.data.basic_attack]
+	skills.append_array(hero.data.skills)
+	for skill: SkillData in skills:
+		if skill.needs_target():
+			for i: int in enemies.size():
+				candidates.append(BattleAction.use_skill(skill, i))
+		else:
+			candidates.append(BattleAction.use_skill(skill))
+	return candidates.filter(is_valid)
+
+
+func _can_use(skill: SkillData) -> bool:
+	var is_known: bool = skill == hero.data.basic_attack or skill in hero.data.skills
+	return is_known and hero.can_pay(skill) and hero.has_room_for(skill.summon)
+
+
+func _is_target(index: int) -> bool:
+	return index >= 0 and index < enemies.size() and enemies[index].is_alive()
+
+
+func _begin_turn() -> void:
+	turn += 1
+	hero.is_defending = false
+	_emit(BattleEvent.Type.TURN_STARTED, BattleEvent.HERO, BattleEvent.HERO, turn)
+	if hero.loses_next_turn:
+		hero.loses_next_turn = false
+		actions_left = 0
+		_emit(BattleEvent.Type.TURN_LOST)
+		_finish_turn()
+	else:
+		actions_left = _config.actions_per_turn
+
+
+func _finish_turn() -> void:
+	_summons_attack()
+	if outcome != Outcome.ONGOING:
+		return
+	_enemies_attack()
+	if outcome != Outcome.ONGOING:
+		return
+	_announce_intents()
+	_begin_turn()
+
+
+func _use_skill(skill: SkillData, target: int) -> void:
+	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, target if skill.needs_target() else BattleEvent.HERO, 0.0, skill.id)
+	_change_magic(skill.magic_restored - skill.magic_cost)
+	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
+	if skill.summon != null:
+		hero.summon = skill.summon
+		hero.summon_turns.append(skill.summon.turns)
+		_emit(BattleEvent.Type.SUMMONED, BattleEvent.HERO, BattleEvent.HERO, hero.summon_turns.size())
+	if skill.needs_target():
+		_strike(skill, target)
+
+
+func _strike(skill: SkillData, target: int) -> void:
+	var enemy: BattleEnemy = enemies[target]
+	var power: float = skill.power + skill.missing_life_power * enemy.missing_life_ratio()
+	var element: float = 1.0
+	if skill.consumed_status != &"" and skill.consumed_status in enemy.statuses:
+		element = skill.consumed_multiplier
+		enemy.statuses.erase(skill.consumed_status)
+		_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
+	_damage_enemy(target, power, element)
+	if enemy.is_alive() and skill.applied_status != &"" and skill.applied_status not in enemy.statuses:
+		enemy.statuses.append(skill.applied_status)
+		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, skill.applied_status)
+
+
+func _damage_enemy(target: int, power: float, element: float = 1.0) -> void:
+	var enemy: BattleEnemy = enemies[target]
+	var damage: float = _calculator.calculate(power, hero.data.attack, enemy.data.defense, element)
+	enemy.take_damage(damage)
+	_emit(BattleEvent.Type.DAMAGE, BattleEvent.HERO, target, damage)
+	if not enemy.is_alive():
+		_emit(BattleEvent.Type.DEATH, BattleEvent.HERO, target)
+		if _first_alive() < 0:
+			_finish(Outcome.VICTORY)
+
+
+func _use_item(item: ItemData) -> void:
+	items[item] -= 1
+	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, BattleEvent.HERO, 0.0, item.id)
+	_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * item.life_ratio))
+
+
+# Os inimigos ainda agem antes de o herói escapar.
+func _flee() -> void:
+	actions_left = 0
+	_enemies_attack()
+	if outcome == Outcome.ONGOING:
+		_finish(Outcome.FLED)
+
+
+func _summons_attack() -> void:
+	if hero.summon_turns.is_empty():
+		return
+	var power: float = hero.summon.power * (1.0 + hero.summon.full_gauge_bonus * hero.gauge_ratio())
+	for i: int in hero.summon_turns.size():
+		_damage_enemy(_first_alive(), power)
+		if outcome != Outcome.ONGOING:
+			return
+	# O tempo passa antes do golpe dos inimigos: quem acabou de sair não absorve dano.
+	var remaining: Array[int] = []
+	for turns: int in hero.summon_turns:
+		if turns > 1:
+			remaining.append(turns - 1)
+	var ended: bool = remaining.size() < hero.summon_turns.size()
+	hero.summon_turns = remaining
+	if ended:
+		_emit(BattleEvent.Type.SUMMON_ENDED, BattleEvent.HERO, BattleEvent.HERO, remaining.size())
+
+
+func _enemies_attack() -> void:
+	for i: int in enemies.size():
+		if not enemies[i].is_alive():
+			continue
+		_enemy_attacks(i)
+		if not hero.is_alive():
+			_emit(BattleEvent.Type.DEATH, i)
+			_finish(Outcome.DEFEAT)
+			return
+
+
+func _enemy_attacks(index: int) -> void:
+	var enemy: BattleEnemy = enemies[index]
+	var move: EnemyMoveData = enemy.intent()
+	enemy.advance_intent()
+	var protection: float = hero.summon_protection()
+	if hero.is_defending:
+		protection *= _config.defend_multiplier
+	var damage: float = _calculator.calculate(
+		move.power, enemy.data.attack, hero.data.defense, 1.0, _mode.enemy_damage_multiplier, protection
+	)
+	hero.take_damage(damage)
+	_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, move.id)
+	_emit(BattleEvent.Type.DAMAGE, index, BattleEvent.HERO, damage)
+	if hero.is_alive():
+		_charge_gauge_when_hit()
+
+
+func _charge_gauge_when_hit() -> void:
+	var gauge: GaugeData = hero.data.gauge
+	if gauge == null:
+		return
+	_change_gauge(gauge.gain_when_hit + (gauge.gain_when_hit_defending if hero.is_defending else 0))
+	if gauge.loses_turn_when_full and hero.gauge >= gauge.maximum:
+		hero.loses_next_turn = true
+		_change_gauge(gauge.value_after_lost_turn - hero.gauge)
+
+
+func _change_magic(difference: int) -> void:
+	var value: int = clampi(hero.magic + difference, 0, hero.data.magic)
+	if value != hero.magic:
+		hero.magic = value
+		_emit(BattleEvent.Type.MAGIC_CHANGED, BattleEvent.HERO, BattleEvent.HERO, value)
+
+
+func _change_gauge(difference: int) -> void:
+	if hero.data.gauge == null:
+		return
+	var value: int = clampi(hero.gauge + difference, 0, hero.data.gauge.maximum)
+	if value != hero.gauge:
+		hero.gauge = value
+		_emit(BattleEvent.Type.GAUGE_CHANGED, BattleEvent.HERO, BattleEvent.HERO, value)
+
+
+func _announce_intents() -> void:
+	for i: int in enemies.size():
+		if enemies[i].is_alive():
+			_emit(BattleEvent.Type.INTENT, i, BattleEvent.HERO, 0.0, enemies[i].intent().id)
+
+
+func _first_alive() -> int:
+	for i: int in enemies.size():
+		if enemies[i].is_alive():
+			return i
+	return -1
+
+
+func _finish(result: Outcome) -> void:
+	outcome = result
+	actions_left = 0
+	_emit(BattleEvent.Type.FINISHED, BattleEvent.HERO, BattleEvent.HERO, result)
+
+
+func _emit(
+	type: BattleEvent.Type,
+	source: int = BattleEvent.HERO,
+	target: int = BattleEvent.HERO,
+	amount: float = 0.0,
+	key: StringName = &""
+) -> void:
+	_events.append(BattleEvent.new(type, source, target, amount, key))
+
+
+func _take_events() -> Array[BattleEvent]:
+	var taken: Array[BattleEvent] = _events
+	_events = []
+	return taken

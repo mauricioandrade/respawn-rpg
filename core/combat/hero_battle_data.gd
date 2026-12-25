@@ -1,0 +1,12 @@
+class_name HeroBattleData
+extends Resource
+## Atributos e habilidades de batalha de um herói.
+
+@export var life: float
+@export var magic: int
+@export var attack: float
+@export var defense: float
+@export var basic_attack: SkillData
+@export var skills: Array[SkillData] = []
+## Vazio para quem só usa magia.
+@export var gauge: GaugeData

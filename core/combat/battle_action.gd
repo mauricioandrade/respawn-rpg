@@ -1,0 +1,36 @@
+class_name BattleAction
+extends RefCounted
+## Escolha do jogador para uma ação do turno.
+
+enum Kind { SKILL, ITEM, DEFEND, FLEE }
+
+var kind: Kind
+var skill: SkillData
+var item: ItemData
+var target: int
+
+
+func _init(action_kind: Kind, target_index: int = 0) -> void:
+	kind = action_kind
+	target = target_index
+
+
+## Serve também para o ataque básico, que é uma habilidade sem custo.
+static func use_skill(chosen: SkillData, target_index: int = 0) -> BattleAction:
+	var action := BattleAction.new(Kind.SKILL, target_index)
+	action.skill = chosen
+	return action
+
+
+static func use_item(chosen: ItemData) -> BattleAction:
+	var action := BattleAction.new(Kind.ITEM)
+	action.item = chosen
+	return action
+
+
+static func defend() -> BattleAction:
+	return BattleAction.new(Kind.DEFEND)
+
+
+static func flee() -> BattleAction:
+	return BattleAction.new(Kind.FLEE)

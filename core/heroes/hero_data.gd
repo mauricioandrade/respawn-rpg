@@ -18,3 +18,6 @@ extends Resource
 @export_range(0, 10) var life_bars: int
 @export_range(0, 10) var magic_bars: int
 @export_range(0, 10) var defense_bars: int
+
+@export_group("Batalha")
+@export var battle: HeroBattleData
