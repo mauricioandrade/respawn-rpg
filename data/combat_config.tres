@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="CombatConfig" format=3]
+
+[ext_resource type="Script" path="res://core/combat/combat_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+minimum_damage = 1.0
+min_variation = 0.95
+max_variation = 1.05
