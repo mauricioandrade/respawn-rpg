@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skills/atacar.tres" id="atacar"]
+[ext_resource type="Resource" path="res://data/skills/jato.tres" id="jato"]
+[ext_resource type="Resource" path="res://data/skills/faisca.tres" id="faisca"]
+[ext_resource type="Resource" path="res://data/skills/reabastecer.tres" id="reabastecer"]
+
+[resource]
+script = ExtResource("1")
+life = 96.0
+magic = 60
+attack = 36.0
+defense = 14.0
+basic_attack = ExtResource("atacar")
+skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), ExtResource("reabastecer")])

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"reprovado"
+display_name = "Reprovado"
+description = "Mais forte quanto menos vida o alvo tiver."
+gauge_cost = 3
+power = 44.0
+missing_life_power = 30.0

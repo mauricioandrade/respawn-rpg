@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"faisca"
+display_name = "Faísca"
+description = "Dobro de dano em alvo Encharcado."
+magic_cost = 8
+power = 32.0
+consumed_status = &"encharcado"
+consumed_multiplier = 2.0

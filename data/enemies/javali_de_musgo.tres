@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+
+[sub_resource type="Resource" id="presada"]
+script = ExtResource("2")
+id = &"presada"
+display_name = "Presada"
+power = 36.0
+is_heavy = false
+
+[sub_resource type="Resource" id="investida"]
+script = ExtResource("2")
+id = &"investida"
+display_name = "Investida"
+power = 72.0
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"javali_de_musgo"
+display_name = "Javali de Musgo"
+is_boss = true
+life = 240.0
+attack = 30.0
+defense = 18.0
+moves = Array[ExtResource("2")]([SubResource("presada"), SubResource("presada"), SubResource("investida")])

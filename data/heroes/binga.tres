@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/herois/binga.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/retratos/binga.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/binga_batalha.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -19,3 +20,4 @@ accent_light = Color(0.6745, 0.6353, 0.9412, 1)
 life_bars = 3
 magic_bars = 9
 defense_bars = 2
+battle = ExtResource("4")

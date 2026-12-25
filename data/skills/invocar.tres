@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
+
+[sub_resource type="Resource" id="spirit"]
+script = ExtResource("2")
+display_name = "Espírito"
+power = 12.0
+turns = 3
+limit = 2
+absorption = 0.12
+full_gauge_bonus = 0.6666667
+
+[resource]
+script = ExtResource("1")
+id = &"invocar"
+display_name = "Invocar"
+description = "Chama um espírito por 3 turnos."
+magic_cost = 8
+summon = SubResource("spirit")

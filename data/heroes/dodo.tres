@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/herois/dodo.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/retratos/dodo.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/dodo_batalha.tres" id="4"]
 
 [resource]
 script = ExtResource("1")
@@ -19,3 +20,4 @@ accent_light = Color(0.7255, 0.8784, 1, 1)
 life_bars = 9
 magic_bars = 2
 defense_bars = 8
+battle = ExtResource("4")

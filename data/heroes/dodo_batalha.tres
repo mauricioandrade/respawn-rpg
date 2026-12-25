@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skills/espadada.tres" id="espadada"]
+[ext_resource type="Resource" path="res://data/skills/reprovado.tres" id="reprovado"]
+[ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+
+[sub_resource type="Resource" id="gauge"]
+script = ExtResource("3")
+display_name = "Autoridade"
+maximum = 5
+gain_when_hit_defending = 1
+
+[resource]
+script = ExtResource("1")
+life = 110.0
+magic = 20
+attack = 24.0
+defense = 24.0
+basic_attack = ExtResource("espadada")
+skills = Array[ExtResource("2")]([ExtResource("reprovado")])
+gauge = SubResource("gauge")

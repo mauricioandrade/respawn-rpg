@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skills/atacar.tres" id="atacar"]
+[ext_resource type="Resource" path="res://data/skills/invocar.tres" id="invocar"]
+[ext_resource type="Resource" path="res://data/skills/respira_fundo.tres" id="respira_fundo"]
+[ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+
+[sub_resource type="Resource" id="gauge"]
+script = ExtResource("3")
+display_name = "Tilt"
+maximum = 100
+gain_when_hit = 16
+loses_turn_when_full = true
+value_after_lost_turn = 40
+
+[resource]
+script = ExtResource("1")
+life = 106.0
+magic = 52
+attack = 27.0
+defense = 17.0
+basic_attack = ExtResource("atacar")
+skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_fundo")])
+gauge = SubResource("gauge")
