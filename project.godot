@@ -247,3 +247,10 @@ common/physics_interpolation=true
 
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 environment/defaults/default_clear_color=Color(0.047, 0.039, 0.086, 1)
+
+[shader_globals]
+
+hero_position={
+"type": "vec3",
+"value": Vector3(0, 0, 0)
+}

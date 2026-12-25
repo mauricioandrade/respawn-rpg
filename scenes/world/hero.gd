@@ -49,6 +49,13 @@ func resume() -> void:
 	set_physics_process(true)
 
 
+func _process(_delta: float) -> void:
+	# A grama usa esta posição para se dobrar em volta dele.
+	RenderingServer.global_shader_parameter_set(
+		"hero_position", get_global_transform_interpolated().origin
+	)
+
+
 func _show_frame() -> void:
 	var column: int = int(_walk_time * walk.frames_per_second) % COLUMNS
 	_sprite.frame = facing * COLUMNS + column
