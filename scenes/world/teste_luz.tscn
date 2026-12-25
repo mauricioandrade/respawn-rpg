@@ -1,0 +1,175 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/ground.png" id="ground"]
+[ext_resource type="Texture2D" path="res://assets/texturas/brick.png" id="brick"]
+[ext_resource type="Texture2D" path="res://assets/texturas/slab.png" id="slab"]
+[ext_resource type="Texture2D" path="res://assets/herois/binga.png" id="binga"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.32, 0.14, 0.36, 1)
+sky_horizon_color = Color(1, 0.5, 0.2, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.7, 0.3, 0.28, 1)
+ground_horizon_color = Color(1, 0.5, 0.2, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.52, 0.85, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+glow_hdr_threshold = 1.05
+
+[sub_resource type="CameraAttributesPractical" id="lens"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 27.0
+dof_blur_far_transition = 12.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 21.0
+dof_blur_near_transition = 4.0
+dof_blur_amount = 0.08
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("ground")
+metallic_specular = 0.2
+roughness = 0.85
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_material")
+size = Vector2(56, 28)
+
+[sub_resource type="StandardMaterial3D" id="brick_material"]
+albedo_texture = ExtResource("brick")
+roughness = 0.86
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="BoxMesh" id="wall_mesh"]
+material = SubResource("brick_material")
+size = Vector3(8, 3, 1)
+
+[sub_resource type="StandardMaterial3D" id="slab_material"]
+albedo_texture = ExtResource("slab")
+roughness = 0.86
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="BoxMesh" id="lantern_base_mesh"]
+material = SubResource("slab_material")
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="StandardMaterial3D" id="iron_material"]
+albedo_color = Color(0.106, 0.102, 0.165, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="pole_mesh"]
+material = SubResource("iron_material")
+top_radius = 0.08
+bottom_radius = 0.13
+height = 3.6
+radial_segments = 8
+
+[sub_resource type="StandardMaterial3D" id="flame_material"]
+albedo_color = Color(1, 0.7, 0.3, 1)
+emission_enabled = true
+emission = Color(1, 0.54, 0.18, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="CylinderMesh" id="flame_mesh"]
+material = SubResource("flame_material")
+top_radius = 0.3
+bottom_radius = 0.2
+height = 0.62
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="roof_mesh"]
+material = SubResource("iron_material")
+top_radius = 0.0
+bottom_radius = 0.46
+height = 0.42
+radial_segments = 6
+
+[node name="TesteLuz" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9806, 0.0502, -0.1896, 0, 0.9667, 0.2559, 0.1961, 0.2509, -0.9479, 0, 10, -20)
+light_color = Color(1, 0.64, 0.29, 1)
+light_energy = 2.6
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="LuzDeFrente" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(1, 0.79, 0.69, 1)
+light_energy = 0.6
+sky_mode = 1
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.9, 25)
+attributes = SubResource("lens")
+current = true
+fov = 26.0
+far = 200.0
+
+[node name="Chao" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+mesh = SubResource("ground_mesh")
+
+[node name="Parede" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 1.5, -5)
+mesh = SubResource("wall_mesh")
+
+[node name="Lanterna" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -2.2)
+
+[node name="Base" type="MeshInstance3D" parent="Lanterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("lantern_base_mesh")
+
+[node name="Poste" type="MeshInstance3D" parent="Lanterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("pole_mesh")
+
+[node name="Chama" type="MeshInstance3D" parent="Lanterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.3, 0)
+cast_shadow = 0
+mesh = SubResource("flame_mesh")
+
+[node name="Telhado" type="MeshInstance3D" parent="Lanterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.82, 0)
+mesh = SubResource("roof_mesh")
+
+[node name="Luz" type="OmniLight3D" parent="Lanterna"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.1, 0.5)
+light_color = Color(1, 0.71, 0.35, 1)
+light_energy = 4.0
+omni_range = 11.0
+
+[node name="Binga" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6)
+offset = Vector2(0, 44)
+pixel_size = 0.0416667
+billboard = 2
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("binga")
+hframes = 4
+vframes = 4
