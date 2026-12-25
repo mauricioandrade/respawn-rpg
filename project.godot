@@ -11,8 +11,12 @@ config_version=5
 [application]
 
 config/name="Respawn"
-run/main_scene="res://scenes/world/teste_luz.tscn"
+run/main_scene="res://scenes/world/room_1a.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
+
+[autoload]
+
+SceneRouter="*res://autoload/scene_router.gd"
 
 [display]
 

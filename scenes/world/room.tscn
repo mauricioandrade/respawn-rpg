@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/room.gd" id="room_scr"]
+[ext_resource type="PackedScene" path="res://scenes/world/ambience.tscn" id="ambience_pac"]
+[ext_resource type="Material" path="res://scenes/world/materials/ground.tres" id="ground_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/tuft.tres" id="tuft_mat"]
+[ext_resource type="Script" path="res://scenes/world/props/grass.gd" id="grass_scr"]
+[ext_resource type="Texture2D" path="res://assets/texturas/ground.png" id="ground_tex"]
+[ext_resource type="PackedScene" path="res://scenes/world/hero.tscn" id="hero_pac"]
+[ext_resource type="Script" path="res://scenes/world/room_camera.gd" id="room_camera_scr"]
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(56, 28)
+
+
+[sub_resource type="CameraAttributesPractical" id="lens"]
+resource_local_to_scene = true
+dof_blur_far_enabled = true
+dof_blur_far_distance = 27.0
+dof_blur_far_transition = 40.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 21.0
+dof_blur_near_transition = 4.0
+dof_blur_amount = 0.08
+
+
+[node name="Room" type="Node3D" node_paths=PackedStringArray("hero", "camera")]
+script = ExtResource("room_scr")
+hero = NodePath("Hero")
+camera = NodePath("RoomCamera")
+
+[node name="Ambience" parent="." instance=ExtResource("ambience_pac")]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2)
+mesh = SubResource("ground_mesh")
+surface_material_override/0 = ExtResource("ground_mat")
+
+[node name="Grass" type="MultiMeshInstance3D" parent="."]
+material_override = ExtResource("tuft_mat")
+cast_shadow = 0
+script = ExtResource("grass_scr")
+ground = ExtResource("ground_tex")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Spawns" type="Node3D" parent="."]
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="Exits" type="Node3D" parent="."]
+
+[node name="Hero" parent="." instance=ExtResource("hero_pac")]
+
+[node name="RoomCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.9, 25)
+attributes = SubResource("lens")
+current = true
+fov = 26.0
+far = 200.0
+script = ExtResource("room_camera_scr")
+target = NodePath("../Hero")
