@@ -16,21 +16,21 @@ Nível 5, com 3 poções que curam 40%.
 
 | | Vida | Magia | Ataque | Defesa |
 |---|---|---|---|---|
-| Dodo | 134 | 20 | 26 | 26 |
-| Binga | 110 | 60 | 36 | 14 |
+| Dodo | 110 | 20 | 24 | 24 |
+| Binga | 96 | 60 | 36 | 14 |
 | Daniel | 106 | 52 | 27 | 17 |
 | Javali de Musgo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
 
 ## Resultado da simulação
-4.000 lutas por casa, com um jogador que erra uma em cada quatro ações (`tools/simular_combate.py`).
+4.000 lutas por casa, com um jogador que erra uma em cada quatro ações (`tools/simular_combate.py`). O teste `tests/simulation/` repete a conta com as regras do jogo e aceita até 5 pontos de diferença.
 
 | | História | Aventura | Isekai Raiz |
 |---|---|---|---|
 | Dodo | 100% | 88% | 52% |
-| Binga | 100% | 76% | 32% |
+| Binga | 100% | 76% | 31% |
 | Daniel | 100% | 75% | 23% |
 
-As vitórias levam de 7 a 14 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
+As vitórias levam de 7 a 12 turnos. O golpe a mais do Isekai Raiz ainda não entra na conta. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
 
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |

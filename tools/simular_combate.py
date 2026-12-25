@@ -3,7 +3,7 @@ Politica: jogador razoavel que erra (acao aleatoria) em ERRO das acoes."""
 import random
 ERRO=.25; N=4000
 MODOS={'História':(.85,.75),'Aventura':(1,1),'Isekai Raiz':(1.05,1.12)}   # (vida, dano) do inimigo
-HEROIS={'Dodo':dict(vida=134,mp=20,atk=26,df=26),'Binga':dict(vida=110,mp=60,atk=36,df=14),'Daniel':dict(vida=106,mp=52,atk=27,df=17)}
+HEROIS={'Dodo':dict(vida=110,mp=20,atk=24,df=24),'Binga':dict(vida=96,mp=60,atk=36,df=14),'Daniel':dict(vida=106,mp=52,atk=27,df=17)}
 CHEFE=dict(vida=240,atk=30,df=18,poder=36)   # Javali de Musgo; a cada 3 turnos anuncia uma Investida (x2)
 def dano(p,a,d,r): return max(1,p*a/(a+d)*r.uniform(.95,1.05))
 def luta(nome,modo,r):
@@ -36,8 +36,9 @@ def luta(nome,modo,r):
         if E<=0: return True,t
         d=dano(CHEFE['poder']*(2 if forte else 1),CHEFE['atk'],h['df'],r)*md*(.45 if defe else 1)*(1-.12*len(esp)); hp-=d
         if defe: aut=min(5,aut+1)
-        tilt+=16
-        if tilt>=100: perde=True; tilt=40
+        if nome=='Daniel':   # o Tilt e so dele
+            tilt+=16
+            if tilt>=100: perde=True; tilt=40
         if hp<=0: return False,t
     return False,40
 if __name__=='__main__':
