@@ -1,0 +1,263 @@
+extends GutTest
+## Regras da batalha, com variação travada em 1 para as contas serem exatas.
+
+const SOAKED: StringName = &"encharcado"
+const Type := BattleEvent.Type
+
+var _potion: ItemData = load("res://data/items/pocao.tres")
+var _boar: EnemyData = load("res://data/enemies/javali_de_musgo.tres")
+
+
+func _hero(id: String) -> HeroBattleData:
+	return (load("res://data/heroes/%s.tres" % id) as HeroData).battle
+
+
+func _skill(id: String) -> SkillData:
+	return load("res://data/skills/%s.tres" % id)
+
+
+func _enemy(life: float, power: float = 20.0) -> EnemyData:
+	var move := EnemyMoveData.new()
+	move.id = &"golpe"
+	move.power = power
+	var enemy := EnemyData.new()
+	enemy.life = life
+	enemy.attack = 10.0
+	enemy.defense = 10.0
+	enemy.moves = [move]
+	return enemy
+
+
+func _battle(
+	hero_id: String, enemies: Array[EnemyData], mode_id: String = "aventura", is_retry: bool = false
+) -> Battle:
+	var config: CombatConfig = (load("res://data/combat_config.tres") as CombatConfig).duplicate()
+	config.min_variation = 1.0
+	config.max_variation = 1.0
+	var mode: ModeData = load("res://data/modes/%s.tres" % mode_id)
+	var battle := Battle.new(
+		_hero(hero_id), {_potion: 3}, enemies, mode, config, RandomNumberGenerator.new(), is_retry
+	)
+	battle.start()
+	return battle
+
+
+func _use(battle: Battle, id: String, target: int = 0) -> Array[BattleEvent]:
+	return battle.act(BattleAction.use_skill(_skill(id), target))
+
+
+func _types(events: Array[BattleEvent]) -> Array:
+	return events.map(func(event: BattleEvent) -> int: return event.type)
+
+
+func _damages(events: Array[BattleEvent], source: int) -> Array:
+	return (
+		events
+		.filter(func(e: BattleEvent) -> bool: return e.type == Type.DAMAGE and e.source == source)
+		.map(func(e: BattleEvent) -> String: return "%.2f" % e.amount)
+	)
+
+
+func test_enemies_act_after_two_actions() -> void:
+	var battle := _battle("binga", [_enemy(500.0)])
+	assert_eq(_damages(battle.act(BattleAction.defend()), 0), [])
+	assert_eq(battle.actions_left, 1)
+	assert_eq(_damages(_use(battle, "atacar"), 0).size(), 1)
+	assert_eq(battle.turn, 2)
+	assert_eq(battle.actions_left, 2)
+
+
+func test_defending_reduces_damage_only_this_turn() -> void:
+	var battle := _battle("binga", [_enemy(500.0)])
+	# 20 * 10 / (10 + 14)
+	battle.act(BattleAction.defend())
+	assert_eq(_damages(_use(battle, "atacar"), 0), ["3.75"])
+	_use(battle, "atacar")
+	assert_eq(_damages(_use(battle, "atacar"), 0), ["8.33"])
+
+
+func test_mode_changes_enemy_life_and_damage() -> void:
+	var battle := _battle("binga", [_enemy(100.0)], "historia")
+	assert_eq(battle.enemies[0].max_life, 85.0)
+	battle.act(BattleAction.use_skill(_skill("reabastecer")))
+	assert_eq(_damages(_use(battle, "reabastecer"), 0), ["6.25"])
+
+
+func test_retry_gives_more_life_only_in_story_mode() -> void:
+	assert_almost_eq(_battle("binga", [_boar], "historia", true).hero.life, 115.2, 0.001)
+	assert_eq(_battle("binga", [_boar], "historia").hero.life, 96.0)
+	assert_eq(_battle("binga", [_boar], "aventura", true).hero.life, 96.0)
+
+
+func test_potion_heals_and_runs_out() -> void:
+	var battle := _battle("binga", [_enemy(9999.0, 0.001)])
+	battle.hero.life = 10.0
+	var events := battle.act(BattleAction.use_item(_potion))
+	assert_almost_eq(battle.hero.life, 48.4, 0.01)
+	assert_true(Type.HEAL in _types(events))
+	battle.act(BattleAction.use_item(_potion))
+	battle.act(BattleAction.use_item(_potion))
+	assert_eq(battle.hero.life, battle.hero.max_life, "a cura não passa do máximo")
+	assert_false(battle.is_valid(BattleAction.use_item(_potion)))
+
+
+func test_binga_soaks_then_doubles_spark() -> void:
+	var battle := _battle("binga", [_boar])
+	_use(battle, "jato")
+	assert_true(SOAKED in battle.enemies[0].statuses)
+	var events := _use(battle, "faisca")
+	# 32 * 36 / (36 + 18) * 2
+	assert_eq(_damages(events, BattleEvent.HERO), ["42.67"])
+	assert_false(SOAKED in battle.enemies[0].statuses)
+	assert_eq(battle.hero.magic, 52)
+	assert_eq(_damages(_use(battle, "faisca"), BattleEvent.HERO), ["21.33"], "sem o estado, dano normal")
+
+
+func test_magic_limits_spark_and_refill_restores() -> void:
+	var battle := _battle("binga", [_enemy(9999.0, 0.001)])
+	battle.hero.magic = 7
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("faisca"))))
+	_use(battle, "reabastecer")
+	assert_eq(battle.hero.magic, 31)
+
+
+func test_dodo_earns_and_spends_authority() -> void:
+	var battle := _battle("dodo", [_boar])
+	var fail := BattleAction.use_skill(_skill("reprovado"))
+	assert_false(battle.is_valid(fail))
+	_use(battle, "espadada")
+	battle.act(BattleAction.defend())
+	assert_eq(battle.hero.gauge, 2, "uma do golpe e uma por defender e ser atingido")
+	_use(battle, "espadada")
+	assert_true(battle.is_valid(fail))
+	battle.enemies[0].life = 120.0
+	# (44 + 30 * metade da vida) * 24 / (24 + 18)
+	assert_eq(_damages(battle.act(fail), BattleEvent.HERO), ["33.71"])
+	assert_eq(battle.hero.gauge, 0)
+
+
+func test_authority_stops_at_five() -> void:
+	var battle := _battle("dodo", [_enemy(9999.0, 0.001)])
+	for i: int in 8:
+		_use(battle, "espadada")
+	assert_eq(battle.hero.gauge, 5)
+
+
+func test_daniel_spirits_attack_protect_and_leave() -> void:
+	var battle := _battle("daniel", [_enemy(9999.0)])
+	_use(battle, "invocar")
+	var events := _use(battle, "invocar")
+	assert_eq(_damages(events, BattleEvent.HERO).size(), 2)
+	# 20 * 10 / (10 + 17) com dois espíritos absorvendo 12% cada
+	assert_eq(_damages(events, 0), ["5.63"])
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("invocar"))), "no máximo dois")
+	for turn: int in 2:
+		assert_eq(battle.hero.summon_turns.size(), 2)
+		_use(battle, "respira_fundo")
+		_use(battle, "respira_fundo")
+	assert_eq(battle.hero.summon_turns.size(), 0, "atacam em três turnos e somem")
+
+
+func test_tilt_strengthens_spirits() -> void:
+	var battle := _battle("daniel", [_boar])
+	battle.hero.gauge = 75
+	_use(battle, "invocar")
+	# 12 * (1 + 75 / 150) * 27 / (27 + 18)
+	assert_eq(_damages(battle.act(BattleAction.defend()), BattleEvent.HERO), ["10.80"])
+
+
+func test_full_tilt_loses_a_turn_and_drops_to_forty() -> void:
+	var battle := _battle("daniel", [_enemy(9999.0, 0.001)])
+	battle.hero.gauge = 90
+	battle.act(BattleAction.defend())
+	var events := battle.act(BattleAction.defend())
+	assert_true(Type.TURN_LOST in _types(events))
+	assert_eq(_damages(events, 0).size(), 2, "o inimigo age no turno perdido")
+	assert_eq(battle.turn, 3)
+	assert_eq(battle.actions_left, 2)
+	assert_eq(battle.hero.gauge, 56, "40 mais o golpe do turno perdido")
+
+
+func test_breathe_empties_tilt() -> void:
+	var battle := _battle("daniel", [_boar])
+	battle.hero.gauge = 80
+	battle.hero.magic = 10
+	_use(battle, "respira_fundo")
+	assert_eq(battle.hero.gauge, 0)
+	assert_eq(battle.hero.magic, 30)
+
+
+func test_boar_announces_charge_before_the_player_acts() -> void:
+	var battle := _battle("dodo", [_boar])
+	for turn: int in 2:
+		assert_false(battle.enemies[0].intent().is_heavy)
+		battle.act(BattleAction.defend())
+		var events := battle.act(BattleAction.defend())
+		var intents := events.filter(func(e: BattleEvent) -> bool: return e.type == Type.INTENT)
+		assert_eq(intents[0].key, &"investida" if turn == 1 else &"presada")
+	assert_true(battle.enemies[0].intent().is_heavy)
+	battle.act(BattleAction.defend())
+	battle.act(BattleAction.defend())
+	assert_false(battle.enemies[0].intent().is_heavy, "o ciclo recomeça")
+
+
+func test_three_enemies_and_victory_only_at_the_last() -> void:
+	var battle := _battle("binga", [_enemy(1.0), _enemy(1.0), _enemy(1.0)])
+	_use(battle, "atacar", 1)
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("atacar"), 1)), "alvo morto")
+	var events := _use(battle, "atacar", 0)
+	assert_eq(_damages(events, 2).size(), 1)
+	assert_eq(_damages(events, 0).size(), 0, "morto não ataca")
+	assert_eq(battle.outcome, Battle.Outcome.ONGOING)
+	events = _use(battle, "atacar", 2)
+	assert_eq(battle.outcome, Battle.Outcome.VICTORY)
+	assert_eq(_types(events), [Type.ACTION, Type.DAMAGE, Type.DEATH, Type.FINISHED])
+	assert_false(battle.is_valid(BattleAction.defend()), "acabou")
+
+
+func test_defeat() -> void:
+	var battle := _battle("binga", [_enemy(9999.0, 9999.0)])
+	battle.act(BattleAction.defend())
+	var events := battle.act(BattleAction.defend())
+	assert_eq(battle.outcome, Battle.Outcome.DEFEAT)
+	assert_eq(battle.hero.life, 0.0)
+	assert_eq(_types(events).slice(-2), [Type.DEATH, Type.FINISHED])
+
+
+func test_fleeing_takes_the_whole_turn_and_one_enemy_round() -> void:
+	var battle := _battle("binga", [_enemy(500.0)])
+	battle.act(BattleAction.defend())
+	assert_false(battle.is_valid(BattleAction.flee()), "já gastou uma ação")
+	battle.act(BattleAction.defend())
+	var events := battle.act(BattleAction.flee())
+	assert_eq(_damages(events, 0).size(), 1)
+	assert_eq(battle.outcome, Battle.Outcome.FLED)
+
+
+func test_cannot_flee_from_boss() -> void:
+	assert_false(_battle("binga", [_boar]).is_valid(BattleAction.flee()))
+
+
+func test_no_single_hit_takes_more_than_sixty_percent() -> void:
+	for id: String in ["dodo", "binga", "daniel"]:
+		var battle := _battle(id, [_boar])
+		for move: EnemyMoveData in _boar.moves:
+			var worst: float = move.power * _boar.attack / (_boar.attack + battle.hero.data.defense) * 1.05
+			assert_lte(worst, battle.hero.max_life * 0.6, "%s / %s" % [id, move.display_name])
+
+
+func test_same_seed_gives_the_same_battle() -> void:
+	var lives: Array[float] = []
+	for attempt: int in 2:
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 42
+		var battle := Battle.new(
+			_hero("dodo"), {}, [_boar], load("res://data/modes/aventura.tres") as ModeData,
+			load("res://data/combat_config.tres") as CombatConfig, rng
+		)
+		battle.start()
+		for i: int in 6:
+			_use(battle, "espadada")
+		lives.append(battle.enemies[0].life)
+	assert_eq(lives[0], lives[1])
+	assert_lt(lives[0], 240.0)
