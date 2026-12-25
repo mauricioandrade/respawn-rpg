@@ -1,0 +1,9 @@
+.godot/
+build/
+*.tmp
+__pycache__/
+.venv/
+# fotos de referência nunca vão para o repositório
+referencias/
+# marcas de download do Windows
+*:Zone.Identifier
