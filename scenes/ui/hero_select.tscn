@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/hero_select.gd" id="main"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scenes/ui/hero_stage.gd" id="stage"]
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://scenes/ui/stat_bar.gd" id="bar"]
+[ext_resource type="Shader" path="res://scenes/ui/stage_light.gdshader" id="light"]
+[ext_resource type="Texture2D" path="res://assets/tiles/base.png" id="tiles"]
+[ext_resource type="Texture2D" path="res://assets/tiles/pilar.png" id="pillar"]
+[ext_resource type="Resource" path="res://data/heroes/binga.tres" id="binga"]
+[ext_resource type="Resource" path="res://data/heroes/dodo.tres" id="dodo"]
+[ext_resource type="Resource" path="res://data/heroes/daniel.tres" id="daniel"]
+[ext_resource type="Resource" path="res://data/modes/historia.tres" id="historia"]
+[ext_resource type="Resource" path="res://data/modes/aventura.tres" id="aventura"]
+[ext_resource type="Resource" path="res://data/modes/isekai_raiz.tres" id="isekai_raiz"]
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="hd"]
+[ext_resource type="Script" path="res://core/modes/mode_data.gd" id="md"]
+
+[sub_resource type="ShaderMaterial" id="light_material"]
+shader = ExtResource("light")
+
+[node name="HeroSelect" type="CanvasLayer"]
+script = ExtResource("main")
+heroes = Array[ExtResource("hd")]([ExtResource("binga"), ExtResource("dodo"), ExtResource("daniel")])
+modes = Array[ExtResource("md")]([ExtResource("historia"), ExtResource("aventura"), ExtResource("isekai_raiz")])
+
+[node name="Screen" type="Control" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+clip_contents = true
+texture_filter = 1
+theme = ExtResource("theme")
+
+[node name="Stage" type="Control" parent="Screen"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+script = ExtResource("stage")
+tiles = ExtResource("tiles")
+pillar = ExtResource("pillar")
+
+[node name="Wall" type="Control" parent="Screen/Stage"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+show_behind_parent = true
+material = SubResource("light_material")
+
+[node name="Columns" type="Control" parent="Screen"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="Screen"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 480.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.047, 0.039, 0.086, 1)
+
+[node name="TopLine" type="ColorRect" parent="Screen"]
+offset_left = 0.0
+offset_top = 20.0
+offset_right = 480.0
+offset_bottom = 21.0
+mouse_filter = 2
+color = Color(0.753, 0.518, 0.157, 1)
+
+[node name="Title" type="Label" parent="Screen"]
+offset_left = 0.0
+offset_top = 7.0
+offset_right = 480.0
+offset_bottom = 15.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "ESCOLHA SEU PERSONAGEM"
+horizontal_alignment = 1
+
+[node name="Panel" type="Control" parent="Screen"]
+offset_left = 6.0
+offset_top = 160.0
+offset_right = 474.0
+offset_bottom = 264.0
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="Portrait" type="TextureRect" parent="Screen"]
+offset_left = 12.0
+offset_top = 164.0
+offset_right = 108.0
+offset_bottom = 260.0
+mouse_filter = 2
+
+[node name="HeroName" type="Label" parent="Screen"]
+offset_left = 118.0
+offset_top = 172.0
+offset_right = 198.0
+offset_bottom = 180.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+
+[node name="HeroClass" type="Label" parent="Screen"]
+offset_left = 166.0
+offset_top = 172.0
+offset_right = 246.0
+offset_bottom = 180.0
+mouse_filter = 2
+
+[node name="LifeLabel" type="Label" parent="Screen"]
+offset_left = 118.0
+offset_top = 190.0
+offset_right = 166.0
+offset_bottom = 198.0
+mouse_filter = 2
+text = "VIDA"
+
+[node name="LifeBar" type="Control" parent="Screen"]
+offset_left = 172.0
+offset_top = 190.0
+offset_right = 262.0
+offset_bottom = 197.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="MagicLabel" type="Label" parent="Screen"]
+offset_left = 118.0
+offset_top = 203.0
+offset_right = 166.0
+offset_bottom = 211.0
+mouse_filter = 2
+text = "MAGIA"
+
+[node name="MagicBar" type="Control" parent="Screen"]
+offset_left = 172.0
+offset_top = 203.0
+offset_right = 262.0
+offset_bottom = 210.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="DefenseLabel" type="Label" parent="Screen"]
+offset_left = 118.0
+offset_top = 216.0
+offset_right = 166.0
+offset_bottom = 224.0
+mouse_filter = 2
+text = "DEFESA"
+
+[node name="DefenseBar" type="Control" parent="Screen"]
+offset_left = 172.0
+offset_top = 216.0
+offset_right = 262.0
+offset_bottom = 223.0
+mouse_filter = 2
+script = ExtResource("bar")
+
+[node name="Description" type="Label" parent="Screen"]
+offset_left = 118.0
+offset_top = 232.0
+offset_right = 338.0
+offset_bottom = 252.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+
+[node name="SideTitle" type="Label" parent="Screen"]
+offset_left = 286.0
+offset_top = 172.0
+offset_right = 462.0
+offset_bottom = 180.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.922, 0.722, 0.247, 1)
+horizontal_alignment = 1
+
+[node name="SideText" type="Label" parent="Screen"]
+offset_left = 286.0
+offset_top = 186.0
+offset_right = 462.0
+offset_bottom = 194.0
+mouse_filter = 2
+horizontal_alignment = 1
+
+[node name="Options" type="Control" parent="Screen"]
+offset_left = 286.0
+offset_top = 186.0
+offset_right = 462.0
+offset_bottom = 222.0
+mouse_filter = 2
+
+[node name="Hint" type="Label" parent="Screen"]
+offset_left = 286.0
+offset_top = 250.0
+offset_right = 462.0
+offset_bottom = 258.0
+mouse_filter = 2
+text = "[Enter] Escolher"
+horizontal_alignment = 1
