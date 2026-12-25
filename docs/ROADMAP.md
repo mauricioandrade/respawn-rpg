@@ -6,7 +6,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   *Pronto quando:* o sprite aparece nítido, projeta sombra e o teste da fórmula de dano passa.
 - [x] **1. Andar.** Salas 1A e 1D de `LEVEL_DESIGN.md`, com colisão, câmera e o Binga nas 4 direções.
   *Pronto quando:* dá para atravessar as salas sem travar em quina, a 60 quadros por segundo.
-- [ ] **2. Seleção.** Tela do mockup, herói e modo de dificuldade, um save por herói.
+- [x] **2. Seleção.** Tela do mockup, herói e modo de dificuldade, um save por herói.
   *Pronto quando:* cada um dos três entra no mapa sozinho e o save volta certo.
 - [ ] **3. Regras de batalha.** Só `core/` e testes: 2 ações por turno, intenção do inimigo, os três recursos, os modos. Portar `tools/simular_combate.py`.
   *Pronto quando:* a simulação em GDScript fica a até 5 pontos das tabelas de `DIFICULDADE.md`.
