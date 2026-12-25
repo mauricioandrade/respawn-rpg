@@ -2,7 +2,7 @@
 
 Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um herói.
 
-- [ ] **0. Base.** Projeto Godot, pastas, cena de teste com luz, sombra, glow e desfoque, Binga em `Sprite3D`, GUT rodando.
+- [x] **0. Base.** Projeto Godot, pastas, cena de teste com luz, sombra, glow e desfoque, Binga em `Sprite3D`, GUT rodando.
   *Pronto quando:* o sprite aparece nítido, projeta sombra e o teste da fórmula de dano passa.
 - [ ] **1. Andar.** Salas 1A e 1D de `LEVEL_DESIGN.md`, com colisão, câmera e o Binga nas 4 direções.
   *Pronto quando:* dá para atravessar as salas sem travar em quina, a 60 quadros por segundo.
