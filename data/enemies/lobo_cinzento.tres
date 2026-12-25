@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/lobo_cinzento.png" id="3"]
+
+[sub_resource type="Resource" id="mordida"]
+script = ExtResource("2")
+id = &"mordida"
+display_name = "Mordida"
+power = 15.0
+is_heavy = false
+
+[sub_resource type="Resource" id="bote"]
+script = ExtResource("2")
+id = &"bote"
+display_name = "Bote"
+power = 26.0
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"lobo_cinzento"
+display_name = "Lobo Cinzento"
+battle_sheet = ExtResource("3")
+life = 74.0
+attack = 24.0
+defense = 14.0
+moves = Array[ExtResource("2")]([SubResource("mordida"), SubResource("bote")])

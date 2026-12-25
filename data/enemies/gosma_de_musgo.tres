@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/gosma_de_musgo.png" id="3"]
+
+[sub_resource type="Resource" id="respingo"]
+script = ExtResource("2")
+id = &"respingo"
+display_name = "Respingo"
+power = 12.0
+is_heavy = false
+
+[sub_resource type="Resource" id="achatar"]
+script = ExtResource("2")
+id = &"achatar"
+display_name = "Achatar"
+power = 23.0
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"gosma_de_musgo"
+display_name = "Gosma de Musgo"
+battle_sheet = ExtResource("3")
+life = 64.0
+attack = 20.0
+defense = 12.0
+moves = Array[ExtResource("2")]([SubResource("respingo"), SubResource("respingo"), SubResource("achatar")])

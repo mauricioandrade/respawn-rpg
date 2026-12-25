@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/javali_de_musgo.png" id="3"]
 
 [sub_resource type="Resource" id="presada"]
 script = ExtResource("2")
@@ -22,6 +23,7 @@ script = ExtResource("1")
 id = &"javali_de_musgo"
 display_name = "Javali de Musgo"
 is_boss = true
+battle_sheet = ExtResource("3")
 life = 240.0
 attack = 30.0
 defense = 18.0

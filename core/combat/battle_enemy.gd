@@ -17,5 +17,12 @@ func intent() -> EnemyMoveData:
 	return data.moves[_move_index]
 
 
+func move_by_id(id: StringName) -> EnemyMoveData:
+	for move: EnemyMoveData in data.moves:
+		if move.id == id:
+			return move
+	return null
+
+
 func advance_intent() -> void:
 	_move_index = (_move_index + 1) % data.moves.size()

@@ -6,5 +6,6 @@
 script = ExtResource("1")
 id = &"reabastecer"
 display_name = "Reabastecer"
+effect_color = Color(0.55, 0.75, 1, 1)
 description = "Recupera magia."
 magic_restored = 24

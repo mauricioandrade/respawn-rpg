@@ -10,6 +10,8 @@ extends Resource
 
 @export_group("Arte")
 @export var walk_sheet: Texture2D
+## Folha de 6 quadros: 2 de guarda, 3 de ataque, 1 de dano.
+@export var battle_sheet: Texture2D
 @export var portrait: Texture2D
 @export var accent: Color
 @export var accent_light: Color

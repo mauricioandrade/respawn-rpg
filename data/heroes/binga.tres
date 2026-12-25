@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/herois/binga.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/retratos/binga.png" id="3"]
 [ext_resource type="Resource" path="res://data/heroes/binga_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/binga_batalha.png" id="5"]
 
 [resource]
 script = ExtResource("1")
@@ -14,6 +15,7 @@ tagline = "Frentista na Terra,
 incendiário no outro mundo."
 difficulty_label = "Média"
 walk_sheet = ExtResource("2")
+battle_sheet = ExtResource("5")
 portrait = ExtResource("3")
 accent = Color(0.4902, 0.4353, 0.8157, 1)
 accent_light = Color(0.6745, 0.6353, 0.9412, 1)

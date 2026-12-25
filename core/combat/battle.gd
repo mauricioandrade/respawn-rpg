@@ -193,7 +193,9 @@ func _summons_attack() -> void:
 		return
 	var power: float = hero.summon.power * (1.0 + hero.summon.full_gauge_bonus * hero.gauge_ratio())
 	for i: int in hero.summon_turns.size():
-		_damage_enemy(_first_alive(), power)
+		var target: int = _first_alive()
+		_emit(BattleEvent.Type.SUMMON_ATTACK, BattleEvent.HERO, target, i)
+		_damage_enemy(target, power)
 		if outcome != Outcome.ONGOING:
 			return
 	# O tempo passa antes do golpe dos inimigos: quem acabou de sair não absorve dano.

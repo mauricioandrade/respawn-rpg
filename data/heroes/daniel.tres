@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="2"]
 [ext_resource type="Texture2D" path="res://assets/retratos/daniel.png" id="3"]
 [ext_resource type="Resource" path="res://data/heroes/daniel_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel_batalha.png" id="5"]
 
 [resource]
 script = ExtResource("1")
@@ -14,6 +15,7 @@ tagline = "Gamer na Terra,
 assombrado no outro mundo."
 difficulty_label = "Difícil"
 walk_sheet = ExtResource("2")
+battle_sheet = ExtResource("5")
 portrait = ExtResource("3")
 accent = Color(0.3098, 0.8784, 0.7529, 1)
 accent_light = Color(0.6471, 1, 0.8863, 1)

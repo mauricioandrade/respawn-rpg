@@ -15,6 +15,7 @@ enum Type {
 	STATUS_REMOVED, ## key: estado
 	DEFENDED,
 	SUMMONED, ## amount: quantos em campo
+	SUMMON_ATTACK, ## amount: qual deles, a partir de 0
 	SUMMON_ENDED, ## amount: quantos em campo
 	DEATH,
 	FINISHED, ## amount: Battle.Outcome

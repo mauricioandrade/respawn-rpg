@@ -5,6 +5,8 @@ extends Resource
 @export var id: StringName
 @export var display_name: String
 @export var is_boss: bool
+## Folha de 6 quadros: 2 de guarda, 3 de ataque, 1 de dano.
+@export var battle_sheet: Texture2D
 @export var life: float
 @export var attack: float
 @export var defense: float

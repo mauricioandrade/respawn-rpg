@@ -6,6 +6,7 @@
 script = ExtResource("1")
 id = &"faisca"
 display_name = "Faísca"
+effect_color = Color(1, 0.6, 0.2, 1)
 description = "Dobro de dano em alvo Encharcado."
 magic_cost = 8
 power = 32.0

@@ -3,6 +3,7 @@ extends Resource
 ## Criatura invocada: ataca sozinha no fim do turno e absorve parte do dano.
 
 @export var display_name: String
+@export var sprite: Texture2D
 @export var power: float
 @export var turns: int
 @export var limit: int

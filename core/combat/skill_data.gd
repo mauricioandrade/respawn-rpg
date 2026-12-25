@@ -5,6 +5,8 @@ extends Resource
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
+## Cor do efeito na tela de batalha.
+@export var effect_color: Color = Color.WHITE
 
 @export_group("Custo")
 @export var magic_cost: int
