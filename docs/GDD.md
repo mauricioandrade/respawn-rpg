@@ -44,22 +44,28 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 
 ### Gustavo Grobau: erra com estilo (fase 6)
 Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e nunca os tira.
-- **Mira Torta:** antes de atirar, o jogo mostra se a próxima flecha vai certa ou torta. A torta ricocheteia: acerta outro inimigo ou volta fraca no mesmo. Nunca é sorteio escondido.
-- **Dívida** (0 a 100): em 100, os agiotas aparecem na luta e cobram em vida.
-- **Flechada:** dano, segue a Mira Torta e abate um pouco da Dívida.
+- **Atributos:** vida 104, magia 30, ataque 31, defesa 18.
+- **Mira Torta:** antes de atirar, o jogo mostra se a próxima flecha vai certa ou torta, e em quem ela vai bater. A torta ricocheteia: acerta outro inimigo (80% da força) ou volta fraca no mesmo (50%). Nunca saem mais de duas tortas seguidas, e nunca é sorteio escondido.
+- **Dívida** (0 a 100): em 100, os agiotas aparecem na luta, cobram 30% da vida e zeram a conta. A cobrança nunca mata.
+- **Flechada:** dano, segue a Mira Torta. Dívida -12.
 - **Pega Emprestado:** a próxima flecha sai certeira e muito forte. Dívida +35.
 - **Agora Vai, Uai:** gasta a ação mirando, e as próximas 2 flechas vão certas.
-- Mais tarde: **Trem Desgovernado** (chuva de flechas tortas em todos), **Passa o Pix** (joga a Dívida no inimigo e os agiotas cobram dele).
-- A definir: atributos, o que ele faz no mapa e a rota exclusiva.
+- **Trem Desgovernado** (magia, aprende na rota dele): chuva de flechas tortas que acerta todos.
+- **Fusão, Calote Geral** (Pega Emprestado + Trem Desgovernado): chuva de flechas certeiras em todos, com muita força. Dívida +50.
+- **No mapa:** atira na corda presa no alto e baixa a ponte. **Rota:** o esconderijo de um antigo devedor.
+- Mais tarde: **Passa o Pix** (joga a Dívida no inimigo e os agiotas cobram dele).
 
 ### Serginho: tudo no lugar certo (fase 6)
-Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir caixa e carrega etiquetas de preço no cinturão. A classe e a origem estão definidas; daqui para baixo é **[sugestão]**.
+Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir caixa e carrega etiquetas de preço no cinturão. 
+- **Atributos:** vida 106, magia 40, ataque 27, defesa 17.
 - **Estoque** (0 a 6 latas): o recurso dele. Vai empilhando durante a luta.
 - **Estiletada:** dois cortes rápidos, +1 lata em cada um.
-- **Etiqueta:** marca o alvo com um preço. O próximo golpe nele dói mais, e a marca sai.
-- **Pega no Fundo:** some atrás da pilha neste turno e escapa de parte do dano, +2 latas.
-- Mais tarde: **Pilha de Refri** (derruba todas as latas em cima de todo mundo, mais forte quanto mais cheia), **Leve 3 Pague 2** (três cortes pelo custo de dois), **Vencido** (tira a validade do golpe anunciado).
-- A definir: atributos, o que ele faz no mapa e a rota exclusiva.
+- **Etiqueta** (magia): dano leve e marca o alvo com um preço. O próximo golpe nele dói o dobro, e a marca sai.
+- **Pega no Fundo:** some atrás da pilha neste turno e escapa de 35% do dano, mais 5% por lata guardada. +2 latas.
+- **Pilha de Refri** (aprende na rota dele): derruba todas as latas em cima de todo mundo, mais forte quanto mais cheia.
+- **Fusão, Queima de Estoque** (Etiqueta + Pilha de Refri): derruba as latas em todos e deixa todos marcados. No menu aparece como "Queima Estoque", por causa do espaço.
+- **No mapa:** arruma as caixas jogadas, que viram uma escada até a janela alta. **Rota:** o depósito abandonado atrás do posto.
+- Mais tarde: **Leve 3 Pague 2** (três cortes pelo custo de dois), **Vencido** (tira a validade do golpe anunciado).
 
 ### Rael: amor e serra circular (fase 6)
 Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**. Isso está definido; daqui para baixo é **[sugestão]**.
@@ -109,8 +115,8 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Trinca** (três da mesma cor seguidas): o efeito da cor sai dobrado. **Sequência** (uma de cada, em qualquer ordem): a terceira carta acerta todos.
 - Mais tarde: **Carta na Manga** (guarda uma carta para quando quiser), **Mais Uma Repetição** (joga de novo a última carta), **Chuva de Cartas** (joga a mão toda de uma vez).
 
-### A definir para os cinco novos
-Atributos, habilidade no mapa e rota exclusiva do Serginho, do Rael, do Mauricio, do Anderson e do Pedro.
+### A definir para os quatro novos
+Atributos, habilidade no mapa e rota exclusiva do Rael, do Mauricio, do Anderson e do Pedro.
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.

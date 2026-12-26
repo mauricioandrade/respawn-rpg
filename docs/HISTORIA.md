@@ -11,9 +11,9 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 
 **Binga, posto de gasolina.** Fim de turno no posto. Um cliente que só sabe dizer "completa" faz a bomba encher para sempre. Desligar não adianta. Um clarão, e o último som é o bipe da bomba.
 
-**Gustavo, fugindo da cobrança.** Deve dinheiro para uns agiotas e passa o prólogo se escondendo deles. Tenta uma pedrada para distraí-los, erra feio, entrega o esconderijo e eles o pegam. Tudo em tom de comédia, sem mostrar violência: a tela escurece com a mão no ombro dele e "Boa noite, seu Gustavo."
+**Gustavo, fugindo da cobrança.** Deve dinheiro para uns agiotas e passa o prólogo se escondendo deles. Tenta uma pedrada para distraí-los, erra feio (a pedra bate em tudo e cai em cima do esconderijo), entrega o esconderijo e eles o pegam. Tudo em tom de comédia, sem mostrar violência: a tela escurece com a mão no ombro dele e "Boa noite, seu Gustavo."
 
-**Serginho, estoque do mercado.** Repositor, no fim do expediente. Uma pilha de refrigerantes cai em cima dele no estoque. **[sugestão]** Ele vê uma latinha torta lá embaixo, não resiste e puxa para arrumar. A tela escurece com o barulho de lata rolando.
+**Serginho, estoque do mercado.** Repositor, no fim do expediente. Uma pilha de refrigerantes cai em cima dele no estoque. Ele vê uma latinha torta lá embaixo, não resiste e puxa para arrumar. A tela escurece com o barulho de lata rolando.
 
 **Rael, serraria.** Opera máquina de cortar madeira e vive apaixonado, sempre pela pessoa errada. Dessa vez cantou uma mulher casada, e o marido revoltado aparece no trabalho dele com uma arma. Tudo em tom de comédia: a tela corta antes, só se ouve o tiro e a serra parando. **[sugestão]** O Deus lê a ficha: "Causa da morte: bom dia, princesa."
 
@@ -100,6 +100,7 @@ Faltam: Rito Jogos, Tonho Strala, Bolsolauro, Hepson e o general do Binga.
 - **Dodo:** paternal, explica demais, corrige o português dos monstros.
 - **Daniel:** reclama de tudo e é quem mais se importa.
 - **Gustavo:** sotaque entre mineiro e goiano ("uai", "moço", "trem", "cê tá doido"). Nunca admite que errou: "Uai, moço, esse trem tava torto!", "Cê tá doido, sô, foi o vento."
+- **Serginho:** caprichoso, não aguenta ver nada fora do lugar. Fala como quem ainda está no turno: etiqueta, corredor, estoque.
 - **Rael [sugestão]:** romântico sem freio, se apaixona no meio da luta e leva fora até de monstro.
 - **Mauricio [sugestão]:** seco e formal, fala como quem lê sentença. Não tira os óculos nem de noite.
 - **Anderson [sugestão]:** tranquilo e curioso, trata tudo como defeito de impressora: "já tentou desligar e ligar?"

@@ -58,11 +58,11 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 1A Início | 24 x 12 | Uma versão por herói, sem inimigo, todas saem na 1B. Binga: margem do lago. Dodo: pátio de uma escola em ruínas. Daniel: cemitério |
+| 1A Início | 24 x 12 | Uma versão por herói, sem inimigo, todas saem na 1B. Binga: margem do lago. Dodo: pátio de uma escola em ruínas. Daniel: cemitério. Gustavo: celeiro sem telhado. Serginho: feira abandonada |
 | 1B Trilha | 32 x 12 | Uma gosma, primeira batalha guiada |
-| 1C Clareira | 28 x 16 | Lobo e corvo, baú com moedas atrás de uma volta opcional |
-| 1D Posto antigo | 32 x 14 | A bomba de gasolina, corvo com gosma, encruzilhada das três rotas |
-| 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida. Binga: cisterna, duas gosmas, Poça. Dodo: sala de aula sem teto, duas gosmas, Silêncio na Sala. Daniel: jardim da cripta, dois corvos, um fantasma com atraso que ensina Lag |
+| 1C Clareira | 28 x 16 | Lobo e corvo, baú com moedas atrás de uma volta opcional, ponte levantada que só o Gustavo baixa |
+| 1D Posto antigo | 32 x 14 | A bomba de gasolina, corvo com gosma, encruzilhada de quatro rotas: a do Serginho é a janela alta atrás da bomba |
+| 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida. Binga: cisterna, duas gosmas, Poça. Dodo: sala de aula sem teto, duas gosmas, Silêncio na Sala. Daniel: jardim da cripta, dois corvos, um fantasma com atraso que ensina Lag. Gustavo: esconderijo, dois corvos, Trem Desgovernado. Serginho: depósito, duas gosmas, Pilha de Refri |
 | 1F Acampamento | 16 x 12 | Fogueira que cura e salva, Cogu vendendo poção. Quem perde volta para cá |
 | 1G Ruínas | 36 x 16 | Duas batalhas, uma com o Lobo Alfa |
 | 1H Arena | 24 x 14 | Javali de Musgo |
@@ -71,4 +71,4 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco
 - [ ] Nada em primeiro plano cobre o herói
 - [ ] Tem um motivo para olhar em volta
-- [ ] Foi jogada com os três heróis
+- [ ] Foi jogada com todos os heróis prontos

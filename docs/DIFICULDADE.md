@@ -19,6 +19,8 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Dodo | 110 | 20 | 24 | 24 |
 | Binga | 96 | 60 | 36 | 14 |
 | Daniel | 109 | 52 | 27 | 17 |
+| Gustavo | 104 | 30 | 31 | 18 |
+| Serginho | 106 | 40 | 27 | 17 |
 | Javali de Musgo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
 
 **Musgo seco:** quando o Binga encharca o Javali e queima, a defesa cai de 18 para 13 naquele turno e no seguinte. **Golpe a mais (Isekai Raiz):** Coice, poder 4, junto de cada golpe.
@@ -31,6 +33,8 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Dodo | 100% | 87% | 49% |
 | Binga | 100% | 89% | 53% |
 | Daniel | 100% | 80% | 32% |
+| Gustavo | 97% | 86% | 61% |
+| Serginho | 100% | 89% | 47% |
 
 As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
 
@@ -46,6 +50,8 @@ As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só co
 | Binga sem Faísca | 77% | 28% |
 | Binga sem Jato | 79% | 25% |
 | Daniel com as quatro | 84% | 45% |
+| Gustavo com as quatro | 82% | 51% |
+| Serginho com as quatro | 93% | 66% |
 
 Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não entra na conta. Para fechar a faixa, a Poça passou a custar 8 (era 10) e a ter poder 14 (era 8).
 
@@ -57,6 +63,8 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 | Dodo | -19% de vida | -19% | 88% |
 | Binga | -21% | -23% | 88% |
 | Daniel | -21% | -20% | 77% |
+| Gustavo | -24% | -16% | 88% |
+| Serginho | -19% | -22% | 90% |
 
 Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
 
