@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "A regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "E se eu morrer de novo?",
+&"dodo": "E se eu não passar de primeira?",
+&"daniel": "E se eu perder? Hipoteticamente. Não vou perder."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Eu te devolvo e preencho três formulários. Então capricha."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Tem hora extra?",
+&"dodo": "O senhor mandou mais alguém para lá hoje?",
+&"daniel": "Vou jogar com quem? Tem time?"
+})
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Tem. Chama eternidade. Próximo!",
+&"dodo": "Hoje? Uma pilha. Está tudo na mesma pasta... eu acho. Próximo!",
+&"daniel": "Sozinho. Assim ninguém leva a culpa por você. Próximo!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

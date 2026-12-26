@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="pixel_panel_gd"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="pixel_theme_tres"]
+[ext_resource type="Script" path="res://scenes/prologue/fuel_meter.gd" id="fuel_meter_gd"]
+
+[node name="FuelMeter" type="CanvasLayer"]
+visible = false
+script = ExtResource("fuel_meter_gd")
+
+[node name="Panel" type="Control" parent="."]
+texture_filter = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 170.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme = ExtResource("pixel_theme_tres")
+script = ExtResource("pixel_panel_gd")
+
+[node name="LitersTitle" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 152.0
+offset_bottom = 19.0
+text = "LITROS"
+
+[node name="Liters" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 152.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "0,00"
+horizontal_alignment = 2
+
+[node name="TotalTitle" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 152.0
+offset_bottom = 33.0
+text = "R$"
+
+[node name="Total" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 152.0
+offset_bottom = 33.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "0,00"
+horizontal_alignment = 2

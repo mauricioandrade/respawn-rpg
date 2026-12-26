@@ -22,6 +22,7 @@ const ERASE: String = "Sim"
 
 ## Trocável nos testes, para conferir a escolha sem mudar de cena.
 var enter_world: Callable = _enter_world
+var start_campaign: Callable = _start_campaign
 
 var _step: Step = Step.HERO
 var _hero_index: int = 0
@@ -213,14 +214,18 @@ func _confirm() -> void:
 			_go_to(Step.MODE if _save.status == SaveResult.Status.MISSING else Step.CAMPAIGN)
 		Step.CAMPAIGN:
 			if _options[_option_index] == CONTINUE:
-				_leave(hero, _mode_by_id(_save.data.mode_id), _save.data.room_id, _save.data.spawn, _save.data.progress)
+				_is_leaving = true
+				enter_world.call(
+					hero, _mode_by_id(_save.data.mode_id), _save.data.room_id, _save.data.spawn, _save.data.progress
+				)
 			else:
 				_go_to(Step.ERASE)
 		Step.ERASE:
 			_go_to(Step.MODE if _options[_option_index] == ERASE else Step.CAMPAIGN)
 		Step.MODE:
 			# O save antigo só é trocado quando a campanha nova chega à primeira sala.
-			_leave(hero, modes[_option_index], GameState.FIRST_ROOM, GameState.FIRST_SPAWN)
+			_is_leaving = true
+			start_campaign.call(hero, modes[_option_index])
 
 
 func _back() -> void:
@@ -247,15 +252,13 @@ func _mode_by_id(id: StringName) -> ModeData:
 	return null
 
 
-func _leave(
-	hero: HeroData, mode: ModeData, room_id: StringName, spawn: StringName, progress: ProgressSnapshot = null
-) -> void:
-	_is_leaving = true
-	enter_world.call(hero, mode, room_id, spawn, progress)
-
-
 func _enter_world(
 	hero: HeroData, mode: ModeData, room_id: StringName, spawn: StringName, progress: ProgressSnapshot
 ) -> void:
 	GameState.begin(hero, mode, progress)
 	SceneRouter.go_to_room(GameState.room_path(room_id), spawn, Facing.Direction.DOWN)
+
+
+func _start_campaign(hero: HeroData, mode: ModeData) -> void:
+	GameState.begin(hero, mode)
+	SceneRouter.go_to_scene(hero.prologue if hero.prologue != "" else GameState.GOD_HALL)

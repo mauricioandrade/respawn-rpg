@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/prologue/prologue_scene.gd" id="prologue_scene_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/hero.tscn" id="hero_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_camera.gd" id="room_camera_gd"]
+[ext_resource type="PackedScene" path="res://scenes/ui/examine_ui.tscn" id="examine_ui_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_ui.tscn" id="dialogue_ui_tscn"]
+
+[sub_resource type="CameraAttributesPractical" id="lens"]
+resource_local_to_scene = true
+dof_blur_far_enabled = true
+dof_blur_far_distance = 27.0
+dof_blur_far_transition = 40.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 21.0
+dof_blur_near_transition = 4.0
+dof_blur_amount = 0.08
+
+[node name="PrologueScene" type="Node3D" node_paths=PackedStringArray("hero", "camera")]
+script = ExtResource("prologue_scene_gd")
+hero = NodePath("Hero")
+camera = NodePath("RoomCamera")
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="ExaminePoints" type="Node3D" parent="."]
+
+[node name="Bounds" type="StaticBody3D" parent="."]
+
+[node name="Hero" parent="." instance=ExtResource("hero_tscn")]
+wears_earth_clothes = true
+
+[node name="RoomCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
+transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.9, 25)
+attributes = SubResource("lens")
+current = true
+fov = 26.0
+far = 200.0
+script = ExtResource("room_camera_gd")
+target = NodePath("../Hero")
+
+[node name="ExamineUI" parent="." instance=ExtResource("examine_ui_tscn")]
+
+[node name="DialogueUI" parent="." instance=ExtResource("dialogue_ui_tscn")]
+
+[node name="Flash" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="White" type="ColorRect" parent="Flash"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0)

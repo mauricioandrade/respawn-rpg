@@ -3,6 +3,7 @@ extends Node
 
 const SAVE_DIRECTORY: String = "user://saves"
 const ROOM_PATH: String = "res://scenes/world/%s.tscn"
+const GOD_HALL: String = "res://scenes/prologue/god_hall.tscn"
 const FIRST_ROOM: StringName = &"room_1a"
 const FIRST_SPAWN: StringName = &"Start"
 const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")

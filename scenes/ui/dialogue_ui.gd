@@ -5,6 +5,8 @@ extends PixelCanvas
 signal _finished
 
 var is_playing: bool = false
+## No prólogo o retrato do herói também é o da Terra.
+var in_earth_clothes: bool = false
 
 var _lines: Array[DialogueLine] = []
 
@@ -41,4 +43,4 @@ func _show_next() -> void:
 	if line.speaker != null:
 		_box.show_line(line.speaker.display_name, line.speaker.portrait, line.text_for(hero.id))
 	else:
-		_box.show_line(hero.display_name, hero.portrait, line.text_for(hero.id))
+		_box.show_line(hero.display_name, hero.portrait_for(in_earth_clothes), line.text_for(hero.id))

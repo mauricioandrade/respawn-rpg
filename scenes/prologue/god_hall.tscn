@@ -1,0 +1,536 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/marmore.png" id="marmore_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Shader" path="res://scenes/prologue/hall_sky.gdshader" id="hall_sky_gdshader"]
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/god_hall.gd" id="god_hall_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/salao_1_chegada.tres" id="salao_1_chegada_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/salao_2_classe.tres" id="salao_2_classe_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/salao_3_regra.tres" id="salao_3_regra_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
+[ext_resource type="Texture2D" path="res://assets/npcs/deus.png" id="deus_png"]
+[ext_resource type="Texture2D" path="res://assets/npcs/papeis.png" id="papeis_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_texture = ExtResource("marmore_png")
+roughness = 0.3
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="marble"]
+albedo_color = Color(0.8, 0.78, 0.9, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.92, 0.68, 0.22, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="rug"]
+albedo_color = Color(0.55, 0.12, 0.2, 1)
+roughness = 0.95
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("hall_sky_gdshader")
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.78, 0.72, 0.95, 1)
+ambient_light_energy = 0.4
+reflected_light_source = 1
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+glow_hdr_threshold = 1.05
+fog_enabled = true
+fog_mode = 1
+fog_depth_begin = 29.5
+fog_depth_end = 58.0
+fog_depth_curve = 0.7
+fog_light_color = Color(0.36, 0.27, 0.56, 1)
+fog_sun_scatter = 0.0
+fog_density = 0.9
+fog_sky_affect = 0.0
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(60, 50)
+
+[sub_resource type="CylinderMesh" id="column_mesh"]
+material = SubResource("marble")
+top_radius = 0.55
+bottom_radius = 0.65
+height = 11.0
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderShape3D" id="column_shape"]
+height = 4.0
+radius = 0.75
+
+[sub_resource type="BoxShape3D" id="papers_shape"]
+size = Vector3(2.6, 3, 1.6)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(24, 4, 2)
+
+[node name="GodHall" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("god_hall_gd")
+arrival = ExtResource("salao_1_chegada_tres")
+verdict = ExtResource("salao_2_classe_tres")
+rule = ExtResource("salao_3_regra_tres")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9063, 0.2113, -0.3660, 0, 0.8660, 0.5, 0.4226, 0.4532, -0.7849, 0, 10, -20)
+light_color = Color(1, 0.84, 0.58, 1)
+light_energy = 1.5
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(1, 0.92, 0.95, 1)
+light_energy = 0.5
+sky_mode = 1
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -14)
+mesh = SubResource("ground_mesh")
+
+[node name="Rug" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 1)
+use_collision = false
+size = Vector3(3.2, 0.04, 13)
+material = SubResource("rug")
+
+[node name="RugEdge1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 0.025, 1)
+use_collision = false
+size = Vector3(0.2, 0.05, 13)
+material = SubResource("gold")
+
+[node name="RugEdge2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0.025, 1)
+use_collision = false
+size = Vector3(0.2, 0.05, 13)
+material = SubResource("gold")
+
+[node name="Counter" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -2.6)
+use_collision = true
+size = Vector3(7, 1.3, 1.2)
+material = ExtResource("wood_tres")
+
+[node name="CounterTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -2.6)
+use_collision = false
+size = Vector3(7.4, 0.2, 1.5)
+material = SubResource("gold")
+
+[node name="God" parent="Props" instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, -4.2)
+sheet = ExtResource("deus_png")
+frame_count = 4
+sequence = Array[int]([0, 1, 0, 1, 0, 1, 2, 2, 3, 2, 3])
+seconds_per_frame = 0.32
+
+[node name="Step" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -5)
+use_collision = true
+size = Vector3(8, 1.3, 3)
+material = SubResource("marble")
+
+[node name="Column1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 5.5, -5.5)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column1/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 5.5, -13)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column2/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 5.5, -21)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column3/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 5.5, -5.5)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column4/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column5" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 5.5, -13)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column5/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column6" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 5.5, -21)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column6/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column7" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5.5, -5.5)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column7/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column8" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5.5, -13)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column8/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column9" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 5.5, -21)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column9"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column9/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column10" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5.5, -5.5)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column10"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column10/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column11" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5.5, -13)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column11"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column11/Body"]
+shape = SubResource("column_shape")
+
+[node name="Column12" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13, 5.5, -21)
+mesh = SubResource("column_mesh")
+
+[node name="Base" type="CSGBox3D" parent="Props/Column12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.2, 0)
+use_collision = true
+size = Vector3(1.8, 0.6, 1.8)
+material = SubResource("gold")
+
+[node name="Body" type="StaticBody3D" parent="Props/Column12"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -3.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Column12/Body"]
+shape = SubResource("column_shape")
+
+[node name="Papers1" type="Sprite3D" parent="Props"]
+transform = Transform3D(0.62, 0, 0, 0, 0.62, 0, 0, 0, 0.62, -2.7, 1.5, -2.5)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers2" type="Sprite3D" parent="Props"]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 2.9, 1.5, -2.5)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -4.6, 0, -3.4)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers4" type="Sprite3D" parent="Props"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 4.9, 0, -3.2)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers5" type="Sprite3D" parent="Props"]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 5.9, 0, -4.4)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers6" type="Sprite3D" parent="Props"]
+transform = Transform3D(2.2, 0, 0, 0, 2.2, 0, 0, 0, 2.2, -5.6, 0, -4.8)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers7" type="Sprite3D" parent="Props"]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, -3.6, 0, -8)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers8" type="Sprite3D" parent="Props"]
+transform = Transform3D(3.6, 0, 0, 0, 3.6, 0, 0, 0, 3.6, 3.4, 0, -9)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers9" type="Sprite3D" parent="Props"]
+transform = Transform3D(4.4, 0, 0, 0, 4.4, 0, 0, 0, 4.4, -9.6, 0, -11)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers10" type="Sprite3D" parent="Props"]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 9.8, 0, -12)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers11" type="Sprite3D" parent="Props"]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, -1, 0, -15)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers12" type="Sprite3D" parent="Props"]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 5.6, 0, -18)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers13" type="Sprite3D" parent="Props"]
+transform = Transform3D(6.4, 0, 0, 0, 6.4, 0, 0, 0, 6.4, -6.4, 0, -19)
+offset = Vector2(0, 24)
+flip_h = false
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="Papers14" type="Sprite3D" parent="Props"]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0.8, 0, -25)
+offset = Vector2(0, 24)
+flip_h = true
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("papeis_png")
+
+[node name="PapersLeft" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 1.5, -3.8)
+shape = SubResource("papers_shape")
+
+[node name="PapersRight" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.5, -3.8)
+shape = SubResource("papers_shape")
+
+[node name="Beam" type="OmniLight3D" parent="."]
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="DeskLamp" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.6, -1.6)
+light_color = Color(1, 0.86, 0.6, 1)
+light_energy = 1.4
+omni_range = 7.0
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -7.6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 5.6)
+shape = SubResource("front_shape")
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4)
+
+[node name="RoomCamera" parent="."]
+limit_x = 1.5
+
+[node name="God" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+script = ExtResource("examine_point_gd")
+action = "Falar"
+radius = 2.6

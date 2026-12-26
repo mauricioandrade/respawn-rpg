@@ -6,6 +6,7 @@ const COLUMNS: int = 4
 const MIN_STEP: float = 0.004
 
 @export var walk: WalkConfig
+@export var wears_earth_clothes: bool = false
 
 var facing: Facing.Direction = Facing.Direction.DOWN:
 	set(value):
@@ -19,8 +20,7 @@ var _walk_time: float = 0.0
 
 
 func _ready() -> void:
-	if GameState.hero != null:
-		_sprite.texture = GameState.hero.walk_sheet
+	dress(wears_earth_clothes)
 	_show_frame()
 
 
@@ -35,6 +35,11 @@ func _physics_process(delta: float) -> void:
 	else:
 		_walk_time = 0.0
 	facing = Facing.from_movement(movement, facing)
+
+
+func dress(in_earth_clothes: bool) -> void:
+	wears_earth_clothes = in_earth_clothes
+	_sprite.texture = GameState.hero_or_default().sheet_for(in_earth_clothes)
 
 
 func stop() -> void:

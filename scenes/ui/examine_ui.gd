@@ -12,6 +12,7 @@ var _points: Array[ExaminePoint] = []
 var _near: ExaminePoint
 
 @onready var _prompt: Control = $Prompt
+@onready var _prompt_label: Label = $Prompt/Label
 @onready var _box: DialogueBox = $Box
 
 
@@ -28,6 +29,7 @@ func _process(_delta: float) -> void:
 	_near = null if _hero.is_busy() else ExaminePoint.nearest(_points, _hero.global_position)
 	_prompt.visible = _near != null
 	if _near != null:
+		_prompt_label.text = "[E] %s" % _near.action
 		var head: Vector3 = _hero.get_global_transform_interpolated().origin + Vector3.UP * HEAD_HEIGHT
 		var place: Vector2 = (_camera.unproject_position(head) - offset) / scale
 		_prompt.position = (place - Vector2(_prompt.size.x / 2.0, _prompt.size.y)).round()
@@ -46,11 +48,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _open(point: ExaminePoint) -> void:
+	if point.data == null:
+		_prompt.hide()
+		_hero.stop_and_face(point.global_position)
+		_hero.resume()
+		point.used.emit()
+		return
 	var hero_data: HeroData = GameState.hero_or_default()
 	is_talking = true
 	_hero.stop_and_face(point.global_position)
 	_prompt.hide()
-	_box.show_line(hero_data.display_name, hero_data.portrait, point.data.line_for(hero_data.id))
+	_box.show_line(hero_data.display_name, hero_data.portrait_for(_hero.wears_earth_clothes), point.data.line_for(hero_data.id))
 
 
 func _close() -> void:

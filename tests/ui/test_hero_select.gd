@@ -24,6 +24,7 @@ func before_each() -> void:
 	) -> void:
 		_progress = progress
 		_chosen = [hero.id, mode.id, room, spawn]
+	_screen.start_campaign = func(hero: HeroData, mode: ModeData) -> void: _chosen = [hero.id, mode.id]
 	add_child_autofree(_screen)
 
 
@@ -52,14 +53,14 @@ func _title() -> String:
 	return (_screen.get_node("Screen/SideTitle") as Label).text
 
 
-func test_new_campaign_uses_default_mode_and_first_room() -> void:
+func test_new_campaign_uses_default_mode() -> void:
 	_press([&"ui_accept", &"ui_accept"])
-	assert_eq(_chosen, [&"binga", &"aventura", &"room_1a", &"Start"])
+	assert_eq(_chosen, [&"binga", &"aventura"])
 
 
 func test_arrows_wrap_around_heroes_and_modes() -> void:
 	_press([&"move_left", &"ui_accept", &"move_down", &"ui_accept"])
-	assert_eq(_chosen, [&"daniel", &"isekai_raiz", &"room_1a", &"Start"])
+	assert_eq(_chosen, [&"daniel", &"isekai_raiz"])
 
 
 func test_continue_goes_back_to_saved_room() -> void:
@@ -85,7 +86,7 @@ func test_new_campaign_over_a_save_asks_first() -> void:
 	assert_eq(_title(), "CAMPANHA")
 	assert_eq(_chosen, [])
 	_press([&"move_down", &"ui_accept", &"move_down", &"ui_accept", &"ui_accept"])
-	assert_eq(_chosen, [&"binga", &"aventura", &"room_1a", &"Start"])
+	assert_eq(_chosen, [&"binga", &"aventura"])
 	assert_eq(GameState.saves.read(&"binga").data.room_id, &"room_1d", "a tela não apaga o save")
 
 

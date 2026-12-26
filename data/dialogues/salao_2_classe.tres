@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga, frentista. Causa da morte: bomba de gasolina que não parou de encher.",
+&"dodo": "Douglas, professor. Causa da morte: queda de cadeira, no meio da aula.",
+&"daniel": "Daniel, jogador. Causa da morte: raiva do próprio time."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "O cliente pediu completa. Completou.",
+&"dodo": "Pode ser Dodo. Eu só queria alcançar o topo da lousa.",
+&"daniel": "Então põe aí que a culpa foi deles."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Prática com inflamáveis, calmo sob pressão... Mago. Carimbado.",
+&"dodo": "Encarou uma sala cheia sozinho todo dia? Guerreiro. Carimbado.",
+&"daniel": "Reclama até com quem não está aqui... Invocador. Carimbado."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Mago? Eu só sei trocar óleo.",
+&"dodo": "Guerreiro? Eu tenho dor nas costas!",
+&"daniel": "Invocador? Isso é classe de suporte!"
+})
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Não troco classe. O guichê de reclamação fechou no século doze."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

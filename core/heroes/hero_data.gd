@@ -8,11 +8,17 @@ extends Resource
 @export_multiline var tagline: String
 @export var difficulty_label: String
 
+## Cena jogável da morte na Terra. Vazio: a campanha começa direto no salão do Deus.
+@export_file("*.tscn") var prologue: String
+
 @export_group("Arte")
 @export var walk_sheet: Texture2D
+## Caminhada com a roupa da Terra, usada nos prólogos.
+@export var earth_sheet: Texture2D
 ## Folha de 6 quadros: 2 de guarda, 3 de ataque, 1 de dano.
 @export var battle_sheet: Texture2D
 @export var portrait: Texture2D
+@export var earth_portrait: Texture2D
 @export var accent: Color
 @export var accent_light: Color
 
@@ -23,3 +29,11 @@ extends Resource
 
 @export_group("Batalha")
 @export var battle: HeroBattleData
+
+
+func sheet_for(in_earth_clothes: bool) -> Texture2D:
+	return earth_sheet if in_earth_clothes else walk_sheet
+
+
+func portrait_for(in_earth_clothes: bool) -> Texture2D:
+	return earth_portrait if in_earth_clothes else portrait

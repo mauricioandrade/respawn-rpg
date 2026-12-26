@@ -28,6 +28,11 @@ func go_to_room(room_path: String, spawn: StringName, facing: Facing.Direction) 
 	_change_scene(room_path, arrive)
 
 
+## Cena que não é sala, como o prólogo. Nada é salvo ao chegar.
+func go_to_scene(path: String) -> void:
+	_change_scene(path, Callable())
+
+
 func go_to_battle(request: BattleRequest) -> void:
 	if _is_changing:
 		return
