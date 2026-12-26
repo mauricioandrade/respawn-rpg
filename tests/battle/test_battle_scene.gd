@@ -110,6 +110,8 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 	var data: HeroData = (load("res://data/heroes/%s.tres" % hero) as HeroData).duplicate()
 	data.battle = data.battle.duplicate()
 	data.battle.skills = data.battle.skills + data.battle.later_skills
+	for fusion: FusionData in data.battle.fusions:
+		data.battle.skills.append(fusion.result)
 	var scene := _open(hero, [_enemy("lobo_cinzento", 9999.0), _enemy("gosma_de_musgo", 9999.0)])
 	scene.battle.hero.data = data.battle
 	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
@@ -118,6 +120,9 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 			await get_tree().process_frame
 		if data.battle.gauge != null:
 			scene.battle.hero.gauge = skill.gauge_cost
+		# Quem acabou de perder a vez recusaria a próxima habilidade que cancela.
+		scene.battle.enemies[0].advance_intent()
+		scene.battle.enemies[0].blocked = SkillData.IntentEffect.NONE
 		menu._choose(BattleAction.use_skill(skill))
 		assert_false(menu.visible, skill.display_name)
 	while not menu.visible:
@@ -154,6 +159,23 @@ func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 				assert_gt((resource as EnemyData).moves.size(), 0, file)
 				for move: EnemyMoveData in (resource as EnemyData).moves:
 					assert_not_null(move.effect, "%s / %s" % [file, move.display_name])
+
+
+func test_every_skill_fits_the_battle_panel(hero: StringName = use_parameters(HEROES)) -> void:
+	var scene := _open(hero, [_enemy("lobo_cinzento")])
+	var data: HeroBattleData = scene.battle.hero.data
+	var interface: BattleUI = scene.get_node("BattleUI")
+	var description: Label = interface.get_node("Screen/Description")
+	var known: Array[SkillData] = data.skills + data.later_skills
+	for fusion: FusionData in data.fusions:
+		known.append(fusion.result)
+	for skill: SkillData in known:
+		description.text = SkillText.describe(skill, data.gauge)
+		assert_lte(description.get_line_count(), 5, skill.display_name)
+		var width: float = description.get_theme_font("font").get_string_size(
+			"> " + skill.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, description.get_theme_font_size("font_size")
+		).x
+		assert_lte(width, interface.menu.size.x, skill.display_name)
 
 
 func test_life_carries_over_to_the_next_battle() -> void:

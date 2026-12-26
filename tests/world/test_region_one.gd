@@ -35,6 +35,10 @@ func _point(room: Room, id: String) -> ExaminePoint:
 	return room.get_node("ExaminePoints/" + id)
 
 
+func _list(room: Room, screen: String) -> RowList:
+	return room.get_node("Props/Campfire/%s/Panel/List" % screen)
+
+
 func _press(node: Node, action: StringName) -> void:
 	var event := InputEventAction.new()
 	event.action = action
@@ -94,8 +98,73 @@ func test_campfire_heals_by_the_mode_and_becomes_the_way_back() -> void:
 	assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN))
 	GameState.progress.life = 1.0
 	_point(room, "Fire").used.emit()
+	assert_true(room.hero.is_busy())
+	_press(_list(room, "CampfireMenu"), &"interact")
 	await _finish_talk(room)
 	assert_almost_eq(GameState.progress.life, GameState.progress.stats.life * 0.7, 0.01)
+
+
+func test_leaving_the_campfire_changes_nothing() -> void:
+	var room := _open("room_1f", "daniel")
+	GameState.progress.life = 1.0
+	_point(room, "Fire").used.emit()
+	_press(_list(room, "CampfireMenu"), &"ui_cancel")
+	await wait_process_frames(2)
+	assert_false(room.hero.is_busy())
+	assert_eq(GameState.progress.life, 1.0)
+
+
+func test_binga_fuses_and_changes_the_build_at_the_campfire() -> void:
+	var room := _open("room_1f", "binga")
+	GameState.record_arrival("res://scenes/world/room_1f.tscn", &"Camp")
+	var progress: HeroProgress = GameState.progress
+	var result: SkillData = GameState.hero.battle.fusions[0].result
+	progress.learn(load("res://data/skills/poca.tres"))
+	_point(room, "Fire").used.emit()
+	var menu: RowList = _list(room, "CampfireMenu")
+	_press(menu, &"move_down")
+	_press(menu, &"interact")
+	var skills: RowList = _list(room, "SkillsUI")
+	assert_true(skills.is_visible_in_tree())
+	assert_false(menu.is_visible_in_tree())
+	for i: int in 4:
+		_press(skills, &"move_down")
+	_press(skills, &"interact")
+	assert_true(result in progress.known_skills(), "criou")
+	var interface: DialogueUI = room.get_node("DialogueUI")
+	Engine.time_scale = FAST
+	await wait_until(func() -> bool: return interface.is_playing, 5.0)
+	while interface.is_playing:
+		_press(interface, &"interact")
+	await wait_process_frames(2)
+	assert_true(skills.is_visible_in_tree(), "volta para a lista")
+	assert_true(room.hero.is_busy())
+	_press(skills, &"interact")
+	assert_false(progress.is_equipped(result), "não cabe")
+	_press(skills, &"move_up")
+	_press(skills, &"interact")
+	_press(skills, &"move_down")
+	_press(skills, &"interact")
+	assert_true(progress.is_equipped(result), "trocou pela que saiu")
+	_press(skills, &"ui_cancel")
+	assert_true(menu.is_visible_in_tree())
+	_press(menu, &"ui_cancel")
+	await wait_process_frames(2)
+	assert_false(room.hero.is_busy())
+	var saved := HeroProgress.new(GameState.hero.battle, GameState.CONFIG)
+	saved.restore(GameState.read_save(&"binga").data.progress)
+	assert_true(result in saved.stats.skills, "ficou no save")
+
+
+func test_missing_ingredient_shows_as_unknown() -> void:
+	var room := _open("room_1f", "binga")
+	_point(room, "Fire").used.emit()
+	_press(_list(room, "CampfireMenu"), &"move_down")
+	_press(_list(room, "CampfireMenu"), &"interact")
+	var texts: Array = _list(room, "SkillsUI").get_children().map(func(label: Label) -> String: return label.text)
+	assert_true("  ??? + Faísca" in texts, str(texts))
+	_press(_list(room, "SkillsUI"), &"ui_cancel")
+	_press(_list(room, "CampfireMenu"), &"ui_cancel")
 
 
 func test_shop_sells_until_the_coins_end() -> void:

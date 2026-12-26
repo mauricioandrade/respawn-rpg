@@ -7,6 +7,7 @@ const MISTAKE_CHANCE: float = 0.25
 const MAX_TURNS: int = 40
 const LOW_LIFE: float = 0.42
 const HIGH_TILT: int = 75
+const SOAKED: StringName = &"encharcado"
 
 var _config: CombatConfig = load("res://data/combat_config.tres")
 var _potion: ItemData = load("res://data/items/pocao.tres")
@@ -84,6 +85,8 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 			action = options[rng.randi_range(0, options.size() - 1)]
 		elif battle.hero.life < battle.hero.max_life * LOW_LIFE and battle.items[_potion] > 0:
 			action = BattleAction.use_item(_potion)
+		elif _expects_heavy_hit(battle) and _blocker(battle) != null:
+			action = BattleAction.use_skill(_blocker(battle), _target(battle))
 		elif _expects_heavy_hit(battle) and not battle.hero.is_defending:
 			action = BattleAction.defend()
 		else:
@@ -102,22 +105,60 @@ func _target(battle: Battle) -> int:
 	return battle.enemies.find_custom(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())
 
 
+## A habilidade, se ele está levando e dá para usar agora no alvo.
+func _usable(battle: Battle, id: StringName) -> SkillData:
+	for skill: SkillData in battle.hero.data.skills:
+		if skill.id == id and battle.is_valid(BattleAction.use_skill(skill, _target(battle))):
+			return skill
+	return null
+
+
+## Algo que impeça o golpe forte já anunciado, em vez de só defender.
+func _blocker(battle: Battle) -> SkillData:
+	if not battle.enemies[_target(battle)].intent().is_heavy:
+		return null
+	for skill: SkillData in battle.hero.data.skills:
+		if skill.intent_effect != SkillData.IntentEffect.NONE and _usable(battle, skill.id) != null:
+			return skill
+	return null
+
+
+# A primeira da lista que der para usar; sem nenhuma, o ataque simples.
+func _first_usable(battle: Battle, ids: Array[StringName]) -> SkillData:
+	for id: StringName in ids:
+		var skill: SkillData = _usable(battle, id)
+		if skill != null:
+			return skill
+	return battle.hero.data.basic_attack
+
+
 func _play_dodo(battle: Battle) -> SkillData:
-	var fail: SkillData = battle.hero.data.skills[0]
-	return fail if battle.hero.can_pay(fail) else battle.hero.data.basic_attack
+	return _first_usable(battle, [&"reprovado", &"expulso_de_sala"])
 
 
 func _play_binga(battle: Battle) -> SkillData:
-	var skills: Array[SkillData] = battle.hero.data.skills
-	if not battle.hero.can_pay(skills[1]):
-		return skills[2]
-	return skills[1] if skills[1].consumed_status in battle.enemies[_target(battle)].statuses else skills[0]
+	var alive: Array[BattleEnemy] = battle.enemies.filter(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())
+	var is_group: bool = alive.size() > 1
+	var is_soaked: bool = SOAKED in battle.enemies[_target(battle)].statuses
+	var bolts: Array[StringName] = [&"faisca", &"curto_circuito"]
+	var water: Array[StringName] = [&"jato", &"poca"]
+	if is_group:
+		bolts.reverse()
+		water.reverse()
+	var skill: SkillData = _first_usable(battle, bolts)
+	if skill == battle.hero.data.basic_attack:
+		return _first_usable(battle, [&"reabastecer"])
+	return skill if is_soaked else _first_usable(battle, water)
 
 
 func _play_daniel(battle: Battle) -> SkillData:
 	var hero: BattleHero = battle.hero
-	var skills: Array[SkillData] = hero.data.skills
-	var wants_spirit: bool = hero.has_room_for(skills[0].summon)
-	if hero.gauge >= HIGH_TILT or (wants_spirit and not hero.can_pay(skills[0])):
-		return skills[1]
-	return skills[0] if wants_spirit else hero.data.basic_attack
+	if hero.gauge >= HIGH_TILT:
+		return _first_usable(battle, [&"respira_fundo", &"invocar", &"espirito_bugado"])
+	# Um bugado basta: o mesmo inimigo não perde a vez duas vezes seguidas.
+	var wanted: Array[StringName] = [&"invocar"]
+	if not hero.summons.any(func(summon: ActiveSummon) -> bool: return summon.data.intent_effect != SkillData.IntentEffect.NONE):
+		wanted.push_front(&"espirito_bugado")
+	if hero.summons.size() < 2:
+		wanted.append(&"respira_fundo")
+	return _first_usable(battle, wanted)

@@ -156,3 +156,61 @@ func test_bag_has_a_limit_even_with_coins_left() -> void:
 		_progress.buy(_potion)
 	assert_eq(_progress.items[_potion], _potion.max_carried)
 	assert_eq(_progress.coins, _potion.price * (10 - _potion.max_carried))
+
+
+func test_new_skill_is_equipped_while_there_is_room() -> void:
+	_progress.learn(load("res://data/skills/poca.tres"))
+	assert_true(_progress.is_build_full())
+	var fusion: FusionData = _binga.fusions[0]
+	assert_true(_progress.can_fuse(fusion))
+	_progress.fuse(fusion)
+	assert_true(fusion.first in _progress.known_skills() and fusion.second in _progress.known_skills())
+	assert_true(fusion.result in _progress.known_skills())
+	assert_false(_progress.is_equipped(fusion.result), "não cabe mais")
+	assert_eq(_progress.open_fusions().size(), 0)
+
+
+func test_fusion_needs_both_skills() -> void:
+	var known: int = _progress.known_skills().size()
+	assert_false(_progress.can_fuse(_binga.fusions[0]))
+	_progress.fuse(_binga.fusions[0])
+	assert_eq(_progress.known_skills().size(), known)
+
+
+func test_build_respects_the_limit_and_never_empties() -> void:
+	_progress.learn(load("res://data/skills/poca.tres"))
+	_progress.fuse(_binga.fusions[0])
+	var result: SkillData = _binga.fusions[0].result
+	_progress.toggle(result)
+	assert_false(_progress.is_equipped(result))
+	_progress.toggle(_binga.skills[0])
+	_progress.toggle(result)
+	assert_true(result in _progress.stats.skills)
+	assert_eq(_progress.stats.skills.size(), _config.equipped_limit)
+	for skill: SkillData in _progress.known_skills():
+		if _progress.is_equipped(skill):
+			_progress.toggle(skill)
+	assert_eq(_progress.stats.skills.size(), 1)
+
+
+func test_build_and_fusion_survive_the_save() -> void:
+	_progress.learn(load("res://data/skills/poca.tres"))
+	_progress.fuse(_binga.fusions[0])
+	_progress.toggle(_binga.skills[0])
+	_progress.toggle(_binga.fusions[0].result)
+	var saved: Variant = JSON.parse_string(JSON.stringify(_progress.snapshot().to_dictionary()))
+	var other := HeroProgress.new(_binga, _config)
+	other.restore(ProgressSnapshot.from_dictionary(saved))
+	assert_eq(other.stats.skills, _progress.stats.skills)
+	assert_eq(other.known_skills(), _progress.known_skills())
+
+
+func test_save_from_before_builds_keeps_every_skill() -> void:
+	_progress.learn(load("res://data/skills/poca.tres"))
+	var saved: Dictionary = JSON.parse_string(JSON.stringify(_progress.snapshot().to_dictionary()))
+	saved.erase("equipped")
+	var other := HeroProgress.new(_binga, _config)
+	other.restore(ProgressSnapshot.from_dictionary(saved))
+	assert_eq(other.stats.skills, _progress.stats.skills)
+	saved["equipped"] = [7]
+	assert_null(ProgressSnapshot.from_dictionary(saved))

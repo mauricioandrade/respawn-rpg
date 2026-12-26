@@ -159,10 +159,10 @@ func test_daniel_spirits_attack_protect_and_leave() -> void:
 	assert_eq(_damages(events, 0), ["5.63"])
 	assert_false(battle.is_valid(BattleAction.use_skill(_skill("invocar"))), "no máximo dois")
 	for turn: int in 2:
-		assert_eq(battle.hero.summon_turns.size(), 2)
+		assert_eq(battle.hero.summons.size(), 2)
 		_use(battle, "respira_fundo")
 		_use(battle, "respira_fundo")
-	assert_eq(battle.hero.summon_turns.size(), 0, "atacam em três turnos e somem")
+	assert_eq(battle.hero.summons.size(), 0, "atacam em três turnos e somem")
 
 
 func test_tilt_strengthens_spirits() -> void:
@@ -305,7 +305,7 @@ func test_puddle_soaks_everyone_still_standing() -> void:
 	assert_eq(events[0].target, BattleEvent.ALL_ENEMIES)
 	assert_eq(_damages(events, BattleEvent.HERO).size(), 2, "o morto não conta")
 	assert_true(SOAKED in battle.enemies[0].statuses and SOAKED in battle.enemies[2].statuses)
-	assert_eq(battle.hero.magic, 50)
+	assert_eq(battle.hero.magic, battle.hero.data.magic - _skill("poca").magic_cost)
 
 
 func test_puddle_can_win_the_battle() -> void:
@@ -356,3 +356,63 @@ func test_boss_hits_once_more_only_in_isekai_raiz() -> void:
 	var common := _battle("dodo", [_enemy(500.0)], "isekai_raiz")
 	common.act(BattleAction.defend())
 	assert_eq(_damages(common.act(BattleAction.defend()), 0).size(), 1, "inimigo comum não ganha golpe")
+
+
+func _fused(battle: Battle) -> Battle:
+	_trained(battle)
+	battle.hero.data.skills.append(battle.hero.data.fusions[0].result)
+	return battle
+
+
+func test_every_hero_has_a_fusion_from_two_of_his_skills() -> void:
+	for id: String in ["dodo", "binga", "daniel"]:
+		var data := _hero(id)
+		assert_gt(data.fusions.size(), 0, id)
+		var skills: Array[SkillData] = data.skills + data.later_skills
+		for fusion: FusionData in data.fusions:
+			assert_true(fusion.first in skills and fusion.second in skills, id)
+			assert_false(fusion.result in skills, id)
+			assert_not_null(fusion.lesson, id)
+
+
+func test_short_circuit_doubles_only_on_the_soaked() -> void:
+	var battle := _fused(_battle("binga", [_enemy(9999.0, 0.001), _enemy(9999.0, 0.001)]))
+	battle.enemies[1].statuses.append(SOAKED)
+	var damages := _damages(_use(battle, "curto_circuito"), BattleEvent.HERO)
+	assert_almost_eq(float(damages[1]), float(damages[0]) * 2.0, 0.02)
+	assert_false(SOAKED in battle.enemies[1].statuses)
+
+
+func test_expulsion_cancels_and_hurts() -> void:
+	var battle := _fused(_battle("dodo", [_enemy(9999.0)]))
+	battle.hero.gauge = 5
+	var events := _use(battle, "expulso_de_sala")
+	assert_eq(_damages(events, BattleEvent.HERO).size(), 1)
+	assert_true(Type.INTENT_BLOCKED in _types(events))
+	assert_eq(_damages(battle.act(BattleAction.defend()), 0).size(), 0, "perdeu a vez")
+
+
+func test_bugged_spirit_delays_but_never_twice_in_a_row() -> void:
+	var battle := _fused(_battle("daniel", [_boar]))
+	battle.hero.gauge = 0
+	_use(battle, "espirito_bugado")
+	var events := battle.act(BattleAction.defend())
+	assert_true(Type.INTENT_BLOCKED in _types(events))
+	assert_eq(_damages(events, 0).size(), 0, "perdeu a vez")
+	assert_eq(battle.enemies[0].intent().id, _boar.moves[0].id, "o golpe ficou para depois")
+	battle.act(BattleAction.defend())
+	assert_eq(_damages(battle.act(BattleAction.defend()), 0).size(), 1, "agora ele bate")
+
+
+func test_different_spirits_share_the_field() -> void:
+	var battle := _fused(_battle("daniel", [_enemy(9999.0)]))
+	_use(battle, "invocar")
+	var damages := _damages(_use(battle, "espirito_bugado"), BattleEvent.HERO)
+	assert_almost_eq(float(damages[0]) / float(damages[1]), 12.0 / 7.0, 0.01)
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("invocar"))), "o limite é dos dois juntos")
+	battle.act(BattleAction.defend())
+	var events := battle.act(BattleAction.defend())
+	var ended: Array = events.filter(func(event: BattleEvent) -> bool: return event.type == Type.SUMMON_ENDED)
+	assert_eq(ended.size(), 1)
+	assert_eq(ended[0].amount, 1.0, "o bugado sai antes")
+	assert_eq(battle.hero.summons.size(), 1)
