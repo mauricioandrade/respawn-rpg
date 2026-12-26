@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/queima_de_estoque.tres" id="fx_queima_de_estoque"]
+[ext_resource type="Resource" path="res://data/effects/etiqueta_rasgada.tres" id="fx_etiqueta_rasgada"]
+
+[resource]
+script = ExtResource("1")
+id = &"queima_de_estoque"
+display_name = "Queima Estoque"
+description = "Latas em todos, e marca cada um."
+scope = 2
+magic_cost = 8
+gauge_cost = 1
+power_per_gauge = 5.0
+empties_gauge = true
+applied_status = &"etiquetado"
+consumed_status = &"etiquetado"
+consumed_multiplier = 2.0
+effect = ExtResource("fx_queima_de_estoque")
+consumed_effect = ExtResource("fx_etiqueta_rasgada")

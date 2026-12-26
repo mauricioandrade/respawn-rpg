@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/corte_curto.png" id="corte_curto"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/corte_volta.png" id="corte_volta"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.3
+sheet = ExtResource("corte_curto")
+frames = 6
+fps = 26.0
+anchor = 0.5
+offset = Vector3(-0.2, 0, 0.6)
+glow = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.36
+sheet = ExtResource("estrela")
+frames = 5
+fps = 22.0
+anchor = 0.45
+offset = Vector3(-0.2, 0, 0.5)
+glow = 1.2
+sparks = 12
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 6.0
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.7
+shake = 0.09
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.68
+sheet = ExtResource("corte_volta")
+frames = 6
+fps = 26.0
+anchor = 0.55
+offset = Vector3(-0.2, 0, 0.6)
+glow = 1.5
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.74
+sheet = ExtResource("estrela")
+frames = 5
+fps = 22.0
+anchor = 0.6
+offset = Vector3(0.2, 0, 0.5)
+glow = 1.2
+sparks = 12
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 6.0
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.7
+shake = 0.09
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.36
+reach = 1.0
+hit_stop = 0.03
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

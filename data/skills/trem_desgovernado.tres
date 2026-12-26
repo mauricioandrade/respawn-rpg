@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/trem_desgovernado.tres" id="fx_trem_desgovernado"]
+
+[resource]
+script = ExtResource("1")
+id = &"trem_desgovernado"
+display_name = "Trem Desgovernado"
+description = "Flechas tortas em todos."
+scope = 2
+magic_cost = 10
+power = 28.0
+effect = ExtResource("fx_trem_desgovernado")

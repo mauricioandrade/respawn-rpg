@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta_solta.png" id="etiqueta_solta"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta.png" id="etiqueta"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 2
+start = 0.3
+sheet = ExtResource("etiqueta_solta")
+frames = 8
+fps = 20.0
+duration = 0.2
+loop_from = 0
+anchor = 0.6
+offset = Vector3(1, 0, 0.4)
+glow = 1.1
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.48
+sheet = ExtResource("etiqueta")
+frames = 6
+fps = 16.0
+anchor = 0.6
+offset = Vector3(0, 0, 0.7)
+is_mirrored = false
+glow = 1.2
+sparks = 12
+spark_color = Color(1, 0.88, 0.45, 1)
+light_color = Color(1, 0.88, 0.45, 1)
+light_energy = 1.8
+shake = 0.1
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.5
+hit_stop = 0.04
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

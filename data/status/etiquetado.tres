@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta_solta.png" id="etiqueta_solta"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("etiqueta_solta")
+frames = 8
+fps = 6.0
+duration = 1.33
+loop_from = 0
+is_mirrored = false
+offset = Vector3(0.1, 2.1, 0.45)
+glow = 1.05
+
+[resource]
+script = ExtResource("status")
+id = &"etiquetado"
+display_name = "Em oferta"
+color = Color(1, 0.88, 0.45, 1)
+tint = Color(1.12, 1.06, 0.86, 1)
+loop = SubResource("step_1")

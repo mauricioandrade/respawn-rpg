@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/ping.png" id="ping"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.36
+sheet = ExtResource("flecha")
+frames = 3
+fps = 18.0
+duration = 0.24
+loop_from = 0
+anchor = 0.5
+offset = Vector3(-7, 0.6, 0.3)
+drift = Vector3(7.4, 3.1, 0)
+glow = 1.2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.6
+sheet = ExtResource("ping")
+frames = 5
+fps = 18.0
+anchor = 0.5
+offset = Vector3(0.4, 3.7, 0.4)
+glow = 1.6
+sparks = 10
+spark_color = Color(0.72, 0.85, 1, 1)
+spark_speed = 5.0
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 1.4
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.36
+hit_time = 0.66
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

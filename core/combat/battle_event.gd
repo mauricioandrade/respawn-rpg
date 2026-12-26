@@ -6,11 +6,14 @@ enum Type {
 	TURN_STARTED, ## amount: número do turno
 	TURN_LOST,
 	INTENT, ## source: inimigo; key: golpe que ele vai usar
-	ACTION, ## source: quem age; key: habilidade, item ou golpe
+	ACTION, ## source: quem age; key: habilidade, item ou golpe; amount: 1 se o tiro sai torto
+	RICOCHET, ## target: quem a flecha torta acerta de verdade
+	AIM_CHANGED, ## amount: BattleHero.Aim da próxima flecha
 	DAMAGE, ## amount: dano com decimais
 	HEAL,
 	MAGIC_CHANGED, ## amount: valor novo
 	GAUGE_CHANGED, ## amount: valor novo
+	LIFE_CHARGED, ## amount: vida cobrada pela barra cheia
 	STATUS_ADDED, ## key: estado
 	STATUS_REMOVED, ## key: estado
 	INTENT_BLOCKED, ## key: golpe que não vai sair neste turno

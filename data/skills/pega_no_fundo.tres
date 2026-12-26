@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/pega_no_fundo.tres" id="fx_pega_no_fundo"]
+
+[resource]
+script = ExtResource("1")
+id = &"pega_no_fundo"
+display_name = "Pega no Fundo"
+description = "Ganha 2 latas e se esconde: cada lata protege mais."
+gauge_gain = 2
+evasion = 0.35
+evasion_per_gauge = 0.05
+effect = ExtResource("fx_pega_no_fundo")

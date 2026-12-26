@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/estiletada.tres" id="fx_estiletada"]
+[ext_resource type="Resource" path="res://data/effects/etiqueta_rasgada.tres" id="fx_etiqueta_rasgada"]
+
+[resource]
+script = ExtResource("1")
+id = &"estiletada"
+display_name = "Estiletada"
+description = "Dois cortes. Ganha 2 latas de Estoque."
+scope = 1
+power = 14.0
+hits = 2
+gauge_gain = 2
+consumed_status = &"etiquetado"
+consumed_multiplier = 2.0
+effect = ExtResource("fx_estiletada")
+consumed_effect = ExtResource("fx_etiqueta_rasgada")

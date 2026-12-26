@@ -13,3 +13,5 @@ extends Resource
 @export var fusions: Array[FusionData] = []
 ## Vazio para quem só usa magia.
 @export var gauge: GaugeData
+## Só para quem atira. Vazio: os golpes acertam sempre.
+@export var aim: AimData

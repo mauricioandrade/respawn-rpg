@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/agora_vai.tres" id="fx_agora_vai"]
+
+[resource]
+script = ExtResource("1")
+id = &"agora_vai"
+display_name = "Agora Vai, Uai"
+description = "Mira com calma: as próximas 2 flechas vão certas."
+steady_shots = 2
+effect = ExtResource("fx_agora_vai")

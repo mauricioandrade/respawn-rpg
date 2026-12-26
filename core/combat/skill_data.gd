@@ -30,6 +30,10 @@ enum IntentEffect {
 @export var power: float
 ## Poder somado conforme a vida que falta ao alvo.
 @export var missing_life_power: float
+## Poder somado por ponto da barra que o golpe gasta.
+@export var power_per_gauge: float
+## Quantas vezes o golpe acerta.
+@export var hits: int = 1
 
 @export_group("Estado")
 @export var applied_status: StringName
@@ -38,7 +42,19 @@ enum IntentEffect {
 @export var consumed_multiplier: float = 1.0
 @export var intent_effect: IntentEffect = IntentEffect.NONE
 
+@export_group("Mira")
+## O golpe sai certo ou torto conforme a mira do herói.
+@export var follows_aim: bool
+## Animação quando sai torto.
+@export var crooked_effect: EffectData
+## Quantas das próximas flechas vão certas.
+@export var steady_shots: int
+@export var next_shot_multiplier: float = 1.0
+
 @export_group("Efeito no herói")
+## Escondido neste turno, ele escapa desta parte do dano, mais um tanto por ponto da barra.
+@export var evasion: float
+@export var evasion_per_gauge: float
 @export var gauge_gain: int
 @export var empties_gauge: bool
 @export var magic_restored: int

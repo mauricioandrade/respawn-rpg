@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Resource" path="res://data/skills/estiletada.tres" id="estiletada"]
+[ext_resource type="Resource" path="res://data/skills/etiqueta.tres" id="etiqueta"]
+[ext_resource type="Resource" path="res://data/skills/pega_no_fundo.tres" id="pega_no_fundo"]
+[ext_resource type="Resource" path="res://data/skills/pilha_de_refri.tres" id="pilha_de_refri"]
+[ext_resource type="Resource" path="res://data/skills/queima_de_estoque.tres" id="queima_de_estoque"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_queima_de_estoque.tres" id="lesson"]
+
+[sub_resource type="Resource" id="gauge"]
+script = ExtResource("3")
+display_name = "Estoque"
+short_name = "LATAS"
+maximum = 6
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("etiqueta")
+second = ExtResource("pilha_de_refri")
+result = ExtResource("queima_de_estoque")
+lesson = ExtResource("lesson")
+
+[resource]
+script = ExtResource("1")
+life = 106.0
+magic = 40
+attack = 27.0
+defense = 17.0
+basic_attack = ExtResource("estiletada")
+skills = Array[ExtResource("2")]([ExtResource("etiqueta"), ExtResource("pega_no_fundo")])
+later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri")])
+gauge = SubResource("gauge")
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])

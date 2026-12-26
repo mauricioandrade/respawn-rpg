@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Script" path="res://core/combat/aim_data.gd" id="aim"]
+[ext_resource type="Resource" path="res://data/skills/flechada.tres" id="flechada"]
+[ext_resource type="Resource" path="res://data/skills/pega_emprestado.tres" id="pega_emprestado"]
+[ext_resource type="Resource" path="res://data/skills/agora_vai.tres" id="agora_vai"]
+[ext_resource type="Resource" path="res://data/skills/trem_desgovernado.tres" id="trem_desgovernado"]
+[ext_resource type="Resource" path="res://data/skills/calote_geral.tres" id="calote_geral"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_calote_geral.tres" id="lesson"]
+[ext_resource type="Resource" path="res://data/effects/cobranca.tres" id="fx_cobranca"]
+[ext_resource type="Resource" path="res://data/effects/ricochete.tres" id="fx_ricochete"]
+
+[sub_resource type="Resource" id="gauge"]
+script = ExtResource("3")
+display_name = "Dívida"
+short_name = "DEVE"
+maximum = 100
+life_charged_when_full = 0.3
+charge_message = "Os agiotas vieram cobrar!"
+charge_effect = ExtResource("fx_cobranca")
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("pega_emprestado")
+second = ExtResource("trem_desgovernado")
+result = ExtResource("calote_geral")
+lesson = ExtResource("lesson")
+
+[sub_resource type="Resource" id="mira"]
+script = ExtResource("aim")
+straight_chance = 0.4
+longest_crooked = 2
+ricochet_multiplier = 0.8
+same_target_multiplier = 0.5
+ricochet_effect = ExtResource("fx_ricochete")
+
+[resource]
+script = ExtResource("1")
+life = 104.0
+magic = 30
+attack = 31.0
+defense = 18.0
+basic_attack = ExtResource("flechada")
+skills = Array[ExtResource("2")]([ExtResource("pega_emprestado"), ExtResource("agora_vai")])
+later_skills = Array[ExtResource("2")]([ExtResource("trem_desgovernado")])
+gauge = SubResource("gauge")
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+aim = SubResource("mira")

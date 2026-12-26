@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/calote_geral.tres" id="fx_calote_geral"]
+
+[resource]
+script = ExtResource("1")
+id = &"calote_geral"
+display_name = "Calote Geral"
+description = "Flechas certas em todos. Dívida +50."
+scope = 2
+magic_cost = 10
+power = 56.0
+gauge_gain = 50
+effect = ExtResource("fx_calote_geral")

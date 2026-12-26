@@ -2,13 +2,26 @@ class_name BattleHero
 extends Combatant
 ## Estado do herói durante a batalha.
 
+## Como sai a próxima flecha.
+enum Aim { CROOKED, STRAIGHT, STRONG }
+
 var data: HeroBattleData
 var magic: int
 var gauge: int = 0
 var is_defending: bool = false
+## Parte do dano de que ele escapa escondido neste turno.
+var evasion: float = 0.0
 var loses_next_turn: bool = false
 ## Espíritos em campo, do mais antigo para o mais novo.
 var summons: Array[ActiveSummon] = []
+
+## Flechas certas garantidas que ainda tem.
+var steady_shots: int = 0
+## Força da próxima flecha.
+var shot_multiplier: float = 1.0
+
+var _next_is_straight: bool = false
+var _crooked_in_a_row: int = 0
 
 
 func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
@@ -41,3 +54,31 @@ func summon_protection() -> float:
 	for summon: ActiveSummon in summons:
 		absorbed += summon.data.absorption
 	return 1.0 - absorbed
+
+
+func aim() -> Aim:
+	if steady_shots <= 0 and not _next_is_straight:
+		return Aim.CROOKED
+	return Aim.STRONG if shot_multiplier > 1.0 else Aim.STRAIGHT
+
+
+## Sorteia a próxima flecha antes de o jogador escolher, para ele ver como ela sai.
+func roll_aim(rng: RandomNumberGenerator) -> void:
+	_next_is_straight = (
+		_crooked_in_a_row >= data.aim.longest_crooked or rng.randf() < data.aim.straight_chance
+	)
+	_crooked_in_a_row = 0 if _next_is_straight else _crooked_in_a_row + 1
+
+
+## Gasta a flecha que estava na mira. As garantidas saem antes da sorteada.
+func spend_shot(rng: RandomNumberGenerator) -> void:
+	shot_multiplier = 1.0
+	if steady_shots > 0:
+		steady_shots -= 1
+	if steady_shots == 0:
+		roll_aim(rng)
+
+
+func steady(skill: SkillData) -> void:
+	steady_shots = maxi(steady_shots, skill.steady_shots)
+	shot_multiplier = maxf(shot_multiplier, skill.next_shot_multiplier)

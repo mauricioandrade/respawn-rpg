@@ -17,6 +17,7 @@ var outcome: Outcome = Outcome.ONGOING
 var _mode: ModeData
 var _config: CombatConfig
 var _calculator: DamageCalculator
+var _rng: RandomNumberGenerator
 var _events: Array[BattleEvent] = []
 
 
@@ -37,11 +38,15 @@ func _init(
 		enemies.append(BattleEnemy.new(enemy_data, mode.enemy_life_multiplier))
 	_mode = mode
 	_config = config
+	_rng = rng
 	_calculator = DamageCalculator.new(config, rng)
 
 
 func start() -> Array[BattleEvent]:
 	assert(turn == 0, "A batalha já começou.")
+	if hero.data.aim != null:
+		hero.roll_aim(_rng)
+		_announce_aim()
 	_announce_intents()
 	_begin_turn()
 	return _take_events()
@@ -104,6 +109,15 @@ func valid_actions() -> Array[BattleAction]:
 	return candidates.filter(is_valid)
 
 
+## Quem a flecha torta acerta: o próximo de pé depois do alvo ou, sozinho, ele mesmo.
+func ricochet_target(target: int) -> int:
+	for step: int in range(1, enemies.size()):
+		var other: int = (target + step) % enemies.size()
+		if enemies[other].is_alive():
+			return other
+	return target
+
+
 func _can_use(skill: SkillData) -> bool:
 	var is_known: bool = skill == hero.data.basic_attack or skill in hero.data.skills
 	return is_known and hero.can_pay(skill) and hero.has_room_for(skill.summon)
@@ -124,6 +138,7 @@ func _is_target_valid(skill: SkillData, index: int) -> bool:
 func _begin_turn() -> void:
 	turn += 1
 	hero.is_defending = false
+	hero.evasion = 0.0
 	_emit(BattleEvent.Type.TURN_STARTED, BattleEvent.HERO, BattleEvent.HERO, turn)
 	if hero.loses_next_turn:
 		hero.loses_next_turn = false
@@ -150,16 +165,48 @@ func _finish_turn() -> void:
 
 func _use_skill(skill: SkillData, target: int) -> void:
 	var targets: Array[int] = _targets_of(skill, target)
-	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), 0.0, skill.id)
+	var is_crooked: bool = skill.follows_aim and hero.aim() == BattleHero.Aim.CROOKED
+	var multiplier: float = hero.shot_multiplier if skill.follows_aim else 1.0
+	var gauge_spent: int = hero.gauge if skill.empties_gauge else skill.gauge_cost
+	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), float(is_crooked), skill.id)
 	_change_magic(skill.magic_restored - skill.magic_cost)
 	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
 	if skill.summon != null:
 		hero.summons.append(ActiveSummon.new(skill.summon))
 		_emit(BattleEvent.Type.SUMMONED)
+	if skill.evasion > 0.0:
+		hero.evasion = skill.evasion + skill.evasion_per_gauge * hero.gauge
+	if is_crooked:
+		var hit: int = ricochet_target(target)
+		multiplier *= hero.data.aim.same_target_multiplier if hit == target else hero.data.aim.ricochet_multiplier
+		targets = [hit]
+		_emit(BattleEvent.Type.RICOCHET, BattleEvent.HERO, hit)
 	for index: int in targets:
-		_strike(skill, index)
+		_strike(skill, index, multiplier, skill.power_per_gauge * gauge_spent)
 		if outcome != Outcome.ONGOING:
 			return
+	if skill.follows_aim:
+		hero.spend_shot(_rng)
+		_announce_aim()
+	elif skill.steady_shots > 0:
+		hero.steady(skill)
+		_announce_aim()
+	_charge_full_gauge()
+
+
+func _announce_aim() -> void:
+	_emit(BattleEvent.Type.AIM_CHANGED, BattleEvent.HERO, BattleEvent.HERO, hero.aim())
+
+
+# A barra cheia cobra em vida, mas deixa o herói de pé: morto não paga.
+func _charge_full_gauge() -> void:
+	var gauge: GaugeData = hero.data.gauge
+	if gauge == null or gauge.life_charged_when_full <= 0.0 or hero.gauge < gauge.maximum:
+		return
+	var charged: float = minf(hero.max_life * gauge.life_charged_when_full, maxf(0.0, hero.life - 1.0))
+	hero.take_damage(charged)
+	_emit(BattleEvent.Type.LIFE_CHARGED, BattleEvent.HERO, BattleEvent.HERO, charged)
+	_change_gauge(gauge.value_after_charge - hero.gauge)
 
 
 func _targets_of(skill: SkillData, target: int) -> Array[int]:
@@ -183,9 +230,9 @@ func _target_mark(skill: SkillData, target: int) -> int:
 	return BattleEvent.HERO
 
 
-func _strike(skill: SkillData, target: int) -> void:
+func _strike(skill: SkillData, target: int, multiplier: float, extra_power: float) -> void:
 	var enemy: BattleEnemy = enemies[target]
-	var power: float = skill.power + skill.missing_life_power * enemy.missing_life_ratio()
+	var power: float = skill.power + skill.missing_life_power * enemy.missing_life_ratio() + extra_power
 	var element: float = 1.0
 	if skill.consumed_status != &"" and skill.consumed_status in enemy.statuses:
 		element = skill.consumed_multiplier
@@ -194,7 +241,9 @@ func _strike(skill: SkillData, target: int) -> void:
 		if enemy.break_shell(skill.consumed_status):
 			_emit(BattleEvent.Type.SHELL_BROKEN, BattleEvent.HERO, target)
 	if power > 0.0:
-		_damage_enemy(target, power, element)
+		for hit: int in skill.hits:
+			if enemy.is_alive():
+				_damage_enemy(target, power * multiplier, element)
 	if not enemy.is_alive():
 		return
 	_block_intent(target, skill.intent_effect)
@@ -286,8 +335,9 @@ func extra_hits(enemy: BattleEnemy) -> int:
 
 func _hit_hero(index: int, move: EnemyMoveData) -> void:
 	var protection: float = hero.summon_protection()
-	if hero.is_defending:
-		protection *= _config.defend_multiplier
+	# Defender e se esconder não somam: vale o que proteger mais.
+	var shelter: float = _config.defend_multiplier if hero.is_defending else 1.0
+	protection *= minf(shelter, 1.0 - hero.evasion)
 	var damage: float = _calculator.calculate(
 		move.power, enemies[index].data.attack, hero.data.defense, 1.0, _mode.enemy_damage_multiplier, protection
 	)
