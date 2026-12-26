@@ -1,6 +1,6 @@
 # Documento do jogo
 
-Título provisório: **Respawn**
+Título: **Respawn: Sararīman-tachi no bōken** ("a aventura dos assalariados")
 
 ## Em uma frase
 Um frentista, um professor, um cara que joga o dia todo no PC, um que foge de agiota, um repositor de mercado, um operador de serra, um servidor do tribunal, um técnico de impressora e um personal trainer morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.

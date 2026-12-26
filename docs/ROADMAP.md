@@ -20,6 +20,8 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   *Pronto quando:* alguém que nunca viu o jogo termina sem ajuda.
 - [x] **5.5. Build e fusão.** Escolher no acampamento quais habilidades levar e liberar fusões (ver `GDD.md`).
   *Pronto quando:* cada herói tem pelo menos uma fusão que funciona e a simulação continua dentro das metas com qualquer build.
+- [x] **5.6. Tela de início.** Logo, cena do lago com os nove de costas e menu Continuar, Novo jogo e Sair.
+  *Pronto quando:* o jogo abre nela, Continuar volta à campanha mais recente e Esc na seleção retorna.
 - [ ] **6. Dodo, Daniel, Gustavo, Serginho, Rael, Mauricio, Anderson e Pedro na região 1.** Prólogos e rotas exclusivas. O Gustavo entra do zero: regras da Mira Torta e da Dívida, seleção, falas nos pontos do mapa, roupa da Terra e balanceamento. O Serginho, o Rael, o Mauricio, o Anderson e o Pedro também: fechar as habilidades sugeridas no `GDD.md`, regras, seleção, falas, prólogo e balanceamento. **[sugestão]** Dividir em 6a (Dodo e Daniel), 6b (Gustavo e Serginho) e 6c (Rael, Mauricio, Anderson e Pedro), e deixar dois ou três heróis abrirem a mesma passagem, cada um do seu jeito.
 - [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os nove antes de passar para a próxima.
 - [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
