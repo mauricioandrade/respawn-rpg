@@ -22,7 +22,7 @@ Meta por campanha: 5 regiões de 45 a 60 minutos, 4 a 5 horas no total.
 | Prova | Mecânica e inimigos juntos | 2, uma de elite |
 | Chefe | Cobra tudo que a região ensinou | 1 |
 
-Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, no máximo 2 seguidas sem respiro.
+Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, no máximo 2 seguidas sem respiro. A luta da rota exclusiva é opcional e pode custar até 30% da vida; as comuns, até 25%.
 
 ## Regiões
 
@@ -58,11 +58,11 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 1A Margem | 24 x 12 | Herói acorda, castelo no horizonte, sem inimigo |
+| 1A Início | 24 x 12 | Uma versão por herói, sem inimigo, todas saem na 1B. Binga: margem do lago. Dodo: pátio de uma escola em ruínas. Daniel: cemitério |
 | 1B Trilha | 32 x 12 | Uma gosma, primeira batalha guiada |
 | 1C Clareira | 28 x 16 | Lobo e corvo, baú com moedas atrás de uma volta opcional |
 | 1D Posto antigo | 32 x 14 | A bomba de gasolina, corvo com gosma, encruzilhada das três rotas |
-| 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida. Binga: cisterna, duas gosmas, Poça |
+| 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida. Binga: cisterna, duas gosmas, Poça. Dodo: sala de aula sem teto, duas gosmas, Silêncio na Sala. Daniel: jardim da cripta, dois corvos, um fantasma com atraso que ensina Lag |
 | 1F Acampamento | 16 x 12 | Fogueira que cura e salva, Cogu vendendo poção. Quem perde volta para cá |
 | 1G Ruínas | 36 x 16 | Duas batalhas, uma com o Lobo Alfa |
 | 1H Arena | 24 x 14 | Javali de Musgo |

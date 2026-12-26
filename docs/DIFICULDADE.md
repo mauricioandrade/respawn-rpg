@@ -58,7 +58,7 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 | Binga | -21% | -23% | 88% |
 | Daniel | -21% | -20% | 77% |
 
-Limites do teste: 25% nas lutas comuns, 35% na Prova e chegar ao chefe no nível 5.
+Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
 
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
