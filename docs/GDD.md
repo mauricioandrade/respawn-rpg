@@ -3,12 +3,12 @@
 Título provisório: **Respawn**
 
 ## Em uma frase
-Um frentista, um professor e um cara que joga o dia todo no PC morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.
+Um frentista, um professor, um cara que joga o dia todo no PC e um que foge de agiota morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.
 
 ## Pilares
 1. **Um herói, uma campanha.** Quem você escolhe é quem você joga do começo ao fim. Sem grupo, sem troca.
 2. **A vida antiga vira poder.** Toda habilidade nasce da profissão ou mania do herói.
-3. **Vale zerar três vezes.** Mesmas regiões, com rotas, soluções de chefe e história próprias de cada um.
+3. **Vale zerar quatro vezes.** Mesmas regiões, com rotas, soluções de chefe e história próprias de cada um.
 
 ## Ciclo do jogo
 Explorar → escolher rota → batalha por turnos → acampamento (salvar, melhorar) → chefe → nova região.
@@ -42,6 +42,16 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - **Tilt:** sobe a cada golpe recebido e fortalece os espíritos. Em 100, ele perde o próximo turno.
 - Mais tarde: **Lag** (magia, o golpe anunciado fica para o turno seguinte), **Suporte** (espírito que cura), **Carry** (gasta todo o Tilt num ataque só).
 
+### Gustavo Grobau: erra com estilo (fase 6)
+Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e nunca os tira.
+- **Mira Torta:** antes de atirar, o jogo mostra se a próxima flecha vai certa ou torta. A torta ricocheteia: acerta outro inimigo ou volta fraca no mesmo. Nunca é sorteio escondido.
+- **Dívida** (0 a 100): em 100, os agiotas aparecem na luta e cobram em vida.
+- **Flechada:** dano, segue a Mira Torta e abate um pouco da Dívida.
+- **Pega Emprestado:** a próxima flecha sai certeira e muito forte. Dívida +35.
+- **Agora Vai, Uai:** gasta a ação mirando, e as próximas 2 flechas vão certas.
+- Mais tarde: **Trem Desgovernado** (chuva de flechas tortas em todos), **Passa o Pix** (joga a Dívida no inimigo e os agiotas cobram dele).
+- A definir: atributos, o que ele faz no mapa e a rota exclusiva.
+
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.
 - O herói tem **2 ações por turno**. É o que faz lutar sozinho ser interessante: dá para preparar e bater, ou bater e se proteger.
@@ -57,7 +67,7 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - Equipamento: arma, roupa e uma *lembrança da Terra* (efeito único).
 
 ## Build e fusão (fase 5.5)
-Vale para as três classes.
+Vale para todas as classes.
 - **Build:** o herói aprende mais habilidades do que pode levar. No acampamento, escolhe quais equipar (umas 4).
 - **Fusão:** ter as habilidades X e Y libera a Z, sem perder as duas.
 - Receitas feitas à mão, 3 ou 4 por herói, cada uma com efeito e piada próprios. Não é todo par que combina.
@@ -73,8 +83,8 @@ Primeiras ideias, com nomes provisórios:
 
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
-- Zerar com um libera uma lembrança para os outros dois.
-- Zerar com os três libera o final verdadeiro.
+- Zerar com um libera uma lembrança para os outros.
+- Zerar com os quatro libera o final verdadeiro.
 
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.

@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 JRPG solo em HD-2D: personagens em pixel art dentro de um cenário 3D com luz, sombra e desfoque reais. Clima inspirado no Tibia, combate por turnos.
-História de isekai cômico: Binga, Dodo e Daniel morrem na Terra. O jogador escolhe **um** deles e zera o jogo sozinho com ele até o Rei Demônio. Não existe grupo.
+História de isekai cômico: Binga, Dodo, Daniel e Gustavo (entra na fase 6) morrem na Terra. O jogador escolhe **um** deles e zera o jogo sozinho com ele até o Rei Demônio. Não existe grupo.
 
 Leia antes de codar: `docs/GDD.md`, `docs/LEVEL_DESIGN.md`, `docs/DIFICULDADE.md`, `docs/HISTORIA.md`, `docs/ARTE.md`, `docs/ROADMAP.md`.
 

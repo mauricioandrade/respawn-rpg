@@ -20,8 +20,8 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   *Pronto quando:* alguém que nunca viu o jogo termina sem ajuda.
 - [ ] **5.5. Build e fusão.** Escolher no acampamento quais habilidades levar e liberar fusões (ver `GDD.md`).
   *Pronto quando:* cada herói tem pelo menos uma fusão que funciona e a simulação continua dentro das metas com qualquer build.
-- [ ] **6. Dodo e Daniel na região 1.** Prólogos e rotas exclusivas.
-- [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os três antes de passar para a próxima.
+- [ ] **6. Dodo, Daniel e Gustavo na região 1.** Prólogos e rotas exclusivas. O Gustavo entra do zero: regras da Mira Torta e da Dívida, seleção, falas nos pontos do mapa, roupa da Terra e balanceamento.
+- [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os quatro antes de passar para a próxima.
 - [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
 
 ## Primeiro prompt para o Claude Code

@@ -44,13 +44,14 @@ O chão do protótipo é uma textura única (`tex/ground.png`) com as bordas já
 - Contorno dos personagens na cor escura da própria roupa, não preto puro
 - Rampas de 4 a 6 cores por material, definidas em `tools/pixelkit.py`
 - Pontilhado só no cenário; personagens em cores chapadas
-- Cor de identidade: Binga roxo e dourado, Dodo prata, azul e vermelho, Daniel grafite e verde-água
+- Cor de identidade: Binga roxo e dourado, Dodo prata, azul e vermelho, Daniel grafite e verde-água, Gustavo verde e couro
 - Proporção de umas 3 cabeças de altura
 
 ## Traços que não podem sumir
 - **Binga:** cabelo preto cheio com franja repicada, sem barba, chapéu de mago
 - **Dodo:** topete, barba cheia e escura, ombreiras largas
 - **Daniel:** cabelo crespo curto, testa alta, bigode e barba rala, contas e fantasma
+- **Gustavo:** óculos aviador sempre, cabelo castanho curto para trás, barba cheia aparada, corrente, arco e aljava
 
 ## Regerar
 ```
@@ -61,4 +62,4 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, inimigos das regiões 2 a 5, Deus, Rei Demônio, NPCs, cenários dos prólogos, ícones.
+Animação de queda, ataque com roupa da Terra, Gustavo com roupa da Terra, inimigos das regiões 2 a 5, Deus, Rei Demônio, NPCs, cenários dos prólogos, ícones.
