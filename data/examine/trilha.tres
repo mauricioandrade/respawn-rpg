@@ -7,5 +7,7 @@ script = ExtResource("1")
 lines = Dictionary[StringName, String]({
 &"binga": "Pegada de bicho, e das grandes. Vai no mesmo sentido que eu. Que sorte.",
 &"dodo": "Pegadas. Quatro dedos, passo largo, indo para o leste. Excelente material de aula.",
-&"daniel": "Pegada gigante no chão. Isso é aviso de chefe, todo mundo sabe."
+&"daniel": "Pegada gigante no chão. Isso é aviso de chefe, todo mundo sabe.",
+&"gustavo": "Pegada grande, indo pra lá. Então eu vou... pra lá também, uai. Só tem um caminho.",
+&"serginho": "Pegada no piso todo. E quem limpa depois?"
 })

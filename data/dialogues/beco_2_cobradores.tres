@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cobradores.tres" id="cobradores"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cobradores")
+text = "Seu Gustavo? A gente só quer conversar."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Não respira, não mexe, não pensa. Eles escutam até pensamento."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("cobradores")
+text = "Ele entrou aqui. Procura direito."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+text = "Já sei. Jogo uma pedra lá no fundo, eles vão atrás do barulho e eu saio de fininho."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

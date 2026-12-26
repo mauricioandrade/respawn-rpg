@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Janela alta e caixa jogada pra todo lado. Que depósito mal cuidado.",
+&"dodo": "Caixas espalhadas e uma janela lá em cima. Quem subir nisso leva advertência.",
+&"daniel": "Dá pra entrar pela janela? Pulo não alcança. Então é cenário.",
+&"gustavo": "Janela alta, boa pra fugir. Ruim é chegar nela.",
+&"serginho": "Que bagunça. Caixa pesada em cima de caixa leve... Me dá um minuto."
+})

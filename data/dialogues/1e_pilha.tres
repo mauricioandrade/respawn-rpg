@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Refrigerante? Aqui? E empilhado desse jeito, sem alinhar o rótulo?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Me dá licença. Base larga, topo leve, e nunca puxar a lata de baixo."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "A não ser que tenha uma gosma na frente. Aí pode puxar."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Serginho aprendeu Pilha de Refri! Gasta as latas do Estoque e derruba em todos."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Quanto mais latas guardadas, maior o dano. A pilha cheia tem seis."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

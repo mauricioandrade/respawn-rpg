@@ -7,5 +7,7 @@ script = ExtResource("1")
 lines = Dictionary[StringName, String]({
 &"binga": "Perdeu a cabeça. Conheço cliente assim.",
 &"dodo": "Estátua sem cabeça e sem placa. Quem cuidou disso merece recuperação.",
-&"daniel": "Sem cabeça, sem braço. Igualzinho ao meu time."
+&"daniel": "Sem cabeça, sem braço. Igualzinho ao meu time.",
+&"gustavo": "Perdeu a cabeça. Deve ter ido cobrar alguém.",
+&"serginho": "Está sem cabeça. Produto com avaria, a gente separa pra troca."
 })

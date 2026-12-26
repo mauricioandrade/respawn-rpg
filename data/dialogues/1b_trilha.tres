@@ -9,7 +9,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Tem uma gosma no caminho. Já limpei coisa pior no banheiro do posto.",
 &"dodo": "Uma gosma. Espécie invasora, sem lição de casa feita.",
-&"daniel": "Primeiro mob. É sempre gosma. Que falta de criatividade."
+&"daniel": "Primeiro mob. É sempre gosma. Que falta de criatividade.",
+&"gustavo": "Uma gosma no meio do caminho. Pelo menos essa não veio me cobrar.",
+&"serginho": "Vazamento no corredor. Ah, não... esse aí olhou pra mim."
 })
 
 [sub_resource type="Resource" id="fala_2"]

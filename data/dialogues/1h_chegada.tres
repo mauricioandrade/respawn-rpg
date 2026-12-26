@@ -9,7 +9,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Esse musgo todo segura pancada. Mas molhado e com fogo em cima, seca rapidinho.",
 &"dodo": "Musgo no lombo e cara de poucos amigos. Aluno repetente, com certeza.",
-&"daniel": "Barra de vida grande, música de chefe na minha cabeça... É ele."
+&"daniel": "Barra de vida grande, música de chefe na minha cabeça... É ele.",
+&"gustavo": "Moço, esse porco é do tamanho de um trator. Uai... ele tá olhando pra cá.",
+&"serginho": "Esse aí não cabe em prateleira nenhuma."
 })
 
 [sub_resource type="Resource" id="fala_2"]

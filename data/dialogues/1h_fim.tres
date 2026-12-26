@@ -15,7 +15,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Então acabou meu turno?",
 &"dodo": "Passei de ano?",
-&"daniel": "Isso conta como zerar, né?"
+&"daniel": "Isso conta como zerar, né?",
+&"gustavo": "Uai, e a recompensa? Era pra abater da dívida.",
+&"serginho": "Pode dar baixa. Um javali, com avaria."
 })
 
 [sub_resource type="Resource" id="fala_3"]

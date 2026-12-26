@@ -7,5 +7,7 @@ script = ExtResource("1")
 lines = Dictionary[StringName, String]({
 &"binga": "Aquele castelo lá no fundo... é pra lá que eu vou, né?",
 &"dodo": "O castelo do Rei Demônio. Respira fundo, Douglas.",
-&"daniel": "Dá pra ir direto no chefe final? Eu solo."
+&"daniel": "Dá pra ir direto no chefe final? Eu solo.",
+&"gustavo": "Castelão, hein? Quem mora ali não deve nada pra ninguém.",
+&"serginho": "Um castelo daquele tamanho. Imagina repor aquilo tudo."
 })

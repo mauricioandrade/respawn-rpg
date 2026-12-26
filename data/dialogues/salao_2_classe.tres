@@ -10,7 +10,9 @@ speaker = ExtResource("deus")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Binga, frentista. Causa da morte: bomba de gasolina que não parou de encher.",
 &"dodo": "Douglas, professor. Causa da morte: queda de cadeira, no meio da aula.",
-&"daniel": "Daniel, jogador. Causa da morte: raiva do próprio time."
+&"daniel": "Daniel, jogador. Causa da morte: raiva do próprio time.",
+&"gustavo": "Gustavo, devedor. Causa da morte: uma pedrada que errou o alvo.",
+&"serginho": "Serginho, repositor. Causa da morte: pilha de refrigerante. Eram trezentas latas."
 })
 
 [sub_resource type="Resource" id="fala_2"]
@@ -18,7 +20,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "O cliente pediu completa. Completou.",
 &"dodo": "Pode ser Dodo. Eu só queria alcançar o topo da lousa.",
-&"daniel": "Então põe aí que a culpa foi deles."
+&"daniel": "Então põe aí que a culpa foi deles.",
+&"gustavo": "A pedra tava torta, uai!",
+&"serginho": "Trezentas e doze. Eu contei."
 })
 
 [sub_resource type="Resource" id="fala_3"]
@@ -27,7 +31,9 @@ speaker = ExtResource("deus")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Prática com inflamáveis, calmo sob pressão... Mago. Carimbado.",
 &"dodo": "Encarou uma sala cheia sozinho todo dia? Guerreiro. Carimbado.",
-&"daniel": "Reclama até com quem não está aqui... Invocador. Carimbado."
+&"daniel": "Reclama até com quem não está aqui... Invocador. Carimbado.",
+&"gustavo": "Mira torta, foge bem e nunca paga... Arqueiro. Carimbado.",
+&"serginho": "Entra e sai sem ninguém notar, e anda com estilete... Ladino. Carimbado."
 })
 
 [sub_resource type="Resource" id="fala_4"]
@@ -35,7 +41,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Mago? Eu só sei trocar óleo.",
 &"dodo": "Guerreiro? Eu tenho dor nas costas!",
-&"daniel": "Invocador? Isso é classe de suporte!"
+&"daniel": "Invocador? Isso é classe de suporte!",
+&"gustavo": "Arqueiro? Moço, o senhor leu a causa da morte?",
+&"serginho": "Ladino? Eu nunca levei nem uma bala sem pagar!"
 })
 
 [sub_resource type="Resource" id="fala_5"]

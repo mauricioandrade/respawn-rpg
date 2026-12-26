@@ -14,7 +14,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Boa noite. Aqui é posto de parada?",
 &"dodo": "Um cogumelo comerciante. A biologia que me perdoe.",
-&"daniel": "Vendedor antes do chefe. Então tem chefe."
+&"daniel": "Vendedor antes do chefe. Então tem chefe.",
+&"gustavo": "O senhor vende fiado?",
+&"serginho": "Um cogumelo atendendo. Eu já trabalhei com gente mais verde."
 })
 
 [sub_resource type="Resource" id="fala_3"]

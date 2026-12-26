@@ -7,5 +7,7 @@ script = ExtResource("1")
 lines = Dictionary[StringName, String]({
 &"binga": "Uma bomba de gasolina? Aqui? Isso tem cheiro de segunda-feira.",
 &"dodo": "Alguém da Terra passou por aqui antes de mim. Isso cai na prova.",
-&"daniel": "Até no outro mundo tem posto. Aposto que a gasolina tá cara igual."
+&"daniel": "Até no outro mundo tem posto. Aposto que a gasolina tá cara igual.",
+&"gustavo": "Bomba de gasolina no meio do mato. Se tiver caderno de fiado, eu tô em casa.",
+&"serginho": "Uma bomba de gasolina largada aqui. E ninguém deu baixa no estoque."
 })

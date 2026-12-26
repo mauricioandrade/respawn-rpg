@@ -14,7 +14,9 @@ script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Troco esquecido no mato. No posto a gente guardava. Aqui eu levo.",
 &"dodo": "Achado não é roubado. Mas anotei, caso o dono apareça.",
-&"daniel": "Baú atrás da pedra. Eu sabia. Sempre olho atrás da pedra."
+&"daniel": "Baú atrás da pedra. Eu sabia. Sempre olho atrás da pedra.",
+&"gustavo": "Dezesseis moedas! Dá pra pagar... não, dá pra gastar.",
+&"serginho": "Baú sem etiqueta de preço. Então é brinde."
 })
 
 [resource]

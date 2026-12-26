@@ -7,5 +7,7 @@ script = ExtResource("1")
 lines = Dictionary[StringName, String]({
 &"binga": "Trancado do outro lado. Hoje eu já queimei coisa demais.",
 &"dodo": "O portão da vila. Fechado para reforma, pelo visto.",
-&"daniel": "Portão fechado. Conteúdo que ainda vai sair, sei como é."
+&"daniel": "Portão fechado. Conteúdo que ainda vai sair, sei como é.",
+&"gustavo": "Trancado. Quando é pra eu entrar tranca, quando é pra eu sair também.",
+&"serginho": "Fechado. Volta amanhã, a partir das oito."
 })
