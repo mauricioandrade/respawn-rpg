@@ -28,24 +28,25 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - **Espadada:** dano, +1 Autoridade.
 - **Escudo:** reduz o dano do turno, +1 Autoridade se for atingido.
 - **Reprovado** (3 Autoridade): dano alto, maior quanto menos vida o alvo tiver.
-- Mais tarde: **Silêncio na Sala** (cancela a magia anunciada), **Prova Surpresa** (atordoa), **Conselho de Classe** (acerta todos).
+- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (atordoa), **Conselho de Classe** (acerta todos).
 
 ### Binga: prepara e explode
 - **Jato:** dano baixo, deixa o alvo Encharcado.
 - **Faísca** (magia): causa o dobro em alvo Encharcado e consome o estado.
 - **Reabastecer:** recupera magia.
-- Mais tarde: **Poça** (encharca todos), **Barreira de Calor** (defesa que queima quem bate), **Tanque Cheio** (explode todos os encharcados).
+- Mais tarde: **Poça** (magia, dano baixo e encharca todos), **Barreira de Calor** (defesa que queima quem bate), **Tanque Cheio** (explode todos os encharcados).
 
 ### Daniel: controla o caos
 - **Invocar** (magia): até 2 espíritos por 3 turnos. Eles atacam sozinhos e absorvem parte do dano.
 - **Respira Fundo:** zera o Tilt e recupera magia.
 - **Tilt:** sobe a cada golpe recebido e fortalece os espíritos. Em 100, ele perde o próximo turno.
-- Mais tarde: **Lag** (atrasa o inimigo), **Suporte** (espírito que cura), **Carry** (gasta todo o Tilt num ataque só).
+- Mais tarde: **Lag** (magia, o golpe anunciado fica para o turno seguinte), **Suporte** (espírito que cura), **Carry** (gasta todo o Tilt num ataque só).
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.
 - O herói tem **2 ações por turno**. É o que faz lutar sozinho ser interessante: dá para preparar e bater, ou bater e se proteger.
 - **Intenção visível:** cada inimigo mostra o que fará no próximo turno. Perder tem que parecer erro seu, não azar.
+- Um inimigo que perdeu a vez não pode perder a seguinte, para ninguém ficar travado a luta toda.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.
 - Dano: `max(1, poder * ataque / (ataque + defesa) * elemento * modo * variação)`, com variação de 0,95 a 1,05.
 - Derrota: volta ao último acampamento com uma bronca do Deus. Não perde itens.
@@ -54,6 +55,21 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - Níveis 1 a 25, cerca de 5 por região. Nível controlado: inimigo muito abaixo dá pouco XP.
 - Habilidade nova ao fim de cada região e uma escondida na rota exclusiva.
 - Equipamento: arma, roupa e uma *lembrança da Terra* (efeito único).
+
+## Build e fusão (fase 5.5)
+Vale para as três classes.
+- **Build:** o herói aprende mais habilidades do que pode levar. No acampamento, escolhe quais equipar (umas 4).
+- **Fusão:** ter as habilidades X e Y libera a Z, sem perder as duas.
+- Receitas feitas à mão, 3 ou 4 por herói, cada uma com efeito e piada próprios. Não é todo par que combina.
+- O acampamento mostra a receita incompleta ("??? + Faísca"), para dar vontade de procurar a que falta.
+
+Primeiras ideias, com nomes provisórios:
+
+| Herói | X + Y | Z |
+|---|---|---|
+| Binga | Poça + Faísca | **Curto-Circuito:** o raio salta entre todos os encharcados |
+| Dodo | Silêncio na Sala + Reprovado | **Expulso de Sala:** cancela o golpe anunciado e bate forte |
+| Daniel | Invocar + Lag | **Espírito Bugado:** o espírito atrasa o inimigo a cada ataque |
 
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.

@@ -24,7 +24,7 @@ Um frentista, um professor e um gamer morrem no mesmo dia. Você escolhe um dele
 - **Feito para zerar três vezes:** as mesmas regiões, com rotas e história próprias de cada herói.
 
 ## Estado atual
-Em desenvolvimento. As fases 0 a 4 estão prontas: você escolhe o herói e o modo de dificuldade, anda por duas salas da primeira região, examina o cenário e continua de onde parou, com um save por herói. Os inimigos aparecem no mapa e encostar neles abre a batalha por turnos, que dá para vencer, perder ou fugir. A próxima fase é a primeira região completa. Veja o [roadmap](docs/ROADMAP.md).
+Em desenvolvimento. As fases 0 a 4 estão prontas: você escolhe o herói e o modo de dificuldade, anda por duas salas da primeira região, examina o cenário e continua de onde parou, com um save por herói. Os inimigos aparecem no mapa e encostar neles abre a batalha por turnos, que dá para vencer, perder ou fugir. Cada habilidade tem animação própria. A próxima fase é a primeira região completa. Veja o [roadmap](docs/ROADMAP.md).
 
 ## Como rodar
 Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão, sem .NET) e de uma placa de vídeo com suporte a Vulkan ou Direct3D 12.

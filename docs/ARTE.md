@@ -19,11 +19,18 @@ Estilo: **HD-2D**. A referência principal é o protótipo em `docs/prototipo-hd
 | Caminhada | 80x96 por quadro, pé em y=91 | `assets/herois/<nome>.png` |
 | Caminhada com roupa da Terra | 80x96 por quadro | `assets/herois/<nome>_terra.png` |
 | Batalha | 128x96 por quadro, pé em y=91 | `assets/herois/<nome>_batalha.png` |
+| Efeito | varia, em uma linha | `assets/efeitos/<nome>.png` |
 | Retrato | 96x96 | `assets/retratos/<nome>.png` |
 | Fonte | 8 px (Press Start 2P, licença OFL) | `assets/fonts/` |
 
-## Folha de batalha (768x96)
-Virado para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano. Para a direita, espelhar.
+## Folha de batalha
+Heróis (1152x96), virados para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano, 2 canalizando e 1 soltando a magia.
+Inimigos (768x96), virados para a direita: só os 6 primeiros.
+
+## Efeitos de batalha
+- Folhas horizontais em `assets/efeitos/`, geradas por `tools/efeitos.py`, na mesma escala dos personagens. O que tem direção aponta para a direita.
+- Cada animação é um `EffectData` em `data/effects/`, montado com peças (`EffectStep`): desenho, luz, fagulhas, tremor. Uma habilidade nova pode juntar peças de outras.
+- Para ver tudo: abrir `scenes/battle/teste_habilidades.tscn` e apertar F6.
 
 ## Folha de caminhada (320x384)
 Colunas: parado, passo A, parado, passo B. Linhas: baixo, esquerda, direita, cima. Uns 8 quadros por segundo.
@@ -54,4 +61,4 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de magia e de queda, ataque com roupa da Terra, inimigos, Deus, Rei Demônio, NPCs, cenários dos prólogos, efeitos, ícones.
+Animação de queda, ataque com roupa da Terra, inimigos das regiões 2 a 5, Deus, Rei Demônio, NPCs, cenários dos prólogos, ícones.
