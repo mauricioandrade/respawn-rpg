@@ -1,9 +1,12 @@
 class_name Campfire
 extends StaticBody3D
-## Fogueira: recupera, salva e vira o lugar para onde o herói volta quando perde.
+## Fogueira: descansa, troca as habilidades e vira o lugar para onde o herói volta quando perde.
 
 @export var point: ExaminePoint
 @export var after: DialogueData
+
+@onready var _menu: CampfireMenu = $CampfireMenu
+@onready var _skills: SkillsUI = $SkillsUI
 
 
 func _ready() -> void:
@@ -14,7 +17,26 @@ func _ready() -> void:
 
 func _on_used() -> void:
 	var room := owner as Room
-	GameState.progress.recover(GameState.camp_heal_ratio())
+	room.hero.stop()
+	var choice: CampfireMenu.Choice = await _menu.open()
+	while choice == CampfireMenu.Choice.SKILLS:
+		await _choose_skills(room)
+		choice = await _menu.open(choice)
+	if choice == CampfireMenu.Choice.REST:
+		GameState.progress.recover(GameState.camp_heal_ratio())
+		GameState.save()
+		room.refresh_status()
+		await room.talk(after)
+	else:
+		room.hero.resume()
+
+
+func _choose_skills(room: Room) -> void:
+	var fusion: FusionData = await _skills.open()
+	while fusion != null:
+		GameState.progress.fuse(fusion)
+		GameState.save()
+		await room.talk(fusion.lesson)
+		room.hero.stop()
+		fusion = await _skills.open(fusion.result)
 	GameState.save()
-	room.refresh_status()
-	room.talk(after)

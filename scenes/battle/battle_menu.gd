@@ -84,18 +84,14 @@ func _show_root() -> void:
 func _show_skills() -> void:
 	var options: Array[Option] = []
 	for skill: SkillData in _battle.hero.data.skills:
-		var details: String = skill.description
-		if skill.magic_cost > 0:
-			details += "\nCusta %d de magia." % skill.magic_cost
-		if skill.gauge_cost > 0:
-			details += "\nCusta %d de %s." % [skill.gauge_cost, _battle.hero.data.gauge.display_name]
-		if not _battle.hero.has_room_for(skill.summon):
-			details = "Já há %d em campo." % skill.summon.limit
+		var details: String = SkillText.describe(skill, _battle.hero.data.gauge)
 		var is_ready: bool = _targets().any(
 			func(target: int) -> bool: return _battle.is_valid(BattleAction.use_skill(skill, target))
 		)
-		if skill.intent_effect != SkillData.IntentEffect.NONE:
-			details += "\nNão pega duas vezes seguidas."
+		if not _battle.hero.has_room_for(skill.summon):
+			details = "Já há %d em campo." % skill.summon.limit
+		elif skill.intent_effect != SkillData.IntentEffect.NONE and _battle.hero.can_pay(skill) and not is_ready:
+			details = "Não pega duas vezes seguidas."
 		options.append(Option.new(skill.display_name, details, _pick_skill.bind(skill), is_ready))
 	_show_options(options, _show_root)
 

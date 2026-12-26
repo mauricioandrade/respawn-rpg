@@ -4,6 +4,8 @@
 [ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood"]
 [ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab"]
 [ext_resource type="PackedScene" path="res://scenes/world/flame.tscn" id="flame"]
+[ext_resource type="PackedScene" path="res://scenes/ui/campfire_menu.tscn" id="menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/skills_ui.tscn" id="skills"]
 
 [sub_resource type="CylinderShape3D" id="shape"]
 height = 2.0
@@ -68,3 +70,7 @@ material = ExtResource("wood")
 
 [node name="Flame" parent="." instance=ExtResource("flame")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0.2, 0.15)
+
+[node name="CampfireMenu" parent="." instance=ExtResource("menu")]
+
+[node name="SkillsUI" parent="." instance=ExtResource("skills")]

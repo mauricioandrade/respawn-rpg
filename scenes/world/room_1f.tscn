@@ -225,7 +225,7 @@ shape = SubResource("exit_shape")
 [node name="Fire" type="Marker3D" parent="ExaminePoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0.2)
 script = ExtResource("examine_point_gd")
-action = "Descansar"
+action = "Acampar"
 radius = 2.2
 
 [node name="Vendor" type="Marker3D" parent="ExaminePoints"]
