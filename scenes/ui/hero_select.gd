@@ -32,10 +32,14 @@ var _option_index: int = 0
 var _options: Array[String] = []
 var _save: SaveResult
 var _hero_names: Array[Label] = []
+## Primeiro herói à vista. A fila anda quando a escolha sai da tela.
+var _first: int = 0
 var _is_leaving: bool = false
 
 @onready var _stage: HeroStage = $Screen/Stage
 @onready var _columns: Control = $Screen/Columns
+@onready var _more_left: Label = $Screen/MoreLeft
+@onready var _more_right: Label = $Screen/MoreRight
 @onready var _portrait: TextureRect = $Screen/Portrait
 @onready var _name: Label = $Screen/HeroName
 @onready var _class: Label = $Screen/HeroClass
@@ -53,6 +57,8 @@ func _ready() -> void:
 	super()
 	for i: int in heroes.size():
 		_add_column(i)
+	_more_left.gui_input.connect(_on_more_input.bind(-1))
+	_more_right.gui_input.connect(_on_more_input.bind(1))
 	_go_to(Step.HERO)
 
 
@@ -76,6 +82,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _add_column(index: int) -> void:
 	var x: int = HeroStage.column_x(index)
+	var column := Control.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_columns.add_child(column)
 	var frame := AtlasTexture.new()
 	frame.atlas = heroes[index].walk_sheet
 	frame.region = SHEET_FRAME
@@ -83,18 +92,18 @@ func _add_column(index: int) -> void:
 	picture.texture = frame
 	picture.position = Vector2(x - 40, 32)
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_columns.add_child(picture)
+	column.add_child(picture)
 	var label := Label.new()
 	label.position = Vector2(x - 60, 146)
 	label.size = Vector2(120, 8)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_columns.add_child(label)
+	column.add_child(label)
 	_hero_names.append(label)
 	var click_area := Control.new()
 	click_area.position = Vector2(x - 60, 32)
 	click_area.size = Vector2(120, 124)
 	click_area.gui_input.connect(_on_hero_input.bind(index))
-	_columns.add_child(click_area)
+	column.add_child(click_area)
 
 
 func _on_hero_input(event: InputEvent, index: int) -> void:
@@ -105,6 +114,12 @@ func _on_hero_input(event: InputEvent, index: int) -> void:
 		_confirm()
 	else:
 		_hero_index = index
+		_go_to(Step.HERO)
+
+
+func _on_more_input(event: InputEvent, step: int) -> void:
+	if not _is_leaving and _is_click(event):
+		_hero_index = posmod(_hero_index + step, heroes.size())
 		_go_to(Step.HERO)
 
 
@@ -176,6 +191,7 @@ func _build_options() -> void:
 
 func _select_hero(index: int) -> void:
 	_hero_index = index
+	_show_column(index)
 	var hero: HeroData = heroes[index]
 	var rings: Array[Color] = []
 	for i: int in heroes.size():
@@ -183,7 +199,7 @@ func _select_hero(index: int) -> void:
 		rings.append(heroes[i].accent)
 		_hero_names[i].text = "> %s <" % hero_name if i == index else hero_name
 		_hero_names[i].add_theme_color_override("font_color", GOLD_LIGHT if i == index else MUTED)
-	_stage.show_selection(rings, index)
+	_stage.show_selection(rings, index, _first)
 	_portrait.texture = hero.portrait
 	_name.text = hero.display_name.to_upper()
 	_class.text = hero.class_label.to_upper()
@@ -195,6 +211,15 @@ func _select_hero(index: int) -> void:
 	if _step == Step.HERO:
 		_side_text.text = hero.difficulty_label
 	_select_option(_option_index)
+
+
+func _show_column(index: int) -> void:
+	_first = clampi(_first, index - HeroStage.VISIBLE + 1, index)
+	_columns.position.x = -_first * HeroStage.SPACING
+	for i: int in _columns.get_child_count():
+		(_columns.get_child(i) as Control).visible = i >= _first and i < _first + HeroStage.VISIBLE
+	_more_left.visible = _first > 0
+	_more_right.visible = _first + HeroStage.VISIBLE < heroes.size()
 
 
 func _select_option(index: int) -> void:

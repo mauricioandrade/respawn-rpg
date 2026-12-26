@@ -4,6 +4,10 @@ extends Control
 
 const TILE: int = 32
 const PILLARS_X: Array[int] = [14, 154, 294, 434]
+## Quantos heróis cabem na tela. Com mais, a fila anda.
+const VISIBLE: int = 3
+const FIRST_X: int = 100
+const SPACING: int = 140
 const PEDESTAL_Y: float = 125.0
 const STONE: Array[Color] = [
 	Color("14162a"), Color("1f2340"), Color("2d3357"), Color("404873"), Color("5a6592"), Color("7f8bb5")
@@ -14,6 +18,7 @@ const STONE: Array[Color] = [
 
 var _rings: Array[Color] = []
 var _selected: int = 0
+var _first: int = 0
 
 @onready var _wall: Control = $Wall
 
@@ -22,14 +27,16 @@ func _ready() -> void:
 	_wall.draw.connect(_draw_wall)
 
 
-static func column_x(index: int) -> int:
-	return 100 + index * 140
+## Centro da coluna na tela, com a fila começando em first.
+static func column_x(index: int, first: int = 0) -> int:
+	return FIRST_X + (index - first) * SPACING
 
 
-func show_selection(rings: Array[Color], selected: int) -> void:
+func show_selection(rings: Array[Color], selected: int, first: int) -> void:
 	_rings = rings
 	_selected = selected
-	(_wall.material as ShaderMaterial).set_shader_parameter("selected_x", column_x(selected))
+	_first = first
+	(_wall.material as ShaderMaterial).set_shader_parameter("selected_x", column_x(selected, first))
 	queue_redraw()
 
 
@@ -46,8 +53,8 @@ func _draw_wall() -> void:
 func _draw() -> void:
 	for x: int in PILLARS_X:
 		draw_texture(pillar, Vector2(x, 34))
-	for i: int in _rings.size():
-		_draw_pedestal(column_x(i), _rings[i] if i == _selected else _rings[i].darkened(0.45))
+	for i: int in range(_first, mini(_first + VISIBLE, _rings.size())):
+		_draw_pedestal(column_x(i, _first), _rings[i] if i == _selected else _rings[i].darkened(0.45))
 
 
 func _draw_pedestal(x: float, ring: Color) -> void:

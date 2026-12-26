@@ -12,6 +12,8 @@
 [ext_resource type="Resource" path="res://data/heroes/binga.tres" id="binga"]
 [ext_resource type="Resource" path="res://data/heroes/dodo.tres" id="dodo"]
 [ext_resource type="Resource" path="res://data/heroes/daniel.tres" id="daniel"]
+[ext_resource type="Resource" path="res://data/heroes/gustavo.tres" id="gustavo"]
+[ext_resource type="Resource" path="res://data/heroes/serginho.tres" id="serginho"]
 [ext_resource type="Resource" path="res://data/modes/historia.tres" id="historia"]
 [ext_resource type="Resource" path="res://data/modes/aventura.tres" id="aventura"]
 [ext_resource type="Resource" path="res://data/modes/isekai_raiz.tres" id="isekai_raiz"]
@@ -50,7 +52,7 @@ dof_blur_amount = 0.08
 
 [node name="Title" type="Node3D"]
 script = ExtResource("main")
-heroes = Array[ExtResource("hd")]([ExtResource("binga"), ExtResource("dodo"), ExtResource("daniel")])
+heroes = Array[ExtResource("hd")]([ExtResource("binga"), ExtResource("dodo"), ExtResource("daniel"), ExtResource("gustavo"), ExtResource("serginho")])
 modes = Array[ExtResource("md")]([ExtResource("historia"), ExtResource("aventura"), ExtResource("isekai_raiz")])
 
 [node name="Ambience" parent="." instance=ExtResource("ambience")]
