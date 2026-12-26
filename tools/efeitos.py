@@ -386,6 +386,75 @@ def brilho(i,r='ouro'):
         pinta(o,(X/max(.5,s))**.6+(Y/max(.5,s))**.6<1,r,n-1); pinta(o,X+Y<s*.36,r,n)
     return o
 
+# ---------- flechas e agiotas (Gustavo) ----------
+def flecha(i):
+    """flecha voando para a direita, com rastro que treme"""
+    w,h=56,18; c=S(w,h); c.l([(8,9),(44,9)],1.8,'mad',4); c.f([(43,4.6),(54,9),(43,13.4),(45.4,9)],'aco',.8,3,False)
+    c.f([(3,4),(11,4.6),(14,9),(11,13.4),(3,14),(6,9)],'crm',.5,3,False); o=np.asarray(c.out()).copy()
+    for k in range(3): a=(2,8,15)[k]; pinta(o,linha(w,h,[(0,a),((9,4,7)[(k+i)%3],a)],1),'aco',3)
+    return o
+def alvo(i,r='verde'):
+    """mira que fecha no alvo"""
+    w=h=96; x,y=grade(w,h); d=np.hypot(x,y); a=np.arctan2(y,x)+i*.22; q=(44,37,31,27,25,26,25,26)[i]; o=vazio(w,h); n=len(R[r])-1
+    pinta(o,(np.abs(d-q)<2.6)&(np.abs(np.sin(a*2))>.3),r,n-1); pinta(o,(np.abs(d-q)<1.1)&(np.abs(np.sin(a*2))>.3),r,n)
+    for s in(0,1):
+        X,Y=(x,y) if s else (y,x); m=(np.abs(X)<1.7)&(np.abs(Y)>q-13)&(np.abs(Y)<q+4); pinta(o,m,r,n-1 if i<4 else n)
+    pinta(o,d<(2.6 if i>2 else 0),'crm',4); return o
+def nota(i):
+    """nota de dinheiro girando no ar"""
+    w,h=26,18; c=S(w,h); k=(1,.6,.18,.6)[i]; s=(0,1.6,0,-1.6)[i]
+    c.f([(13-11*k,4+s),(13+11*k,4-s),(13+11*k,14-s),(13-11*k,14+s)],'verde',.3,3,False)
+    if k>.4: c.e(13,9,3.2*k,3.2,'verde',1.6,3,False)
+    return np.asarray(c.out()).copy()
+def agiotas(i):
+    """duas sombras de terno e chapeu, uma larga e uma comprida; so os olhos aparecem"""
+    w,h=144,112; c=S(w,h); q=h-1
+    def um(x,l,t):
+        c.f([(x-l,q),(x-l*1.05,t+34),(x-l*.72,t+26),(x+l*.72,t+26),(x+l*1.05,t+34),(x+l,q)],'noi',.1,8,False)
+        c.f([(x-3,t+27),(x+3,t+27),(x+1.6,t+48),(x,t+52),(x-1.6,t+48)],'crm',-.2,2,False)
+        c.e(x,t+17,l*.42+3,10,'noi',.6,5,False); c.f([(x-l*.8-4,t+11),(x+l*.8+4,t+11),(x+l*.8+2,t+14),(x-l*.8-2,t+14)],'noi',-.6,2,False); c.f([(x-l*.45-2,t+11),(x-l*.4-1,t),(x+l*.4+1,t),(x+l*.45+2,t+11)],'noi',.2,3,False); c.l([(x-l*.45-2,t+9.6),(x+l*.45+2,t+9.6)],1.8,'crm',2)
+        for s in(-1,1): c.l([(x+s*4-1.6,t+17),(x+s*4+1.6,t+17+s*.4)],1.7,'ouro',4)
+    um(40,25,20); um(108,15,2); o=np.asarray(c.out()).copy()
+    some=(.55,.2,0,0,0,0,.25,.6)[i]
+    if some: o[ruido(w,h,2.2,410)*.5+.5<some]=0
+    return o
+def ping(i): return estrela(i,'aco',44)
+
+# ---------- estoque do mercado (Serginho) ----------
+def lata(i,r='crm'):
+    """lata de refrigerante rolando"""
+    a=i*math.pi/3; w=h=28; c=S(w,h); u,v=(math.cos(a),math.sin(a)),(-math.sin(a),math.cos(a)); P=lambda p,q:(14+u[0]*p+v[0]*q,14+u[1]*p+v[1]*q)
+    c.f([P(-6,-9),P(6,-9),P(6,9),P(-6,9)],r,.4,5,False); c.l([P(-6,-9),P(6,-9)],2.2,'st',4); c.l([P(-6,9),P(6,9)],2.2,'st',2)
+    c.l([P(-5,3),P(0,-2),P(5,-1)],2.6,'lin',4); return np.asarray(c.out()).copy()
+def lata_flor(i): return lata(i,'agua')
+def etiqueta(i,parada=False):
+    """etiqueta de preco: bate no alvo e balanca"""
+    w,h=72,48; c=S(w,h); k=(1.35,1,1,1,1,1)[i] if not parada else 1; g=(0,-3,2,-1,1,0)[i%6] if not parada else (0,1,2,1,0,-1,-2,-1)[i]
+    X=lambda x:36+(x-36)*k; Y=lambda x,y:24+(y-24)*k+g*(x-14)/50
+    c.f([(X(x),Y(x,y)) for x,y in((8,24),(18,10),(64,10),(64,38),(18,38))],'ouro',.7,4,False); c.e(X(17),Y(17,24),2.6,2.6,'coal',0,2,False)
+    o=np.asarray(c.out()).copy(); m=letras('-50',1); cola(o,np.kron(m,np.ones((2,1),bool)),36-6+int(g*.4),16+int(g*.6),R['crm'][1]); cola(o,letras('%'),52,20+int(g*.7),R['crm'][1]); return o
+def etiqueta_solta(i): return etiqueta(i,True)
+def rasga(i):
+    """a etiqueta se parte em pedacos"""
+    q=etiqueta(5); h,w=q.shape[:2]; H,W=88,104; o=vazio(W,H); t=(i+1)/6; g=np.random.default_rng(420)
+    for a in range(0,w,12):
+        for b in range(0,h,12):
+            dx,dy=(a-w/2)*t*.9+g.uniform(-6,6)*t,(b-h/2)*t*.8+t*t*20+g.uniform(-6,6)*t; p=q[b:b+12,a:a+12]; X,Y=int(W/2-w/2+a+dx),int(H/2-h/2+b+dy)
+            if X<0 or Y<0 or X+p.shape[1]>W or Y+p.shape[0]>H or g.random()<t-.45: continue
+            m=p[...,3]>0; o[Y:Y+p.shape[0],X:X+p.shape[1]][m]=p[m]
+    return o
+def caixas(i):
+    """pilha de caixas de papelao que sobe na frente dele; o pe do quadro e o chao"""
+    w,h=120,112; c=S(w,h); n=(2,4,6,6,6,6,6,6)[i]
+    for k,(x,y,l) in enumerate(((22,110,34),(62,110,38),(98,110,30),(40,82,36),(78,82,34),(58,55,34))):
+        if k>=n: break
+        s=3 if k>=n-2 and i<3 else 0
+        c.f([(x-l/2,y-s),(x+l/2,y-s),(x+l/2,y-27-s),(x-l/2,y-27-s)],'po',.2+.3*(k%2),5,False); c.l([(x,y-s-1),(x,y-26-s)],3.4,'po',4); c.l([(x-l/2,y-20-s),(x+l/2,y-20-s)],1,'po',1)
+    o=np.asarray(c.out()).copy()
+    if i>5: o[ruido(w,h,2.6,430)*.5+.5<(.3,.6)[i-6]]=0
+    return o
+
+R['noi']=hexs('07070f 0e0f1e 181a30 262a48 3a4068')
 R['verde']=hexs('17513f 2a8250 55b565 9be07f f0ffd8')
 R['tilt']=hexs('3d0d2c 8f1f4a e2406a ff9db0 fff0f0')
 EFEITOS={
@@ -398,6 +467,9 @@ EFEITOS={
  'coluna':(coluna,9),'aura':(aura,10),'aura_tilt':(lambda i:aura(i,'tilt'),10),'orbe_alma':(lambda i:orbe(i,'alma'),4),'explosao_alma':(lambda i:explosao(i,'alma',80,75),10),
  'carregando':(carregando,8),'falha':(falha,6),
  'raio':(raio_ceu,8),'arco_eletrico':(arco_eletrico,6),'porta':(porta,7),'expulso':(lambda i:reprovado(i,'EXPULSO'),7),'espirito_bugado':(espirito_bugado,1),
+ 'flecha':(flecha,3),'alvo':(alvo,8),'nota':(nota,4),'agiotas':(agiotas,8),'ping':(ping,5),'circulo_gustavo':(lambda i:circulo(i,'verde',6,4),8),
+ 'lata':(lata,6),'lata_azul':(lata_flor,6),'etiqueta':(etiqueta,6),'etiqueta_solta':(etiqueta_solta,8),'rasga':(rasga,6),'caixas':(caixas,8),'circulo_serginho':(lambda i:circulo(i,'fogo',4,5),8),
+ 'corte_curto':(lambda i:corte(i,'fogo',96,88,.7,7),6),'corte_volta':(lambda i:corte(i,'aco',96,88,-.7,8),6),
  'lama':(lama,4),'espirro_lama':(lambda i:espirro(i,'lodo',96,56,6,.8),8),'mordida':(mordida,7),'garras':(garras,6),'poeira':(poeira,8),'vento':(vento,7),
  'presas':(lambda i:corte(i,'osso',120,112,-.9,3),6),'brilho':(lambda i:brilho(i,'verde'),10),'fumaca':(lambda i:nuvem(i,'vapor',80,8,85),8),
 }
