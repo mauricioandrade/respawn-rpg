@@ -25,6 +25,15 @@
 [ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo"]
 [ext_resource type="Script" path="res://scenes/world/thorn_gate.gd" id="thorn_gate"]
 [ext_resource type="Resource" path="res://data/dialogues/1d_queima.tres" id="burned"]
+[ext_resource type="Script" path="res://scenes/world/boulder_gate.gd" id="boulder_gate"]
+[ext_resource type="Script" path="res://scenes/world/bars_gate.gd" id="bars_gate"]
+[ext_resource type="Resource" path="res://data/dialogues/1d_empurra.tres" id="pushed"]
+[ext_resource type="Resource" path="res://data/dialogues/1d_alavanca.tres" id="pulled"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="daniel_sheet"]
+
+[sub_resource type="AtlasTexture" id="spirit"]
+atlas = ExtResource("daniel_sheet")
+region = Rect2(55, 21, 16, 20)
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 18)
@@ -60,8 +69,15 @@ material = ExtResource("slab_mat")
 [node name="PillarBroken" parent="Props" instance=ExtResource("pillar_broken_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -13.4, 0, -1.8)
 
-[node name="GateBoulder" parent="Props" instance=ExtResource("gate_boulder_pac")]
+[node name="GateBoulder" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_boulder_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0.5, 0, -6.9)
+script = ExtResource("boulder_gate")
+id = &"1d_bloco"
+ability = &"empurrar"
+action = "Empurrar"
+point = NodePath("../../ExaminePoints/Boulder")
+exit = NodePath("../../Exits/RouteDodo")
+after = ExtResource("pushed")
 
 [node name="GateThorns" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_thorns_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 7, 0, -6.9)
@@ -73,8 +89,16 @@ point = NodePath("../../ExaminePoints/Thorns")
 exit = NodePath("../../Exits/Route")
 after = ExtResource("burned")
 
-[node name="GateBars" parent="Props" instance=ExtResource("gate_bars_pac")]
+[node name="GateBars" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_bars_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 13.5, 0, -6.9)
+script = ExtResource("bars_gate")
+id = &"1d_grade"
+ability = &"espirito"
+action = "Mandar o espírito"
+point = NodePath("../../ExaminePoints/Bars")
+exit = NodePath("../../Exits/RouteDaniel")
+after = ExtResource("pulled")
+spirit = SubResource("spirit")
 
 [node name="Lantern1" parent="Props" instance=ExtResource("lantern_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -3.2, 0, -5)
@@ -145,6 +169,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 2)
 [node name="FromRoute" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -4.4)
 
+[node name="FromRouteDodo" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, -4.4)
+
+[node name="FromRouteDaniel" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -4.4)
+
 [node name="Left" type="CollisionShape3D" parent="Bounds"]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -19, 2, 0)
 shape = SubResource("side_shape")
@@ -186,6 +216,24 @@ target_room = "res://scenes/world/room_1e_binga.tscn"
 target_spawn = &"FromLeft"
 
 [node name="Shape" type="CollisionShape3D" parent="Exits/Route"]
+shape = SubResource("route_shape")
+
+[node name="RouteDodo" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 2, -6.85)
+script = ExtResource("room_exit_scr")
+target_room = "res://scenes/world/room_1e_dodo.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteDodo"]
+shape = SubResource("route_shape")
+
+[node name="RouteDaniel" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 2, -6.85)
+script = ExtResource("room_exit_scr")
+target_room = "res://scenes/world/room_1e_daniel.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteDaniel"]
 shape = SubResource("route_shape")
 
 [node name="Hero" parent="."]

@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_1e_dodo.png" id="chao_1e_dodo_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/brick.tres" id="brick_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lousa_velha.png" id="lousa_velha_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/school_desk.tscn" id="school_desk_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/skill_shrine.gd" id="skill_shrine_gd"]
+[ext_resource type="Resource" path="res://data/skills/silencio_na_sala.tres" id="silencio_na_sala_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/1e_silencio.tres" id="1e_silencio_tres"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/carteira.tres" id="carteira_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_1e_dodo_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[node name="Room1E" instance=ExtResource("room_tscn")]
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 2.3
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(1, 0.79, 0.69, 1)
+light_energy = 0.6
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_1e_dodo_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="BoardWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 2.4, -5.9)
+use_collision = true
+size = Vector3(15, 4.8, 0.7)
+material = ExtResource("brick_tres")
+
+[node name="WallTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 5, -5.9)
+use_collision = false
+size = Vector3(9, 0.5, 0.9)
+material = ExtResource("slab_tres")
+
+[node name="SideWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.6, 1.5, -4.4)
+use_collision = true
+size = Vector3(0.7, 3, 3.4)
+material = ExtResource("brick_tres")
+
+[node name="SideRubble" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, 10.4, 0.35, -1.8)
+use_collision = true
+size = Vector3(1.8, 0.7, 1)
+material = ExtResource("slab_tres")
+
+[node name="OldBoard" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 2.75, -5.5)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("lousa_velha_png")
+
+[node name="ChalkRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 0.5, -5.4)
+use_collision = false
+size = Vector3(12, 0.14, 0.4)
+material = ExtResource("wood_tres")
+
+[node name="SchoolDesk1" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(0.995, 0, 0.09983, 0, 1, 0, -0.09983, 0, 0.995, -4.6, 0, -1.6)
+
+[node name="SchoolDesk2" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(0.99281, 0, -0.11971, 0, 1, 0, 0.11971, 0, 0.99281, -1, 0, -1.2)
+
+[node name="SchoolDesk3" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(0.9968, 0, 0.07991, 0, 1, 0, -0.07991, 0, 0.9968, 4.6, 0, -1.4)
+
+[node name="SchoolDesk4" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(0.87758, 0, -0.47943, 0, 1, 0, 0.47943, 0, 0.87758, 8, 0, 0.2)
+
+[node name="SchoolDesk5" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(0.76484, 0, 0.64422, 0, 1, 0, -0.64422, 0, 0.76484, -7.6, 0, -3.8)
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.6, 0, -4.4)
+
+[node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.6, 0, -3.6)
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -15.4, 0, -8)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -11.4, 0, -8.9)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 11.6, 0, -9.8)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 15.6, 0, -8)
+
+[node name="Tree5" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -17, 0, 3)
+
+[node name="Tree6" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 17, 0, 2.1)
+
+[node name="Tree7" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, 18.6, 0, 1.2)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, 5.3)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, 5.4)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 0, 4.8)
+
+[node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 0, -4)
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.8)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1d.tscn"
+target_spawn = &"FromRouteDodo"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Shrine" type="Node3D" parent="Props" node_paths=PackedStringArray("point")]
+script = ExtResource("skill_shrine_gd")
+id = &"1e_silencio"
+skill = ExtResource("silencio_na_sala_tres")
+point = NodePath("../../ExaminePoints/Board")
+lesson = ExtResource("1e_silencio_tres")
+
+[node name="Board" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, -4)
+script = ExtResource("examine_point_gd")
+action = "Ler"
+radius = 2.2
+
+[node name="Desk" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0, -0.7)
+script = ExtResource("examine_point_gd")
+data = ExtResource("carteira_tres")
+radius = 1.9
+
+[node name="Slimes" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, 3)
+id = &"1e_turma"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("gosma_de_musgo_tres"), ExtResource("gosma_de_musgo_tres")])
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.8)
+
+[editable path="Ambience"]

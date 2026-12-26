@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Uma lousa, um giz e uma turma de gosmas que não para quieta. Estou em casa."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Gritar não adianta. O professor escreve, vira e espera. O silêncio vem sozinho."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Dodo aprendeu Silêncio na Sala! Ele cancela o golpe que o inimigo anunciou."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+text = "Três de Autoridade. Com turma de sexta-feira, gastava mais."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

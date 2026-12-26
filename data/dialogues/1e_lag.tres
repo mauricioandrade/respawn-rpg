@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/fantasma.tres" id="fantasma"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Opa. Você é gente ou é NPC?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("fantasma")
+text = "..."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Alô? Está mudo?"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("fantasma")
+text = "Sou gente. Quer dizer, já fui."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+text = "Faz tempo que você está aqui?"
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("fantasma")
+text = "Não, não estou mudo."
+
+[sub_resource type="Resource" id="fala_7"]
+script = ExtResource("2")
+text = "Ele responde a pergunta de antes. O cara morreu com lag!"
+
+[sub_resource type="Resource" id="fala_8"]
+script = ExtResource("2")
+speaker = ExtResource("fantasma")
+text = "Uns duzentos anos."
+
+[sub_resource type="Resource" id="fala_9"]
+script = ExtResource("2")
+text = "Calma. E se eu jogar esse atraso em cima dos outros?"
+
+[sub_resource type="Resource" id="fala_10"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Daniel aprendeu Lag! O golpe que o inimigo anunciou só sai no turno seguinte."
+
+[sub_resource type="Resource" id="fala_11"]
+script = ExtResource("2")
+text = "O lag do meu lado. Morri e fui para o paraíso."
+
+[sub_resource type="Resource" id="fala_12"]
+script = ExtResource("2")
+speaker = ExtResource("fantasma")
+text = "Pode levar. Eu nem uso."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6"), SubResource("fala_7"), SubResource("fala_8"), SubResource("fala_9"), SubResource("fala_10"), SubResource("fala_11"), SubResource("fala_12")])
