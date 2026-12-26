@@ -1,5 +1,4 @@
 [gd_scene format=3]
-
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/gas_pump.tscn" id="gas_pump_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/pillar.tscn" id="pillar_pac"]
@@ -30,6 +29,10 @@
 [ext_resource type="Resource" path="res://data/dialogues/1d_empurra.tres" id="pushed"]
 [ext_resource type="Resource" path="res://data/dialogues/1d_alavanca.tres" id="pulled"]
 [ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="daniel_sheet"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_crates.tscn" id="gate_crates_tscn_n"]
+[ext_resource type="Script" path="res://scenes/world/crates_gate.gd" id="crates_gate_gd_n"]
+[ext_resource type="Resource" path="res://data/dialogues/1d_escada.tres" id="1d_escada_tres_n"]
+[ext_resource type="Resource" path="res://data/examine/janela_alta.tres" id="janela_alta_tres_n"]
 
 [sub_resource type="AtlasTexture" id="spirit"]
 atlas = ExtResource("daniel_sheet")
@@ -235,6 +238,34 @@ target_spawn = &"FromLeft"
 
 [node name="Shape" type="CollisionShape3D" parent="Exits/RouteDaniel"]
 shape = SubResource("route_shape")
+
+[node name="GateCrates" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_crates_tscn_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -6.1)
+script = ExtResource("crates_gate_gd_n")
+id = &"1d_caixas"
+ability = &"empilhar"
+action = "Arrumar"
+point = NodePath("../../ExaminePoints/Crates")
+exit = NodePath("../../Exits/RouteSerginho")
+after = ExtResource("1d_escada_tres_n")
+
+[node name="Crates" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -4.9)
+script = ExtResource("examine_point")
+data = ExtResource("janela_alta_tres_n")
+radius = 1.7
+
+[node name="RouteSerginho" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 2, -5.1)
+script = ExtResource("room_exit_scr")
+target_room = "res://scenes/world/room_1e_serginho.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteSerginho"]
+shape = SubResource("route_shape")
+
+[node name="FromRouteSerginho" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4, 0, -3.6)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 2)

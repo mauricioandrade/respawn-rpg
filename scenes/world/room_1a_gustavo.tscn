@@ -1,0 +1,290 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/1a_celeiro.tres" id="1a_celeiro_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_1a_gustavo.png" id="chao_1a_gustavo_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/tabua.png" id="tabua_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/hay_bale.tscn" id="hay_bale_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cartaz_fiado.png" id="cartaz_fiado_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/espantalho.png" id="espantalho_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/feno.tres" id="feno_tres"]
+[ext_resource type="Resource" path="res://data/examine/fiado.tres" id="fiado_tres"]
+[ext_resource type="Resource" path="res://data/examine/espantalho.tres" id="espantalho_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_1a_gustavo_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="StandardMaterial3D" id="planks"]
+albedo_texture = ExtResource("tabua_png")
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="none"]
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxShape3D" id="scarecrowbody_shape"]
+size = Vector3(1, 2, 0.8)
+
+[node name="Room1A" instance=ExtResource("room_tscn")]
+opening = ExtResource("1a_celeiro_tres")
+opening_id = &"1a_despertar"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.62, 0.3, 1)
+light_energy = 2.5
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(1, 0.79, 0.69, 1)
+light_energy = 0.6
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_1a_gustavo_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="BarnLeft" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.3, 2.5, -5.9)
+use_collision = true
+size = Vector3(5.4, 5, 0.4)
+material = SubResource("planks")
+
+[node name="BarnRight" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 2.5, -5.9)
+use_collision = true
+size = Vector3(3.6, 5, 0.4)
+material = SubResource("planks")
+
+[node name="BarnTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.1, 4.35, -5.9)
+use_collision = false
+size = Vector3(3, 1.3, 0.4)
+material = SubResource("planks")
+
+[node name="BarnSide" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.2, 2.1, -3.8)
+use_collision = true
+size = Vector3(0.4, 4.2, 4)
+material = SubResource("planks")
+
+[node name="BarnBroken" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 1.1, -5.9)
+use_collision = true
+size = Vector3(1.6, 2.2, 0.4)
+material = SubResource("planks")
+
+[node name="Post1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.2, 2.9, -5.6)
+use_collision = true
+size = Vector3(0.4, 5.8, 0.4)
+material = ExtResource("wood_tres")
+
+[node name="Post2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.7, 2.9, -5.6)
+use_collision = true
+size = Vector3(0.4, 5.8, 0.4)
+material = ExtResource("wood_tres")
+
+[node name="Post3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.5, 2.9, -5.6)
+use_collision = true
+size = Vector3(0.4, 5.8, 0.4)
+material = ExtResource("wood_tres")
+
+[node name="Post4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.1, 2.9, -5.6)
+use_collision = true
+size = Vector3(0.4, 5.8, 0.4)
+material = ExtResource("wood_tres")
+
+[node name="Ridge" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 5.9, -5.6)
+use_collision = false
+size = Vector3(13, 0.45, 0.6)
+material = ExtResource("wood_tres")
+
+[node name="Rafter1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.2, 5.9, -3.6)
+use_collision = false
+size = Vector3(0.3, 0.3, 4.4)
+material = ExtResource("wood_tres")
+
+[node name="Rafter2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.6, 5.9, -3.6)
+use_collision = false
+size = Vector3(0.3, 0.3, 4.4)
+material = ExtResource("wood_tres")
+
+[node name="Rafter3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 5.9, -3.6)
+use_collision = false
+size = Vector3(0.3, 0.3, 4.4)
+material = ExtResource("wood_tres")
+
+[node name="GapBody" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.1, 1, -6.1)
+visible = false
+use_collision = true
+size = Vector3(3.2, 2, 0.4)
+material = SubResource("none")
+
+[node name="HayBale1" parent="Props" instance=ExtResource("hay_bale_tscn")]
+transform = Transform3D(0.995, 0, 0.09983, 0, 1, 0, -0.09983, 0, 0.995, -10.2, 0, -4)
+
+[node name="HayBale2" parent="Props" instance=ExtResource("hay_bale_tscn")]
+transform = Transform3D(0.98877, 0, -0.14944, 0, 1, 0, 0.14944, 0, 0.98877, -8, 0, -4.3)
+
+[node name="HayBale3" parent="Props" instance=ExtResource("hay_bale_tscn")]
+transform = Transform3D(0.99875, 0, 0.04998, 0, 1, 0, -0.04998, 0, 0.99875, -9.2, 1.2, -4.1)
+
+[node name="HayBale4" parent="Props" instance=ExtResource("hay_bale_tscn")]
+transform = Transform3D(0.87758, 0, 0.47943, 0, 1, 0, -0.47943, 0, 0.87758, 2.6, 0, -4)
+
+[node name="Sign" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 2.6, -5.66)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cartaz_fiado_png")
+
+[node name="Scarecrow" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 2.95, -3.6)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("espantalho_png")
+
+[node name="ScarecrowBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 1, -3.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/ScarecrowBody"]
+shape = SubResource("scarecrowbody_shape")
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.8, 0, -4.4)
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 6, 0, -8.4)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 9.6, 0, -9.3)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 13.4, 0, -10.2)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 17.4, 0, -8.4)
+
+[node name="Tree5" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 20.6, 0, -9.3)
+
+[node name="Tree6" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -15.8, 0, -3)
+
+[node name="Tree7" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -18.4, 0, -3.9)
+
+[node name="Tree8" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, 17.4, 0, 4.6)
+
+[node name="Tree9" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 20.6, 0, 3.7)
+
+[node name="Tree10" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -17.4, 0, 2.8)
+
+[node name="Tree11" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, -20, 0, 4.6)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 0, 5)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.4, 0, -4.4)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, 5.4)
+
+[node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.8, 0, -0.6)
+
+[node name="Start" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 0, 0.4)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.5, 0, 1.8)
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1b.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Hay" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, -3.2)
+script = ExtResource("examine_point_gd")
+data = ExtResource("feno_tres")
+radius = 2.2
+
+[node name="Sign" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 0, -5)
+script = ExtResource("examine_point_gd")
+data = ExtResource("fiado_tres")
+radius = 2.2
+
+[node name="Scarecrow" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 0, -2.9)
+script = ExtResource("examine_point_gd")
+data = ExtResource("espantalho_tres")
+radius = 2
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 0, 0.4)
+
+[editable path="Ambience"]

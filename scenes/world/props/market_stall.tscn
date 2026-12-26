@@ -1,0 +1,153 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lona.png" id="lona_png"]
+
+[sub_resource type="StandardMaterial3D" id="cloth"]
+albedo_texture = ExtResource("lona_png")
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="fruit1"]
+albedo_color = Color(0.85, 0.25, 0.2, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="fruit_mesh1"]
+material = SubResource("fruit1")
+radius = 0.17
+height = 0.34
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="fruit2"]
+albedo_color = Color(0.92, 0.72, 0.25, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="fruit_mesh2"]
+material = SubResource("fruit2")
+radius = 0.17
+height = 0.34
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="fruit3"]
+albedo_color = Color(0.35, 0.6, 0.25, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="fruit_mesh3"]
+material = SubResource("fruit3")
+radius = 0.17
+height = 0.34
+radial_segments = 8
+rings = 4
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(4.2, 2, 1.5)
+
+[node name="MarketStall" type="Node3D"]
+
+[node name="Post1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 1.8, -0.9)
+size = Vector3(0.18, 3.6, 0.18)
+material = ExtResource("wood_tres")
+
+[node name="Post2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 1.8, -0.9)
+size = Vector3(0.18, 3.6, 0.18)
+material = ExtResource("wood_tres")
+
+[node name="Post3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 1.5, 0.9)
+size = Vector3(0.18, 3, 0.18)
+material = ExtResource("wood_tres")
+
+[node name="Post4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 1.5, 0.9)
+size = Vector3(0.18, 3, 0.18)
+material = ExtResource("wood_tres")
+
+[node name="Counter" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+size = Vector3(4.2, 1.2, 1.5)
+material = ExtResource("wood_tres")
+
+[node name="Awning" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9689, -0.2474, 0, 0.2474, 0.9689, 0, 3.35, 0.1)
+size = Vector3(4.8, 0.12, 2.8)
+material = SubResource("cloth")
+
+[node name="Fringe" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, 1.42)
+size = Vector3(4.8, 0.55, 0.1)
+material = SubResource("cloth")
+
+[node name="Tray1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 1.32, 0.1)
+size = Vector3(1.1, 0.24, 1)
+material = ExtResource("wood_tres")
+
+[node name="Fruit10" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.73, 1.55, 0.36)
+mesh = SubResource("fruit_mesh1")
+
+[node name="Fruit11" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.51, 1.65, 0.16)
+mesh = SubResource("fruit_mesh1")
+
+[node name="Fruit12" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.29, 1.55, 0.36)
+mesh = SubResource("fruit_mesh1")
+
+[node name="Fruit13" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.07, 1.65, 0.16)
+mesh = SubResource("fruit_mesh1")
+
+[node name="Tray2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.32, 0.1)
+size = Vector3(1.1, 0.24, 1)
+material = ExtResource("wood_tres")
+
+[node name="Fruit20" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.33, 1.55, 0.36)
+mesh = SubResource("fruit_mesh2")
+
+[node name="Fruit21" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.11, 1.65, 0.16)
+mesh = SubResource("fruit_mesh2")
+
+[node name="Fruit22" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.11, 1.55, 0.36)
+mesh = SubResource("fruit_mesh2")
+
+[node name="Fruit23" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.33, 1.65, 0.16)
+mesh = SubResource("fruit_mesh2")
+
+[node name="Tray3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 1.32, 0.1)
+size = Vector3(1.1, 0.24, 1)
+material = ExtResource("wood_tres")
+
+[node name="Fruit30" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.07, 1.55, 0.36)
+mesh = SubResource("fruit_mesh3")
+
+[node name="Fruit31" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.29, 1.65, 0.16)
+mesh = SubResource("fruit_mesh3")
+
+[node name="Fruit32" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.51, 1.55, 0.36)
+mesh = SubResource("fruit_mesh3")
+
+[node name="Fruit33" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.73, 1.65, 0.16)
+mesh = SubResource("fruit_mesh3")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")

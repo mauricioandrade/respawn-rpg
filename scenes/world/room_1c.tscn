@@ -1,5 +1,4 @@
 [gd_scene format=3]
-
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_1c.png" id="chao_1c_png"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
@@ -19,6 +18,18 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/corvo_ladrao.tres" id="corvo_ladrao_tres"]
 [ext_resource type="Resource" path="res://data/enemies/lobo_cinzento.tres" id="lobo_cinzento_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_bridge.tscn" id="gate_bridge_tscn_n"]
+[ext_resource type="Script" path="res://scenes/world/bridge_gate.gd" id="bridge_gate_gd_n"]
+[ext_resource type="Resource" path="res://data/dialogues/1c_ponte.tres" id="1c_ponte_tres_n"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha_png_n"]
+[ext_resource type="Resource" path="res://data/examine/corda.tres" id="corda_tres_n"]
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
+
+[sub_resource type="AtlasTexture" id="arrow"]
+atlas = ExtResource("flecha_png_n")
+region = Rect2(0, 0, 56, 18)
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1c_png")
@@ -107,7 +118,7 @@ transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 20.6, 0, 3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.4, 0, -6.2)
 
 [node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
-transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -3, 0, -7)
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -5, 0, -6.9)
 
 [node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 0, -6.6)
@@ -242,6 +253,35 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("corvo_ladrao_tres")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, 3.4)
 id = &"1c_lobo"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("lobo_cinzento_tres")])
+
+[node name="GateBridge" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_bridge_tscn_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -7.4)
+script = ExtResource("bridge_gate_gd_n")
+id = &"1c_ponte"
+ability = &"atirar"
+action = "Atirar"
+point = NodePath("../../ExaminePoints/Bridge")
+exit = NodePath("../../Exits/RouteGustavo")
+after = ExtResource("1c_ponte_tres_n")
+arrow = SubResource("arrow")
+
+[node name="Bridge" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -6.2)
+script = ExtResource("examine_point_gd")
+data = ExtResource("corda_tres_n")
+radius = 2.2
+
+[node name="RouteGustavo" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 2, -7.4)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1e_gustavo.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteGustavo"]
+shape = SubResource("route_shape")
+
+[node name="FromRoute" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -4.6)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 2)

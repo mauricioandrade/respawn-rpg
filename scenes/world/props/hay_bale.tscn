@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/palha.png" id="palha_png"]
+
+[sub_resource type="StandardMaterial3D" id="hay"]
+albedo_texture = ExtResource("palha_png")
+roughness = 0.95
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(2.2, 2, 1.3)
+
+[node name="HayBale" type="Node3D"]
+
+[node name="Bale" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+size = Vector3(2.2, 1.2, 1.3)
+material = SubResource("hay")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")
