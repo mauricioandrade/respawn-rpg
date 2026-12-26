@@ -5,7 +5,7 @@ O que está marcado com **[sugestão]** foi proposto para preencher lacunas e po
 ## Prólogos
 Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas da Terra.
 
-**Dodo, sala de aula.** Douglas dá aula para uma turma que não presta atenção e morre ali mesmo. **[sugestão]** Se empolga, sobe na cadeira para alcançar o topo da lousa e a cadeira cede.
+**Dodo, sala de aula.** Douglas dá aula para uma turma que não presta atenção e morre ali mesmo. **[sugestão]** Sobe na cadeira para alcançar o topo da lousa, recebe a primeira pergunta do ano, se empolga e a cadeira cede.
 
 **Daniel, em casa.** No PC, xingando o time inteiro: todo mundo é ruim, menos ele. Morre de raiva. **[sugestão]** A tela de derrota do jogo dele vira a tela de "você morreu" do nosso.
 
@@ -50,15 +50,42 @@ Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e par
 
 | Herói | General | Quem é | Aparência de referência |
 |---|---|---|---|
-| Dodo | **Tarkrysio** | *a definir* | Cabelo grisalho curto, terno azul-marinho, gravata azul estampada, testa franzida |
+| Dodo | **Tarkrysio** | Quem cortou o orçamento dos professores | Cabelo grisalho curto, terno azul-marinho, gravata azul estampada, testa franzida |
 | Binga | *falta definir* | | |
 | Daniel | **Rito Jogos** | A empresa do jogo em forma de gente | Gigante cósmico: casaco feito de céu estrelado, olhos acesos, sorriso, planetas em volta das mãos |
 | Gustavo | **Tonho Strala** | O agiota que cobra dele | Cavanhaque desenhado, óculos de lente escura, terno risca de giz, gravata florida frouxa |
-| Serginho | **Vraunelas** | *a definir* | Idoso, calvo, camisa listrada, dedo levantado de quem dá conselho |
-| Rael | **Tokinho** | Boneco feito de toras de madeira | Olhos em brasa, punhos de ferro, correntes, um broto na cabeça |
+| Serginho | **Vraunelas** | Médico perito do INSS que cortou a aposentadoria dele | Idoso, calvo, camisa listrada, dedo levantado de quem dá conselho |
+| Rael | **Tokinho** | A revolução das madeiras: boneco feito de toras | Olhos em brasa, punhos de ferro, correntes, um broto na cabeça |
 | Mauricio Joker | **Bolsolauro** | *a definir* | Cabelo castanho escuro curto, terno escuro, gravata clara, broche na lapela |
 | Anderson | **Hepson** | Mecha montado com pedaços de impressoras | Sem imagem |
-| Pedro | **Cariri** | *a definir* | Muito musculoso, barba curta, óculos aviador, tatuagem no braço, bermuda clara |
+| Pedro | **Cariri** | O fitness em pessoa | Muito musculoso, barba curta, óculos aviador, tatuagem no braço, bermuda clara |
+
+### Provocações e golpes já definidos
+Porcentagem de dano é sobre a vida máxima do herói. Os generais entram com o combate da fase em que aparecerem.
+
+Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender corta o dano pela metade. As moedas roubadas voltam se o herói vencer.
+
+**Cariri** (Pedro): "Você tem elo, mas e shape? Tá tendo?"
+- **Creize, Creize!:** atordoa por 1 turno.
+- **Islaicedi:** desliza e joga gelo. Deixa com Frost: o herói recebe 10% a mais de dano.
+- **Eu quero, eu posso:** canaliza um raio de energia e causa bastante dano.
+
+**Tarkrysio** (Dodo): "Você não merece o salário que o Taxad te deu, agora sofra!"
+- **Corte Salarial:** um tapa. 15% de dano e leva 20% das moedas.
+- **Marreta de Valores:** uma marreta vermelha e amarela de brinquedo. 30% de dano e leva 5% das moedas.
+- **Invocação do Tigrinho:** joga um tigre no herói. 20% de dano e leva 20% das moedas.
+
+**Vraunelas** (Serginho): "Você está bem apto para trabalhar, pode voltar para o seu trabalho!"
+- **Perícia Negada:** joga uma carteira de trabalho. 35% de dano.
+- **Você é preguiçoso:** 20% de dano e causa Lentidão: no turno seguinte o herói tem uma ação em vez de duas.
+- **Você deve para o INSS:** 40% de dano e leva 20% das moedas.
+
+**Tokinho** (Rael): "Você cortou muitos dos meus descendentes, agora você vai pagar!"
+- **Serra Cega:** por 2 turnos, o ataque básico do Rael não causa dano e as habilidades causam 20% a menos.
+- **Mokutoco: Floresta de Farpas:** espinhos e estacas de madeira. Sangramento de 20% da vida.
+- **Mil Tapas de Tora:** uma estátua de mil mãos estapeia o herói. 45% de dano.
+
+Faltam: Rito Jogos, Tonho Strala, Bolsolauro, Hepson e o general do Binga.
 
 - As imagens ficam em `referencias/generais/`, fora do repositório.
 - São caricaturas: parecidas de propósito, para reconhecer na hora, mas com desenho nosso em pixel art, não cópia. É tudo ficção.
