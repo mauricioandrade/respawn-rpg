@@ -11,6 +11,7 @@ starting_items = Dictionary[ExtResource("2"), int]({
 ExtResource("pocao"): 3
 })
 items = Array[ExtResource("2")]([ExtResource("pocao")])
+equipped_limit = 4
 experience_needed = Array[int]([20, 30, 40, 50])
 reference_level = 5
 first_level_ratio = 0.8

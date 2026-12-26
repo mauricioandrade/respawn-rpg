@@ -8,6 +8,9 @@ extends Resource
 ## Todos os itens do jogo, para o save achar cada um pelo id.
 @export var items: Array[ItemData] = []
 
+## Quantas habilidades o herói leva para a luta. O ataque simples não conta.
+@export var equipped_limit: int
+
 @export_group("Níveis")
 ## Experiência para sair de cada nível: a primeira posição leva do 1 ao 2.
 @export var experience_needed: Array[int] = []

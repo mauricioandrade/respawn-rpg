@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_daniel.png" id="circulo_daniel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/falha.png" id="falha"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/coluna.png" id="coluna"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_daniel")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.851, 0.184, 0.541, 1)
+light_energy = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sheet = ExtResource("falha")
+frames = 6
+fps = 12.0
+anchor = 0.8
+is_mirrored = false
+offset = Vector3(2.1, 0.8, 0.7)
+glow = 1.4
+light_color = Color(0.851, 0.184, 0.541, 1)
+light_energy = 3.0
+shake = 0.15
+sparks = 14
+spark_color = Color(0.208, 0.878, 0.878, 1)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.45
+sheet = ExtResource("coluna")
+frames = 9
+fps = 16.0
+stands = true
+offset = Vector3(2.1, 0, 0.4)
+glow = 1.4
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.75
+dim = 0.45
+zoom = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

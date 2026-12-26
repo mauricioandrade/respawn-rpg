@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/expulso_de_sala.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"expulso_de_sala"
+display_name = "Expulso de Sala"
+description = "Cancela o golpe anunciado e bate forte."
+scope = 1
+gauge_cost = 5
+power = 40.0
+intent_effect = 1
+effect = ExtResource("fx")

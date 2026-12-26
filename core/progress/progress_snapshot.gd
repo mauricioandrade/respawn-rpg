@@ -10,6 +10,8 @@ var coins: int = 0
 var camp: StringName
 var items: Dictionary[StringName, int] = {}
 var skills: Array[StringName] = []
+## Vazio nos saves de antes das builds.
+var equipped: Array[StringName] = []
 var cleared: Array[StringName] = []
 
 
@@ -23,6 +25,7 @@ func to_dictionary() -> Dictionary:
 		"camp": String(camp),
 		"items": items,
 		"skills": skills,
+		"equipped": equipped,
 		"cleared": cleared,
 	}
 
@@ -37,6 +40,8 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	for key: String in ["skills", "cleared"]:
 		if not _is_id_list(source.get(key)):
 			return null
+	if not _is_id_list(source.get("equipped", [])):
+		return null
 	# Os primeiros saves da versão 2 ainda não tinham acampamento.
 	var saved_camp: Variant = source.get("camp", "")
 	if not saved_camp is String or (saved_camp != "" and not (saved_camp as String).is_valid_ascii_identifier()):
@@ -54,6 +59,8 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 		snapshot.items[StringName(id)] = int(source["items"][id])
 	for id: String in source["skills"]:
 		snapshot.skills.append(StringName(id))
+	for id: String in source.get("equipped", []):
+		snapshot.equipped.append(StringName(id))
 	for id: String in source["cleared"]:
 		snapshot.cleared.append(StringName(id))
 	return snapshot

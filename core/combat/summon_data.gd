@@ -11,5 +11,7 @@ extends Resource
 @export var absorption: float
 ## Força extra com a barra do herói cheia (0.5 = 50% a mais).
 @export var full_gauge_bonus: float
+## O que cada golpe dela faz com o golpe anunciado pelo alvo.
+@export var intent_effect: SkillData.IntentEffect = SkillData.IntentEffect.NONE
 ## Animação do golpe dela.
 @export var effect: EffectData

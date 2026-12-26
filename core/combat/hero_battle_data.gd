@@ -10,5 +10,6 @@ extends Resource
 @export var skills: Array[SkillData] = []
 ## Já prontas, mas que ele só aprende mais adiante na campanha.
 @export var later_skills: Array[SkillData] = []
+@export var fusions: Array[FusionData] = []
 ## Vazio para quem só usa magia.
 @export var gauge: GaugeData

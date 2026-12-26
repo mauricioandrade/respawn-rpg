@@ -154,9 +154,8 @@ func _use_skill(skill: SkillData, target: int) -> void:
 	_change_magic(skill.magic_restored - skill.magic_cost)
 	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
 	if skill.summon != null:
-		hero.summon = skill.summon
-		hero.summon_turns.append(skill.summon.turns)
-		_emit(BattleEvent.Type.SUMMONED, BattleEvent.HERO, BattleEvent.HERO, hero.summon_turns.size())
+		hero.summons.append(ActiveSummon.new(skill.summon))
+		_emit(BattleEvent.Type.SUMMONED)
 	for index: int in targets:
 		_strike(skill, index)
 		if outcome != Outcome.ONGOING:
@@ -198,9 +197,7 @@ func _strike(skill: SkillData, target: int) -> void:
 		_damage_enemy(target, power, element)
 	if not enemy.is_alive():
 		return
-	if skill.intent_effect != SkillData.IntentEffect.NONE and enemy.can_be_blocked():
-		enemy.blocked = skill.intent_effect
-		_emit(BattleEvent.Type.INTENT_BLOCKED, BattleEvent.HERO, target, 0.0, enemy.intent().id)
+	_block_intent(target, skill.intent_effect)
 	if skill.applied_status != &"" and skill.applied_status not in enemy.statuses:
 		enemy.statuses.append(skill.applied_status)
 		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, skill.applied_status)
@@ -232,24 +229,27 @@ func _flee() -> void:
 
 
 func _summons_attack() -> void:
-	if hero.summon_turns.is_empty():
-		return
-	var power: float = hero.summon.power * (1.0 + hero.summon.full_gauge_bonus * hero.gauge_ratio())
-	for i: int in hero.summon_turns.size():
+	for i: int in hero.summons.size():
+		var summon: SummonData = hero.summons[i].data
 		var target: int = _first_alive()
 		_emit(BattleEvent.Type.SUMMON_ATTACK, BattleEvent.HERO, target, i)
-		_damage_enemy(target, power)
+		_damage_enemy(target, summon.power * (1.0 + summon.full_gauge_bonus * hero.gauge_ratio()))
 		if outcome != Outcome.ONGOING:
 			return
+		_block_intent(target, summon.intent_effect)
 	# O tempo passa antes do golpe dos inimigos: quem acabou de sair não absorve dano.
-	var remaining: Array[int] = []
-	for turns: int in hero.summon_turns:
-		if turns > 1:
-			remaining.append(turns - 1)
-	var ended: bool = remaining.size() < hero.summon_turns.size()
-	hero.summon_turns = remaining
-	if ended:
-		_emit(BattleEvent.Type.SUMMON_ENDED, BattleEvent.HERO, BattleEvent.HERO, remaining.size())
+	for i: int in range(hero.summons.size() - 1, -1, -1):
+		hero.summons[i].turns_left -= 1
+		if hero.summons[i].turns_left == 0:
+			hero.summons.remove_at(i)
+			_emit(BattleEvent.Type.SUMMON_ENDED, BattleEvent.HERO, BattleEvent.HERO, i)
+
+
+func _block_intent(target: int, effect: SkillData.IntentEffect) -> void:
+	var enemy: BattleEnemy = enemies[target]
+	if effect != SkillData.IntentEffect.NONE and enemy.is_alive() and enemy.can_be_blocked():
+		enemy.blocked = effect
+		_emit(BattleEvent.Type.INTENT_BLOCKED, BattleEvent.HERO, target, 0.0, enemy.intent().id)
 
 
 func _enemies_attack() -> void:

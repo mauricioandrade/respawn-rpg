@@ -18,9 +18,9 @@ enum Type {
 	SHELL_BROKEN, ## target: inimigo que perdeu a couraça
 	SHELL_RESTORED, ## target: inimigo que a recuperou
 	DEFENDED,
-	SUMMONED, ## amount: quantos em campo
+	SUMMONED, ## entra depois dos que já estão em campo
 	SUMMON_ATTACK, ## amount: qual deles, a partir de 0
-	SUMMON_ENDED, ## amount: quantos em campo
+	SUMMON_ENDED, ## amount: qual deles saiu, a partir de 0
 	DEATH,
 	FINISHED, ## amount: Battle.Outcome
 }

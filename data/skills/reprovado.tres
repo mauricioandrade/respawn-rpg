@@ -7,7 +7,7 @@
 script = ExtResource("1")
 id = &"reprovado"
 display_name = "Reprovado"
-description = "Mais forte quanto menos vida o alvo tiver."
+description = "Mais forte em alvo ferido."
 scope = 1
 gauge_cost = 3
 power = 44.0

@@ -11,12 +11,13 @@ var coins: int
 ## Sala do último acampamento em que esteve. Vazio: ainda não achou nenhum.
 var camp: StringName
 var items: Dictionary[ItemData, int]
-## Atributos e habilidades do herói no nível atual.
+## Atributos no nível atual, com as habilidades que ele está levando.
 var stats: HeroBattleData
 
 var _base: HeroBattleData
 var _config: CampaignConfig
 var _learned: Array[SkillData] = []
+var _equipped: Array[SkillData] = []
 var _cleared: Array[StringName] = []
 
 
@@ -25,6 +26,7 @@ func _init(base: HeroBattleData, config: CampaignConfig) -> void:
 	_config = config
 	coins = config.starting_coins
 	items = config.starting_items.duplicate()
+	_equipped = base.skills.slice(0, config.equipped_limit)
 	_refresh_stats()
 	recover(1.0)
 
@@ -39,11 +41,56 @@ func is_cleared(id: StringName) -> bool:
 	return id in _cleared
 
 
-## Aprende uma das habilidades que a ficha guarda para mais tarde.
+## Aprende uma das habilidades que a ficha guarda para mais tarde. Se couber, já leva para a luta.
 func learn(skill: SkillData) -> void:
-	if skill in _base.later_skills and skill not in _learned:
+	if skill in _learnable() and skill not in _learned:
 		_learned.append(skill)
+		if not is_build_full():
+			_equipped.append(skill)
 		_refresh_stats()
+
+
+## Tudo o que ele sabe, levando ou não.
+func known_skills() -> Array[SkillData]:
+	return _base.skills + _learned
+
+
+func is_equipped(skill: SkillData) -> bool:
+	return skill in _equipped
+
+
+func is_build_full() -> bool:
+	return _equipped.size() >= _config.equipped_limit
+
+
+## A última não sai: sem nenhuma, o menu de habilidades ficaria vazio.
+func can_toggle(skill: SkillData) -> bool:
+	return _equipped.size() > 1 if is_equipped(skill) else skill in known_skills() and not is_build_full()
+
+
+## Põe ou tira uma habilidade das que ele leva para a luta.
+func toggle(skill: SkillData) -> void:
+	if not can_toggle(skill):
+		return
+	if is_equipped(skill):
+		_equipped.erase(skill)
+	else:
+		_equipped.append(skill)
+	_refresh_stats()
+
+
+## Receitas que ainda não viraram habilidade.
+func open_fusions() -> Array[FusionData]:
+	return _base.fusions.filter(func(fusion: FusionData) -> bool: return fusion.result not in _learned)
+
+
+func can_fuse(fusion: FusionData) -> bool:
+	return fusion in open_fusions() and fusion.first in known_skills() and fusion.second in known_skills()
+
+
+func fuse(fusion: FusionData) -> void:
+	if can_fuse(fusion):
+		learn(fusion.result)
 
 
 func is_full(item: ItemData) -> bool:
@@ -105,6 +152,8 @@ func snapshot() -> ProgressSnapshot:
 		saved.items[item.id] = items[item]
 	for skill: SkillData in _learned:
 		saved.skills.append(skill.id)
+	for skill: SkillData in _equipped:
+		saved.equipped.append(skill.id)
 	saved.cleared = _cleared.duplicate()
 	return saved
 
@@ -120,7 +169,12 @@ func restore(saved: ProgressSnapshot) -> void:
 		var item: ItemData = _config.item_by_id(id)
 		if item != null:
 			items[item] = mini(saved.items[id], item.max_carried)
-	_learned = _base.later_skills.filter(func(skill: SkillData) -> bool: return skill.id in saved.skills)
+	_learned = _learnable().filter(func(skill: SkillData) -> bool: return skill.id in saved.skills)
+	_equipped = known_skills().filter(func(skill: SkillData) -> bool: return skill.id in saved.equipped)
+	# Save de antes das builds: leva as primeiras que couberem.
+	if _equipped.is_empty():
+		_equipped = known_skills()
+	_equipped = _equipped.slice(0, _config.equipped_limit)
 	_cleared = saved.cleared.duplicate()
 	_refresh_stats()
 	life = clampf(saved.life, 1.0, stats.life)
@@ -142,6 +196,13 @@ func _gain_experience(amount: int) -> bool:
 	return true
 
 
+func _learnable() -> Array[SkillData]:
+	var skills: Array[SkillData] = _base.later_skills.duplicate()
+	for fusion: FusionData in _base.fusions:
+		skills.append(fusion.result)
+	return skills
+
+
 func _refresh_stats() -> void:
 	var ratio: float = _config.stat_ratio(level)
 	stats = _base.duplicate()
@@ -149,4 +210,5 @@ func _refresh_stats() -> void:
 	stats.magic = roundi(_base.magic * ratio)
 	stats.attack = roundf(_base.attack * ratio)
 	stats.defense = roundf(_base.defense * ratio)
-	stats.skills = _base.skills + _learned
+	# Sempre na ordem em que aprendeu, para o menu da batalha não mudar de lugar.
+	stats.skills = known_skills().filter(is_equipped)

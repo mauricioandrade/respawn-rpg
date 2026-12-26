@@ -9,6 +9,7 @@ const CALM_GLOW: float = 0.9
 const FULL_GLOW: float = 2.3
 
 var _spirits: Array[Sprite3D] = []
+var _summons: Array[SummonData] = []
 var _time: float = 0.0
 var _glow: float = CALM_GLOW
 
@@ -20,27 +21,32 @@ func _process(delta: float) -> void:
 		_spirits[i].modulate = Color(_glow, _glow, _glow)
 
 
-func set_amount(amount: int, look: Texture2D) -> void:
-	while _spirits.size() > amount:
-		var gone: Sprite3D = _spirits.pop_front()
-		var leaving: Tween = gone.create_tween()
-		leaving.tween_property(gone, "scale", Vector3(0.05, 2.2, 1.0), 0.2)
-		leaving.tween_callback(gone.queue_free)
-	while _spirits.size() < amount:
-		var spirit := Sprite3D.new()
-		spirit.texture = look
-		spirit.pixel_size = BattleUnit.PIXEL_SIZE * SCALE
-		spirit.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		spirit.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-		spirit.scale = Vector3.ONE * 0.05
-		add_child(spirit)
-		_spirits.append(spirit)
-		spirit.position = _home(_spirits.size() - 1) + Vector3.DOWN * 2.0
-	for i: int in _spirits.size():
-		var arriving: Tween = _spirits[i].create_tween().set_parallel()
-		arriving.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		arriving.tween_property(_spirits[i], "position", _home(i), 0.35)
-		arriving.tween_property(_spirits[i], "scale", Vector3.ONE, 0.35)
+func add(summon: SummonData) -> void:
+	var spirit := Sprite3D.new()
+	spirit.texture = summon.sprite
+	spirit.pixel_size = BattleUnit.PIXEL_SIZE * SCALE
+	spirit.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	spirit.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	spirit.scale = Vector3.ONE * 0.05
+	add_child(spirit)
+	_spirits.append(spirit)
+	_summons.append(summon)
+	spirit.position = _home(_spirits.size() - 1) + Vector3.DOWN * 2.0
+	_settle()
+
+
+func remove(index: int) -> void:
+	var gone: Sprite3D = _spirits.pop_at(index)
+	_summons.remove_at(index)
+	var leaving: Tween = gone.create_tween()
+	leaving.tween_property(gone, "scale", Vector3(0.05, 2.2, 1.0), 0.2)
+	leaving.tween_callback(gone.queue_free)
+	_settle()
+
+
+## O espírito que está na tela agora. As regras já podem estar alguns eventos à frente.
+func summon_at(index: int) -> SummonData:
+	return _summons[index]
 
 
 ## ratio é o quanto a barra do herói está cheia.
@@ -55,6 +61,14 @@ func dive(index: int, place: Vector3) -> void:
 	tween.tween_property(spirit, "position", place - position + Vector3(0.8, 0.0, 0.3), DIVE_SECONDS).set_ease(Tween.EASE_IN)
 	tween.tween_interval(0.1)
 	tween.tween_property(spirit, "position", _home(index), 0.3).set_ease(Tween.EASE_OUT)
+
+
+func _settle() -> void:
+	for i: int in _spirits.size():
+		var arriving: Tween = _spirits[i].create_tween().set_parallel()
+		arriving.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		arriving.tween_property(_spirits[i], "position", _home(i), 0.35)
+		arriving.tween_property(_spirits[i], "scale", Vector3.ONE, 0.35)
 
 
 func _home(index: int) -> Vector3:

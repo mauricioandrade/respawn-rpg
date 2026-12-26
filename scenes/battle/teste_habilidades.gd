@@ -1,6 +1,6 @@
 extends Node
 ## Bancada para ver as habilidades: abra esta cena e aperte F6.
-## 1, 2 e 3 trocam de herói. Já inclui as habilidades que ele só aprende mais adiante.
+## 1, 2 e 3 trocam de herói. Já inclui as fusões e o que ele só aprende mais adiante.
 
 const HEROES: Array[HeroData] = [
 	preload("res://data/heroes/binga.tres"),
@@ -44,6 +44,8 @@ func _full_hero(hero: HeroData) -> HeroData:
 	var copy: HeroData = hero.duplicate()
 	copy.battle = hero.battle.duplicate()
 	copy.battle.skills = hero.battle.skills + hero.battle.later_skills
+	for fusion: FusionData in hero.battle.fusions:
+		copy.battle.skills.append(fusion.result)
 	return copy
 
 

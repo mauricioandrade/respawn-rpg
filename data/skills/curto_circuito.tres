@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/curto_circuito.tres" id="fx"]
+[ext_resource type="Resource" path="res://data/effects/curto_salto.tres" id="salto"]
+
+[resource]
+script = ExtResource("1")
+id = &"curto_circuito"
+display_name = "Curto-Circuito"
+description = "Acerta todos. Dobro em Encharcado."
+scope = 2
+magic_cost = 12
+power = 30.0
+consumed_status = &"encharcado"
+consumed_multiplier = 2.0
+consumed_effect = ExtResource("salto")
+effect = ExtResource("fx")

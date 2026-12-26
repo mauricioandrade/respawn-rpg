@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/espirito_bugado.tres" id="fx"]
+[ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirito_bugado.png" id="look"]
+[ext_resource type="Resource" path="res://data/effects/espirito_travado.tres" id="hit"]
+
+[sub_resource type="Resource" id="spirit"]
+script = ExtResource("2")
+display_name = "Espírito Bugado"
+sprite = ExtResource("look")
+power = 7.0
+turns = 2
+limit = 2
+absorption = 0.12
+full_gauge_bonus = 0.6666667
+intent_effect = 2
+effect = ExtResource("hit")
+
+[resource]
+script = ExtResource("1")
+id = &"espirito_bugado"
+display_name = "Espírito Bugado"
+description = "Espírito fraco que atrasa o golpe do alvo."
+magic_cost = 18
+summon = SubResource("spirit")
+effect = ExtResource("fx")

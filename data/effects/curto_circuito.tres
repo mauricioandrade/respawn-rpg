@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_binga.png" id="circulo_binga"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/faisca.png" id="faisca"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/raio.png" id="raio"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/arco_eletrico.png" id="arco_eletrico"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_binga")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(1, 0.88, 0.45, 1)
+light_energy = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.1
+sheet = ExtResource("faisca")
+frames = 4
+fps = 20.0
+duration = 0.5
+loop_from = 0
+offset = Vector3(0.6, 2.95, 0.3)
+copies = 3
+interval = 0.1
+spread = Vector3(0.3, 0.3, 0.1)
+glow = 1.7
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.74
+sheet = ExtResource("raio")
+frames = 8
+fps = 18.0
+stands = true
+offset = Vector3(0, 0, 0.6)
+glow = 1.9
+sparks = 26
+spark_color = Color(1, 0.88, 0.45, 1)
+spark_speed = 8.0
+light_color = Color(1, 0.88, 0.45, 1)
+light_energy = 5.0
+shake = 0.35
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.86
+sheet = ExtResource("arco_eletrico")
+frames = 6
+fps = 20.0
+duration = 0.45
+loop_from = 0
+anchor = 0.4
+offset = Vector3(0, 0, 0.8)
+copies = 3
+interval = 0.07
+spread = Vector3(0.4, 0.4, 0.2)
+glow = 1.6
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.55
+hit_time = 0.8
+dim = 0.65
+zoom = 0.3
+hit_stop = 0.08
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

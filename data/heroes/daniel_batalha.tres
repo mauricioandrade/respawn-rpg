@@ -7,6 +7,9 @@
 [ext_resource type="Resource" path="res://data/skills/respira_fundo.tres" id="respira_fundo"]
 [ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
 [ext_resource type="Resource" path="res://data/skills/lag.tres" id="lag"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Resource" path="res://data/skills/espirito_bugado.tres" id="espirito_bugado"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_espirito_bugado.tres" id="lesson"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -15,6 +18,13 @@ maximum = 100
 gain_when_hit = 16
 loses_turn_when_full = true
 value_after_lost_turn = 40
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("invocar")
+second = ExtResource("lag")
+result = ExtResource("espirito_bugado")
+lesson = ExtResource("lesson")
 
 [resource]
 script = ExtResource("1")
@@ -26,3 +36,4 @@ basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_fundo")])
 later_skills = Array[ExtResource("2")]([ExtResource("lag")])
 gauge = SubResource("gauge")
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])

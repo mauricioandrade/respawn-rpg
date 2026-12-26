@@ -7,9 +7,8 @@ var magic: int
 var gauge: int = 0
 var is_defending: bool = false
 var loses_next_turn: bool = false
-## Turnos que restam para cada espírito em campo.
-var summon_turns: Array[int] = []
-var summon: SummonData
+## Espíritos em campo, do mais antigo para o mais novo.
+var summons: Array[ActiveSummon] = []
 
 
 func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
@@ -33,9 +32,12 @@ func can_pay(skill: SkillData) -> bool:
 
 
 func has_room_for(new_summon: SummonData) -> bool:
-	return new_summon == null or summon_turns.size() < new_summon.limit
+	return new_summon == null or summons.size() < new_summon.limit
 
 
 ## Parte do dano que passa pelos espíritos em campo.
 func summon_protection() -> float:
-	return 1.0 - summon.absorption * summon_turns.size() if summon != null else 1.0
+	var absorbed: float = 0.0
+	for summon: ActiveSummon in summons:
+		absorbed += summon.data.absorption
+	return 1.0 - absorbed

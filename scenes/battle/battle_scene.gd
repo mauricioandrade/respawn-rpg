@@ -161,8 +161,9 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.ACTION:
 			await _play_action(event)
 		BattleEvent.Type.SUMMON_ATTACK:
-			_ui.say("O espírito ataca!")
-			_effect = battle.hero.summon.effect
+			var summon: SummonData = _spirits.summon_at(int(event.amount))
+			_ui.say("%s ataca!" % summon.display_name)
+			_effect = summon.effect
 			_pace = 1.0
 			_spirits.dive(int(event.amount), _enemy_units[event.target].point(0.5))
 			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
@@ -202,8 +203,11 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.DEFENDED:
 			_ui.say("%s se defende." % _hero_data.display_name)
 			await _effects.play(DEFEND_EFFECT, _hero_unit, [])
-		BattleEvent.Type.SUMMONED, BattleEvent.Type.SUMMON_ENDED:
-			_spirits.set_amount(int(event.amount), battle.hero.summon.sprite)
+		BattleEvent.Type.SUMMONED:
+			_spirits.add(_skill.summon)
+			await _pause(0.4)
+		BattleEvent.Type.SUMMON_ENDED:
+			_spirits.remove(int(event.amount))
 			await _pause(0.4)
 		BattleEvent.Type.DEATH:
 			if event.target == BattleEvent.HERO:
