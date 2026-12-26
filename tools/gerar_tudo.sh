@@ -13,5 +13,6 @@ python3 inimigos.py
 python3 regiao1.py
 python3 efeitos.py
 python3 abertura.py
+python3 titulo.py
 python3 scenes.py
 python3 texturas_3d.py
