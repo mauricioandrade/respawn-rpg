@@ -20,7 +20,8 @@ Estilo: **HD-2D**. A referência principal é o protótipo em `docs/prototipo-hd
 | Caminhada com roupa da Terra | 80x96 por quadro | `assets/herois/<nome>_terra.png` |
 | Batalha | 128x96 por quadro, pé em y=91 | `assets/herois/<nome>_batalha.png` |
 | Efeito | varia, em uma linha | `assets/efeitos/<nome>.png` |
-| Retrato | 96x96 | `assets/retratos/<nome>.png` |
+| Retrato | 96x96 | `assets/retratos/<nome>.png`; com a roupa da Terra, `<nome>_terra.png` |
+| NPC | 80x96 por quadro, em uma linha, pé em y=91 | `assets/npcs/<nome>.png` |
 | Fonte | 8 px (Press Start 2P, licença OFL) | `assets/fonts/` |
 
 ## Folha de batalha
@@ -53,6 +54,9 @@ O chão do protótipo é uma textura única (`tex/ground.png`) com as bordas já
 - **Daniel:** cabelo crespo curto, testa alta, bigode e barba rala, contas e fantasma
 - **Gustavo:** óculos aviador sempre, cabelo castanho curto para trás, barba cheia aparada, corrente, arco e aljava
 
+## Abertura
+Deus, cliente, carro, texturas do posto e do salão e o bipe da bomba saem de `tools/abertura.py`. A bomba do posto é a mesma da região 1, só que nova.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
@@ -62,4 +66,4 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, Gustavo com roupa da Terra, inimigos das regiões 2 a 5, Deus, Rei Demônio, NPCs, cenários dos prólogos, ícones.
+Animação de queda, ataque com roupa da Terra, Gustavo com roupa da Terra, inimigos das regiões 2 a 5, Rei Demônio, demais NPCs, cenários dos prólogos do Dodo, do Daniel e do Gustavo, ícones.

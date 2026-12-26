@@ -9,7 +9,7 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 
 **Daniel, em casa.** No PC, xingando o time inteiro: todo mundo é ruim, menos ele. Morre de raiva. **[sugestão]** A tela de derrota do jogo dele vira a tela de "você morreu" do nosso.
 
-**Binga, posto de gasolina.** Fim de turno no posto. **[sugestão]** Um cliente pede "completa" e a bomba não para nunca. Um clarão, e o último som é o bipe da bomba.
+**Binga, posto de gasolina.** Fim de turno no posto. Um cliente que só sabe dizer "completa" faz a bomba encher para sempre. Desligar não adianta. Um clarão, e o último som é o bipe da bomba.
 
 **Gustavo, fugindo da cobrança.** Deve dinheiro para uns agiotas e passa o prólogo se escondendo deles. Tenta uma pedrada para distraí-los, erra feio, entrega o esconderijo e eles o pegam. Tudo em tom de comédia, sem mostrar violência: a tela escurece com a mão no ombro dele e "Boa noite, seu Gustavo."
 
