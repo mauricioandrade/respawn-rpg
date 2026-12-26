@@ -6,5 +6,6 @@ python3 herois.py
 python3 gustavo.py
 python3 inimigos.py
 python3 efeitos.py
+python3 abertura.py
 python3 scenes.py
 python3 texturas_3d.py
