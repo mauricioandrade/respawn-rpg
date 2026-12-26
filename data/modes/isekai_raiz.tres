@@ -13,4 +13,4 @@ enemy_life_multiplier = 1.05
 enemy_damage_multiplier = 1.12
 retry_life_bonus = 0.0
 extra_boss_hits = 1
-camp_heals_fully = false
+camp_heal_ratio = 0.7

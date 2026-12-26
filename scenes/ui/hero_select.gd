@@ -213,7 +213,7 @@ func _confirm() -> void:
 			_go_to(Step.MODE if _save.status == SaveResult.Status.MISSING else Step.CAMPAIGN)
 		Step.CAMPAIGN:
 			if _options[_option_index] == CONTINUE:
-				_leave(hero, _mode_by_id(_save.data.mode_id), _save.data.room_id, _save.data.spawn)
+				_leave(hero, _mode_by_id(_save.data.mode_id), _save.data.room_id, _save.data.spawn, _save.data.progress)
 			else:
 				_go_to(Step.ERASE)
 		Step.ERASE:
@@ -247,11 +247,15 @@ func _mode_by_id(id: StringName) -> ModeData:
 	return null
 
 
-func _leave(hero: HeroData, mode: ModeData, room_id: StringName, spawn: StringName) -> void:
+func _leave(
+	hero: HeroData, mode: ModeData, room_id: StringName, spawn: StringName, progress: ProgressSnapshot = null
+) -> void:
 	_is_leaving = true
-	enter_world.call(hero, mode, room_id, spawn)
+	enter_world.call(hero, mode, room_id, spawn, progress)
 
 
-func _enter_world(hero: HeroData, mode: ModeData, room_id: StringName, spawn: StringName) -> void:
-	GameState.begin(hero, mode)
+func _enter_world(
+	hero: HeroData, mode: ModeData, room_id: StringName, spawn: StringName, progress: ProgressSnapshot
+) -> void:
+	GameState.begin(hero, mode, progress)
 	SceneRouter.go_to_room(GameState.room_path(room_id), spawn, Facing.Direction.DOWN)

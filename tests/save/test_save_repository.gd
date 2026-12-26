@@ -77,3 +77,44 @@ func test_damaged_files_are_corrupt(text: String = use_parameters([
 func test_newer_version_is_not_read() -> void:
 	_write_raw('{"version": 99, "hero": "binga"}')
 	assert_eq(_repository.read(&"binga").status, SaveResult.Status.NEWER_VERSION)
+
+
+func test_progress_round_trip() -> void:
+	var progress := ProgressSnapshot.new()
+	progress.level = 3
+	progress.experience = 12
+	progress.life = 41.5
+	progress.magic = 9
+	progress.coins = 27
+	progress.items = {&"pocao": 2}
+	progress.skills = [&"poca"]
+	progress.cleared = [&"1d_lobo"]
+	_repository.write(SaveData.new(&"binga", &"aventura", &"room_1d", &"FromLeft", progress))
+	var result := _repository.read(&"binga")
+	assert_eq(result.status, SaveResult.Status.OK)
+	assert_eq_deep(result.data.progress.to_dictionary(), progress.to_dictionary())
+
+
+func test_version_one_still_opens_without_progress() -> void:
+	_write_raw('{"version": 1, "hero": "binga", "mode": "aventura", "room": "room_1d", "spawn": "FromLeft"}')
+	var result := _repository.read(&"binga")
+	assert_eq(result.status, SaveResult.Status.OK)
+	assert_eq(result.data.room_id, &"room_1d")
+	assert_null(result.data.progress)
+
+
+func test_damaged_progress_is_corrupt(change: Array = use_parameters([
+	["level", 0], ["level", "3"], ["coins", -1], ["life", null], ["items", []], ["items", {"pocao": "x"}],
+	["skills", [1]], ["cleared", {}],
+])) -> void:
+	var progress: Dictionary = ProgressSnapshot.new().to_dictionary()
+	progress[change[0]] = change[1]
+	_write_raw(JSON.stringify({
+		"version": 2, "hero": "binga", "mode": "aventura", "room": "room_1a", "spawn": "Start", "progress": progress,
+	}))
+	assert_eq(_repository.read(&"binga").status, SaveResult.Status.CORRUPT)
+
+
+func test_version_two_needs_progress() -> void:
+	_write_raw('{"version": 2, "hero": "binga", "mode": "aventura", "room": "room_1a", "spawn": "Start"}')
+	assert_eq(_repository.read(&"binga").status, SaveResult.Status.CORRUPT)

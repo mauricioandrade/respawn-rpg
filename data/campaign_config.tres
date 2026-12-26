@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CampaignConfig" format=3]
+
+[ext_resource type="Script" path="res://core/progress/campaign_config.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/item_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/items/pocao.tres" id="pocao"]
+
+[resource]
+script = ExtResource("1")
+starting_coins = 0
+starting_items = Dictionary[ExtResource("2"), int]({
+ExtResource("pocao"): 3
+})
+items = Array[ExtResource("2")]([ExtResource("pocao")])
+experience_needed = Array[int]([20, 30, 40, 50])
+reference_level = 5
+first_level_ratio = 0.8
+level_gap = 2
+gap_multiplier = 0.5
+victory_life_ratio = 0.1
+victory_magic_ratio = 0.3

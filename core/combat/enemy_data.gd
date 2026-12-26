@@ -12,3 +12,8 @@ extends Resource
 @export var defense: float
 ## Golpes em ordem, um por turno; no fim, recomeça.
 @export var moves: Array[EnemyMoveData] = []
+
+@export_group("Recompensa")
+@export var level: int = 1
+@export var experience: int
+@export var coins: int

@@ -7,6 +7,7 @@ const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel"]
 var _original_saves: SaveRepository
 var _screen: HeroSelect
 var _chosen: Array = []
+var _progress: ProgressSnapshot
 
 
 func before_all() -> void:
@@ -18,7 +19,10 @@ func before_each() -> void:
 	_clear()
 	_chosen = []
 	_screen = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
-	_screen.enter_world = func(hero: HeroData, mode: ModeData, room: StringName, spawn: StringName) -> void:
+	_screen.enter_world = func(
+		hero: HeroData, mode: ModeData, room: StringName, spawn: StringName, progress: ProgressSnapshot
+	) -> void:
+		_progress = progress
 		_chosen = [hero.id, mode.id, room, spawn]
 	add_child_autofree(_screen)
 
@@ -27,8 +31,7 @@ func after_all() -> void:
 	_clear()
 	DirAccess.remove_absolute(DIRECTORY)
 	GameState.saves = _original_saves
-	GameState.hero = null
-	GameState.mode = null
+	GameState.reset()
 
 
 func _clear() -> void:
@@ -63,6 +66,14 @@ func test_continue_goes_back_to_saved_room() -> void:
 	GameState.saves.write(SaveData.new(&"dodo", &"historia", &"room_1d", &"FromLeft"))
 	_press([&"move_right", &"ui_accept", &"ui_accept"])
 	assert_eq(_chosen, [&"dodo", &"historia", &"room_1d", &"FromLeft"])
+
+
+func test_continue_brings_the_progress_back() -> void:
+	var saved := ProgressSnapshot.new()
+	saved.level = 3
+	GameState.saves.write(SaveData.new(&"binga", &"aventura", &"room_1d", &"FromLeft", saved))
+	_press([&"ui_accept", &"ui_accept"])
+	assert_eq(_progress.level, 3)
 
 
 func test_new_campaign_over_a_save_asks_first() -> void:

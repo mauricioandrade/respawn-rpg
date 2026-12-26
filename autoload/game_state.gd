@@ -5,20 +5,43 @@ const SAVE_DIRECTORY: String = "user://saves"
 const ROOM_PATH: String = "res://scenes/world/%s.tscn"
 const FIRST_ROOM: StringName = &"room_1a"
 const FIRST_SPAWN: StringName = &"Start"
+const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")
+const DEFAULT_HERO: HeroData = preload("res://data/heroes/binga.tres")
 
 var hero: HeroData
 var mode: ModeData
+## Sempre existe: sem campanha, é um progresso novo do herói padrão.
+var progress: HeroProgress
 ## Batalha que a cena de batalha deve abrir.
 var battle: BattleRequest
-## Encontros já vencidos. Voltam ao recarregar a campanha.
-var defeated: Array[StringName] = []
 var saves := SaveRepository.new(SAVE_DIRECTORY)
 
+# Última chegada a uma sala. É para onde se volta ao carregar ou ao perder.
+var _room_id: StringName
+var _spawn: StringName
 
-func begin(chosen_hero: HeroData, chosen_mode: ModeData) -> void:
+
+func _init() -> void:
+	reset()
+
+
+func begin(chosen_hero: HeroData, chosen_mode: ModeData, saved: ProgressSnapshot = null) -> void:
 	hero = chosen_hero
 	mode = chosen_mode
-	defeated.clear()
+	battle = null
+	progress = HeroProgress.new(chosen_hero.battle, CONFIG)
+	if saved != null:
+		progress.restore(saved)
+
+
+## Sai da campanha sem mexer no save.
+func reset() -> void:
+	begin(DEFAULT_HERO, null)
+	hero = null
+
+
+func hero_or_default() -> HeroData:
+	return hero if hero != null else DEFAULT_HERO
 
 
 ## Lê o save e confere também se a sala dele ainda existe.
@@ -33,10 +56,24 @@ func room_path(room_id: StringName) -> String:
 	return ROOM_PATH % room_id
 
 
+func last_room_path() -> String:
+	return room_path(_room_id)
+
+
+func last_spawn() -> StringName:
+	return _spawn
+
+
 func record_arrival(path: String, spawn: StringName) -> void:
+	_room_id = path.get_file().get_basename()
+	_spawn = spawn
+	save()
+
+
+## Grava o progresso atual com a última chegada como lugar.
+func save() -> void:
 	if hero == null:
 		return
-	var room_id: StringName = path.get_file().get_basename()
-	var error: Error = saves.write(SaveData.new(hero.id, mode.id, room_id, spawn))
+	var error: Error = saves.write(SaveData.new(hero.id, mode.id, _room_id, _spawn, progress.snapshot()))
 	if error != OK:
 		push_error("Não consegui salvar a campanha de %s: %s" % [hero.display_name, error_string(error)])

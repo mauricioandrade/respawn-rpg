@@ -31,3 +31,6 @@ life = 64.0
 attack = 20.0
 defense = 12.0
 moves = Array[ExtResource("2")]([SubResource("respingo"), SubResource("respingo"), SubResource("achatar")])
+level = 1
+experience = 20
+coins = 4

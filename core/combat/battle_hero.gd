@@ -18,6 +18,12 @@ func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
 	magic = hero_data.magic
 
 
+## Entra na luta com o que sobrou da anterior.
+func enter_with(current_life: float, current_magic: int) -> void:
+	life = clampf(current_life, 1.0, max_life)
+	magic = clampi(current_magic, 0, data.magic)
+
+
 func gauge_ratio() -> float:
 	return float(gauge) / data.gauge.maximum if data.gauge != null else 0.0
 

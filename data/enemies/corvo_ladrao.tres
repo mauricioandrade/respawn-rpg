@@ -31,3 +31,6 @@ life = 34.0
 attack = 22.0
 defense = 10.0
 moves = Array[ExtResource("2")]([SubResource("bicada"), SubResource("bicada"), SubResource("rasante")])
+level = 2
+experience = 14
+coins = 6

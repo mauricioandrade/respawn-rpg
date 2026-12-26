@@ -1,0 +1,138 @@
+extends GutTest
+## Nível, recompensa e o que passa de uma batalha para a outra.
+
+var _config: CampaignConfig = load("res://data/campaign_config.tres")
+var _combat: CombatConfig = load("res://data/combat_config.tres")
+var _potion: ItemData = load("res://data/items/pocao.tres")
+var _mode: ModeData = load("res://data/modes/aventura.tres")
+var _binga: HeroBattleData = (load("res://data/heroes/binga.tres") as HeroData).battle
+var _progress: HeroProgress
+
+
+func before_each() -> void:
+	_progress = HeroProgress.new(_binga, _config)
+
+
+func _enemy(experience: int, level: int = 1, coins: int = 5) -> EnemyData:
+	var enemy: EnemyData = (load("res://data/enemies/gosma_de_musgo.tres") as EnemyData).duplicate()
+	enemy.experience = experience
+	enemy.level = level
+	enemy.coins = coins
+	return enemy
+
+
+func _battle(enemies: Array[EnemyData]) -> Battle:
+	var battle := Battle.new(
+		_progress.stats, _progress.items, enemies, _mode, _combat, RandomNumberGenerator.new()
+	)
+	battle.hero.enter_with(_progress.life, _progress.magic)
+	return battle
+
+
+func test_reference_level_has_the_documented_stats() -> void:
+	var saved := ProgressSnapshot.new()
+	saved.level = _config.reference_level
+	_progress.restore(saved)
+	assert_eq(_progress.stats.life, _binga.life)
+	assert_eq(_progress.stats.magic, _binga.magic)
+	assert_eq(_progress.stats.attack, _binga.attack)
+	assert_eq(_progress.stats.defense, _binga.defense)
+
+
+func test_first_level_is_weaker_and_starts_full() -> void:
+	assert_lt(_progress.stats.life, _binga.life)
+	assert_eq(_progress.life, _progress.stats.life)
+	assert_eq(_progress.items[_potion], _config.starting_items[_potion])
+
+
+func test_win_adds_experience_and_coins() -> void:
+	var reward := _progress.win(_battle([_enemy(5), _enemy(6)]))
+	assert_eq(reward.experience, 11)
+	assert_eq(_progress.experience, 11)
+	assert_eq(_progress.coins, _config.starting_coins + 10)
+	assert_eq(reward.new_level, 0)
+
+
+func test_level_up_carries_the_rest_and_heals() -> void:
+	_progress.life = 10.0
+	var needed: int = _config.experience_needed[0] + _config.experience_needed[1]
+	var reward := _progress.win(_battle([_enemy(needed + 3)]))
+	assert_eq(reward.new_level, 3)
+	assert_eq(_progress.experience, 3)
+	assert_eq(_progress.life, _progress.stats.life)
+	assert_eq(_progress.magic, _progress.stats.magic)
+
+
+func test_max_level_gains_only_coins() -> void:
+	_progress.win(_battle([_enemy(9999)]))
+	assert_eq(_progress.level, _config.max_level())
+	var reward := _progress.win(_battle([_enemy(50, 5)]))
+	assert_eq(reward.experience, 0)
+	assert_eq(reward.coins, 5)
+	assert_eq(_progress.experience, 0)
+
+
+func test_weak_enemies_give_less_experience() -> void:
+	var enemy := _enemy(40, 1)
+	assert_eq(_config.experience_from(enemy, 1), 40)
+	assert_eq(_config.experience_from(enemy, 1 + _config.level_gap), 40)
+	assert_eq(_config.experience_from(enemy, 2 + _config.level_gap), roundi(40 * _config.gap_multiplier))
+
+
+func test_win_keeps_wounds_and_used_potions() -> void:
+	var battle := _battle([_enemy(1)])
+	battle.hero.life = 20.0
+	battle.items[_potion] = 1
+	_progress.win(battle)
+	assert_almost_eq(_progress.life, 20.0 + _progress.stats.life * _config.victory_life_ratio, 0.01)
+	assert_eq(_progress.items[_potion], 1)
+
+
+func test_extra_life_of_a_retry_does_not_stay() -> void:
+	var battle := _battle([_enemy(1)])
+	battle.hero.life = 500.0
+	_progress.keep_from(battle)
+	assert_eq(_progress.life, _progress.stats.life)
+
+
+func test_recover_never_takes_life_away() -> void:
+	_progress.recover(0.7)
+	assert_eq(_progress.life, _progress.stats.life)
+	_progress.life = 1.0
+	_progress.recover(0.5)
+	assert_almost_eq(_progress.life, _progress.stats.life * 0.5, 0.01)
+
+
+func test_learns_only_what_the_hero_can_learn() -> void:
+	var known: int = _progress.stats.skills.size()
+	_progress.learn(load("res://data/skills/lag.tres"))
+	assert_eq(_progress.stats.skills.size(), known)
+	_progress.learn(load("res://data/skills/poca.tres"))
+	_progress.learn(load("res://data/skills/poca.tres"))
+	assert_eq(_progress.stats.skills.size(), known + 1)
+
+
+func test_snapshot_restores_everything() -> void:
+	_progress.win(_battle([_enemy(33)]))
+	_progress.learn(load("res://data/skills/poca.tres"))
+	_progress.clear(&"1a_gosma")
+	_progress.life = 12.0
+	_progress.magic = 7
+	var other := HeroProgress.new(_binga, _config)
+	other.restore(_progress.snapshot())
+	assert_eq_deep(other.snapshot().to_dictionary(), _progress.snapshot().to_dictionary())
+	assert_true(other.is_cleared(&"1a_gosma"))
+	assert_eq(other.stats.skills, _progress.stats.skills)
+
+
+func test_restore_ignores_what_no_longer_exists() -> void:
+	var saved := ProgressSnapshot.new()
+	saved.level = 999
+	saved.life = 9999.0
+	saved.items = {&"espada_lendaria": 1}
+	saved.skills = [&"voar"]
+	_progress.restore(saved)
+	assert_eq(_progress.level, _config.max_level())
+	assert_eq(_progress.life, _progress.stats.life)
+	assert_eq(_progress.items.size(), 0)
+	assert_eq(_progress.stats.skills, _binga.skills)

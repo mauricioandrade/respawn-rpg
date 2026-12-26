@@ -13,4 +13,5 @@ extends Resource
 ## Vida extra ao tentar de novo depois de perder (0.2 = 20%).
 @export var retry_life_bonus: float
 @export var extra_boss_hits: int
-@export var camp_heals_fully: bool
+## Até quanto da vida e da magia o acampamento recupera (1.0 = tudo).
+@export var camp_heal_ratio: float = 1.0
