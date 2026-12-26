@@ -172,6 +172,16 @@ def javali(i):
     return c.out()
 
 INIMIGOS={'gosma_de_musgo':gosma,'lobo_cinzento':lobo,'corvo_ladrao':corvo,'javali_de_musgo':javali}
+# ---------- variacoes por troca de cor ----------
+def com(cores,f):
+    def g(i):
+        antes={k:R[k] for k in cores}; R.update(cores)
+        try: return f(i)
+        finally: R.update(antes)
+    return g
+INIMIGOS['javali_seco']=com({'mus':hexs('2a1c12 4a3320 73552f 9c7b42 c4a25c e6cd8c')},javali)   # musgo seco, depois do vapor
+INIMIGOS['lobo_alfa']=com({'wf':hexs('0e0a14 1e1626 352538 543a4c 7d5a66 b8949a')},lobo)
+
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','inimigos')
     os.makedirs(saida,exist_ok=True)
