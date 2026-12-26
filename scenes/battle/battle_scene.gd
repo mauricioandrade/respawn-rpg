@@ -178,6 +178,18 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.GAUGE_CHANGED:
 			_ui.status.set_gauge(event.amount)
 			_spirits.set_power(event.amount / _hero_data.battle.gauge.maximum)
+		BattleEvent.Type.LIFE_CHARGED:
+			var gauge: GaugeData = _hero_data.battle.gauge
+			_ui.say(gauge.charge_message)
+			_effect = gauge.charge_effect
+			_pace = 1.0
+			await _effects.play(_effect, _hero_unit, [_hero_unit])
+			await _play_damage(event)
+		BattleEvent.Type.AIM_CHANGED:
+			_ui.status.set_aim(int(event.amount) as BattleHero.Aim)
+		BattleEvent.Type.RICOCHET:
+			_effect = _hero_data.battle.aim.ricochet_effect
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.STATUS_ADDED:
 			var status: StatusData = _status(event.key)
 			_enemy_units[event.target].show_status(status)
@@ -234,7 +246,10 @@ func _play_action(event: BattleEvent) -> void:
 		await _effects.play(_effect, _hero_unit, [])
 	else:
 		_ui.say("%s usa %s!" % [_hero_data.display_name, _skill.display_name])
-		_effect = _skill.effect
+		var is_crooked: bool = event.amount > 0.0
+		if is_crooked:
+			_ui.say("A flecha saiu torta!")
+		_effect = _skill.crooked_effect if is_crooked else _skill.effect
 		await _effects.play(_effect, _hero_unit, _units_hit(event.target))
 
 

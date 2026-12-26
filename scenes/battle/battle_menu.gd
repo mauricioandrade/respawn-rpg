@@ -73,7 +73,7 @@ func _show_root() -> void:
 		flee_text = "Não dá para fugir de um chefe."
 	var has_items: bool = _battle.items.values().any(func(amount: int) -> bool: return amount > 0)
 	_show_options([
-		Option.new(attack.display_name, attack.description, _pick_skill.bind(attack)),
+		Option.new(attack.display_name, SkillText.describe(attack, _battle.hero.data.gauge), _pick_skill.bind(attack)),
 		Option.new("Habilidade", "Golpes da sua classe.", _show_skills),
 		Option.new("Item", "Usa algo da bolsa." if has_items else "A bolsa está vazia.", _show_items, has_items),
 		Option.new("Defender", "Recebe menos da metade do dano neste turno.", _choose.bind(BattleAction.defend())),
@@ -116,10 +116,18 @@ func _pick_skill(skill: SkillData) -> void:
 		var action := BattleAction.use_skill(skill, target)
 		# Só o primeiro nome, para caber na coluna.
 		var short_name: String = _battle.enemies[target].data.display_name.get_slice(" ", 0)
-		var option := Option.new(short_name, "Quem recebe o golpe?", _choose.bind(action), _battle.is_valid(action))
+		var option := Option.new(short_name, _target_text(skill, target), _choose.bind(action), _battle.is_valid(action))
 		option.target = target
 		options.append(option)
 	_show_options(options, _show_root)
+
+
+# A flecha torta não acerta quem ele mira: a caixa diz quem ela vai acertar.
+func _target_text(skill: SkillData, target: int) -> String:
+	if not skill.follows_aim or _battle.hero.aim() != BattleHero.Aim.CROOKED:
+		return "Quem recebe o golpe?"
+	var hit: BattleEnemy = _battle.enemies[_battle.ricochet_target(target)]
+	return "Torta: vai bater em %s." % hit.data.display_name
 
 
 func _targets() -> Array[int]:

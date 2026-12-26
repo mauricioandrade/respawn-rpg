@@ -11,10 +11,22 @@ const EMPTY := Color("0c0a16")
 const ACTION_ON := Color("ffe27a")
 const ACTION_OFF := Color("404873")
 
+const AIM_TEXTS: Dictionary[BattleHero.Aim, String] = {
+	BattleHero.Aim.CROOKED: "Mira torta",
+	BattleHero.Aim.STRAIGHT: "Mira certa",
+	BattleHero.Aim.STRONG: "Mira forte",
+}
+const AIM_COLORS: Dictionary[BattleHero.Aim, Color] = {
+	BattleHero.Aim.CROOKED: Color("ff8d5a"),
+	BattleHero.Aim.STRAIGHT: Color("9be07f"),
+	BattleHero.Aim.STRONG: Color("ffe27a"),
+}
+
 var _values: Array[Vector2] = []
 var _colors: Array[Color] = [LIFE, MAGIC]
 var _actions: int = 0
 var _labels: Array[Label] = []
+var _aim: Label
 
 
 func setup(hero: BattleHero, accent: Color) -> void:
@@ -23,11 +35,14 @@ func setup(hero: BattleHero, accent: Color) -> void:
 	var names: Array[String] = ["VIDA", "MAGIA"]
 	if hero.data.gauge != null:
 		_values.append(Vector2(hero.gauge, hero.data.gauge.maximum))
-		names.append(hero.data.gauge.display_name.left(5).to_upper())
+		var gauge: GaugeData = hero.data.gauge
+		names.append(gauge.short_name if gauge.short_name != "" else gauge.display_name.left(5).to_upper())
 	for i: int in names.size():
 		_add_label(names[i], Vector2(0, i * ROW), Vector2(48, 8), HORIZONTAL_ALIGNMENT_LEFT)
 		_labels.append(_add_label("", Vector2(112, i * ROW), Vector2(56, 8), HORIZONTAL_ALIGNMENT_RIGHT))
 	_add_label("Ações", Vector2(0, 3 * ROW), Vector2(48, 8), HORIZONTAL_ALIGNMENT_LEFT)
+	if hero.data.aim != null:
+		_aim = _add_label("", Vector2(84, 3 * ROW), Vector2(84, 8), HORIZONTAL_ALIGNMENT_RIGHT)
 	_refresh()
 
 
@@ -41,6 +56,12 @@ func set_magic(value: float) -> void:
 
 func set_gauge(value: float) -> void:
 	_set_value(2, value)
+
+
+## Como sai a próxima flecha, sempre à vista.
+func set_aim(aim: BattleHero.Aim) -> void:
+	_aim.text = AIM_TEXTS[aim]
+	_aim.add_theme_color_override("font_color", AIM_COLORS[aim])
 
 
 func set_actions(amount: int) -> void:

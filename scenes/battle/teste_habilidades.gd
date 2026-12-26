@@ -1,11 +1,13 @@
 extends Node
 ## Bancada para ver as habilidades: abra esta cena e aperte F6.
-## 1, 2 e 3 trocam de herói. Já inclui as fusões e o que ele só aprende mais adiante.
+## Os números trocam de herói. Já inclui as fusões e o que ele só aprende mais adiante.
 
 const HEROES: Array[HeroData] = [
 	preload("res://data/heroes/binga.tres"),
 	preload("res://data/heroes/dodo.tres"),
 	preload("res://data/heroes/daniel.tres"),
+	preload("res://data/heroes/gustavo.tres"),
+	preload("res://data/heroes/serginho.tres"),
 ]
 const MODE: ModeData = preload("res://data/modes/aventura.tres")
 const BATTLE: PackedScene = preload("res://scenes/battle/battle.tscn")
