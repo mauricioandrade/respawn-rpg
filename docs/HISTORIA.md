@@ -21,6 +21,8 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 
 **Anderson Cagnin, manutenção de impressora.** Está consertando uma impressora durante uma tempestade e leva uma descarga de raio. **[sugestão]** Ele troca o cartucho, tira o papel atolado, reinicia. A máquina enfim imprime uma página, "ERRO", e o raio cai.
 
+**Pedro Polises, a academia.** Personal trainer. Morre em um acidente no supino. **[sugestão]** Tudo em tom de comédia: ele passa o dia dizendo aos alunos para nunca treinar pesado sem ajuda. Na hora dele, sozinho na academia, põe mais um disco. A tela corta e só se ouve a barra. O Deus: "Causa da morte: não seguiu o próprio conselho."
+
 ## O salão do Deus
 Um Deus com pressa e uma prancheta anuncia a classe e a regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio.
 
@@ -38,14 +40,15 @@ O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles de
 | Rael | *a definir* | *a definir* |
 | Mauricio | *a definir* | *a definir* |
 | Anderson | *a definir* | *a definir* |
+| Pedro | *a definir* | *a definir* |
 
 ## Virada [sugestão]
 O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele.
 
 ## Finais [sugestão]
 1. **Voltar:** o herói acorda segundos antes de morrer, lembrando de tudo.
-2. **Ficar:** Dodo abre uma escola, Binga abre um posto para dragões, Daniel treina um time. Os dos outros cinco estão a definir.
-3. **Verdadeiro** (zerar com os oito): as cópias do mundo se juntam e os oito vão cobrar satisfação do Deus.
+2. **Ficar:** Dodo abre uma escola, Binga abre um posto para dragões, Daniel treina um time. Os dos outros seis estão a definir.
+3. **Verdadeiro** (zerar com os nove): as cópias do mundo se juntam e os nove vão cobrar satisfação do Deus.
 
 ## Tom
 - **Binga:** calmo, piada seca, resolve rápido.
@@ -55,5 +58,6 @@ O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca c
 - **Rael [sugestão]:** romântico sem freio, se apaixona no meio da luta e leva fora até de monstro.
 - **Mauricio [sugestão]:** seco e formal, fala como quem lê sentença. Não tira os óculos nem de noite.
 - **Anderson [sugestão]:** tranquilo e curioso, trata tudo como defeito de impressora: "já tentou desligar e ligar?"
+- **Pedro [sugestão]:** animado e motivador, conta golpe como repetição ("mais uma!") e dá dica de postura até para monstro.
 
 Os agiotas e o marido revoltado são uma piada entre amigos: é tudo ficção.

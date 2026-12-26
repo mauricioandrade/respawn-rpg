@@ -3,12 +3,12 @@
 Título provisório: **Respawn**
 
 ## Em uma frase
-Um frentista, um professor, um cara que joga o dia todo no PC, um que foge de agiota, um repositor de mercado, um operador de serra, um servidor do tribunal e um técnico de impressora morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.
+Um frentista, um professor, um cara que joga o dia todo no PC, um que foge de agiota, um repositor de mercado, um operador de serra, um servidor do tribunal, um técnico de impressora e um personal trainer morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.
 
 ## Pilares
 1. **Um herói, uma campanha.** Quem você escolhe é quem você joga do começo ao fim. Sem grupo, sem troca.
 2. **A vida antiga vira poder.** Toda habilidade nasce da profissão ou mania do herói.
-3. **Vale zerar oito vezes.** Mesmas regiões, com rotas, soluções de chefe e história próprias de cada um.
+3. **Vale zerar nove vezes.** Mesmas regiões, com rotas, soluções de chefe e história próprias de cada um.
 
 ## Ciclo do jogo
 Explorar → escolher rota → batalha por turnos → acampamento (salvar, melhorar) → chefe → nova região.
@@ -94,8 +94,23 @@ Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortal
 - **Trocar Cartucho:** repõe as tintas.
 - Mais tarde: **Tinta Preta** (as três juntas, explosão em todos), **Atolamento** (trava o golpe anunciado), **Modo Rascunho** (fórmulas mais fracas pela metade da tinta).
 
-### A definir para os quatro novos
-Atributos, habilidade no mapa e rota exclusiva do Serginho, do Rael, do Mauricio e do Anderson.
+### Pedro Polises: a carta certa (fase 6)
+Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele tira: vermelha, amarela ou azul. Isso está definido; daqui para baixo é **[sugestão]**.
+
+| Carta | Efeito |
+|---|---|
+| Vermelha | Dano alto |
+| Amarela | Dano médio, e o próximo golpe do alvo sai mais fraco |
+| Azul | Dano baixo e devolve magia |
+
+- **Baralho:** 9 cartas, 3 de cada cor. As usadas só voltam quando o baralho acaba, então dá para contar o que ainda falta sair. A sorte existe, mas quem presta atenção joga melhor.
+- **Mão:** ele vê 3 cartas e escolhe qual jogar. A próxima do baralho aparece virada para cima.
+- **Embaralhar:** troca a mão inteira e recupera um pouco de magia.
+- **Trinca** (três da mesma cor seguidas): o efeito da cor sai dobrado. **Sequência** (uma de cada, em qualquer ordem): a terceira carta acerta todos.
+- Mais tarde: **Carta na Manga** (guarda uma carta para quando quiser), **Mais Uma Repetição** (joga de novo a última carta), **Chuva de Cartas** (joga a mão toda de uma vez).
+
+### A definir para os cinco novos
+Atributos, habilidade no mapa e rota exclusiva do Serginho, do Rael, do Mauricio, do Anderson e do Pedro.
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.
@@ -131,7 +146,7 @@ Primeiras ideias, com nomes provisórios:
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
 - Zerar com um libera uma lembrança para os outros.
-- Zerar com os oito libera o final verdadeiro.
+- Zerar com os nove libera o final verdadeiro.
 
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.

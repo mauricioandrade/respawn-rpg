@@ -45,7 +45,7 @@ O chão do protótipo é uma textura única (`tex/ground.png`) com as bordas já
 - Contorno dos personagens na cor escura da própria roupa, não preto puro
 - Rampas de 4 a 6 cores por material, definidas em `tools/pixelkit.py`
 - Pontilhado só no cenário; personagens em cores chapadas
-- Cor de identidade: Binga roxo e dourado, Dodo prata, azul e vermelho, Daniel grafite e verde-água, Gustavo verde e couro, Serginho laranja queimado e creme, Rael preto, couro e amarelo de máquina, Mauricio toga preta com bordô e dourado, Anderson jaleco branco com ciano, magenta e amarelo
+- Cor de identidade: Binga roxo e dourado, Dodo prata, azul e vermelho, Daniel grafite e verde-água, Gustavo verde e couro, Serginho laranja queimado e creme, Rael preto, couro e amarelo de máquina, Mauricio toga preta com bordô e dourado, Anderson jaleco branco com ciano, magenta e amarelo, Pedro azul-noite com forro âmbar
 - Proporção de umas 3 cabeças de altura
 
 ## Traços que não podem sumir
@@ -57,6 +57,7 @@ O chão do protótipo é uma textura única (`tex/ground.png`) com as bordas já
 - **Rael:** careca, óculos retangulares pretos, barba cheia e comprida, sorriso aberto, corpo grande, avental de couro, serra circular, fivela de coração
 - **Mauricio Joker:** cabelo preto curto com volume, óculos escuros sempre, bigode fino, antebraços tatuados, placa de militar, malhete-machado
 - **Anderson Cagnin:** boné branco sempre, bigode fino e cavanhaque pequeno, corrente prateada, frascos e três cartuchos de tinta nas costas
+- **Pedro Polises:** cabelo castanho escuro curto e penteado para cima, barba rala, sorriso largo, porte atlético, capa longa de gola alta, cartas vermelha, amarela e azul. Nunca usa chapéu
 
 ## Abertura
 Deus, cliente, carro, texturas do posto e do salão e o bipe da bomba saem de `tools/abertura.py`. A bomba do posto é a mesma da região 1, só que nova.
