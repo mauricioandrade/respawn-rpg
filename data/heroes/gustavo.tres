@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/gustavo.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/gustavo.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/gustavo_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/gustavo_batalha.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/herois/gustavo_terra.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/retratos/gustavo_terra.png" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"gustavo"
+display_name = "Gustavo"
+class_label = "Arqueiro"
+tagline = "Devia na Terra,
+erra o alvo no outro mundo."
+difficulty_label = "Média"
+prologue = "res://scenes/prologue/back_alley.tscn"
+first_room = &"room_1a_gustavo"
+map_ability = &"atirar"
+walk_sheet = ExtResource("2")
+earth_sheet = ExtResource("6")
+battle_sheet = ExtResource("5")
+portrait = ExtResource("3")
+earth_portrait = ExtResource("7")
+accent = Color(0.3, 0.62, 0.34, 1)
+accent_light = Color(0.61, 0.88, 0.5, 1)
+life_bars = 5
+magic_bars = 4
+defense_bars = 4
+battle = ExtResource("4")

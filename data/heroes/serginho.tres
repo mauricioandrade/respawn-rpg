@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/serginho.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/serginho.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/serginho_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/serginho_batalha.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/herois/serginho_terra.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/retratos/serginho_terra.png" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"serginho"
+display_name = "Serginho"
+class_label = "Ladino"
+tagline = "Repositor na Terra,
+sumido no outro mundo."
+difficulty_label = "Média"
+prologue = "res://scenes/prologue/stockroom.tscn"
+first_room = &"room_1a_serginho"
+map_ability = &"empilhar"
+walk_sheet = ExtResource("2")
+earth_sheet = ExtResource("6")
+battle_sheet = ExtResource("5")
+portrait = ExtResource("3")
+earth_portrait = ExtResource("7")
+accent = Color(0.93, 0.47, 0.16, 1)
+accent_light = Color(1, 0.72, 0.42, 1)
+life_bars = 6
+magic_bars = 5
+defense_bars = 4
+battle = ExtResource("4")

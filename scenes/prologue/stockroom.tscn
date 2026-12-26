@@ -1,0 +1,642 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/stockroom.gd" id="stockroom_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/estoque_1_inicio.tres" id="estoque_1_inicio_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/estoque_2_meia.tres" id="estoque_2_meia_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/estoque_3_aviso.tres" id="estoque_3_aviso_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/estoque_4_torta.tres" id="estoque_4_torta_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/taco.png" id="taco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/azulejo.png" id="azulejo_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/reboco.png" id="reboco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/prateleira.png" id="prateleira_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/precos.png" id="precos_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/fardo_vermelho.png" id="fardo_vermelho_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/fardo_azul.png" id="fardo_azul_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/caixa.png" id="caixa_png"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/lata.png" id="lata_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/estoque_prateleira.tres" id="estoque_prateleira_tres"]
+[ext_resource type="Resource" path="res://data/examine/estoque_caixas.tres" id="estoque_caixas_tres"]
+[ext_resource type="AudioStream" path="res://assets/sons/desaba.wav" id="desaba_wav"]
+[ext_resource type="AudioStream" path="res://assets/sons/lata_rolando.wav" id="lata_rolando_wav"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.04, 0.05, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.74, 0.82, 1, 1)
+ambient_light_energy = 0.42
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("azulejo_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(40, 24)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(30, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.94, 0.95, 0.98, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="wall_low"]
+albedo_color = Color(0.9, 0.5, 0.24, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="metal"]
+albedo_color = Color(0.6, 0.64, 0.74, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="shelffoot1_shape"]
+size = Vector3(6.2, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="shelffoot2_shape"]
+size = Vector3(6.2, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="shelffoot3_shape"]
+size = Vector3(6.2, 2, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="tube"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(0.9, 0.97, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="StandardMaterial3D" id="pack_vermelho"]
+albedo_color = Color(0.6, 0.1, 0.14, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="pack_azul"]
+albedo_color = Color(0.1, 0.3, 0.62, 1)
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="palletbody_shape"]
+size = Vector3(3.4, 2, 1.8)
+
+[sub_resource type="StandardMaterial3D" id="card"]
+albedo_color = Color(0.52, 0.34, 0.18, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="pilebody_shape"]
+size = Vector3(6, 2, 1.1)
+
+[node name="Stockroom" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("stockroom_gd")
+intro = ExtResource("estoque_1_inicio_tres")
+half_done = ExtResource("estoque_2_meia_tres")
+closing_time = ExtResource("estoque_3_aviso_tres")
+crooked_can = ExtResource("estoque_4_torta_tres")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+mesh = SubResource("ground_mesh")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.4)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 1.0
+
+[node name="Flash" parent="."]
+layer = 0
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(1, 0.95, 0.88, 1)
+light_energy = 0.5
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.25, -5.25)
+size = Vector3(22, 10.5, 0.5)
+material = SubResource("wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.25, 5.25, 1)
+size = Vector3(0.5, 10.5, 16)
+material = SubResource("wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.25, 5.25, 1)
+size = Vector3(0.5, 10.5, 16)
+material = SubResource("wall")
+
+[node name="BackLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, -4.97)
+size = Vector3(20, 1.5, 0.08)
+material = SubResource("wall_low")
+
+[node name="BackRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.55, -4.94)
+size = Vector3(20, 0.14, 0.14)
+material = ExtResource("iron_tres")
+
+[node name="LeftLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="RightLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="Shelf1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 2.5, -4.3)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("prateleira_png")
+
+[node name="ShelfBack1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 2.6, -4.58)
+size = Vector3(6.2, 5.2, 0.5)
+material = SubResource("metal")
+
+[node name="ShelfFoot1" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 1, -4.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/ShelfFoot1"]
+shape = SubResource("shelffoot1_shape")
+
+[node name="Shelf2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.2, 2.5, -4.3)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("prateleira_png")
+
+[node name="ShelfBack2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.2, 2.6, -4.58)
+size = Vector3(6.2, 5.2, 0.5)
+material = SubResource("metal")
+
+[node name="ShelfFoot2" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.2, 1, -4.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/ShelfFoot2"]
+shape = SubResource("shelffoot2_shape")
+
+[node name="Shelf3" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 2.5, -4.3)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("prateleira_png")
+
+[node name="ShelfBack3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 2.6, -4.58)
+size = Vector3(6.2, 5.2, 0.5)
+material = SubResource("metal")
+
+[node name="ShelfFoot3" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 1, -4.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/ShelfFoot3"]
+shape = SubResource("shelffoot3_shape")
+
+[node name="Prices" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.6, 6.9, -4.94)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("precos_png")
+
+[node name="Tube1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 8.2, -2.4)
+size = Vector3(3.4, 0.14, 0.3)
+material = SubResource("tube")
+
+[node name="TubeLight1" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 7, -1)
+light_color = Color(0.9, 0.96, 1, 1)
+light_energy = 1.3
+omni_range = 11
+shadow_enabled = false
+
+[node name="Tube2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 8.2, -2.4)
+size = Vector3(3.4, 0.14, 0.3)
+material = SubResource("tube")
+
+[node name="TubeLight2" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 7, -1)
+light_color = Color(0.9, 0.96, 1, 1)
+light_energy = 1.3
+omni_range = 11
+shadow_enabled = true
+
+[node name="Horn" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 7.4, -4.8)
+size = Vector3(0.9, 0.6, 0.5)
+material = SubResource("metal")
+
+[node name="HornMouth" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 7.4, -4.52)
+size = Vector3(0.6, 0.34, 0.1)
+material = ExtResource("iron_tres")
+
+[node name="PalletBase" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0.12, -1.2)
+size = Vector3(3.4, 0.24, 1.8)
+material = ExtResource("wood_tres")
+
+[node name="Stock1" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.4, 0.24, -1.2)
+
+[node name="Box" type="CSGBox3D" parent="Props/Stock1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Props/Stock1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Stock2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.9, 0.24, -1.2)
+
+[node name="Box" type="CSGBox3D" parent="Props/Stock2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_azul")
+
+[node name="Face" type="Sprite3D" parent="Props/Stock2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_azul_png")
+
+[node name="Stock3" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.65, 1.49, -1.2)
+
+[node name="Box" type="CSGBox3D" parent="Props/Stock3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Props/Stock3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="PalletBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 1, -1.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/PalletBody"]
+shape = SubResource("palletbody_shape")
+
+[node name="Crate1" type="Node3D" parent="Props"]
+transform = Transform3D(0.98877, 0, 0.14944, 0, 1, 0, -0.14944, 0, 0.98877, 8.4, 0, -1.8)
+
+[node name="Box" type="CSGBox3D" parent="Props/Crate1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.8, 0)
+use_collision = true
+size = Vector3(1.6, 1.6, 1.28)
+material = SubResource("card")
+
+[node name="Face" type="Sprite3D" parent="Props/Crate1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.8, 0.65)
+pixel_size = 0.05
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("caixa_png")
+
+[node name="Crate2" type="Node3D" parent="Props"]
+transform = Transform3D(0.98007, 0, -0.19867, 0, 1, 0, 0.19867, 0, 0.98007, 8.5, 1.6, -1.8)
+
+[node name="Box" type="CSGBox3D" parent="Props/Crate2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+size = Vector3(1.2, 1.2, 0.96)
+material = SubResource("card")
+
+[node name="Face" type="Sprite3D" parent="Props/Crate2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0.49)
+pixel_size = 0.0375
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("caixa_png")
+
+[node name="Crate3" type="Node3D" parent="Props"]
+transform = Transform3D(0.95534, 0, -0.29552, 0, 1, 0, 0.29552, 0, 0.95534, 9, 0, 0.4)
+
+[node name="Box" type="CSGBox3D" parent="Props/Crate3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+use_collision = true
+size = Vector3(1.2, 1.2, 0.96)
+material = SubResource("card")
+
+[node name="Face" type="Sprite3D" parent="Props/Crate3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0.49)
+pixel_size = 0.0375
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("caixa_png")
+
+[node name="Pile" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0, -1.8)
+
+[node name="Layer1" type="Node3D" parent="Pile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Pack1" type="Node3D" parent="Pile/Layer1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.25, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer1/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer1/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Pack2" type="Node3D" parent="Pile/Layer1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.75, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer1/Pack2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer1/Pack2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Pack3" type="Node3D" parent="Pile/Layer1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.75, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer1/Pack3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer1/Pack3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Pack4" type="Node3D" parent="Pile/Layer1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.25, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer1/Pack4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer1/Pack4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Layer2" type="Node3D" parent="Pile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.25, 0)
+
+[node name="Pack1" type="Node3D" parent="Pile/Layer2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.5, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer2/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_azul")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer2/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_azul_png")
+
+[node name="Pack2" type="Node3D" parent="Pile/Layer2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer2/Pack2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_azul")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer2/Pack2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_azul_png")
+
+[node name="Pack3" type="Node3D" parent="Pile/Layer2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer2/Pack3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_azul")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer2/Pack3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_azul_png")
+
+[node name="Layer3" type="Node3D" parent="Pile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.5, 0)
+visible = false
+
+[node name="Pack1" type="Node3D" parent="Pile/Layer3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.75, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer3/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer3/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Pack2" type="Node3D" parent="Pile/Layer3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.75, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer3/Pack2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer3/Pack2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Layer4" type="Node3D" parent="Pile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.75, 0)
+visible = false
+
+[node name="Pack1" type="Node3D" parent="Pile/Layer4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Box" type="CSGBox3D" parent="Pile/Layer4/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_azul")
+
+[node name="Face" type="Sprite3D" parent="Pile/Layer4/Pack1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_azul_png")
+
+[node name="CrookedCan" type="Sprite3D" parent="Pile"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.7, 0.55, 0.62)
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("lata_png")
+hframes = 6
+frame = 1
+visible = false
+
+[node name="PileBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 1, -1.8)
+
+[node name="Shape" type="CollisionShape3D" parent="PileBody"]
+shape = SubResource("pilebody_shape")
+
+[node name="Carried" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+visible = false
+
+[node name="Box" type="CSGBox3D" parent="Props/Carried"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.62, 0)
+size = Vector3(1.44, 1.2, 1)
+material = SubResource("pack_vermelho")
+
+[node name="Face" type="Sprite3D" parent="Props/Carried"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.625, 0.52)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("fardo_vermelho_png")
+
+[node name="Pallet" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, -0.2)
+script = ExtResource("examine_point_gd")
+action = "Pegar"
+radius = 2.2
+
+[node name="Pile" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.4, 0, -0.8)
+script = ExtResource("examine_point_gd")
+action = "Empilhar"
+radius = 2.4
+
+[node name="Shelf" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0, -3.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("estoque_prateleira_tres")
+radius = 1.6
+
+[node name="Boxes" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8, 0, -0.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("estoque_caixas_tres")
+radius = 1.8
+
+[node name="Crash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("desaba_wav")
+
+[node name="Rolling" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("lata_rolando_wav")
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0, 0.9)
