@@ -8,6 +8,8 @@ var experience: int = 0
 var life: float
 var magic: int
 var coins: int
+## Sala do último acampamento em que esteve. Vazio: ainda não achou nenhum.
+var camp: StringName
 var items: Dictionary[ItemData, int]
 ## Atributos e habilidades do herói no nível atual.
 var stats: HeroBattleData
@@ -42,6 +44,20 @@ func learn(skill: SkillData) -> void:
 	if skill in _base.later_skills and skill not in _learned:
 		_learned.append(skill)
 		_refresh_stats()
+
+
+func is_full(item: ItemData) -> bool:
+	return items.get(item, 0) >= item.max_carried
+
+
+func can_buy(item: ItemData) -> bool:
+	return coins >= item.price and not is_full(item)
+
+
+func buy(item: ItemData) -> void:
+	if can_buy(item):
+		coins -= item.price
+		items[item] = items.get(item, 0) + 1
 
 
 ## Garante pelo menos esta parte da vida e da magia. Nunca tira nada.
@@ -84,6 +100,7 @@ func snapshot() -> ProgressSnapshot:
 	saved.life = life
 	saved.magic = magic
 	saved.coins = coins
+	saved.camp = camp
 	for item: ItemData in items:
 		saved.items[item.id] = items[item]
 	for skill: SkillData in _learned:
@@ -97,11 +114,12 @@ func restore(saved: ProgressSnapshot) -> void:
 	level = clampi(saved.level, 1, _config.max_level())
 	experience = clampi(saved.experience, 0, maxi(0, experience_to_next() - 1))
 	coins = saved.coins
+	camp = saved.camp
 	items.clear()
 	for id: StringName in saved.items:
 		var item: ItemData = _config.item_by_id(id)
 		if item != null:
-			items[item] = saved.items[id]
+			items[item] = mini(saved.items[id], item.max_carried)
 	_learned = _base.later_skills.filter(func(skill: SkillData) -> bool: return skill.id in saved.skills)
 	_cleared = saved.cleared.duplicate()
 	_refresh_stats()

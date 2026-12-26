@@ -12,6 +12,18 @@ extends Resource
 @export var defense: float
 ## Golpes em ordem, um por turno; no fim, recomeça.
 @export var moves: Array[EnemyMoveData] = []
+## Golpe a mais, usado só por chefe nos modos que têm extra_boss_hits.
+@export var extra_move: EnemyMoveData
+
+@export_group("Couraça")
+## Quando um golpe consome este estado, a couraça quebra. Vazio: não tem couraça.
+@export var shell_breaker: StringName
+@export var broken_defense: float
+## Turnos com a couraça quebrada, contando o da quebra.
+@export var broken_turns: int
+@export var broken_label: String
+@export var restored_label: String
+@export var broken_sheet: Texture2D
 
 @export_group("Recompensa")
 @export var level: int = 1

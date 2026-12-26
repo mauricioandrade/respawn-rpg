@@ -54,10 +54,11 @@ func run_path(
 			var enemies: Array[EnemyData] = []
 			enemies.assign(path[step])
 			# O acampamento fica depois da quarta luta, e dá para voltar a ele antes do chefe.
-			# Supõe que o jogador compra poções até ter três.
+			# O jogador compra poções até ter três, se as moedas derem.
 			if step == path.size() - 3 or step == path.size() - 1:
 				progress.recover(mode.camp_heal_ratio)
-				progress.items[_potion] = maxi(progress.items[_potion], 3)
+				while progress.items[_potion] < 3 and progress.can_buy(_potion):
+					progress.buy(_potion)
 			var level: int = progress.level
 			var before: float = progress.life
 			var battle := Battle.new(progress.stats, progress.items, enemies, mode, _config, rng)

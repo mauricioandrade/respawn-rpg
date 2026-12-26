@@ -141,6 +141,9 @@ func _finish_turn() -> void:
 	_enemies_attack()
 	if outcome != Outcome.ONGOING:
 		return
+	for i: int in enemies.size():
+		if enemies[i].is_alive() and enemies[i].regrow_shell():
+			_emit(BattleEvent.Type.SHELL_RESTORED, BattleEvent.HERO, i)
 	_announce_intents()
 	_begin_turn()
 
@@ -189,6 +192,8 @@ func _strike(skill: SkillData, target: int) -> void:
 		element = skill.consumed_multiplier
 		enemy.statuses.erase(skill.consumed_status)
 		_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
+		if enemy.break_shell(skill.consumed_status):
+			_emit(BattleEvent.Type.SHELL_BROKEN, BattleEvent.HERO, target)
 	if power > 0.0:
 		_damage_enemy(target, power, element)
 	if not enemy.is_alive():
@@ -203,7 +208,7 @@ func _strike(skill: SkillData, target: int) -> void:
 
 func _damage_enemy(target: int, power: float, element: float = 1.0) -> void:
 	var enemy: BattleEnemy = enemies[target]
-	var damage: float = _calculator.calculate(power, hero.data.attack, enemy.data.defense, element)
+	var damage: float = _calculator.calculate(power, hero.data.attack, enemy.defense(), element)
 	enemy.take_damage(damage)
 	_emit(BattleEvent.Type.DAMAGE, BattleEvent.HERO, target, damage)
 	if not enemy.is_alive():
@@ -266,17 +271,29 @@ func _enemy_attacks(index: int) -> void:
 		return
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
+	_hit_hero(index, move)
+	if hero.is_alive():
+		_charge_gauge_when_hit()
+	for i: int in extra_hits(enemy):
+		if hero.is_alive():
+			_hit_hero(index, enemy.data.extra_move)
+
+
+## Quantas vezes este inimigo bate a mais neste modo.
+func extra_hits(enemy: BattleEnemy) -> int:
+	return _mode.extra_boss_hits if enemy.data.is_boss and enemy.data.extra_move != null else 0
+
+
+func _hit_hero(index: int, move: EnemyMoveData) -> void:
 	var protection: float = hero.summon_protection()
 	if hero.is_defending:
 		protection *= _config.defend_multiplier
 	var damage: float = _calculator.calculate(
-		move.power, enemy.data.attack, hero.data.defense, 1.0, _mode.enemy_damage_multiplier, protection
+		move.power, enemies[index].data.attack, hero.data.defense, 1.0, _mode.enemy_damage_multiplier, protection
 	)
 	hero.take_damage(damage)
 	_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, move.id)
 	_emit(BattleEvent.Type.DAMAGE, index, BattleEvent.HERO, damage)
-	if hero.is_alive():
-		_charge_gauge_when_hit()
 
 
 func _charge_gauge_when_hit() -> void:

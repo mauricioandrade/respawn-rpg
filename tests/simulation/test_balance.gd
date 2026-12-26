@@ -7,9 +7,9 @@ const TOLERANCE: float = 5.0
 const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel"]
 const MODES: Array[StringName] = [&"historia", &"aventura", &"isekai_raiz"]
 const EXPECTED: Array[float] = [
-	100.0, 88.0, 52.0,
-	100.0, 76.0, 31.0,
-	100.0, 75.0, 23.0,
+	100.0, 87.0, 49.0,
+	100.0, 89.0, 53.0,
+	100.0, 80.0, 32.0,
 ]
 
 

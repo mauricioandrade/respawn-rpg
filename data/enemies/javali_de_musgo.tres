@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/javali_de_musgo.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/presada.tres" id="fx_presada"]
 [ext_resource type="Resource" path="res://data/effects/investida.tres" id="fx_investida"]
+[ext_resource type="Resource" path="res://data/effects/coice.tres" id="fx_coice"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/javali_seco.png" id="seco"]
 
 [sub_resource type="Resource" id="presada"]
 script = ExtResource("2")
@@ -22,6 +24,14 @@ power = 72.0
 is_heavy = true
 effect = ExtResource("fx_investida")
 
+[sub_resource type="Resource" id="coice"]
+script = ExtResource("2")
+id = &"coice"
+display_name = "Coice"
+power = 4.0
+is_heavy = false
+effect = ExtResource("fx_coice")
+
 [resource]
 script = ExtResource("1")
 id = &"javali_de_musgo"
@@ -32,6 +42,13 @@ life = 240.0
 attack = 30.0
 defense = 18.0
 moves = Array[ExtResource("2")]([SubResource("presada"), SubResource("presada"), SubResource("investida")])
+extra_move = SubResource("coice")
+shell_breaker = &"encharcado"
+broken_defense = 13.0
+broken_turns = 2
+broken_label = "Musgo seco!"
+restored_label = "O musgo voltou"
+broken_sheet = ExtResource("seco")
 level = 5
 experience = 60
 coins = 40

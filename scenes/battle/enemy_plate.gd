@@ -28,8 +28,10 @@ func _ready() -> void:
 	add_child(_label)
 
 
-func show_intent(move: EnemyMoveData) -> void:
-	_label.text = "! %s !" % move.display_name if move.is_heavy else move.display_name
+## extra_hits: golpes a mais que vêm junto.
+func show_intent(move: EnemyMoveData, extra_hits: int = 0) -> void:
+	var text: String = move.display_name + (" +%d" % extra_hits if extra_hits > 0 else "")
+	_label.text = "! %s !" % text if move.is_heavy else text
 	_label.add_theme_color_override("font_color", HEAVY if move.is_heavy else NORMAL)
 	queue_redraw()
 

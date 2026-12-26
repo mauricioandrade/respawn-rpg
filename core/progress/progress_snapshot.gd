@@ -7,6 +7,7 @@ var experience: int = 0
 var life: float = 0.0
 var magic: int = 0
 var coins: int = 0
+var camp: StringName
 var items: Dictionary[StringName, int] = {}
 var skills: Array[StringName] = []
 var cleared: Array[StringName] = []
@@ -19,6 +20,7 @@ func to_dictionary() -> Dictionary:
 		"life": life,
 		"magic": magic,
 		"coins": coins,
+		"camp": String(camp),
 		"items": items,
 		"skills": skills,
 		"cleared": cleared,
@@ -35,7 +37,12 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	for key: String in ["skills", "cleared"]:
 		if not _is_id_list(source.get(key)):
 			return null
+	# Os primeiros saves da versão 2 ainda não tinham acampamento.
+	var saved_camp: Variant = source.get("camp", "")
+	if not saved_camp is String or (saved_camp != "" and not (saved_camp as String).is_valid_ascii_identifier()):
+		return null
 	var snapshot := ProgressSnapshot.new()
+	snapshot.camp = StringName(saved_camp)
 	snapshot.level = int(source["level"])
 	snapshot.experience = int(source["experience"])
 	snapshot.life = source["life"]

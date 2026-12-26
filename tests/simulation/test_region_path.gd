@@ -11,7 +11,7 @@ const PATH: Array[Array] = [
 	["lobo_cinzento"],
 	["corvo_ladrao", "gosma_de_musgo"],
 	["lobo_cinzento"],
-	["lobo_cinzento", "corvo_ladrao"],
+	["lobo_alfa"],
 	["javali_de_musgo"],
 ]
 

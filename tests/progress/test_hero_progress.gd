@@ -116,6 +116,7 @@ func test_snapshot_restores_everything() -> void:
 	_progress.win(_battle([_enemy(33)]))
 	_progress.learn(load("res://data/skills/poca.tres"))
 	_progress.clear(&"1a_gosma")
+	_progress.camp = &"room_1f"
 	_progress.life = 12.0
 	_progress.magic = 7
 	var other := HeroProgress.new(_binga, _config)
@@ -136,3 +137,22 @@ func test_restore_ignores_what_no_longer_exists() -> void:
 	assert_eq(_progress.life, _progress.stats.life)
 	assert_eq(_progress.items.size(), 0)
 	assert_eq(_progress.stats.skills, _binga.skills)
+
+
+func test_shop_takes_coins_and_never_sells_on_credit() -> void:
+	_progress.items.clear()
+	_progress.coins = _potion.price * 2 - 1
+	_progress.buy(_potion)
+	_progress.buy(_potion)
+	assert_eq(_progress.items[_potion], 1)
+	assert_eq(_progress.coins, _potion.price - 1)
+	assert_false(_progress.can_buy(_potion))
+
+
+func test_bag_has_a_limit_even_with_coins_left() -> void:
+	_progress.items.clear()
+	_progress.coins = _potion.price * 10
+	for i: int in _potion.max_carried + 2:
+		_progress.buy(_potion)
+	assert_eq(_progress.items[_potion], _potion.max_carried)
+	assert_eq(_progress.coins, _potion.price * (10 - _potion.max_carried))

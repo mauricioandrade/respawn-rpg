@@ -113,11 +113,11 @@ func test_binga_soaks_then_doubles_spark() -> void:
 	_use(battle, "jato")
 	assert_true(SOAKED in battle.enemies[0].statuses)
 	var events := _use(battle, "faisca")
-	# 32 * 36 / (36 + 18) * 2
-	assert_eq(_damages(events, BattleEvent.HERO), ["42.67"])
+	# O vapor seca o musgo antes do dano: 32 * 36 / (36 + 13) * 2
+	assert_eq(_damages(events, BattleEvent.HERO), ["47.02"])
 	assert_false(SOAKED in battle.enemies[0].statuses)
 	assert_eq(battle.hero.magic, 52)
-	assert_eq(_damages(_use(battle, "faisca"), BattleEvent.HERO), ["21.33"], "sem o estado, dano normal")
+	assert_eq(_damages(_use(battle, "faisca"), BattleEvent.HERO), ["23.51"], "sem o estado, só o musgo seco")
 
 
 func test_magic_limits_spark_and_refill_restores() -> void:
@@ -329,3 +329,30 @@ func test_same_seed_gives_the_same_battle() -> void:
 		lives.append(battle.enemies[0].life)
 	assert_eq(lives[0], lives[1])
 	assert_lt(lives[0], 240.0)
+
+
+func test_steam_dries_the_moss_for_two_turns() -> void:
+	var battle := _battle("binga", [_boar])
+	var boar: BattleEnemy = battle.enemies[0]
+	battle.hero.life = 9999.0
+	_use(battle, "jato")
+	assert_eq(boar.defense(), _boar.defense, "só molhar não basta")
+	var types := _types(_use(battle, "faisca"))
+	assert_lt(types.find(Type.SHELL_BROKEN), types.find(Type.DAMAGE), "seca antes do dano")
+	assert_eq(boar.defense(), _boar.broken_defense)
+	assert_false(Type.SHELL_RESTORED in types, "ainda vale no turno seguinte")
+	battle.act(BattleAction.defend())
+	types = _types(battle.act(BattleAction.defend()))
+	assert_true(Type.SHELL_RESTORED in types)
+	assert_eq(boar.defense(), _boar.defense)
+
+
+func test_boss_hits_once_more_only_in_isekai_raiz() -> void:
+	for mode: String in ["aventura", "isekai_raiz"]:
+		var battle := _battle("dodo", [_boar], mode)
+		battle.act(BattleAction.defend())
+		var hits: int = _damages(battle.act(BattleAction.defend()), 0).size()
+		assert_eq(hits, 2 if mode == "isekai_raiz" else 1, mode)
+	var common := _battle("dodo", [_enemy(500.0)], "isekai_raiz")
+	common.act(BattleAction.defend())
+	assert_eq(_damages(common.act(BattleAction.defend()), 0).size(), 1, "inimigo comum não ganha golpe")

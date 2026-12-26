@@ -15,6 +15,8 @@ enum Type {
 	STATUS_REMOVED, ## key: estado
 	INTENT_BLOCKED, ## key: golpe que não vai sair neste turno
 	TURN_SKIPPED, ## source: inimigo que perdeu a vez
+	SHELL_BROKEN, ## target: inimigo que perdeu a couraça
+	SHELL_RESTORED, ## target: inimigo que a recuperou
 	DEFENDED,
 	SUMMONED, ## amount: quantos em campo
 	SUMMON_ATTACK, ## amount: qual deles, a partir de 0

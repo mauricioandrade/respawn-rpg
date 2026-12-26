@@ -18,7 +18,7 @@ value_after_lost_turn = 40
 
 [resource]
 script = ExtResource("1")
-life = 106.0
+life = 109.0
 magic = 52
 attack = 27.0
 defense = 17.0

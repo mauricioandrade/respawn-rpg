@@ -53,6 +53,11 @@ func setup(sheet: Texture2D, faces_right: bool) -> void:
 	_time = position.x
 
 
+## Mesmos quadros com outro desenho.
+func change_sheet(sheet: Texture2D) -> void:
+	_sprite.texture = sheet
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	if not _loop.is_empty():

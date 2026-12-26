@@ -155,7 +155,9 @@ func _play(event: BattleEvent) -> void:
 			_ui.say("%s perdeu a cabeça e o turno!" % _hero_data.display_name)
 			await _pause(0.9)
 		BattleEvent.Type.INTENT:
-			_ui.plate(event.source).show_intent(battle.enemies[event.source].move_by_id(event.key))
+			_ui.plate(event.source).show_intent(
+				battle.enemies[event.source].move_by_id(event.key), battle.extra_hits(battle.enemies[event.source])
+			)
 		BattleEvent.Type.ACTION:
 			await _play_action(event)
 		BattleEvent.Type.SUMMON_ATTACK:
@@ -185,6 +187,10 @@ func _play(event: BattleEvent) -> void:
 			if _skill.consumed_effect != null:
 				_effect = _skill.consumed_effect
 				await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+		BattleEvent.Type.SHELL_BROKEN:
+			await _play_shell(event.target, true)
+		BattleEvent.Type.SHELL_RESTORED:
+			await _play_shell(event.target, false)
 		BattleEvent.Type.INTENT_BLOCKED:
 			_ui.plate(event.target).block_intent()
 			_enemy_units[event.target].hurt()
@@ -226,6 +232,14 @@ func _play_action(event: BattleEvent) -> void:
 		_ui.say("%s usa %s!" % [_hero_data.display_name, _skill.display_name])
 		_effect = _skill.effect
 		await _effects.play(_effect, _hero_unit, _units_hit(event.target))
+
+
+func _play_shell(target: int, is_broken: bool) -> void:
+	var enemy: EnemyData = battle.enemies[target].data
+	_enemy_units[target].change_sheet(enemy.broken_sheet if is_broken else enemy.battle_sheet)
+	var label: String = enemy.broken_label if is_broken else enemy.restored_label
+	_ui.pop_number(_head(target) + Vector3.UP * 0.6, label, DAMAGE if is_broken else HEAL)
+	await _pause(0.5)
 
 
 func _play_damage(event: BattleEvent) -> void:
