@@ -3,15 +3,12 @@ extends Node3D
 ## Monta a luta pedida em GameState.battle, passa as escolhas para as regras de core/
 ## e anima, em ordem, os eventos que elas devolvem.
 
-const DEFAULT_HERO: HeroData = preload("res://data/heroes/binga.tres")
 const DEFAULT_MODE: ModeData = preload("res://data/modes/aventura.tres")
 const DEFAULT_ENEMY: EnemyData = preload("res://data/enemies/gosma_de_musgo.tres")
 const DEFAULT_ROOM: String = "res://scenes/world/room_1a.tscn"
 const CONFIG: CombatConfig = preload("res://data/combat_config.tres")
 const POTION: ItemData = preload("res://data/items/pocao.tres")
 const SCOLDS: ScoldData = preload("res://data/god/broncas.tres")
-## Até existir o acampamento, toda luta começa com a vida cheia e esta quantidade de poções.
-const POTIONS: int = 3
 
 const AREA_PACE: float = 0.3
 
@@ -31,7 +28,7 @@ const HEAL := Color("9be07f")
 
 ## Trocáveis nos testes, para acabar a luta sem mudar de cena.
 var leave: Callable = SceneRouter.return_from_battle
-var leave_defeated: Callable = SceneRouter.return_to_last_save
+var leave_defeated: Callable = SceneRouter.return_after_defeat
 
 var battle: Battle
 
@@ -56,16 +53,20 @@ var _pace: float = 1.0
 
 
 func _ready() -> void:
-	_hero_data = GameState.hero if GameState.hero != null else DEFAULT_HERO
+	_hero_data = GameState.hero_or_default()
 	_mode = GameState.mode if GameState.mode != null else DEFAULT_MODE
 	if GameState.battle == null:
 		GameState.battle = BattleRequest.new([DEFAULT_ENEMY], DEFAULT_ROOM, Vector3(-7, 0, 1.5))
 	_request = GameState.battle
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
+	var progress: HeroProgress = GameState.progress
 	battle = Battle.new(
-		_hero_data.battle, {POTION: POTIONS}, _request.enemies, _mode, CONFIG, rng, _request.is_retry
+		progress.stats, progress.items, _request.enemies, _mode, CONFIG, rng, _request.is_retry
 	)
+	# A nova tentativa do modo História já começa com a vida cheia.
+	if not _request.is_retry:
+		battle.hero.enter_with(progress.life, progress.magic)
 	_place_units()
 	_ui.setup(_hero_data, battle, _camera)
 	_ui.menu.action_chosen.connect(_on_action_chosen)
@@ -109,14 +110,29 @@ func _run(events: Array[BattleEvent]) -> void:
 			_ui.status.set_actions(battle.actions_left)
 			_ui.menu.open()
 		Battle.Outcome.VICTORY:
-			await _ui.show_ending("VITÓRIA!", "Venceu em %d turnos." % battle.turn)
+			await _show_victory()
 			leave.call(battle.outcome)
 		Battle.Outcome.FLED:
+			GameState.progress.keep_from(battle)
 			_ui.say("Você fugiu!")
 			await _pause(0.7)
 			leave.call(battle.outcome)
 		Battle.Outcome.DEFEAT:
 			await _show_defeat()
+
+
+func _show_victory() -> void:
+	var progress: HeroProgress = GameState.progress
+	var reward: BattleReward = progress.win(battle)
+	var text: String = "Venceu em %d turnos.\n" % battle.turn
+	if reward.experience > 0:
+		text += "+%d de experiência\n" % reward.experience
+	await _ui.show_ending("VITÓRIA!", text + "+%d moedas" % reward.coins)
+	if reward.new_level > 0:
+		var stats: HeroBattleData = progress.stats
+		await _ui.show_ending("Nível %d!" % reward.new_level, "Vida %d   Magia %d\nAtaque %d   Defesa %d\nVida e magia recuperadas." % [
+			roundi(stats.life), stats.magic, roundi(stats.attack), roundi(stats.defense)
+		])
 
 
 func _show_defeat() -> void:

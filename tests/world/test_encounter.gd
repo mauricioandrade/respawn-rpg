@@ -3,7 +3,7 @@ extends GutTest
 
 
 func after_each() -> void:
-	GameState.defeated.clear()
+	GameState.reset()
 
 
 func _open(path: String) -> Room:
@@ -15,7 +15,7 @@ func _open(path: String) -> Room:
 
 
 func test_defeated_encounter_does_not_come_back() -> void:
-	GameState.defeated.append(&"1d_lobo")
+	GameState.progress.clear(&"1d_lobo")
 	var room := _open("res://scenes/world/room_1d.tscn")
 	await wait_physics_frames(2)
 	assert_null(room.get_node_or_null("Encounters/Wolf"))

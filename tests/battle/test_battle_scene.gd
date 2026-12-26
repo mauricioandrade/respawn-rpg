@@ -15,14 +15,11 @@ func before_each() -> void:
 
 func after_each() -> void:
 	Engine.time_scale = 1.0
-	GameState.hero = null
-	GameState.mode = null
-	GameState.battle = null
+	GameState.reset()
 
 
 func _open(hero: StringName, enemies: Array[EnemyData], mode: String = "aventura") -> BattleScene:
-	GameState.hero = load("res://data/heroes/%s.tres" % hero)
-	GameState.mode = load("res://data/modes/%s.tres" % mode)
+	GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/%s.tres" % mode))
 	GameState.battle = BattleRequest.new(enemies, "res://scenes/world/room_1a.tscn", Vector3.ZERO)
 	var scene: BattleScene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
 	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
@@ -67,6 +64,8 @@ func test_each_hero_wins_by_attacking(hero: StringName = use_parameters(HEROES))
 	var scene := _open(hero, [_enemy("corvo_ladrao", 20.0), _enemy("gosma_de_musgo", 20.0)])
 	await _play(scene, 0)
 	assert_eq(_left, [Battle.Outcome.VICTORY])
+	assert_eq(GameState.progress.level, 2, "a luta rendeu um nível")
+	assert_eq(GameState.progress.coins, 10)
 
 
 func test_flee_leaves_the_battle() -> void:
@@ -155,3 +154,26 @@ func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 				assert_gt((resource as EnemyData).moves.size(), 0, file)
 				for move: EnemyMoveData in (resource as EnemyData).moves:
 					assert_not_null(move.effect, "%s / %s" % [file, move.display_name])
+
+
+func test_life_carries_over_to_the_next_battle() -> void:
+	var scene := _open(&"binga", [_enemy("gosma_de_musgo")])
+	scene.free()
+	GameState.progress.life = 30.0
+	GameState.progress.magic = 10
+	scene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	add_child_autofree(scene)
+	assert_eq(scene.battle.hero.life, 30.0)
+	assert_eq(scene.battle.hero.magic, 10)
+
+
+func test_defeat_does_not_spend_the_bag() -> void:
+	var enemy := _enemy("lobo_cinzento", 9999.0)
+	# O primeiro golpe já derruba, depois de duas poções gastas.
+	var blow: EnemyMoveData = enemy.moves[0].duplicate()
+	blow.power = 9999.0
+	enemy.moves = [blow]
+	var before: Dictionary = GameState.progress.items.duplicate()
+	await _play(_open(&"binga", [enemy]), 2)
+	assert_eq(_left, [Battle.Outcome.DEFEAT])
+	assert_eq(GameState.progress.items, before)

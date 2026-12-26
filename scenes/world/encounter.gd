@@ -21,7 +21,7 @@ var _sprites: Array[Sprite3D] = []
 
 
 func _ready() -> void:
-	if id in GameState.defeated:
+	if GameState.progress.is_cleared(id):
 		queue_free()
 		return
 	_origin = position
@@ -47,7 +47,7 @@ func _physics_process(delta: float) -> void:
 	if _cooldown > 0.0 or not monitoring:
 		return
 	for body: Node3D in get_overlapping_bodies():
-		if body is Hero:
+		if body is Hero and not (body as Hero).is_busy():
 			_start_battle(body as Hero)
 			return
 

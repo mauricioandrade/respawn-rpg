@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/hero.tscn" id="hero_pac"]
 [ext_resource type="Script" path="res://scenes/world/room_camera.gd" id="room_camera_scr"]
 [ext_resource type="PackedScene" path="res://scenes/ui/examine_ui.tscn" id="examine_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_ui.tscn" id="dialogue_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/map_status.tscn" id="map_status"]
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
 size = Vector2(56, 28)
@@ -65,5 +67,9 @@ target = NodePath("../Hero")
 [node name="ExaminePoints" type="Node3D" parent="."]
 
 [node name="ExamineUI" parent="." instance=ExtResource("examine_ui")]
+
+[node name="MapStatus" parent="." instance=ExtResource("map_status")]
+
+[node name="DialogueUI" parent="." instance=ExtResource("dialogue_ui")]
 
 [node name="Encounters" type="Node3D" parent="."]

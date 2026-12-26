@@ -19,8 +19,7 @@ static var _chosen: int = 0
 
 
 func _ready() -> void:
-	GameState.hero = _full_hero(HEROES[_chosen])
-	GameState.mode = MODE
+	GameState.begin(_full_hero(HEROES[_chosen]), MODE)
 	var dummies: Array[EnemyData] = []
 	dummies.assign(enemies.map(_dummy))
 	GameState.battle = BattleRequest.new(dummies, "", Vector3.ZERO)
