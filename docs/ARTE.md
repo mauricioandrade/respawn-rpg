@@ -68,6 +68,8 @@ Deus, cliente, carro, texturas do posto e do salão e o bipe da bomba saem de `t
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lobo Alfa e o Javali com o musgo seco são trocas de cor em `tools/inimigos.py`.
 
+Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_regiao2.py`. Ainda não têm atributos nem golpes: entram na fase 7.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
@@ -77,4 +79,4 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, Gustavo com roupa da Terra, inimigos das regiões 2 a 5, Rei Demônio, demais NPCs, cenários dos prólogos do Dodo, do Daniel e do Gustavo, ícones.
+Animação de queda, ataque com roupa da Terra, Gustavo com roupa da Terra, inimigos das regiões 3 a 5, chefe da região 2, Rei Demônio, demais NPCs, cenários dos prólogos do Dodo, do Daniel e do Gustavo, ícones.

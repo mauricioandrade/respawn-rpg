@@ -10,6 +10,7 @@ python3 mauricio.py
 python3 anderson.py
 python3 pedro.py
 python3 inimigos.py
+python3 inimigos_regiao2.py
 python3 regiao1.py
 python3 efeitos.py
 python3 abertura.py
