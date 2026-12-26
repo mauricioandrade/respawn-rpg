@@ -6,14 +6,28 @@ const FOLDER: String = "res://scenes/world/"
 ## Metade da largura e da profundidade por onde o herói anda.
 const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_1a": Vector2(12, 6),
+	"room_1a_daniel": Vector2(12, 6),
+	"room_1a_dodo": Vector2(12, 6),
 	"room_1b": Vector2(16, 6),
 	"room_1c": Vector2(14, 8),
 	"room_1d": Vector2(16, 7),
 	"room_1e_binga": Vector2(12, 6),
+	"room_1e_daniel": Vector2(12, 6),
+	"room_1e_dodo": Vector2(12, 6),
 	"room_1f": Vector2(8, 6),
 	"room_1g": Vector2(18, 8),
 	"room_1h": Vector2(12, 7),
 }
+
+const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel"]
+
+
+## Quem entra na sala: só o dono, se ela é exclusiva. A 1A sem nome é a do Binga.
+static func visitors(room: String) -> Array[StringName]:
+	var owners: Array[StringName] = HEROES.filter(func(hero: StringName) -> bool: return room.ends_with(hero))
+	if room == "room_1a":
+		owners = [&"binga"]
+	return owners if not owners.is_empty() else HEROES
 
 
 ## Todas, ou só a da variável de ambiente ROOM, para dividir os testes lentos em processos.

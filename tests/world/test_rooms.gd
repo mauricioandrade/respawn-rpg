@@ -138,8 +138,8 @@ func test_exits_lead_to_existing_spawns(id: String = use_parameters(RegionOne.ro
 	var room := _open(id)
 	assert_gt(room.get_node("Exits").get_child_count(), 0)
 	for exit: RoomExit in room.get_node("Exits").get_children():
-		assert_true(ResourceLoader.exists(exit.target_room), exit.target_room)
-		var target: Node = (load(exit.target_room) as PackedScene).instantiate()
+		assert_true(ResourceLoader.exists(exit.destination()), exit.destination())
+		var target: Node = (load(exit.destination()) as PackedScene).instantiate()
 		assert_not_null(target.get_node_or_null("Spawns/%s" % exit.target_spawn), exit.name)
 		target.free()
 

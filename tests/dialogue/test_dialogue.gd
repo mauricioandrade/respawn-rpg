@@ -75,7 +75,7 @@ func test_opening_of_the_first_room_plays_once() -> void:
 	room.begin_visit()
 	assert_true(interface.is_playing)
 	assert_true(room.hero.is_busy())
-	for i: int in 4:
+	while interface.is_playing:
 		_press(interface)
 	assert_false(room.hero.is_busy())
 	room.begin_visit()

@@ -1,7 +1,6 @@
 extends GutTest
-## Todos os pontos têm fala dos três heróis, e a caixa abre, completa e fecha.
+## Todos os pontos têm fala de quem passa por eles, e a caixa abre, completa e fecha.
 
-const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel"]
 const TEXT_LINES: int = 3
 
 
@@ -31,7 +30,7 @@ func test_every_hero_has_a_line_that_fits(id: String = use_parameters(RegionOne.
 		if point.data == null:
 			assert_true(point.used.has_connections(), "%s não faz nada" % point.name)
 			continue
-		for hero: StringName in HEROES:
+		for hero: StringName in RegionOne.visitors(id):
 			var line: String = point.data.line_for(hero)
 			assert_ne(line, "", "%s sem fala de %s" % [point.name, hero])
 			label.text = line

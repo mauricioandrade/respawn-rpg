@@ -1,7 +1,9 @@
 extends GutTest
-## Joga o posto e o salão do começo ao fim, só com a tecla de interagir.
+## Joga os três prólogos e o salão do começo ao fim, só com a tecla de interagir.
 
 const STATION: String = "res://scenes/prologue/gas_station.tscn"
+const CLASSROOM: String = "res://scenes/prologue/classroom.tscn"
+const BEDROOM: String = "res://scenes/prologue/bedroom.tscn"
 const HALL: String = "res://scenes/prologue/god_hall.tscn"
 const HEROES: Array[String] = ["binga", "dodo", "daniel"]
 const TEXT_LINES: int = 3
@@ -45,6 +47,11 @@ func _finish_talk(scene: PrologueScene) -> void:
 	while interface.is_playing:
 		_press(scene)
 	await wait_process_frames(2)
+
+
+func _until_talking(scene: PrologueScene) -> void:
+	var interface: DialogueUI = scene.get_node("DialogueUI")
+	await _until(func() -> bool: return interface.is_playing)
 
 
 func _use(scene: PrologueScene, point: String, offset: Vector3) -> void:
@@ -115,20 +122,71 @@ func test_hall_gives_the_class_to_every_hero(id: String = use_parameters(HEROES)
 	await _until(func() -> bool: return _has_left)
 
 
-func test_binga_comments_fit_in_the_station() -> void:
-	var scene := _open(STATION)
-	var label: Label = scene.get_node("ExamineUI/Box/Text")
-	for point: ExaminePoint in scene.get_node("ExaminePoints").get_children():
-		if point.data != null:
-			label.text = point.data.line_for(&"binga")
-			assert_ne(label.text, "", point.name)
-			assert_lte(label.get_line_count(), TEXT_LINES, label.text)
+func test_classroom_from_the_first_sentence_to_the_fall() -> void:
+	GameState.hero = load("res://data/heroes/dodo.tres")
+	var scene: Classroom = _open(CLASSROOM)
+	var board: Sprite3D = scene.get_node("Props/Board")
+	var in_front := Vector3(0.0, 0.0, 1.2)
+	await _finish_talk(scene)
+	await _use(scene, "Board", in_front)
+	await _finish_talk(scene)
+	assert_eq(board.frame, 1)
+	await _use(scene, "Class", Vector3(0.5, 0.0, 0.0))
+	await _finish_talk(scene)
+	await _use(scene, "Board", in_front)
+	await _finish_talk(scene)
+	assert_eq(board.frame, 2)
+	await _use(scene, "Chair", in_front)
+	await _until_talking(scene)
+	await _finish_talk(scene)
+	await _use(scene, "Board", in_front)
+	await _until_talking(scene)
+	assert_eq(board.frame, 3)
+	assert_gt(scene.hero.position.y, 1.0, "em cima da cadeira")
+	await _finish_talk(scene)
+	await _until(func() -> bool: return _has_left)
+	assert_eq((scene.get_node("Flash/White") as ColorRect).color.a, 1.0)
 
 
-func test_only_binga_has_a_prologue_and_it_exists() -> void:
+func test_bedroom_from_the_queue_to_the_defeat() -> void:
+	GameState.hero = load("res://data/heroes/daniel.tres")
+	var scene: Bedroom = _open(BEDROOM)
+	var meter: MatchMeter = scene.get_node("MatchMeter")
+	await _finish_talk(scene)
+	await _use(scene, "Computer", Vector3(0.0, 0.0, 1.0))
+	await _finish_talk(scene)
+	assert_true(meter.visible)
+	await _until_talking(scene)
+	assert_gt(meter.rage, 0.0)
+	await _finish_talk(scene)
+	await _use(scene, "Window", Vector3(0.0, 0.0, 1.0))
+	await _finish_talk(scene)
+	await _use(scene, "Bed", Vector3(0.0, 0.0, 1.0))
+	assert_lte(meter.rage, 20.0, "respirar acalma")
+	await _finish_talk(scene)
+	await _use(scene, "Computer", Vector3(0.0, 0.0, 1.0))
+	await _finish_talk(scene)
+	await _until(func() -> bool: return _has_left)
+	assert_eq((meter.get_node("Ending/Text") as Label).text, "Você morreu")
+
+
+func test_comments_fit_in_every_prologue() -> void:
 	for id: String in HEROES:
 		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
-		assert_eq(hero.prologue != "", id == "binga", id)
-		if hero.prologue != "":
-			assert_true(ResourceLoader.exists(hero.prologue))
+		var scene := _open(hero.prologue)
+		var label: Label = scene.get_node("ExamineUI/Box/Text")
+		for point: ExaminePoint in scene.get_node("ExaminePoints").get_children():
+			if point.data != null:
+				label.text = point.data.line_for(hero.id)
+				assert_ne(label.text, "", point.name)
+				assert_lte(label.get_line_count(), TEXT_LINES, label.text)
+
+
+func test_every_hero_has_a_prologue_and_a_first_room() -> void:
+	for id: String in HEROES:
+		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
+		assert_true(ResourceLoader.exists(hero.prologue), id)
+		var room: Node = (load(GameState.room_path(hero.first_room)) as PackedScene).instantiate()
+		assert_not_null(room.get_node_or_null("Spawns/%s" % GameState.FIRST_SPAWN), id)
+		room.free()
 	assert_true(ResourceLoader.exists(GameState.GOD_HALL))

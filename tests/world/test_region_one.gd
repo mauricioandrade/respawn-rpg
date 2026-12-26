@@ -1,7 +1,19 @@
 extends GutTest
-## O que é próprio da região 1: rota do Binga, baú, acampamento e loja.
+## O que é próprio da região 1: rotas exclusivas, baú, acampamento e loja.
 
 const FAST: float = 20.0
+## Herói, ponto, verbo, saída e o que fica marcado no progresso.
+const ROUTES: Array[Array] = [
+	["binga", "Thorns", "Queimar", "Route", &"1d_espinheiro"],
+	["dodo", "Boulder", "Empurrar", "RouteDodo", &"1d_bloco"],
+	["daniel", "Bars", "Mandar o espírito", "RouteDaniel", &"1d_grade"],
+]
+const LESSONS: Array[Array] = [["binga", "Cistern"], ["dodo", "Board"], ["daniel", "Ghost"]]
+const MOVING_PARTS: Array[Array] = [
+	["dodo", "Boulder", "GateBoulder/Boulder"],
+	["dodo", "Boulder", "GateBoulder/Rubble"],
+	["daniel", "Bars", "GateBars/Lever"],
+]
 const SAVES: String = "user://test_region_saves"
 
 
@@ -58,29 +70,52 @@ func _finish_talk(room: Room) -> void:
 	assert_false(room.hero.is_busy())
 
 
-func test_only_binga_opens_the_thorns() -> void:
-	for hero: String in ["dodo", "daniel"]:
-		var room := _open("room_1d", hero)
-		assert_not_null(_point(room, "Thorns").data, "%s só comenta" % hero)
-		assert_false((room.get_node("Exits/Route") as RoomExit).monitoring)
-	var room := _open("room_1d", "binga")
-	assert_eq(_point(room, "Thorns").action, "Queimar")
-	_point(room, "Thorns").used.emit()
+func test_each_hero_opens_only_his_own_route(params: Array = use_parameters(ROUTES)) -> void:
+	var owner_id: String = params[0]
+	var point: String = params[1]
+	var exit: String = "Exits/" + params[3]
+	for hero: StringName in RegionOne.HEROES:
+		if hero != owner_id:
+			var closed := _open("room_1d", hero)
+			assert_not_null(_point(closed, point).data, "%s só comenta" % hero)
+			assert_false((closed.get_node(exit) as RoomExit).monitoring)
+	var room := _open("room_1d", owner_id)
+	assert_eq(_point(room, point).action, params[2])
+	_point(room, point).used.emit()
 	await _finish_talk(room)
-	assert_true((room.get_node("Exits/Route") as RoomExit).monitoring)
-	assert_true(GameState.progress.is_cleared(&"1d_espinheiro"))
+	assert_true((room.get_node(exit) as RoomExit).monitoring)
+	assert_true(GameState.progress.is_cleared(params[4]))
 	var again := _enter("room_1d")
-	assert_false(_point(again, "Thorns").is_active, "continua aberto na volta")
-	assert_true((again.get_node("Exits/Route") as RoomExit).monitoring)
+	assert_false(_point(again, point).is_active, "continua aberto na volta")
+	assert_true((again.get_node(exit) as RoomExit).monitoring)
 
 
-func test_binga_learns_the_puddle_once() -> void:
-	var room := _open("room_1e_binga", "binga")
-	var known: int = GameState.progress.stats.skills.size()
-	_point(room, "Cistern").used.emit()
+func test_opened_gate_looks_the_same_on_the_way_back(params: Array = use_parameters(MOVING_PARTS)) -> void:
+	var room := _open("room_1d", params[0])
+	_point(room, params[1]).used.emit()
 	await _finish_talk(room)
-	assert_eq(GameState.progress.stats.skills.size(), known + 1)
-	assert_false(_point(_enter("room_1e_binga"), "Cistern").is_active)
+	var again := _enter("room_1d")
+	var part: Node3D = room.get_node("Props/" + params[2])
+	var part_again: Node3D = again.get_node("Props/" + params[2])
+	assert_almost_eq(part.position, part_again.position, Vector3.ONE * 0.01)
+	assert_almost_eq(part.rotation, part_again.rotation, Vector3.ONE * 0.01)
+
+
+func test_each_hero_learns_in_his_own_room_once(params: Array = use_parameters(LESSONS)) -> void:
+	var id: String = "room_1e_" + params[0]
+	var room := _open(id, params[0])
+	_point(room, params[1]).used.emit()
+	await _finish_talk(room)
+	var skill: SkillData = GameState.hero.battle.later_skills[0]
+	assert_true(GameState.progress.is_equipped(skill), skill.display_name)
+	assert_true(GameState.progress.can_fuse(GameState.hero.battle.fusions[0]), "já dá para fundir na fogueira")
+	assert_false(_point(_enter(id), params[1]).is_active)
+
+
+func test_way_back_leads_to_where_each_hero_woke_up() -> void:
+	for hero: StringName in RegionOne.HEROES:
+		var exit: RoomExit = _open("room_1b", hero).get_node("Exits/Left")
+		assert_eq(exit.destination(), RegionOne.path(GameState.hero.first_room))
 
 
 func test_chest_pays_once() -> void:
@@ -188,10 +223,12 @@ func test_shop_sells_until_the_coins_end() -> void:
 
 
 func test_every_room_can_be_reached_and_leads_to_the_boss() -> void:
-	var seen: Array[String] = ["room_1a"]
+	var seen: Array[String] = []
+	for hero: StringName in RegionOne.HEROES:
+		seen.append(String((load("res://data/heroes/%s.tres" % hero) as HeroData).first_room))
 	for id: String in seen:
 		for exit: RoomExit in _enter(id).get_node("Exits").get_children():
-			var target: String = exit.target_room.get_file().get_basename()
+			var target: String = exit.destination().get_file().get_basename()
 			if target not in seen:
 				seen.append(target)
 	seen.sort()
