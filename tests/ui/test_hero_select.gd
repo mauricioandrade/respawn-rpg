@@ -105,6 +105,12 @@ func test_escape_returns_to_hero_choice() -> void:
 	assert_eq(_chosen[0], &"dodo")
 
 
+func test_escape_on_hero_choice_returns_to_the_title() -> void:
+	_screen.return_to_title = func() -> void: _chosen = ["início"]
+	_press([&"ui_cancel"])
+	assert_eq(_chosen, ["início"])
+
+
 func test_texts_fit_their_space() -> void:
 	for hero: HeroData in _screen.heroes:
 		_assert_lines_fit(hero.tagline)

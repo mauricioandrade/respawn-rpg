@@ -29,7 +29,6 @@ func show_rows(texts: Array[String], enabled: Array[bool], index: int = 0) -> vo
 		label.position = Vector2(0, i * ROW)
 		label.size = Vector2(size.x, ROW)
 		label.mouse_filter = MOUSE_FILTER_STOP
-		label.mouse_entered.connect(_point_to.bind(i))
 		label.gui_input.connect(_on_row_input.bind(i))
 		add_child(label)
 		_labels.append(label)
@@ -67,6 +66,10 @@ func _choose() -> void:
 
 
 func _on_row_input(event: InputEvent, index: int) -> void:
+	# Só o mouse que anda escolhe: parado em cima da lista, ele não muda a linha inicial.
+	var motion := event as InputEventMouseMotion
+	if motion != null and motion.relative != Vector2.ZERO and index != _index:
+		_point_to(index)
 	var button := event as InputEventMouseButton
 	if button != null and button.pressed and button.button_index == MOUSE_BUTTON_LEFT:
 		_point_to(index)

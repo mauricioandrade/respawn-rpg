@@ -1,0 +1,90 @@
+class_name TitleScreen
+extends Node3D
+## Tela de início: continua a campanha mais recente ou vai para a escolha do herói.
+
+const HERO_SELECT: String = "res://scenes/ui/hero_select.tscn"
+const SWAY: float = 0.35
+const SWAY_SPEED: float = 0.25
+const LOGO_SECONDS: float = 1.1
+const LOGO_RISE: float = 14.0
+
+@export var heroes: Array[HeroData] = []
+@export var modes: Array[ModeData] = []
+
+## Trocáveis nos testes, para conferir a escolha sem sair da tela.
+var continue_campaign: Callable = _continue_campaign
+var choose_hero: Callable = SceneRouter.go_to_scene.bind(HERO_SELECT)
+var quit: Callable = _quit
+
+var _hero: HeroData
+var _mode: ModeData
+var _save: SaveData
+var _actions: Array[Callable] = []
+var _is_leaving: bool = false
+var _time: float = 0.0
+
+@onready var _camera: Camera3D = $Camera3D
+@onready var _logo: Control = $Screen/Logo
+@onready var _list: RowList = $Screen/Menu/List
+
+
+func _ready() -> void:
+	_find_latest_campaign()
+	var texts: Array[String] = []
+	if _save != null:
+		var level: String = ", nível %d" % _save.progress.level if _save.progress != null else ""
+		texts.append("Continuar: %s%s" % [_hero.display_name, level])
+		_actions.append(func() -> void: continue_campaign.call(_hero, _mode, _save))
+	texts.append_array(["Novo jogo", "Sair"])
+	_actions.append_array([func() -> void: choose_hero.call(), func() -> void: quit.call()])
+	var enabled: Array[bool] = []
+	enabled.resize(texts.size())
+	enabled.fill(true)
+	_list.show_rows(texts, enabled)
+	_list.chosen.connect(_on_chosen)
+	_reveal_logo()
+
+
+func _process(delta: float) -> void:
+	_time += delta
+	_camera.position.x = sin(_time * SWAY_SPEED) * SWAY
+
+
+# Save com defeito fica de fora daqui: quem avisa é a escolha do herói.
+func _find_latest_campaign() -> void:
+	var latest: int = 0
+	for hero: HeroData in heroes:
+		var result: SaveResult = GameState.read_save(hero.id)
+		if result.status != SaveResult.Status.OK or GameState.saves.saved_at(hero.id) <= latest:
+			continue
+		var found: int = modes.find_custom(func(mode: ModeData) -> bool: return mode.id == result.data.mode_id)
+		if found >= 0:
+			latest = GameState.saves.saved_at(hero.id)
+			_hero = hero
+			_mode = modes[found]
+			_save = result.data
+
+
+func _reveal_logo() -> void:
+	var rest: float = _logo.position.y
+	_logo.position.y = rest - LOGO_RISE
+	_logo.modulate.a = 0.0
+	var tween: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	tween.tween_property(_logo, "position:y", rest, LOGO_SECONDS)
+	tween.tween_property(_logo, "modulate:a", 1.0, LOGO_SECONDS)
+
+
+func _on_chosen(index: int) -> void:
+	if _is_leaving:
+		return
+	_is_leaving = true
+	_actions[index].call()
+
+
+func _continue_campaign(hero: HeroData, mode: ModeData, save: SaveData) -> void:
+	GameState.begin(hero, mode, save.progress)
+	SceneRouter.go_to_room(GameState.room_path(save.room_id), save.spawn, Facing.Direction.DOWN)
+
+
+func _quit() -> void:
+	get_tree().quit()

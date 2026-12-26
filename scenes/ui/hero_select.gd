@@ -16,6 +16,7 @@ const CONTINUE: String = "Continuar"
 const NEW_CAMPAIGN: String = "Nova campanha"
 const KEEP: String = "Não"
 const ERASE: String = "Sim"
+const TITLE: String = "res://scenes/ui/title.tscn"
 
 @export var heroes: Array[HeroData] = []
 @export var modes: Array[ModeData] = []
@@ -23,6 +24,7 @@ const ERASE: String = "Sim"
 ## Trocável nos testes, para conferir a escolha sem mudar de cena.
 var enter_world: Callable = _enter_world
 var start_campaign: Callable = _start_campaign
+var return_to_title: Callable = SceneRouter.go_to_scene.bind(TITLE)
 
 var _step: Step = Step.HERO
 var _hero_index: int = 0
@@ -122,7 +124,7 @@ func _go_to(step: Step) -> void:
 	_step = step
 	_option_index = 0
 	_side_text.text = ""
-	_hint.text = "[Enter] Escolher" if step == Step.HERO else "[Esc] Voltar"
+	_hint.text = "[Enter] Escolher\n[Esc] Início" if step == Step.HERO else "[Esc] Voltar"
 	match step:
 		Step.HERO:
 			_options = []
@@ -230,6 +232,9 @@ func _confirm() -> void:
 
 func _back() -> void:
 	match _step:
+		Step.HERO:
+			_is_leaving = true
+			return_to_title.call()
 		Step.CAMPAIGN:
 			_go_to(Step.HERO)
 		Step.ERASE:

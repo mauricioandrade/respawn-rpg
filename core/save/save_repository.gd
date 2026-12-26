@@ -13,6 +13,11 @@ func path_for(hero_id: StringName) -> String:
 	return _directory.path_join("%s.json" % hero_id)
 
 
+## Quando foi gravado, para achar a campanha mais recente. 0: não existe.
+func saved_at(hero_id: StringName) -> int:
+	return FileAccess.get_modified_time(path_for(hero_id)) if FileAccess.file_exists(path_for(hero_id)) else 0
+
+
 ## Grava em um temporário e só então troca, para uma queda no meio não estragar o save.
 func write(data: SaveData) -> Error:
 	var error: Error = DirAccess.make_dir_recursive_absolute(_directory)
