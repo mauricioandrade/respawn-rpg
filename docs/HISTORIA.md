@@ -45,6 +45,24 @@ O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles de
 ## Virada [sugestão]
 O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele.
 
+## Os nove generais demônio
+Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e pares estão definidos. História, falas e habilidades quem cria é o autor; até ele passar, não inventar.
+
+| Herói | General | Quem é | Aparência de referência |
+|---|---|---|---|
+| Dodo | **Tarkrysio** | *a definir* | Cabelo grisalho curto, terno azul-marinho, gravata azul estampada, testa franzida |
+| Binga | *falta definir* | | |
+| Daniel | **Rito Jogos** | A empresa do jogo em forma de gente | Gigante cósmico: casaco feito de céu estrelado, olhos acesos, sorriso, planetas em volta das mãos |
+| Gustavo | **Tonho Strala** | O agiota que cobra dele | Cavanhaque desenhado, óculos de lente escura, terno risca de giz, gravata florida frouxa |
+| Serginho | **Vraunelas** | *a definir* | Idoso, calvo, camisa listrada, dedo levantado de quem dá conselho |
+| Rael | **Tokinho** | Boneco feito de toras de madeira | Olhos em brasa, punhos de ferro, correntes, um broto na cabeça |
+| Mauricio Joker | **Bolsolauro** | *a definir* | Cabelo castanho escuro curto, terno escuro, gravata clara, broche na lapela |
+| Anderson | **Hepson** | Mecha montado com pedaços de impressoras | Sem imagem |
+| Pedro | **Cariri** | *a definir* | Muito musculoso, barba curta, óculos aviador, tatuagem no braço, bermuda clara |
+
+- As imagens ficam em `referencias/generais/`, fora do repositório.
+- São caricaturas: parecidas de propósito, para reconhecer na hora, mas com desenho nosso em pixel art, não cópia. É tudo ficção.
+
 ## Finais [sugestão]
 1. **Voltar:** o herói acorda segundos antes de morrer, lembrando de tudo.
 2. **Ficar:** Dodo abre uma escola, Binga abre um posto para dragões, Daniel treina um time. Os dos outros seis estão a definir.
