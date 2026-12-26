@@ -3,7 +3,7 @@ extends GutTest
 
 const FAST: float = 25.0
 const TIMEOUT: int = 6000
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho"]
 
 var _left: Array = []
 

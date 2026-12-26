@@ -246,7 +246,7 @@ func test_cannot_flee_from_boss() -> void:
 
 
 func test_no_single_hit_takes_more_than_sixty_percent() -> void:
-	for id: String in ["dodo", "binga", "daniel"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho"]:
 		var battle := _battle(id, [_boar])
 		for move: EnemyMoveData in _boar.moves:
 			var worst: float = move.power * _boar.attack / (_boar.attack + battle.hero.data.defense) * 1.05
@@ -254,9 +254,9 @@ func test_no_single_hit_takes_more_than_sixty_percent() -> void:
 
 
 func test_later_skills_stay_out_of_region_one() -> void:
-	for id: String in ["dodo", "binga", "daniel"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho"]:
 		var battle := _battle(id, [_boar])
-		battle.hero.gauge = 5
+		battle.hero.gauge = battle.hero.data.gauge.maximum if battle.hero.data.gauge != null else 0
 		assert_eq(battle.hero.data.later_skills.size(), 1, id)
 		for skill: SkillData in battle.hero.data.later_skills:
 			assert_false(battle.is_valid(BattleAction.use_skill(skill)), "%s / %s" % [id, skill.display_name])
@@ -365,7 +365,7 @@ func _fused(battle: Battle) -> Battle:
 
 
 func test_every_hero_has_a_fusion_from_two_of_his_skills() -> void:
-	for id: String in ["dodo", "binga", "daniel"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho"]:
 		var data := _hero(id)
 		assert_gt(data.fusions.size(), 0, id)
 		var skills: Array[SkillData] = data.skills + data.later_skills
@@ -416,3 +416,155 @@ func test_different_spirits_share_the_field() -> void:
 	assert_eq(ended.size(), 1)
 	assert_eq(ended[0].amount, 1.0, "o bugado sai antes")
 	assert_eq(battle.hero.summons.size(), 1)
+
+
+## Deixa a próxima flecha como o teste precisa.
+func _aim(battle: Battle, is_straight: bool) -> void:
+	battle.hero._next_is_straight = is_straight
+
+
+func _of(events: Array[BattleEvent], type: BattleEvent.Type) -> Array[BattleEvent]:
+	return events.filter(func(event: BattleEvent) -> bool: return event.type == type)
+
+
+func test_gustavo_sees_the_next_arrow_before_shooting() -> void:
+	var battle := _battle("gustavo", [_enemy(9999.0, 0.001), _enemy(9999.0, 0.001)])
+	for shot: int in 30:
+		var shown: BattleHero.Aim = battle.hero.aim()
+		var events := _use(battle, "flechada")
+		var hit: int = _of(events, Type.DAMAGE)[0].target
+		assert_eq(hit, 1 if shown == BattleHero.Aim.CROOKED else 0, "sai como estava anunciado")
+		assert_eq(int(_of(events, Type.AIM_CHANGED)[0].amount), battle.hero.aim(), "e já mostra a seguinte")
+
+
+func test_crooked_arrow_hits_someone_else_or_comes_back_weak() -> void:
+	var battle := _battle("gustavo", [_enemy(9999.0, 0.001), _enemy(1.0), _enemy(9999.0, 0.001)])
+	_aim(battle, true)
+	_use(battle, "flechada", 1)
+	_aim(battle, false)
+	var events := _use(battle, "flechada", 2)
+	assert_eq(_of(events, Type.RICOCHET)[0].target, 0, "pula quem já caiu")
+	var alone := _battle("gustavo", [_enemy(9999.0, 0.001)])
+	_aim(alone, true)
+	var straight := float(_damages(_use(alone, "flechada"), BattleEvent.HERO)[0])
+	_aim(alone, false)
+	events = _use(alone, "flechada")
+	assert_eq(_of(events, Type.RICOCHET)[0].target, 0)
+	assert_almost_eq(float(_damages(events, BattleEvent.HERO)[0]), straight * 0.5, 0.01)
+
+
+func test_never_more_than_two_crooked_arrows_in_a_row() -> void:
+	var battle := _battle("gustavo", [_enemy(99999.0, 0.001)])
+	var in_a_row: int = 0
+	var straight: int = 0
+	for shot: int in 200:
+		in_a_row = in_a_row + 1 if battle.hero.aim() == BattleHero.Aim.CROOKED else 0
+		straight += int(in_a_row == 0)
+		assert_lte(in_a_row, 2)
+		_use(battle, "flechada")
+	assert_between(straight, 80, 140, "erra bastante, mas nem sempre")
+
+
+func test_aiming_makes_two_arrows_straight() -> void:
+	var battle := _battle("gustavo", [_enemy(9999.0, 0.001)])
+	_aim(battle, false)
+	_use(battle, "agora_vai")
+	for shot: int in 2:
+		assert_eq(battle.hero.aim(), BattleHero.Aim.STRAIGHT)
+		assert_eq(_of(_use(battle, "flechada"), Type.RICOCHET).size(), 0)
+	assert_eq(battle.hero.steady_shots, 0)
+
+
+func test_loan_buys_one_strong_arrow() -> void:
+	var battle := _battle("gustavo", [_enemy(9999.0, 0.001)])
+	_aim(battle, true)
+	var normal := float(_damages(_use(battle, "flechada"), BattleEvent.HERO)[0])
+	_aim(battle, false)
+	_use(battle, "pega_emprestado")
+	assert_eq(battle.hero.gauge, 35)
+	assert_eq(battle.hero.aim(), BattleHero.Aim.STRONG)
+	assert_almost_eq(float(_damages(_use(battle, "flechada"), BattleEvent.HERO)[0]), normal * 2.5, 0.02)
+	assert_eq(battle.hero.gauge, 23, "a flechada abate um pouco")
+	assert_eq(battle.hero.shot_multiplier, 1.0)
+
+
+func test_collectors_charge_life_but_never_kill() -> void:
+	var battle := _battle("gustavo", [_enemy(9999.0, 0.001)])
+	battle.hero.gauge = 60
+	assert_eq(_of(_use(battle, "pega_emprestado"), Type.LIFE_CHARGED).size(), 0, "95 ainda não estoura")
+	var events := _use(battle, "pega_emprestado")
+	assert_almost_eq(_of(events, Type.LIFE_CHARGED)[0].amount, battle.hero.max_life * 0.3, 0.01)
+	assert_eq(battle.hero.gauge, 0, "conta paga")
+	battle.hero.life = 5.0
+	battle.hero.gauge = 80
+	_use(battle, "pega_emprestado")
+	assert_eq(battle.hero.life, 1.0)
+
+
+func test_dead_enemy_ends_the_fight_before_the_collectors_come() -> void:
+	var battle := _fused(_battle("gustavo", [_enemy(1.0)]))
+	battle.hero.gauge = 90
+	var events := _use(battle, "calote_geral")
+	assert_eq(battle.outcome, Battle.Outcome.VICTORY)
+	assert_eq(_of(events, Type.LIFE_CHARGED).size(), 0)
+
+
+func test_serginho_cuts_twice_and_stocks_two_cans() -> void:
+	var battle := _battle("serginho", [_enemy(9999.0, 0.001)])
+	var plain := _damages(_use(battle, "estiletada"), BattleEvent.HERO)
+	assert_eq(plain.size(), 2)
+	assert_eq(battle.hero.gauge, 2)
+	_use(battle, "etiqueta")
+	assert_true(&"etiquetado" in battle.enemies[0].statuses)
+	var tagged := _damages(_use(battle, "estiletada"), BattleEvent.HERO)
+	assert_almost_eq(float(tagged[0]), float(plain[0]) * 2.0, 0.02)
+	assert_almost_eq(float(tagged[1]), float(plain[1]) * 2.0, 0.02, "os dois cortes são o mesmo golpe")
+	assert_false(&"etiquetado" in battle.enemies[0].statuses)
+
+
+func test_second_cut_does_not_hit_a_fallen_enemy() -> void:
+	var battle := _battle("serginho", [_enemy(1.0), _enemy(500.0)])
+	var events := _use(battle, "estiletada")
+	assert_eq(_damages(events, BattleEvent.HERO).size(), 1)
+	assert_eq(_of(events, Type.DEATH).size(), 1)
+
+
+func test_hiding_protects_more_with_a_taller_pile() -> void:
+	var taken: Array[float] = []
+	for stock: int in [0, 4]:
+		var battle := _battle("serginho", [_enemy(9999.0)])
+		battle.hero.gauge = stock
+		_use(battle, "pega_no_fundo")
+		assert_eq(battle.hero.gauge, stock + 2)
+		var damage := _damages(_use(battle, "etiqueta"), 0)
+		taken.append(float(damage[0]))
+		assert_eq(battle.hero.evasion, 0.0, "só vale neste turno")
+	# 20 * 10 / (10 + 17), passando 55% e 35%
+	assert_almost_eq(taken[0], 20.0 * 10.0 / 27.0 * 0.55, 0.01)
+	assert_almost_eq(taken[1], 20.0 * 10.0 / 27.0 * 0.35, 0.01)
+
+
+func test_hiding_and_defending_do_not_add_up() -> void:
+	var battle := _battle("serginho", [_enemy(9999.0)])
+	battle.act(BattleAction.defend())
+	assert_almost_eq(float(_damages(_use(battle, "pega_no_fundo"), 0)[0]), 20.0 * 10.0 / 27.0 * 0.45, 0.01)
+
+
+func test_pile_falls_on_everyone_and_empties_the_stock() -> void:
+	var battle := _trained(_battle("serginho", [_enemy(9999.0, 0.001), _enemy(9999.0, 0.001)]))
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("pilha_de_refri"))), "sem lata não tem pilha")
+	battle.hero.gauge = 3
+	var small := _damages(_use(battle, "pilha_de_refri"), BattleEvent.HERO)
+	assert_eq(small.size(), 2)
+	assert_eq(battle.hero.gauge, 0)
+	battle.hero.gauge = 6
+	var tall := _damages(_use(battle, "pilha_de_refri"), BattleEvent.HERO)
+	assert_almost_eq(float(tall[0]), float(small[0]) * 2.0, 0.02)
+
+
+func test_clearance_sale_leaves_everyone_tagged() -> void:
+	var battle := _fused(_battle("serginho", [_enemy(9999.0, 0.001), _enemy(9999.0, 0.001)]))
+	battle.hero.gauge = 4
+	_use(battle, "queima_de_estoque")
+	for enemy: BattleEnemy in battle.enemies:
+		assert_true(&"etiquetado" in enemy.statuses)

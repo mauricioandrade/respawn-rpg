@@ -2,17 +2,24 @@ extends GutTest
 ## O que é próprio da região 1: rotas exclusivas, baú, acampamento e loja.
 
 const FAST: float = 20.0
-## Herói, ponto, verbo, saída e o que fica marcado no progresso.
+## Em segundos do jogo acelerado: um engasgo ao montar a sala gasta vários.
+const TALK_TIMEOUT: float = 30.0
+## Herói, sala, ponto, verbo, saída e o que fica marcado no progresso.
 const ROUTES: Array[Array] = [
-	["binga", "Thorns", "Queimar", "Route", &"1d_espinheiro"],
-	["dodo", "Boulder", "Empurrar", "RouteDodo", &"1d_bloco"],
-	["daniel", "Bars", "Mandar o espírito", "RouteDaniel", &"1d_grade"],
+	["binga", "room_1d", "Thorns", "Queimar", "Route", &"1d_espinheiro"],
+	["dodo", "room_1d", "Boulder", "Empurrar", "RouteDodo", &"1d_bloco"],
+	["daniel", "room_1d", "Bars", "Mandar o espírito", "RouteDaniel", &"1d_grade"],
+	["gustavo", "room_1c", "Bridge", "Atirar", "RouteGustavo", &"1c_ponte"],
+	["serginho", "room_1d", "Crates", "Arrumar", "RouteSerginho", &"1d_caixas"],
 ]
-const LESSONS: Array[Array] = [["binga", "Cistern"], ["dodo", "Board"], ["daniel", "Ghost"]]
+const LESSONS: Array[Array] = [["binga", "Cistern"], ["dodo", "Board"], ["daniel", "Ghost"], ["gustavo", "Target"], ["serginho", "Pile"]]
 const MOVING_PARTS: Array[Array] = [
-	["dodo", "Boulder", "GateBoulder/Boulder"],
-	["dodo", "Boulder", "GateBoulder/Rubble"],
-	["daniel", "Bars", "GateBars/Lever"],
+	["dodo", "room_1d", "Boulder", "GateBoulder/Boulder"],
+	["dodo", "room_1d", "Boulder", "GateBoulder/Rubble"],
+	["daniel", "room_1d", "Bars", "GateBars/Lever"],
+	["gustavo", "room_1c", "Bridge", "GateBridge/Plank"],
+	["serginho", "room_1d", "Crates", "GateCrates/Crates/Crate1"],
+	["serginho", "room_1d", "Crates", "GateCrates/Crates/Crate6"],
 ]
 const SAVES: String = "user://test_region_saves"
 
@@ -62,7 +69,7 @@ func _press(node: Node, action: StringName) -> void:
 func _finish_talk(room: Room) -> void:
 	var interface: DialogueUI = room.get_node("DialogueUI")
 	Engine.time_scale = FAST
-	await wait_until(func() -> bool: return interface.is_playing, 5.0)
+	await wait_until(func() -> bool: return interface.is_playing, TALK_TIMEOUT)
 	assert_true(interface.is_playing, "ninguém falou nada")
 	while interface.is_playing:
 		_press(interface, &"interact")
@@ -72,31 +79,32 @@ func _finish_talk(room: Room) -> void:
 
 func test_each_hero_opens_only_his_own_route(params: Array = use_parameters(ROUTES)) -> void:
 	var owner_id: String = params[0]
-	var point: String = params[1]
-	var exit: String = "Exits/" + params[3]
+	var room_id: String = params[1]
+	var point: String = params[2]
+	var exit: String = "Exits/" + params[4]
 	for hero: StringName in RegionOne.HEROES:
 		if hero != owner_id:
-			var closed := _open("room_1d", hero)
+			var closed := _open(room_id, hero)
 			assert_not_null(_point(closed, point).data, "%s só comenta" % hero)
 			assert_false((closed.get_node(exit) as RoomExit).monitoring)
-	var room := _open("room_1d", owner_id)
-	assert_eq(_point(room, point).action, params[2])
+	var room := _open(room_id, owner_id)
+	assert_eq(_point(room, point).action, params[3])
 	_point(room, point).used.emit()
 	await _finish_talk(room)
 	assert_true((room.get_node(exit) as RoomExit).monitoring)
-	assert_true(GameState.progress.is_cleared(params[4]))
-	var again := _enter("room_1d")
+	assert_true(GameState.progress.is_cleared(params[5]))
+	var again := _enter(room_id)
 	assert_false(_point(again, point).is_active, "continua aberto na volta")
 	assert_true((again.get_node(exit) as RoomExit).monitoring)
 
 
 func test_opened_gate_looks_the_same_on_the_way_back(params: Array = use_parameters(MOVING_PARTS)) -> void:
-	var room := _open("room_1d", params[0])
-	_point(room, params[1]).used.emit()
+	var room := _open(params[1], params[0])
+	_point(room, params[2]).used.emit()
 	await _finish_talk(room)
-	var again := _enter("room_1d")
-	var part: Node3D = room.get_node("Props/" + params[2])
-	var part_again: Node3D = again.get_node("Props/" + params[2])
+	var again := _enter(params[1])
+	var part: Node3D = room.get_node("Props/" + params[3])
+	var part_again: Node3D = again.get_node("Props/" + params[3])
 	assert_almost_eq(part.position, part_again.position, Vector3.ONE * 0.01)
 	assert_almost_eq(part.rotation, part_again.rotation, Vector3.ONE * 0.01)
 

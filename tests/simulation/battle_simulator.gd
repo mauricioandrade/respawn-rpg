@@ -8,6 +8,7 @@ const MAX_TURNS: int = 40
 const LOW_LIFE: float = 0.42
 const HIGH_TILT: int = 75
 const SOAKED: StringName = &"encharcado"
+const TAGGED: StringName = &"etiquetado"
 
 var _config: CombatConfig = load("res://data/combat_config.tres")
 var _potion: ItemData = load("res://data/items/pocao.tres")
@@ -16,6 +17,8 @@ var _strategies: Dictionary[StringName, Callable] = {
 	&"dodo": _play_dodo,
 	&"binga": _play_binga,
 	&"daniel": _play_daniel,
+	&"gustavo": _play_gustavo,
+	&"serginho": _play_serginho,
 }
 
 
@@ -87,8 +90,8 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 			action = BattleAction.use_item(_potion)
 		elif _expects_heavy_hit(battle) and _blocker(battle) != null:
 			action = BattleAction.use_skill(_blocker(battle), _target(battle))
-		elif _expects_heavy_hit(battle) and not battle.hero.is_defending:
-			action = BattleAction.defend()
+		elif _expects_heavy_hit(battle) and not battle.hero.is_defending and battle.hero.evasion <= 0.0:
+			action = _shelter(battle)
 		else:
 			action = BattleAction.use_skill(strategy.call(battle), _target(battle))
 		battle.act(action)
@@ -123,6 +126,16 @@ func _blocker(battle: Battle) -> SkillData:
 	return null
 
 
+## Defende, ou se esconde quando isso protege pelo menos o mesmo tanto.
+func _shelter(battle: Battle) -> BattleAction:
+	for skill: SkillData in battle.hero.data.skills:
+		if skill.evasion > 0.0:
+			var stock: int = mini(battle.hero.gauge + skill.gauge_gain, battle.hero.data.gauge.maximum)
+			if 1.0 - skill.evasion - skill.evasion_per_gauge * stock <= _config.defend_multiplier:
+				return BattleAction.use_skill(skill)
+	return BattleAction.defend()
+
+
 # A primeira da lista que der para usar; sem nenhuma, o ataque simples.
 func _first_usable(battle: Battle, ids: Array[StringName]) -> SkillData:
 	for id: StringName in ids:
@@ -149,6 +162,34 @@ func _play_binga(battle: Battle) -> SkillData:
 	if skill == battle.hero.data.basic_attack:
 		return _first_usable(battle, [&"reabastecer"])
 	return skill if is_soaked else _first_usable(battle, water)
+
+
+func _play_gustavo(battle: Battle) -> SkillData:
+	var hero: BattleHero = battle.hero
+	if hero.aim() == BattleHero.Aim.STRONG:
+		return hero.data.basic_attack
+	# Só pega emprestado enquanto a conta não estoura.
+	if hero.gauge + 50 < hero.data.gauge.maximum and _usable(battle, &"calote_geral") != null:
+		return _usable(battle, &"calote_geral")
+	if battle.enemies.filter(func(enemy: BattleEnemy) -> bool: return enemy.is_alive()).size() > 1:
+		return _first_usable(battle, [&"trem_desgovernado"])
+	if hero.gauge + 35 < hero.data.gauge.maximum:
+		return _first_usable(battle, [&"pega_emprestado"])
+	return hero.data.basic_attack if hero.aim() == BattleHero.Aim.STRAIGHT else _first_usable(battle, [&"agora_vai"])
+
+
+func _play_serginho(battle: Battle) -> SkillData:
+	var hero: BattleHero = battle.hero
+	var is_tagged: bool = TAGGED in battle.enemies[_target(battle)].statuses
+	var piles: Array[StringName] = [&"queima_de_estoque", &"pilha_de_refri"]
+	var has_pile: bool = _first_usable(battle, piles) != hero.data.basic_attack
+	# Pilha quase cheia cai em alvo marcado; sem ela, a marca serve para os cortes.
+	var is_ready: bool = has_pile and hero.gauge >= hero.data.gauge.maximum - 1
+	if is_ready and (is_tagged or _usable(battle, &"etiqueta") == null):
+		return _first_usable(battle, piles)
+	if not is_tagged and (is_ready or not has_pile):
+		return _first_usable(battle, [&"etiqueta"])
+	return hero.data.basic_attack
 
 
 func _play_daniel(battle: Battle) -> SkillData:

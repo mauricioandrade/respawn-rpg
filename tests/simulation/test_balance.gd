@@ -4,12 +4,15 @@ extends GutTest
 const FIGHTS: int = 4000
 const POTIONS: int = 3
 const TOLERANCE: float = 5.0
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho"]
 const MODES: Array[StringName] = [&"historia", &"aventura", &"isekai_raiz"]
+## Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
 	100.0, 87.0, 49.0,
 	100.0, 89.0, 53.0,
 	100.0, 80.0, 32.0,
+	97.0, 86.0, 61.0,
+	100.0, 89.0, 47.0,
 ]
 
 
@@ -29,6 +32,7 @@ func test_win_rates_match_the_document() -> void:
 		results[i] = simulator.run(heroes[i / 3], modes[i % 3], boss, POTIONS, FIGHTS, 1000 + i)
 	var group: int = WorkerThreadPool.add_group_task(simulate, EXPECTED.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
+	assert_eq(EXPECTED.size(), HEROES.size() * MODES.size())
 	for i: int in EXPECTED.size():
 		var label: String = "%s / %s" % [HEROES[i / 3], MODES[i % 3]]
 		gut.p("%s: %.1f%% em %.1f turnos (documento: %.0f%%)" % [label, results[i].x, results[i].y, EXPECTED[i]])

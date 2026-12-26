@@ -6,7 +6,7 @@ const COMMON_LOSS: float = 25.0
 const ROUTE_LOSS: float = 30.0
 const ELITE_LOSS: float = 35.0
 const FIGHTS: int = 600
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho"]
 const PATH: Array[Array] = [
 	["gosma_de_musgo"],
 	["corvo_ladrao"],
@@ -21,8 +21,12 @@ const ROUTE_FIGHT: Dictionary[StringName, Array] = {
 	&"dodo": ["gosma_de_musgo", "gosma_de_musgo"],
 	&"binga": ["gosma_de_musgo", "gosma_de_musgo"],
 	&"daniel": ["corvo_ladrao", "corvo_ladrao"],
+	&"gustavo": ["corvo_ladrao", "corvo_ladrao"],
+	&"serginho": ["gosma_de_musgo", "gosma_de_musgo"],
 }
 const CROSSROADS: int = 4
+## A ponte do Gustavo fica na clareira, uma luta antes da encruzilhada.
+const EARLY_ROUTE: Dictionary[StringName, int] = {&"gustavo": 3}
 
 
 func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([false, true])) -> void:
@@ -35,10 +39,11 @@ func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([fals
 		heroes.append(load("res://data/heroes/%s.tres" % id) as HeroData)
 		var path_names: Array[Array] = PATH.duplicate()
 		if with_route:
-			path_names.insert(CROSSROADS, ROUTE_FIGHT[id])
+			path_names.insert(_route_step(id), ROUTE_FIGHT[id])
 		names.append(path_names)
 		paths.append(_load_path(path_names))
-	var results: Array[Array] = [[], [], []]
+	var results: Array[Array] = []
+	results.resize(HEROES.size())
 	var simulate: Callable = func(i: int) -> void:
 		results[i] = simulator.run_path(heroes[i], mode, paths[i], FIGHTS, 77 + i)
 	var group: int = WorkerThreadPool.add_group_task(simulate, HEROES.size())
@@ -56,10 +61,14 @@ func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([fals
 				if step == last - 1:
 					# A última antes do chefe é a Prova, a luta de elite da região.
 					limit = ELITE_LOSS
-				elif with_route and step == CROSSROADS:
+				elif with_route and step == _route_step(HEROES[i]):
 					limit = ROUTE_LOSS
 				assert_lte(at.z, limit, label)
 		assert_eq((steps[-1] as Vector4).w, 5.0, "chega ao chefe no nível 5")
+
+
+func _route_step(id: StringName) -> int:
+	return EARLY_ROUTE.get(id, CROSSROADS)
 
 
 func _load_path(path_names: Array[Array]) -> Array[Array]:

@@ -1,7 +1,7 @@
 extends GutTest
 ## Todas as conversas cabem na caixa, e a tela passa fala por fala.
 
-const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel"]
+const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho"]
 const FOLDER: String = "res://data/dialogues"
 const TEXT_LINES: int = 3
 

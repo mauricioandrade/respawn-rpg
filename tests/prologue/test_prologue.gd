@@ -1,11 +1,13 @@
 extends GutTest
-## Joga os três prólogos e o salão do começo ao fim, só com a tecla de interagir.
+## Joga os prólogos e o salão do começo ao fim, só com a tecla de interagir.
 
 const STATION: String = "res://scenes/prologue/gas_station.tscn"
 const CLASSROOM: String = "res://scenes/prologue/classroom.tscn"
 const BEDROOM: String = "res://scenes/prologue/bedroom.tscn"
+const ALLEY: String = "res://scenes/prologue/back_alley.tscn"
+const STOCKROOM: String = "res://scenes/prologue/stockroom.tscn"
 const HALL: String = "res://scenes/prologue/god_hall.tscn"
-const HEROES: Array[String] = ["binga", "dodo", "daniel"]
+const HEROES: Array[String] = ["binga", "dodo", "daniel", "gustavo", "serginho"]
 const TEXT_LINES: int = 3
 const FAST: float = 8.0
 const TIMEOUT_FRAMES: int = 3000
@@ -168,6 +170,49 @@ func test_bedroom_from_the_queue_to_the_defeat() -> void:
 	await _finish_talk(scene)
 	await _until(func() -> bool: return _has_left)
 	assert_eq((meter.get_node("Ending/Text") as Label).text, "Você morreu")
+
+
+func test_alley_from_the_hiding_place_to_the_dark() -> void:
+	GameState.hero = load("res://data/heroes/gustavo.tres")
+	var scene: BackAlley = _open(ALLEY)
+	var stone: Node3D = scene.get_node("Props/Stone")
+	await _finish_talk(scene)
+	await _use(scene, "Hide", Vector3(0.0, 0.0, 1.0))
+	await _until_talking(scene)
+	assert_lt(scene.hero.position.z, -3.0, "atrás da caçamba")
+	await _finish_talk(scene)
+	assert_true(scene.hero.test_move(scene.hero.global_transform, Vector3(4.0, 0.0, 0.0)), "não sai do esconderijo")
+	await _use(scene, "Stone", Vector3.ZERO)
+	assert_false(stone.visible)
+	await _finish_talk(scene)
+	await _use(scene, "Throw", Vector3.ZERO)
+	await _until_talking(scene)
+	assert_lt(stone.global_position.distance_to(scene.hero.global_position), 4.0, "caiu em cima dele")
+	await _finish_talk(scene)
+	await _until_talking(scene)
+	assert_eq((scene.get_node("Flash/White") as ColorRect).color, Color.BLACK)
+	await _finish_talk(scene)
+	await _until(func() -> bool: return _has_left)
+
+
+func test_stockroom_from_the_pile_to_the_dark() -> void:
+	GameState.hero = load("res://data/heroes/serginho.tres")
+	var scene: Stockroom = _open(STOCKROOM)
+	var in_front := Vector3(0.0, 0.0, 1.2)
+	await _finish_talk(scene)
+	for layer: String in ["Layer3", "Layer4"]:
+		var piled: Node3D = scene.get_node("Pile/" + layer)
+		assert_false(piled.visible)
+		await _use(scene, "Pallet", in_front)
+		await _use(scene, "Pile", in_front)
+		assert_true(piled.visible)
+		await _finish_talk(scene)
+	# A última camada emenda o aviso da loja com a latinha torta.
+	await _finish_talk(scene)
+	assert_true((scene.get_node("Pile/CrookedCan") as Node3D).visible)
+	await _use(scene, "Pile", in_front)
+	await _until(func() -> bool: return _has_left)
+	assert_eq((scene.get_node("Flash/White") as ColorRect).color, Color.BLACK)
 
 
 func test_comments_fit_in_every_prologue() -> void:

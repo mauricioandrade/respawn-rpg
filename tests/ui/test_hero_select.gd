@@ -2,7 +2,7 @@ extends GutTest
 ## Passa pela tela de seleção com teclado e mouse e confere o que ela escolhe.
 
 const DIRECTORY: String = "user://test_select_saves"
-const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel"]
+const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho"]
 
 var _original_saves: SaveRepository
 var _screen: HeroSelect
@@ -60,7 +60,23 @@ func test_new_campaign_uses_default_mode() -> void:
 
 func test_arrows_wrap_around_heroes_and_modes() -> void:
 	_press([&"move_left", &"ui_accept", &"move_down", &"ui_accept"])
-	assert_eq(_chosen, [&"daniel", &"isekai_raiz"])
+	assert_eq(_chosen, [&"serginho", &"isekai_raiz"])
+
+
+func test_line_moves_until_the_chosen_hero_is_on_screen() -> void:
+	var more_left: Label = _screen.get_node("Screen/MoreLeft")
+	var more_right: Label = _screen.get_node("Screen/MoreRight")
+	assert_false(more_left.visible)
+	assert_true(more_right.visible)
+	for i: int in HEROES.size() * 2:
+		_press([&"move_right"])
+		var column: Control = _screen.get_node("Screen/Columns").get_child((i + 1) % HEROES.size())
+		var picture: TextureRect = column.get_child(0)
+		assert_true(column.visible)
+		assert_between(picture.global_position.x / _screen.scale.x, 0.0, 400.0)
+	_press([&"move_left"])
+	assert_true(more_left.visible)
+	assert_false(more_right.visible)
 
 
 func test_continue_goes_back_to_saved_room() -> void:
