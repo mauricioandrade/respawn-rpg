@@ -34,6 +34,21 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 
 As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
 
+## Builds
+`tests/simulation/test_builds.gd` luta contra o Javali com todas as builds que enchem os espaços, já com as fusões e as habilidades de mais tarde. São 1.500 lutas por casa. Limites: 74 a 96% em Aventura e 15 a 75% no Isekai Raiz.
+
+| Build | Aventura | Isekai Raiz |
+|---|---|---|
+| Dodo com as três | 79% | 45% |
+| Binga sem Curto-Circuito | 88% | 52% |
+| Binga sem Poça | 90% | 60% |
+| Binga sem Reabastecer | 93% | 69% |
+| Binga sem Faísca | 77% | 28% |
+| Binga sem Jato | 79% | 25% |
+| Daniel com as quatro | 84% | 45% |
+
+Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não entra na conta. Para fechar a faixa, a Poça passou a custar 8 (era 10) e a ter poder 14 (era 8).
+
 ## O caminho até o chefe
 `tests/simulation/test_region_path.gd` joga a região 1 inteira em Aventura, do nível 1 ao chefe, levando de uma luta para a outra o que sobrou. São 600 campanhas por herói. Supõe que o jogador vence todas as lutas, descansa no acampamento antes das ruínas e antes do chefe e compra poção até ter 3, com as moedas que ganhou.
 

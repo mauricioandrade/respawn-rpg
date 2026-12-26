@@ -18,7 +18,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   *Pronto quando:* toda habilidade e todo golpe da região 1 têm animação própria e as três novas funcionam em `scenes/battle/teste_habilidades.tscn`.
 - [ ] **5. Fatia vertical.** Prólogo do Binga, salão do Deus, região 1 inteira, Javali de Musgo.
   *Pronto quando:* alguém que nunca viu o jogo termina sem ajuda.
-- [ ] **5.5. Build e fusão.** Escolher no acampamento quais habilidades levar e liberar fusões (ver `GDD.md`).
+- [x] **5.5. Build e fusão.** Escolher no acampamento quais habilidades levar e liberar fusões (ver `GDD.md`).
   *Pronto quando:* cada herói tem pelo menos uma fusão que funciona e a simulação continua dentro das metas com qualquer build.
 - [ ] **6. Dodo, Daniel, Gustavo, Serginho, Rael, Mauricio, Anderson e Pedro na região 1.** Prólogos e rotas exclusivas. O Gustavo entra do zero: regras da Mira Torta e da Dívida, seleção, falas nos pontos do mapa, roupa da Terra e balanceamento. O Serginho, o Rael, o Mauricio, o Anderson e o Pedro também: fechar as habilidades sugeridas no `GDD.md`, regras, seleção, falas, prólogo e balanceamento. **[sugestão]** Dividir em 6a (Dodo e Daniel), 6b (Gustavo e Serginho) e 6c (Rael, Mauricio, Anderson e Pedro), e deixar dois ou três heróis abrirem a mesma passagem, cada um do seu jeito.
 - [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os nove antes de passar para a próxima.

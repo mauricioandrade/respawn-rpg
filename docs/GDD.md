@@ -130,18 +130,18 @@ Atributos, habilidade no mapa e rota exclusiva do Serginho, do Rael, do Mauricio
 
 ## Build e fusão (fase 5.5)
 Vale para todas as classes.
-- **Build:** o herói aprende mais habilidades do que pode levar. No acampamento, escolhe quais equipar (umas 4).
-- **Fusão:** ter as habilidades X e Y libera a Z, sem perder as duas.
+- **Build:** o herói leva até 4 habilidades para a luta (o ataque simples não conta) e troca quais na fogueira. Habilidade nova já entra sozinha se houver espaço.
+- **Fusão:** quem sabe X e Y pode criar a Z na fogueira, sem perder as duas. Não precisa estar levando as duas.
 - Receitas feitas à mão, 3 ou 4 por herói, cada uma com efeito e piada próprios. Não é todo par que combina.
 - O acampamento mostra a receita incompleta ("??? + Faísca"), para dar vontade de procurar a que falta.
 
-Primeiras ideias, com nomes provisórios:
+A primeira de cada herói já está no jogo. Na região 1 só o Binga consegue criar a dele: o Dodo e o Daniel aprendem a habilidade que falta nas rotas da fase 6. As três podem ser vistas em `scenes/battle/teste_habilidades.tscn`.
 
 | Herói | X + Y | Z |
 |---|---|---|
-| Binga | Poça + Faísca | **Curto-Circuito:** o raio salta entre todos os encharcados |
+| Binga | Poça + Faísca | **Curto-Circuito:** acerta todos, com o dobro do dano em quem está encharcado |
 | Dodo | Silêncio na Sala + Reprovado | **Expulso de Sala:** cancela o golpe anunciado e bate forte |
-| Daniel | Invocar + Lag | **Espírito Bugado:** o espírito atrasa o inimigo a cada ataque |
+| Daniel | Invocar + Lag | **Espírito Bugado:** espírito fraco, por 2 turnos, que atrasa o inimigo quando ataca |
 
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
