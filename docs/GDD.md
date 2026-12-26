@@ -108,6 +108,7 @@ Atributos, habilidade no mapa e rota exclusiva do Serginho, do Rael, do Mauricio
 
 ## Progressão
 - Níveis 1 a 25, cerca de 5 por região. Nível controlado: inimigo muito abaixo dá pouco XP. Os números ficam em `data/campaign_config.tres`.
+- A bolsa leva até 3 poções. Cada uma custa 8 moedas no acampamento.
 - Vida, magia e bolsa passam de uma luta para a outra. Vencer devolve um pouco; subir de nível recupera tudo.
 - Habilidade nova ao fim de cada região e uma escondida na rota exclusiva.
 - Equipamento: arma, roupa e uma *lembrança da Terra* (efeito único).

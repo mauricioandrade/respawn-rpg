@@ -7,39 +7,41 @@ Duas escolhas independentes: **quem** você joga e **em que modo**.
 |---|---|---|---|
 | História | x0,85 | x0,75 | Se perder, pode tentar com 20% a mais de vida |
 | Aventura | x1 | x1 | Padrão |
-| Isekai Raiz | x1,05 | x1,12 | Chefes com um golpe a mais, o acampamento só recupera até 70% |
+| Isekai Raiz | x1,05 | x1,03 | Chefes com um golpe a mais, o acampamento só recupera até 70% |
 
 Dá para baixar o modo a qualquer momento. Subir, só em campanha nova. Isekai Raiz já vem liberado.
 
 ## Valores iniciais: chefe da região 1
-Nível 5, com 3 poções que curam 40%.
+Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o chefe passa de 90% de vitória até no Isekai Raiz para o Dodo e o Daniel.
 
 | | Vida | Magia | Ataque | Defesa |
 |---|---|---|---|---|
 | Dodo | 110 | 20 | 24 | 24 |
 | Binga | 96 | 60 | 36 | 14 |
-| Daniel | 106 | 52 | 27 | 17 |
+| Daniel | 109 | 52 | 27 | 17 |
 | Javali de Musgo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
 
+**Musgo seco:** quando o Binga encharca o Javali e queima, a defesa cai de 18 para 13 naquele turno e no seguinte. **Golpe a mais (Isekai Raiz):** Coice, poder 4, junto de cada golpe.
+
 ## Resultado da simulação
-4.000 lutas por casa, com um jogador que erra uma em cada quatro ações (`tools/simular_combate.py`). O teste `tests/simulation/` repete a conta com as regras do jogo e aceita até 5 pontos de diferença.
+4.000 lutas por casa, com um jogador que erra uma em cada quatro ações. Quem manda é `tests/simulation/`, que usa as regras do próprio jogo e aceita até 5 pontos de diferença desta tabela. O `tools/simular_combate.py` foi o rascunho inicial e não conhece o musgo seco nem o Coice.
 
 | | História | Aventura | Isekai Raiz |
 |---|---|---|---|
-| Dodo | 100% | 88% | 52% |
-| Binga | 100% | 76% | 31% |
-| Daniel | 100% | 75% | 23% |
+| Dodo | 100% | 87% | 49% |
+| Binga | 100% | 89% | 53% |
+| Daniel | 100% | 80% | 32% |
 
-As vitórias levam de 7 a 12 turnos. O golpe a mais do Isekai Raiz ainda não entra na conta. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
+As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
 
 ## O caminho até o chefe
-`tests/simulation/test_region_path.gd` joga a região 1 inteira em Aventura, do nível 1 ao chefe, levando de uma luta para a outra o que sobrou. São 600 campanhas por herói. Supõe que o jogador vence todas as lutas, descansa no acampamento antes das ruínas e antes do chefe e chega com 3 poções.
+`tests/simulation/test_region_path.gd` joga a região 1 inteira em Aventura, do nível 1 ao chefe, levando de uma luta para a outra o que sobrou. São 600 campanhas por herói. Supõe que o jogador vence todas as lutas, descansa no acampamento antes das ruínas e antes do chefe e compra poção até ter 3, com as moedas que ganhou.
 
-| | Pior luta comum | Prova (lobo + corvo) | Vence o chefe |
+| | Pior luta comum | Prova (Lobo Alfa) | Vence o chefe |
 |---|---|---|---|
-| Dodo | -19% de vida | -25% | 88% |
-| Binga | -21% | -32% | 78% |
-| Daniel | -21% | -28% | 72% |
+| Dodo | -19% de vida | -19% | 88% |
+| Binga | -21% | -23% | 88% |
+| Daniel | -21% | -20% | 77% |
 
 Limites do teste: 25% nas lutas comuns, 35% na Prova e chegar ao chefe no nível 5.
 

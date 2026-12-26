@@ -61,6 +61,9 @@ O chão do protótipo é uma textura única (`tex/ground.png`) com as bordas já
 ## Abertura
 Deus, cliente, carro, texturas do posto e do salão e o bipe da bomba saem de `tools/abertura.py`. A bomba do posto é a mesma da região 1, só que nova.
 
+## Região 1
+Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lobo Alfa e o Javali com o musgo seco são trocas de cor em `tools/inimigos.py`.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
