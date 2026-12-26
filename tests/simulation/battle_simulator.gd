@@ -10,6 +10,7 @@ const HIGH_TILT: int = 75
 
 var _config: CombatConfig = load("res://data/combat_config.tres")
 var _potion: ItemData = load("res://data/items/pocao.tres")
+var _campaign: CampaignConfig = load("res://data/campaign_config.tres")
 var _strategies: Dictionary[StringName, Callable] = {
 	&"dodo": _play_dodo,
 	&"binga": _play_binga,
@@ -35,6 +36,42 @@ func run(
 			turns += battle.turn
 			lost += battle.hero.missing_life_ratio()
 	return Vector3(100.0 * wins / fights, float(turns) / maxi(1, wins), 100.0 * lost / maxi(1, wins))
+
+
+## Joga as batalhas em ordem, com vida, magia, poções e nível passando de uma para a outra.
+## Devolve um Vector4 por batalha: x = quantos por cento chegaram e venceram, y = turnos,
+## z = porcentagem da vida perdida e w = nível médio ao entrar.
+func run_path(
+	hero: HeroData, mode: ModeData, path: Array[Array], fights: int, random_seed: int
+) -> Array[Vector4]:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = random_seed
+	var totals: Array[Vector4] = []
+	totals.resize(path.size())
+	for i: int in fights:
+		var progress := HeroProgress.new(hero.battle, _campaign)
+		for step: int in path.size():
+			var enemies: Array[EnemyData] = []
+			enemies.assign(path[step])
+			# O acampamento fica depois da quarta luta, e dá para voltar a ele antes do chefe.
+			# Supõe que o jogador compra poções até ter três.
+			if step == path.size() - 3 or step == path.size() - 1:
+				progress.recover(mode.camp_heal_ratio)
+				progress.items[_potion] = maxi(progress.items[_potion], 3)
+			var level: int = progress.level
+			var before: float = progress.life
+			var battle := Battle.new(progress.stats, progress.items, enemies, mode, _config, rng)
+			battle.hero.enter_with(progress.life, progress.magic)
+			_fight(battle, _strategies[hero.id], rng)
+			if battle.outcome != Battle.Outcome.VICTORY:
+				break
+			var lost: float = 100.0 * (before - battle.hero.life) / battle.hero.max_life
+			totals[step] += Vector4(1.0, battle.turn, lost, level)
+			progress.win(battle)
+	for step: int in path.size():
+		var wins: float = maxf(1.0, totals[step].x)
+		totals[step] = Vector4(100.0 * totals[step].x / fights, totals[step].y / wins, totals[step].z / wins, totals[step].w / wins)
+	return totals
 
 
 func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> void:
