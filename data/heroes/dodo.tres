@@ -16,6 +16,7 @@ class_label = "Guerreiro"
 tagline = "Professor na Terra,
 paredão no outro mundo."
 difficulty_label = "Fácil"
+map_ability = &"empurrar"
 walk_sheet = ExtResource("2")
 earth_sheet = ExtResource("6")
 battle_sheet = ExtResource("5")

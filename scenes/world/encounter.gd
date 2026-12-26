@@ -10,7 +10,7 @@ const PIXEL_SIZE: float = 1.0 / 24.0
 
 @export var id: StringName
 @export var enemies: Array[EnemyData] = []
-## Quanto ele anda para cada lado a partir do lugar em que foi posto.
+## Quanto ele anda para cada lado a partir do lugar em que foi posto. 0: espera parado.
 @export var patrol_range: float = 1.5
 @export var patrol_speed: float = 1.1
 
@@ -39,10 +39,12 @@ func _physics_process(delta: float) -> void:
 	_cooldown = maxf(0.0, _cooldown - delta)
 	var angle: float = _time * patrol_speed / maxf(patrol_range, 0.01)
 	position.x = _origin.x + sin(angle) * patrol_range
+	# Quem espera olha para a entrada da sala, à esquerda.
+	var looks_left: bool = patrol_range <= 0.0 or cos(angle) < 0.0
 	for i: int in _sprites.size():
 		_sprites[i].frame = int(_time / IDLE_SECONDS + i) % IDLE_FRAMES
 		# A arte olha para a direita.
-		_sprites[i].flip_h = cos(angle) < 0.0
+		_sprites[i].flip_h = looks_left
 		_sprites[i].visible = _cooldown == 0.0 or int(_cooldown * BLINKS_PER_SECOND) % 2 == 0
 	if _cooldown > 0.0 or not monitoring:
 		return

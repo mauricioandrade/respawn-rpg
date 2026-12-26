@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/flame.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo"]
+
+[node name="Flame" type="Sprite3D"]
+cast_shadow = 0
+modulate = Color(1.5, 1.5, 1.5, 1)
+offset = Vector2(0, 30)
+pixel_size = 0.0416667
+billboard = 2
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("fogo")
+hframes = 6
+script = ExtResource("script")
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0.8)
+light_color = Color(1, 0.58, 0.25, 1)
+light_energy = 5.0
+omni_range = 9.0

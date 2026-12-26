@@ -11,6 +11,9 @@ extends Resource
 ## Cena jogável da morte na Terra. Vazio: a campanha começa direto no salão do Deus.
 @export_file("*.tscn") var prologue: String
 
+## O que ele sabe fazer no mapa. Abre as passagens que pedem a mesma coisa.
+@export var map_ability: StringName
+
 @export_group("Arte")
 @export var walk_sheet: Texture2D
 ## Caminhada com a roupa da Terra, usada nos prólogos.

@@ -10,6 +10,9 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 ## Conversa da primeira visita. O id marca no progresso que ela já passou.
 @export var opening: DialogueData
 @export var opening_id: StringName
+## Conversa logo depois de vencer o encontro closing_encounter.
+@export var closing: DialogueData
+@export var closing_encounter: StringName
 
 
 func _ready() -> void:
@@ -22,11 +25,21 @@ func _ready() -> void:
 func begin_visit() -> void:
 	if opening == null or GameState.progress.is_cleared(opening_id):
 		return
-	hero.stop()
-	await ($DialogueUI as DialogueUI).play(opening)
-	hero.resume()
+	await talk(opening)
 	GameState.progress.clear(opening_id)
 	GameState.save()
+
+
+## Use com await. O herói fica parado até o fim da conversa.
+func talk(dialogue: DialogueData) -> void:
+	hero.stop()
+	await ($DialogueUI as DialogueUI).play(dialogue)
+	hero.resume()
+
+
+## Depois de mudar vida, moedas ou bolsa no mapa.
+func refresh_status() -> void:
+	($MapStatus as MapStatus).refresh()
 
 
 func place_hero(spawn: StringName, facing: Facing.Direction) -> void:
@@ -53,6 +66,8 @@ func resume_after_battle(request: BattleRequest, outcome: Battle.Outcome) -> voi
 			encounter.rest()
 	hero.reset_physics_interpolation()
 	camera.snap_to_target()
+	if outcome == Battle.Outcome.VICTORY and closing != null and request.encounter_id == closing_encounter:
+		talk(closing)
 
 
 # Atalho de desenvolvimento: enfrenta o Javali com o herói e o modo atuais.

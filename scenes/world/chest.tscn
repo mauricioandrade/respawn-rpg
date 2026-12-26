@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/chest.gd" id="script"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood"]
+
+[sub_resource type="StandardMaterial3D" id="gold"]
+albedo_color = Color(0.92, 0.68, 0.22, 1)
+metallic = 0.3
+roughness = 0.4
+
+[sub_resource type="BoxShape3D" id="shape"]
+size = Vector3(1.7, 2, 1.1)
+
+[node name="Chest" type="StaticBody3D"]
+script = ExtResource("script")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("shape")
+
+[node name="Box" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+size = Vector3(1.6, 0.8, 1)
+material = ExtResource("wood")
+
+[node name="Trim" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+size = Vector3(1.68, 0.14, 1.08)
+material = SubResource("gold")
+
+[node name="Lid" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, -0.5)
+
+[node name="Top" type="CSGBox3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.5)
+size = Vector3(1.6, 0.36, 1)
+material = ExtResource("wood")
+
+[node name="Lock" type="CSGBox3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.02)
+size = Vector3(0.3, 0.4, 0.1)
+material = SubResource("gold")

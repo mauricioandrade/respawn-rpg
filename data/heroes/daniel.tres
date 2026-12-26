@@ -16,6 +16,7 @@ class_label = "Invocador"
 tagline = "Gamer na Terra,
 assombrado no outro mundo."
 difficulty_label = "Difícil"
+map_ability = &"espirito"
 walk_sheet = ExtResource("2")
 earth_sheet = ExtResource("6")
 battle_sheet = ExtResource("5")

@@ -17,6 +17,7 @@ tagline = "Frentista na Terra,
 incendiário no outro mundo."
 difficulty_label = "Média"
 prologue = "res://scenes/prologue/gas_station.tscn"
+map_ability = &"queimar"
 walk_sheet = ExtResource("2")
 earth_sheet = ExtResource("6")
 battle_sheet = ExtResource("5")

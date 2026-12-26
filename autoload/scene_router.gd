@@ -3,6 +3,8 @@ extends CanvasLayer
 ## O jogo fica pausado até a cena nova estar pronta.
 
 const FADE_SECONDS: float = 0.25
+## Ponto de chegada ao lado da fogueira, em toda sala de acampamento.
+const CAMP_SPAWN: StringName = &"Camp"
 const BATTLE_SCENE: String = "res://scenes/battle/battle.tscn"
 
 var _is_changing: bool = false
@@ -51,12 +53,16 @@ func return_from_battle(outcome: Battle.Outcome) -> void:
 	_change_scene(request.room_path, arrive)
 
 
-## Depois de perder: última chegada, com a bolsa de antes da luta e a vida recuperada.
+## Depois de perder: o último acampamento (ou a última chegada, antes de achar um),
+## com a bolsa de antes da luta e a vida recuperada.
 ## Sem campanha, o começo da sala.
 func return_after_defeat() -> void:
-	GameState.progress.recover(GameState.mode.camp_heal_ratio if GameState.mode != null else 1.0)
+	GameState.progress.recover(GameState.camp_heal_ratio())
+	var camp: StringName = GameState.progress.camp
 	if GameState.hero == null:
 		_change_scene(GameState.battle.room_path, Callable())
+	elif camp != &"":
+		go_to_room(GameState.room_path(camp), CAMP_SPAWN, Facing.Direction.DOWN)
 	else:
 		go_to_room(GameState.last_room_path(), GameState.last_spawn(), Facing.Direction.DOWN)
 

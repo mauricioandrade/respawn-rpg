@@ -45,6 +45,10 @@ func hero_or_default() -> HeroData:
 	return hero if hero != null else DEFAULT_HERO
 
 
+func camp_heal_ratio() -> float:
+	return mode.camp_heal_ratio if mode != null else 1.0
+
+
 ## Lê o save e confere também se a sala dele ainda existe.
 func read_save(hero_id: StringName) -> SaveResult:
 	var result: SaveResult = saves.read(hero_id)

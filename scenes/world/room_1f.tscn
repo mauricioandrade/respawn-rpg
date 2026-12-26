@@ -1,0 +1,256 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/1f_chegada.tres" id="1f_chegada_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_1f.png" id="chao_1f_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/low_wall.tscn" id="low_wall_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/campfire.tscn" id="campfire_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/1f_descanso.tres" id="1f_descanso_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
+[ext_resource type="Script" path="res://scenes/world/vendor.gd" id="vendor_gd"]
+[ext_resource type="Script" path="res://core/combat/item_data.gd" id="item_data_gd"]
+[ext_resource type="Resource" path="res://data/items/pocao.tres" id="pocao_tres"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu_tres"]
+[ext_resource type="Texture2D" path="res://assets/npcs/cogu.png" id="cogu_png"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_1f_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(26, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="StandardMaterial3D" id="canvas"]
+albedo_color = Color(0.62, 0.34, 0.3, 1)
+roughness = 0.9
+cull_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.08, 0.05, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="flask1"]
+albedo_color = Color(0.86, 0.24, 0.24, 1)
+emission_enabled = true
+emission = Color(0.43, 0.12, 0.12, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="flask2"]
+albedo_color = Color(0.22, 0.8, 0.7, 1)
+emission_enabled = true
+emission = Color(0.11, 0.4, 0.35, 1)
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="flask3"]
+albedo_color = Color(0.86, 0.24, 0.24, 1)
+emission_enabled = true
+emission = Color(0.43, 0.12, 0.12, 1)
+roughness = 0.2
+
+[node name="Room1F" instance=ExtResource("room_tscn")]
+opening = ExtResource("1f_chegada_tres")
+opening_id = &"1f_chegada"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.5, 0.3, 1)
+light_energy = 1.5
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(0.8, 0.74, 1, 1)
+light_energy = 0.45
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_1f_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 1.0
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -14.6, 0, -7.8)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -10.6, 0, -8.7)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -6.4, 0, -9.6)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 6.8, 0, -7.8)
+
+[node name="Tree5" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 10.8, 0, -8.7)
+
+[node name="Tree6" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 14.8, 0, -9.6)
+
+[node name="Tree7" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -13.4, 0, 3.6)
+
+[node name="Tree8" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 13.4, 0, 2.7)
+
+[node name="Tree9" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -16, 0, 1.8)
+
+[node name="Tree10" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 16.4, 0, 3.6)
+
+[node name="Tent" type="CSGPolygon3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0, -2.6)
+polygon = PackedVector2Array(-1.9, 0, 0, 2.9, 1.9, 0)
+depth = 2.8
+material = SubResource("canvas")
+use_collision = true
+
+[node name="TentDoor" type="CSGPolygon3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0, -2.58)
+polygon = PackedVector2Array(-0.7, 0, 0, 1.9, 0.7, 0)
+depth = 0.02
+material = SubResource("dark")
+
+[node name="LogLeft" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.93937, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.93937, -2.7, 0.3, 0.2)
+use_collision = true
+size = Vector3(0.7, 0.6, 2.2)
+material = ExtResource("wood_tres")
+
+[node name="Stall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0.5, -1.9)
+use_collision = true
+size = Vector3(2.6, 1, 0.9)
+material = ExtResource("wood_tres")
+
+[node name="StallCloth" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 1.05, -1.9)
+use_collision = false
+size = Vector3(2.8, 0.1, 1.1)
+material = SubResource("canvas")
+
+[node name="Flask1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.2, 1.32, -1.9)
+use_collision = false
+size = Vector3(0.26, 0.44, 0.26)
+material = SubResource("flask1")
+
+[node name="Flask2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.8, 1.32, -1.9)
+use_collision = false
+size = Vector3(0.26, 0.44, 0.26)
+material = SubResource("flask2")
+
+[node name="Flask3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.5, 1.32, -1.9)
+use_collision = false
+size = Vector3(0.26, 0.44, 0.26)
+material = SubResource("flask3")
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.2, 0, -3.4)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 0, -4.8)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 1.4, 0, -5.6)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 0, 5.2)
+
+[node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.8, 0, 5.2)
+
+[node name="LowWall1" parent="Props" instance=ExtResource("low_wall_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, -6.6)
+
+[node name="Camp" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.8)
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, 2.4)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 0, 2.4)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1d.tscn"
+target_spawn = &"FromRight"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1g.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Fire" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0.2)
+script = ExtResource("examine_point_gd")
+action = "Descansar"
+radius = 2.2
+
+[node name="Vendor" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 0, -1.4)
+script = ExtResource("examine_point_gd")
+action = "Comprar"
+radius = 2.4
+
+[node name="Campfire" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("campfire_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -0.4)
+point = NodePath("../../ExaminePoints/Fire")
+after = ExtResource("1f_descanso_tres")
+
+[node name="Vendor" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, -3.2)
+script = ExtResource("vendor_gd")
+point = NodePath("../../ExaminePoints/Vendor")
+stock = Array[ExtResource("item_data_gd")]([ExtResource("pocao_tres")])
+speaker = ExtResource("cogu_tres")
+sheet = ExtResource("cogu_png")
+seconds_per_frame = 0.7
+
+[node name="ShopUI" parent="." instance=ExtResource("shop_ui_tscn")]
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.8)
+
+[editable path="Ambience"]

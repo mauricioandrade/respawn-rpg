@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Pedra redonda, bem no meio. Dava uma rotatória boa.",
+&"dodo": "Um círculo de pedras. Alguém deu aula ao ar livre aqui, que inveja.",
+&"daniel": "Círculo no meio da clareira. Ou é ritual ou é área de luta. Ou os dois."
+})

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Freguês! Faz uns cem anos que não passa um vivo por aqui."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Boa noite. Aqui é posto de parada?",
+&"dodo": "Um cogumelo comerciante. A biologia que me perdoe.",
+&"daniel": "Vendedor antes do chefe. Então tem chefe."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Sou o Cogu. A fogueira é de graça: descansa e guarda o jogo. Poção eu cobro."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Depois das ruínas mora o Javali de Musgo. Se cair, você acorda aqui. Já vi acontecer."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

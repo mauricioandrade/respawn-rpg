@@ -21,9 +21,10 @@
 [ext_resource type="Resource" path="res://data/examine/grade.tres" id="examine_grade"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter"]
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data"]
-[ext_resource type="Resource" path="res://data/enemies/lobo_cinzento.tres" id="lobo_cinzento"]
 [ext_resource type="Resource" path="res://data/enemies/corvo_ladrao.tres" id="corvo_ladrao"]
 [ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo"]
+[ext_resource type="Script" path="res://scenes/world/thorn_gate.gd" id="thorn_gate"]
+[ext_resource type="Resource" path="res://data/dialogues/1d_queima.tres" id="burned"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 18)
@@ -32,6 +33,9 @@ size = Vector3(2, 4, 18)
 [sub_resource type="BoxShape3D" id="front_shape"]
 size = Vector3(40, 4, 2)
 
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
 
 [sub_resource type="BoxShape3D" id="exit_shape"]
 size = Vector3(1, 4, 14)
@@ -59,8 +63,15 @@ transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -13.4, 0, -1.8)
 [node name="GateBoulder" parent="Props" instance=ExtResource("gate_boulder_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 0.5, 0, -6.9)
 
-[node name="GateThorns" parent="Props" instance=ExtResource("gate_thorns_pac")]
+[node name="GateThorns" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_thorns_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 7, 0, -6.9)
+script = ExtResource("thorn_gate")
+id = &"1d_espinheiro"
+ability = &"queimar"
+action = "Queimar"
+point = NodePath("../../ExaminePoints/Thorns")
+exit = NodePath("../../Exits/Route")
+after = ExtResource("burned")
 
 [node name="GateBars" parent="Props" instance=ExtResource("gate_bars_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 13.5, 0, -6.9)
@@ -105,7 +116,7 @@ transform = Transform3D(1.3, -0, 0, 0, 1.3, 0, -0, 0, 1.3, -24, 0, 1)
 transform = Transform3D(1.15, -0, 0, 0, 1.15, 0, -0, 0, 1.15, 19, 0, -5)
 
 [node name="Tree5" parent="Props" instance=ExtResource("tree_pac")]
-transform = Transform3D(1.2, -0, 0, 0, 1.2, 0, -0, 0, 1.2, 18.4, 0, 0.6)
+transform = Transform3D(1.2, -0, 0, 0, 1.2, 0, -0, 0, 1.2, 20.4, 0, -1.4)
 
 [node name="Tree6" parent="Props" instance=ExtResource("tree_pac")]
 transform = Transform3D(1.1, -0, 0, 0, 1.1, 0, -0, 0, 1.1, 21.5, 0, 7)
@@ -123,17 +134,23 @@ transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -15.6, 0, -5.4)
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 16.6, 0, -3.6)
 
 [node name="Bush3" parent="Props" instance=ExtResource("bush_pac")]
-transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 16.8, 0, 3.4)
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 17, 0, 5.4)
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 2)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.4, 0, 2)
+
+[node name="FromRoute" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, -4.4)
 
 [node name="Left" type="CollisionShape3D" parent="Bounds"]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -19, 2, 0)
 shape = SubResource("side_shape")
 
 [node name="Right" type="CollisionShape3D" parent="Bounds"]
-transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 17, 2, 0)
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 19, 2, 0)
 shape = SubResource("side_shape")
 
 [node name="Back" type="CollisionShape3D" parent="Bounds"]
@@ -147,11 +164,29 @@ shape = SubResource("front_shape")
 [node name="Left" type="Area3D" parent="Exits"]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -17.2, 2, 0)
 script = ExtResource("room_exit_scr")
-target_room = "res://scenes/world/room_1a.tscn"
+target_room = "res://scenes/world/room_1c.tscn"
 target_spawn = &"FromRight"
 
 [node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
 shape = SubResource("exit_shape")
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 2, 0)
+script = ExtResource("room_exit_scr")
+target_room = "res://scenes/world/room_1f.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Route" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 2, -6.85)
+script = ExtResource("room_exit_scr")
+target_room = "res://scenes/world/room_1e_binga.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Route"]
+shape = SubResource("route_shape")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 2)
@@ -188,11 +223,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -5.8)
 script = ExtResource("examine_point")
 data = ExtResource("examine_grade")
 radius = 2.0
-
-[node name="Wolf" parent="Encounters" instance=ExtResource("encounter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3.6)
-id = &"1d_lobo"
-enemies = Array[ExtResource("enemy_data")]([ExtResource("lobo_cinzento")])
 
 [node name="CrowAndSlime" parent="Encounters" instance=ExtResource("encounter")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 0.6)
