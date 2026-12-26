@@ -18,6 +18,7 @@ R.update({
  'po':   hexs('3c2a2a 6b4a38 9c7450 c8a274 ead2a4'),
  'osso': hexs('6a4a40 a88a6a dcc49a f6ead0 ffffff'),
  'corte_v':hexs('5a0f1c a8261f e2503f ff9d7a fff0e0'),
+ 'mad':  hexs('22100c 47221a 71392a 9c573b c98055'),
  'erro': hexs('2a1046 d92f8a 35e0e0 f4fffb'),
 })
 FONTE=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','fonts','PressStart2P.ttf')
@@ -207,9 +208,9 @@ def carimbo(i):
     c.e(52,18,17,14,'crm',.6,12); c.e(46,12,4,3,'crm',2.4); c.f([(45,28),(59,28),(62,52),(42,52)],'crm',.1,8); c.f([(41,50),(63,50),(66,57),(38,57)],'au',.4,4,False)
     c.f([(20,58),(84,58),(92,82),(12,82)],'lea',.6,14,False); c.l([(22,61),(82,61)],1.6,'lea',4); c.f([(10,81),(94,81),(94,91),(10,91)],'coal',.2,4,False); c.f([(14,90),(90,90),(90,97),(14,97)],'crm',-.2,3,False)
     return np.asarray(c.out()).copy()
-def reprovado(i):
+def reprovado(i,texto='REPROVADO'):
     """marca de tinta: bate torta, seca e se desfaz"""
-    w,h=168,72; m=letras('REPROVADO',2); q=np.zeros((h,w),bool); q[29:29+m.shape[0],12:12+m.shape[1]]=m
+    m=letras(texto,2); w,h=m.shape[1]+24,72; q=np.zeros((h,w),bool); q[29:29+m.shape[0],12:12+m.shape[1]]=m
     y,x=np.mgrid[:h,:w]; cx=(x>5)&(x<w-6)&(y>20)&(y<h-21); q|=cx&~((x>8)&(x<w-9)&(y>23)&(y<h-24))
     im=Image.fromarray((q*255).astype(np.uint8)).rotate(9,Image.NEAREST); q=np.asarray(im)>0
     if i==0: q=nd.binary_dilation(q)
@@ -290,6 +291,55 @@ def falha(i):
     if i in(1,2,3): m=letras('LAG',3); X,Y=(w-m.shape[1])//2+int(g.integers(-3,4)),46; cola(o,m,X-2,Y,R['erro'][1]); cola(o,m,X+2,Y,R['erro'][2]); cola(o,m,X,Y,R['erro'][3])
     return o
 
+# ---------- fusoes ----------
+def raio_ceu(i):
+    """raio que cai do alto; o pe do desenho fica no chao"""
+    w,h=96,168; o=vazio(w,h);
+    if i>=7: return o
+    f=(.45,1,1,.95,.8,.55,.3)[i]; base=(w/2,h-6)
+    p=raio(w,h,(w/2-14+i%3*9,-4),base,300+i//2,13,8); k=(3.2,7,6,4.6,3.4,2.2,1.4)[i]
+    if i==0: p=p[:max(3,len(p)//2)]
+    pinta(o,linha(w,h,p,k+3),'raio',2 if i<5 else 1); pinta(o,linha(w,h,p,k),'raio',4); pinta(o,linha(w,h,p,max(1,k*.45)),'raio',5)
+    if i:
+        for q in range(3):   # galhos
+            a=p[len(p)//4*(q+1)-1]; pinta(o,linha(w,h,raio(w,h,a,(a[0]+(-1)**q*(16+6*q),a[1]+26),320+i*5+q,6,4),2.2 if i<4 else 1.2),'raio',3)
+        x,y=grade(w,h); d=np.hypot(x,(y-(h/2-8))*2.4); r=8+i*6; pinta(o,(d<r)&(d>r-3.4*f-1),'raio',3 if i<5 else 1)
+    return o
+def arco_eletrico(i):
+    """descarga correndo em volta de quem esta molhado"""
+    w,h=136,96; o=vazio(w,h); g=np.random.default_rng(340+i); n=(5,7,7,6,4,2)[i]
+    for k in range(n):
+        a=g.uniform(0,6.28); b=a+g.uniform(1,2.2); r=(30,42,48,52,54,56)[i]; A,B=[(w/2+math.cos(q)*r,h/2+math.sin(q)*r*.62) for q in(a,b)]; p=raio(w,h,A,B,360+i*9+k,9,6)
+        pinta(o,linha(w,h,p,3.4 if i<4 else 2),'agua',3); pinta(o,linha(w,h,p,1.4),'agua',5)
+    return o
+def porta(i):
+    """porta de sala de aula: aparece aberta e bate na cara do alvo"""
+    w,h=112,128; c=S(w,h); v=(1,1,.82,.5,.16,0,0)[i]; T=3 if i==5 else 0
+    for x in(16+T,92+T): c.f([(x,6),(x+7,6),(x+7,126),(x,126)],'aco',.3,3,False)
+    c.f([(14+T,2),(101+T,2),(101+T,11),(14+T,11)],'aco',.8,3,False)
+    L=23+T; A=69*(1-v)+9*v; s=12*v   # folha gira no batente da esquerda
+    c.f([(L,11),(L+A,11-s*.4),(L+A,126+s*.2),(L,126)],'mad',.7,8,False)
+    if v<.6:
+        c.f([(L+A*.24,24),(L+A*.76,24),(L+A*.76,58),(L+A*.24,58)],'agua',1,3,False); c.l([(L+A*.3,52),(L+A*.6,28)],2.4*(1-v)+.5,'agua',5)
+        for y in(72,96): c.f([(L+A*.18,y),(L+A*.82,y),(L+A*.82,y+17),(L+A*.18,y+17)],'mad',-.6,3,False)
+        c.e(L+A*.88,70,2.8*(1-v),2.8,'ouro',1)
+    o=np.asarray(c.out()).copy()
+    if i==5:
+        for k in range(8): a=k*.785+.3; pinta(o,linha(w,h,[(56+46*math.cos(a),64+46*math.sin(a)),(56+56*math.cos(a),64+58*math.sin(a))],3),'ouro',3)
+    return o
+def espirito_bugado(i):
+    """o espirito do Daniel com a imagem deslocada em rosa e ciano"""
+    p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','herois','daniel.png')
+    q=np.asarray(Image.open(p).convert('RGBA').crop((55,21,71,41))); o=vazio(24,22); m=q[...,3]>0; luz=q[...,:3].mean(2)
+    for y in range(20):
+        d=(0,0,3,3,0,0,0,-3,-3,0,0,2,2,2,0,0,-2,-2,0,0)[y]
+        for x in range(16):
+            if not m[y,x]: continue
+            for k,cor in((-2,1),(2,2)): o[y+1,min(23,max(0,x+4+d+k))]=(*R['erro'][cor],255)
+        for x in range(16):
+            if m[y,x]: o[y+1,min(23,max(0,x+4+d))]=(*R['erro'][3 if luz[y,x]>165 else 2 if luz[y,x]>80 else 0],255)
+    return o
+
 # ---------- inimigos ----------
 def lama(i): 
     w=h=24; x,y=grade(w,h); v=1-np.hypot(x*(1+.12*math.sin(i*1.6)),y*(1-.12*math.sin(i*1.6)))/9.5+ruido(w,h,1.8,130+i)*.25; o=niveis(vazio(w,h),v,'lodo',(0,.14,.36,.62)); return pinta(o,disco(w,h,-3,-3,1.5),'lodo',4)
@@ -347,6 +397,7 @@ EFEITOS={
  'orbe_fogo':(lambda i:orbe(i,'fogo'),4),'brilho_agua':(lambda i:brilho(i,'agua'),10),
  'coluna':(coluna,9),'aura':(aura,10),'aura_tilt':(lambda i:aura(i,'tilt'),10),'orbe_alma':(lambda i:orbe(i,'alma'),4),'explosao_alma':(lambda i:explosao(i,'alma',80,75),10),
  'carregando':(carregando,8),'falha':(falha,6),
+ 'raio':(raio_ceu,8),'arco_eletrico':(arco_eletrico,6),'porta':(porta,7),'expulso':(lambda i:reprovado(i,'EXPULSO'),7),'espirito_bugado':(espirito_bugado,1),
  'lama':(lama,4),'espirro_lama':(lambda i:espirro(i,'lodo',96,56,6,.8),8),'mordida':(mordida,7),'garras':(garras,6),'poeira':(poeira,8),'vento':(vento,7),
  'presas':(lambda i:corte(i,'osso',120,112,-.9,3),6),'brilho':(lambda i:brilho(i,'verde'),10),'fumaca':(lambda i:nuvem(i,'vapor',80,8,85),8),
 }
