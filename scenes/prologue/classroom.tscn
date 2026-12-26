@@ -1,0 +1,406 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/classroom.gd" id="classroom_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_1_inicio.tres" id="sala_1_inicio_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_2_frase.tres" id="sala_2_frase_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_3_turma.tres" id="sala_3_turma_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_4_exemplo.tres" id="sala_4_exemplo_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_5_cadeira.tres" id="sala_5_cadeira_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_6_pergunta.tres" id="sala_6_pergunta_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/sala_7_queda.tres" id="sala_7_queda_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/taco.png" id="taco_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/reboco.png" id="reboco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lousa.png" id="lousa_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/janela_sala.png" id="janela_sala_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cartazes.png" id="cartazes_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
+[ext_resource type="Texture2D" path="res://assets/npcs/aluno_dorme.png" id="aluno_dorme_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/school_desk.tscn" id="school_desk_tscn"]
+[ext_resource type="Texture2D" path="res://assets/npcs/aluno_celular.png" id="aluno_celular_png"]
+[ext_resource type="Texture2D" path="res://assets/npcs/aluno_fone.png" id="aluno_fone_png"]
+[ext_resource type="Texture2D" path="res://assets/npcs/aluno_aviaozinho.png" id="aluno_aviaozinho_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/sala_turma.tres" id="sala_turma_tres"]
+[ext_resource type="Resource" path="res://data/examine/sala_relogio.tres" id="sala_relogio_tres"]
+[ext_resource type="Resource" path="res://data/examine/sala_janela.tres" id="sala_janela_tres"]
+[ext_resource type="AudioStream" path="res://assets/sons/tombo.wav" id="tombo_wav"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.05, 0.05, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.88, 1, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("taco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(40, 24)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(30, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.98, 0.93, 0.8, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="wall_low"]
+albedo_color = Color(0.42, 0.66, 0.66, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.95, 0.95, 0.98, 1)
+
+[sub_resource type="CylinderMesh" id="clock_mesh"]
+material = SubResource("white")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.12
+radial_segments = 20
+
+[sub_resource type="BoxShape3D" id="teacher_shape"]
+size = Vector3(3, 2, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.7, 0.2, 0.22, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.2, 0.36, 0.7, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.9, 0.72, 0.3, 1)
+
+[sub_resource type="BoxShape3D" id="chair_shape"]
+size = Vector3(1.1, 2, 1)
+
+[node name="Classroom" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("classroom_gd")
+intro = ExtResource("sala_1_inicio_tres")
+first_sentence = ExtResource("sala_2_frase_tres")
+ask_class = ExtResource("sala_3_turma_tres")
+second_sentence = ExtResource("sala_4_exemplo_tres")
+fetch_chair = ExtResource("sala_5_cadeira_tres")
+question = ExtResource("sala_6_pergunta_tres")
+last_words = ExtResource("sala_7_queda_tres")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+mesh = SubResource("ground_mesh")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.4)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 1.5
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 0.75
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.25, -5.25)
+size = Vector3(24, 10.5, 0.5)
+material = SubResource("wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.25, 5.25, 1)
+size = Vector3(0.5, 10.5, 16)
+material = SubResource("wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.25, 5.25, 1)
+size = Vector3(0.5, 10.5, 16)
+material = SubResource("wall")
+
+[node name="BackLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, -4.97)
+size = Vector3(22, 1.5, 0.08)
+material = SubResource("wall_low")
+
+[node name="BackRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.55, -4.94)
+size = Vector3(22, 0.14, 0.14)
+material = ExtResource("wood_tres")
+
+[node name="LeftLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="RightLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="Board" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 4.5, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("lousa_png")
+vframes = 4
+
+[node name="ChalkRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.2, 2.2, -4.8)
+size = Vector3(11.6, 0.16, 0.36)
+material = ExtResource("wood_tres")
+
+[node name="UnderBoard" type="Marker3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, -3.9)
+
+[node name="Window1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.6, 4.7, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("janela_sala_png")
+
+[node name="Window2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.2, 4.7, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("janela_sala_png")
+
+[node name="Poster1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 5, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("cartazes_png")
+hframes = 4
+
+[node name="Poster2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.6, 8, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("cartazes_png")
+hframes = 4
+frame = 1
+
+[node name="Clock" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -2, 7.6, -4.9)
+mesh = SubResource("clock_mesh")
+
+[node name="ClockHand1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 7.8, -4.8)
+size = Vector3(0.07, 0.42, 0.05)
+material = ExtResource("iron_tres")
+
+[node name="ClockHand2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.86, 7.6, -4.8)
+size = Vector3(0.32, 0.07, 0.05)
+material = ExtResource("iron_tres")
+
+[node name="TeacherDesk" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.6, 1.45, -2.8)
+use_collision = true
+size = Vector3(3, 0.16, 1.5)
+material = ExtResource("wood_tres")
+
+[node name="TeacherFront" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.6, 0.7, -2.2)
+size = Vector3(2.8, 1.4, 0.12)
+material = ExtResource("wood_tres")
+
+[node name="TeacherBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.6, 1, -2.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/TeacherBody"]
+shape = SubResource("teacher_shape")
+
+[node name="Book1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.995, 0, 0.09983, 0, 1, 0, -0.09983, 0, 0.995, 7.9, 1.65, -2.8)
+size = Vector3(1, 0.2, 0.7)
+material = SubResource("book1")
+
+[node name="Book2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.98007, 0, 0.19867, 0, 1, 0, -0.19867, 0, 0.98007, 7.9, 1.85, -2.8)
+size = Vector3(1, 0.2, 0.7)
+material = SubResource("book2")
+
+[node name="Book3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 7.9, 2.05, -2.8)
+size = Vector3(1, 0.2, 0.7)
+material = SubResource("book3")
+
+[node name="Chair" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.2, 0, -2.9)
+
+[node name="Seat" type="CSGBox3D" parent="Props/Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.1, 0)
+size = Vector3(1.1, 0.12, 1)
+material = ExtResource("wood_tres")
+
+[node name="Back" type="CSGBox3D" parent="Props/Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.5, 2.1, 0)
+size = Vector3(0.12, 0.8, 1)
+material = ExtResource("wood_tres")
+
+[node name="Leg1" type="CSGBox3D" parent="Props/Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.48, 0.55, -0.42)
+size = Vector3(0.09, 1.1, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Leg2" type="CSGBox3D" parent="Props/Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.48, 0.55, 0.42)
+size = Vector3(0.09, 1.1, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Leg3" type="CSGBox3D" parent="Props/Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.5, 1.2, -0.42)
+size = Vector3(0.09, 2.4, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Leg4" type="CSGBox3D" parent="Props/Chair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.5, 1.2, 0.42)
+size = Vector3(0.09, 2.4, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Body" type="StaticBody3D" parent="Props/Chair"]
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Chair/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("chair_shape")
+
+[node name="Students" type="Node3D" parent="."]
+
+[node name="Dorme" parent="Students" instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.4, 0, -2.2)
+sheet = ExtResource("aluno_dorme_png")
+frame_count = 3
+sequence = Array[int]([0, 1])
+seconds_per_frame = 0.9
+
+[node name="DeskDorme" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.05, 0, -2.2)
+
+[node name="Celular" parent="Students" instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0, -2.2)
+sheet = ExtResource("aluno_celular_png")
+frame_count = 3
+sequence = Array[int]([0, 1])
+seconds_per_frame = 1.3
+
+[node name="DeskCelular" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.25, 0, -2.2)
+
+[node name="Fone" parent="Students" instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.4, 0, 0.5)
+sheet = ExtResource("aluno_fone_png")
+frame_count = 3
+sequence = Array[int]([0, 1])
+seconds_per_frame = 0.45
+
+[node name="DeskFone" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.05, 0, 0.5)
+
+[node name="Aviaozinho" parent="Students" instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.4, 0, 0.5)
+sheet = ExtResource("aluno_aviaozinho_png")
+frame_count = 3
+sequence = Array[int]([0, 1])
+seconds_per_frame = 0.7
+
+[node name="DeskAviaozinho" parent="Props" instance=ExtResource("school_desk_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.05, 0, 0.5)
+
+[node name="Board" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, -4)
+script = ExtResource("examine_point_gd")
+action = "Escrever"
+radius = 2.6
+
+[node name="Class" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.9, 0, -0.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("sala_turma_tres")
+radius = 2.6
+
+[node name="Chair" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.2, 0, -2.6)
+script = ExtResource("examine_point_gd")
+action = "Pegar"
+radius = 2.2
+
+[node name="Clock" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0, -4.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("sala_relogio_tres")
+radius = 1.8
+
+[node name="Window" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, -4.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("sala_janela_tres")
+radius = 1.8
+
+[node name="Sun1" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 5, -2.4)
+light_color = Color(1, 0.95, 0.8, 1)
+light_energy = 1.6
+omni_range = 9
+shadow_enabled = false
+
+[node name="Ceiling" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 7.4, 1)
+light_color = Color(1, 0.97, 0.9, 1)
+light_energy = 1.6
+omni_range = 12
+shadow_enabled = false
+
+[node name="Crash" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("tombo_wav")
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, -0.4)

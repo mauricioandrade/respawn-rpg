@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="pixel_panel_gd"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="pixel_theme_tres"]
+[ext_resource type="Script" path="res://scenes/prologue/match_meter.gd" id="match_meter_gd"]
+
+[node name="MatchMeter" type="CanvasLayer"]
+visible = false
+script = ExtResource("match_meter_gd")
+
+[node name="Panel" type="Control" parent="."]
+texture_filter = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 170.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme = ExtResource("pixel_theme_tres")
+script = ExtResource("pixel_panel_gd")
+
+[node name="ScoreTitle" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 152.0
+offset_bottom = 19.0
+text = "PLACAR"
+
+[node name="Score" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 152.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "2 x 0"
+horizontal_alignment = 2
+
+[node name="RageTitle" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 25.0
+offset_right = 152.0
+offset_bottom = 33.0
+text = "RAIVA"
+
+[node name="RageBack" type="ColorRect" parent="Panel"]
+offset_left = 62.0
+offset_top = 25.0
+offset_right = 152.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.047, 0.039, 0.086, 1)
+
+[node name="Rage" type="ColorRect" parent="Panel/RageBack"]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 6.0
+mouse_filter = 2
+color = Color(0.886, 0.314, 0.247, 1)
+
+[node name="Ending" type="ColorRect" parent="."]
+visible = false
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 960.0
+offset_bottom = 540.0
+mouse_filter = 2
+theme = ExtResource("pixel_theme_tres")
+color = Color(0.05, 0.01, 0.03, 0.88)
+
+[node name="Text" type="Label" parent="Ending"]
+offset_left = 480.0
+offset_top = 385.0
+offset_right = 960.0
+offset_bottom = 425.0
+theme_override_colors/font_color = Color(1, 0.36, 0.3, 1)
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1

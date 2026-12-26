@@ -1,0 +1,458 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/bedroom.gd" id="bedroom_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/quarto_1_inicio.tres" id="quarto_1_inicio_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/quarto_2_partida.tres" id="quarto_2_partida_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/quarto_3_vizinho.tres" id="quarto_3_vizinho_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/quarto_4_janela.tres" id="quarto_4_janela_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/quarto_5_respira.tres" id="quarto_5_respira_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/quarto_6_fim.tres" id="quarto_6_fim_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/taco.png" id="taco_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/reboco.png" id="reboco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/tela.png" id="tela_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/janela_quarto.png" id="janela_quarto_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cartazes.png" id="cartazes_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/quarto_cartaz.tres" id="quarto_cartaz_tres"]
+[ext_resource type="Resource" path="res://data/examine/quarto_porta.tres" id="quarto_porta_tres"]
+[ext_resource type="PackedScene" path="res://scenes/prologue/match_meter.tscn" id="match_meter_tscn"]
+[ext_resource type="AudioStream" path="res://assets/sons/derrota.wav" id="derrota_wav"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.05, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.4, 0.85, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("taco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(40, 24)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(30, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.5, 0.48, 0.7, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="wall_low"]
+albedo_color = Color(0.26, 0.24, 0.5, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.09, 0.09, 0.14, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.7, 0.14, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="led"]
+albedo_color = Color(0.7, 0.4, 1, 1)
+emission_enabled = true
+emission = Color(0.6, 0.25, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="StandardMaterial3D" id="cyan"]
+albedo_color = Color(0.3, 0.9, 0.9, 1)
+emission_enabled = true
+emission = Color(0.2, 0.9, 0.85, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="BoxShape3D" id="desk_shape"]
+size = Vector3(6.4, 2, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="can1"]
+albedo_color = Color(0.8, 0.2, 0.2, 1)
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="can2"]
+albedo_color = Color(0.2, 0.5, 0.9, 1)
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="can3"]
+albedo_color = Color(0.9, 0.7, 0.2, 1)
+metallic = 0.4
+
+[sub_resource type="BoxShape3D" id="gamer_shape"]
+size = Vector3(1.4, 2, 1.4)
+
+[sub_resource type="StandardMaterial3D" id="sheet"]
+albedo_color = Color(0.8, 0.82, 0.92, 1)
+
+[sub_resource type="StandardMaterial3D" id="blanket"]
+albedo_color = Color(0.2, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="pillow"]
+albedo_color = Color(0.94, 0.94, 1, 1)
+
+[sub_resource type="BoxShape3D" id="bed_shape"]
+size = Vector3(5.6, 2, 2.8)
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.85, 0.65, 0.25, 1)
+metallic = 0.6
+
+[sub_resource type="StandardMaterial3D" id="rug"]
+albedo_color = Color(0.32, 0.2, 0.5, 1)
+
+[node name="Bedroom" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("bedroom_gd")
+intro = ExtResource("quarto_1_inicio_tres")
+match_start = ExtResource("quarto_2_partida_tres")
+neighbor = ExtResource("quarto_3_vizinho_tres")
+window_closed = ExtResource("quarto_4_janela_tres")
+breathe = ExtResource("quarto_5_respira_tres")
+last_words = ExtResource("quarto_6_fim_tres")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+mesh = SubResource("ground_mesh")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.4)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 1.0
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(0.7, 0.74, 1, 1)
+light_energy = 0.4
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.25, -5.25)
+size = Vector3(22, 10.5, 0.5)
+material = SubResource("wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.25, 5.25, 1)
+size = Vector3(0.5, 10.5, 16)
+material = SubResource("wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.25, 5.25, 1)
+size = Vector3(0.5, 10.5, 16)
+material = SubResource("wall")
+
+[node name="BackLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, -4.97)
+size = Vector3(20, 1.5, 0.08)
+material = SubResource("wall_low")
+
+[node name="BackRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.55, -4.94)
+size = Vector3(20, 0.14, 0.14)
+material = ExtResource("iron_tres")
+
+[node name="LeftLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="RightLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="Desk" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1.5, -3.9)
+use_collision = true
+size = Vector3(6.4, 0.16, 1.7)
+material = SubResource("dark")
+
+[node name="DeskBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1, -3.9)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/DeskBody"]
+shape = SubResource("desk_shape")
+
+[node name="DeskSide1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0.75, -3.9)
+size = Vector3(0.16, 1.5, 1.6)
+material = SubResource("dark")
+
+[node name="DeskSide2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.6, 0.75, -3.9)
+size = Vector3(0.16, 1.5, 1.6)
+material = SubResource("dark")
+
+[node name="DeskLed" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1.42, -3.04)
+size = Vector3(6.2, 0.06, 0.06)
+material = SubResource("led")
+
+[node name="Bezel" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 3.35, -4.3)
+size = Vector3(4.3, 2.8, 0.16)
+material = SubResource("dark")
+
+[node name="Stand" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 1.8, -4.3)
+size = Vector3(0.5, 0.5, 0.4)
+material = SubResource("dark")
+
+[node name="Screen" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 3.35, -4.2)
+pixel_size = 0.0625
+texture_filter = 0
+texture = ExtResource("tela_png")
+hframes = 3
+
+[node name="Tower" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 2.6, -4.1)
+size = Vector3(0.9, 2, 1.3)
+material = SubResource("dark")
+
+[node name="TowerLight" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 2.6, -3.43)
+size = Vector3(0.5, 1.5, 0.04)
+material = SubResource("cyan")
+
+[node name="Keyboard" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 1.63, -3.4)
+size = Vector3(1.8, 0.1, 0.5)
+material = ExtResource("iron_tres")
+
+[node name="Mouse" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 1.63, -3.4)
+size = Vector3(0.24, 0.12, 0.36)
+material = ExtResource("iron_tres")
+
+[node name="Can1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.1, 1.8, -3.8)
+size = Vector3(0.26, 0.46, 0.26)
+material = SubResource("can1")
+
+[node name="Can2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.5, 1.8, -3.5)
+size = Vector3(0.26, 0.46, 0.26)
+material = SubResource("can2")
+
+[node name="Can3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.35, 1.8, -3.8)
+size = Vector3(0.26, 0.46, 0.26)
+material = SubResource("can3")
+
+[node name="GamerChair" type="Node3D" parent="Props"]
+transform = Transform3D(-0.93646, 0, -0.35078, 0, 1, 0, 0.35078, 0, -0.93646, 8, 0, -1.7)
+
+[node name="Foot" type="CSGBox3D" parent="Props/GamerChair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.1, 0)
+size = Vector3(1.1, 0.14, 1.1)
+material = ExtResource("iron_tres")
+
+[node name="Column" type="CSGBox3D" parent="Props/GamerChair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.6, 0)
+size = Vector3(0.2, 0.9, 0.2)
+material = ExtResource("iron_tres")
+
+[node name="Seat" type="CSGBox3D" parent="Props/GamerChair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.1, 0)
+size = Vector3(1.3, 0.3, 1.3)
+material = SubResource("dark")
+
+[node name="Back" type="CSGBox3D" parent="Props/GamerChair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.6, 2.2, 0)
+size = Vector3(0.3, 2.1, 1.2)
+material = SubResource("dark")
+
+[node name="BackStripe" type="CSGBox3D" parent="Props/GamerChair"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.6, 2.2, 0)
+size = Vector3(0.34, 2, 0.4)
+material = SubResource("red")
+
+[node name="Body" type="StaticBody3D" parent="Props/GamerChair"]
+
+[node name="Shape" type="CollisionShape3D" parent="Props/GamerChair/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("gamer_shape")
+
+[node name="BedFrame" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0.3, -3.4)
+use_collision = true
+size = Vector3(5.6, 0.6, 2.8)
+material = ExtResource("wood_tres")
+
+[node name="Mattress" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0.8, -3.4)
+size = Vector3(5.3, 0.5, 2.6)
+material = SubResource("sheet")
+
+[node name="Blanket" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 0.82, -3.4)
+size = Vector3(3.4, 0.56, 2.7)
+material = SubResource("blanket")
+
+[node name="Pillow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.4, 1.2, -3.4)
+size = Vector3(1.1, 0.36, 1.7)
+material = SubResource("pillow")
+
+[node name="Headboard" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.4, 1.1, -3.4)
+size = Vector3(0.3, 2.2, 2.8)
+material = ExtResource("wood_tres")
+
+[node name="BedBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 1, -3.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/BedBody"]
+shape = SubResource("bed_shape")
+
+[node name="Window" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 4.4, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("janela_quarto_png")
+hframes = 2
+
+[node name="Poster1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 5.4, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("cartazes_png")
+hframes = 4
+frame = 2
+
+[node name="Poster2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.8, 5.2, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+texture = ExtResource("cartazes_png")
+hframes = 4
+frame = 3
+
+[node name="SideDoor" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.95, 2.6, 0.6)
+use_collision = true
+size = Vector3(0.14, 5.2, 2.4)
+material = ExtResource("wood_tres")
+
+[node name="Knob" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.8, 2.5, 1.5)
+size = Vector3(0.16, 0.2, 0.2)
+material = SubResource("brass")
+
+[node name="Rug" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 0.02, 1.2)
+size = Vector3(6, 0.03, 3.6)
+material = SubResource("rug")
+
+[node name="ScreenLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 3.4, -2)
+light_color = Color(0.5, 0.85, 1, 1)
+light_energy = 3.2
+omni_range = 8
+shadow_enabled = true
+
+[node name="LedLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 1, -2.4)
+light_color = Color(0.62, 0.3, 1, 1)
+light_energy = 1.8
+omni_range = 6
+shadow_enabled = false
+
+[node name="BedLamp" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.6, 4, -2.4)
+light_color = Color(1, 0.7, 0.4, 1)
+light_energy = 2.6
+omni_range = 8
+shadow_enabled = false
+
+[node name="Fill" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1, 6, 3)
+light_color = Color(0.6, 0.6, 1, 1)
+light_energy = 1.2
+omni_range = 12
+shadow_enabled = false
+
+[node name="Computer" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0, -2.7)
+script = ExtResource("examine_point_gd")
+action = "Jogar"
+radius = 2.4
+
+[node name="Window" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 0, -4.2)
+script = ExtResource("examine_point_gd")
+action = "Fechar"
+radius = 2.2
+
+[node name="Bed" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 0, -1.7)
+script = ExtResource("examine_point_gd")
+action = "Respirar"
+radius = 2.4
+
+[node name="Poster" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.4, 0, -4.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("quarto_cartaz_tres")
+radius = 1.5
+
+[node name="Door" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.2, 0, 0.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("quarto_porta_tres")
+radius = 2
+
+[node name="MatchMeter" parent="." instance=ExtResource("match_meter_tscn")]
+
+[node name="Defeat" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("derrota_wav")
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)

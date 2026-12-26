@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(1.8, 2, 1.1)
+
+[node name="SchoolDesk" type="Node3D"]
+
+[node name="Top" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.3, 0)
+size = Vector3(1.8, 0.12, 1.1)
+material = ExtResource("wood_tres")
+
+[node name="Shelf" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.02, 0)
+size = Vector3(1.6, 0.08, 0.9)
+material = ExtResource("wood_tres")
+
+[node name="Leg1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.8, 0.62, -0.45)
+size = Vector3(0.09, 1.24, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Leg2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.8, 0.62, -0.45)
+size = Vector3(0.09, 1.24, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Leg3" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.8, 0.62, 0.45)
+size = Vector3(0.09, 1.24, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Leg4" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.8, 0.62, 0.45)
+size = Vector3(0.09, 1.24, 0.09)
+material = ExtResource("iron_tres")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")
