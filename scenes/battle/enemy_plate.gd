@@ -6,6 +6,7 @@ const WIDTH: float = 60.0
 const NORMAL := Color("f6f8ff")
 const BACKDROP := Color(0.047, 0.039, 0.086, 0.72)
 const HEAVY := Color("ff8d5a")
+const BLOCKED := Color("8cf5d6")
 const LIFE := Color("e2503f")
 const INK := Color("0c0a16")
 const POINTER := Color("ffe27a")
@@ -30,6 +31,13 @@ func _ready() -> void:
 func show_intent(move: EnemyMoveData) -> void:
 	_label.text = "! %s !" % move.display_name if move.is_heavy else move.display_name
 	_label.add_theme_color_override("font_color", HEAVY if move.is_heavy else NORMAL)
+	queue_redraw()
+
+
+## O golpe anunciado não vai mais sair neste turno.
+func block_intent() -> void:
+	_label.text = "Sem ação"
+	_label.add_theme_color_override("font_color", BLOCKED)
 	queue_redraw()
 
 

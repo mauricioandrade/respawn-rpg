@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/teste_habilidades.gd" id="main"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy"]
+[ext_resource type="Resource" path="res://data/enemies/lobo_cinzento.tres" id="lobo"]
+[ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma"]
+
+[node name="TesteHabilidades" type="Node"]
+script = ExtResource("main")
+enemies = Array[ExtResource("enemy")]([ExtResource("lobo"), ExtResource("gosma")])

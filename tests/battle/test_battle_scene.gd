@@ -106,6 +106,40 @@ func test_shown_life_matches_the_rules() -> void:
 	assert_eq(interface.status._values[2].x, float(scene.battle.hero.gauge))
 
 
+## Cada habilidade, inclusive as que ele só aprende depois, toca até o fim e devolve o menu.
+func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)) -> void:
+	var data: HeroData = (load("res://data/heroes/%s.tres" % hero) as HeroData).duplicate()
+	data.battle = data.battle.duplicate()
+	data.battle.skills = data.battle.skills + data.battle.later_skills
+	var scene := _open(hero, [_enemy("lobo_cinzento", 9999.0), _enemy("gosma_de_musgo", 9999.0)])
+	scene.battle.hero.data = data.battle
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	for skill: SkillData in data.battle.skills:
+		while not menu.visible:
+			await get_tree().process_frame
+		if data.battle.gauge != null:
+			scene.battle.hero.gauge = skill.gauge_cost
+		menu._choose(BattleAction.use_skill(skill))
+		assert_false(menu.visible, skill.display_name)
+	while not menu.visible:
+		await get_tree().process_frame
+	var stage: Node = scene.get_node("Stage")
+	assert_eq(stage.process_mode, Node.PROCESS_MODE_INHERIT, "o palco não fica congelado")
+	for i: int in scene.battle.enemies.size():
+		assert_almost_eq(scene._enemy_life[i], scene.battle.enemies[i].life, 0.01)
+
+
+func test_every_effect_is_complete() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/effects"):
+		var effect: EffectData = load("res://data/effects/%s" % file)
+		assert_gt(effect.steps.size(), 0, file)
+		assert_lte(effect.release_time, effect.hit_time, file)
+		for step: EffectStep in effect.steps:
+			if step.sheet != null:
+				assert_eq(step.sheet.get_width() % step.frames, 0, file)
+				assert_lt(step.frame_at(step.length() - 0.001), step.frames, file)
+
+
 func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 	for folder: String in ["skills", "enemies"]:
 		for file: String in ResourceLoader.list_directory("res://data/%s" % folder):
@@ -113,6 +147,11 @@ func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 			if resource is SkillData:
 				assert_ne((resource as SkillData).display_name, "", file)
 				assert_ne((resource as SkillData).description, "", file)
+				assert_not_null((resource as SkillData).effect, file)
+				var status: StringName = (resource as SkillData).applied_status
+				assert_true(status == &"" or ResourceLoader.exists(BattleScene.STATUS_PATH % status), file)
 			else:
 				assert_not_null((resource as EnemyData).battle_sheet, file)
 				assert_gt((resource as EnemyData).moves.size(), 0, file)
+				for move: EnemyMoveData in (resource as EnemyData).moves:
+					assert_not_null(move.effect, "%s / %s" % [file, move.display_name])

@@ -5,6 +5,7 @@ extends PixelCanvas
 signal continued
 
 const NUMBER_RISE: float = 18.0
+const INK := Color("0c0a16")
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
@@ -50,14 +51,22 @@ func say(text: String) -> void:
 	_message_box.visible = text != ""
 
 
-func pop_number(place: Vector3, text: String, color: Color) -> void:
+func pop_number(place: Vector3, text: String, color: Color, is_big: bool = false) -> void:
 	var label := Label.new()
 	label.text = text
 	label.size = Vector2(80, 8)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", INK)
+	label.add_theme_constant_override("outline_size", 4)
 	label.position = (_to_screen(place) - Vector2(40, 0)).round()
+	label.pivot_offset = Vector2(40, 8)
 	_screen.add_child(label)
+	if is_big:
+		label.scale = Vector2.ONE * 3.0
+		var shrink: Tween = label.create_tween()
+		shrink.tween_interval(0.08)
+		shrink.tween_property(label, "scale", Vector2.ONE * 2.0, 0.1)
 	var tween: Tween = label.create_tween()
 	tween.tween_property(label, "position:y", label.position.y - NUMBER_RISE, 0.5)
 	tween.tween_interval(0.25)

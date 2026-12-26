@@ -13,13 +13,18 @@ const SCOLDS: ScoldData = preload("res://data/god/broncas.tres")
 ## Até existir o acampamento, toda luta começa com a vida cheia e esta quantidade de poções.
 const POTIONS: int = 3
 
+const AREA_PACE: float = 0.3
+
 const HERO_PLACE := Vector3(4.6, 0.0, -1.0)
 const ENEMY_PLACES: Array[Array] = [
 	[Vector3(-4.2, 0, -1.0)],
 	[Vector3(-2.6, 0, -0.7), Vector3(-6.6, 0, -2.2)],
 	[Vector3(-1.8, 0, -2.4), Vector3(-4.6, 0, -0.7), Vector3(-7.6, 0, -2.4)],
 ]
-const SOAKED: StringName = &"encharcado"
+const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
+const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
+const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
+const STATUS_PATH: String = "res://data/status/%s.tres"
 const DAMAGE := Color("fff3a6")
 const HURT := Color("ff8d5a")
 const HEAL := Color("9be07f")
@@ -36,13 +41,17 @@ var _request: BattleRequest
 var _hero_unit := BattleUnit.new()
 var _enemy_units: Array[BattleUnit] = []
 var _enemy_life: Array[float] = []
-var _ghosts: Array[Sprite3D] = []
 var _skill: SkillData
-var _time: float = 0.0
+# Efeito do golpe em andamento: diz o peso do próximo dano.
+var _effect: EffectData
+# Em golpe que pega todos, os resultados saem quase juntos.
+var _pace: float = 1.0
 
 @onready var _camera: Camera3D = $Camera3D
-@onready var _units: Node3D = $Units
-@onready var _flash: OmniLight3D = $Flash
+@onready var _stage: Node3D = $Stage
+@onready var _units: Node3D = $Stage/Units
+@onready var _spirits: SpiritGroup = $Stage/Spirits
+@onready var _effects: EffectPlayer = $Stage/Effects
 @onready var _ui: BattleUI = $BattleUI
 
 
@@ -65,17 +74,15 @@ func _ready() -> void:
 	_run(battle.start())
 
 
-func _process(delta: float) -> void:
-	_time += delta
+func _process(_delta: float) -> void:
 	for i: int in _enemy_units.size():
 		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height)
-	for i: int in _ghosts.size():
-		_ghosts[i].position.y = 2.6 + 0.2 * sin(_time * 3.0 + i * 2.0)
 
 
 func _place_units() -> void:
 	_units.add_child(_hero_unit)
 	_hero_unit.position = HERO_PLACE
+	_spirits.position = HERO_PLACE
 	_hero_unit.setup(_hero_data.battle_sheet, false)
 	for i: int in _request.enemies.size():
 		var unit := BattleUnit.new()
@@ -136,68 +143,89 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.ACTION:
 			await _play_action(event)
 		BattleEvent.Type.SUMMON_ATTACK:
-			await _play_ghost_attack(int(event.amount), event.target)
+			_ui.say("O espírito ataca!")
+			_effect = battle.hero.summon.effect
+			_pace = 1.0
+			_spirits.dive(int(event.amount), _enemy_units[event.target].point(0.5))
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.DAMAGE:
 			await _play_damage(event)
 		BattleEvent.Type.HEAL:
 			_ui.status.change_life(event.amount)
 			_ui.pop_number(_head(BattleEvent.HERO), "+%d" % roundi(event.amount), HEAL)
-			await _hero_unit.glow(HEAL)
+			await _pause(0.35)
 		BattleEvent.Type.MAGIC_CHANGED:
 			_ui.status.set_magic(event.amount)
 		BattleEvent.Type.GAUGE_CHANGED:
 			_ui.status.set_gauge(event.amount)
+			_spirits.set_power(event.amount / _hero_data.battle.gauge.maximum)
 		BattleEvent.Type.STATUS_ADDED:
-			_enemy_units[event.target].set_soaked(event.key == SOAKED)
-			_ui.pop_number(_head(event.target), String(event.key).capitalize(), Color("72b7ff"))
-			await _pause(0.3)
+			var status: StatusData = _status(event.key)
+			_enemy_units[event.target].show_status(status)
+			_ui.pop_number(_head(event.target) + Vector3.DOWN * 0.7, status.display_name, status.color)
+			await _pause(0.3 * _pace)
 		BattleEvent.Type.STATUS_REMOVED:
-			_enemy_units[event.target].set_soaked(false)
+			_enemy_units[event.target].show_status(null)
+			if _skill.consumed_effect != null:
+				_effect = _skill.consumed_effect
+				await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+		BattleEvent.Type.INTENT_BLOCKED:
+			_ui.plate(event.target).block_intent()
+			_enemy_units[event.target].hurt()
+			await _pause(0.6)
+		BattleEvent.Type.TURN_SKIPPED:
+			_ui.say("%s perdeu a vez!" % battle.enemies[event.source].data.display_name)
+			_ui.plate(event.source).clear_intent()
+			await _effects.play(SKIP_EFFECT, _hero_unit, [_enemy_units[event.source]])
 		BattleEvent.Type.DEFENDED:
 			_ui.say("%s se defende." % _hero_data.display_name)
-			await _hero_unit.glow(Color("b9e0ff"))
+			await _effects.play(DEFEND_EFFECT, _hero_unit, [])
 		BattleEvent.Type.SUMMONED, BattleEvent.Type.SUMMON_ENDED:
-			_show_ghosts(int(event.amount))
-			await _pause(0.25)
+			_spirits.set_amount(int(event.amount), battle.hero.summon.sprite)
+			await _pause(0.4)
 		BattleEvent.Type.DEATH:
 			if event.target == BattleEvent.HERO:
 				await _hero_unit.fall(false)
 			else:
 				_ui.plate(event.target).hide()
+				_effects.play(DEATH_EFFECT, _hero_unit, [_enemy_units[event.target]])
 				await _enemy_units[event.target].fall(true)
 
 
 func _play_action(event: BattleEvent) -> void:
+	_pace = AREA_PACE if event.target == BattleEvent.ALL_ENEMIES else 1.0
 	if event.source != BattleEvent.HERO:
 		var enemy: BattleEnemy = battle.enemies[event.source]
-		_ui.say("%s usa %s!" % [enemy.data.display_name, enemy.move_by_id(event.key).display_name])
+		var move: EnemyMoveData = enemy.move_by_id(event.key)
+		_ui.say("%s usa %s!" % [enemy.data.display_name, move.display_name])
 		_ui.plate(event.source).clear_intent()
-		await _pause(0.25)
-		await _enemy_units[event.source].strike()
+		await _pause(0.2)
+		_effect = move.effect
+		await _effects.play(_effect, _enemy_units[event.source], [_hero_unit])
 	elif event.key == POTION.id:
 		_ui.say("%s usa %s." % [_hero_data.display_name, POTION.display_name])
+		_effect = POTION.effect
+		await _effects.play(_effect, _hero_unit, [])
 	else:
 		_ui.say("%s usa %s!" % [_hero_data.display_name, _skill.display_name])
-		if _skill.needs_target():
-			await _hero_unit.strike()
-			_burst(event.target, _skill.effect_color)
-		else:
-			await _hero_unit.glow(_skill.effect_color)
+		_effect = _skill.effect
+		await _effects.play(_effect, _hero_unit, _units_hit(event.target))
 
 
 func _play_damage(event: BattleEvent) -> void:
 	var amount: int = maxi(1, roundi(event.amount))
 	if event.target == BattleEvent.HERO:
 		_ui.status.change_life(-event.amount)
-		_ui.pop_number(_head(BattleEvent.HERO), str(amount), HURT)
-		await _hero_unit.hurt()
+		_ui.pop_number(_head(BattleEvent.HERO), str(amount), HURT, _effect.is_big)
+		_hero_unit.hurt(_effect.is_big)
 	else:
 		var left: float = maxf(0.0, _enemy_life[event.target] - event.amount)
 		_enemy_life[event.target] = left
 		_ui.plate(event.target).set_life(left / battle.enemies[event.target].max_life)
-		_ui.pop_number(_head(event.target), str(amount), DAMAGE)
-		await _enemy_units[event.target].hurt()
-	await _pause(0.15)
+		_ui.pop_number(_head(event.target), str(amount), DAMAGE, _effect.is_big)
+		_enemy_units[event.target].hurt(_effect.is_big)
+	await _freeze(_effect.hit_stop)
+	await _pause((0.6 if _effect.is_big else 0.42) * _pace)
 
 
 func _head(index: int) -> Vector3:
@@ -205,67 +233,28 @@ func _head(index: int) -> Vector3:
 	return unit.position + Vector3.UP * (unit.height * 0.75)
 
 
-# Clarão e faíscas da cor da habilidade.
-func _burst(target: int, color: Color) -> void:
-	var place: Vector3 = _enemy_units[target].position + Vector3.UP * _enemy_units[target].height * 0.5
-	_flash.position = place + Vector3(0.5, 0.0, 1.5)
-	_flash.light_color = color
-	_flash.light_energy = 6.0
-	create_tween().tween_property(_flash, "light_energy", 0.0, 0.4)
-	var sparks := CPUParticles3D.new()
-	var cube := BoxMesh.new()
-	cube.size = Vector3.ONE * 0.12
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = color
-	cube.material = material
-	sparks.mesh = cube
-	sparks.one_shot = true
-	sparks.explosiveness = 1.0
-	sparks.amount = 18
-	sparks.lifetime = 0.5
-	sparks.direction = Vector3(-0.4, 1.0, 0.3)
-	sparks.spread = 70.0
-	sparks.initial_velocity_min = 2.5
-	sparks.initial_velocity_max = 5.5
-	sparks.position = place + Vector3(0.0, 0.0, 0.4)
-	add_child(sparks)
-	sparks.emitting = true
-	sparks.finished.connect(sparks.queue_free)
+func _units_hit(target: int) -> Array[BattleUnit]:
+	var units: Array[BattleUnit] = []
+	if target == BattleEvent.ALL_ENEMIES:
+		for i: int in _enemy_units.size():
+			if _enemy_life[i] > 0.0:
+				units.append(_enemy_units[i])
+	elif target != BattleEvent.HERO:
+		units.append(_enemy_units[target])
+	return units
 
 
-func _show_ghosts(amount: int) -> void:
-	while _ghosts.size() > amount:
-		(_ghosts.pop_front() as Sprite3D).queue_free()
-	while _ghosts.size() < amount:
-		var ghost := Sprite3D.new()
-		ghost.texture = battle.hero.summon.sprite
-		ghost.pixel_size = BattleUnit.PIXEL_SIZE * 1.4
-		ghost.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		ghost.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-		_units.add_child(ghost)
-		_ghosts.append(ghost)
-	for i: int in _ghosts.size():
-		_ghosts[i].position = _ghost_place(i)
+func _status(id: StringName) -> StatusData:
+	return load(STATUS_PATH % id)
 
 
-func _ghost_place(index: int) -> Vector3:
-	return HERO_PLACE + Vector3(-1.9 - 0.3 * index, 2.6, 0.7 - 1.6 * index)
-
-
-func _play_ghost_attack(index: int, target: int) -> void:
-	_ui.say("O espírito ataca!")
-	var ghost: Sprite3D = _ghosts[index]
-	var place: Vector3 = _enemy_units[target].position
-	var tween: Tween = create_tween()
-	tween.tween_property(ghost, "position:x", place.x + 1.4, 0.2)
-	tween.parallel().tween_property(ghost, "position:z", place.z + 0.3, 0.2)
-	await tween.finished
-	_burst(target, Color("4fe0c0"))
-	var home: Vector3 = _ghost_place(index)
-	var back: Tween = ghost.create_tween()
-	back.tween_property(ghost, "position:x", home.x, 0.25)
-	back.parallel().tween_property(ghost, "position:z", home.z, 0.25)
+# Personagens e efeitos param por um instante; a câmera continua tremendo.
+func _freeze(seconds: float) -> void:
+	if seconds <= 0.0:
+		return
+	_stage.process_mode = Node.PROCESS_MODE_DISABLED
+	await _pause(seconds)
+	_stage.process_mode = Node.PROCESS_MODE_INHERIT
 
 
 func _pause(seconds: float) -> void:

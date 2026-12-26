@@ -91,7 +91,11 @@ func _show_skills() -> void:
 			details += "\nCusta %d de %s." % [skill.gauge_cost, _battle.hero.data.gauge.display_name]
 		if not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
-		var is_ready: bool = _battle.is_valid(BattleAction.use_skill(skill, _first_target()))
+		var is_ready: bool = _targets().any(
+			func(target: int) -> bool: return _battle.is_valid(BattleAction.use_skill(skill, target))
+		)
+		if skill.intent_effect != SkillData.IntentEffect.NONE:
+			details += "\nNão pega duas vezes seguidas."
 		options.append(Option.new(skill.display_name, details, _pick_skill.bind(skill), is_ready))
 	_show_options(options, _show_root)
 
@@ -116,7 +120,7 @@ func _pick_skill(skill: SkillData) -> void:
 		var action := BattleAction.use_skill(skill, target)
 		# Só o primeiro nome, para caber na coluna.
 		var short_name: String = _battle.enemies[target].data.display_name.get_slice(" ", 0)
-		var option := Option.new(short_name, "Quem recebe o golpe?", _choose.bind(action))
+		var option := Option.new(short_name, "Quem recebe o golpe?", _choose.bind(action), _battle.is_valid(action))
 		option.target = target
 		options.append(option)
 	_show_options(options, _show_root)
@@ -128,10 +132,6 @@ func _targets() -> Array[int]:
 		if _battle.enemies[i].is_alive():
 			alive.append(i)
 	return alive
-
-
-func _first_target() -> int:
-	return _targets()[0]
 
 
 func _choose(action: BattleAction) -> void:

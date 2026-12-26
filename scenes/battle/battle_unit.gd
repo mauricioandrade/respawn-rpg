@@ -3,37 +3,51 @@ extends Node3D
 ## Sprite de quem está na luta. Só anima; não sabe regra nenhuma.
 
 const PIXEL_SIZE: float = 1.0 / 24.0
-const FRAMES: int = 6
+const FRAME_WIDTH: int = 128
+const IDLE_FRAMES: Array[int] = [0, 1]
 const WINDUP_FRAME: int = 2
 const STRIKE_FRAME: int = 3
 const RECOVER_FRAME: int = 4
 const HURT_FRAME: int = 5
+## Só os heróis têm estes; os inimigos usam os quadros de ataque no lugar.
+const CHANNEL_FRAMES: Array[int] = [6, 7]
+const RELEASE_FRAME: int = 8
 const IDLE_SECONDS: float = 0.5
+const CHANNEL_SECONDS: float = 0.09
+const DASH_SECONDS: float = 0.14
 const LUNGE: float = 1.1
-const SOAKED_TINT := Color(0.6, 0.8, 1.25)
+## Distância entre os dois no golpe, para um não cobrir o outro.
+const CONTACT_GAP: float = 2.3
+const HURT_SECONDS: float = 0.32
 
 ## Altura do desenho em unidades do mundo, para pôr os avisos acima da cabeça.
 var height: float = 4.0
+## Para que lado ele ataca: 1 é direita, -1 é esquerda.
+var forward: float = 1.0
 
 var _sprite := Sprite3D.new()
-var _forward: float = 1.0
 var _time: float = 0.0
-var _is_idle: bool = true
+var _loop: Array[int] = IDLE_FRAMES
+var _loop_seconds: float = IDLE_SECONDS
+var _has_cast_frames: bool = false
 var _tint: Color = Color.WHITE
+var _status_sprite: EffectSprite
+var _motion: Tween
 
 
 ## faces_right diz para que lado a folha foi desenhada, e também para onde ele ataca.
 func setup(sheet: Texture2D, faces_right: bool) -> void:
-	_forward = 1.0 if faces_right else -1.0
+	forward = 1.0 if faces_right else -1.0
 	_sprite.texture = sheet
-	_sprite.hframes = FRAMES
+	_sprite.hframes = sheet.get_width() / FRAME_WIDTH
+	_has_cast_frames = _sprite.hframes > RELEASE_FRAME
 	_sprite.offset = Vector2(0, 44)
 	_sprite.pixel_size = PIXEL_SIZE
 	_sprite.shaded = true
 	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
-	var frame_size := Vector2i(sheet.get_width() / FRAMES, sheet.get_height())
+	var frame_size := Vector2i(FRAME_WIDTH, sheet.get_height())
 	var used: Rect2i = sheet.get_image().get_region(Rect2i(Vector2i.ZERO, frame_size)).get_used_rect()
 	height = (92 - used.position.y) * PIXEL_SIZE
 	_time = position.x
@@ -41,57 +55,101 @@ func setup(sheet: Texture2D, faces_right: bool) -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	if _is_idle:
-		_sprite.frame = int(absf(_time) / IDLE_SECONDS) % 2
+	if not _loop.is_empty():
+		_sprite.frame = _loop[int(absf(_time) / _loop_seconds) % _loop.size()]
 
 
-## Termina no instante do golpe; a volta à guarda acontece em seguida, sozinha.
-func strike() -> void:
-	_is_idle = false
-	_sprite.frame = WINDUP_FRAME
-	var tween: Tween = create_tween()
-	tween.tween_property(_sprite, "position:x", -0.3 * _forward, 0.22)
-	tween.tween_callback(func() -> void: _sprite.frame = STRIKE_FRAME)
-	tween.tween_property(_sprite, "position:x", LUNGE * _forward, 0.1)
-	await tween.finished
-	var back: Tween = create_tween()
-	back.tween_interval(0.16)
-	back.tween_callback(func() -> void: _sprite.frame = RECOVER_FRAME)
-	back.tween_property(_sprite, "position:x", 0.0, 0.2)
-	back.tween_callback(func() -> void: _is_idle = true)
+## Ponto do corpo onde ele está agora: 0 = pés, 1 = topo da cabeça.
+func point(ratio: float) -> Vector3:
+	return position + _sprite.position + Vector3.UP * height * ratio
 
 
-func hurt() -> void:
-	_is_idle = false
-	_sprite.frame = HURT_FRAME
-	_sprite.modulate = Color(2.2, 2.0, 2.0)
-	var tween: Tween = create_tween()
-	tween.tween_property(_sprite, "position:x", -0.35 * _forward, 0.06)
-	tween.tween_property(_sprite, "modulate", _tint, 0.16)
-	tween.tween_property(_sprite, "position:x", 0.0, 0.1)
-	tween.tween_callback(func() -> void: _is_idle = true)
-	await tween.finished
+## Encosta no alvo em effect.hit_time e volta à guarda sozinho.
+func strike(effect: EffectData, target: BattleUnit) -> void:
+	var step := Vector3(LUNGE * forward, 0.0, 0.0)
+	if effect.reach > 0.0:
+		step = target.position - position
+		step.x -= CONTACT_GAP * forward
+		step = step * effect.reach + Vector3(0.0, 0.0, 0.25)
+	# No pulo, o avanço ocupa mais tempo, para dar para ver a curva.
+	var dash: float = DASH_SECONDS if effect.leap <= 0.0 else maxf(DASH_SECONDS, effect.hit_time * 0.5)
+	_start_motion()
+	_pose(WINDUP_FRAME)
+	_motion.tween_property(_sprite, "position:x", -0.45 * forward, effect.hit_time - dash)
+	_motion.tween_callback(_pose.bind(STRIKE_FRAME))
+	_motion.tween_method(_dash.bind(_sprite.position, step, effect.leap), 0.0, 1.0, dash)
+	_motion.tween_interval(0.2)
+	_motion.tween_callback(_pose.bind(RECOVER_FRAME))
+	_motion.tween_property(_sprite, "position", Vector3.ZERO, 0.22)
+	_motion.tween_callback(_rest)
 
 
-func glow(color: Color) -> void:
-	_sprite.modulate = color * 1.8
-	var tween: Tween = create_tween()
-	tween.tween_property(_sprite, "modulate", _tint, 0.35)
-	await tween.finished
+func cast(release_time: float) -> void:
+	_start_motion()
+	if _has_cast_frames:
+		_loop = CHANNEL_FRAMES
+		_loop_seconds = CHANNEL_SECONDS
+	else:
+		_pose(WINDUP_FRAME)
+	_motion.tween_interval(release_time)
+	_motion.tween_callback(_pose.bind(RELEASE_FRAME if _has_cast_frames else STRIKE_FRAME))
+	_motion.tween_property(_sprite, "position:x", 0.35 * forward, 0.07)
+	_motion.tween_interval(0.35)
+	_motion.tween_property(_sprite, "position:x", 0.0, 0.15)
+	_motion.tween_callback(_rest)
 
 
-func set_soaked(is_soaked: bool) -> void:
-	_tint = SOAKED_TINT if is_soaked else Color.WHITE
+func hurt(is_big: bool = false) -> void:
+	_start_motion()
+	_pose(HURT_FRAME)
+	_sprite.modulate = Color(2.6, 2.4, 2.4)
+	_motion.tween_property(_sprite, "position:x", (-0.9 if is_big else -0.4) * forward, 0.07)
+	_motion.tween_property(_sprite, "modulate", _tint, 0.12)
+	_motion.tween_property(_sprite, "position:x", 0.0, HURT_SECONDS - 0.19)
+	_motion.tween_callback(_rest)
+
+
+## status nulo tira a aparência do estado.
+func show_status(status: StatusData) -> void:
+	_tint = status.tint if status != null else Color.WHITE
 	_sprite.modulate = _tint
+	if _status_sprite != null:
+		_status_sprite.queue_free()
+		_status_sprite = null
+	if status != null and status.loop != null:
+		_status_sprite = EffectSprite.new()
+		add_child(_status_sprite)
+		_status_sprite.setup(status.loop, status.loop.offset, status.loop.offset, forward, true)
 
 
 ## Cai para trás e some; o herói caído fica no chão.
 func fall(vanishes: bool) -> void:
-	_is_idle = false
-	_sprite.frame = HURT_FRAME
-	var tween: Tween = create_tween()
-	tween.tween_property(_sprite, "rotation:z", PI / 2.0 * _forward, 0.35)
+	show_status(null)
+	_start_motion()
+	_pose(HURT_FRAME)
+	_motion.tween_property(_sprite, "rotation:z", PI / 2.0 * forward, 0.35)
 	if vanishes:
-		tween.tween_property(_sprite, "scale", Vector3.ONE * 0.01, 0.25)
-		tween.tween_callback(hide)
-	await tween.finished
+		_motion.tween_property(_sprite, "scale", Vector3.ONE * 0.01, 0.25)
+		_motion.tween_callback(hide)
+	await _motion.finished
+
+
+# Um movimento novo interrompe a volta do anterior.
+func _start_motion() -> void:
+	if _motion != null:
+		_motion.kill()
+	_motion = create_tween()
+
+
+func _pose(frame: int) -> void:
+	_loop = []
+	_sprite.frame = frame
+
+
+func _rest() -> void:
+	_loop = IDLE_FRAMES
+	_loop_seconds = IDLE_SECONDS
+
+
+func _dash(progress: float, from: Vector3, step: Vector3, leap: float) -> void:
+	_sprite.position = from.lerp(step, progress) + Vector3.UP * leap * 4.0 * progress * (1.0 - progress)

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" path="res://scenes/battle/battle_scene.gd" id="main"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_ui.tscn" id="ui"]
+[ext_resource type="Script" path="res://scenes/battle/battle_camera.gd" id="camera"]
+[ext_resource type="Script" path="res://scenes/battle/effect_player.gd" id="effects"]
+[ext_resource type="Script" path="res://scenes/battle/spirit_group.gd" id="spirits"]
 [ext_resource type="PackedScene" path="res://scenes/world/ambience.tscn" id="ambience"]
 [ext_resource type="Material" path="res://scenes/world/materials/ground.tres" id="ground"]
 [ext_resource type="Material" path="res://scenes/world/materials/tuft.tres" id="tuft"]
@@ -25,6 +28,15 @@ dof_blur_near_enabled = true
 dof_blur_near_distance = 20.0
 dof_blur_near_transition = 4.0
 dof_blur_amount = 0.08
+
+[sub_resource type="StandardMaterial3D" id="backdrop_material"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.03, 0.02, 0.09, 0)
+
+[sub_resource type="QuadMesh" id="backdrop_mesh"]
+size = Vector2(120, 60)
 
 [node name="Battle" type="Node3D"]
 script = ExtResource("main")
@@ -85,11 +97,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -5.4)
 [node name="Bush13" parent="Props" instance=ExtResource("bush")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 5.2, 0, -5.2)
 
-[node name="Units" type="Node3D" parent="."]
+[node name="Stage" type="Node3D" parent="."]
 
-[node name="Flash" type="OmniLight3D" parent="."]
-light_energy = 0.0
-omni_range = 7.0
+[node name="Units" type="Node3D" parent="Stage"]
+
+[node name="Spirits" type="Node3D" parent="Stage"]
+script = ExtResource("spirits")
+
+[node name="Effects" type="Node3D" parent="Stage"]
+script = ExtResource("effects")
+
+[node name="Backdrop" type="MeshInstance3D" parent="Stage/Effects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -3.2)
+visible = false
+cast_shadow = 0
+mesh = SubResource("backdrop_mesh")
+surface_material_override/0 = SubResource("backdrop_material")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.1, 23)
@@ -97,5 +120,6 @@ attributes = SubResource("lens")
 current = true
 fov = 26.0
 far = 200.0
+script = ExtResource("camera")
 
 [node name="BattleUI" parent="." instance=ExtResource("ui")]
