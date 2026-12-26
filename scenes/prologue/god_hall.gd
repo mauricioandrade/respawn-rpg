@@ -8,9 +8,7 @@ extends PrologueScene
 
 ## Trocável nos testes, para conferir o fim sem mudar de cena.
 var leave: Callable = func() -> void:
-	SceneRouter.go_to_room(
-		GameState.room_path(GameState.FIRST_ROOM), GameState.FIRST_SPAWN, Facing.Direction.DOWN
-	)
+	SceneRouter.go_to_room(GameState.first_room_path(), GameState.FIRST_SPAWN, Facing.Direction.DOWN)
 
 @onready var _god: ExaminePoint = $ExaminePoints/God
 @onready var _beam: OmniLight3D = $Beam

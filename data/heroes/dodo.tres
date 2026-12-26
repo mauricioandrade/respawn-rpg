@@ -16,6 +16,8 @@ class_label = "Guerreiro"
 tagline = "Professor na Terra,
 paredão no outro mundo."
 difficulty_label = "Fácil"
+prologue = "res://scenes/prologue/classroom.tscn"
+first_room = &"room_1a_dodo"
 map_ability = &"empurrar"
 walk_sheet = ExtResource("2")
 earth_sheet = ExtResource("6")

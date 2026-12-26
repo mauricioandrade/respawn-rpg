@@ -4,7 +4,6 @@ extends Node
 const SAVE_DIRECTORY: String = "user://saves"
 const ROOM_PATH: String = "res://scenes/world/%s.tscn"
 const GOD_HALL: String = "res://scenes/prologue/god_hall.tscn"
-const FIRST_ROOM: StringName = &"room_1a"
 const FIRST_SPAWN: StringName = &"Start"
 const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")
 const DEFAULT_HERO: HeroData = preload("res://data/heroes/binga.tres")
@@ -59,6 +58,10 @@ func read_save(hero_id: StringName) -> SaveResult:
 
 func room_path(room_id: StringName) -> String:
 	return ROOM_PATH % room_id
+
+
+func first_room_path() -> String:
+	return room_path(hero_or_default().first_room)
 
 
 func last_room_path() -> String:

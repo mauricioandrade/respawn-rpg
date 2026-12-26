@@ -10,6 +10,8 @@ extends Resource
 
 ## Cena jogável da morte na Terra. Vazio: a campanha começa direto no salão do Deus.
 @export_file("*.tscn") var prologue: String
+## Sala em que ele acorda depois do salão. Todas levam à 1B.
+@export var first_room: StringName
 
 ## O que ele sabe fazer no mapa. Abre as passagens que pedem a mesma coisa.
 @export var map_ability: StringName

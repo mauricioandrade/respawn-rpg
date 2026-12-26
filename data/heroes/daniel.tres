@@ -16,6 +16,8 @@ class_label = "Invocador"
 tagline = "Gamer na Terra,
 assombrado no outro mundo."
 difficulty_label = "Difícil"
+prologue = "res://scenes/prologue/bedroom.tscn"
+first_room = &"room_1a_daniel"
 map_ability = &"espirito"
 walk_sheet = ExtResource("2")
 earth_sheet = ExtResource("6")

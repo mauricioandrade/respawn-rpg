@@ -156,7 +156,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.5, 0, 0.2)
 [node name="Left" type="Area3D" parent="Exits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -17.2, 2, 0)
 script = ExtResource("room_exit_gd")
-target_room = "res://scenes/world/room_1a.tscn"
 target_spawn = &"FromRight"
 
 [node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
