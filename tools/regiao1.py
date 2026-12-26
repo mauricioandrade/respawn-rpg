@@ -4,7 +4,7 @@ import sys
 from herois import *
 R.update({'cog':hexs('4a1420 7d2030 b23a3a dd6a4e f7a578 ffdcb8'),'pe':hexs('5c4a4a 94806f c8b596 ece0c4 fffbea'),'ves':hexs('16243a 24405c 356684 5590a8 8cc0cc')})
 W,H=896,448
-def chao(seed,trilha=None,terra=(),pedra=(),margem=-7.2):
+def chao(seed,trilha=None,terra=(),pedra=(),margem=-7.2,amarelinha=None):
     """mesma escala de texturas_3d.py: 16 px por unidade, x de -28 a 28 e z de -12 a 16.
     terra e pedra sao manchas (x,z,raio x,raio z)."""
     from scenes import grass,dirt,bricks
@@ -21,8 +21,20 @@ def chao(seed,trilha=None,terra=(),pedra=(),margem=-7.2):
     for x,z,a,c in pedra: q|=(((X-x)/a)**4+((Z-z)/c)**4<1+n*.12)&~((n>1.0)&(g>.1))
     for m,L_ in((d,D),(q,P)):
         b[m]=L_[m]; e=m&~nd.binary_erosion(m,iterations=2,border_value=1); b[e,:3]=(b[e,:3]*.68).astype(np.uint8)
-    return Image.fromarray(b).convert('RGB')
+    o=Image.fromarray(b).convert('RGB')
+    if amarelinha: risca(o,*amarelinha)
+    return o
+def risca(im,x,z):
+    """amarelinha de giz no chao; (x,z) e o canto da primeira casa"""
+    d=ImageDraw.Draw(im); n=1; px,py=int((x+28)*16),int((z+12)*16); q=22
+    for k,dupla in enumerate((0,1,0,1,0)):
+        for y in((py-q//2,py+q//2) if dupla else (py,)): d.rectangle([px+k*q,y,px+k*q+q,y+q],outline=(222,226,236)); d.line([(px+k*q+10,y+7),(px+k*q+10,y+15)],fill=(222,226,236)); n+=1
+    d.arc([px+5*q-q//2,py-4,px+6*q+4,py+q+4],-90,90,fill=(222,226,236))
 CHAOS={
+ '1a_dodo':dict(seed=17,trilha=lambda x:np.where(x>3,1.8,99),pedra=[(-3,.6,8.6,5.2)],amarelinha=(-5.6,2.6)),
+ '1a_daniel':dict(seed=18,trilha=lambda x:1.8+.5*np.sin(x*.35),terra=[(-6.4,-2.6,1.6,1.2),(-1.4,-2.6,1.6,1.2),(3.6,-2.6,1.6,1.2)]),
+ '1e_dodo':dict(seed=19,trilha=lambda x:np.where(x<-7,2.8,99),pedra=[(1,-.6,9.6,5.2)]),
+ '1e_daniel':dict(seed=20,trilha=lambda x:np.where(x<6,2.8+.4*np.sin(x*.5),99),terra=[(3.4,-2.4,4.4,2.6),(-4,-2.8,3.2,1.7)]),
  '1b':dict(seed=11,trilha=lambda x:1.2+1.9*np.sin(x*.3)),
  '1c':dict(seed=12,trilha=lambda x:2.2+.9*np.sin(x*.25),terra=[(0,.6,9,4.6),(7.5,-4.6,2.6,2)],margem=-9),
  '1e':dict(seed=13,trilha=lambda x:3.2+.3*np.sin(x*.5),pedra=[(0,-1.6,8.4,3.8)]),
