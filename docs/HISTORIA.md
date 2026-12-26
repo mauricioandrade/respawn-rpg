@@ -13,6 +13,14 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 
 **Gustavo, fugindo da cobrança.** Deve dinheiro para uns agiotas e passa o prólogo se escondendo deles. Tenta uma pedrada para distraí-los, erra feio, entrega o esconderijo e eles o pegam. Tudo em tom de comédia, sem mostrar violência: a tela escurece com a mão no ombro dele e "Boa noite, seu Gustavo."
 
+**Serginho, estoque do mercado.** Repositor, no fim do expediente. Uma pilha de refrigerantes cai em cima dele no estoque. **[sugestão]** Ele vê uma latinha torta lá embaixo, não resiste e puxa para arrumar. A tela escurece com o barulho de lata rolando.
+
+**Rael, serraria.** Opera máquina de cortar madeira e vive apaixonado, sempre pela pessoa errada. Dessa vez cantou uma mulher casada, e o marido revoltado aparece no trabalho dele com uma arma. Tudo em tom de comédia: a tela corta antes, só se ouve o tiro e a serra parando. **[sugestão]** O Deus lê a ficha: "Causa da morte: bom dia, princesa."
+
+**Mauricio Joker, a mesa de estudos.** Ex-militar, hoje trabalha no tribunal e estuda para concurso de madrugada, até o corpo desistir de burnout. **[sugestão]** O jogador resolve questões enquanto as apostilas empilham e o relógio pula de hora em hora. Ele diz "só mais uma" e a tela apaga. O Deus: "Causa da morte: só mais uma questão."
+
+**Anderson Cagnin, manutenção de impressora.** Está consertando uma impressora durante uma tempestade e leva uma descarga de raio. **[sugestão]** Ele troca o cartucho, tira o papel atolado, reinicia. A máquina enfim imprime uma página, "ERRO", e o raio cai.
+
 ## O salão do Deus
 Um Deus com pressa e uma prancheta anuncia a classe e a regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio.
 
@@ -26,19 +34,26 @@ O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles de
 | Binga | É só mais um no turno | Sempre foi ele que manteve tudo funcionando |
 | Daniel | O problema são os outros | Ele era parte do problema, e pode mudar |
 | Gustavo | *a definir* | *a definir* |
+| Serginho | *a definir* | *a definir* |
+| Rael | *a definir* | *a definir* |
+| Mauricio | *a definir* | *a definir* |
+| Anderson | *a definir* | *a definir* |
 
 ## Virada [sugestão]
 O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele.
 
 ## Finais [sugestão]
 1. **Voltar:** o herói acorda segundos antes de morrer, lembrando de tudo.
-2. **Ficar:** Dodo abre uma escola, Binga abre um posto para dragões, Daniel treina um time. O do Gustavo está a definir.
-3. **Verdadeiro** (zerar com os quatro): as cópias do mundo se juntam e os quatro vão cobrar satisfação do Deus.
+2. **Ficar:** Dodo abre uma escola, Binga abre um posto para dragões, Daniel treina um time. Os dos outros cinco estão a definir.
+3. **Verdadeiro** (zerar com os oito): as cópias do mundo se juntam e os oito vão cobrar satisfação do Deus.
 
 ## Tom
 - **Binga:** calmo, piada seca, resolve rápido.
 - **Dodo:** paternal, explica demais, corrige o português dos monstros.
 - **Daniel:** reclama de tudo e é quem mais se importa.
 - **Gustavo:** sotaque entre mineiro e goiano ("uai", "moço", "trem", "cê tá doido"). Nunca admite que errou: "Uai, moço, esse trem tava torto!", "Cê tá doido, sô, foi o vento."
+- **Rael [sugestão]:** romântico sem freio, se apaixona no meio da luta e leva fora até de monstro.
+- **Mauricio [sugestão]:** seco e formal, fala como quem lê sentença. Não tira os óculos nem de noite.
+- **Anderson [sugestão]:** tranquilo e curioso, trata tudo como defeito de impressora: "já tentou desligar e ligar?"
 
-Os agiotas são uma piada entre amigos: é tudo ficção.
+Os agiotas e o marido revoltado são uma piada entre amigos: é tudo ficção.

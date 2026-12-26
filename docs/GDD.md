@@ -3,12 +3,12 @@
 Título provisório: **Respawn**
 
 ## Em uma frase
-Um frentista, um professor, um cara que joga o dia todo no PC e um que foge de agiota morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.
+Um frentista, um professor, um cara que joga o dia todo no PC, um que foge de agiota, um repositor de mercado, um operador de serra, um servidor do tribunal e um técnico de impressora morrem no mesmo dia. Você escolhe um deles, ganha a classe que um Deus sem paciência decidiu e zera o jogo sozinho até o Rei Demônio.
 
 ## Pilares
 1. **Um herói, uma campanha.** Quem você escolhe é quem você joga do começo ao fim. Sem grupo, sem troca.
 2. **A vida antiga vira poder.** Toda habilidade nasce da profissão ou mania do herói.
-3. **Vale zerar quatro vezes.** Mesmas regiões, com rotas, soluções de chefe e história próprias de cada um.
+3. **Vale zerar oito vezes.** Mesmas regiões, com rotas, soluções de chefe e história próprias de cada um.
 
 ## Ciclo do jogo
 Explorar → escolher rota → batalha por turnos → acampamento (salvar, melhorar) → chefe → nova região.
@@ -52,6 +52,51 @@ Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e 
 - Mais tarde: **Trem Desgovernado** (chuva de flechas tortas em todos), **Passa o Pix** (joga a Dívida no inimigo e os agiotas cobram dele).
 - A definir: atributos, o que ele faz no mapa e a rota exclusiva.
 
+### Serginho: tudo no lugar certo (fase 6)
+Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir caixa e carrega etiquetas de preço no cinturão. A classe e a origem estão definidas; daqui para baixo é **[sugestão]**.
+- **Estoque** (0 a 6 latas): o recurso dele. Vai empilhando durante a luta.
+- **Estiletada:** dois cortes rápidos, +1 lata em cada um.
+- **Etiqueta:** marca o alvo com um preço. O próximo golpe nele dói mais, e a marca sai.
+- **Pega no Fundo:** some atrás da pilha neste turno e escapa de parte do dano, +2 latas.
+- Mais tarde: **Pilha de Refri** (derruba todas as latas em cima de todo mundo, mais forte quanto mais cheia), **Leve 3 Pague 2** (três cortes pelo custo de dois), **Vencido** (tira a validade do golpe anunciado).
+- A definir: atributos, o que ele faz no mapa e a rota exclusiva.
+
+### Rael: amor e serra circular (fase 6)
+Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**. Isso está definido; daqui para baixo é **[sugestão]**.
+- **Sangramento:** cada acerto deixa uma marca no alvo (até 5). No fim do turno, cada marca tira um pouco de vida.
+- **Rotação** (0 a 3): o recurso dele. A serra acelera quando ele ataca e desacelera quando defende. Quanto mais rápida, mais marcas por golpe.
+- **Corte Serrado:** dano e sangramento conforme a Rotação.
+- **Puxar a Corda:** Rotação no máximo na hora, mas ele defende pior até o próximo turno.
+- **Serragem:** joga pó de madeira nos olhos. O próximo golpe do alvo sai mais fraco.
+- Mais tarde: **Corte Final** (gasta todas as marcas em um golpe só), **Coração Partido** (quanto menos vida, mais forte), **Cantada** (sempre leva um fora; o inimigo perde a concentração e ele ganha Rotação de raiva).
+- Diferença para o Dodo: o Dodo aguenta e devolve; o Rael ganha no desgaste e precisa continuar batendo.
+
+### Mauricio Joker: Juiz Carrasco (fase 6)
+Na Terra, é ex-militar e trabalha no tribunal. Condena os inimigos, lança maldições e arremessa livros e processos. A arma é um malhete que também é machado. Isso está definido; daqui para baixo é **[sugestão]**.
+- **Pena:** o recurso dele fica no inimigo, em anos (0 a 10). Cada condenação aumenta a Pena.
+- **Intimação:** maldição que proíbe o golpe que o inimigo anunciou. Se ele usar mesmo assim, sofre dano e ganha +3 anos por desacato.
+- **Arremesso de Processo:** joga os autos na cara do alvo. Dano médio, +1 ano, e pesa mais em quem já tem Pena.
+- **Agravante:** maldição que baixa a defesa, +2 anos.
+- **Sentença:** o golpe do machado. Gasta a Pena toda, e o dano cresce com os anos.
+- Mais tarde: **Prisão Preventiva** (o alvo perde a vez), **Recurso Negado** (o inimigo não se cura nem refaz a couraça), **Pena Máxima** (com 10 anos, executa inimigo comum com pouca vida; em chefe, vira dano alto).
+
+### Anderson Cagnin: o químico das tintas (fase 6)
+Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortalecer e cria fórmulas para acabar com os monstros. Isso está definido; daqui para baixo é **[sugestão]**.
+- **Tintas:** ele carrega ciano, magenta e amarelo, com poucas doses de cada. Uma ação põe uma tinta no frasco; com duas, a fórmula sai.
+
+| Mistura | Beber | Arremessar |
+|---|---|---|
+| Ciano + magenta (azul) | Defesa | Congela: o próximo golpe sai mais fraco |
+| Ciano + amarelo (verde) | Cura aos poucos | Veneno |
+| Magenta + amarelo (vermelho) | Ataque | Fogo |
+
+- **Toxicidade:** cada fórmula bebida soma. Com três efeitos ao mesmo tempo ele fica fortíssimo, mas passou do limite, dá tilt: perde uma ação e os efeitos somem.
+- **Trocar Cartucho:** repõe as tintas.
+- Mais tarde: **Tinta Preta** (as três juntas, explosão em todos), **Atolamento** (trava o golpe anunciado), **Modo Rascunho** (fórmulas mais fracas pela metade da tinta).
+
+### A definir para os quatro novos
+Atributos, habilidade no mapa e rota exclusiva do Serginho, do Rael, do Mauricio e do Anderson.
+
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.
 - O herói tem **2 ações por turno**. É o que faz lutar sozinho ser interessante: dá para preparar e bater, ou bater e se proteger.
@@ -85,7 +130,7 @@ Primeiras ideias, com nomes provisórios:
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
 - Zerar com um libera uma lembrança para os outros.
-- Zerar com os quatro libera o final verdadeiro.
+- Zerar com os oito libera o final verdadeiro.
 
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.
