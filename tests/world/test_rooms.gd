@@ -1,18 +1,6 @@
 extends GutTest
 ## Anda pelas salas de verdade, com física, para achar quinas que travam.
 
-const ROOMS: Array[String] = [
-	"res://scenes/world/room_1a.tscn",
-	"res://scenes/world/room_1d.tscn",
-]
-const HALF_WIDTH: Dictionary[String, float] = {
-	"res://scenes/world/room_1a.tscn": 12.0,
-	"res://scenes/world/room_1d.tscn": 16.0,
-}
-const HALF_DEPTH: Dictionary[String, float] = {
-	"res://scenes/world/room_1a.tscn": 6.0,
-	"res://scenes/world/room_1d.tscn": 7.0,
-}
 const ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_up", &"move_down"]
 const DIRECTIONS: Array[Vector2] = [
 	Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN,
@@ -35,13 +23,8 @@ func after_each() -> void:
 	Engine.max_physics_steps_per_frame = 8
 
 
-func _open(path: String) -> Room:
-	var room: Room = (load(path) as PackedScene).instantiate()
-	# Sem as saídas, para o teste não trocar de sala.
-	for exit: Area3D in room.get_node("Exits").get_children():
-		exit.monitoring = false
-	for encounter: Area3D in room.get_node("Encounters").get_children():
-		encounter.monitoring = false
+func _open(id: String) -> Room:
+	var room: Room = RegionOne.quiet(id)
 	add_child_autofree(room)
 	return room
 
@@ -64,18 +47,18 @@ func _steps(amount: int) -> void:
 		await get_tree().physics_frame
 
 
-func test_hero_crosses_room_in_both_ways(path: String = use_parameters(ROOMS)) -> void:
-	var room := _open(path)
-	var edge: float = HALF_WIDTH[path] - 1.0
-	var needed: int = int(2.0 * HALF_WIDTH[path] / room.hero.walk.speed * 60.0) + 60
+func test_hero_crosses_room_in_both_ways(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id)
+	var edge: float = RegionOne.HALF_SIZES[id].x - 1.0
+	var needed: int = int(2.0 * RegionOne.HALF_SIZES[id].x / room.hero.walk.speed * 60.0) + 60
 	for side: float in [1.0, -1.0]:
 		_hold(Vector2(side, 0.0))
 		await _steps(needed)
 		assert_gt(room.hero.position.x * side, edge, "não chegou à borda %s" % side)
 
 
-func test_hero_stays_on_the_ground_plane(path: String = use_parameters(ROOMS)) -> void:
-	var room := _open(path)
+func test_hero_stays_on_the_ground_plane(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id)
 	for direction: Vector2 in DIRECTIONS:
 		_hold(direction)
 		await _steps(60)
@@ -83,12 +66,12 @@ func test_hero_stays_on_the_ground_plane(path: String = use_parameters(ROOMS)) -
 
 
 ## Solta heróis em uma grade, empurra em 8 direções e confere que sempre há para onde sair.
-func test_no_spot_traps_the_hero(path: String = use_parameters(ROOMS)) -> void:
-	var room := _open(path)
+func test_no_spot_traps_the_hero(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id)
 	await _steps(2)
-	var starts: Array[Vector3] = _free_spots(room, HALF_WIDTH[path], HALF_DEPTH[path])
+	var starts: Array[Vector3] = _free_spots(room, RegionOne.HALF_SIZES[id].x, RegionOne.HALF_SIZES[id].y)
 	var walkers: Array[Hero] = _spawn_walkers(room, starts)
-	var limit := Vector2(HALF_WIDTH[path] + 2.1, HALF_DEPTH[path] + 0.1)
+	var limit := Vector2(RegionOne.HALF_SIZES[id].x + 2.1, RegionOne.HALF_SIZES[id].y + 0.1)
 	var trapped: Array[String] = []
 	for direction: Vector2 in DIRECTIONS:
 		_move_all(walkers, starts)
@@ -143,7 +126,7 @@ func _move_all(walkers: Array[Hero], spots: Array[Vector3]) -> void:
 
 
 func test_sliding_along_wall_keeps_moving() -> void:
-	var room := _open(ROOMS[0])
+	var room := _open("room_1a")
 	room.hero.position = Vector3(-6.0, 0.0, 5.0)
 	_hold(Vector2(1, 1))
 	await _steps(90)
@@ -151,8 +134,9 @@ func test_sliding_along_wall_keeps_moving() -> void:
 	assert_gt(room.hero.position.x, -2.0)
 
 
-func test_exits_lead_to_existing_spawns(path: String = use_parameters(ROOMS)) -> void:
-	var room := _open(path)
+func test_exits_lead_to_existing_spawns(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id)
+	assert_gt(room.get_node("Exits").get_child_count(), 0)
 	for exit: RoomExit in room.get_node("Exits").get_children():
 		assert_true(ResourceLoader.exists(exit.target_room), exit.target_room)
 		var target: Node = (load(exit.target_room) as PackedScene).instantiate()
@@ -161,7 +145,7 @@ func test_exits_lead_to_existing_spawns(path: String = use_parameters(ROOMS)) ->
 
 
 func test_camera_stops_at_room_limits() -> void:
-	var room := _open(ROOMS[0])
+	var room := _open("room_1a")
 	room.hero.position.x = 11.0
 	room.hero.reset_physics_interpolation()
 	room.camera.snap_to_target()

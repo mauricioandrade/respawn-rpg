@@ -1,10 +1,6 @@
 extends GutTest
 ## Todos os pontos têm fala dos três heróis, e a caixa abre, completa e fecha.
 
-const ROOMS: Array[String] = [
-	"res://scenes/world/room_1a.tscn",
-	"res://scenes/world/room_1d.tscn",
-]
 const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel"]
 const TEXT_LINES: int = 3
 
@@ -13,12 +9,8 @@ func after_each() -> void:
 	GameState.reset()
 
 
-func _open(path: String) -> Room:
-	var room: Room = (load(path) as PackedScene).instantiate()
-	for exit: Area3D in room.get_node("Exits").get_children():
-		exit.monitoring = false
-	for encounter: Area3D in room.get_node("Encounters").get_children():
-		encounter.monitoring = false
+func _open(id: String) -> Room:
+	var room: Room = RegionOne.quiet(id)
 	add_child_autofree(room)
 	return room
 
@@ -30,11 +22,15 @@ func _press(interface: ExamineUI) -> void:
 	interface._unhandled_input(event)
 
 
-func test_every_hero_has_a_line_that_fits(path: String = use_parameters(ROOMS)) -> void:
-	var room := _open(path)
+func test_every_hero_has_a_line_that_fits(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id)
 	var label: Label = room.get_node("ExamineUI/Box/Text")
 	assert_gt(room.get_node("ExaminePoints").get_child_count(), 0)
 	for point: ExaminePoint in room.get_node("ExaminePoints").get_children():
+		# Sem fala: é um ponto de ação, e alguém precisa responder.
+		if point.data == null:
+			assert_true(point.used.has_connections(), "%s não faz nada" % point.name)
+			continue
 		for hero: StringName in HEROES:
 			var line: String = point.data.line_for(hero)
 			assert_ne(line, "", "%s sem fala de %s" % [point.name, hero])
@@ -42,8 +38,8 @@ func test_every_hero_has_a_line_that_fits(path: String = use_parameters(ROOMS)) 
 			assert_lte(label.get_line_count(), TEXT_LINES, line)
 
 
-func test_hero_can_reach_every_point(path: String = use_parameters(ROOMS)) -> void:
-	var room := _open(path)
+func test_hero_can_reach_every_point(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id)
 	await wait_physics_frames(2)
 	var points: Array[ExaminePoint] = []
 	points.assign(room.get_node("ExaminePoints").get_children())
@@ -60,7 +56,7 @@ func test_hero_can_reach_every_point(path: String = use_parameters(ROOMS)) -> vo
 
 func test_box_opens_completes_and_closes() -> void:
 	GameState.hero = load("res://data/heroes/dodo.tres")
-	var room := _open(ROOMS[1])
+	var room := _open("room_1d")
 	var interface: ExamineUI = room.get_node("ExamineUI")
 	var text: Label = interface.get_node("Box/Text")
 	room.hero.position = Vector3(-9.5, 0.0, -0.8)
@@ -80,7 +76,7 @@ func test_box_opens_completes_and_closes() -> void:
 
 
 func test_no_prompt_far_from_everything() -> void:
-	var room := _open(ROOMS[0])
+	var room := _open("room_1a")
 	room.hero.position = Vector3(-8.0, 0.0, 5.0)
 	await wait_process_frames(2)
 	_press(room.get_node("ExamineUI") as ExamineUI)

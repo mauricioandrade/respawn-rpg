@@ -6,24 +6,22 @@ func after_each() -> void:
 	GameState.reset()
 
 
-func _open(path: String) -> Room:
-	var room: Room = (load(path) as PackedScene).instantiate()
-	for area: Area3D in room.get_node("Encounters").get_children() + room.get_node("Exits").get_children():
-		area.monitoring = false
+func _open(id: String) -> Room:
+	var room: Room = RegionOne.quiet(id)
 	add_child_autofree(room)
 	return room
 
 
 func test_defeated_encounter_does_not_come_back() -> void:
-	GameState.progress.clear(&"1d_lobo")
-	var room := _open("res://scenes/world/room_1d.tscn")
+	GameState.progress.clear(&"1c_lobo")
+	var room := _open("room_1c")
 	await wait_physics_frames(2)
 	assert_null(room.get_node_or_null("Encounters/Wolf"))
-	assert_not_null(room.get_node_or_null("Encounters/CrowAndSlime"))
+	assert_not_null(room.get_node_or_null("Encounters/Crow"))
 
 
 func test_fleeing_moves_the_hero_away() -> void:
-	var room := _open("res://scenes/world/room_1a.tscn")
+	var room := _open("room_1b")
 	await wait_physics_frames(2)
 	var request := BattleRequest.new([], "", Vector3(2.0, 0.0, 1.5))
 	request.encounter_position = Vector3(3.5, 0.0, 1.5)
@@ -34,8 +32,8 @@ func test_fleeing_moves_the_hero_away() -> void:
 
 
 func test_there_is_room_to_avoid_every_encounter() -> void:
-	for path: String in ["res://scenes/world/room_1a.tscn", "res://scenes/world/room_1d.tscn"]:
-		var room := _open(path)
+	for id: String in RegionOne.HALF_SIZES:
+		var room := _open(id)
 		await wait_physics_frames(2)
 		for encounter: Encounter in room.get_node("Encounters").get_children():
 			var has_way: bool = false
@@ -49,7 +47,7 @@ func test_there_is_room_to_avoid_every_encounter() -> void:
 
 func test_encounter_ids_are_unique() -> void:
 	var seen: Array[StringName] = []
-	for path: String in ["res://scenes/world/room_1a.tscn", "res://scenes/world/room_1d.tscn"]:
-		for encounter: Encounter in _open(path).get_node("Encounters").get_children():
+	for id: String in RegionOne.HALF_SIZES:
+		for encounter: Encounter in _open(id).get_node("Encounters").get_children():
 			assert_false(encounter.id in seen, encounter.id)
 			seen.append(encounter.id)

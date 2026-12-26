@@ -1,0 +1,161 @@
+extends GutTest
+## O que é próprio da região 1: rota do Binga, baú, acampamento e loja.
+
+const FAST: float = 20.0
+const SAVES: String = "user://test_region_saves"
+
+
+func before_each() -> void:
+	# Nada aqui grava no save de verdade.
+	GameState.saves = SaveRepository.new(SAVES)
+	DirAccess.make_dir_recursive_absolute(SAVES)
+
+
+func after_each() -> void:
+	Engine.time_scale = 1.0
+	GameState.reset()
+	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
+	for file: String in DirAccess.get_files_at(SAVES):
+		DirAccess.remove_absolute(SAVES.path_join(file))
+	DirAccess.remove_absolute(SAVES)
+
+
+func _open(id: String, hero: String) -> Room:
+	GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/isekai_raiz.tres"))
+	return _enter(id)
+
+
+func _enter(id: String) -> Room:
+	var room: Room = RegionOne.quiet(id)
+	add_child_autofree(room)
+	return room
+
+
+func _point(room: Room, id: String) -> ExaminePoint:
+	return room.get_node("ExaminePoints/" + id)
+
+
+func _press(node: Node, action: StringName) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	node.call("_unhandled_input", event)
+
+
+## Passa a conversa que estiver aberta ou para abrir.
+func _finish_talk(room: Room) -> void:
+	var interface: DialogueUI = room.get_node("DialogueUI")
+	Engine.time_scale = FAST
+	await wait_until(func() -> bool: return interface.is_playing, 5.0)
+	assert_true(interface.is_playing, "ninguém falou nada")
+	while interface.is_playing:
+		_press(interface, &"interact")
+	await wait_process_frames(2)
+	assert_false(room.hero.is_busy())
+
+
+func test_only_binga_opens_the_thorns() -> void:
+	for hero: String in ["dodo", "daniel"]:
+		var room := _open("room_1d", hero)
+		assert_not_null(_point(room, "Thorns").data, "%s só comenta" % hero)
+		assert_false((room.get_node("Exits/Route") as RoomExit).monitoring)
+	var room := _open("room_1d", "binga")
+	assert_eq(_point(room, "Thorns").action, "Queimar")
+	_point(room, "Thorns").used.emit()
+	await _finish_talk(room)
+	assert_true((room.get_node("Exits/Route") as RoomExit).monitoring)
+	assert_true(GameState.progress.is_cleared(&"1d_espinheiro"))
+	var again := _enter("room_1d")
+	assert_false(_point(again, "Thorns").is_active, "continua aberto na volta")
+	assert_true((again.get_node("Exits/Route") as RoomExit).monitoring)
+
+
+func test_binga_learns_the_puddle_once() -> void:
+	var room := _open("room_1e_binga", "binga")
+	var known: int = GameState.progress.stats.skills.size()
+	_point(room, "Cistern").used.emit()
+	await _finish_talk(room)
+	assert_eq(GameState.progress.stats.skills.size(), known + 1)
+	assert_false(_point(_enter("room_1e_binga"), "Cistern").is_active)
+
+
+func test_chest_pays_once() -> void:
+	var room := _open("room_1c", "dodo")
+	_point(room, "Chest").used.emit()
+	await _finish_talk(room)
+	assert_eq(GameState.progress.coins, 16)
+	assert_false(_point(_enter("room_1c"), "Chest").is_active)
+
+
+func test_campfire_heals_by_the_mode_and_becomes_the_way_back() -> void:
+	assert_eq(GameState.progress.camp, &"")
+	var room := _open("room_1f", "daniel")
+	assert_eq(GameState.progress.camp, &"room_1f", "chegar já vale")
+	assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN))
+	GameState.progress.life = 1.0
+	_point(room, "Fire").used.emit()
+	await _finish_talk(room)
+	assert_almost_eq(GameState.progress.life, GameState.progress.stats.life * 0.7, 0.01)
+
+
+func test_shop_sells_until_the_coins_end() -> void:
+	var room := _open("room_1f", "binga")
+	var shop: ShopUI = room.get_node("ShopUI")
+	var potion: ItemData = load("res://data/items/pocao.tres")
+	GameState.progress.items[potion] = 0
+	GameState.progress.coins = potion.price * 2 + 1
+	_point(room, "Vendor").used.emit()
+	assert_true(shop.visible)
+	assert_true(room.hero.is_busy())
+	for i: int in 3:
+		_press(shop, &"interact")
+	assert_eq(GameState.progress.items[potion], 2)
+	assert_eq(GameState.progress.coins, 1)
+	_press(shop, &"move_down")
+	_press(shop, &"interact")
+	await wait_process_frames(2)
+	assert_false(shop.visible)
+	assert_false(room.hero.is_busy())
+
+
+func test_every_room_can_be_reached_and_leads_to_the_boss() -> void:
+	var seen: Array[String] = ["room_1a"]
+	for id: String in seen:
+		for exit: RoomExit in _enter(id).get_node("Exits").get_children():
+			var target: String = exit.target_room.get_file().get_basename()
+			if target not in seen:
+				seen.append(target)
+	seen.sort()
+	var all: Array[String] = RegionOne.HALF_SIZES.keys()
+	assert_eq(seen, all)
+
+
+## Espalha a partir de cada chegada, em passos de meia unidade, e vê aonde dá para ir andando.
+func test_everything_can_be_reached_on_foot(id: String = use_parameters(RegionOne.rooms())) -> void:
+	var room := _open(id, "binga")
+	await wait_physics_frames(2)
+	for spawn: Marker3D in room.get_node("Spawns").get_children():
+		var reached: Array[Vector3] = _walk_from(room, spawn.position)
+		for point: ExaminePoint in room.get_node("ExaminePoints").get_children():
+			var is_near: Callable = func(spot: Vector3) -> bool: return spot.distance_to(point.position) < point.radius
+			assert_true(reached.any(is_near), "%s até %s" % [spawn.name, point.name])
+		for other: Marker3D in room.get_node("Spawns").get_children():
+			var is_there: Callable = func(spot: Vector3) -> bool: return spot.distance_to(other.position) < 1.0
+			assert_true(reached.any(is_there), "%s até %s" % [spawn.name, other.name])
+
+
+func _walk_from(room: Room, start: Vector3) -> Array[Vector3]:
+	const STEP: float = 0.5
+	var reached: Array[Vector3] = [start]
+	var seen: Dictionary[Vector2i, bool] = {Vector2i.ZERO: true}
+	var cells: Array[Vector2i] = [Vector2i.ZERO]
+	# A lista cresce enquanto é percorrida.
+	for cell: Vector2i in cells:
+		for side: Vector2i in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+			var from := Transform3D(Basis.IDENTITY, start + Vector3(cell.x, 0.0, cell.y) * STEP)
+			var next: Vector2i = cell + side
+			if not seen.has(next) and not room.hero.test_move(from, Vector3(side.x, 0.0, side.y) * STEP):
+				seen[next] = true
+				cells.append(next)
+				reached.append(start + Vector3(next.x, 0.0, next.y) * STEP)
+	return reached
