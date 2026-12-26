@@ -7,12 +7,26 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 
 @export var hero: Hero
 @export var camera: RoomCamera
+## Conversa da primeira visita. O id marca no progresso que ela já passou.
+@export var opening: DialogueData
+@export var opening_id: StringName
 
 
 func _ready() -> void:
 	var points: Array[ExaminePoint] = []
 	points.assign($ExaminePoints.get_children())
 	($ExamineUI as ExamineUI).setup(hero, camera, points)
+
+
+## Chamado quando o herói chega andando ou pelo save, com a sala já montada.
+func begin_visit() -> void:
+	if opening == null or GameState.progress.is_cleared(opening_id):
+		return
+	hero.stop()
+	await ($DialogueUI as DialogueUI).play(opening)
+	hero.resume()
+	GameState.progress.clear(opening_id)
+	GameState.save()
 
 
 func place_hero(spawn: StringName, facing: Facing.Direction) -> void:

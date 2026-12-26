@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="acorda"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Grama, lago, pôr do sol... Isso aqui não é o posto.",
+&"dodo": "Ai, minhas costas. Turma, alguém anota a placa daquela cadeira?",
+&"daniel": "Respawn no meio do mato? Quem foi que escolheu esse mapa?"
+})
+
+[sub_resource type="Resource" id="segue"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Bom. Ninguém na fila. Vou andando.",
+&"dodo": "Muito bem. Primeiro objetivo da aula: não morrer de novo.",
+&"daniel": "Tá, sem tutorial. Vou para a direita, que é sempre para a direita."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("acorda"), SubResource("segue")])

@@ -10,7 +10,7 @@ const TEXT_LINES: int = 3
 
 
 func after_each() -> void:
-	GameState.hero = null
+	GameState.reset()
 
 
 func _open(path: String) -> Room:

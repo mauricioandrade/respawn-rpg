@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://data/examine/castelo.tres" id="examine_castelo"]
 [ext_resource type="Resource" path="res://data/examine/ruinas.tres" id="examine_ruinas"]
 [ext_resource type="Resource" path="res://data/examine/lanterna.tres" id="examine_lanterna"]
+[ext_resource type="Resource" path="res://data/dialogues/1a_despertar.tres" id="opening"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter"]
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data"]
 [ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo"]
@@ -31,6 +32,8 @@ size = Vector3(1, 4, 12)
 
 
 [node name="Room1A" instance=ExtResource("room_pac")]
+opening = ExtResource("opening")
+opening_id = &"1a_despertar"
 
 [node name="Ground" parent="."]
 surface_material_override/0 = ExtResource("ground_mirrored_mat")

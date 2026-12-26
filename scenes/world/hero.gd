@@ -37,10 +37,20 @@ func _physics_process(delta: float) -> void:
 	facing = Facing.from_movement(movement, facing)
 
 
-## Para o herói e o vira para um lugar, enquanto ele conversa ou examina algo.
-func stop_and_face(place: Vector3) -> void:
+func stop() -> void:
 	set_physics_process(false)
 	_walk_time = 0.0
+	_show_frame()
+
+
+## Parado por uma conversa ou por algo que está examinando.
+func is_busy() -> bool:
+	return not is_physics_processing()
+
+
+## Para o herói e o vira para um lugar, enquanto ele conversa ou examina algo.
+func stop_and_face(place: Vector3) -> void:
+	stop()
 	var direction: Vector3 = place - global_position
 	facing = Facing.from_movement(Vector2(direction.x, direction.z), facing)
 
