@@ -59,10 +59,11 @@ Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e 
 - Um inimigo que perdeu a vez não pode perder a seguinte, para ninguém ficar travado a luta toda.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.
 - Dano: `max(1, poder * ataque / (ataque + defesa) * elemento * modo * variação)`, com variação de 0,95 a 1,05.
-- Derrota: volta ao último acampamento com uma bronca do Deus. Não perde itens.
+- Derrota: volta ao último acampamento com uma bronca do Deus. Não perde itens: o que gastou na luta perdida volta para a bolsa.
 
 ## Progressão
-- Níveis 1 a 25, cerca de 5 por região. Nível controlado: inimigo muito abaixo dá pouco XP.
+- Níveis 1 a 25, cerca de 5 por região. Nível controlado: inimigo muito abaixo dá pouco XP. Os números ficam em `data/campaign_config.tres`.
+- Vida, magia e bolsa passam de uma luta para a outra. Vencer devolve um pouco; subir de nível recupera tudo.
 - Habilidade nova ao fim de cada região e uma escondida na rota exclusiva.
 - Equipamento: arma, roupa e uma *lembrança da Terra* (efeito único).
 
