@@ -1,5 +1,6 @@
 """Gustavo Grobau, o arqueiro ruim de mira. Mesmas medidas e vistas de herois.py.
-Uso: python3 tools/gustavo.py"""
+Uso: python3 tools/gustavo.py [pasta de saida, padrao assets/]"""
+import sys
 from herois import *
 R.update({'skG':hexs('5a2c22 924a32 c8774e e6a071 f8c797 ffe2bd'),'hrG':hexs('140c0a 26170f 3d2618 593a24 7a5436'),
  'vd':hexs('0f2418 1c3f26 2f6136 4c8a45 7db35c b9dc8a'),'cr':hexs('2a1410 4d2719 7a4326 a8663a d0935a f0c48c'),
@@ -155,8 +156,43 @@ def anda(v,i):
     if v=='s': p.update(hf=(26+st,64))
     if v=='d': p.update(hf=(22,64+st))
     return corpo(v,p)
+def corpo_terra(v,p):
+    """camisa xadrez verde aberta por cima da camiseta branca, calca jeans e tenis"""
+    c=S(*p.get('size',(80,96))); c.g=p.get('g',(0,0,1)); st=p.get('st',0); bob=p.get('bob',0); B=91; Y=lambda y:y+bob*(1 if y<78 else 0); T=lambda q:[(x,Y(y)) for x,y in q]
+    if v=='s': hf,hb,sf,sb=(29+st*3,66),(47-st*4,65),(36,54),(45,54)
+    else: hf,hb,sf,sb=(25.4,66-st*1.5),(54.6,66+st*1.5),(31.5,54),(48.5,54)
+    hf,hb,sf,sb=T([hf,hb,sf,sb])
+    def braco(a,b,tras=False):
+        bi=-.9 if tras else .1; el=((a[0]+b[0])/2+(3 if v=='s' or b[0]>40 else -3),(a[1]+b[1])/2+1.5); c.limb(el,b,2.6,2.2,sk,bi); w=lerp(el,b,.45); c.limb(a,el,3.9,3.6,'vd',bi); c.limb(el,w,3.5,3.4,'vd',bi+.3)
+        c.l([(w[0]-3,w[1]),(w[0]+3,w[1]+.4)],1.6,'vd',4 if not tras else 3); m=lerp(a,el,.55); c.l([(m[0]-3.2,m[1]),(m[0]+3.2,m[1])],.8,'vd',1); hand(c,b,sk,-.2 if tras else .6)
+    if v=='s': braco(sb,hb,True)
+    for i,s in enumerate((1,-1)):
+        b=(-.8 if i==0 else 0) if v=='s' else (0 if s<0 else -.4)
+        if v=='s': x=42 if i==0 else 38; f=x+(st*5 if i==0 else -st*5); y=B-(max(0,-st) if i==0 else max(0,st))*2; m=((x+f)/2-1,77); pe=[(f-3,y-5),(f+3.2,y-5),(f+3.2,y),(f-6.4,y),(f-6.2,y-2.4)]
+        else: x=40+s*4.6; f=x+s*.3; y=B-(2.4 if st*s>0 else 0); m=(x,77); pe=[(x-3.3,y-5),(x+3.3,y-5),(x+3.5,y-2),(x+s+3.5,y),(x+s-3.5,y),(x-3.5,y-2)]
+        c.limb((x-.4,66),m,4,3.4,'dn',b); c.limb(m,(f,y-5),3.3,3.1,'dn',b); c.f(pe,'lin',.2+b,3,False); c.l([(pe[-1][0],y-.4),(pe[2][0],y-.4)],1.2,'st',2)
+    if v=='s':
+        c.f(T([(33,51),(46.6,51),(47,60),(46.6,71),(34,71),(32.6,60)]),'lin',.2,7); q=c.f(T([(38,51),(47,51),(48,60),(48,73.6),(38.4,74.4),(37.2,62)]),'vd',.3,7); x=(38.6,47.6)
+        for y in(57,63,69): c.l(T([(x[0],y),(x[1],y)]),1,'vd',1,q)
+        for a in(41,45): c.l(T([(a,52),(a,74)]),.8,'vd',4,q)
+        c.f(T([(35,49.6),(46.6,49),(47,53.4),(39,55.4)]),'vd',.9,2); c.flat(c.poly(T([(33.4,50),(37.6,50),(34.8,54.6)])),sk,3); c.l(T([(33.2,52),(35.2,56),(38,52)]),.9,'st',5); braco(sf,hf)
+    else:
+        if v=='d': c.f(T([(32,51),(48,51),(48,71),(32,71)]),'lin',.3,8)
+        for s in((-1,1) if v=='d' else (0,)):
+            P=[(40+s*x,y) for x,y in((3.4,51),(8.6,51),(9,60),(9,74),(3.4,74.6),(3.8,62))] if s else [(31,51),(49,51),(49.4,60),(49,74.4),(31,74.4),(30.6,60)]
+            q=c.f(T(P),'vd',(.5 if s<0 else 0) if s else .2,6); a,b=min(x for x,_ in P),max(x for x,_ in P)
+            for y in(56,62,68): c.l(T([(a,y),(b,y)]),1,'vd',1,q)
+            for x in((40+s*6.2,) if s else (35,40,45)): c.l(T([(x,52),(x,74)]),.8,'vd',4,q)
+        if v=='d':
+            c.flat(c.poly(T([(36.8,50),(43.2,50),(40,56)])),sk,3); c.l(T([(36.2,50),(37.4,54),(40,56.4),(42.6,54),(43.8,50)]),1,'st',5)
+            for s in(-1,1): c.f(T([(40+s*x,y) for x,y in((3,49),(8.6,49.6),(8,55),(4.6,56.6))]),'vd',.9,2,False)
+        else: c.f(T([(32,49),(48,49),(47.4,53.6),(40,55),(32.6,53.6)]),'vd',.9,3)
+        for a,b in((sf,hf),(sb,hb)): braco(a,b)
+    cabeca(c,v,(0,bob)); c.T=(0,0,1); return c.out()
+def terra(v,i): return corpo_terra(v,dict(st=[0,1,0,-1][i],bob=-1 if i==2 else 0))
+def retrato_terra(k=2.35): return corpo_terra('d',dict(size=(96,96),g=(48-40*k,48-37.5*k,k)))
 def retrato(k=2.35): return corpo('d',dict(size=(96,96),g=(48-40*k,48-37.5*k,k),hf=(12,78),hb=(60,80)))
 if __name__=='__main__':
-    A=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
-    sheet(anda).save(f'{A}/herois/gustavo.png'); retrato().save(f'{A}/retratos/gustavo.png')
+    A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
+    sheet(anda).save(f'{A}/herois/gustavo.png'); retrato().save(f'{A}/retratos/gustavo.png'); sheet(terra).save(f'{A}/herois/gustavo_terra.png'); retrato_terra().save(f'{A}/retratos/gustavo_terra.png')
     b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/gustavo_batalha.png')
