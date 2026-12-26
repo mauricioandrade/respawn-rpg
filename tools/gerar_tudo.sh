@@ -4,5 +4,6 @@ set -euo pipefail
 cd "$(dirname "$0")"
 python3 herois.py
 python3 inimigos.py
+python3 efeitos.py
 python3 scenes.py
 python3 texturas_3d.py

@@ -395,10 +395,13 @@ def burst(x,y,s):
         c.fill(c.poly([(x-7*s,y),(x-4*s,y-3*s),(x-4*s,y-7*s),(x,y-4*s),(x+5*s,y-7*s),(x+4*s,y-1*s),(x+8*s,y+2*s),(x+3*s,y+3*s),(x+1*s,y+7*s),(x-2*s,y+3*s),(x-6*s,y+5*s)]),'fire',5,bias=-.4,dith=0,edge=False); c.flat(c.ell(x,y,2.4*s),'fire',5)
     return f
 def battle(who,i):
-    """128x96. 0-1 guarda, 2-4 ataque, 5 dano"""
-    P={'binga':[dict(hf=(26,64),wa=-.1),dict(hf=(26,64),wa=-.1,bob=1),dict(hf=(24,50),wa=.12,lean=2,stf=1,hb=(50,60)),dict(hf=(22,58),wa=-.75,lean=-4,stf=1,ext=1,st=.8,fx=burst(10,30,1.1)),dict(hf=(24,62),wa=-.4,lean=-2,stf=1,st=.5),dict(hf=(34,62),wa=.5,lean=6,st=-.5,stf=1)],
-       'dodo':[dict(hf=(29,64),wa=-.55,hb=(46,63),st=.5),dict(hf=(29,64),wa=-.55,hb=(46,63),st=.5,bob=1),dict(hf=(46,46),wa=.9,lean=4,stf=1,st=.3),dict(hf=(24,60),wa=-1.45,lean=-6,stf=1,ext=1,st=1,sw=2),dict(hf=(27,67),wa=-2.1,lean=-4,stf=1,st=.8),dict(hf=(36,64),wa=-.2,lean=6,st=-.5)],
-       'daniel':[dict(hf=(28,61),hb=(48,63),gy=0),dict(hf=(28,61),hb=(48,63),gy=2,bob=1),dict(hf=(35,40),lean=3,gh=(58,20),gs=1.1,bk=0),dict(hf=(20,56),lean=-4,ext=1,st=.8,gh=(12,38),gs=1.35,bk=0),dict(hf=(24,58),lean=-2,st=.5,gh=(30,20),bk=0),dict(hf=(34,62),lean=6,st=-.5,gh=(66,24),bk=0)]}[who][i]
+    """128x96. 0-1 guarda, 2-4 ataque, 5 dano, 6-7 canalizando, 8 soltando a magia"""
+    P={'binga':[dict(hf=(26,64),wa=-.1),dict(hf=(26,64),wa=-.1,bob=1),dict(hf=(24,50),wa=.12,lean=2,stf=1,hb=(50,60)),dict(hf=(22,58),wa=-.75,lean=-4,stf=1,ext=1,st=.8,fx=burst(10,30,1.1)),dict(hf=(24,62),wa=-.4,lean=-2,stf=1,st=.5),dict(hf=(34,62),wa=.5,lean=6,st=-.5,stf=1),
+         dict(hf=(25,49),wa=.02,lean=1,stf=1,hb=(53,52),fx=burst(25,22,.8)),dict(hf=(25,47),wa=.02,lean=1,stf=1,hb=(54,49),sw=1,fx=burst(25,20,1.15)),dict(hf=(19,55),wa=-1.0,lean=-5,stf=1,ext=1,st=1,sw=2,hb=(54,52),fx=burst(0,41,1.2))],
+       'dodo':[dict(hf=(29,64),wa=-.55,hb=(46,63),st=.5),dict(hf=(29,64),wa=-.55,hb=(46,63),st=.5,bob=1),dict(hf=(46,46),wa=.9,lean=4,stf=1,st=.3),dict(hf=(24,60),wa=-1.45,lean=-6,stf=1,ext=1,st=1,sw=2),dict(hf=(27,67),wa=-2.1,lean=-4,stf=1,st=.8),dict(hf=(36,64),wa=-.2,lean=6,st=-.5),
+         dict(hf=(23,50),wa=-.04,lean=1,stf=1,hb=(47,62),st=.4),dict(hf=(23,48),wa=-.04,lean=1,stf=1,hb=(47,62),st=.4,sw=1.2),dict(hf=(22,52),wa=-1.15,lean=-5,stf=1,ext=1,st=1,sw=2,hb=(50,60))],
+       'daniel':[dict(hf=(28,61),hb=(48,63),gy=0),dict(hf=(28,61),hb=(48,63),gy=2,bob=1),dict(hf=(35,40),lean=3,gh=(58,20),gs=1.1,bk=0),dict(hf=(20,56),lean=-4,ext=1,st=.8,gh=(12,38),gs=1.35,bk=0),dict(hf=(24,58),lean=-2,st=.5,gh=(30,20),bk=0),dict(hf=(34,62),lean=6,st=-.5,gh=(66,24),bk=0),
+         dict(hf=(27,43),hb=(53,45),lean=1,gh=(62,16),gs=1.05,bk=0),dict(hf=(26,40),hb=(54,42),lean=1,gh=(62,12),gs=1.2,bk=0,sw=1),dict(hf=(17,52),hb=(27,47),lean=-5,ext=1,st=.9,sw=2,gh=(8,22),gs=1.15,bk=0)]}[who][i]
     return hero(who,'s',dict(P,size=(128,96),g=(24,0,1)))
 
 # ---------------- roupas da Terra ----------------
@@ -455,5 +458,5 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     for w in SKN:
         sheet(lambda v,i:walk(w,v,i)).save(f'{A}/herois/{w}.png'); sheet(lambda v,i:terra(w,v,i)).save(f'{A}/herois/{w}_terra.png')
-        b=Image.new('RGBA',(768,96)); [b.paste(battle(w,i),(i*128,0)) for i in range(6)]; b.save(f'{A}/herois/{w}_batalha.png')
+        b=Image.new('RGBA',(1152,96)); [b.paste(battle(w,i),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/{w}_batalha.png')
         portrait(w).save(f'{A}/retratos/{w}.png')
