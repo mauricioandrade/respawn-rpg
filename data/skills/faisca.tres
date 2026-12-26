@@ -1,14 +1,18 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/faisca.tres" id="fx_faisca"]
+[ext_resource type="Resource" path="res://data/effects/vapor.tres" id="fx_vapor"]
 
 [resource]
 script = ExtResource("1")
 id = &"faisca"
 display_name = "Faísca"
-effect_color = Color(1, 0.6, 0.2, 1)
 description = "Dobro de dano em alvo Encharcado."
+scope = 1
 magic_cost = 8
 power = 32.0
 consumed_status = &"encharcado"
 consumed_multiplier = 2.0
+effect = ExtResource("fx_faisca")
+consumed_effect = ExtResource("fx_vapor")

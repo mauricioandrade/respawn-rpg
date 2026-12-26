@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/javali_de_musgo.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/presada.tres" id="fx_presada"]
+[ext_resource type="Resource" path="res://data/effects/investida.tres" id="fx_investida"]
 
 [sub_resource type="Resource" id="presada"]
 script = ExtResource("2")
@@ -10,6 +12,7 @@ id = &"presada"
 display_name = "Presada"
 power = 36.0
 is_heavy = false
+effect = ExtResource("fx_presada")
 
 [sub_resource type="Resource" id="investida"]
 script = ExtResource("2")
@@ -17,6 +20,7 @@ id = &"investida"
 display_name = "Investida"
 power = 72.0
 is_heavy = true
+effect = ExtResource("fx_investida")
 
 [resource]
 script = ExtResource("1")

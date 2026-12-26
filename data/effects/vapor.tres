@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/vapor.png" id="vapor"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirro.png" id="espirro"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("vapor")
+frames = 11
+fps = 14.0
+anchor = 0.6
+offset = Vector3(0, 0.4, 0.8)
+glow = 1.25
+sparks = 40
+spark_color = Color(1, 0.953, 0.651, 1)
+spark_speed = 9.0
+light_color = Color(1, 0.953, 0.784, 1)
+light_energy = 5.3
+shake = 0.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.12
+sheet = ExtResource("espirro")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.4)
+sparks = 20
+spark_color = Color(0.725, 0.91, 1, 1)
+spark_speed = 7.0
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.05
+dim = 0.6
+zoom = 0.8
+hit_stop = 0.16
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

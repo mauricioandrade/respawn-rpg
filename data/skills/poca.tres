@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/poca.tres" id="fx_poca"]
+
+[resource]
+script = ExtResource("1")
+id = &"poca"
+display_name = "Poça"
+description = "Encharca todos os inimigos."
+scope = 2
+magic_cost = 10
+power = 8.0
+applied_status = &"encharcado"
+effect = ExtResource("fx_poca")

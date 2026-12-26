@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/gosma_de_musgo.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/respingo.tres" id="fx_respingo"]
+[ext_resource type="Resource" path="res://data/effects/achatar.tres" id="fx_achatar"]
 
 [sub_resource type="Resource" id="respingo"]
 script = ExtResource("2")
@@ -10,6 +12,7 @@ id = &"respingo"
 display_name = "Respingo"
 power = 12.0
 is_heavy = false
+effect = ExtResource("fx_respingo")
 
 [sub_resource type="Resource" id="achatar"]
 script = ExtResource("2")
@@ -17,6 +20,7 @@ id = &"achatar"
 display_name = "Achatar"
 power = 23.0
 is_heavy = true
+effect = ExtResource("fx_achatar")
 
 [resource]
 script = ExtResource("1")

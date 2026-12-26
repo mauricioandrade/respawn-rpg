@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/pingos.png" id="pingos"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("pingos")
+frames = 8
+fps = 11.0
+duration = 1.0
+loop_from = 0
+stands = true
+offset = Vector3(0, 0, 0.35)
+glow = 1.15
+
+[resource]
+script = ExtResource("status")
+id = &"encharcado"
+display_name = "Encharcado"
+color = Color(0.725, 0.91, 1, 1)
+tint = Color(0.6, 0.8, 1.25, 1)
+loop = SubResource("step_1")

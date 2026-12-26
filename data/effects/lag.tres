@@ -1,0 +1,91 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_daniel.png" id="circulo_daniel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/orbe_alma.png" id="orbe_alma"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/falha.png" id="falha"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/carregando.png" id="carregando"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_daniel")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.208, 0.878, 0.878, 1)
+light_energy = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.5
+sheet = ExtResource("orbe_alma")
+frames = 4
+fps = 18.0
+duration = 0.32
+loop_from = 0
+offset = Vector3(2, 1.7, 0.3)
+arc = 0.5
+copies = 8
+interval = 0.03
+spread = Vector3(0.1, 0.4, 0.1)
+glow = 1.7
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.82
+sheet = ExtResource("falha")
+frames = 6
+fps = 12.0
+anchor = 0.55
+is_mirrored = false
+offset = Vector3(0, 0, 0.7)
+glow = 1.4
+shake = 0.22
+light_color = Color(0.851, 0.184, 0.541, 1)
+light_energy = 3.0
+sparks = 14
+spark_color = Color(0.208, 0.878, 0.878, 1)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 1.1
+sheet = ExtResource("falha")
+frames = 6
+fps = 14.0
+anchor = 0.5
+is_mirrored = false
+offset = Vector3(0.3, 0.2, 0.7)
+glow = 1.4
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.95
+sheet = ExtResource("carregando")
+frames = 8
+fps = 12.0
+duration = 1.1
+loop_from = 0
+is_mirrored = false
+anchor = 1.0
+offset = Vector3(0, 1.9, 0.6)
+grow_in = 0.12
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.88
+dim = 0.45
+zoom = 0.2
+hit_stop = 0.1
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

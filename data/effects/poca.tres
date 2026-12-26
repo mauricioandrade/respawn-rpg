@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_binga.png" id="circulo_binga"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/gotao.png" id="gotao"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/poca.png" id="poca"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirro.png" id="espirro"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_binga")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.227, 0.549, 0.925, 1)
+light_energy = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.36
+sheet = ExtResource("gotao")
+frames = 2
+fps = 10.0
+duration = 0.4
+loop_from = 0
+stands = true
+offset = Vector3(0, 8, 0.4)
+drift = Vector3(0, -8, 0)
+falls = true
+grow_in = 0.15
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.82
+sheet = ExtResource("poca")
+frames = 10
+fps = 10.0
+is_flat = true
+offset = Vector3(0, 0, 0.4)
+glow = 1.15
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.82
+sheet = ExtResource("espirro")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.6)
+glow = 1.2
+sparks = 24
+spark_color = Color(0.447, 0.718, 1, 1)
+spark_speed = 7.0
+light_color = Color(0.227, 0.549, 0.925, 1)
+light_energy = 3.0
+shake = 0.25
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.98
+sheet = ExtResource("espirro")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(-0.7, 0, 0.8)
+glow = 1.2
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.84
+dim = 0.45
+zoom = 0.2
+hit_stop = 0.06
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

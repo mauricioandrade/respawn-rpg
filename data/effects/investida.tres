@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/presas.png" id="presas"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.05
+sheet = ExtResource("poeira")
+frames = 8
+fps = 18.0
+stands = true
+offset = Vector3(-1.2, 0, 0.3)
+copies = 4
+interval = 0.16
+shake = 0.05
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.9
+sheet = ExtResource("presas")
+frames = 6
+fps = 18.0
+anchor = 0.5
+offset = Vector3(-0.3, 0, 0.7)
+glow = 1.4
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.92
+sheet = ExtResource("estrela")
+frames = 5
+fps = 11.0
+anchor = 0.5
+offset = Vector3(-0.2, 0, 0.8)
+glow = 1.4
+sparks = 40
+spark_color = Color(0.918, 0.824, 0.643, 1)
+spark_speed = 9.0
+shake = 0.65
+light_color = Color(1, 0.553, 0.353, 1)
+light_energy = 4.6
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.92
+sheet = ExtResource("poeira")
+frames = 8
+fps = 12.0
+stands = true
+offset = Vector3(0, 0, 1)
+copies = 3
+interval = 0.07
+spread = Vector3(0.9, 0.15, 0.1)
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.92
+reach = 1.0
+dim = 0.45
+hit_stop = 0.18
+is_big = true
+zoom = 0.7
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

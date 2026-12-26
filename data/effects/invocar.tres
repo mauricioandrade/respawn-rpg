@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_daniel.png" id="circulo_daniel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/coluna.png" id="coluna"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_daniel")
+frames = 8
+fps = 14.0
+duration = 1.2
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.31, 0.878, 0.753, 1)
+light_energy = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.2
+sheet = ExtResource("circulo_daniel")
+frames = 8
+fps = 16.0
+duration = 1.0
+loop_from = 6
+is_flat = true
+offset = Vector3(2.05, 0, 0)
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.55
+sheet = ExtResource("coluna")
+frames = 9
+fps = 14.0
+stands = true
+offset = Vector3(2.05, 0, 0.1)
+glow = 1.1
+sparks = 22
+spark_color = Color(0.647, 1, 0.886, 1)
+spark_speed = 6.0
+light_color = Color(0.31, 0.878, 0.753, 1)
+light_energy = 3.8
+shake = 0.12
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.55
+hit_time = 0.72
+dim = 0.5
+zoom = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/invocar.tres" id="fx_invocar"]
+[ext_resource type="Resource" path="res://data/effects/espirito.tres" id="fx_espirito"]
 
 [sub_resource type="AtlasTexture" id="ghost"]
 atlas = ExtResource("3")
@@ -17,12 +19,13 @@ turns = 3
 limit = 2
 absorption = 0.12
 full_gauge_bonus = 0.6666667
+effect = ExtResource("fx_espirito")
 
 [resource]
 script = ExtResource("1")
 id = &"invocar"
 display_name = "Invocar"
-effect_color = Color(0.4, 0.95, 0.8, 1)
 description = "Chama um espírito por 3 turnos."
 magic_cost = 8
 summon = SubResource("spirit")
+effect = ExtResource("fx_invocar")

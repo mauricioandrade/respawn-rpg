@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/skills/jato.tres" id="jato"]
 [ext_resource type="Resource" path="res://data/skills/faisca.tres" id="faisca"]
 [ext_resource type="Resource" path="res://data/skills/reabastecer.tres" id="reabastecer"]
+[ext_resource type="Resource" path="res://data/skills/poca.tres" id="poca"]
 
 [resource]
 script = ExtResource("1")
@@ -15,3 +16,4 @@ attack = 36.0
 defense = 14.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), ExtResource("reabastecer")])
+later_skills = Array[ExtResource("2")]([ExtResource("poca")])

@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_binga.png" id="circulo_binga"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/orbe.png" id="orbe"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/gota.png" id="gota"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirro.png" id="espirro"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_binga")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.227, 0.549, 0.925, 1)
+light_energy = 1.1
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.1
+sheet = ExtResource("orbe")
+frames = 4
+fps = 14.0
+duration = 0.4
+loop_from = 0
+offset = Vector3(0.6, 2.95, 0.3)
+grow_in = 0.35
+glow = 1.6
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 2
+start = 0.45
+sheet = ExtResource("gota")
+frames = 4
+fps = 18.0
+duration = 0.3
+loop_from = 0
+offset = Vector3(1.7, 2.1, 0.3)
+arc = 0.8
+copies = 26
+interval = 0.02
+spread = Vector3(0.15, 0.16, 0.1)
+glow = 1.15
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.74
+sheet = ExtResource("espirro")
+frames = 8
+fps = 16.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+glow = 1.2
+sparks = 18
+spark_color = Color(0.447, 0.718, 1, 1)
+light_color = Color(0.227, 0.549, 0.925, 1)
+light_energy = 1.9
+shake = 0.1
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.95
+sheet = ExtResource("espirro")
+frames = 8
+fps = 16.0
+stands = true
+offset = Vector3(0.5, 0, 0.7)
+glow = 1.2
+sparks = 12
+spark_color = Color(0.725, 0.91, 1, 1)
+shake = 0.06
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.45
+hit_time = 0.8
+dim = 0.25
+hit_stop = 0.04
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

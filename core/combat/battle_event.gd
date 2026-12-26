@@ -13,6 +13,8 @@ enum Type {
 	GAUGE_CHANGED, ## amount: valor novo
 	STATUS_ADDED, ## key: estado
 	STATUS_REMOVED, ## key: estado
+	INTENT_BLOCKED, ## key: golpe que não vai sair neste turno
+	TURN_SKIPPED, ## source: inimigo que perdeu a vez
 	DEFENDED,
 	SUMMONED, ## amount: quantos em campo
 	SUMMON_ATTACK, ## amount: qual deles, a partir de 0
@@ -23,6 +25,8 @@ enum Type {
 
 ## Índice que representa o herói em source e target. De 0 em diante, são os inimigos.
 const HERO: int = -1
+## Em target, quando a ação atinge todos os inimigos de pé.
+const ALL_ENEMIES: int = -2
 
 var type: Type
 var source: int

@@ -2,18 +2,31 @@ class_name SkillData
 extends Resource
 ## Habilidade ou ataque. Um .tres por habilidade em data/skills/.
 
+enum Scope { HERO, ENEMY, ALL_ENEMIES }
+## O que a habilidade faz com o golpe anunciado pelo inimigo.
+enum IntentEffect {
+	NONE,
+	CANCEL, ## perde a vez e o golpe
+	DELAY, ## perde a vez, mas o golpe fica para o turno seguinte
+}
+
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
-## Cor do efeito na tela de batalha.
-@export var effect_color: Color = Color.WHITE
+## Quem recebe a habilidade.
+@export var scope: Scope = Scope.HERO
+
+@export_group("Animação")
+@export var effect: EffectData
+## Toca junto quando o golpe consome um estado do alvo.
+@export var consumed_effect: EffectData
 
 @export_group("Custo")
 @export var magic_cost: int
 @export var gauge_cost: int
 
 @export_group("Dano")
-## Com poder 0, a habilidade não precisa de alvo.
+## Com poder 0, a habilidade não causa dano.
 @export var power: float
 ## Poder somado conforme a vida que falta ao alvo.
 @export var missing_life_power: float
@@ -23,6 +36,7 @@ extends Resource
 ## Estado que o golpe consome para multiplicar o dano.
 @export var consumed_status: StringName
 @export var consumed_multiplier: float = 1.0
+@export var intent_effect: IntentEffect = IntentEffect.NONE
 
 @export_group("Efeito no herói")
 @export var gauge_gain: int
@@ -32,4 +46,4 @@ extends Resource
 
 
 func needs_target() -> bool:
-	return power > 0.0
+	return scope == Scope.ENEMY

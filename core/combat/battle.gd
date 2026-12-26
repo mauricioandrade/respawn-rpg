@@ -73,7 +73,7 @@ func is_valid(action: BattleAction) -> bool:
 		return false
 	match action.kind:
 		BattleAction.Kind.SKILL:
-			return _can_use(action.skill) and (not action.skill.needs_target() or _is_target(action.target))
+			return _can_use(action.skill) and _is_target_valid(action.skill, action.target)
 		BattleAction.Kind.ITEM:
 			return items.get(action.item, 0) > 0
 		BattleAction.Kind.FLEE:
@@ -113,6 +113,14 @@ func _is_target(index: int) -> bool:
 	return index >= 0 and index < enemies.size() and enemies[index].is_alive()
 
 
+func _is_target_valid(skill: SkillData, index: int) -> bool:
+	if not skill.needs_target():
+		return true
+	if not _is_target(index):
+		return false
+	return skill.intent_effect == SkillData.IntentEffect.NONE or enemies[index].can_be_blocked()
+
+
 func _begin_turn() -> void:
 	turn += 1
 	hero.is_defending = false
@@ -138,15 +146,39 @@ func _finish_turn() -> void:
 
 
 func _use_skill(skill: SkillData, target: int) -> void:
-	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, target if skill.needs_target() else BattleEvent.HERO, 0.0, skill.id)
+	var targets: Array[int] = _targets_of(skill, target)
+	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), 0.0, skill.id)
 	_change_magic(skill.magic_restored - skill.magic_cost)
 	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
 	if skill.summon != null:
 		hero.summon = skill.summon
 		hero.summon_turns.append(skill.summon.turns)
 		_emit(BattleEvent.Type.SUMMONED, BattleEvent.HERO, BattleEvent.HERO, hero.summon_turns.size())
-	if skill.needs_target():
-		_strike(skill, target)
+	for index: int in targets:
+		_strike(skill, index)
+		if outcome != Outcome.ONGOING:
+			return
+
+
+func _targets_of(skill: SkillData, target: int) -> Array[int]:
+	var targets: Array[int] = []
+	match skill.scope:
+		SkillData.Scope.ENEMY:
+			targets.append(target)
+		SkillData.Scope.ALL_ENEMIES:
+			for i: int in enemies.size():
+				if enemies[i].is_alive():
+					targets.append(i)
+	return targets
+
+
+func _target_mark(skill: SkillData, target: int) -> int:
+	match skill.scope:
+		SkillData.Scope.ENEMY:
+			return target
+		SkillData.Scope.ALL_ENEMIES:
+			return BattleEvent.ALL_ENEMIES
+	return BattleEvent.HERO
 
 
 func _strike(skill: SkillData, target: int) -> void:
@@ -157,8 +189,14 @@ func _strike(skill: SkillData, target: int) -> void:
 		element = skill.consumed_multiplier
 		enemy.statuses.erase(skill.consumed_status)
 		_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
-	_damage_enemy(target, power, element)
-	if enemy.is_alive() and skill.applied_status != &"" and skill.applied_status not in enemy.statuses:
+	if power > 0.0:
+		_damage_enemy(target, power, element)
+	if not enemy.is_alive():
+		return
+	if skill.intent_effect != SkillData.IntentEffect.NONE and enemy.can_be_blocked():
+		enemy.blocked = skill.intent_effect
+		_emit(BattleEvent.Type.INTENT_BLOCKED, BattleEvent.HERO, target, 0.0, enemy.intent().id)
+	if skill.applied_status != &"" and skill.applied_status not in enemy.statuses:
 		enemy.statuses.append(skill.applied_status)
 		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, skill.applied_status)
 
@@ -222,6 +260,10 @@ func _enemies_attack() -> void:
 
 func _enemy_attacks(index: int) -> void:
 	var enemy: BattleEnemy = enemies[index]
+	if enemy.blocked != SkillData.IntentEffect.NONE:
+		enemy.skip_turn()
+		_emit(BattleEvent.Type.TURN_SKIPPED, index, index)
+		return
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
 	var protection: float = hero.summon_protection()

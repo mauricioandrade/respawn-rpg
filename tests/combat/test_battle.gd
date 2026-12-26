@@ -12,6 +12,13 @@ func _hero(id: String) -> HeroBattleData:
 	return (load("res://data/heroes/%s.tres" % id) as HeroData).battle
 
 
+## O herói já com as habilidades que só aprende mais adiante.
+func _trained(battle: Battle) -> Battle:
+	battle.hero.data = battle.hero.data.duplicate()
+	battle.hero.data.skills = battle.hero.data.skills + battle.hero.data.later_skills
+	return battle
+
+
 func _skill(id: String) -> SkillData:
 	return load("res://data/skills/%s.tres" % id)
 
@@ -244,6 +251,67 @@ func test_no_single_hit_takes_more_than_sixty_percent() -> void:
 		for move: EnemyMoveData in _boar.moves:
 			var worst: float = move.power * _boar.attack / (_boar.attack + battle.hero.data.defense) * 1.05
 			assert_lte(worst, battle.hero.max_life * 0.6, "%s / %s" % [id, move.display_name])
+
+
+func test_later_skills_stay_out_of_region_one() -> void:
+	for id: String in ["dodo", "binga", "daniel"]:
+		var battle := _battle(id, [_boar])
+		battle.hero.gauge = 5
+		assert_eq(battle.hero.data.later_skills.size(), 1, id)
+		for skill: SkillData in battle.hero.data.later_skills:
+			assert_false(battle.is_valid(BattleAction.use_skill(skill)), "%s / %s" % [id, skill.display_name])
+
+
+func test_silence_cancels_the_announced_move() -> void:
+	var battle := _trained(_battle("dodo", [_boar]))
+	var silence := BattleAction.use_skill(_skill("silencio_na_sala"))
+	assert_false(battle.is_valid(silence), "custa 3 de Autoridade")
+	battle.enemies[0].advance_intent()
+	battle.enemies[0].advance_intent()
+	assert_true(battle.enemies[0].intent().is_heavy)
+	battle.hero.gauge = 3
+	assert_true(Type.INTENT_BLOCKED in _types(battle.act(silence)))
+	assert_false(battle.is_valid(silence), "já está sem ação")
+	var events := battle.act(BattleAction.defend())
+	assert_true(Type.TURN_SKIPPED in _types(events))
+	assert_eq(_damages(events, 0), [])
+	assert_false(battle.enemies[0].intent().is_heavy, "o golpe forte se perdeu")
+
+
+func test_lag_only_postpones_the_move() -> void:
+	var battle := _trained(_battle("daniel", [_boar]))
+	battle.enemies[0].advance_intent()
+	battle.enemies[0].advance_intent()
+	_use(battle, "lag")
+	assert_eq(_damages(battle.act(BattleAction.defend()), 0), [])
+	assert_true(battle.enemies[0].intent().is_heavy, "ele ainda vai usar o mesmo golpe")
+
+
+func test_nobody_loses_two_turns_in_a_row() -> void:
+	var battle := _trained(_battle("daniel", [_enemy(9999.0, 0.001)]))
+	var lag := BattleAction.use_skill(_skill("lag"))
+	battle.act(lag)
+	battle.act(BattleAction.defend())
+	assert_false(battle.is_valid(lag))
+	battle.act(BattleAction.defend())
+	assert_eq(_damages(battle.act(BattleAction.defend()), 0).size(), 1)
+	assert_true(battle.is_valid(lag), "depois de agir, pode levar de novo")
+
+
+func test_puddle_soaks_everyone_still_standing() -> void:
+	var battle := _trained(_battle("binga", [_enemy(500.0), _enemy(1.0), _enemy(500.0)]))
+	_use(battle, "atacar", 1)
+	var events := _use(battle, "poca")
+	assert_eq(events[0].target, BattleEvent.ALL_ENEMIES)
+	assert_eq(_damages(events, BattleEvent.HERO).size(), 2, "o morto não conta")
+	assert_true(SOAKED in battle.enemies[0].statuses and SOAKED in battle.enemies[2].statuses)
+	assert_eq(battle.hero.magic, 50)
+
+
+func test_puddle_can_win_the_battle() -> void:
+	var battle := _trained(_battle("binga", [_enemy(1.0), _enemy(1.0)]))
+	assert_eq(_types(_use(battle, "poca")).slice(-2), [Type.DEATH, Type.FINISHED])
+	assert_eq(battle.outcome, Battle.Outcome.VICTORY)
 
 
 func test_same_seed_gives_the_same_battle() -> void:

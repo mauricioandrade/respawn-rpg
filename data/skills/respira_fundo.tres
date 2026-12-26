@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/respira_fundo.tres" id="fx_respira_fundo"]
 
 [resource]
 script = ExtResource("1")
 id = &"respira_fundo"
 display_name = "Respira Fundo"
-effect_color = Color(0.6, 1, 0.85, 1)
 description = "Zera o Tilt e recupera magia."
 empties_gauge = true
 magic_restored = 20
+effect = ExtResource("fx_respira_fundo")

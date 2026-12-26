@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bomba.png" id="bomba"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/orbe.png" id="orbe"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho_agua.png" id="brilho_agua"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("bomba")
+frames = 8
+fps = 8.0
+duration = 1.25
+stands = true
+is_mirrored = false
+offset = Vector3(-2.1, 0, -0.2)
+grow_in = 0.14
+shake = 0.05
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.25
+sheet = ExtResource("orbe")
+frames = 4
+fps = 16.0
+duration = 0.4
+loop_from = 0
+offset = Vector3(-1.8, 1.9, 0.4)
+drift = Vector3(2.4, 1, 0)
+arc = 1.1
+copies = 11
+interval = 0.065
+spread = Vector3(0.1, 0.15, 0.1)
+glow = 1.7
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.95
+sheet = ExtResource("brilho_agua")
+frames = 10
+fps = 16.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+glow = 1.6
+sparks = 16
+spark_color = Color(0.447, 0.718, 1, 1)
+light_color = Color(0.227, 0.549, 0.925, 1)
+light_energy = 2.7
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.95
+hit_time = 1.0
+dim = 0.25
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

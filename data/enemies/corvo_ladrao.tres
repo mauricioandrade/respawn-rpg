@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/corvo_ladrao.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/bicada.tres" id="fx_bicada"]
+[ext_resource type="Resource" path="res://data/effects/rasante.tres" id="fx_rasante"]
 
 [sub_resource type="Resource" id="bicada"]
 script = ExtResource("2")
@@ -10,6 +12,7 @@ id = &"bicada"
 display_name = "Bicada"
 power = 11.0
 is_heavy = false
+effect = ExtResource("fx_bicada")
 
 [sub_resource type="Resource" id="rasante"]
 script = ExtResource("2")
@@ -17,6 +20,7 @@ id = &"rasante"
 display_name = "Rasante"
 power = 20.0
 is_heavy = true
+effect = ExtResource("fx_rasante")
 
 [resource]
 script = ExtResource("1")

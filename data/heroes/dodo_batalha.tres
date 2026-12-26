@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/skills/espadada.tres" id="espadada"]
 [ext_resource type="Resource" path="res://data/skills/reprovado.tres" id="reprovado"]
 [ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/skills/silencio_na_sala.tres" id="silencio_na_sala"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -20,4 +21,5 @@ attack = 24.0
 defense = 24.0
 basic_attack = ExtResource("espadada")
 skills = Array[ExtResource("2")]([ExtResource("reprovado")])
+later_skills = Array[ExtResource("2")]([ExtResource("silencio_na_sala")])
 gauge = SubResource("gauge")

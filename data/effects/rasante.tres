@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/vento.png" id="vento"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/garras.png" id="garras"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.34
+sheet = ExtResource("vento")
+frames = 7
+fps = 20.0
+anchor = 0.5
+offset = Vector3(-0.4, 0, 0.6)
+glow = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.5
+sheet = ExtResource("garras")
+frames = 6
+fps = 22.0
+anchor = 0.55
+offset = Vector3(0, 0, 0.7)
+glow = 1.4
+sparks = 18
+spark_color = Color(0.725, 0.847, 1, 1)
+spark_speed = 7.0
+shake = 0.26
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.5
+reach = 1.0
+leap = 2.2
+hit_stop = 0.1
+is_big = true
+zoom = 0.3
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

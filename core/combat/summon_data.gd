@@ -11,3 +11,5 @@ extends Resource
 @export var absorption: float
 ## Força extra com a barra do herói cheia (0.5 = 50% a mais).
 @export var full_gauge_bonus: float
+## Animação do golpe dela.
+@export var effect: EffectData

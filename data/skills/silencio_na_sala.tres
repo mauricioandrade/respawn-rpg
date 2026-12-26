@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/silencio_na_sala.tres" id="fx_silencio_na_sala"]
+
+[resource]
+script = ExtResource("1")
+id = &"silencio_na_sala"
+display_name = "Silêncio na Sala"
+description = "Cancela o golpe anunciado."
+scope = 1
+gauge_cost = 3
+intent_effect = 1
+effect = ExtResource("fx_silencio_na_sala")

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("brilho")
+frames = 10
+fps = 15.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+glow = 1.6
+light_color = Color(0.608, 0.878, 0.498, 1)
+light_energy = 2.3
+sparks = 12
+spark_color = Color(0.608, 0.878, 0.498, 1)
+spark_speed = 4.0
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.3
+steps = Array[ExtResource("step")]([SubResource("step_1")])

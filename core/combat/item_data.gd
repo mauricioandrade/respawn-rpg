@@ -6,3 +6,4 @@ extends Resource
 @export var display_name: String
 ## Parte da vida máxima recuperada (0.4 = 40%).
 @export var life_ratio: float
+@export var effect: EffectData

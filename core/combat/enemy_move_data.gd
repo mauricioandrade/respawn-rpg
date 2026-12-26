@@ -7,3 +7,4 @@ extends Resource
 @export var power: float
 ## Golpe forte: a tela destaca o aviso.
 @export var is_heavy: bool
+@export var effect: EffectData

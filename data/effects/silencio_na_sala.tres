@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_dodo.png" id="circulo_dodo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/silencio.png" id="silencio"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_dodo")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.42, 0.643, 0.949, 1)
+light_energy = 1.5
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sheet = ExtResource("silencio")
+frames = 6
+fps = 16.0
+duration = 1.1
+is_mirrored = false
+anchor = 1.0
+offset = Vector3(0.6, 1, 0.5)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.5
+sheet = ExtResource("onda")
+frames = 9
+fps = 15.0
+anchor = 0.7
+offset = Vector3(1.2, 0, 0.4)
+glow = 1.5
+shake = 0.2
+light_color = Color(0.725, 0.847, 1, 1)
+light_energy = 3.0
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.66
+sheet = ExtResource("onda")
+frames = 9
+fps = 15.0
+anchor = 0.7
+offset = Vector3(3.4, 0, 0.4)
+glow = 1.5
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.82
+sheet = ExtResource("onda")
+frames = 9
+fps = 18.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.5)
+glow = 1.4
+shake = 0.12
+sparks = 12
+spark_color = Color(0.725, 0.847, 1, 1)
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.88
+dim = 0.5
+zoom = 0.3
+hit_stop = 0.08
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

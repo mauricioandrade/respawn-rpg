@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("fumaca")
+frames = 8
+fps = 14.0
+anchor = 0.35
+offset = Vector3(0, 0, 0.5)
+sparks = 10
+spark_color = Color(0.859, 0.902, 0.965, 1)
+spark_speed = 4.0
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.1
+steps = Array[ExtResource("step")]([SubResource("step_1")])

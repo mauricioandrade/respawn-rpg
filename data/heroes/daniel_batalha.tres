@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/skills/invocar.tres" id="invocar"]
 [ext_resource type="Resource" path="res://data/skills/respira_fundo.tres" id="respira_fundo"]
 [ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/skills/lag.tres" id="lag"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -23,4 +24,5 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_fundo")])
+later_skills = Array[ExtResource("2")]([ExtResource("lag")])
 gauge = SubResource("gauge")

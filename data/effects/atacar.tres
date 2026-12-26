@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.42
+sheet = ExtResource("estrela")
+frames = 5
+fps = 18.0
+anchor = 0.5
+offset = Vector3(-0.4, 0, 0.5)
+glow = 1.4
+sparks = 12
+spark_color = Color(1, 0.886, 0.478, 1)
+light_color = Color(1, 0.784, 0.271, 1)
+light_energy = 1.5
+shake = 0.08
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.42
+reach = 1.0
+hit_stop = 0.05
+steps = Array[ExtResource("step")]([SubResource("step_1")])

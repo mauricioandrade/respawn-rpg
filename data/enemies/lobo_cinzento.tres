@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/lobo_cinzento.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/mordida.tres" id="fx_mordida"]
+[ext_resource type="Resource" path="res://data/effects/bote.tres" id="fx_bote"]
 
 [sub_resource type="Resource" id="mordida"]
 script = ExtResource("2")
@@ -10,6 +12,7 @@ id = &"mordida"
 display_name = "Mordida"
 power = 15.0
 is_heavy = false
+effect = ExtResource("fx_mordida")
 
 [sub_resource type="Resource" id="bote"]
 script = ExtResource("2")
@@ -17,6 +20,7 @@ id = &"bote"
 display_name = "Bote"
 power = 26.0
 is_heavy = true
+effect = ExtResource("fx_bote")
 
 [resource]
 script = ExtResource("1")

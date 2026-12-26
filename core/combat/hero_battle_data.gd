@@ -8,5 +8,7 @@ extends Resource
 @export var defense: float
 @export var basic_attack: SkillData
 @export var skills: Array[SkillData] = []
+## Já prontas, mas que ele só aprende mais adiante na campanha.
+@export var later_skills: Array[SkillData] = []
 ## Vazio para quem só usa magia.
 @export var gauge: GaugeData

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/lama.png" id="lama"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirro_lama.png" id="espirro_lama"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 2
+start = 0.3
+sheet = ExtResource("lama")
+frames = 4
+fps = 14.0
+duration = 0.36
+loop_from = 0
+offset = Vector3(1, 1.4, 0.3)
+arc = 1.7
+copies = 6
+interval = 0.045
+spread = Vector3(0.25, 0.35, 0.1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.66
+sheet = ExtResource("espirro_lama")
+frames = 8
+fps = 16.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+sparks = 12
+spark_color = Color(0.525, 0.722, 0.29, 1)
+shake = 0.06
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.68
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

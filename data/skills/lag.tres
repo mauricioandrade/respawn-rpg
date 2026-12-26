@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/lag.tres" id="fx_lag"]
+
+[resource]
+script = ExtResource("1")
+id = &"lag"
+display_name = "Lag"
+description = "O inimigo só ataca no próximo turno."
+scope = 1
+magic_cost = 14
+intent_effect = 2
+effect = ExtResource("fx_lag")
