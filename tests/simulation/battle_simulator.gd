@@ -280,6 +280,9 @@ func _first_usable(battle: Battle, ids: Array[StringName]) -> SkillData:
 
 
 func _play_dodo(battle: Battle) -> SkillData:
+	# Defender rende Autoridade, então o livro fica para quando ela já está alta ou o golpe vem forte.
+	if _expects_heavy_hit(battle) and battle.hero.barrier == null and _usable(battle, &"livro_aberto") != null:
+		return _usable(battle, &"livro_aberto")
 	# O Reprovado só compensa a espera em quem já está ferido.
 	var enemy: BattleEnemy = battle.enemies[_target(battle)]
 	if enemy.concentration <= 0.0 and enemy.missing_life_ratio() > 0.35 and _usable(battle, &"conselho_de_classe") != null:
@@ -305,10 +308,18 @@ func _play_binga(battle: Battle) -> SkillData:
 		# Golpe que derruba barreira vindo aí: melhor guardar a magia.
 		if is_long and battle.hero.barrier == null and not is_washed and _usable(battle, barrier) != null:
 			return _usable(battle, barrier)
+	if is_soaked and _usable(battle, &"tanque_cheio") != null:
+		return _usable(battle, &"tanque_cheio")
 	if is_group:
 		bolts.reverse()
 		water.reverse()
 	var skill: SkillData = _first_usable(battle, bolts)
+	# O Tanque Cheio só acende em quem já está molhado: com magia para ele, vale molhar antes.
+	var saves_for_tank: bool = _ways_to_use(battle).any(
+		func(way: SkillData) -> bool: return way.required_status != &"" and battle.hero.can_pay(way)
+	)
+	if skill == battle.hero.data.basic_attack and saves_for_tank and not is_soaked:
+		return _first_usable(battle, water)
 	if skill == battle.hero.data.basic_attack:
 		return _first_usable(battle, [&"reabastecer"])
 	return skill if is_soaked else _first_usable(battle, water)
@@ -318,6 +329,10 @@ func _play_gustavo(battle: Battle) -> SkillData:
 	var hero: BattleHero = battle.hero
 	if hero.aim() == BattleHero.Aim.STRONG:
 		return hero.data.basic_attack
+	# De graça só compensa quando a magia acabou e a conta aguenta.
+	var is_broke: bool = hero.data.skills.any(func(skill: SkillData) -> bool: return skill.magic_cost > hero.magic)
+	if is_broke and hero.gauge + 30 < hero.data.gauge.maximum and _usable(battle, &"fiado") != null:
+		return _usable(battle, &"fiado")
 	for pix: StringName in [&"nome_limpo", &"passa_o_pix"]:
 		if hero.gauge >= 60 and _usable(battle, pix) != null:
 			return _usable(battle, pix)
@@ -337,6 +352,8 @@ func _play_serginho(battle: Battle) -> SkillData:
 	# Em luta longa, as latas rendem mais tirando a vez do inimigo do que no arremesso.
 	if battle.enemies[_target(battle)].life > 60.0 and _usable(battle, &"vencido") != null:
 		return _usable(battle, &"vencido")
+	if hero.gauge <= 1 and battle.enemies[_target(battle)].life > 60.0 and _usable(battle, &"reposicao") != null:
+		return _usable(battle, &"reposicao")
 	# Os três cortes rendem mais com o alvo marcado, e o primeiro já gasta a marca.
 	if _alive(battle) == 1 and _usable(battle, &"leve_3_pague_2") != null:
 		return _usable(battle, &"leve_3_pague_2")
@@ -362,6 +379,9 @@ func _play_rael(battle: Battle) -> SkillData:
 		return _usable(battle, &"cantada")
 	if enemy.marks >= hero.data.marks.maximum - 1:
 		return _first_usable(battle, finishers)
+	var has_flames: bool = battle.ground.is_burning() or battle.ground.has_oil()
+	if has_flames and enemy.marks <= 2 and _usable(battle, &"serra_quente") != null:
+		return _usable(battle, &"serra_quente")
 	for ballad: StringName in [&"sofrencia", &"coracao_partido"]:
 		if hero.missing_life_ratio() > 0.35 and _usable(battle, ballad) != null:
 			return _usable(battle, ballad)
@@ -375,6 +395,8 @@ func _play_rael(battle: Battle) -> SkillData:
 
 func _play_mauricio(battle: Battle) -> SkillData:
 	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	if battle.hero.missing_life_ratio() > 0.35 and _usable(battle, &"habeas_corpus") != null:
+		return _usable(battle, &"habeas_corpus")
 	if _usable(battle, &"pena_maxima") != null:
 		return _usable(battle, &"pena_maxima")
 	# Com a Pena Máxima na mão, compensa esperar os dez anos e guardar a magia dela.
@@ -419,6 +441,7 @@ func _play_anderson(battle: Battle) -> SkillData:
 	if not enemy.has_curse(&"envenenado"):
 		wanted.append(&"arremessar_verde")
 	wanted.append(&"arremessar_azul")
+	wanted.append_array([&"rascunho_vermelho", &"rascunho_verde", &"rascunho_azul"])
 	# Só troca com os cartuchos quase vazios.
 	if hero.inks.reduce(func(sum: int, dose: int) -> int: return sum + dose) <= hero.data.lab.maximum:
 		wanted.push_front(&"trocar_cartucho")
@@ -431,6 +454,10 @@ func _play_pedro(battle: Battle) -> SkillData:
 	if _usable(battle, &"carta_na_manga") != null:
 		return _usable(battle, &"carta_na_manga")
 	var best: CardData = hand.at(_best_card(battle, hero.data.basic_attack))
+	# A carga vale na carta que já fecha uma combinação.
+	if hand.combo_with(best) != CardHand.Combo.NONE and not battle.enemies[_target(battle)].intent().is_heavy:
+		if _usable(battle, &"carga_maxima") != null:
+			return _usable(battle, &"carga_maxima")
 	# Sem trinca à vista, junta a mão vermelha.
 	var red_hand: SkillData = _usable(battle, &"viciar_vermelha")
 	if red_hand != null and battle.enemies[_target(battle)].life > 60.0:
@@ -458,6 +485,8 @@ func _play_daniel(battle: Battle) -> SkillData:
 		return _usable(battle, &"carry")
 	if hero.gauge >= HIGH_TILT:
 		return _first_usable(battle, [&"respira_fundo", &"invocar", &"espirito_bugado"])
+	if hero.summons.size() > 1 and _usable(battle, &"duo") != null:
+		return _usable(battle, &"duo")
 	var has_healer: bool = hero.summons.any(func(summon: ActiveSummon) -> bool: return summon.data.heal_ratio > 0.0)
 	if hero.missing_life_ratio() > 0.3 and not has_healer and _usable(battle, &"suporte") != null:
 		return _usable(battle, &"suporte")

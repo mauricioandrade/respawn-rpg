@@ -10,6 +10,6 @@ display_name = "Calote Geral"
 description = "Flechas certas em todos. Dívida +50."
 scope = 2
 magic_cost = 10
-power = 56.0
+power = 48.0
 gauge_gain = 50
 effect = ExtResource("fx_calote_geral")
