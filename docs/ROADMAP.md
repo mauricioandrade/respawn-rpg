@@ -29,9 +29,9 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Parte 1, Rael e Mauricio:** regras de marcas, maldições e Rotação, prólogos da serraria e da mesa de estudos com escolhas de fala, inícios próprios, rotas com Corte Final e Prisão Preventiva, e as fusões Pé na Bunda e Trânsito em Julgado.
     - [x] **Parte 2, Anderson e Pedro:** regras de tintas, doses e cartas, prólogos da loja de impressoras e da academia, inícios próprios, rotas com Fórmula Verde e Mais Uma Repetição, e as fusões Tinta Preta e Chuva de Cartas.
 - [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os nove antes de passar para a próxima.
-  - [ ] **7a. Região 2, Vila do Recreio.** Em duas partes.
+  - [x] **7a. Região 2, Vila do Recreio.** Em duas partes.
     - [x] **Parte 1:** magia que se interrompe, ajuda entre inimigos, veneno e proibições por etapa; quatro inimigos, a Diretora Espectral e as sete salas comuns, do portão à Diretoria, com falas dos nove.
-    - [ ] **Parte 2:** três rotas compartilhadas (Biblioteca, Laboratório e Quadra), uma habilidade nova por herói e o balanceamento final da região.
+    - [x] **Parte 2:** três rotas compartilhadas (Biblioteca, Laboratório e Quadra), uma habilidade nova por herói e o balanceamento final da região. As fusões com as habilidades novas ficam para uma etapa própria.
 - [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
 
 ## Primeiro prompt para o Claude Code

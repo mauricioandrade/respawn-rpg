@@ -28,19 +28,19 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - **Espadada:** dano, +1 Autoridade.
 - **Escudo:** reduz o dano do turno, +1 Autoridade se for atingido.
 - **Reprovado** (3 Autoridade): dano alto, maior quanto menos vida o alvo tiver.
-- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (atordoa), **Conselho de Classe** (acerta todos).
+- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Conselho de Classe** (acerta todos).
 
 ### Binga: prepara e explode
 - **Jato:** dano baixo, deixa o alvo Encharcado.
 - **Faísca** (magia): causa o dobro em alvo Encharcado e consome o estado.
 - **Reabastecer:** recupera magia.
-- Mais tarde: **Poça** (magia, dano baixo e encharca todos), **Barreira de Calor** (defesa que queima quem bate), **Tanque Cheio** (explode todos os encharcados).
+- Mais tarde: **Poça** (magia, dano baixo e encharca todos), **Barreira de Calor** (região 2: 2 turnos com 40% menos dano, e queima quem bate), **Tanque Cheio** (explode todos os encharcados).
 
 ### Daniel: controla o caos
 - **Invocar** (magia): até 2 espíritos por 3 turnos. Eles atacam sozinhos e absorvem parte do dano.
 - **Respira Fundo:** zera o Tilt e recupera magia.
 - **Tilt:** sobe a cada golpe recebido e fortalece os espíritos. Em 100, ele perde o próximo turno.
-- Mais tarde: **Lag** (magia, o golpe anunciado fica para o turno seguinte), **Suporte** (espírito que cura), **Carry** (gasta todo o Tilt num ataque só).
+- Mais tarde: **Lag** (magia, o golpe anunciado fica para o turno seguinte), **Suporte** (região 2: espírito que não ataca e cura 7% da vida por turno), **Carry** (gasta todo o Tilt num ataque só).
 
 ### Gustavo Grobau: erra com estilo (fase 6)
 Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e nunca os tira.
@@ -53,7 +53,7 @@ Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e 
 - **Trem Desgovernado** (magia, aprende na rota dele): chuva de flechas tortas que acerta todos.
 - **Fusão, Calote Geral** (Pega Emprestado + Trem Desgovernado): chuva de flechas certeiras em todos, com muita força. Dívida +50.
 - **No mapa:** atira na corda presa no alto e baixa a ponte. **Rota:** o esconderijo de um antigo devedor.
-- Mais tarde: **Passa o Pix** (joga a Dívida no inimigo e os agiotas cobram dele).
+- Mais tarde: **Passa o Pix** (região 2: joga a Dívida no inimigo, mais dano quanto maior ela for, e zera a conta).
 
 ### Serginho: tudo no lugar certo (fase 6)
 Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir caixa e carrega etiquetas de preço no cinturão. 
@@ -65,7 +65,7 @@ Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir cai
 - **Pilha de Refri** (aprende na rota dele): derruba todas as latas em cima de todo mundo, mais forte quanto mais cheia.
 - **Fusão, Queima de Estoque** (Etiqueta + Pilha de Refri): derruba as latas em todos e deixa todos marcados. No menu aparece como "Queima Estoque", por causa do espaço.
 - **No mapa:** arruma as caixas jogadas, que viram uma escada até a janela alta. **Rota:** o depósito abandonado atrás do posto.
-- Mais tarde: **Leve 3 Pague 2** (três cortes pelo custo de dois), **Vencido** (tira a validade do golpe anunciado).
+- Mais tarde: **Leve 3 Pague 2** (três cortes pelo custo de dois), **Vencido** (região 2: 3 latas, cancela o golpe anunciado, menos magia).
 
 ### Rael: amor e serra circular (fase 6)
 Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**.
@@ -79,7 +79,7 @@ Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circ
 - **Corte Final** (aprende na rota dele): gasta as marcas do alvo num golpe só, mais forte por marca.
 - **Fusão, Pé na Bunda** (Cantada + Corte Final): gasta as marcas de todos os inimigos.
 - **No mapa:** serra o tronco caído na clareira. **Rota:** a serraria abandonada.
-- Mais tarde: **Coração Partido** (quanto menos vida, mais forte) **[sugestão]**.
+- Mais tarde: **Coração Partido** (região 2: quanto menos vida ele tem, mais forte).
 - Diferença para o Dodo: o Dodo aguenta e devolve; o Rael ganha no desgaste e precisa continuar batendo.
 
 ### Mauricio Joker: Juiz Carrasco (fase 6)
@@ -95,7 +95,7 @@ Na Terra, é ex-militar e trabalha no tribunal. Condena os inimigos, lança mald
 - **Fusão, Trânsito em Julgado** (Intimação + Prisão Preventiva): o alvo perde a vez e ganha +5 anos. No menu aparece como "Trânsito Julgado".
 - **No mapa:** lê um mandado, bate o malhete e o portão lacrado se abre. **Rota:** o tribunal em ruínas.
 - Ele começa com quatro habilidades, então precisa trocar uma na fogueira para usar a que aprende.
-- Mais tarde **[sugestão]**: **Recurso Negado** (o inimigo não se cura nem refaz a couraça), **Pena Máxima** (com 10 anos, executa inimigo comum com pouca vida; em chefe, vira dano alto).
+- Mais tarde: **Recurso Negado** (região 2: por 3 turnos o inimigo não se cura, não é reforçado nem refaz a couraça, e ganha 2 anos), **Pena Máxima** **[sugestão]** (com 10 anos, executa inimigo comum com pouca vida; em chefe, vira dano alto).
 
 ### Anderson Cagnin: o químico das tintas (fase 6)
 Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortalecer e cria fórmulas para acabar com os monstros.
@@ -114,7 +114,7 @@ Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortal
 - **Fusão, Tinta Preta** (Vermelha + Verde): gasta 2 doses de cada tinta e explode em todos.
 - **No mapa:** pinga solvente na engrenagem enferrujada e a porta desce. **Rota:** o laboratório do alquimista.
 - Ele fica com quatro habilidades ao aprender a Verde, então precisa trocar uma na fogueira para usar a fusão.
-- Mais tarde **[sugestão]**: **Atolamento** (trava o golpe anunciado), **Modo Rascunho** (fórmulas mais fracas pela metade da tinta).
+- Mais tarde: **Atolamento** (região 2: 1 dose de cada tinta, o golpe sai pela metade e a outra metade volta no inimigo), **Modo Rascunho** **[sugestão]** (fórmulas mais fracas pela metade da tinta).
 
 ### Pedro Polises: a carta certa (fase 6)
 Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele tira: vermelha, amarela ou azul.
@@ -134,6 +134,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Mais Uma Repetição** (magia, aprende na rota dele): joga de novo a última carta, e ela conta na sequência. No menu aparece como "Mais Uma!".
 - **Fusão, Chuva de Cartas** (Carta na Manga + Mais Uma Repetição): joga a mão toda de uma vez, com 70% da força.
 - **No mapa:** ergue no braço a grade caída, contando as repetições. **Rota:** a taverna abandonada.
+- Região 2: **Carta Marcada** (3 de magia, escolhe a próxima carta do baralho, sem gastar ação).
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.

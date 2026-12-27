@@ -22,7 +22,7 @@ Meta por campanha: 5 regiões de 45 a 60 minutos, 4 a 5 horas no total.
 | Prova | Mecânica e inimigos juntos | 2, uma de elite |
 | Chefe | Cobra tudo que a região ensinou | 1 |
 
-Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, no máximo 2 seguidas sem respiro. A luta da rota exclusiva é opcional e pode custar até 30% da vida; as comuns, até 25%.
+Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, no máximo 2 seguidas sem respiro. A luta da rota exclusiva é opcional e pode custar até 30% da vida (35% na região 2); as comuns, até 25%.
 
 ## Regiões
 
@@ -35,7 +35,7 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 
 ### 2. Vila do Recreio e Academia Abandonada
 - **Mecânica:** interromper magia antes que ela saia.
-- **Rotas (parte 2):** três salas, cada uma de três heróis. Biblioteca: Dodo, Mauricio e Daniel. Laboratório: Binga, Anderson e Rael. Quadra: Pedro, Serginho e Gustavo.
+- **Rotas:** três salas, cada uma de três heróis, que abrem a mesma porta cada um do seu jeito. Biblioteca: Dodo empurra, Mauricio lê um mandado, Daniel manda o espírito. Laboratório: Binga queima, Anderson pinga solvente, Rael serra. Quadra: Pedro levanta, Serginho empilha caixas até a janelinha, Gustavo atira e a flecha volta no cadeado.
 - **Inimigos:** Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina (elite).
 - **Chefe, Diretora Espectral:** proíbe uma ação por etapa: itens, depois habilidades (50% da vida), depois Defender (32%). Na segunda etapa ela se cura com magia; na primeira e na última, prepara um golpe pesado que dá para interromper.
 
@@ -76,10 +76,13 @@ O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a D
 | 2A Portão da vila | 32 x 12 | Sem luta. Casas fechadas, balanço, amarelinha e a escola ao longe com a luz acesa |
 | 2B Pátio | 28 x 16 | Um Inspetor sozinho ensina a interromper magia |
 | 2C Corredor | 36 x 12 | Dois Repetentes; Inspetor com Repetente. Armários e o retrato oficial |
-| 2D Encruzilhada | 26 x 14 | Sem luta. Baú com 20 moedas, mapa e as três portas trancadas das rotas da parte 2 |
+| 2D Encruzilhada | 26 x 14 | Sem luta. Baú com 20 moedas, mapa e as três portas acorrentadas das rotas |
 | 2E Sala dos professores | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
 | 2F Refeitório | 32 x 14 | Múmia com Repetente; Carniçal da Cantina, a Prova da região |
 | 2G Diretoria | 24 x 14 | Diretora Espectral |
+| 2H Biblioteca | 24 x 14 | Rota opcional. Múmia com Inspetor. Livros que voam. O livro do pedestal ensina Prova Surpresa (Dodo), Recurso Negado (Mauricio) ou Suporte (Daniel) |
+| 2I Laboratório | 24 x 14 | Rota opcional. Dois Inspetores. Um esqueleto de aula que não é inimigo. A bancada ensina Barreira de Calor (Binga), Atolamento (Anderson) ou Coração Partido (Rael) |
+| 2J Quadra | 24 x 14 | Rota opcional. Três Repetentes. Placar no sete a sete e uma bola que quica sozinha. O quadro de jogadas ensina Carta Marcada (Pedro), Vencido (Serginho) ou Passa o Pix (Gustavo) |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco
