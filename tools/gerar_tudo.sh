@@ -12,6 +12,8 @@ python3 pedro.py
 python3 inimigos.py
 python3 inimigos_regiao2.py
 python3 inimigos_regiao3.py
+python3 inimigos_regiao4.py
+python3 rival.py
 python3 diretora.py
 python3 regiao1.py
 python3 efeitos.py
@@ -22,6 +24,7 @@ python3 serraria_e_concurso.py
 python3 impressora_e_academia.py
 python3 escola.py
 python3 deserto.py
+python3 torre.py
 python3 titulo.py
 python3 scenes.py
 python3 texturas_3d.py
