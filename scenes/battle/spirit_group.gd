@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	for i: int in _spirits.size():
 		_spirits[i].offset.y = 4.0 * sin(_time * 3.0 + i * 2.0)
-		_spirits[i].modulate = Color(_glow, _glow, _glow)
+		_spirits[i].modulate = _summons[i].tint * Color(_glow, _glow, _glow)
 
 
 func add(summon: SummonData) -> void:

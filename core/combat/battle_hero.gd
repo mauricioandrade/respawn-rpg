@@ -29,6 +29,8 @@ var drinks: Array[ActiveDrink] = []
 var hand: CardHand
 ## Males que os inimigos deixaram nele.
 var ailments: Array[ActiveAilment] = []
+## null: sem barreira.
+var barrier: ActiveBarrier
 ## Ações que ele deixa de ter no próximo turno.
 var actions_owed: int = 0
 
@@ -103,6 +105,24 @@ func summon_protection() -> float:
 	for summon: ActiveSummon in summons:
 		absorbed += summon.data.absorption
 	return 1.0 - absorbed
+
+
+## Quanto do dano passa pela proteção dele. Elas não somam: vale a que proteger mais.
+func shelter(defend_multiplier: float) -> float:
+	var passes: float = minf(defend_multiplier if is_defending else 1.0, 1.0 - evasion)
+	return minf(passes, barrier.data.damage_multiplier) if barrier != null else passes
+
+
+## Fim do turno: tira e devolve a barreira se ela acabou agora.
+func age_barrier() -> ActiveBarrier:
+	if barrier == null:
+		return null
+	barrier.turns_left -= 1
+	if barrier.turns_left > 0:
+		return null
+	var ended: ActiveBarrier = barrier
+	barrier = null
+	return ended
 
 
 func aim() -> Aim:

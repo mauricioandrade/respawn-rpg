@@ -48,6 +48,10 @@ enum CardUse {
 @export var missing_life_power: float
 ## Poder somado por ponto da barra que o golpe gasta.
 @export var power_per_gauge: float
+## Poder somado conforme a vida que falta ao herói.
+@export var own_missing_life_power: float
+## Quanto o dano pesa na Concentração (2.0 = o dobro).
+@export var concentration_multiplier: float = 1.0
 ## Quantas vezes o golpe acerta.
 @export var hits: int = 1
 
@@ -57,6 +61,8 @@ enum CardUse {
 @export var consumed_status: StringName
 @export var consumed_multiplier: float = 1.0
 @export var intent_effect: IntentEffect = IntentEffect.NONE
+## O efeito acima não pega em magia sendo preparada.
+@export var spares_spells: bool
 
 ## Maldição que fica no alvo.
 @export var curse: CurseData
@@ -79,6 +85,8 @@ enum CardUse {
 @export var card_use: CardUse = CardUse.NONE
 ## Força das cartas jogadas por ela (0.8 = 80%).
 @export var card_strength: float = 1.0
+## Carta que passa a ser a próxima do baralho.
+@export var next_card: CardData
 
 @export_group("Mira")
 ## O golpe sai certo ou torto conforme a mira do herói.
@@ -99,6 +107,7 @@ enum CardUse {
 @export var empties_gauge: bool
 @export var magic_restored: int
 @export var summon: SummonData
+@export var barrier: BarrierData
 
 
 ## Se o jogador precisa escolher uma carta da mão.

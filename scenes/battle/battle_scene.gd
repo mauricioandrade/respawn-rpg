@@ -178,6 +178,11 @@ func _play(event: BattleEvent) -> void:
 			_pace = 1.0
 			_spirits.dive(int(event.amount), _enemy_units[event.target].point(0.5))
 			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+		BattleEvent.Type.SUMMON_HEAL:
+			var healer: SummonData = _spirits.summon_at(int(event.amount))
+			_ui.say("%s cura %s." % [healer.display_name, _hero_data.display_name])
+			_effect = healer.effect
+			await _effects.play(_effect, _hero_unit, [])
 		BattleEvent.Type.DAMAGE:
 			await _play_damage(event)
 		BattleEvent.Type.HEAL:
@@ -213,6 +218,17 @@ func _play(event: BattleEvent) -> void:
 				await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.CURSE_ENDED:
 			_enemy_units[event.target].remove_status(_status(event.key))
+		BattleEvent.Type.RECOVERY_DENIED:
+			var denial: StatusData = _status(event.key)
+			_ui.say("%s não pode se recuperar!" % battle.enemies[event.target].data.display_name)
+			_effect = denial.hurt_effect
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _pause(0.4)
+		BattleEvent.Type.BARRIER_ADDED:
+			_hero_unit.add_status(_status(event.key))
+			await _pause(0.3)
+		BattleEvent.Type.BARRIER_ENDED:
+			_hero_unit.remove_status(_status(event.key))
 		BattleEvent.Type.CURSE_HURT:
 			_effect = _status(event.key).hurt_effect
 			_pace = AREA_PACE

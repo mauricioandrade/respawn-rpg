@@ -28,6 +28,18 @@ func _init(deck: DeckData, rng: RandomNumberGenerator) -> void:
 	_refill()
 
 
+## Se dá para trazer esta carta para o topo: ainda não está lá e sobra uma fora da mão.
+func can_mark(card: CardData) -> bool:
+	return next() != card and (card in _pile or card in _discard)
+
+
+## Traz a carta para o topo do baralho, do monte ou das descartadas.
+func mark(card: CardData) -> void:
+	var from: Array[CardData] = _pile if card in _pile else _discard
+	from.erase(card)
+	_pile.append(card)
+
+
 ## A próxima do baralho, sempre à vista.
 func next() -> CardData:
 	return _pile.back()

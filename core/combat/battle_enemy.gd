@@ -62,6 +62,14 @@ func hit_multiplier() -> float:
 	return value
 
 
+## A maldição que impede cura, reforço e couraça. null: nada impede.
+func recovery_blocker() -> CurseData:
+	for curse: ActiveCurse in curses:
+		if curse.data.blocks_recovery:
+			return curse.data
+	return null
+
+
 func has_curse(status: StringName) -> bool:
 	return curses.any(func(curse: ActiveCurse) -> bool: return curse.data.status == status)
 
@@ -107,7 +115,7 @@ func break_shell(status: StringName) -> bool:
 
 ## Fim do turno. Devolve true se a couraça voltou agora.
 func regrow_shell() -> bool:
-	if broken_turns_left == 0:
+	if broken_turns_left == 0 or recovery_blocker() != null:
 		return false
 	broken_turns_left -= 1
 	return broken_turns_left == 0

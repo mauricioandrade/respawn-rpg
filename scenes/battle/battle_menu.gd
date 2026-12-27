@@ -100,7 +100,7 @@ func _show_skills() -> void:
 		if not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
 		elif skill.intent_effect != SkillData.IntentEffect.NONE and _battle.hero.can_pay(skill) and not is_ready:
-			details = "Não pega duas vezes seguidas."
+			details = "Não pega duas vezes seguidas." if not skill.spares_spells else "Não pega em magia, nem duas vezes seguidas."
 		elif skill.card_use == SkillData.CardUse.KEEP and _battle.hero.hand.sleeve != null:
 			details = "A manga já tem uma carta."
 		elif skill.card_use == SkillData.CardUse.REPEAT and _battle.hero.hand.last_played == null:

@@ -4,7 +4,11 @@ extends Resource
 
 @export var display_name: String
 @export var sprite: Texture2D
+@export var tint: Color = Color.WHITE
+## Com poder 0, ela não ataca.
 @export var power: float
+## Parte da vida máxima que ela devolve ao herói no fim de cada turno.
+@export var heal_ratio: float
 @export var turns: int
 @export var limit: int
 ## Parte do dano recebido que cada um absorve (0.12 = 12%).

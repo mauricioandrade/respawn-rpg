@@ -17,7 +17,10 @@ enum Type {
 	STATUS_ADDED, ## key: estado
 	STATUS_REMOVED, ## key: estado
 	CURSE_ENDED, ## key: estado da maldição que acabou
-	PUNISHED, ## target: inimigo castigado por bater; amount: dano; key: estado da maldição
+	PUNISHED, ## target: inimigo castigado por bater; amount: dano; key: estado da maldição ou da barreira
+	RECOVERY_DENIED, ## target: inimigo que ia se curar ou ser reforçado; key: estado da maldição
+	BARRIER_ADDED, ## key: estado no herói
+	BARRIER_ENDED, ## key: estado no herói
 	MARKS_CHANGED, ## target: inimigo; amount: valor novo
 	MARKS_HURT, ## target: inimigo; amount: dano das marcas no fim do turno
 	CURSE_HURT, ## target: inimigo; amount: dano no fim do turno; key: estado da maldição
@@ -43,6 +46,7 @@ enum Type {
 	DEFENDED,
 	SUMMONED, ## entra depois dos que já estão em campo
 	SUMMON_ATTACK, ## amount: qual deles, a partir de 0
+	SUMMON_HEAL, ## amount: qual deles, a partir de 0; a cura vem no HEAL seguinte
 	SUMMON_ENDED, ## amount: qual deles saiu, a partir de 0
 	DEATH,
 	FINISHED, ## amount: Battle.Outcome
