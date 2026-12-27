@@ -1,0 +1,371 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/print_shop.gd" id="print_shop_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/loja_1_inicio.tres" id="loja_1_inicio_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/loja_2_cartucho.tres" id="loja_2_cartucho_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/loja_6_pagina.tres" id="loja_6_pagina_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/taco.png" id="taco_png"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="dialogue_data_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/loja_3_erro.tres" id="loja_3_erro_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/loja_4_erro.tres" id="loja_4_erro_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/loja_5_erro.tres" id="loja_5_erro_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/reboco.png" id="reboco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/impressora.png" id="impressora_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/pagina_erro.png" id="pagina_erro_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/janela_chuva.png" id="janela_chuva_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/quadro_chamados.png" id="quadro_chamados_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cartuchos.png" id="cartuchos_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/caneca.png" id="caneca_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/loja_chamados.tres" id="loja_chamados_tres"]
+[ext_resource type="Resource" path="res://data/examine/loja_janela.tres" id="loja_janela_tres"]
+[ext_resource type="AudioStream" path="res://assets/sons/bipe_erro.wav" id="bipe_erro_wav"]
+[ext_resource type="AudioStream" path="res://assets/sons/imprimindo.wav" id="imprimindo_wav"]
+[ext_resource type="AudioStream" path="res://assets/sons/trovao.wav" id="trovao_wav"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.03, 0.04, 0.08, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.62, 0.68, 0.85, 1)
+ambient_light_energy = 0.55
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("taco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(40, 24)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(30, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.7, 0.76, 0.86, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="wall_low"]
+albedo_color = Color(0.4, 0.46, 0.6, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="plastic"]
+albedo_color = Color(0.78, 0.8, 0.86, 1)
+roughness = 0.5
+
+[sub_resource type="StandardMaterial3D" id="plastic_dark"]
+albedo_color = Color(0.3, 0.32, 0.38, 1)
+roughness = 0.6
+
+[sub_resource type="BoxShape3D" id="printerbody_shape"]
+size = Vector3(4, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.96, 0.94, 0.88, 1)
+
+[sub_resource type="BoxShape3D" id="shelfbody_shape"]
+size = Vector3(4.7, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="deskbody_shape"]
+size = Vector3(3.4, 2, 1.2)
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.66, 0.14, 0.16, 1)
+
+[node name="PrintShop" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("print_shop_gd")
+intro = ExtResource("loja_1_inicio_tres")
+cartridge_found = ExtResource("loja_2_cartucho_tres")
+page_out = ExtResource("loja_6_pagina_tres")
+repairs = Array[String](["Trocar o cartucho", "Tirar o papel", "Reiniciar"])
+errors = Array[ExtResource("dialogue_data_gd")]([ExtResource("loja_3_erro_tres"), ExtResource("loja_4_erro_tres"), ExtResource("loja_5_erro_tres")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+mesh = SubResource("ground_mesh")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.4)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 0.5
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(0.7, 0.8, 1, 1)
+light_energy = 0.7
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.5, -5.25)
+size = Vector3(20, 9, 0.5)
+material = SubResource("wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.25, 4.5, 1)
+size = Vector3(0.5, 9, 16)
+material = SubResource("wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.25, 4.5, 1)
+size = Vector3(0.5, 9, 16)
+material = SubResource("wall")
+
+[node name="BackLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, -4.97)
+size = Vector3(18, 1.5, 0.08)
+material = SubResource("wall_low")
+
+[node name="BackRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.55, -4.94)
+size = Vector3(18, 0.14, 0.14)
+material = ExtResource("wood_tres")
+
+[node name="LeftLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="RightLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="PrinterFront" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 0, -3.4)
+
+[node name="Case" type="CSGBox3D" parent="Props/PrinterFront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.6, -0.1)
+size = Vector3(4, 3.1, 1.8)
+material = SubResource("plastic")
+
+[node name="Lid" type="CSGBox3D" parent="Props/PrinterFront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.24, -0.1)
+size = Vector3(4.1, 0.2, 1.9)
+material = SubResource("plastic_dark")
+
+[node name="Face" type="Sprite3D" parent="Props/PrinterFront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.62, 0.82)
+pixel_size = 0.0485
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("impressora_png")
+
+[node name="PrinterBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 1, -3.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/PrinterBody"]
+shape = SubResource("printerbody_shape")
+
+[node name="Jam" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 1.55, -2.5)
+visible = false
+
+[node name="Sheet1" type="CSGBox3D" parent="Props/Jam"]
+transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -0.6, 0, 0.1)
+size = Vector3(0.9, 0.05, 0.7)
+material = SubResource("paper")
+
+[node name="Sheet2" type="CSGBox3D" parent="Props/Jam"]
+transform = Transform3D(0.95534, 0, -0.29552, 0, 1, 0, 0.29552, 0, 0.95534, 0.1, 0.08, 0.1)
+size = Vector3(0.9, 0.05, 0.7)
+material = SubResource("paper")
+
+[node name="Sheet3" type="CSGBox3D" parent="Props/Jam"]
+transform = Transform3D(0.76484, 0, 0.64422, 0, 1, 0, -0.64422, 0, 0.76484, 0.7, 0.02, 0.1)
+size = Vector3(0.9, 0.05, 0.7)
+material = SubResource("paper")
+
+[node name="Page" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 1.05, -2.56)
+visible = false
+pixel_size = 0.04
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("pagina_erro_png")
+
+[node name="PageOut" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 1, -2.05)
+
+[node name="Window" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 4.4, -4.92)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("janela_chuva_png")
+hframes = 2
+
+[node name="StormLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 4.6, -2.6)
+visible = false
+light_color = Color(0.75, 0.85, 1, 1)
+light_energy = 9.0
+omni_range = 16.0
+
+[node name="Calls" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.9, 4.5, -4.92)
+pixel_size = 0.05
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("quadro_chamados_png")
+
+[node name="Cartridges" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 3.1, -4.7)
+pixel_size = 0.0555
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cartuchos_png")
+
+[node name="ShelfTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 4.3, -4.7)
+size = Vector3(4.7, 0.16, 0.7)
+material = ExtResource("wood_tres")
+
+[node name="ShelfLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0.85, -4.6)
+size = Vector3(4.7, 1.7, 0.8)
+material = ExtResource("wood_tres")
+
+[node name="ShelfBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 1, -4.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/ShelfBody"]
+shape = SubResource("shelfbody_shape")
+
+[node name="Desk" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.4, 0.75, -3.8)
+size = Vector3(3.4, 1.5, 1.2)
+material = ExtResource("wood_tres")
+
+[node name="DeskBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.4, 1, -3.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/DeskBody"]
+shape = SubResource("deskbody_shape")
+
+[node name="Toolbox" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 1.8, -3.7)
+size = Vector3(1.2, 0.6, 0.6)
+material = SubResource("red")
+
+[node name="ToolboxHandle" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 2.2, -3.7)
+size = Vector3(0.7, 0.1, 0.1)
+material = ExtResource("iron_tres")
+
+[node name="Mug" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.3, 1.9, -3.5)
+pixel_size = 0.0416667
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("caneca_png")
+
+[node name="Lamp1" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.4, 6.4, -0.5)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.7
+omni_range = 11
+shadow_enabled = false
+
+[node name="Lamp2" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 6.4, -0.5)
+light_color = Color(0.85, 0.92, 1, 1)
+light_energy = 1.7
+omni_range = 11
+shadow_enabled = false
+
+[node name="ScreenLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.4, 2.4, -1.8)
+light_color = Color(1, 0.35, 0.35, 1)
+light_energy = 0.7
+omni_range = 2.6
+shadow_enabled = false
+
+[node name="Printer" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 0, -1.7)
+script = ExtResource("examine_point_gd")
+action = "Trocar o cartucho"
+radius = 2.1
+
+[node name="Shelf" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0, -3.3)
+script = ExtResource("examine_point_gd")
+action = "Pegar o cartucho"
+radius = 1.9
+
+[node name="Calls" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0, -3.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("loja_chamados_tres")
+radius = 1.6
+
+[node name="Window" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 0, -2.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("loja_janela_tres")
+radius = 1.7
+
+[node name="Beep" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("bipe_erro_wav")
+volume_db = -6.0
+
+[node name="Printing" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("imprimindo_wav")
+volume_db = -4.0
+
+[node name="Thunder" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("trovao_wav")
+volume_db = -2.0
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 0.8)

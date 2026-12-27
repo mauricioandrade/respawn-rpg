@@ -18,7 +18,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Moço, se for cobrança, eu não moro mais aqui.",
 &"serginho": "Essa fila tá torta. Posso arrumar?",
 &"rael": "Cadê ela? Ela está bem? O senhor viu para onde ela foi?",
-&"mauricio": "Quem preside esta sessão? Exijo ver os autos."
+&"mauricio": "Quem preside esta sessão? Exijo ver os autos.",
+&"anderson": "Que lugar claro. Alguém regulou o brilho no máximo.",
+&"pedro": "Nuvem para todo lado! Piso macio, ótimo para as articulações!"
 })
 
 [resource]

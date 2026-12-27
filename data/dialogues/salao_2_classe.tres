@@ -14,7 +14,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Gustavo, devedor. Causa da morte: uma pedrada que errou o alvo.",
 &"serginho": "Serginho, repositor. Causa da morte: pilha de refrigerante. Eram trezentas latas.",
 &"rael": "Rael, serrador. Causa da morte: bom dia, princesa.",
-&"mauricio": "Mauricio, concurseiro. Causa da morte: só mais uma questão."
+&"mauricio": "Mauricio, concurseiro. Causa da morte: só mais uma questão.",
+&"anderson": "Anderson, técnico de impressora. Causa da morte: papel atolado.",
+&"pedro": "Pedro, treinador. Causa da morte: não seguiu o próprio conselho."
 })
 
 [sub_resource type="Resource" id="fala_2"]
@@ -26,7 +28,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "A pedra tava torta, uai!",
 &"serginho": "Trezentas e doze. Eu contei.",
 &"rael": "Valeu cada sílaba.",
-&"mauricio": "Eu acertei a questão?"
+&"mauricio": "Eu acertei a questão?",
+&"anderson": "E ela imprimiu depois?",
+&"pedro": "Mas a execução estava boa?"
 })
 
 [sub_resource type="Resource" id="fala_3"]
@@ -39,7 +43,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Mira torta, foge bem e nunca paga... Arqueiro. Carimbado.",
 &"serginho": "Entra e sai sem ninguém notar, e anda com estilete... Ladino. Carimbado.",
 &"rael": "Serra na mão, coração na frente e juízo nenhum... Guerreiro da Serra. Carimbado.",
-&"mauricio": "Julga até quem não pediu e nunca tira os óculos... Juiz Carrasco. Carimbado."
+&"mauricio": "Julga até quem não pediu e nunca tira os óculos... Juiz Carrasco. Carimbado.",
+&"anderson": "Cheirava tinta e lia manual por prazer... Químico das Tintas. Carimbado.",
+&"pedro": "Conta tudo em voz alta e nunca para... Mago das Cartas. Carimbado."
 })
 
 [sub_resource type="Resource" id="fala_4"]
@@ -51,7 +57,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Arqueiro? Moço, o senhor leu a causa da morte?",
 &"serginho": "Ladino? Eu nunca levei nem uma bala sem pagar!",
 &"rael": "Guerreiro? Moço, eu sou é romântico.",
-&"mauricio": "Juiz, sem prova oral? Registre-se: eu não reclamei."
+&"mauricio": "Juiz, sem prova oral? Registre-se: eu não reclamei.",
+&"anderson": "Químico? Eu só trocava cartucho.",
+&"pedro": "Mago? E o braço, não conta?"
 })
 
 [sub_resource type="Resource" id="fala_5"]

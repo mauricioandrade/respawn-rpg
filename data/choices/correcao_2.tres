@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ChoiceData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/choice_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/choice_option.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/correcao_2_1.tres" id="resposta_1"]
+[ext_resource type="Resource" path="res://data/dialogues/correcao_2_2.tres" id="resposta_2"]
+[ext_resource type="Resource" path="res://data/dialogues/correcao_2_3.tres" id="resposta_3"]
+
+[sub_resource type="Resource" id="opcao_1"]
+script = ExtResource("2")
+text = "Olha para a frente e guarda isso no armário"
+reply = ExtResource("resposta_1")
+
+[sub_resource type="Resource" id="opcao_2"]
+script = ExtResource("2")
+text = "Desce mais. O celular também"
+reply = ExtResource("resposta_2")
+
+[sub_resource type="Resource" id="opcao_3"]
+script = ExtResource("2")
+text = "Dez repetições. Mensagem não conta"
+reply = ExtResource("resposta_3")
+
+[resource]
+script = ExtResource("1")
+question = "Bia agacha olhando o celular. O que dizer?"
+options = Array[ExtResource("2")]([SubResource("opcao_1"), SubResource("opcao_2"), SubResource("opcao_3")])

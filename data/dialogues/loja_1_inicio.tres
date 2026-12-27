@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/impressora.tres" id="impressora"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Sexta-feira, sete da noite, temporal. E o chamado diz só: \"não imprime\"."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("impressora")
+text = "ERRO 12: CARTUCHO VAZIO."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Calma, minha filha. Vamos conversar. O cartucho novo está na prateleira."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ande com WASD ou com as setas. [E] fala, examina e confirma."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])
