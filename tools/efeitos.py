@@ -598,6 +598,36 @@ def halter(i):
         for k,(r,q) in enumerate((('crm',20),('ouro',16),('agua',12))): x=X+s*(30+k*7); c.f([(x-3,y-q+v*.6),(x+3,y-q+v*.6),(x+3,y+q+v*.6),(x-3,y+q+v*.6)],r,.6,3,False)
     return np.asarray(c.out()).copy()
 
+# ---------- torre dos espiritos ----------
+def bituca(i):
+    """cigarro aceso, girando no ar"""
+    w=h=32; x,y=grade(w,h); a=i*math.pi/2+.5; dx,dy=math.cos(a),math.sin(a); o=vazio(w,h)
+    pinta(o,linha(w,h,[(16-dx*11,16-dy*11),(16+dx*7,16+dy*7)],4.6),'coal',0); pinta(o,linha(w,h,[(16-dx*4,16-dy*4),(16+dx*6,16+dy*6)],2.8),'lin',4); pinta(o,linha(w,h,[(16-dx*10,16-dy*10),(16-dx*5,16-dy*5)],2.8),'ouro',2)
+    niveis(o,1-np.hypot(x-dx*9,y-dy*9)/5+ruido(w,h,1.6,720+i)*.3,'fogo',(.05,.18,.32,.48,.66)); return o
+def bituca_acesa(i):
+    """a mesma, no chao: a brasa pulsa e a fumaca sobe; o pe do quadro e o chao"""
+    w,h=48,64; x,y=grade(w,h); o=vazio(w,h); X,Y=x+w/2,y+h/2
+    for k in range(3):
+        u=((i/8)+k/3)%1; cx=34+math.sin(u*6+k)*4; cy=54-u*46; r=2.2+u*4.5
+        if u<.9: pinta(o,np.hypot(X-cx,Y-cy)+ruido(w,h,1.8,730+k)*1.6<r*(1.1-u*.5),'vapor',2 if u<.5 else 1)
+    pinta(o,linha(w,h,[(8,60),(35,56)],6.4),'coal',0); pinta(o,linha(w,h,[(17,58.6),(32,56.4)],4),'lin',4); pinta(o,linha(w,h,[(9,59.8),(16,58.8)],4),'ouro',2)
+    q=(5,6,7.5,9,7.5,6,5,4.5)[i]; niveis(o,1-np.hypot(X-36,Y-56)/q,'fogo',(.05,.18,.32,.48,.66)); return o
+def sino(i):
+    """sino de recreio balancando"""
+    w,h=88,88; c=S(w,h); a=(0,.38,.1,-.34,-.1,.24,0,-.12)[i]; u=(math.cos(a),math.sin(a)); P=lambda p,q:(44+u[0]*p-u[1]*q,12+u[1]*p+u[0]*q)
+    c.e(*P(0,4),5,5,'ouro',.6,4); c.e(*P(-math.sin(a)*22,58),6,6,'st',.4,4)
+    c.f([P(-9,8),P(9,8),P(17,20),P(20,40),P(27,52),P(-27,52),P(-20,40),P(-17,20)],'ouro',.5,10); c.l([P(-24,48),P(24,48)],2.4,'ouro',1); c.l([P(-15,38),P(-12,20),P(-6,13)],2.6,'ouro',4)
+    return np.asarray(c.out()).copy()
+def etiqueta_gelada(i):
+    """etiqueta presa numa pedra de gelo: o preco nao se mexe mais"""
+    w,h=54,40; o=vazio(w,h); x,y=grade(w,h); X,Y=x+w/2,y+h/2
+    d=np.maximum(np.abs(x)/25,np.abs(y+1)/16)+np.abs(ruido(w,h,2.2,740))*.07; pinta(o,d<1,'agua',0); g=d<.93; pinta(o,g,'agua',2); pinta(o,g&(Y<7+X*.06),'agua',4); pinta(o,g&(X>47),'agua',1)
+    t=(X>7)&(X<45)&(Y>9)&(Y<30)&(np.abs(Y-19.5)<(X-6)*1.1); pinta(o,nd.binary_dilation(t),'agua',1); pinta(o,t,'ouro',4); pinta(o,(np.abs(X-14)<1.6)&(np.abs(Y-19.5)<1.6),'coal',1)
+    cola(o,np.kron(letras('-50',1),np.ones((2,1),bool)),17,13,R['crm'][1])
+    b=(X+Y*.7-(i*13-12))%104; pinta(o,g&(b<4),'agua',4); pinta(o,g&(b>7)&(b<8.6),'agua',4)
+    for k in(8,21,32,44): pinta(o,(np.abs(X-k)<2.6-(Y-33)*.5)&(Y>=33)&(Y<38),'agua',3)
+    return o
+
 R['ciano']=hexs('0a3a56 0f7fa8 22b8e0 7fe4f8 f0feff')
 R['magenta']=hexs('560a3a a8156e e0349c ff8acb fff0fa')
 R['amarelo']=hexs('5e4408 b88a10 f2c81e ffe97a fffde0')
@@ -630,6 +660,7 @@ EFEITOS={
  'livro':(livro,6),'halter':(halter,6),'fiado':(lambda i:reprovado(i,'FIADO'),7),'liberado':(lambda i:reprovado(i,'LIBERADO'),7),
  'corte_quente':(lambda i:corte(i,'fogo',136,124,.25,14),6),
  'espirro_oleo':(lambda i:espirro(i,'preta',128,88,15,1.15),8),'bolha_oleo':(lambda i:lama(i,'preta'),4),'bolhas_oleo':(lambda i:bolhas(i,'preta'),10),'fumaca_preta':(lambda i:nuvem(i,'preta',80,8,86),8),'barril':(barril,4),'fosforo':(fosforo,4),
+ 'bituca':(bituca,4),'bituca_acesa':(bituca_acesa,8),'sino':(sino,8),'etiqueta_gelada':(etiqueta_gelada,8),'fiador':(lambda i:reprovado(i,'FIADOR'),7),'juros':(lambda i:reprovado(i,'JUROS'),7),
 }
 def quadro(pedido): nome,i=pedido; return EFEITOS[nome][0](i)
 if __name__=='__main__':

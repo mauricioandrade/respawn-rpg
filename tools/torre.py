@@ -4,7 +4,7 @@ import sys
 from deserto import *
 R.update(ped=hexs('1c1a30 2c2a48 403e62 585680 75749e 9a9bc0'),tap=hexs('2a0c20 561830 8a2440 b83c50 e07468'),
  lat2=hexs('3a2016 6e4420 a8742c d8a848 f4d884 fff6cc'),alm=hexs('1a2c58 2f5590 4f8cc4 86c4e2 c2ecf2 f4ffff'),mad=hexs('22162a 3c2438 5e3a44 845850 ac7c62 d0a480'))
-PISOS={'4b':(81,2.6,None),'4c':(82,1.7,None),'4d':(83,1.8,(0,-1.2,5.2)),'4e':(84,1.6,None),'4f':(85,1.7,None),'4g':(86,1.5,(4,.4,5.6))}
+PISOS={'4b':(81,2.6,None),'4c':(82,1.7,None),'4d':(83,1.8,(0,-1.2,5.2)),'4e':(84,1.6,None),'4f':(85,1.7,None),'4g':(86,1.5,(4,.4,5.6)),'4h':(88,1.2,None),'4i':(89,1.4,(1.6,-1.6,4.2)),'4j':(90,2.0,None)}
 def piso_torre(seed,meia,roda=None):
     """lajes de pedra com um tapete comprido e, em algumas salas, um circulo gravado"""
     rng=np.random.default_rng(seed); yy,xx=np.mgrid[:CH,:CW]; X=xx/16-28; Z=yy/16-12; g=ruido(rng,26); n=ruido(rng,5); f=ruido(rng,1.2); C=np.array(R['ped'],float)
@@ -124,7 +124,7 @@ def porta_portaria(i):
     if i: c.flat(c.ell(28,60,12,16)&m,'alm',1); return c.out()
     for k in range(5): x=12+k*8; c.l([(x,12),(x+2,28),(x-2,46),(x+2,72)],4.4,'alm',1+k%2,m); c.l([(x,12),(x+2,28),(x-2,46),(x+2,72)],1.2,'alm',4,m)
     for a in(23,33): c.flat(c.ell(a,34,3,4),'alm',0); c.px(a,33,'alm',5)
-    c.flat(c.ell(28,44,4,3),'alm',0); return c.out()
+    c.flat(c.ell(28,44,4,3),'alm',0); c.f([(3,50),(53,50),(53,56),(3,56)],'pap',1.2,2,False); [c.flat(c.poly([(x,56),(x+5,50),(x+10,50),(x+5,56)],False),'crm',2) for x in(4,18,32,43)]; return c.out()
 def vela_acesa():
     c=S(8,12); c.flat(c.poly([(1,9),(1,6),(4,0),(7,6),(7,9),(4,12)]),'alm',2); c.flat(c.poly([(2.4,9),(2.6,7),(4,3),(5.6,7),(5.6,9),(4,11)]),'alm',5); return c.out()
 def protecao(i):
@@ -132,11 +132,86 @@ def protecao(i):
     c=S(40,44); m=c.f([(5,42),(5,16),(10,7),(20,3),(30,7),(35,16),(35,42)],'st',.7,5,False); c.f([(9,38),(9,17),(13,11),(20,8),(27,11),(31,17),(31,38)],'st',-.3,3,False)
     c.l([(20,14),(20,31)],3,'st',4); c.l([(14,20),(26,20)],3,'st',4)
     x=(-20,6,20,34)[i]; c.flat(c.poly([(x,44),(x+12,0),(x+18,0),(x+6,44)],False)&m,'alm',5); return c.out()
+# ---------- salas das rotas ----------
+def estante_arquivo(i):
+    """estante de processos ate o teto, 88x112: 0 cheia, 1 com buracos e quem ficou procurando"""
+    c=S(88,112); r=np.random.default_rng(91+i); c.f([(0,0),(88,0),(88,112),(0,112)],'mad',.2,4,False)
+    for l in range(4):
+        y=6+l*27; m=c.f([(5,y),(83,y),(83,y+21),(5,y+21)],'coal',-1,2,False); c.flat(m,'coal',0); x=7
+        while x<76:
+            w=int(r.integers(5,12)); h=int(r.integers(13,20)); q=('pap','tap','alm','lat2','ped')[int(r.integers(0,5))]
+            if not(i and (r.random()<.3 or (l==1 and 30<x<52))): c.f([(x,y+21-h),(x+w-1,y+21-h),(x+w-1,y+21),(x,y+21)],q,.3,3,False); c.l([(x+1.5,y+25-h),(x+w-2.5,y+25-h)],1.4,'pap' if q!='pap' else 'crm',4 if q!='pap' else 2)
+            x+=w
+        c.f([(2,y+21),(86,y+21),(86,y+25),(2,y+25)],'mad',1.2,2,False)
+    if i:
+        c.e(42,45,7,7,'pap',.6,5); [c.px(a,b,'coal',0) for a in(39,40,44,45) for b in(44,45)]; c.l([(38,50),(46,50)],1,'coal',1); c.l([(48,58),(56,40),(60,33)],2,'pap',3)
+    return c.out()
+def pilha_papel():
+    """processos empilhados e tortos, 48x72"""
+    c=S(48,72); r=np.random.default_rng(93)
+    for k in range(11):
+        x=24+r.uniform(-4,4); w=15+r.uniform(-2,3); y=68-k*6; c.f([(x-w,y-4),(x+w,y-5),(x+w,y+1),(x-w,y+2)],'pap' if k%4!=2 else 'tap',.5,3,False); c.l([(x-w+2,y-1),(x+w-2,y-2)],1,'pap',1)
+        if k%3==0: c.e(x+w-5,y-1.6,2.4,2,'crm',.8,1)
+    return c.out()
+def mesa_arquivo():
+    """a mesa do arquivista: luminaria, cinzeiro com a bituca acesa, pasta de fiador e uma peca de impressora, 96x64"""
+    c=S(96,64); c.f([(2,34),(94,34),(94,41),(2,41)],'mad',1.6,3,False); c.f([(6,41),(90,41),(90,64),(6,64)],'mad',0,4,False)
+    for x in(10,62): c.f([(x,45),(x+24,45),(x+24,60),(x,60)],'mad',.8,3,False); c.e(x+12,52,2.2,1.8,'lat2',1,2)
+    c.l([(16,33),(12,22),(22,12)],2.2,'lat2',2); c.f([(17,14),(28,5),(33,14),(22,20)],'crm',.8,4); c.flat(c.poly([(24,20),(33,15),(48,33),(22,33)],False),'lat2',5); c.e(16,33,7,2.4,'lat2',.4,2)
+    c.f([(38,28),(58,27),(59,33),(37,34)],'pap',1,3,False); c.l([(41,30),(54,29)],1.2,'crm',2); c.e(55,31.4,2.4,1.6,'crm',.8,1)
+    c.e(68,32,7,3,'st',.4,2); c.l([(66,30),(73,25)],2.4,'pap',4); c.e(74,24.4,1.8,1.8,'crm',2,1)
+    for k,q in enumerate(('alm','crm','lat2')): c.f([(79+k*4,25),(82.4+k*4,25),(82.4+k*4,33),(79+k*4,33)],q,1,2,False)
+    c.f([(78,30),(92,30),(92,34),(78,34)],'coal',.6,2,False); return c.out()
+def polia():
+    """roldana do elevador, 80x80"""
+    c=S(80,80); c.e(40,40,38,38,'st',.1,8); c.e(40,40,32,32,'coal',.4,4); c.e(40,40,27,27,'lat2',.3,8)
+    for k in range(5): a=k*math.tau/5-.3; c.flat(c.ell(40+math.cos(a)*16,40+math.sin(a)*16,6.4,6.4),'coal',0)
+    c.e(40,40,7,7,'st',.9,4); c.e(40,40,2.6,2.6,'coal',0,1); return c.out()
+def contrapeso():
+    """blocos de ferro do contrapeso, 48x72"""
+    c=S(48,72); c.l([(24,0),(24,12)],3,'st',3); c.f([(18,8),(30,8),(32,16),(16,16)],'lat2',.6,3,False)
+    for k in range(3): c.f([(4,16+k*18),(44,16+k*18),(44,33+k*18),(4,33+k*18)],'st',-.4+k*.1,4,False); c.f([(10,20+k*18),(38,20+k*18),(38,29+k*18),(10,29+k*18)],'coal',.5,2,False)
+    q=np.asarray(c.out()).copy()
+    for k in range(3): m=letras_altas('5 T'); o=q[...,:3].astype(int); cola3(o,m,13,20+k*18,R['lat2'][4]); q[...,:3]=o
+    return Image.fromarray(q)
+def painel_elevador():
+    """painel da cabine: sino, ponteiro de andar, etiqueta de carga e o cabo desfiado, 88x80"""
+    c=S(88,80); c.f([(10,18),(66,18),(66,80),(10,80)],'st',-.1,5,False); c.f([(15,42),(61,42),(61,74),(15,74)],'coal',.5,3,False)
+    c.e(38,20,17,15,'lat2',.4,6); m=c.e(38,20,13,11,'pap',1,4); c.l([(38,24),(46,14)],2,'crm',2); [c.px(int(38+math.cos(a)*10),int(20+math.sin(a)*8.6),'coal',1) for a in(3.3,3.9,4.7,5.5,6.1)]
+    for k in range(6): x,y=24+(k%3)*14,51+(k//3)*14; c.e(x,y,4.4,4.4,'lat2',.6,3); c.e(x,y,2.2,2.2,'crm' if k==4 else 'pap',.8,1)
+    c.f([(2,2),(18,2),(20,12),(0,12)],'lat2',.8,5); c.e(10,14,2.6,2.2,'st',.4,1); c.l([(10,2),(10,0)],3,'lat2',3)
+    c.f([(50,60),(56,54),(72,54),(72,67),(56,67)],'lat2',1.6,3,False); c.e(56,60.4,1.5,1.5,'coal',0,1); c.l([(60,58),(69,58)],1.2,'crm',2); c.l([(60,63),(67,63)],1.2,'crm',2)
+    c.l([(80,0),(80,30)],3.4,'st',2)
+    for a,b in(((76,42),(77,34)),((80,46),(80,30)),((85,41),(83,34)),((73,36),(77,30)),((87,35),(83,29))): c.l([a,b],1.4,'st',4)
+    c.l([(80,56),(80,80)],3.4,'st',2); [c.l([(80,58),(80+d,50-abs(d))],1.3,'crm',3) for d in(-6,-3,0,3,6)]; return c.out()
+def balcao_portaria():
+    """balcao do porteiro: livro de quem deve, sineta, crachas e o halter dele, 112x64"""
+    c=S(112,64); c.f([(0,30),(112,30),(112,38),(0,38)],'ped',1.6,3,False); c.f([(4,38),(108,38),(108,64),(4,64)],'ped',.2,4,False)
+    for x in(12,46,80): c.f([(x,43),(x+20,43),(x+20,60),(x,60)],'alm',-.8,3,False)
+    c.f([(30,24),(46,21),(46,29),(30,31)],'pap',1,3,False); c.f([(46,21),(62,24),(62,31),(46,29)],'pap',.6,3,False); [c.l([(33,25.6+k*2),(43,23.6+k*2)],.9,'crm' if k==1 else 'coal',2) for k in range(3)]; [c.l([(49,23.6+k*2),(59,25.6+k*2)],.9,'crm' if k==0 else 'coal',2) for k in range(3)]
+    c.e(16,26,7,5.4,'lat2',.8,4); c.e(16,20,1.8,1.8,'lat2',1.4,1); c.f([(7,28),(25,28),(25,31),(7,31)],'coal',.6,2,False)
+    c.l([(78,25),(100,25)],2.4,'st',4)
+    for x in(76,81,97,102): c.f([(x-2,18),(x+2,18),(x+2,31),(x-2,31)],'tap' if x in(76,102) else 'coal',.8,2,False)
+    c.e(69,20,4,5,'alm',2,3); c.flat(c.ell(67.6,19.6,.9,1.2),'coal',0); c.flat(c.ell(70.6,19.6,.9,1.2),'coal',0); c.f([(65,23),(73,23),(71,29.6),(69,27),(67,29.6)],'alm',1.4,2,False); return c.out()
+def catraca():
+    """catraca de ferro, 56x56"""
+    c=S(56,56); c.f([(18,14),(42,14),(42,56),(18,56)],'st',.1,5,False); c.f([(15,8),(45,8),(45,16),(15,16)],'st',1,3,False); c.f([(24,20),(36,20),(36,28),(24,28)],'coal',0,2,False); c.l([(27,24),(33,24)],2,'crm',3)
+    for a in(2.6,3.6,1.5): c.l([(30,36),(30+math.cos(a)*24,36+math.sin(a)*13)],3.2,'st',4)
+    c.e(30,36,4.6,4.6,'lat2',.6,3); return c.out()
+def quadro_chaves():
+    """quadro de chaves: uma por corpo, todas com fila, 88x56"""
+    a=fundo(88,56,'mad',1); d=moldura(a,'lat2',2); d.rectangle([2,2,85,53],outline=esc('lat2',1)); r=np.random.default_rng(96)
+    for l in range(3):
+        for k in range(8):
+            x,y=9+k*10,8+l*16; d.point((x,y),fill=esc('st',4))
+            if r.random()<.78: q=esc(('lat2','st','alm')[int(r.integers(0,3))],3); d.ellipse([x-2,y+1,x+2,y+5],outline=q); d.line([(x,y+5),(x,y+11)],fill=q); d.line([(x,y+11),(x+2,y+11)],fill=q); d.line([(x,y+9),(x+2,y+9)],fill=q)
+    return a
 if __name__=='__main__':
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     T={f'chao_{k}':piso_torre(*v) for k,v in PISOS.items()}
     T.update(chao_4a=patio(),tijolo_torre=tijolo(),guiche=fila([guiche(i) for i in range(3)]),maquina_senha=maquina(),cordao_fila=cordao(),painel_senha=painel_senha(),cadeiras_espera=fila([cadeiras(i) for i in(0,1)]),placar_torre=placar_torre(),janela_torre=janela_torre(),velas_torre=velas(),chama_azul=vela_acesa(),espelho_rival=espelho(),portao_torre=portao_torre(),
         porta_arquivo=fila([porta_arquivo(i) for i in(0,1)]),porta_elevador=fila([porta_elevador(i) for i in(0,1)]),porta_portaria=fila([porta_portaria(i) for i in(0,1)]),
+        estante_arquivo=fila([estante_arquivo(i) for i in(0,1)]),pilha_papel=pilha_papel(),mesa_arquivo=mesa_arquivo(),polia=polia(),contrapeso=contrapeso(),painel_elevador=painel_elevador(),balcao_portaria=balcao_portaria(),catraca=catraca(),quadro_chaves=quadro_chaves(),
         placa_fila=placa('Retire sua senha','esc','au'),placa_arquivo=placa('Arquivo Morto','mad','lat2'),placa_elevador=placa('Elevador','mad','lat2'),placa_portaria=placa('Portaria','mad','lat2'),placa_subida=placa('Subida: 3 andares','mad','lat2'))
     for n,q in T.items(): q.save(f'{A}/texturas/{n}.png')
     fila([protecao(i) for i in range(4)]).save(f'{A}/efeitos/protecao.png')

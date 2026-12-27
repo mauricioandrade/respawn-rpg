@@ -86,7 +86,7 @@ A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o m
 
 Os inimigos da região 4 (Alma na Fila, Vela Penada, Guarda da Cripta, Escrivão de Chifre e Carcereiro das Almas) saem de `tools/inimigos_regiao4.py`. O Rival sai de `tools/rival.py`, que escurece a folha de cada herói e põe um contorno azul: quem mudar um herói deve gerar o Rival de novo.
 
-Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar e o espelho saem de `tools/torre.py`, junto com a lápide que marca quem o Guarda protege. As lutas da torre usam `scenes/battle/battle_torre.tscn`. As velas de chama azul são a cena `scenes/world/props/soul_candles.tscn`.
+Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar, o espelho e as peças das três rotas (estantes, mesa, polias, painel, balcão e catracas) saem de `tools/torre.py`, junto com a lápide que marca quem o Guarda protege. As lutas da torre usam `scenes/battle/battle_torre.tscn`. As velas de chama azul são a cena `scenes/world/props/soul_candles.tscn`.
 
 ## Regerar
 ```
