@@ -1,16 +1,22 @@
 extends Node
-## Toca os efeitos sonoros curtos. Os sons continuam mesmo quando a cena troca ou o palco congela.
+## Toca os efeitos sonoros curtos e a música. Os dois continuam mesmo quando a cena troca ou o palco congela.
 
 signal played(sound: AudioStream)
 
 const BUS: StringName = &"Efeitos"
+const MUSIC_BUS: StringName = &"Musica"
+const SILENCE: float = -50.0
 const VOICES: int = 24
 ## O mesmo som pedido duas vezes neste intervalo soaria só mais alto: toca uma vez.
 const REPEAT_GAP_MSEC: int = 35
 ## Sorteio do tom, para golpes repetidos não soarem iguais.
 const PITCH_SPREAD: float = 0.05
 
+var music: AudioStream
+
 var _player := AudioStreamPlayer.new()
+var _music_player := AudioStreamPlayer.new()
+var _fade: Tween
 var _last_played: Dictionary[AudioStream, int] = {}
 
 
@@ -22,6 +28,8 @@ func _ready() -> void:
 	_player.bus = BUS
 	add_child(_player)
 	_player.play()
+	_music_player.bus = MUSIC_BUS
+	add_child(_music_player)
 
 
 ## volume em decibéis. Avisos e menus tocam sempre no mesmo tom (varies = false).
@@ -33,3 +41,24 @@ func play(sound: AudioStream, volume: float = 0.0, varies: bool = true) -> void:
 	var pitch: float = randf_range(1.0 - PITCH_SPREAD, 1.0 + PITCH_SPREAD) if varies else 1.0
 	(_player.get_stream_playback() as AudioStreamPlaybackPolyphonic).play_stream(sound, 0.0, volume, pitch)
 	played.emit(sound)
+
+
+## Começa do início. Se já é ela que está tocando, segue sem recomeçar.
+func play_music(song: AudioStream) -> void:
+	if song == music:
+		return
+	music = song
+	if _fade != null:
+		_fade.kill()
+	_music_player.stream = song
+	_music_player.volume_db = 0.0
+	_music_player.play()
+
+
+func stop_music(seconds: float) -> void:
+	if music == null:
+		return
+	music = null
+	_fade = create_tween()
+	_fade.tween_property(_music_player, "volume_db", SILENCE, seconds)
+	_fade.tween_callback(_music_player.stop)

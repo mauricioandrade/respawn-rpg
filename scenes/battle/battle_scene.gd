@@ -22,6 +22,9 @@ const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
 const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
+const MUSIC: AudioStream = preload("res://assets/musica/batalha.ogg")
+## A música some rápido para a vitória e a derrota aparecerem.
+const MUSIC_FADE: float = 0.4
 const HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.wav")
 const BIG_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_forte.wav")
 const HERO_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_no_heroi.wav")
@@ -83,6 +86,7 @@ func _ready() -> void:
 	if GameState.battle == null:
 		GameState.battle = BattleRequest.new([DEFAULT_ENEMY], DEFAULT_ROOM, Vector3(-7, 0, 1.5))
 	_request = GameState.battle
+	AudioBus.play_music(MUSIC)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	var progress: HeroProgress = GameState.progress
@@ -104,6 +108,11 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	for i: int in _enemy_units.size():
 		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height)
+
+
+# Qualquer que seja a saída, a música da luta não vai para o mapa.
+func _exit_tree() -> void:
+	AudioBus.stop_music(MUSIC_FADE)
 
 
 func _place_units() -> void:
@@ -141,6 +150,7 @@ func _run(events: Array[BattleEvent]) -> void:
 			leave.call(battle.outcome)
 		Battle.Outcome.FLED:
 			GameState.progress.keep_from(battle)
+			AudioBus.stop_music(MUSIC_FADE)
 			AudioBus.play(FLEE_SOUND)
 			_ui.say("Você fugiu!")
 			await _pause(0.7)
@@ -155,6 +165,7 @@ func _show_victory() -> void:
 	var text: String = "Venceu em %d turnos.\n" % battle.turn
 	if reward.experience > 0:
 		text += "+%d de experiência\n" % reward.experience
+	AudioBus.stop_music(MUSIC_FADE)
 	AudioBus.play(VICTORY_SOUND, 0.0, false)
 	await _ui.show_ending("VITÓRIA!", text + "+%d moedas" % reward.coins)
 	if reward.new_level > 0:
@@ -166,6 +177,7 @@ func _show_victory() -> void:
 
 
 func _show_defeat() -> void:
+	AudioBus.stop_music(MUSIC_FADE)
 	AudioBus.play(DEFEAT_SOUND, 0.0, false)
 	await _ui.show_ending("DEUS", SCOLDS.lines.pick_random())
 	if _mode.retry_life_bonus > 0.0 and not _request.is_retry:

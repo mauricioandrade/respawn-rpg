@@ -25,3 +25,27 @@ func test_the_same_sound_plays_again_after_the_gap() -> void:
 	OS.delay_msec(AudioBus.REPEAT_GAP_MSEC + 10)
 	AudioBus.play(SOUND)
 	assert_signal_emit_count(AudioBus, "played", 2)
+
+
+func test_asking_for_the_same_song_does_not_restart_it() -> void:
+	AudioBus.play_music(BattleScene.MUSIC)
+	var playback: AudioStreamPlayback = AudioBus._music_player.get_stream_playback()
+	AudioBus.play_music(BattleScene.MUSIC)
+	assert_same(AudioBus._music_player.get_stream_playback(), playback)
+	AudioBus.stop_music(0.05)
+	await wait_seconds(0.3)
+	assert_false(AudioBus._music_player.playing)
+
+
+func test_a_song_asked_during_the_fade_plays_at_full_volume() -> void:
+	AudioBus.play_music(BattleScene.MUSIC)
+	AudioBus.stop_music(0.1)
+	AudioBus.play_music(BattleScene.MUSIC)
+	await wait_seconds(0.3)
+	assert_true(AudioBus._music_player.playing)
+	assert_eq(AudioBus._music_player.volume_db, 0.0)
+	AudioBus.stop_music(0.0)
+
+
+func test_the_battle_song_repeats() -> void:
+	assert_true((BattleScene.MUSIC as AudioStreamOggVorbis).loop)
