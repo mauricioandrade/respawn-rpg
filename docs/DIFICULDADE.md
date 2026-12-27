@@ -152,6 +152,38 @@ Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas 
 | Escaravelho Blindado | 170 | 37 | 60 (15 no fogo) |
 | Verme da Refinaria | 430 | 48 | 18 |
 
+## Região 4
+`tests/simulation/test_region_four_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa, com o mesmo jogador simulado: ele erra uma ação em cada quatro. Cada herói chega no nível 14, com as três lições, as duas fusões e três poções. A subida tem três lutas seguidas entre uma fogueira e outra, e ninguém sobe de nível no meio dela. O Rival aparece no nível 16. Aceita até 7 pontos de diferença.
+
+| Vitória contra o Rival | História | Aventura | Isekai Raiz |
+|---|---|---|---|
+| Dodo | 98% | 54% | 18% |
+| Binga | 100% | 63% | 26% |
+| Daniel | 100% | 60% | 11% |
+| Gustavo | 94% | 61% | 38% |
+| Serginho | 99% | 60% | 30% |
+| Rael | 99% | 56% | 21% |
+| Mauricio Joker | 100% | 55% | 14% |
+| Anderson Cagnin | 99% | 66% | 25% |
+| Pedro Polises | 100% | 63% | 33% |
+
+A meta em Aventura é de 50 a 65%. O Anderson fica no limite: 66% aqui e 64% em outra medida, com 500 campanhas. Quem não erra nenhuma ação vence quase sempre: o Rival cobra atenção, não sorte.
+
+Em Aventura as vitórias levam de 12 a 16 turnos, e 18 com o Daniel e o Serginho. As lutas comuns custam até 25% da vida, e o Carcereiro das Almas, até 35%.
+
+- **Nenhum golpe do Rival passa de 60% da vida**, nem o Espelho no máximo.
+- **O Espelho** devolve 1,5 vez o último dano do herói, com um mínimo e um máximo. Terminar o turno com um golpe fraco, ou defender, é a resposta.
+- A vida e o ataque do Rival mudam conforme o herói, porque cada classe tem um ritmo. A defesa é 20 para todos.
+
+| | Vida | Ataque | Defesa |
+|---|---|---|---|
+| Alma na Fila | 72 | 27 | 16 |
+| Vela Penada | 56 | 28 | 14 |
+| Guarda da Cripta | 60 | 28 | 18 |
+| Escrivão de Chifre | 84 | 30 | 15 |
+| Carcereiro das Almas | 225 | 54 | 20 |
+| O Rival | 350 a 500 | 40 a 100 | 20 |
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

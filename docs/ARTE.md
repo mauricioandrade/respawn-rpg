@@ -84,6 +84,10 @@ Os inimigos da região 3 (Minhoca de Graxa, Besouro de Betume, Boi de Carga, Dia
 
 A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o manômetro, as placas, a planta dos oleodutos e as peças das três rotas (portas, painel, bigorna, carroça e mala) saem de `tools/deserto.py`. As lutas do deserto usam `scenes/battle/battle_deserto.tscn`. O óleo e o fogo no chão da batalha são montados em `scenes/battle/floor_view.gd`, e os efeitos deles saem de `tools/efeitos.py`.
 
+Os inimigos da região 4 (Alma na Fila, Vela Penada, Guarda da Cripta, Escrivão de Chifre e Carcereiro das Almas) saem de `tools/inimigos_regiao4.py`. O Rival sai de `tools/rival.py`, que escurece a folha de cada herói e põe um contorno azul: quem mudar um herói deve gerar o Rival de novo.
+
+Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar e o espelho saem de `tools/torre.py`, junto com a lápide que marca quem o Guarda protege. As lutas da torre usam `scenes/battle/battle_torre.tscn`. As velas de chama azul são a cena `scenes/world/props/soul_candles.tscn`.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
@@ -93,7 +97,7 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, inimigos das regiões 4 e 5, Rei Demônio, demais NPCs, ícones.
+Animação de queda, ataque com roupa da Terra, inimigos da região 5, Rei Demônio, demais NPCs, ícones.
 
 ## Som
 Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/batalha/`, e os do mapa, de `tools/sons_mundo.py` para `assets/sons/mundo/`. As peças de síntese ficam em `tools/sintese.py`. São sintetizados do zero, sem gravação de terceiros, e todos têm o mesmo volume percebido; a tabela `SOFTER` de cada arquivo diz quais ficam mais baixos.
@@ -104,5 +108,5 @@ Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/b
 - **Listas:** toda tela de escolha usa `MenuSounds`.
 - **Quem toca:** `AudioBus.play(som, volume)`, no canal `Efeitos` de `default_bus_layout.tres`. Um limitador na saída impede que muitos sons juntos estourem.
 - **Música:** sai de `tools/musica.py` para `assets/musica/`, em OGG (precisa do pacote `soundfile`). Cada tema é uma lista de acordes e notas escrita no próprio arquivo, sem melodia de terceiros, e repete sem emenda: no import, `loop` fica ligado. `AudioBus.play_music` toca no canal `Musica`, mais baixo que os efeitos. O volume que o jogador escolhe em `Settings` é somado ao de cada canal.
-- **Temas:** batalha (ré menor, rápido), chefe (mi menor, mais rápido ainda), título (o motivo da batalha em tom maior), região 1 (flauta e harpa), região 2 (valsa de caixinha de música) e região 3 (palheta e tambor de mão). Os do mapa são mais baixos que os das lutas.
+- **Temas:** batalha (ré menor, rápido), chefe (mi menor, mais rápido ainda), título (o motivo da batalha em tom maior), região 1 (flauta e harpa), região 2 (valsa de caixinha de música), região 3 (palheta e tambor de mão) e região 4 (música de sala de espera, com coro e o sininho da senha). Os do mapa são mais baixos que os das lutas.
 - **Quando toca:** cada sala diz a sua em `Room.music`; ela segue de sala em sala e, depois da luta, volta de onde parou. A do chefe toca quando há um inimigo com `is_boss`. A abertura não tem música.

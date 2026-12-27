@@ -101,6 +101,19 @@ O portão dos fundos da 2G abre depois da Diretora. O herói chega no nível 10 
 | 3I Poço em Chamas | 24 x 14 | Rota opcional. Dois Diabretes. A torre pegando fogo ilumina a sala. A bigorna ensina Tanque Cheio (Binga), Fiado (Gustavo) ou Serra Quente (Rael) |
 | 3J Tempestade | 24 x 14 | Rota opcional. Boi com Minhoca. Areia voando e uma carroça enterrada. A mala do viajante ensina Duo (Daniel), Reposição (Serginho) ou Habeas Corpus (Mauricio) |
 
+## Quarta região, sala a sala
+A passagem no fundo do tanque (3G) abre depois do Verme. O herói chega no nível 14 e encontra o Rival no 16. A torre é a fila de espera do além: senha, guichê fechado e carimbo de indeferido.
+
+| Sala | Tamanho | Conteúdo |
+|---|---|---|
+| 4A Pé da torre | 32 x 12 | Sem luta. Máquina de senha, quem ficou esperando e o portão, com o deserto atrás |
+| 4B Atendimento | 28 x 16 | Uma Vela Penada sozinha ensina que a magia também se perde. Guichês fechados e o painel parado no 0003 |
+| 4C Corredor da fila | 36 x 12 | Guarda com Alma; Escrivão com Vela. O único guichê aceso está vazio |
+| 4D Encruzilhada | 26 x 14 | Sem luta. Baú com 35 moedas e as três portas das rotas, ainda fechadas: Arquivo Morto, Elevador e Portaria |
+| 4E Fogueira | 16 x 12 | Fogueira, filial do Cogu e o placar de quem subiu, com o nome de outro herói |
+| 4F A subida | 32 x 14 | Três lutas sem descanso: Alma com Vela, Guarda com Escrivão e o Carcereiro das Almas, a Prova da região |
+| 4G Topo | 24 x 14 | Fogueira na chegada, o espelho e o Rival, que é a sombra do herói escolhido |
+
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco
 - [ ] Nada em primeiro plano cobre o herói
