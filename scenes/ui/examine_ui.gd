@@ -11,6 +11,9 @@ var _camera: Camera3D
 var _points: Array[ExaminePoint] = []
 var _near: ExaminePoint
 
+## Espaço para a moldura, dos dois lados do texto.
+const PROMPT_MARGIN: float = 16.0
+
 @onready var _prompt: Control = $Prompt
 @onready var _prompt_label: Label = $Prompt/Label
 @onready var _box: DialogueBox = $Box
@@ -30,6 +33,7 @@ func _process(_delta: float) -> void:
 	_prompt.visible = _near != null
 	if _near != null:
 		_prompt_label.text = "[E] %s" % _near.action
+		_prompt.size.x = maxf(_prompt.custom_minimum_size.x, _prompt_label.get_minimum_size().x + PROMPT_MARGIN)
 		var head: Vector3 = _hero.get_global_transform_interpolated().origin + Vector3.UP * HEAD_HEIGHT
 		var place: Vector2 = (_camera.unproject_position(head) - offset) / scale
 		_prompt.position = (place - Vector2(_prompt.size.x / 2.0, _prompt.size.y)).round()

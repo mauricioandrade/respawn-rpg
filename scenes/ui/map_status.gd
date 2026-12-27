@@ -3,7 +3,7 @@ extends PixelCanvas
 ## Nível, vida, magia, experiência e moedas do herói, no canto do mapa.
 
 const BAR_X: float = 10.0
-const BAR_WIDTH: float = 100.0
+const BAR_WIDTH: float = 124.0
 const LIFE := Color("e2503f")
 const MAGIC := Color("3a8cec")
 const EXPERIENCE := Color("ebb83f")

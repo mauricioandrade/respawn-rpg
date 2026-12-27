@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://data/heroes/daniel.tres" id="daniel"]
 [ext_resource type="Resource" path="res://data/heroes/gustavo.tres" id="gustavo"]
 [ext_resource type="Resource" path="res://data/heroes/serginho.tres" id="serginho"]
+[ext_resource type="Resource" path="res://data/heroes/rael.tres" id="rael"]
+[ext_resource type="Resource" path="res://data/heroes/mauricio.tres" id="mauricio"]
 [ext_resource type="Resource" path="res://data/modes/historia.tres" id="historia"]
 [ext_resource type="Resource" path="res://data/modes/aventura.tres" id="aventura"]
 [ext_resource type="Resource" path="res://data/modes/isekai_raiz.tres" id="isekai_raiz"]
@@ -24,7 +26,7 @@ shader = ExtResource("light")
 
 [node name="HeroSelect" type="CanvasLayer"]
 script = ExtResource("main")
-heroes = Array[ExtResource("hd")]([ExtResource("binga"), ExtResource("dodo"), ExtResource("daniel"), ExtResource("gustavo"), ExtResource("serginho")])
+heroes = Array[ExtResource("hd")]([ExtResource("binga"), ExtResource("dodo"), ExtResource("daniel"), ExtResource("gustavo"), ExtResource("serginho"), ExtResource("rael"), ExtResource("mauricio")])
 modes = Array[ExtResource("md")]([ExtResource("historia"), ExtResource("aventura"), ExtResource("isekai_raiz")])
 
 [node name="Screen" type="Control" parent="."]
@@ -199,26 +201,26 @@ theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
 
 [node name="SideTitle" type="Label" parent="Screen"]
 offset_left = 286.0
-offset_top = 172.0
+offset_top = 184.0
 offset_right = 462.0
-offset_bottom = 180.0
+offset_bottom = 192.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.922, 0.722, 0.247, 1)
 horizontal_alignment = 1
 
 [node name="SideText" type="Label" parent="Screen"]
 offset_left = 286.0
-offset_top = 186.0
+offset_top = 198.0
 offset_right = 462.0
-offset_bottom = 194.0
+offset_bottom = 206.0
 mouse_filter = 2
 horizontal_alignment = 1
 
 [node name="Options" type="Control" parent="Screen"]
 offset_left = 286.0
-offset_top = 186.0
+offset_top = 198.0
 offset_right = 462.0
-offset_bottom = 222.0
+offset_bottom = 234.0
 mouse_filter = 2
 
 [node name="Hint" type="Label" parent="Screen"]

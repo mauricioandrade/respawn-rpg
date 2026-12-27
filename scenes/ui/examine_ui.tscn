@@ -10,6 +10,7 @@ script = ExtResource("main")
 
 [node name="Prompt" type="Control" parent="."]
 visible = false
+custom_minimum_size = Vector2(112, 18)
 texture_filter = 1
 offset_right = 112.0
 offset_bottom = 18.0
@@ -18,8 +19,8 @@ theme = ExtResource("theme")
 script = ExtResource("panel")
 
 [node name="Label" type="Label" parent="Prompt"]
+anchor_right = 1.0
 offset_top = 5.0
-offset_right = 112.0
 offset_bottom = 13.0
 text = "[E] Examinar"
 horizontal_alignment = 1
