@@ -11,6 +11,10 @@ const GOLD_LIGHT := Color("ffe27a")
 const MUTED := Color("b8bed8")
 const DISABLED := Color("5a6592")
 const NO_TARGET: int = -1
+const COMBO_TEXTS: Dictionary[CardHand.Combo, String] = {
+	CardHand.Combo.ALL_SAME: "\nTrinca: em dobro!",
+	CardHand.Combo.ALL_DIFFERENT: "\nTrês cores: acerta todos!",
+}
 
 
 class Option:
@@ -19,6 +23,8 @@ class Option:
 	var choose: Callable
 	var is_enabled: bool
 	var target: int = NO_TARGET
+	## Cor do texto quando não está escolhida.
+	var color: Color = MUTED
 
 	func _init(text: String, details: String, action: Callable, enabled: bool = true) -> void:
 		label = text
@@ -73,7 +79,7 @@ func _show_root() -> void:
 		flee_text = "Não dá para fugir de um chefe."
 	var has_items: bool = _battle.items.values().any(func(amount: int) -> bool: return amount > 0)
 	_show_options([
-		Option.new(attack.display_name, SkillText.describe(attack, _battle.hero.data.gauge), _pick_skill.bind(attack)),
+		Option.new(attack.display_name, SkillText.describe(attack, _battle.hero.data), _pick_skill.bind(attack)),
 		Option.new("Habilidade", "Golpes da sua classe.", _show_skills),
 		Option.new("Item", "Usa algo da bolsa." if has_items else "A bolsa está vazia.", _show_items, has_items),
 		Option.new("Defender", "Recebe menos da metade do dano neste turno.", _choose.bind(BattleAction.defend())),
@@ -84,15 +90,51 @@ func _show_root() -> void:
 func _show_skills() -> void:
 	var options: Array[Option] = []
 	for skill: SkillData in _battle.hero.data.skills:
-		var details: String = SkillText.describe(skill, _battle.hero.data.gauge)
-		var is_ready: bool = _targets().any(
-			func(target: int) -> bool: return _battle.is_valid(BattleAction.use_skill(skill, target))
-		)
+		var details: String = SkillText.describe(skill, _battle.hero.data)
+		var is_ready: bool = _is_ready(skill) or skill.variants.any(_is_ready)
 		if not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
 		elif skill.intent_effect != SkillData.IntentEffect.NONE and _battle.hero.can_pay(skill) and not is_ready:
 			details = "Não pega duas vezes seguidas."
+		elif skill.card_use == SkillData.CardUse.KEEP and _battle.hero.hand.sleeve != null:
+			details = "A manga já tem uma carta."
+		elif skill.card_use == SkillData.CardUse.REPEAT and _battle.hero.hand.last_played == null:
+			details = "Jogue uma carta antes."
 		options.append(Option.new(skill.display_name, details, _pick_skill.bind(skill), is_ready))
+	_show_options(options, _show_root)
+
+
+func _is_ready(skill: SkillData) -> bool:
+	return _battle.valid_actions().any(func(action: BattleAction) -> bool: return action.skill == skill)
+
+
+func _show_variants(skill: SkillData) -> void:
+	var options: Array[Option] = []
+	for variant: SkillData in skill.variants:
+		var details: String = SkillText.describe(variant, _battle.hero.data)
+		options.append(Option.new(variant.display_name, details, _pick_skill.bind(variant), _is_ready(variant)))
+	_show_options(options, _show_skills)
+
+
+func _show_cards(skill: SkillData) -> void:
+	var hand: CardHand = _battle.hero.hand
+	var places: Array = range(hand.cards.size())
+	if skill.card_use == SkillData.CardUse.PLAY and hand.sleeve != null:
+		places.append(CardHand.SLEEVE)
+	var options: Array[Option] = []
+	for place: int in places:
+		var card: CardData = hand.at(place)
+		var text: String = "Manga: " + card.display_name if place == CardHand.SLEEVE else card.display_name
+		var details: String = card.skill.description
+		var pick: Callable = _choose.bind(BattleAction.use_skill(skill, 0, place))
+		if skill.card_use == SkillData.CardUse.PLAY:
+			var combo: CardHand.Combo = hand.combo_with(card)
+			details += COMBO_TEXTS.get(combo, "")
+			# Quem acerta todos não precisa escolher um.
+			pick = _pick_target.bind(skill, place, combo != CardHand.Combo.ALL_DIFFERENT)
+		var option := Option.new(text, details, pick)
+		option.color = card.color
+		options.append(option)
 	_show_options(options, _show_root)
 
 
@@ -107,13 +149,22 @@ func _show_items() -> void:
 
 
 func _pick_skill(skill: SkillData) -> void:
+	if not skill.variants.is_empty():
+		_show_variants(skill)
+	elif skill.needs_card():
+		_show_cards(skill)
+	else:
+		_pick_target(skill, 0, skill.needs_target())
+
+
+func _pick_target(skill: SkillData, card: int, needs_target: bool) -> void:
 	var targets: Array[int] = _targets()
-	if not skill.needs_target() or targets.size() == 1:
-		_choose(BattleAction.use_skill(skill, targets[0]))
+	if not needs_target or targets.size() == 1:
+		_choose(BattleAction.use_skill(skill, targets[0], card))
 		return
 	var options: Array[Option] = []
 	for target: int in targets:
-		var action := BattleAction.use_skill(skill, target)
+		var action := BattleAction.use_skill(skill, target, card)
 		# Só o primeiro nome, para caber na coluna.
 		var short_name: String = _battle.enemies[target].data.display_name.get_slice(" ", 0)
 		var option := Option.new(short_name, _target_text(skill, target), _choose.bind(action), _battle.is_valid(action))
@@ -166,7 +217,7 @@ func _select(index: int) -> void:
 	_index = index
 	for i: int in _options.size():
 		_labels[i].text = ("> " if i == index else "  ") + _options[i].label
-		var color: Color = GOLD_LIGHT if i == index else MUTED
+		var color: Color = GOLD_LIGHT if i == index else _options[i].color
 		_labels[i].add_theme_color_override("font_color", color if _options[i].is_enabled else DISABLED)
 	description_changed.emit(_options[index].description)
 	target_pointed.emit(_options[index].target)

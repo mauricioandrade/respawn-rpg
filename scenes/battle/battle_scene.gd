@@ -22,6 +22,11 @@ const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
 const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const STATUS_PATH: String = "res://data/status/%s.tres"
+const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
+	CardHand.Combo.NONE: "!",
+	CardHand.Combo.ALL_SAME: ": trinca, em dobro!",
+	CardHand.Combo.ALL_DIFFERENT: ": três cores, acerta todos!",
+}
 const DAMAGE := Color("fff3a6")
 const HURT := Color("ff8d5a")
 const HEAL := Color("9be07f")
@@ -41,6 +46,8 @@ var _enemy_life: Array[float] = []
 var _skill: SkillData
 # Efeito do golpe em andamento: diz o peso do próximo dano.
 var _effect: EffectData
+# Doses de cada tipo no herói: o desenho em volta dele é um só.
+var _doses: Dictionary[StringName, int] = {}
 # Em golpe que pega todos, os resultados saem quase juntos.
 var _pace: float = 1.0
 
@@ -97,7 +104,8 @@ func _place_units() -> void:
 func _on_action_chosen(action: BattleAction) -> void:
 	_skill = action.skill
 	var flees: bool = action.kind == BattleAction.Kind.FLEE
-	_ui.status.set_actions(0 if flees else battle.actions_left - 1)
+	var spent: int = 0 if _skill != null and _skill.is_free else 1
+	_ui.status.set_actions(0 if flees else battle.actions_left - spent)
 	_run(battle.act(action))
 
 
@@ -202,6 +210,31 @@ func _play(event: BattleEvent) -> void:
 				await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.CURSE_ENDED:
 			_enemy_units[event.target].remove_status(_status(event.key))
+		BattleEvent.Type.CURSE_HURT:
+			_effect = _status(event.key).hurt_effect
+			_pace = AREA_PACE
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _play_damage(event)
+		BattleEvent.Type.INK_CHANGED:
+			_ui.status.set_ink(event.target, int(event.amount))
+		BattleEvent.Type.DRINK_ADDED:
+			_change_doses(event.key, 1)
+			var drink: StatusData = _status(event.key)
+			_ui.pop_number(_head(BattleEvent.HERO), drink.display_name, drink.color)
+			await _pause(0.3)
+		BattleEvent.Type.DRINK_ENDED:
+			_change_doses(event.key, -1)
+		BattleEvent.Type.OVERDOSE:
+			var lab: LabData = _hero_data.battle.lab
+			_ui.say(lab.overdose_message)
+			_effect = lab.overdose_effect
+			await _effects.play(_effect, _hero_unit, [_hero_unit])
+			_hero_unit.hurt()
+			await _pause(0.6)
+		BattleEvent.Type.HAND_CHANGED:
+			_ui.status.show_hand(battle.hero.hand)
+		BattleEvent.Type.CARD_PLAYED:
+			await _play_card(event)
 		BattleEvent.Type.PUNISHED:
 			var curse: StatusData = _status(event.key)
 			_ui.say(curse.punish_message)
@@ -261,12 +294,32 @@ func _play_action(event: BattleEvent) -> void:
 		_effect = POTION.effect
 		await _effects.play(_effect, _hero_unit, [])
 	else:
-		_ui.say("%s usa %s!" % [_hero_data.display_name, _skill.display_name])
+		_ui.say("%s usa %s!" % [_hero_data.display_name, _spoken_name(_skill)])
 		var is_crooked: bool = event.amount > 0.0
 		if is_crooked:
 			_ui.say("A flecha saiu torta!")
 		_effect = _skill.crooked_effect if is_crooked else _skill.effect
 		await _effects.play(_effect, _hero_unit, _units_hit(event.target))
+
+
+func _play_card(event: BattleEvent) -> void:
+	var cards: Array[CardData] = _hero_data.battle.deck.cards
+	var card: CardData = cards[cards.find_custom(func(other: CardData) -> bool: return other.id == event.key)]
+	var combo: CardHand.Combo = int(event.amount) as CardHand.Combo
+	_pace = AREA_PACE if event.target == BattleEvent.ALL_ENEMIES else 1.0
+	_ui.say("Carta %s%s" % [card.display_name.to_lower(), COMBO_SHOUTS[combo]])
+	_effect = card.skill.effect
+	await _effects.play(_effect, _hero_unit, _units_hit(event.target))
+
+
+func _change_doses(status: StringName, difference: int) -> void:
+	var before: int = _doses.get(status, 0)
+	_doses[status] = before + difference
+	_ui.status.change_doses(difference)
+	if before == 0:
+		_hero_unit.add_status(_status(status))
+	elif _doses[status] == 0:
+		_hero_unit.remove_status(_status(status))
 
 
 func _play_shell(target: int, is_broken: bool) -> void:
@@ -324,3 +377,11 @@ func _freeze(seconds: float) -> void:
 
 func _pause(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
+
+
+## Beber e arremessar são jeitos de usar uma fórmula: o aviso diz o nome dela.
+func _spoken_name(skill: SkillData) -> String:
+	for known: SkillData in battle.hero.data.skills:
+		if skill in known.variants:
+			return known.display_name
+	return skill.display_name

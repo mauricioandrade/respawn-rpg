@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/chuva_de_cartas.tres" id="fx_chuva_de_cartas"]
+
+[resource]
+script = ExtResource("1")
+id = &"chuva_de_cartas"
+display_name = "Chuva de Cartas"
+description = "A mão toda de uma vez, a 70% da força."
+scope = 1
+magic_cost = 18
+card_use = 4
+card_strength = 0.7
+effect = ExtResource("fx_chuva_de_cartas")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/jato_de_tinta.tres" id="fx_jato_de_tinta"]
+
+[resource]
+script = ExtResource("1")
+id = &"jato_de_tinta"
+display_name = "Jato de Tinta"
+description = "Repõe 1 dose da tinta que mais falta."
+scope = 1
+power = 37.0
+ink_gain = 1
+effect = ExtResource("fx_jato_de_tinta")

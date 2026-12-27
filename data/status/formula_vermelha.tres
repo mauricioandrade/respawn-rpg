@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bolhas_vermelhas.png" id="bolhas_vermelhas"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("bolhas_vermelhas")
+frames = 10
+fps = 8.0
+duration = 1.25
+loop_from = 0
+anchor = 0.0
+is_mirrored = false
+offset = Vector3(0, 1.9, -0.15)
+glow = 1.0
+
+[resource]
+script = ExtResource("status")
+id = &"formula_vermelha"
+display_name = "Ataque +"
+color = Color(0.89, 0.31, 0.25, 1)
+tint = Color(1.2, 0.94, 0.9, 1)
+loop = SubResource("step_1")

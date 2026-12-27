@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/pedro.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/pedro.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/pedro_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/pedro_batalha.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/herois/pedro_terra.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/retratos/pedro_terra.png" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"pedro"
+display_name = "Pedro Polises"
+class_label = "Mago das Cartas"
+tagline = "Contava repetição,
+agora conta cartas."
+difficulty_label = "Média"
+prologue = "res://scenes/prologue/gym.tscn"
+first_room = &"room_1a_pedro"
+map_ability = &"levantar"
+walk_sheet = ExtResource("2")
+earth_sheet = ExtResource("6")
+battle_sheet = ExtResource("5")
+portrait = ExtResource("3")
+earth_portrait = ExtResource("7")
+accent = Color(0.3, 0.45, 0.85, 1)
+accent_light = Color(1, 0.78, 0.35, 1)
+life_bars = 5
+magic_bars = 5
+defense_bars = 3
+battle = ExtResource("4")

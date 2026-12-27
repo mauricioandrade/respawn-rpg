@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/carta_amarela.tres" id="fx_carta_amarela"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"ofuscado"
+hit_multiplier = 0.75
+
+[resource]
+script = ExtResource("1")
+id = &"carta_amarela"
+display_name = "Amarela"
+description = "Dano médio. O golpe dele sai mais fraco."
+scope = 1
+power = 28.0
+effect = ExtResource("fx_carta_amarela")
+curse = SubResource("curse")

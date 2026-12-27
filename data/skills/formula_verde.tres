@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/beber_verde.tres" id="fx_beber_verde"]
+[ext_resource type="Resource" path="res://data/skills/beber_verde.tres" id="beber_verde"]
+[ext_resource type="Resource" path="res://data/skills/arremessar_verde.tres" id="arremessar_verde"]
+
+[resource]
+script = ExtResource("1")
+id = &"formula_verde"
+display_name = "Fórmula Verde"
+description = "Beba: cura. Arremesse: veneno."
+effect = ExtResource("fx_beber_verde")
+variants = Array[ExtResource("1")]([ExtResource("beber_verde"), ExtResource("arremessar_verde")])

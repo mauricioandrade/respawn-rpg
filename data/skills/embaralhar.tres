@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/embaralhar.tres" id="fx_embaralhar"]
+
+[resource]
+script = ExtResource("1")
+id = &"embaralhar"
+display_name = "Embaralhar"
+description = "Troca a mão inteira. Devolve 3 de magia."
+magic_restored = 3
+card_use = 5
+effect = ExtResource("fx_embaralhar")

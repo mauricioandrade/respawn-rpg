@@ -54,14 +54,14 @@ func _on_pointed(index: int) -> void:
 	var progress: HeroProgress = GameState.progress
 	if index < _skills.size():
 		var skill: SkillData = _skills[index]
-		_details.text = SkillText.describe(skill, progress.stats.gauge)
+		_details.text = SkillText.describe(skill, progress.stats)
 		if not progress.can_toggle(skill):
 			_details.text += "\nLeve pelo menos uma." if progress.is_equipped(skill) else "\nTire outra para levar esta."
 	elif index < _skills.size() + _fusions.size():
 		var fusion: FusionData = _fusions[index - _skills.size()]
 		if progress.can_fuse(fusion):
 			_details.text = "%s\n%s\nVocê não perde nenhuma das duas." % [
-				_recipe(fusion), SkillText.describe(fusion.result, progress.stats.gauge)
+				_recipe(fusion), SkillText.describe(fusion.result, progress.stats)
 			]
 		else:
 			_details.text = "Uma fusão. Ainda falta aprender algo."

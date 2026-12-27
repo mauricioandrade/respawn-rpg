@@ -3,12 +3,19 @@ extends RefCounted
 ## Texto que explica uma habilidade, igual na batalha e na fogueira.
 
 
-static func describe(skill: SkillData, gauge: GaugeData) -> String:
+static func describe(skill: SkillData, hero: HeroBattleData) -> String:
 	var text: String = skill.description
 	if skill.magic_cost > 0:
 		text += "\nCusta %d de magia." % skill.magic_cost
 	if skill.gauge_cost > 0 and skill.empties_gauge:
-		text += "\nGasta o %s." % gauge.display_name
+		text += "\nGasta o %s." % hero.gauge.display_name
 	elif skill.gauge_cost > 0:
-		text += "\nCusta %d de %s." % [skill.gauge_cost, gauge.display_name]
+		text += "\nCusta %d de %s." % [skill.gauge_cost, hero.gauge.display_name]
+	var ink_cost: Array[int] = skill.ink_cost if skill.variants.is_empty() else skill.variants[0].ink_cost
+	var inks: Array[String] = []
+	for i: int in ink_cost.size():
+		if ink_cost[i] > 0:
+			inks.append("%d %s" % [ink_cost[i], hero.lab.ink_names[i]])
+	if not inks.is_empty():
+		text += "\nGasta %s." % " e ".join(inks) if inks.size() < 3 else "\nGasta %d de cada tinta." % ink_cost.max()
 	return text

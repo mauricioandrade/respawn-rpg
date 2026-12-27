@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/arremessar_azul.tres" id="fx_arremessar_azul"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"manchado"
+hit_multiplier = 0.8
+
+[resource]
+script = ExtResource("1")
+id = &"arremessar_azul"
+display_name = "Arremessar"
+description = "Dano. O golpe dele sai 20% mais fraco."
+scope = 1
+power = 30.0
+effect = ExtResource("fx_arremessar_azul")
+curse = SubResource("curse")
+ink_cost = Array[int]([1, 1, 0])

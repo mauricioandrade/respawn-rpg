@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Resource" path="res://data/skills/jogar_carta.tres" id="jogar_carta"]
+[ext_resource type="Resource" path="res://data/skills/embaralhar.tres" id="embaralhar"]
+[ext_resource type="Resource" path="res://data/skills/carta_na_manga.tres" id="carta_na_manga"]
+[ext_resource type="Resource" path="res://data/skills/mais_uma_repeticao.tres" id="mais_uma_repeticao"]
+[ext_resource type="Resource" path="res://data/skills/chuva_de_cartas.tres" id="chuva_de_cartas"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_chuva_de_cartas.tres" id="lesson"]
+[ext_resource type="Script" path="res://core/combat/deck_data.gd" id="deck"]
+[ext_resource type="Script" path="res://core/combat/card_data.gd" id="card"]
+[ext_resource type="Resource" path="res://data/skills/carta_vermelha.tres" id="carta_vermelha"]
+[ext_resource type="Resource" path="res://data/skills/carta_amarela.tres" id="carta_amarela"]
+[ext_resource type="Resource" path="res://data/skills/carta_azul.tres" id="carta_azul"]
+
+[sub_resource type="Resource" id="vermelha"]
+script = ExtResource("card")
+id = &"vermelha"
+display_name = "Vermelha"
+color = Color(0.95, 0.38, 0.32, 1)
+skill = ExtResource("carta_vermelha")
+
+[sub_resource type="Resource" id="amarela"]
+script = ExtResource("card")
+id = &"amarela"
+display_name = "Amarela"
+color = Color(1, 0.82, 0.32, 1)
+skill = ExtResource("carta_amarela")
+
+[sub_resource type="Resource" id="azul"]
+script = ExtResource("card")
+id = &"azul"
+display_name = "Azul"
+color = Color(0.42, 0.68, 1, 1)
+skill = ExtResource("carta_azul")
+
+[sub_resource type="Resource" id="baralho"]
+script = ExtResource("deck")
+cards = Array[ExtResource("card")]([SubResource("vermelha"), SubResource("amarela"), SubResource("azul")])
+copies = 3
+hand_size = 3
+combo_length = 3
+same_multiplier = 2.0
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("carta_na_manga")
+second = ExtResource("mais_uma_repeticao")
+result = ExtResource("chuva_de_cartas")
+lesson = ExtResource("lesson")
+
+[resource]
+script = ExtResource("1")
+life = 96.0
+magic = 22
+attack = 27.0
+defense = 16.0
+basic_attack = ExtResource("jogar_carta")
+skills = Array[ExtResource("2")]([ExtResource("embaralhar"), ExtResource("carta_na_manga")])
+later_skills = Array[ExtResource("2")]([ExtResource("mais_uma_repeticao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+deck = SubResource("baralho")

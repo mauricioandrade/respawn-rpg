@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Resource" path="res://data/skills/jato_de_tinta.tres" id="jato_de_tinta"]
+[ext_resource type="Resource" path="res://data/skills/formula_vermelha.tres" id="formula_vermelha"]
+[ext_resource type="Resource" path="res://data/skills/formula_azul.tres" id="formula_azul"]
+[ext_resource type="Resource" path="res://data/skills/trocar_cartucho.tres" id="trocar_cartucho"]
+[ext_resource type="Resource" path="res://data/skills/formula_verde.tres" id="formula_verde"]
+[ext_resource type="Resource" path="res://data/skills/tinta_preta.tres" id="tinta_preta"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_tinta_preta.tres" id="lesson"]
+[ext_resource type="Script" path="res://core/combat/lab_data.gd" id="lab"]
+[ext_resource type="Resource" path="res://data/effects/tilt_de_tinta.tres" id="fx_tilt"]
+
+[sub_resource type="Resource" id="tintas"]
+script = ExtResource("lab")
+ink_names = Array[String](["ciano", "magenta", "amarelo"])
+ink_colors = Array[Color]([Color(0.35, 0.85, 1, 1), Color(1, 0.45, 0.75, 1), Color(1, 0.85, 0.3, 1)])
+maximum = 2
+dose_limit = 3
+overdose_message = "Bebeu demais! Os efeitos somem."
+overdose_effect = ExtResource("fx_tilt")
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("formula_vermelha")
+second = ExtResource("formula_verde")
+result = ExtResource("tinta_preta")
+lesson = ExtResource("lesson")
+
+[resource]
+script = ExtResource("1")
+life = 96.0
+magic = 24
+attack = 27.0
+defense = 16.0
+basic_attack = ExtResource("jato_de_tinta")
+skills = Array[ExtResource("2")]([ExtResource("formula_vermelha"), ExtResource("formula_azul"), ExtResource("trocar_cartucho")])
+later_skills = Array[ExtResource("2")]([ExtResource("formula_verde")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+lab = SubResource("tintas")

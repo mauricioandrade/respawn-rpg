@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/beber_vermelha.tres" id="fx_beber_vermelha"]
+[ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
+
+[sub_resource type="Resource" id="drink"]
+script = ExtResource("drink_script")
+status = &"formula_vermelha"
+turns = 3
+attack_multiplier = 1.5
+
+[resource]
+script = ExtResource("1")
+id = &"beber_vermelha"
+display_name = "Beber"
+description = "Ataque +50% por 3 turnos."
+effect = ExtResource("fx_beber_vermelha")
+drink = SubResource("drink")
+ink_cost = Array[int]([0, 1, 1])
