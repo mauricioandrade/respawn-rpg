@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/agravante.tres" id="fx_agravante"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse"]
+
+[sub_resource type="Resource" id="maldicao"]
+script = ExtResource("curse")
+status = &"agravado"
+turns = 3
+defense_multiplier = 0.5
+
+[resource]
+script = ExtResource("1")
+id = &"agravante"
+display_name = "Agravante"
+description = "Defesa menor por 3 turnos, e +2 anos."
+scope = 1
+magic_cost = 5
+marks = 2
+effect = ExtResource("fx_agravante")
+curse = SubResource("maldicao")

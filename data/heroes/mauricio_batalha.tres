@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Resource" path="res://data/skills/martelada.tres" id="martelada"]
+[ext_resource type="Resource" path="res://data/skills/intimacao.tres" id="intimacao"]
+[ext_resource type="Resource" path="res://data/skills/arremesso_de_processo.tres" id="arremesso_de_processo"]
+[ext_resource type="Resource" path="res://data/skills/agravante.tres" id="agravante"]
+[ext_resource type="Resource" path="res://data/skills/sentenca.tres" id="sentenca"]
+[ext_resource type="Resource" path="res://data/skills/prisao_preventiva.tres" id="prisao_preventiva"]
+[ext_resource type="Resource" path="res://data/skills/transito_em_julgado.tres" id="transito_em_julgado"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_transito_em_julgado.tres" id="lesson"]
+[ext_resource type="Script" path="res://core/combat/mark_data.gd" id="marks"]
+
+[sub_resource type="Resource" id="marcas"]
+script = ExtResource("marks")
+display_name = "Pena"
+plate_format = "Pena %d"
+color = Color(0.8, 0.66, 1, 1)
+maximum = 10
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("intimacao")
+second = ExtResource("prisao_preventiva")
+result = ExtResource("transito_em_julgado")
+lesson = ExtResource("lesson")
+
+[resource]
+script = ExtResource("1")
+life = 100.0
+magic = 22
+attack = 27.0
+defense = 17.0
+basic_attack = ExtResource("martelada")
+skills = Array[ExtResource("2")]([ExtResource("intimacao"), ExtResource("arremesso_de_processo"), ExtResource("agravante"), ExtResource("sentenca")])
+later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+marks = SubResource("marcas")

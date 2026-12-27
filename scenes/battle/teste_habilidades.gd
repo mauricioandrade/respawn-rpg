@@ -8,6 +8,8 @@ const HEROES: Array[HeroData] = [
 	preload("res://data/heroes/daniel.tres"),
 	preload("res://data/heroes/gustavo.tres"),
 	preload("res://data/heroes/serginho.tres"),
+	preload("res://data/heroes/rael.tres"),
+	preload("res://data/heroes/mauricio.tres"),
 ]
 const MODE: ModeData = preload("res://data/modes/aventura.tres")
 const BATTLE: PackedScene = preload("res://scenes/battle/battle.tscn")

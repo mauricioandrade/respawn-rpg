@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/corte_serrado.tres" id="fx_corte_serrado"]
+
+[resource]
+script = ExtResource("1")
+id = &"corte_serrado"
+display_name = "Corte Serrado"
+description = "Gasta Rotação: mais dano e marcas."
+scope = 1
+magic_cost = 4
+power = 2.0
+power_per_gauge = 17.0
+empties_gauge = true
+marks = 1
+marks_per_gauge = 1.0
+effect = ExtResource("fx_corte_serrado")

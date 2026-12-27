@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/serrada.tres" id="fx_serrada"]
+
+[resource]
+script = ExtResource("1")
+id = &"serrada"
+display_name = "Serrada"
+description = "Corta e deixa 1 marca. Acelera a serra."
+scope = 1
+power = 27.0
+marks = 1
+marks_per_gauge = 0.34
+gauge_gain = 1
+effect = ExtResource("fx_serrada")

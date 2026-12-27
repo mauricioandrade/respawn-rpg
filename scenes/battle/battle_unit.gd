@@ -31,7 +31,7 @@ var _loop: Array[int] = IDLE_FRAMES
 var _loop_seconds: float = IDLE_SECONDS
 var _has_cast_frames: bool = false
 var _tint: Color = Color.WHITE
-var _status_sprite: EffectSprite
+var _statuses: Dictionary[StatusData, EffectSprite] = {}
 var _motion: Tween
 
 
@@ -114,22 +114,37 @@ func hurt(is_big: bool = false) -> void:
 	_motion.tween_callback(_rest)
 
 
-## status nulo tira a aparência do estado.
-func show_status(status: StatusData) -> void:
-	_tint = status.tint if status != null else Color.WHITE
+func add_status(status: StatusData) -> void:
+	var sprite: EffectSprite = null
+	if status.loop != null:
+		sprite = EffectSprite.new()
+		add_child(sprite)
+		sprite.setup(status.loop, status.loop.offset, status.loop.offset, forward, true)
+	_statuses[status] = sprite
+	_refresh_tint()
+
+
+func remove_status(status: StatusData) -> void:
+	if _statuses.get(status) != null:
+		_statuses[status].queue_free()
+	_statuses.erase(status)
+	_refresh_tint()
+
+
+func _clear_statuses() -> void:
+	for status: StatusData in _statuses.keys():
+		remove_status(status)
+
+
+# Com mais de um estado, a cor é a do último que chegou.
+func _refresh_tint() -> void:
+	_tint = Color.WHITE if _statuses.is_empty() else (_statuses.keys().back() as StatusData).tint
 	_sprite.modulate = _tint
-	if _status_sprite != null:
-		_status_sprite.queue_free()
-		_status_sprite = null
-	if status != null and status.loop != null:
-		_status_sprite = EffectSprite.new()
-		add_child(_status_sprite)
-		_status_sprite.setup(status.loop, status.loop.offset, status.loop.offset, forward, true)
 
 
 ## Cai para trás e some; o herói caído fica no chão.
 func fall(vanishes: bool) -> void:
-	show_status(null)
+	_clear_statuses()
 	_start_motion()
 	_pose(HURT_FRAME)
 	_motion.tween_property(_sprite, "rotation:z", PI / 2.0 * forward, 0.35)

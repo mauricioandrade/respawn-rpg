@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/pe_na_bunda.tres" id="fx_pe_na_bunda"]
+
+[resource]
+script = ExtResource("1")
+id = &"pe_na_bunda"
+display_name = "Pé na Bunda"
+description = "Gasta as marcas de todos num golpe só."
+scope = 2
+magic_cost = 12
+power = 25.0
+power_per_mark = 8.5
+spends_marks = true
+effect = ExtResource("fx_pe_na_bunda")

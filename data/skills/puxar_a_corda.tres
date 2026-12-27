@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/puxar_a_corda.tres" id="fx_puxar_a_corda"]
+
+[resource]
+script = ExtResource("1")
+id = &"puxar_a_corda"
+display_name = "Puxar a Corda"
+description = "Rotação no máximo. Recebe mais 5% de dano no turno."
+gauge_gain = 3
+exposure = 0.05
+effect = ExtResource("fx_puxar_a_corda")

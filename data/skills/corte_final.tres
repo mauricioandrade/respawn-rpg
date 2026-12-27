@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/corte_final.tres" id="fx_corte_final"]
+
+[resource]
+script = ExtResource("1")
+id = &"corte_final"
+display_name = "Corte Final"
+description = "Gasta as marcas: mais dano por marca."
+scope = 1
+magic_cost = 10
+power = 25.0
+power_per_mark = 8.5
+spends_marks = true
+effect = ExtResource("fx_corte_final")

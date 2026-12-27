@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/rael.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/rael.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/rael_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/rael_batalha.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/herois/rael_terra.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/retratos/rael_terra.png" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"rael"
+display_name = "Rael"
+class_label = "Guerreiro"
+tagline = "Serrava madeira na Terra,
+corações no outro mundo."
+difficulty_label = "Média"
+prologue = "res://scenes/prologue/sawmill.tscn"
+first_room = &"room_1a_rael"
+map_ability = &"serrar"
+walk_sheet = ExtResource("2")
+earth_sheet = ExtResource("6")
+battle_sheet = ExtResource("5")
+portrait = ExtResource("3")
+earth_portrait = ExtResource("7")
+accent = Color(0.95, 0.72, 0.2, 1)
+accent_light = Color(1, 0.88, 0.5, 1)
+life_bars = 6
+magic_bars = 4
+defense_bars = 4
+battle = ExtResource("4")

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="HeroData" format=3]
+
+[ext_resource type="Script" path="res://core/heroes/hero_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/herois/mauricio.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/retratos/mauricio.png" id="3"]
+[ext_resource type="Resource" path="res://data/heroes/mauricio_batalha.tres" id="4"]
+[ext_resource type="Texture2D" path="res://assets/herois/mauricio_batalha.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/herois/mauricio_terra.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/retratos/mauricio_terra.png" id="7"]
+
+[resource]
+script = ExtResource("1")
+id = &"mauricio"
+display_name = "Mauricio Joker"
+class_label = "Juiz Carrasco"
+tagline = "Estudava para concurso,
+agora dá a sentença."
+difficulty_label = "Difícil"
+prologue = "res://scenes/prologue/study_desk.tscn"
+first_room = &"room_1a_mauricio"
+map_ability = &"intimar"
+walk_sheet = ExtResource("2")
+earth_sheet = ExtResource("6")
+battle_sheet = ExtResource("5")
+portrait = ExtResource("3")
+earth_portrait = ExtResource("7")
+accent = Color(0.55, 0.2, 0.32, 1)
+accent_light = Color(0.92, 0.72, 0.4, 1)
+life_bars = 5
+magic_bars = 6
+defense_bars = 4
+battle = ExtResource("4")

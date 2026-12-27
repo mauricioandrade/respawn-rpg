@@ -192,14 +192,30 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.STATUS_ADDED:
 			var status: StatusData = _status(event.key)
-			_enemy_units[event.target].show_status(status)
+			_enemy_units[event.target].add_status(status)
 			_ui.pop_number(_head(event.target) + Vector3.DOWN * 0.7, status.display_name, status.color)
 			await _pause(0.3 * _pace)
 		BattleEvent.Type.STATUS_REMOVED:
-			_enemy_units[event.target].show_status(null)
+			_enemy_units[event.target].remove_status(_status(event.key))
 			if _skill.consumed_effect != null:
 				_effect = _skill.consumed_effect
 				await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+		BattleEvent.Type.CURSE_ENDED:
+			_enemy_units[event.target].remove_status(_status(event.key))
+		BattleEvent.Type.PUNISHED:
+			var curse: StatusData = _status(event.key)
+			_ui.say(curse.punish_message)
+			_effect = curse.punish_effect
+			_pace = 1.0
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _play_damage(event)
+		BattleEvent.Type.MARKS_CHANGED:
+			_ui.plate(event.target).set_marks(_hero_data.battle.marks, int(event.amount))
+		BattleEvent.Type.MARKS_HURT:
+			_effect = _hero_data.battle.marks.effect
+			_pace = AREA_PACE
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _play_damage(event)
 		BattleEvent.Type.SHELL_BROKEN:
 			await _play_shell(event.target, true)
 		BattleEvent.Type.SHELL_RESTORED:

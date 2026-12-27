@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/serra.png" id="serra"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra.png" id="corte_serra"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.36
+sheet = ExtResource("serra")
+frames = 4
+fps = 24.0
+duration = 0.6
+loop_from = 0
+anchor = 0.5
+glow = 1.2
+offset = Vector3(-0.3, 0.1, 0.8)
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.38
+sheet = ExtResource("estrela")
+frames = 5
+fps = 24.0
+anchor = 0.5
+offset = Vector3(0.1, 0, 0.7)
+glow = 1.4
+sparks = 14
+spark_color = Color(1, 0.78, 0.27, 1)
+spark_speed = 8.0
+light_color = Color(1, 0.78, 0.27, 1)
+light_energy = 2.2
+shake = 0.12
+spread = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.52
+sheet = ExtResource("estrela")
+frames = 5
+fps = 24.0
+anchor = 0.5
+offset = Vector3(0.1, 0, 0.7)
+glow = 1.4
+sparks = 14
+spark_color = Color(1, 0.78, 0.27, 1)
+spark_speed = 8.0
+light_color = Color(1, 0.78, 0.27, 1)
+light_energy = 2.2
+shake = 0.12
+spread = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.66
+sheet = ExtResource("estrela")
+frames = 5
+fps = 24.0
+anchor = 0.5
+offset = Vector3(0.1, 0, 0.7)
+glow = 1.4
+sparks = 14
+spark_color = Color(1, 0.78, 0.27, 1)
+spark_speed = 8.0
+light_color = Color(1, 0.78, 0.27, 1)
+light_energy = 2.2
+shake = 0.12
+spread = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.8
+sheet = ExtResource("estrela")
+frames = 5
+fps = 24.0
+anchor = 0.5
+offset = Vector3(0.1, 0, 0.7)
+glow = 1.4
+sparks = 14
+spark_color = Color(1, 0.78, 0.27, 1)
+spark_speed = 8.0
+light_color = Color(1, 0.78, 0.27, 1)
+light_energy = 2.2
+shake = 0.12
+spread = Vector3(0.5, 0.5, 0.1)
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+place = 1
+start = 0.92
+sheet = ExtResource("corte_serra")
+frames = 6
+fps = 24.0
+anchor = 0.5
+offset = Vector3(-0.2, 0, 0.6)
+glow = 1.4
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+place = 1
+start = 0.96
+sheet = ExtResource("estrela")
+frames = 5
+fps = 20.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.5)
+glow = 1.3
+sparks = 22
+spark_color = Color(0.89, 0.31, 0.25, 1)
+spark_speed = 7.0
+light_color = Color(0.89, 0.31, 0.25, 1)
+light_energy = 2.0
+shake = 0.13
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.96
+reach = 1.0
+dim = 0.3
+zoom = 0.2
+hit_stop = 0.07
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7")])

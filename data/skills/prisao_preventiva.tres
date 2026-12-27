@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/prisao_preventiva.tres" id="fx_prisao_preventiva"]
+
+[resource]
+script = ExtResource("1")
+id = &"prisao_preventiva"
+display_name = "Prisão Preventiva"
+description = "Ele perde a vez. +1 ano de Pena."
+scope = 1
+magic_cost = 14
+intent_effect = 1
+marks = 1
+effect = ExtResource("fx_prisao_preventiva")

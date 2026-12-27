@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/cantada.tres" id="fx_cantada"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse"]
+
+[sub_resource type="Resource" id="maldicao"]
+script = ExtResource("curse")
+status = &"distraido"
+hit_multiplier = 0.65
+
+[resource]
+script = ExtResource("1")
+id = &"cantada"
+display_name = "Cantada"
+description = "Leva um fora. O golpe dele sai 35% mais fraco."
+scope = 1
+magic_cost = 4
+gauge_gain = 1
+effect = ExtResource("fx_cantada")
+curse = SubResource("maldicao")

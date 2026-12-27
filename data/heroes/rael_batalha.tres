@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="HeroBattleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
+[ext_resource type="Resource" path="res://data/skills/serrada.tres" id="serrada"]
+[ext_resource type="Resource" path="res://data/skills/corte_serrado.tres" id="corte_serrado"]
+[ext_resource type="Resource" path="res://data/skills/puxar_a_corda.tres" id="puxar_a_corda"]
+[ext_resource type="Resource" path="res://data/skills/cantada.tres" id="cantada"]
+[ext_resource type="Resource" path="res://data/skills/corte_final.tres" id="corte_final"]
+[ext_resource type="Resource" path="res://data/skills/pe_na_bunda.tres" id="pe_na_bunda"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_pe_na_bunda.tres" id="lesson"]
+[ext_resource type="Script" path="res://core/combat/mark_data.gd" id="marks"]
+[ext_resource type="Resource" path="res://data/effects/sangramento.tres" id="fx_marcas"]
+
+[sub_resource type="Resource" id="marcas"]
+script = ExtResource("marks")
+display_name = "Sangramento"
+plate_format = "Sangra %d"
+color = Color(1, 0.45, 0.4, 1)
+maximum = 5
+lost_per_turn = 1
+attack_ratio_per_mark = 0.08
+effect = ExtResource("fx_marcas")
+
+[sub_resource type="Resource" id="gauge"]
+script = ExtResource("3")
+display_name = "Rotação"
+short_name = "SERRA"
+maximum = 3
+change_when_defending = -1
+
+[sub_resource type="Resource" id="fusao"]
+script = ExtResource("fusion")
+first = ExtResource("cantada")
+second = ExtResource("corte_final")
+result = ExtResource("pe_na_bunda")
+lesson = ExtResource("lesson")
+
+[resource]
+script = ExtResource("1")
+life = 102.0
+magic = 30
+attack = 29.0
+defense = 17.0
+basic_attack = ExtResource("serrada")
+skills = Array[ExtResource("2")]([ExtResource("corte_serrado"), ExtResource("puxar_a_corda"), ExtResource("cantada")])
+later_skills = Array[ExtResource("2")]([ExtResource("corte_final")])
+gauge = SubResource("gauge")
+fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+marks = SubResource("marcas")

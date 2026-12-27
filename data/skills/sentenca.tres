@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/sentenca.tres" id="fx_sentenca"]
+
+[resource]
+script = ExtResource("1")
+id = &"sentenca"
+display_name = "Sentença"
+description = "Gasta a Pena: cada ano aumenta o dano."
+scope = 1
+magic_cost = 5
+power = 10.0
+power_per_mark = 4.5
+spends_marks = true
+effect = ExtResource("fx_sentenca")

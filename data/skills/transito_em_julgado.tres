@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/transito_em_julgado.tres" id="fx_transito_em_julgado"]
+
+[resource]
+script = ExtResource("1")
+id = &"transito_em_julgado"
+display_name = "Trânsito Julgado"
+description = "Ele perde a vez. +5 anos, sem recurso."
+scope = 1
+magic_cost = 16
+intent_effect = 1
+marks = 5
+effect = ExtResource("fx_transito_em_julgado")

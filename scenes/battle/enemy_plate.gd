@@ -18,6 +18,7 @@ var is_targeted: bool = false:
 
 var _ratio: float = 1.0
 var _label := Label.new()
+var _marks := Label.new()
 
 
 func _ready() -> void:
@@ -26,6 +27,10 @@ func _ready() -> void:
 	_label.size = Vector2(120, 8)
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_label)
+	_marks.size = Vector2(120, 8)
+	_marks.position = Vector2(0, -13)
+	_marks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(_marks)
 
 
 ## extra_hits: golpes a mais que vêm junto.
@@ -48,15 +53,23 @@ func clear_intent() -> void:
 	queue_redraw()
 
 
+## Marcas que o herói deixou nele, acima do golpe anunciado.
+func set_marks(marks: MarkData, amount: int) -> void:
+	_marks.text = marks.plate_format % amount if amount > 0 else ""
+	_marks.add_theme_color_override("font_color", marks.color)
+	queue_redraw()
+
+
 func set_life(ratio: float) -> void:
 	_ratio = ratio
 	queue_redraw()
 
 
 func _draw() -> void:
-	if _label.text != "":
-		var width: float = _label.text.length() * 8.0 + 6.0
-		draw_rect(Rect2((size.x - width) / 2.0, -2.0, width, 12.0), BACKDROP)
+	for label: Label in [_label, _marks]:
+		if label.text != "":
+			var width: float = label.text.length() * 8.0 + 6.0
+			draw_rect(Rect2((size.x - width) / 2.0, label.position.y - 2.0, width, 11.0), BACKDROP)
 	var box := Rect2((size.x - WIDTH) / 2.0, 11.0, WIDTH, 5.0)
 	draw_rect(box, INK)
 	var inside: Rect2 = box.grow(-1.0)
