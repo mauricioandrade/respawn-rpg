@@ -114,6 +114,12 @@ func _show_skills() -> void:
 		var is_ready: bool = _is_ready(skill) or skill.variants.any(_is_ready)
 		if not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
+		elif skill.summon_strength > 0.0 and _battle.hero.summons.is_empty():
+			details = "Chame um espírito antes."
+		elif skill.makes_next_free and _battle.hero.credit != null or skill.next_card_multiplier > 1.0 and _battle.hero.charge != null:
+			details = "Já está valendo."
+		elif skill.required_status != &"" and _battle.hero.can_pay(skill) and not is_ready:
+			details = "Ninguém está %s." % (load(BattleScene.STATUS_PATH % skill.required_status) as StatusData).display_name
 		elif skill.scope != SkillData.Scope.HERO and _targets().is_empty() and not is_ready:
 			details = OUT_OF_REACH
 		elif skill.intent_effect != SkillData.IntentEffect.NONE and _battle.hero.can_pay(skill) and not is_ready:

@@ -15,6 +15,7 @@
 [ext_resource type="Script" path="res://core/combat/mark_data.gd" id="marks"]
 [ext_resource type="Resource" path="res://data/skills/pena_maxima.tres" id="pena_maxima"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_pena_maxima.tres" id="lesson_2"]
+[ext_resource type="Resource" path="res://data/skills/habeas_corpus.tres" id="habeas_corpus"]
 
 [sub_resource type="Resource" id="marcas"]
 script = ExtResource("marks")
@@ -45,6 +46,6 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("martelada")
 skills = Array[ExtResource("2")]([ExtResource("intimacao"), ExtResource("arremesso_de_processo"), ExtResource("agravante"), ExtResource("sentenca")])
-later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva"), ExtResource("recurso_negado")])
+later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva"), ExtResource("recurso_negado"), ExtResource("habeas_corpus")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 marks = SubResource("marcas")

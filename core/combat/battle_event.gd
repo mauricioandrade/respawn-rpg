@@ -44,6 +44,8 @@ enum Type {
 	TURN_SKIPPED, ## source: inimigo que perdeu a vez
 	SHELL_BROKEN, ## target: inimigo que perdeu a couraça
 	SHELL_RESTORED, ## target: inimigo que a recuperou
+	BOOST_ADDED, ## vantagem guardada no herói até a próxima habilidade ou carta; key: estado
+	BOOST_ENDED, ## key: estado
 	DEFENDED,
 	FLOOR_CHANGED, ## amount: FloorData.State novo; target: turnos de fogo que faltam
 	FLOOR_LIT, ## o herói gastou a ação para acender o óleo

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rascunho_azul.tres" id="fx_rascunho_azul"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"manchado"
+hit_multiplier = 0.85
+
+[resource]
+script = ExtResource("1")
+id = &"rascunho_azul"
+display_name = "Azul"
+description = "O golpe dele sai 15% mais fraco."
+scope = 1
+power = 25.0
+curse = SubResource("curse")
+ink_cost = Array[int]([1, 0, 0])
+effect = ExtResource("fx_rascunho_azul")

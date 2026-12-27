@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://data/cards/azul.tres" id="azul"]
 [ext_resource type="Resource" path="res://data/skills/baralho_viciado.tres" id="baralho_viciado"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_baralho_viciado.tres" id="lesson_2"]
+[ext_resource type="Resource" path="res://data/skills/carga_maxima.tres" id="carga_maxima"]
 
 [sub_resource type="Resource" id="baralho"]
 script = ExtResource("deck")
@@ -48,6 +49,6 @@ attack = 27.0
 defense = 16.0
 basic_attack = ExtResource("jogar_carta")
 skills = Array[ExtResource("2")]([ExtResource("embaralhar"), ExtResource("carta_na_manga")])
-later_skills = Array[ExtResource("2")]([ExtResource("mais_uma_repeticao"), ExtResource("carta_marcada")])
+later_skills = Array[ExtResource("2")]([ExtResource("mais_uma_repeticao"), ExtResource("carta_marcada"), ExtResource("carga_maxima")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 deck = SubResource("baralho")

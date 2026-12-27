@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_queima_de_estoque.tres" id="lesson"]
 [ext_resource type="Resource" path="res://data/skills/leve_3_pague_2.tres" id="leve_3_pague_2"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_leve_3_pague_2.tres" id="lesson_2"]
+[ext_resource type="Resource" path="res://data/skills/reposicao.tres" id="reposicao"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -42,6 +43,6 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("estiletada")
 skills = Array[ExtResource("2")]([ExtResource("etiqueta"), ExtResource("pega_no_fundo")])
-later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResource("vencido")])
+later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResource("vencido"), ExtResource("reposicao")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])

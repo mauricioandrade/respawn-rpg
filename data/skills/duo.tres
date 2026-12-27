@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/duo.tres" id="fx_duo"]
+
+[resource]
+script = ExtResource("1")
+id = &"duo"
+display_name = "Duo"
+description = "Espíritos agem já, 20% mais fortes."
+magic_cost = 9
+summon_strength = 1.2
+effect = ExtResource("fx_duo")

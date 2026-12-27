@@ -257,7 +257,7 @@ func test_later_skills_stay_out_of_region_one() -> void:
 	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho", "rael", "mauricio"]:
 		var battle := _battle(id, [_boar])
 		battle.hero.gauge = battle.hero.data.gauge.maximum if battle.hero.data.gauge != null else 0
-		assert_eq(battle.hero.data.later_skills.size(), 2, id)
+		assert_eq(battle.hero.data.later_skills.size(), 3, id)
 		for skill: SkillData in battle.hero.data.later_skills:
 			assert_false(battle.is_valid(BattleAction.use_skill(skill)), "%s / %s" % [id, skill.display_name])
 

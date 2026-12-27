@@ -60,6 +60,8 @@ enum CardUse {
 ## Estado que o golpe consome para multiplicar o dano.
 @export var consumed_status: StringName
 @export var consumed_multiplier: float = 1.0
+## Só acerta quem está com este estado.
+@export var required_status: StringName
 @export var intent_effect: IntentEffect = IntentEffect.NONE
 ## O efeito acima não pega em magia sendo preparada.
 @export var spares_spells: bool
@@ -73,6 +75,8 @@ enum CardUse {
 ## Marcas que o golpe deixa no alvo, mais um tanto por ponto que a barra tinha antes dele.
 @export var marks: int
 @export var marks_per_gauge: float
+## Marcas a mais com o chão em chamas.
+@export var marks_on_fire: int
 ## Poder somado por marca que o alvo já tem.
 @export var power_per_mark: float
 @export var spends_marks: bool
@@ -95,6 +99,8 @@ enum CardUse {
 @export var gathered_card: CardData
 ## Carta que passa a ser a próxima do baralho.
 @export var next_card: CardData
+## Força da próxima carta jogada (1.5 = 50% a mais).
+@export var next_card_multiplier: float = 1.0
 
 @export_group("Mira")
 ## O golpe sai certo ou torto conforme a mira do herói.
@@ -116,6 +122,16 @@ enum CardUse {
 @export var magic_restored: int
 ## Parte do dano que volta como vida (0.3 = 30%).
 @export var life_steal: float
+## Parte da vida máxima que ele recupera na hora.
+@export var heal_ratio: float
+## Tira todos os males que os inimigos deixaram nele.
+@export var clears_ailments: bool
+## A próxima habilidade que gasta magia sai de graça.
+@export var makes_next_free: bool
+## Os espíritos em campo agem na hora, com esta força. 0: esperam o fim do turno.
+@export var summon_strength: float
+## Aparece no herói enquanto a vantagem acima, ou a da próxima carta, não é gasta.
+@export var hero_status: StringName
 @export var summon: SummonData
 @export var barrier: BarrierData
 

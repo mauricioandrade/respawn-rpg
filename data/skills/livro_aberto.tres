@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/livro_aberto.tres" id="fx_livro_aberto"]
+[ext_resource type="Script" path="res://core/combat/barrier_data.gd" id="barrier_data"]
+
+[sub_resource type="Resource" id="barrier"]
+script = ExtResource("barrier_data")
+status = &"livro_aberto"
+turns = 1
+damage_multiplier = 0.5
+returned_damage = 0.5
+
+[resource]
+script = ExtResource("1")
+id = &"livro_aberto"
+display_name = "Livro Aberto"
+description = "Metade do golpe volta em quem bater."
+magic_cost = 5
+barrier = SubResource("barrier")
+effect = ExtResource("fx_livro_aberto")

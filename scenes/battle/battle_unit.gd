@@ -147,6 +147,10 @@ func add_status(status: StatusData) -> void:
 	_refresh_tint()
 
 
+func has_status(id: StringName) -> bool:
+	return _statuses.keys().any(func(status: StatusData) -> bool: return status.id == id)
+
+
 func remove_status(status: StatusData) -> void:
 	if _statuses.get(status) != null:
 		_statuses[status].queue_free()

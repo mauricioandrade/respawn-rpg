@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rascunho_vermelho.tres" id="fx_rascunho_vermelho"]
+
+[resource]
+script = ExtResource("1")
+id = &"rascunho_vermelho"
+display_name = "Vermelho"
+description = "Fogo mais fraco."
+scope = 1
+power = 38.0
+ink_cost = Array[int]([0, 1, 0])
+floor_effect = 2
+effect = ExtResource("fx_rascunho_vermelho")

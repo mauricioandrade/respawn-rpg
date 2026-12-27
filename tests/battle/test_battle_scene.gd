@@ -125,6 +125,14 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 		if data.battle.lab != null:
 			scene.battle.hero.inks.fill(data.battle.lab.maximum)
 		scene.battle.hero.summons.resize(mini(scene.battle.hero.summons.size(), 1))
+		# São muitos turnos seguidos: sem isto ele cairia no meio da lista.
+		scene.battle.hero.life = scene.battle.hero.max_life
+		scene.battle.hero.credit = null
+		scene.battle.hero.charge = null
+		if skill.summon_strength > 0.0 and scene.battle.hero.summons.is_empty():
+			scene.battle.hero.summons.append(ActiveSummon.new((load("res://data/skills/invocar.tres") as SkillData).summon))
+		if skill.required_status != &"":
+			scene.battle.enemies[0].statuses.append(skill.required_status)
 		if data.battle.deck != null:
 			scene.battle.hero.hand.sleeve = null
 			if skill.gathered_card != null and not scene.battle.hero.hand.can_gather(skill.gathered_card):
@@ -166,7 +174,9 @@ func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 				assert_ne((resource as SkillData).display_name, "", file)
 				assert_ne((resource as SkillData).description, "", file)
 				assert_not_null((resource as SkillData).effect, file)
-				var statuses: Array[StringName] = [(resource as SkillData).applied_status]
+				var statuses: Array[StringName] = [(resource as SkillData).applied_status, (resource as SkillData).hero_status]
+				if (resource as SkillData).barrier != null:
+					statuses.append((resource as SkillData).barrier.status)
 				if (resource as SkillData).curse != null:
 					statuses.append((resource as SkillData).curse.status)
 				if (resource as SkillData).drink != null:

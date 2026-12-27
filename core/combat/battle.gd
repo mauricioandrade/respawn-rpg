@@ -161,7 +161,16 @@ func ricochet_target(target: int) -> int:
 
 
 func _can_use(skill: SkillData) -> bool:
-	return skill in _usable_skills() and hero.can_pay(skill) and hero.has_room_for(skill.summon)
+	return skill in _usable_skills() and hero.can_pay(skill) and hero.has_room_for(skill.summon) and _would_help(skill)
+
+
+# Vantagem que ele já tem não acumula, e sem espírito em campo não há quem mandar.
+func _would_help(skill: SkillData) -> bool:
+	if skill.makes_next_free and hero.credit != null:
+		return false
+	if skill.next_card_multiplier > 1.0 and hero.charge != null:
+		return false
+	return skill.summon_strength <= 0.0 or not hero.summons.is_empty()
 
 
 # O ataque básico e as que ele leva. Quem tem jeitos de usar entra com eles no lugar.
@@ -203,9 +212,13 @@ func _will_reach(skill: SkillData, index: int) -> bool:
 	return lights_up and index >= 0 and index < enemies.size() and enemies[index].is_alive()
 
 
+func _has_required_status(skill: SkillData, index: int) -> bool:
+	return skill.required_status == &"" or skill.required_status in enemies[index].statuses
+
+
 func _is_target_valid(skill: SkillData, index: int) -> bool:
 	if skill.scope == SkillData.Scope.ALL_ENEMIES:
-		return range(enemies.size()).any(func(i: int) -> bool: return _will_reach(skill, i))
+		return range(enemies.size()).any(func(i: int) -> bool: return _will_reach(skill, i) and _has_required_status(skill, i))
 	if not skill.needs_target():
 		return true
 	if not _will_reach(skill, index) or enemies[index].marks < skill.marks_needed:
@@ -277,7 +290,7 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	var gauge_before: int = hero.gauge
 	var gauge_spent: int = hero.gauge if skill.empties_gauge else skill.gauge_cost
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), float(is_crooked), skill.id)
-	_change_magic(skill.magic_restored - skill.magic_cost)
+	_pay_magic(skill)
 	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
 	_spend_inks(skill)
 	# Antes de escolher os alvos: o fogo pode trazer alguém do fundo.
@@ -299,6 +312,10 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		hero.barrier = ActiveBarrier.new(skill.barrier)
 		if is_new:
 			_emit(BattleEvent.Type.BARRIER_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, skill.barrier.status)
+	_help_hero(skill)
+	if skill.summon_strength > 0.0:
+		_summons_act(skill.summon_strength)
+		return
 	if skill.summon != null:
 		hero.summons.append(ActiveSummon.new(skill.summon))
 		_emit(BattleEvent.Type.SUMMONED)
@@ -313,7 +330,8 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	for index: int in targets:
 		_strike(skill, index, multiplier, skill.power_per_gauge * gauge_spent)
 		if enemies[index].is_alive():
-			_change_marks(index, skill.marks + floori(skill.marks_per_gauge * gauge_before))
+			var marks: int = skill.marks + floori(skill.marks_per_gauge * gauge_before)
+			_change_marks(index, marks + (skill.marks_on_fire if ground.is_burning() else 0))
 		if outcome != Outcome.ONGOING:
 			return
 	if skill.follows_aim:
@@ -323,6 +341,29 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		hero.steady(skill)
 		_announce_aim()
 	_charge_full_gauge()
+
+
+# A habilidade que sai fiado gasta a vantagem, não a magia.
+func _pay_magic(skill: SkillData) -> void:
+	_change_magic(skill.magic_restored - hero.magic_cost(skill))
+	if skill.magic_cost > 0 and hero.credit != null:
+		_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.credit.hero_status)
+		hero.credit = null
+
+
+func _help_hero(skill: SkillData) -> void:
+	if skill.makes_next_free:
+		hero.credit = skill
+	if skill.next_card_multiplier > 1.0:
+		hero.charge = skill
+	if skill.hero_status != &"":
+		_emit(BattleEvent.Type.BOOST_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, skill.hero_status)
+	if skill.clears_ailments:
+		for active: ActiveAilment in hero.ailments:
+			_emit(BattleEvent.Type.AILMENT_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
+		hero.ailments.clear()
+	if skill.heal_ratio > 0.0 and hero.life < hero.max_life:
+		_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * skill.heal_ratio))
 
 
 func _spend_inks(skill: SkillData) -> void:
@@ -409,6 +450,10 @@ func _play_card(card: CardData, target: int, card_strength: float) -> void:
 		BattleEvent.ALL_ENEMIES if hits_all else target, combo, card.id
 	)
 	_change_magic(roundi(card.skill.magic_restored * strength))
+	if hero.charge != null:
+		card_strength *= hero.charge.next_card_multiplier
+		_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.charge.hero_status)
+		hero.charge = null
 	for i: int in enemies.size():
 		if can_reach(i) and (hits_all or i == target):
 			_strike(card.skill, i, strength * card_strength, 0.0, strength)
@@ -438,7 +483,7 @@ func _targets_of(skill: SkillData, target: int) -> Array[int]:
 			targets.append(target)
 		SkillData.Scope.ALL_ENEMIES:
 			for i: int in enemies.size():
-				if can_reach(i):
+				if can_reach(i) and _has_required_status(skill, i):
 					targets.append(i)
 	return targets
 
@@ -540,11 +585,23 @@ func _flee() -> void:
 
 
 func _summons_attack() -> void:
+	_summons_act(1.0)
+	if outcome != Outcome.ONGOING:
+		return
+	# O tempo passa antes do golpe dos inimigos: quem acabou de sair não absorve dano.
+	for i: int in range(hero.summons.size() - 1, -1, -1):
+		hero.summons[i].turns_left -= 1
+		if hero.summons[i].turns_left == 0:
+			hero.summons.remove_at(i)
+			_emit(BattleEvent.Type.SUMMON_ENDED, BattleEvent.HERO, BattleEvent.HERO, i)
+
+
+func _summons_act(strength: float) -> void:
 	for i: int in hero.summons.size():
 		var summon: SummonData = hero.summons[i].data
 		if summon.heal_ratio > 0.0 and hero.life < hero.max_life:
 			_emit(BattleEvent.Type.SUMMON_HEAL, BattleEvent.HERO, BattleEvent.HERO, i)
-			var healed: float = hero.heal(hero.max_life * summon.heal_ratio)
+			var healed: float = hero.heal(hero.max_life * summon.heal_ratio * strength)
 			_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, healed)
 		if summon.power <= 0.0:
 			continue
@@ -552,16 +609,10 @@ func _summons_attack() -> void:
 		if target < 0:
 			continue
 		_emit(BattleEvent.Type.SUMMON_ATTACK, BattleEvent.HERO, target, i)
-		_damage_enemy(target, summon.power * (1.0 + summon.full_gauge_bonus * hero.gauge_ratio()))
+		_damage_enemy(target, summon.power * strength * (1.0 + summon.full_gauge_bonus * hero.gauge_ratio()))
 		if outcome != Outcome.ONGOING:
 			return
 		_block_intent(target, summon.intent_effect)
-	# O tempo passa antes do golpe dos inimigos: quem acabou de sair não absorve dano.
-	for i: int in range(hero.summons.size() - 1, -1, -1):
-		hero.summons[i].turns_left -= 1
-		if hero.summons[i].turns_left == 0:
-			hero.summons.remove_at(i)
-			_emit(BattleEvent.Type.SUMMON_ENDED, BattleEvent.HERO, BattleEvent.HERO, i)
 
 
 # Antes do golpe dos inimigos: quem cai pelas marcas já não bate.
@@ -646,8 +697,8 @@ func _enemy_attacks(index: int) -> bool:
 		hero.barrier = null
 		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, broken)
 	if power > 0.0:
-		_hit_hero(index, move, power)
-		_burn_on_barrier(index)
+		var blow: float = _hit_hero(index, move, power)
+		_burn_on_barrier(index, blow)
 	if not enemy.is_alive():
 		return true
 	_help_allies(index, move)
@@ -714,9 +765,11 @@ func extra_hits(enemy: BattleEnemy) -> int:
 	return _mode.extra_boss_hits if enemy.data.is_boss and enemy.data.extra_move != null else 0
 
 
-func _hit_hero(index: int, move: EnemyMoveData, power: float) -> void:
+## Devolve o tamanho do golpe antes de o herói se proteger.
+func _hit_hero(index: int, move: EnemyMoveData, power: float) -> float:
+	var shelter: float = hero.shelter(_config.defend_multiplier)
 	var protection: float = hero.summon_protection()
-	protection *= hero.shelter(_config.defend_multiplier) * (1.0 + hero.exposure) * enemies[index].hit_multiplier()
+	protection *= shelter * (1.0 + hero.exposure) * enemies[index].hit_multiplier()
 	var damage: float = _calculator.calculate(
 		power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
 	)
@@ -727,14 +780,19 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float) -> void:
 	if move.ailment != null and hero.is_alive() and not hero.is_defending:
 		if hero.add_ailment(move.ailment):
 			_emit(BattleEvent.Type.AILMENT_ADDED, index, BattleEvent.HERO, 0.0, move.ailment.status)
+	return damage / shelter if shelter > 0.0 else 0.0
 
 
 # Uma vez por vez do inimigo: o golpe a mais dos chefes não queima de novo.
-func _burn_on_barrier(index: int) -> void:
+func _burn_on_barrier(index: int, blow: float) -> void:
 	if hero.barrier == null or not hero.is_alive():
 		return
 	var barrier: BarrierData = hero.barrier.data
-	var burn: float = _calculator.calculate(barrier.burn_power, hero.attack(), enemies[index].defense())
+	var burn: float = blow * barrier.returned_damage
+	if barrier.burn_power > 0.0:
+		burn += _calculator.calculate(barrier.burn_power, hero.attack(), enemies[index].defense())
+	if burn <= 0.0:
+		return
 	_hurt_enemy(index, burn, BattleEvent.Type.PUNISHED, barrier.status)
 	if enemies[index].is_alive():
 		_add_status(index, barrier.applied_status)

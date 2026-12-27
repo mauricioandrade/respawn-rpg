@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/livro.png" id="livro"]
+[ext_resource type="Resource" path="res://data/effects/devolvido.tres" id="castigo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("livro")
+frames = 6
+fps = 5.0
+duration = 1.2
+loop_from = 0
+is_mirrored = false
+offset = Vector3(1.05, 1.9, 0.5)
+glow = 1.05
+
+[resource]
+script = ExtResource("status")
+id = &"livro_aberto"
+display_name = "Livro Aberto"
+color = Color(0.72, 0.85, 1, 1)
+tint = Color(0.94, 1, 1.15, 1)
+loop = SubResource("step_1")
+punish_message = "Devolveu a resposta!"
+punish_effect = ExtResource("castigo")

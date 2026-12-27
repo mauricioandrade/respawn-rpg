@@ -33,6 +33,10 @@ var ailments: Array[ActiveAilment] = []
 var barrier: ActiveBarrier
 ## Ações que ele deixa de ter no próximo turno.
 var actions_owed: int = 0
+## Quem deixou a próxima habilidade de graça. null: ele paga normalmente.
+var credit: SkillData
+## Quem deixou a próxima carta mais forte. null: ela sai com a força de sempre.
+var charge: SkillData
 
 var _next_is_straight: bool = false
 var _crooked_in_a_row: int = 0
@@ -61,7 +65,11 @@ func can_pay(skill: SkillData) -> bool:
 	for i: int in skill.ink_cost.size():
 		if i >= inks.size() or inks[i] < skill.ink_cost[i]:
 			return false
-	return magic >= skill.magic_cost and gauge >= skill.gauge_cost
+	return magic >= magic_cost(skill) and gauge >= skill.gauge_cost
+
+
+func magic_cost(skill: SkillData) -> int:
+	return 0 if credit != null else skill.magic_cost
 
 
 ## Com o que ele bebeu.

@@ -233,6 +233,12 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.BARRIER_ADDED:
 			_hero_unit.add_status(_status(event.key))
 			await _pause(0.3)
+		BattleEvent.Type.BOOST_ADDED:
+			_hero_unit.add_status(_status(event.key))
+			_ui.pop_number(_head(BattleEvent.HERO), _status(event.key).display_name, _status(event.key).color)
+			await _pause(0.3)
+		BattleEvent.Type.BOOST_ENDED:
+			_hero_unit.remove_status(_status(event.key))
 		BattleEvent.Type.BARRIER_ENDED:
 			_hero_unit.remove_status(_status(event.key))
 		BattleEvent.Type.CURSE_HURT:
@@ -383,7 +389,10 @@ func _play_action(event: BattleEvent) -> void:
 		if is_crooked:
 			_ui.say("A flecha saiu torta!")
 		_effect = _skill.crooked_effect if is_crooked else _skill.effect
-		await _effects.play(_effect, _hero_unit, _units_hit(event.target))
+		var units: Array[BattleUnit] = _units_hit(event.target)
+		if _skill.required_status != &"":
+			units = units.filter(func(unit: BattleUnit) -> bool: return unit.has_status(_skill.required_status))
+		await _effects.play(_effect, _hero_unit, units)
 
 
 func _play_card(event: BattleEvent) -> void:

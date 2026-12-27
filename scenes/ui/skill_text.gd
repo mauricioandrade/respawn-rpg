@@ -17,7 +17,12 @@ static func describe(skill: SkillData, hero: HeroBattleData) -> String:
 		text += "\nGasta o %s." % hero.gauge.display_name
 	elif skill.gauge_cost > 0:
 		text += "\nCusta %d de %s." % [skill.gauge_cost, hero.gauge.display_name]
-	var ink_cost: Array[int] = skill.ink_cost if skill.variants.is_empty() else skill.variants[0].ink_cost
+	var ink_cost: Array[int] = skill.ink_cost
+	# Quando cada jeito gasta uma tinta, só dá para dizer na hora de escolher.
+	if not skill.variants.is_empty() and skill.variants.all(
+		func(way: SkillData) -> bool: return way.ink_cost == skill.variants[0].ink_cost
+	):
+		ink_cost = skill.variants[0].ink_cost
 	var inks: Array[String] = []
 	for i: int in ink_cost.size():
 		if ink_cost[i] > 0:
