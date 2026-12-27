@@ -202,7 +202,7 @@ func _select_hero(index: int) -> void:
 	_stage.show_selection(rings, index, _first)
 	_portrait.texture = hero.portrait
 	_name.text = hero.display_name.to_upper()
-	_class.text = hero.class_label.to_upper()
+	_class.text = hero.class_label
 	_class.position.x = _name.position.x + 8 * (_name.text.length() + 1)
 	_class.add_theme_color_override("font_color", hero.accent_light)
 	_life.show_value(hero.life_bars, hero.accent)
