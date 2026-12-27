@@ -341,8 +341,18 @@ def espirito_bugado(i):
     return o
 
 # ---------- inimigos ----------
-def lama(i): 
-    w=h=24; x,y=grade(w,h); v=1-np.hypot(x*(1+.12*math.sin(i*1.6)),y*(1-.12*math.sin(i*1.6)))/9.5+ruido(w,h,1.8,130+i)*.25; o=niveis(vazio(w,h),v,'lodo',(0,.14,.36,.62)); return pinta(o,disco(w,h,-3,-3,1.5),'lodo',4)
+def lama(i,r='lodo'):
+    w=h=24; x,y=grade(w,h); v=1-np.hypot(x*(1+.12*math.sin(i*1.6)),y*(1-.12*math.sin(i*1.6)))/9.5+ruido(w,h,1.8,130+i)*.25; o=niveis(vazio(w,h),v,r,(0,.14,.36,.62)); return pinta(o,disco(w,h,-3,-3,1.5),r,4)
+def barril(i):
+    """tambor vermelho girando no ar"""
+    c=S(44,44); a=i*math.pi/2+.3; u,v=(math.cos(a),math.sin(a)),(-math.sin(a),math.cos(a)); P=lambda p,q:(22+u[0]*p+v[0]*q,22+u[1]*p+v[1]*q)
+    c.f([P(-15,-9),P(-8,-11),P(8,-11),P(15,-9),P(15,9),P(8,11),P(-8,11),P(-15,9)],'crm',.2,9)
+    for d in(-9,0,9): c.l([P(d,-10),P(d,10)],1.8,'crm',1)
+    c.f([P(-5,-6),P(5,-6),P(5,6),P(-5,6)],'au',.6,3,False); c.e(*P(0,0),2.6,3.4,'coal',0,2); return np.asarray(c.out()).copy()
+def fosforo(i):
+    """palito aceso, girando"""
+    w=h=32; x,y=grade(w,h); a=i*math.pi/2+.5; dx,dy=math.cos(a),math.sin(a); o=vazio(w,h); pinta(o,linha(w,h,[(16-dx*11,16-dy*11),(16+dx*5,16+dy*5)],2.2),'osso',3)
+    niveis(o,1-np.hypot(x-dx*7,y-dy*7)/7+ruido(w,h,1.8,700+i)*.4,'fogo',(.05,.18,.32,.48,.66)); return o
 def mordida(i):
     """duas fileiras de dentes que fecham"""
     w,h=88,88; o=vazio(w,h); ab=(34,30,19,3,1,4,9)[i]; n=5
@@ -600,6 +610,7 @@ EFEITOS={
  'carta_vermelha':(lambda i:carta(i,'crm','losango'),8),'carta_amarela':(lambda i:carta(i,'ouro','sol'),8),'carta_azul':(lambda i:carta(i,'agua','gota'),8),'leque':(leque,6),'circulo_pedro':(lambda i:circulo(i,'agua',3,12),8),
  'lama':(lama,4),'espirro_lama':(lambda i:espirro(i,'lodo',96,56,6,.8),8),'mordida':(mordida,7),'garras':(garras,6),'poeira':(poeira,8),'vento':(vento,7),
  'presas':(lambda i:corte(i,'osso',120,112,-.9,3),6),'brilho':(lambda i:brilho(i,'verde'),10),'fumaca':(lambda i:nuvem(i,'vapor',80,8,85),8),
+ 'espirro_oleo':(lambda i:espirro(i,'preta',128,88,15,1.15),8),'bolha_oleo':(lambda i:lama(i,'preta'),4),'bolhas_oleo':(lambda i:bolhas(i,'preta'),10),'fumaca_preta':(lambda i:nuvem(i,'preta',80,8,86),8),'barril':(barril,4),'fosforo':(fosforo,4),
 }
 def quadro(pedido): nome,i=pedido; return EFEITOS[nome][0](i)
 if __name__=='__main__':
