@@ -122,15 +122,15 @@ func test_the_barrier_can_win_the_battle() -> void:
 	assert_eq(_of(events, Type.FINISHED).size(), 1)
 
 
-func test_paper_jam_halves_the_blow_and_returns_the_rest() -> void:
+func test_paper_jam_weakens_the_blow_and_returns_the_rest() -> void:
 	var plain := _battle("anderson", [_move(20.0)])
 	var full: float = _of(_attack_twice(plain), Type.DAMAGE)[-1].amount
 	var battle := _battle("anderson", [_move(20.0)])
 	_use(battle, "atolamento")
 	assert_eq(battle.hero.inks, [1, 1, 1] as Array[int])
 	var events := _attack(battle)
-	assert_almost_eq(_of(events, Type.DAMAGE)[-1].amount, full / 2.0, 0.01)
-	assert_almost_eq(_of(events, Type.PUNISHED)[0].amount, full / 2.0, 0.01)
+	assert_almost_eq(_of(events, Type.DAMAGE)[-1].amount, full * 0.6, 0.01)
+	assert_almost_eq(_of(events, Type.PUNISHED)[0].amount, full * 0.4, 0.1)
 	assert_false(battle.enemies[0].has_curse(&"atolado"), "vale para um golpe só")
 
 

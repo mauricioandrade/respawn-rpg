@@ -9,6 +9,6 @@ id = &"jato_de_tinta"
 display_name = "Jato de Tinta"
 description = "Repõe 1 dose da tinta que mais falta."
 scope = 1
-power = 37.0
+power = 35.0
 ink_gain = 1
 effect = ExtResource("fx_jato_de_tinta")

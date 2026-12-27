@@ -7,16 +7,15 @@
 [sub_resource type="Resource" id="curse"]
 script = ExtResource("curse_script")
 status = &"atolado"
-hit_multiplier = 0.5
-returned_damage = 1.0
+hit_multiplier = 0.6
+returned_damage = 0.67
 
 [resource]
 script = ExtResource("1")
 id = &"atolamento"
 display_name = "Atolamento"
-description = "Metade do golpe dele volta nele mesmo."
+description = "40% do golpe dele volta nele mesmo."
 scope = 1
-power = 10.0
 effect = ExtResource("fx_atolamento")
 curse = SubResource("curse")
 ink_cost = Array[int]([1, 1, 1])

@@ -41,7 +41,7 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Serginho | 100% | 89% | 47% |
 | Rael | 100% | 92% | 68% |
 | Mauricio Joker | 100% | 89% | 35% |
-| Anderson Cagnin | 100% | 85% | 37% |
+| Anderson Cagnin | 100% | 83% | 27% |
 | Pedro Polises | 100% | 83% | 49% |
 
 As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
@@ -67,8 +67,8 @@ As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só co
 | Rael sem Corte Serrado | 77% | 32% |
 | Mauricio, a melhor das 15 | 95% | 67% |
 | Mauricio, a pior das 15 | 85% | 22% |
-| Anderson, a melhor das 5 (sem Vermelha) | 95% | 70% |
-| Anderson, a pior das 5 | 84% | 32% |
+| Anderson, a melhor das 5 (sem Vermelha) | 93% | 56% |
+| Anderson, a pior das 5 | 76% | 24% |
 | Pedro com as quatro | 93% | 71% |
 
 Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não entra na conta. Para fechar a faixa, a Poça passou a custar 8 (era 10) e a ter poder 14 (era 8).
@@ -85,7 +85,7 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 | Serginho | -19% | -22% | 90% |
 | Rael | -21% | -22% | 94% |
 | Mauricio Joker | -19% | -22% | 89% |
-| Anderson Cagnin | -19% | -22% | 86% |
+| Anderson Cagnin | -19% | -21% | 80% |
 | Pedro Polises | -19% | -21% | 82% |
 
 Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
@@ -102,12 +102,12 @@ Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 
 | Serginho | 100% | 67% | 24% | 44% |
 | Rael | 100% | 73% | 45% | 72% |
 | Mauricio Joker | 100% | 79% | 54% | 62% |
-| Anderson Cagnin | 100% | 76% | 17% | 55% |
+| Anderson Cagnin | 100% | 69% | 13% | 47% |
 | Pedro Polises | 100% | 75% | 54% | 87% |
 
 A última coluna é uma medição à parte, de 200 lutas por herói, e não entra no teste.
 
-Em Aventura as vitórias levam de 11 a 17 turnos, e 19 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93%, e a do Anderson com Trocar Cartucho, Atolamento, Tinta Preta e Frente e Verso ganha quase sempre. Falta decidir se isso fica. O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
+Em Aventura as vitórias levam de 11 a 17 turnos, e 19 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93%. O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
 
 - **Concentração é parte da vida máxima.** Ao dar mais vida a um chefe, baixe a parte, senão o ataque básico deixa de quebrar a magia e a chance de vitória despenca.
 - **O nível 9 vem no Carniçal**, a última luta antes da Diretora, com ou sem a rota. Subir de nível cura tudo, e isso compensa o acampamento de 70% do Isekai Raiz.

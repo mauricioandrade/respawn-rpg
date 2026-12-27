@@ -116,7 +116,7 @@ Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortal
 - **Fusão, Tinta Preta** (Vermelha + Verde): gasta 2 doses de cada tinta e explode em todos.
 - **No mapa:** pinga solvente na engrenagem enferrujada e a porta desce. **Rota:** o laboratório do alquimista.
 - Ele fica com quatro habilidades ao aprender a Verde, então precisa trocar uma na fogueira para usar a fusão.
-- Mais tarde: **Atolamento** (região 2: 1 dose de cada tinta, o golpe sai pela metade e a outra metade volta no inimigo), **Frente e Verso** (fusão da região 2: Atolamento + Fórmula Azul. 2 doses de cada tinta, o golpe sai pela metade e volta em dobro), **Modo Rascunho** **[sugestão]** (fórmulas mais fracas pela metade da tinta).
+- Mais tarde: **Atolamento** (região 2: 1 dose de cada tinta, 40% do golpe não passa e volta no inimigo), **Frente e Verso** (fusão da região 2: Atolamento + Fórmula Azul. 2 doses de cada tinta, o golpe sai pela metade e volta em dobro; não soma com o Atolamento, vale o último), **Modo Rascunho** **[sugestão]** (fórmulas mais fracas pela metade da tinta).
 
 ### Pedro Polises: a carta certa (fase 6)
 Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele tira: vermelha, amarela ou azul.

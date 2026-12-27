@@ -162,6 +162,17 @@ func test_both_sides_returns_double_what_got_through() -> void:
 	assert_almost_eq(_of(events, Type.PUNISHED)[0].amount, taken * 2.0, 0.01)
 
 
+func test_both_paper_jams_do_not_add_up() -> void:
+	var plain := _battle("anderson", [_move(20.0)])
+	var full: float = _of(_attack_twice(plain), Type.DAMAGE)[-1].amount
+	var battle := _battle("anderson", [_move(20.0)])
+	_use(battle, "atolamento")
+	battle.hero.inks.fill(2)
+	var events := _use(battle, "frente_e_verso")
+	assert_almost_eq(_of(events, Type.DAMAGE)[-1].amount, full * 0.5, 0.01, "vale a última")
+	assert_eq(_of(events, Type.PUNISHED).size(), 1)
+
+
 func test_rigged_deck_fills_the_hand_for_free() -> void:
 	var battle := _battle("pedro", [_move(0.0)])
 	var actions: int = battle.actions_left

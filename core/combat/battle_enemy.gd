@@ -78,6 +78,8 @@ func has_curse(status: StringName) -> bool:
 func add_curse(curse_data: CurseData, strength: float = 1.0) -> bool:
 	for curse: ActiveCurse in curses:
 		if curse.data.status == curse_data.status:
+			# Duas habilidades podem deixar o mesmo estado: não somam, e vale a última.
+			curse.data = curse_data
 			curse.turns_left = curse_data.turns
 			curse.strength = maxf(curse.strength, strength)
 			return false

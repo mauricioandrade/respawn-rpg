@@ -6,7 +6,7 @@
 
 [sub_resource type="Resource" id="curse"]
 script = ExtResource("curse_script")
-status = &"frente_e_verso"
+status = &"atolado"
 hit_multiplier = 0.5
 returned_damage = 2.0
 
@@ -16,7 +16,6 @@ id = &"frente_e_verso"
 display_name = "Frente e Verso"
 description = "Golpe pela metade, e volta em dobro."
 scope = 1
-power = 10.0
 effect = ExtResource("fx_frente_e_verso")
 curse = SubResource("curse")
 ink_cost = Array[int]([2, 2, 2])
