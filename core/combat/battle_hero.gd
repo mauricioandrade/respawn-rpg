@@ -11,6 +11,8 @@ var gauge: int = 0
 var is_defending: bool = false
 ## Parte do dano de que ele escapa escondido neste turno.
 var evasion: float = 0.0
+## Parte a mais de dano que ele recebe neste turno.
+var exposure: float = 0.0
 var loses_next_turn: bool = false
 ## Espíritos em campo, do mais antigo para o mais novo.
 var summons: Array[ActiveSummon] = []

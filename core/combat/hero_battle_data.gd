@@ -15,3 +15,5 @@ extends Resource
 @export var gauge: GaugeData
 ## Só para quem atira. Vazio: os golpes acertam sempre.
 @export var aim: AimData
+## Só para quem acumula marcas no inimigo.
+@export var marks: MarkData

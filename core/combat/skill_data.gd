@@ -42,6 +42,17 @@ enum IntentEffect {
 @export var consumed_multiplier: float = 1.0
 @export var intent_effect: IntentEffect = IntentEffect.NONE
 
+## Maldição que fica no alvo.
+@export var curse: CurseData
+
+@export_group("Marcas")
+## Marcas que o golpe deixa no alvo, mais um tanto por ponto que a barra tinha antes dele.
+@export var marks: int
+@export var marks_per_gauge: float
+## Poder somado por marca que o alvo já tem.
+@export var power_per_mark: float
+@export var spends_marks: bool
+
 @export_group("Mira")
 ## O golpe sai certo ou torto conforme a mira do herói.
 @export var follows_aim: bool
@@ -55,6 +66,8 @@ enum IntentEffect {
 ## Escondido neste turno, ele escapa desta parte do dano, mais um tanto por ponto da barra.
 @export var evasion: float
 @export var evasion_per_gauge: float
+## Até o próximo turno, ele recebe esta parte a mais de dano.
+@export var exposure: float
 @export var gauge_gain: int
 @export var empties_gauge: bool
 @export var magic_restored: int

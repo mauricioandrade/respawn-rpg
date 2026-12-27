@@ -16,6 +16,10 @@ enum Type {
 	LIFE_CHARGED, ## amount: vida cobrada pela barra cheia
 	STATUS_ADDED, ## key: estado
 	STATUS_REMOVED, ## key: estado
+	CURSE_ENDED, ## key: estado da maldição que acabou
+	PUNISHED, ## target: inimigo castigado por bater; amount: dano; key: estado da maldição
+	MARKS_CHANGED, ## target: inimigo; amount: valor novo
+	MARKS_HURT, ## target: inimigo; amount: dano das marcas no fim do turno
 	INTENT_BLOCKED, ## key: golpe que não vai sair neste turno
 	TURN_SKIPPED, ## source: inimigo que perdeu a vez
 	SHELL_BROKEN, ## target: inimigo que perdeu a couraça

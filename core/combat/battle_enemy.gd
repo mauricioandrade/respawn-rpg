@@ -7,6 +7,10 @@ var data: EnemyData
 ## O que fizeram com o golpe anunciado neste turno.
 var blocked: SkillData.IntentEffect = SkillData.IntentEffect.NONE
 
+## Marcas que o herói acumulou nele.
+var marks: int = 0
+var curses: Array[ActiveCurse] = []
+
 ## Turnos que faltam para a couraça voltar. 0: está inteira.
 var broken_turns_left: int = 0
 
@@ -35,7 +39,50 @@ func move_by_id(id: StringName) -> EnemyMoveData:
 
 
 func defense() -> float:
-	return data.broken_defense if broken_turns_left > 0 else data.defense
+	var value: float = data.broken_defense if broken_turns_left > 0 else data.defense
+	for curse: ActiveCurse in curses:
+		value *= curse.data.defense_multiplier
+	return value
+
+
+func hit_multiplier() -> float:
+	var value: float = 1.0
+	for curse: ActiveCurse in curses:
+		value *= curse.data.hit_multiplier
+	return value
+
+
+func has_curse(status: StringName) -> bool:
+	return curses.any(func(curse: ActiveCurse) -> bool: return curse.data.status == status)
+
+
+## Devolve true se a maldição é nova. A que ele já tem só recomeça a contar.
+func add_curse(curse_data: CurseData) -> bool:
+	for curse: ActiveCurse in curses:
+		if curse.data.status == curse_data.status:
+			curse.turns_left = curse_data.turns
+			return false
+	curses.append(ActiveCurse.new(curse_data))
+	return true
+
+
+## Depois do golpe: tira e devolve as maldições que só valiam até ele bater.
+func take_hit_curses() -> Array[ActiveCurse]:
+	var ended: Array[ActiveCurse] = curses.filter(func(curse: ActiveCurse) -> bool: return curse.lasts_until_hit())
+	curses = curses.filter(func(curse: ActiveCurse) -> bool: return not curse.lasts_until_hit())
+	return ended
+
+
+## Fim do turno: tira e devolve as que acabaram.
+func age_curses() -> Array[ActiveCurse]:
+	var ended: Array[ActiveCurse] = []
+	for curse: ActiveCurse in curses:
+		if not curse.lasts_until_hit():
+			curse.turns_left -= 1
+			if curse.turns_left <= 0:
+				ended.append(curse)
+	curses = curses.filter(func(curse: ActiveCurse) -> bool: return curse not in ended)
+	return ended
 
 
 ## Devolve true se a couraça estava inteira e quebrou agora.

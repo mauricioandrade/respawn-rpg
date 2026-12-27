@@ -9,3 +9,8 @@ extends Resource
 @export var tint: Color = Color.WHITE
 ## Desenho que se repete em volta de quem está com o estado.
 @export var loop: EffectStep
+
+@export_group("Castigo")
+## Para maldições que castigam quem bate.
+@export var punish_message: String
+@export var punish_effect: EffectData
