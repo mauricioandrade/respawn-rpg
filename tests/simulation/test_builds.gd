@@ -31,10 +31,10 @@ func test_any_full_build_stays_in_range() -> void:
 		assert_between(results[i].y, 15.0, 75.0, label)
 
 
-## Todas as combinações do que ele sabe até o Javali (só a primeira lição), com as fusões, sem deixar espaço vazio.
+## Todas as combinações do que ele sabe até o Javali (só a primeira lição e a primeira fusão), sem deixar espaço vazio.
 func _full_builds(hero: HeroData, limit: int) -> Array[HeroData]:
 	var known: Array[SkillData] = hero.battle.skills + hero.battle.later_skills.slice(0, 1)
-	for fusion: FusionData in hero.battle.fusions:
+	for fusion: FusionData in hero.battle.fusions.slice(0, 1):
 		known.append(fusion.result)
 	var builds: Array[HeroData] = []
 	for mask: int in 1 << known.size():

@@ -18,7 +18,7 @@ const PATH: Array[Array] = [
 	["carnical_da_cantina"],
 	["diretora_espectral"],
 ]
-## A luta vazia do caminho é a da rota de cada um, e nela ele aprende a segunda lição.
+## A luta vazia do caminho é a da rota de cada um, e nela ele aprende a segunda lição. Na fogueira seguinte, cria a segunda fusão.
 const ROUTE_STEP: int = 3
 const LIBRARY: Array = ["mumia_da_enfermaria", "inspetor_de_osso"]
 const LABORATORY: Array = ["inspetor_de_osso", "inspetor_de_osso"]
@@ -28,29 +28,29 @@ const ROUTES: Dictionary[StringName, Array] = {
 	&"binga": LABORATORY, &"anderson": LABORATORY, &"rael": LABORATORY,
 	&"pedro": COURT, &"serginho": COURT, &"gustavo": COURT,
 }
-## O que ele leva depois da rota, sempre com a habilidade nova.
+## O que ele leva depois da rota, sempre com a segunda fusão.
 const BUILDS: Dictionary[StringName, Array] = {
-	&"dodo": [&"reprovado", &"silencio_na_sala", &"prova_surpresa", &"expulso_de_sala"],
-	&"binga": [&"jato", &"faisca", &"reabastecer", &"barreira_de_calor"],
-	&"daniel": [&"invocar", &"respira_fundo", &"lag", &"suporte"],
-	&"gustavo": [&"pega_emprestado", &"agora_vai", &"passa_o_pix", &"calote_geral"],
-	&"serginho": [&"etiqueta", &"pega_no_fundo", &"vencido", &"queima_de_estoque"],
-	&"rael": [&"corte_serrado", &"puxar_a_corda", &"corte_final", &"coracao_partido"],
-	&"mauricio": [&"arremesso_de_processo", &"agravante", &"sentenca", &"recurso_negado"],
-	&"anderson": [&"formula_vermelha", &"formula_azul", &"trocar_cartucho", &"atolamento"],
-	&"pedro": [&"embaralhar", &"carta_na_manga", &"carta_marcada", &"chuva_de_cartas"],
+	&"dodo": [&"reprovado", &"silencio_na_sala", &"prova_surpresa", &"conselho_de_classe"],
+	&"binga": [&"jato", &"faisca", &"reabastecer", &"ducha_gratis"],
+	&"daniel": [&"invocar", &"respira_fundo", &"suporte", &"carry"],
+	&"gustavo": [&"pega_emprestado", &"agora_vai", &"calote_geral", &"nome_limpo"],
+	&"serginho": [&"etiqueta", &"pega_no_fundo", &"vencido", &"leve_3_pague_2"],
+	&"rael": [&"corte_serrado", &"puxar_a_corda", &"corte_final", &"sofrencia"],
+	&"mauricio": [&"arremesso_de_processo", &"agravante", &"prisao_preventiva", &"pena_maxima"],
+	&"anderson": [&"formula_vermelha", &"trocar_cartucho", &"tinta_preta", &"frente_e_verso"],
+	&"pedro": [&"embaralhar", &"carta_na_manga", &"chuva_de_cartas", &"baralho_viciado"],
 }
 ## Vitória contra a Diretora. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	100.0, 77.0, 28.0,
-	100.0, 73.0, 43.0,
-	100.0, 68.0, 31.0,
-	97.0, 69.0, 62.0,
-	100.0, 71.0, 31.0,
-	100.0, 71.0, 41.0,
-	100.0, 65.0, 26.0,
-	100.0, 78.0, 46.0,
-	100.0, 84.0, 58.0,
+	100.0, 77.0, 29.0,
+	100.0, 77.0, 48.0,
+	100.0, 76.0, 34.0,
+	96.0, 73.0, 63.0,
+	100.0, 67.0, 24.0,
+	100.0, 73.0, 45.0,
+	100.0, 79.0, 54.0,
+	100.0, 76.0, 17.0,
+	100.0, 75.0, 54.0,
 ]
 
 
@@ -80,7 +80,7 @@ func test_path_and_boss_match_the_document() -> void:
 		var hero: HeroData = heroes[i / 3]
 		results[i] = simulator.run_path(
 			hero, modes[i % 3], paths[i / 3], FIGHTS, 40 + i, starts[i / 3],
-			hero.battle.later_skills[1], ROUTE_STEP, builds[i / 3]
+			[hero.battle.later_skills[1], hero.battle.fusions[1].result] as Array[SkillData], ROUTE_STEP, builds[i / 3]
 		)
 	var group: int = WorkerThreadPool.add_group_task(simulate, EXPECTED.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
@@ -126,6 +126,5 @@ func _arrival(hero: HeroData) -> ProgressSnapshot:
 	start.coins = 60
 	start.items = {&"pocao": 3}
 	start.skills = [hero.battle.later_skills[0].id]
-	for fusion: FusionData in hero.battle.fusions:
-		start.skills.append(fusion.result.id)
+	start.skills.append(hero.battle.fusions[0].result.id)
 	return start
