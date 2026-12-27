@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Um deles está arrombado. Não fui eu, cheguei agora.",
+&"dodo": "Um livro esquecido faz cem anos. A multa da biblioteca já compra a escola.",
+&"daniel": "Eu me escondia num desses. Digo, eu conheço um cara que se escondia.",
+&"gustavo": "Armário aberto, um livro dentro e nenhum trocado. Azar o meu.",
+&"serginho": "Armários alinhados, menos o último. Vou fingir que não vi. ... Não consigo.",
+&"rael": "Adesivo de coração colado torto. Alguém aqui amou e ninguém contou para mim.",
+&"mauricio": "Violação de armário. Preservem o local. Ninguém toca em nada.",
+&"anderson": "Trinco simples. Dá para abrir com um clipe. Eu não disse isso.",
+&"pedro": "Porta amassada em formato de ombro. Boa técnica, péssima causa."
+})

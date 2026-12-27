@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Tem uma estrada até o castelo. Sem posto no caminho.",
+&"dodo": "Um mapa! Observem: estamos aqui, e o fim do mundo fica logo ali.",
+&"daniel": "Mapa com o chefe final marcado de vermelho. Obrigado pelo spoiler.",
+&"gustavo": "O risco vermelho é o caminho. Eu procuro os outros, sem risco.",
+&"serginho": "Escala, legenda e moldura. Coisa bem feita. Vontade de levar.",
+&"rael": "Um mundo inteiro, e o meu coração sem endereço.",
+&"mauricio": "O castelo do Rei Demônio fica fora da minha jurisdição. Por enquanto.",
+&"anderson": "O X está em cima do castelo. Todo desenho técnico tem um erro. Tomara.",
+&"pedro": "Dá uns quarenta quilômetros até o castelo. Cárdio!"
+})

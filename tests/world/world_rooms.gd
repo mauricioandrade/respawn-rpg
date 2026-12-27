@@ -1,6 +1,6 @@
-class_name RegionOne
+class_name WorldRooms
 extends RefCounted
-## As salas da região 1, para os testes que passam por todas.
+## As salas prontas do mapa, para os testes que passam por todas.
 
 const FOLDER: String = "res://scenes/world/"
 ## Metade da largura e da profundidade por onde o herói anda.
@@ -29,6 +29,13 @@ const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_1f": Vector2(8, 6),
 	"room_1g": Vector2(18, 8),
 	"room_1h": Vector2(12, 7),
+	"room_2a": Vector2(16, 6),
+	"room_2b": Vector2(14, 8),
+	"room_2c": Vector2(18, 6),
+	"room_2d": Vector2(13, 7),
+	"room_2e": Vector2(8, 6),
+	"room_2f": Vector2(16, 7),
+	"room_2g": Vector2(12, 7),
 }
 
 const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]

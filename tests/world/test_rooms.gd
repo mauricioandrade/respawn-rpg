@@ -24,7 +24,7 @@ func after_each() -> void:
 
 
 func _open(id: String) -> Room:
-	var room: Room = RegionOne.quiet(id)
+	var room: Room = WorldRooms.quiet(id)
 	add_child_autofree(room)
 	return room
 
@@ -47,17 +47,17 @@ func _steps(amount: int) -> void:
 		await get_tree().physics_frame
 
 
-func test_hero_crosses_room_in_both_ways(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_hero_crosses_room_in_both_ways(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id)
-	var edge: float = RegionOne.HALF_SIZES[id].x - 1.0
-	var needed: int = int(2.0 * RegionOne.HALF_SIZES[id].x / room.hero.walk.speed * 60.0) + 60
+	var edge: float = WorldRooms.HALF_SIZES[id].x - 1.0
+	var needed: int = int(2.0 * WorldRooms.HALF_SIZES[id].x / room.hero.walk.speed * 60.0) + 60
 	for side: float in [1.0, -1.0]:
 		_hold(Vector2(side, 0.0))
 		await _steps(needed)
 		assert_gt(room.hero.position.x * side, edge, "não chegou à borda %s" % side)
 
 
-func test_hero_stays_on_the_ground_plane(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_hero_stays_on_the_ground_plane(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id)
 	for direction: Vector2 in DIRECTIONS:
 		_hold(direction)
@@ -66,12 +66,12 @@ func test_hero_stays_on_the_ground_plane(id: String = use_parameters(RegionOne.r
 
 
 ## Solta heróis em uma grade, empurra em 8 direções e confere que sempre há para onde sair.
-func test_no_spot_traps_the_hero(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_no_spot_traps_the_hero(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id)
 	await _steps(2)
-	var starts: Array[Vector3] = _free_spots(room, RegionOne.HALF_SIZES[id].x, RegionOne.HALF_SIZES[id].y)
+	var starts: Array[Vector3] = _free_spots(room, WorldRooms.HALF_SIZES[id].x, WorldRooms.HALF_SIZES[id].y)
 	var walkers: Array[Hero] = _spawn_walkers(room, starts)
-	var limit := Vector2(RegionOne.HALF_SIZES[id].x + 2.1, RegionOne.HALF_SIZES[id].y + 0.1)
+	var limit := Vector2(WorldRooms.HALF_SIZES[id].x + 2.1, WorldRooms.HALF_SIZES[id].y + 0.1)
 	var trapped: Array[String] = []
 	for direction: Vector2 in DIRECTIONS:
 		_move_all(walkers, starts)
@@ -134,7 +134,7 @@ func test_sliding_along_wall_keeps_moving() -> void:
 	assert_gt(room.hero.position.x, -2.0)
 
 
-func test_exits_lead_to_existing_spawns(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_exits_lead_to_existing_spawns(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id)
 	assert_gt(room.get_node("Exits").get_child_count(), 0)
 	for exit: RoomExit in room.get_node("Exits").get_children():

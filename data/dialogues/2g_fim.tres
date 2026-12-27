@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+[ext_resource type="Resource" path="res://data/speakers/diretora.tres" id="diretora"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("diretora")
+text = "O sinal... tocou? Então... acabou a aula. Podem ir. Todos podem ir."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Vai descansar também. Eu apago a luz.",
+&"dodo": "Boas férias, colega. Você cuidou deles até tarde demais. Eu sei como é.",
+&"daniel": "Ela só não queria ficar sozinha na sala. ... Não estou chorando, é o giz.",
+&"gustavo": "Vai com Deus, moça. E se perguntarem, minha ficha sumiu, viu?",
+&"serginho": "Pode deixar que eu fecho a loja. Escola. Eu fecho a escola.",
+&"rael": "Ela disse que eu posso ir. É a despedida mais gentil que já me deram.",
+&"mauricio": "Alvará de soltura para a escola inteira. Defiro.",
+&"anderson": "Era só desligar. Às vezes o defeito é não conseguir parar.",
+&"pedro": "Descanso merecido, professora! Recuperação faz parte do treino."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Cem anos de alunos liberados de uma vez. Minha fila de atendimento vai até a lua."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Depois da escola a estrada seca e o chão fica preto. Não acenda nada. É sério, Binga ou não."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

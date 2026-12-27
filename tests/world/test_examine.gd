@@ -9,7 +9,7 @@ func after_each() -> void:
 
 
 func _open(id: String) -> Room:
-	var room: Room = RegionOne.quiet(id)
+	var room: Room = WorldRooms.quiet(id)
 	add_child_autofree(room)
 	return room
 
@@ -21,7 +21,7 @@ func _press(interface: ExamineUI) -> void:
 	interface._unhandled_input(event)
 
 
-func test_every_hero_has_a_line_that_fits(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_every_hero_has_a_line_that_fits(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id)
 	var label: Label = room.get_node("ExamineUI/Box/Text")
 	assert_gt(room.get_node("ExaminePoints").get_child_count(), 0)
@@ -30,14 +30,14 @@ func test_every_hero_has_a_line_that_fits(id: String = use_parameters(RegionOne.
 		if point.data == null:
 			assert_true(point.used.has_connections(), "%s não faz nada" % point.name)
 			continue
-		for hero: StringName in RegionOne.visitors(id):
+		for hero: StringName in WorldRooms.visitors(id):
 			var line: String = point.data.line_for(hero)
 			assert_ne(line, "", "%s sem fala de %s" % [point.name, hero])
 			label.text = line
 			assert_lte(label.get_line_count(), TEXT_LINES, line)
 
 
-func test_hero_can_reach_every_point(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_hero_can_reach_every_point(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id)
 	await wait_physics_frames(2)
 	var points: Array[ExaminePoint] = []

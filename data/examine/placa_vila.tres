@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Vila do Recreio. Bom nome para um lugar parado.",
+&"dodo": "\"Recreio\", com letra maiúscula. Correto. Alguém aqui estudou.",
+&"daniel": "Vila do Recreio. Nome fofo. Lugar de nome fofo é onde a gente morre.",
+&"gustavo": "Vila do Recreio. Recreio eu gostava. O resto da escola é que me perseguia.",
+&"serginho": "A placa está torta. Dois dedos. Alguém segura a escada?",
+&"rael": "Recreio... foi no recreio que eu levei meu primeiro não.",
+&"mauricio": "Denominação oficial da comarca. Sem número da lei. Suspeito.",
+&"anderson": "Placa de madeira, duas correntes, zero manutenção. E funciona. Respeito.",
+&"pedro": "Recreio é o intervalo entre as séries! Vila inteligente."
+})

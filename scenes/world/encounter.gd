@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 func _start_battle(hero: Hero) -> void:
 	var request := BattleRequest.new(enemies, owner.scene_file_path, hero.global_position)
 	request.encounter_id = id
+	request.stage = (owner as Room).battle_stage
 	request.encounter_position = global_position
 	rest()
 	SceneRouter.go_to_battle(request)

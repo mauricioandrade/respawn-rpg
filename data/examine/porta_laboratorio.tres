@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Cheiro de gás. Desse eu entendo. Melhor sem faísca.",
+&"dodo": "Laboratório lacrado. A última aula prática deve ter sido prática demais.",
+&"daniel": "Tem luz verde passando por baixo da porta. Nem um pouco suspeito.",
+&"gustavo": "Laboratório. Explodi um desses uma vez. O vidro já tava trincado, uai.",
+&"serginho": "Produto químico sem rótulo do outro lado. Eu sinto daqui.",
+&"rael": "Dizem que amor é química. Reprovei em química.",
+&"mauricio": "Risco à saúde pública. Mantenha-se fechado até perícia.",
+&"anderson": "Escuto uma bomba velha trabalhando. Está quase sem óleo, coitada.",
+&"pedro": "Trancado. Suplemento bom deve estar todo aí dentro."
+})

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Um esqueleto com sino. Vai acordar a escola inteira.",
+&"dodo": "Inspetor! O pátio está uma bagunça, e o senhor também, com todo o respeito.",
+&"daniel": "Esse aí é suporte. Se tocar o sino, o resto fica forte. Foca nele!",
+&"gustavo": "O homem do sino. Eu sempre fugi desse. Vou fugir pra frente, dessa vez.",
+&"serginho": "Uniforme passado, quepe no lugar. Pelo menos esse trabalha direito.",
+&"rael": "Que porte, que quepe. Dizem que quem toca sino tem coração de bronze.",
+&"mauricio": "Autoridade sem mandato, sem crachá e sem pele.",
+&"anderson": "Um alarme com pernas. Alarme a gente desliga na fonte.",
+&"pedro": "Olha a postura desse inspetor! Coluna retinha. Dá para ver inteira."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Barra roxa em cima do inimigo é magia sendo preparada. Ela mostra a Concentração."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Todo dano gasta a Concentração. Se ela acabar antes da vez dele, a magia falha e ele perde o turno."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

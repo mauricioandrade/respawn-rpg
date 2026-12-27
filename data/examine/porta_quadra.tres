@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Quadra fechada. Meu joelho agradece.",
+&"dodo": "A quadra. Lugar onde eu substituía o professor de educação física. Mal.",
+&"daniel": "Educação física. Meu maior inimigo antes do Rei Demônio.",
+&"gustavo": "Tem uma bola quicando lá dentro. Sozinha. Tchau.",
+&"serginho": "Depósito da quadra. Aposto que as bolas não estão separadas por tamanho.",
+&"rael": "Era ali o baile da escola. Dancei com a vassoura. Ela conduzia bem.",
+&"mauricio": "Acesso ao ginásio negado sem motivação. Nulo.",
+&"anderson": "Uma dobradiça solta. Quem abrir com força leva a porta para casa.",
+&"pedro": "A QUADRA! Fechada?! Não, não, não. Eu volto. Eu prometo que volto."
+})

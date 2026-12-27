@@ -13,6 +13,8 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 ## Conversa logo depois de vencer o encontro closing_encounter.
 @export var closing: DialogueData
 @export var closing_encounter: StringName
+## Cenário das lutas desta sala.
+@export_file("*.tscn") var battle_stage: String = BattleRequest.DEFAULT_STAGE
 
 
 func _ready() -> void:

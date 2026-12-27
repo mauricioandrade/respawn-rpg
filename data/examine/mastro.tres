@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "A bandeira é roxa. Deve ter lavado junto com outra coisa.",
+&"dodo": "Hasteamento às sete em ponto. Eu ainda acordo nessa hora, sem despertador.",
+&"daniel": "Bandeira roxa. Cor de veneno, de noite e de chefe. Nenhuma opção é boa.",
+&"gustavo": "Mastro bom de amarrar corda e descer correndo. Só uma ideia.",
+&"serginho": "Dobraram a ponta errado. Bandeira se dobra em triângulo.",
+&"rael": "Sozinho no meio do pátio, acenando para ninguém. Eu entendo você.",
+&"mauricio": "Símbolo não reconhecido por nenhum tratado que eu tenha decorado. E decorei todos.",
+&"anderson": "Roldana travada na posição de cima. Desde quando, hein?",
+&"pedro": "Subir na corda, três séries de cinco. Quem vem?"
+})

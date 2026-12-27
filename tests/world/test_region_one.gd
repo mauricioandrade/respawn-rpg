@@ -64,7 +64,7 @@ func _open(id: String, hero: String) -> Room:
 
 
 func _enter(id: String) -> Room:
-	var room: Room = RegionOne.quiet(id)
+	var room: Room = WorldRooms.quiet(id)
 	add_child_autofree(room)
 	return room
 
@@ -101,7 +101,7 @@ func test_each_hero_opens_only_his_own_route(params: Array = use_parameters(ROUT
 	var room_id: String = params[1]
 	var point: String = params[2]
 	var exit: String = "Exits/" + params[4]
-	for hero: StringName in RegionOne.HEROES:
+	for hero: StringName in WorldRooms.HEROES:
 		if hero != owner_id:
 			var closed := _open(room_id, hero)
 			assert_not_null(_point(closed, point).data, "%s só comenta" % hero)
@@ -143,9 +143,9 @@ func test_each_hero_learns_in_his_own_room_once(params: Array = use_parameters(L
 
 
 func test_way_back_leads_to_where_each_hero_woke_up() -> void:
-	for hero: StringName in RegionOne.HEROES:
+	for hero: StringName in WorldRooms.HEROES:
 		var exit: RoomExit = _open("room_1b", hero).get_node("Exits/Left")
-		assert_eq(exit.destination(), RegionOne.path(GameState.hero.first_room))
+		assert_eq(exit.destination(), WorldRooms.path(GameState.hero.first_room))
 
 
 func test_chest_pays_once() -> void:
@@ -254,7 +254,7 @@ func test_shop_sells_until_the_coins_end() -> void:
 
 func test_every_room_can_be_reached_and_leads_to_the_boss() -> void:
 	var seen: Array[String] = []
-	for hero: StringName in RegionOne.HEROES:
+	for hero: StringName in WorldRooms.HEROES:
 		seen.append(String((load("res://data/heroes/%s.tres" % hero) as HeroData).first_room))
 	for id: String in seen:
 		for exit: RoomExit in _enter(id).get_node("Exits").get_children():
@@ -262,12 +262,12 @@ func test_every_room_can_be_reached_and_leads_to_the_boss() -> void:
 			if target not in seen:
 				seen.append(target)
 	seen.sort()
-	var all: Array[String] = RegionOne.HALF_SIZES.keys()
+	var all: Array[String] = WorldRooms.HALF_SIZES.keys()
 	assert_eq(seen, all)
 
 
 ## Espalha a partir de cada chegada, em passos de meia unidade, e vê aonde dá para ir andando.
-func test_everything_can_be_reached_on_foot(id: String = use_parameters(RegionOne.rooms())) -> void:
+func test_everything_can_be_reached_on_foot(id: String = use_parameters(WorldRooms.rooms())) -> void:
 	var room := _open(id, "binga")
 	await wait_physics_frames(2)
 	for spawn: Marker3D in room.get_node("Spawns").get_children():

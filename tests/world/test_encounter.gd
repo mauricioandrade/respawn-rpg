@@ -7,7 +7,7 @@ func after_each() -> void:
 
 
 func _open(id: String) -> Room:
-	var room: Room = RegionOne.quiet(id)
+	var room: Room = WorldRooms.quiet(id)
 	add_child_autofree(room)
 	return room
 
@@ -32,7 +32,7 @@ func test_fleeing_moves_the_hero_away() -> void:
 
 
 func test_there_is_room_to_avoid_every_encounter() -> void:
-	for id: String in RegionOne.HALF_SIZES:
+	for id: String in WorldRooms.HALF_SIZES:
 		var room := _open(id)
 		await wait_physics_frames(2)
 		for encounter: Encounter in room.get_node("Encounters").get_children():
@@ -43,11 +43,13 @@ func test_there_is_room_to_avoid_every_encounter() -> void:
 				if is_far and not room.hero.test_move(Transform3D(Basis.IDENTITY, spot), Vector3.ZERO):
 					has_way = true
 			assert_true(has_way, encounter.name)
+		# As salas dividem o mesmo mundo: uma de cada vez, senão os móveis se somam.
+		room.free()
 
 
 func test_encounter_ids_are_unique() -> void:
 	var seen: Array[StringName] = []
-	for id: String in RegionOne.HALF_SIZES:
+	for id: String in WorldRooms.HALF_SIZES:
 		for encounter: Encounter in _open(id).get_node("Encounters").get_children():
 			assert_false(encounter.id in seen, encounter.id)
 			seen.append(encounter.id)

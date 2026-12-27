@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Dez casas. Eu paro na três.",
+&"dodo": "Amarelinha com o oito antes do sete. Preciso ter uma conversa com essa turma.",
+&"daniel": "Dá para pular até o céu. Já estive lá, a fila é péssima.",
+&"gustavo": "Se eu pular e errar, foi a casa que mexeu.",
+&"serginho": "Giz fresquinho, numa vila vazia faz cem anos. Não gostei.",
+&"rael": "A última casa é o céu. Sempre jogo sozinho e sempre chego.",
+&"mauricio": "Traçado irregular da via. Cabe recurso.",
+&"anderson": "Um a dez, em sequência, sem erro. Quem dera toda máquina fosse assim.",
+&"pedro": "Salto unilateral com troca de base! Isso aqui é treino de elite."
+})

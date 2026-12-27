@@ -18,6 +18,11 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/javali_de_musgo.tres" id="javali_de_musgo_tres"]
 
+[ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
+
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1h_png")
 roughness = 0.85
@@ -87,8 +92,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.6, 0, -3.6)
 [node name="PillarBroken3" parent="Props" instance=ExtResource("pillar_broken_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.6, 0, -4.2)
 
-[node name="GateBars1" parent="Props" instance=ExtResource("gate_bars_tscn")]
+[node name="GateBars1" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_bars_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.6, 0, -6.2)
+script = ExtResource("victory_gate_gd")
+encounter_id = &"1h_javali"
+point = NodePath("../../ExaminePoints/Gate")
+exit = NodePath("../../Exits/Village")
 
 [node name="Fallen" type="CSGBox3D" parent="Props"]
 transform = Transform3D(0.93937, 0, 0.3429, 0, 1, 0, -0.3429, 0, 0.93937, -1.6, 0.4, -4.4)
@@ -161,6 +170,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 0, 0.6)
 id = &"1h_javali"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("javali_de_musgo_tres")])
 patrol_range = 0.0
+
+[node name="Village" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 2, -6.4)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_2a.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Village"]
+shape = SubResource("route_shape")
+
+[node name="FromVillage" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, -3.4)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 1.4)

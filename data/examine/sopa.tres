@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Ferve sem fogo embaixo. Quem fez isso cozinha melhor que eu.",
+&"dodo": "A sopa respondeu quando eu dei boa tarde. Nota dez em educação.",
+&"daniel": "A sopa piscou para mim. Eu vou embora. Eu vou embora agora.",
+&"gustavo": "Já comi pior fiado. Mas essa aí tá me olhando.",
+&"serginho": "Panela sem tampa, sem etiqueta e sem data. Produto para descarte.",
+&"rael": "Borbulha feito o meu peito. Só que o meu não é verde. Acho.",
+&"mauricio": "Natureza morta com indícios de vida.",
+&"anderson": "Viscosidade boa. Com um pouco de corante, dá cartucho.",
+&"pedro": "Quantas calorias tem isso? Ela sabe? Ela parece saber."
+})

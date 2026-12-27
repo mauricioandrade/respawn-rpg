@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Sino quieto. Assim é melhor.",
+&"dodo": "Recreio encerrado. Podem entrar em fila, por favor.",
+&"daniel": "Interrompi a magia, viram? Alguém clipa isso. ... Não tem ninguém.",
+&"gustavo": "Uai, a porta destrancou. Eu nem precisei correr.",
+&"serginho": "Menos um na escala. Vou ver quem mais está de plantão.",
+&"rael": "Ele caiu olhando para mim. Eu sei que foi de propósito.",
+&"mauricio": "Diligência cumprida. Prossiga-se.",
+&"anderson": "Alarme desligado. Agora vamos achar quem ligou.",
+&"pedro": "Interromper no tempo certo é tudo. Vale para magia e para agachamento."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])

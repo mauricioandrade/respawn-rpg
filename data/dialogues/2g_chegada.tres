@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/diretora.tres" id="diretora"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("diretora")
+text = "Atrasado. Cem anos de atraso. Nome completo e turma."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga. Turma da noite.",
+&"dodo": "Professor Dodo, colega. Vim conversar sobre o seu método.",
+&"daniel": "Daniel, turma nenhuma. Eu fazia supletivo, moça. Pelo celular.",
+&"gustavo": "Moça, se for sobre a mensalidade, eu posso explicar.",
+&"serginho": "Serginho, corredor sete. Quer dizer... sala nenhuma.",
+&"rael": "Pode me dar suspensão. Desde que seja com esses olhos.",
+&"mauricio": "Exijo ver o regimento interno. Assinado e com firma reconhecida.",
+&"anderson": "Anderson. Vim ver o defeito. Acho que já achei.",
+&"pedro": "Pedro! Educação física! E a senhora precisa relaxar esse trapézio."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("diretora")
+text = "Matrícula recusada. Celular na gaveta, lanche no lixo e ninguém sai para o recreio."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A Diretora proíbe uma ação por etapa: itens, depois habilidades, depois Defender."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O ataque básico nunca é proibido. Use-o para quebrar a Concentração da Suspensão."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

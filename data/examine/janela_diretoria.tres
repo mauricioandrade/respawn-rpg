@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Lá longe o chão é preto. Conheço esse brilho. É óleo.",
+&"dodo": "Um deserto escuro no horizonte. A geografia desse lugar é muito dramática.",
+&"daniel": "Próxima fase: deserto preto. Já estou com calor e com saudade do quarto.",
+&"gustavo": "Aquilo lá é petróleo? Uai. Tô rico. Ou tô devendo mais.",
+&"serginho": "Mancha preta até o horizonte. Vai precisar de muito esfregão.",
+&"rael": "O sol se põe sozinho sobre o deserto. Estamos juntos, amigo.",
+&"mauricio": "Dano ambiental de grande proporção. Vou precisar de mais papel.",
+&"anderson": "Óleo até onde a vista alcança. Vazamento. Eu odeio vazamento.",
+&"pedro": "Corrida na areia, pôr do sol, sem uma sombra. Que visual, galera!"
+})

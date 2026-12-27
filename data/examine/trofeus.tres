@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Três troféus e um lugar vazio. Alguém devolveu.",
+&"dodo": "Primeiro lugar em ditado. Essa escola tinha futuro. Teve, pelo menos.",
+&"daniel": "Três troféus. Eu parei no bronze. Não quero falar disso.",
+&"gustavo": "Falta um troféu, e não fui eu. Dessa vez não fui eu mesmo.",
+&"serginho": "Tem um espaço vazio na prateleira. Agora eu não durmo.",
+&"rael": "O troféu que falta deve ser o do amor. Também não ganhei.",
+&"mauricio": "Peculato de troféu. Artigo 312. Decorei para nada, até hoje.",
+&"anderson": "Latão polido. Alguém limpa isso toda noite, faz cem anos.",
+&"pedro": "Troféu de equipe! Ninguém ganha sozinho. ... Bom, hoje eu ganho."
+})

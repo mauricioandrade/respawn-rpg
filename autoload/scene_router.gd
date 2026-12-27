@@ -5,7 +5,6 @@ extends CanvasLayer
 const FADE_SECONDS: float = 0.25
 ## Ponto de chegada ao lado da fogueira, em toda sala de acampamento.
 const CAMP_SPAWN: StringName = &"Camp"
-const BATTLE_SCENE: String = "res://scenes/battle/battle.tscn"
 
 var _is_changing: bool = false
 var _curtain := ColorRect.new()
@@ -39,7 +38,7 @@ func go_to_battle(request: BattleRequest) -> void:
 	if _is_changing:
 		return
 	GameState.battle = request
-	_change_scene(BATTLE_SCENE, Callable())
+	_change_scene(request.stage, Callable())
 
 
 ## Volta ao ponto do mapa onde a luta começou.

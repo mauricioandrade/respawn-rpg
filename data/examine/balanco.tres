@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Vou sentar não. Se eu sentar, eu durmo.",
+&"dodo": "Balanço vazio que ainda balança. É o vento. Vamos combinar que é o vento.",
+&"daniel": "Balança sozinho. Claro que balança sozinho. Tem dois espíritos ali e nenhum empurra.",
+&"gustavo": "Quebrei um dente num trem desses. Falei que foi o balanço que veio em mim.",
+&"serginho": "Um assento está mais alto que o outro. Quem monta uma coisa dessas?",
+&"rael": "Balanço para dois. A vida não para de me provocar.",
+&"mauricio": "Equipamento sem laudo de vistoria. Interditado, no que depender de mim.",
+&"anderson": "A corrente range em dó. Uma gota de óleo resolvia.",
+&"pedro": "Balanço é abdominal disfarçado. Criança treina sem saber!"
+})

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Freguês! Abri uma filial. A sala dos professores estava vazia há uns cem anos."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "O senhor chegou antes de mim. Por onde?",
+&"dodo": "Sala dos professores! Enfim, um lugar com café e com gente reclamando junto.",
+&"daniel": "Vendedor de novo. Então tem chefe de novo. Odeio quando eu acerto.",
+&"gustavo": "Cogu! E aquele fiado que a gente não combinou, tá de pé?",
+&"serginho": "Filial nova e nenhuma plaquinha de preço? Cogu, Cogu.",
+&"rael": "Cogu, você veio até aqui por mim? Não precisa responder.",
+&"mauricio": "Ocupação de prédio público. Finjo que não vi se a poção vier fria.",
+&"anderson": "Fogueira em piso de madeira. Eu não assino o laudo disso.",
+&"pedro": "Mestre! Descanso também é treino, né? Bora sentar cinco minutos."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Atrás do refeitório fica a Diretoria. Ela proíbe uma coisa de cada vez. Regra é regra."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Preste atenção no que ela grita. E bata forte quando ela começar a escrever a suspensão."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

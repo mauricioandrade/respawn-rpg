@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Biblioteca trancada. Silêncio garantido.",
+&"dodo": "Uma biblioteca com cadeado! Isso sim é um crime.",
+&"daniel": "Trancada. Alguém sussurra lá dentro. Vou fingir que é o vento de novo.",
+&"gustavo": "Biblioteca. Tô devendo um livro desde a quarta série. Melhor não.",
+&"serginho": "Trancada. Mil livros sem ninguém para pôr em ordem. Dói.",
+&"rael": "Quantos poemas de amor presos aí dentro. Aguentem firme.",
+&"mauricio": "Acervo inacessível ao público. Anotei para o recurso.",
+&"anderson": "Fechada. Se tiver catálogo em papel, eu volto.",
+&"pedro": "Biblioteca é academia de cabeça. E está fechada na segunda!"
+})

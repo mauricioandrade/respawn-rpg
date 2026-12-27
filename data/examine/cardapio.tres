@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Sopa, sopa, sopa. Sexta ninguém voltou para contar.",
+&"dodo": "Quatro dias e nenhuma fruta. E sexta-feira com quatro interrogações.",
+&"daniel": "Sexta: \"????\". Esse é o item lendário ou é a causa da morte.",
+&"gustavo": "Sopa todo dia, de graça? Cadê a matrícula disso aqui?",
+&"serginho": "Falta a quinta-feira. Alguém apagou a quinta-feira. Isso não se faz.",
+&"rael": "Sopa para um. A história da minha vida, em giz.",
+&"mauricio": "Cardápio omisso quanto à quinta. O silêncio também é prova.",
+&"anderson": "Sexta com ponto de interrogação. Eu também não ia querer saber.",
+&"pedro": "Só sopa? E a proteína? Agora entendi por que todo mundo é osso!"
+})

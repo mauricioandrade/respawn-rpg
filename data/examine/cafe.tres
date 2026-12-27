@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Café velho. Já tomei pior em turno de doze horas.",
+&"dodo": "Café da sala dos professores. Ralo, frio e indispensável.",
+&"daniel": "Café de cem anos. Deve dar buff. Ou dor de barriga. Ou os dois.",
+&"gustavo": "Café de graça, sô! O melhor sabor que existe.",
+&"serginho": "A garrafa está sem data de validade. Então ninguém bebe.",
+&"rael": "Dois goles frios e uma cadeira vazia. Conheço bem esse café.",
+&"mauricio": "Substância apreendida para análise. Eu mesmo analiso.",
+&"anderson": "Garrafa térmica: a única máquina que nunca me deu trabalho.",
+&"pedro": "Café antes do treino! Cem anos de cafeína concentrada."
+})

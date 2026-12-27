@@ -1,0 +1,388 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/2b_inspetor.tres" id="2b_inspetor_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/2b_fim.tres" id="2b_fim_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_2b.png" id="chao_2b_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/brick.tres" id="brick_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/reboco.png" id="reboco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/tabua.png" id="tabua_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/placa_escola.png" id="placa_escola_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/porta_escola.png" id="porta_escola_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/faixa_escola.png" id="faixa_escola_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bench.tscn" id="bench_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/mastro.tres" id="mastro_tres"]
+[ext_resource type="Resource" path="res://data/examine/porta_da_frente.tres" id="porta_da_frente_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/inspetor_de_osso.tres" id="inspetor_de_osso_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_2b_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 22)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(38, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 16)
+
+[sub_resource type="StandardMaterial3D" id="plaster"]
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="planks"]
+albedo_texture = ExtResource("tabua_png")
+roughness = 0.9
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="pane"]
+albedo_color = Color(0.1, 0.12, 0.22, 1)
+roughness = 0.15
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="pane"]
+albedo_color = Color(0.1, 0.12, 0.22, 1)
+roughness = 0.15
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="pane"]
+albedo_color = Color(0.1, 0.12, 0.22, 1)
+roughness = 0.15
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="pane"]
+albedo_color = Color(0.1, 0.12, 0.22, 1)
+roughness = 0.15
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="pane"]
+albedo_color = Color(0.1, 0.12, 0.22, 1)
+roughness = 0.15
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="pane"]
+albedo_color = Color(0.1, 0.12, 0.22, 1)
+roughness = 0.15
+metallic = 0.4
+
+[sub_resource type="CylinderMesh" id="cil_0_9_1_0_4_243"]
+material = ExtResource("slab_tres")
+top_radius = 0.9
+bottom_radius = 1
+height = 0.4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_07_0_1_6_2_612"]
+material = ExtResource("iron_tres")
+top_radius = 0.07
+bottom_radius = 0.1
+height = 6.2
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="flag"]
+albedo_color = Color(0.35, 0.24, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="BoxShape3D" id="mastbody_shape"]
+size = Vector3(1.8, 2, 1.6)
+
+[node name="Room2B" instance=ExtResource("room_tscn")]
+opening = ExtResource("2b_inspetor_tres")
+opening_id = &"2b_inspetor"
+closing = ExtResource("2b_fim_tres")
+closing_encounter = &"2b_inspetor"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.52, 0.36, 1)
+light_energy = 2.3
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(0.86, 0.8, 1, 1)
+light_energy = 0.62
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_2b_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -17, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 17, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -9)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 9)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 7.0
+
+[node name="Front1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.4, 3, -8.2)
+use_collision = true
+size = Vector3(13, 6, 0.6)
+material = ExtResource("brick_tres")
+cast_shadow = 0
+
+[node name="Front2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 3, -8.2)
+use_collision = true
+size = Vector3(11, 6, 0.6)
+material = ExtResource("brick_tres")
+cast_shadow = 0
+
+[node name="FrontTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.2, -8.2)
+use_collision = true
+size = Vector3(5.4, 1.6, 0.6)
+material = ExtResource("brick_tres")
+cast_shadow = 0
+
+[node name="Cornice" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 6.2, -8)
+use_collision = false
+size = Vector3(30, 0.5, 1)
+material = ExtResource("slab_tres")
+cast_shadow = 0
+
+[node name="SchoolSign" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5, -7.8)
+pixel_size = 0.034
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("placa_escola_png")
+
+[node name="Window1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 3.4, -7.86)
+use_collision = false
+size = Vector3(1.9, 2.4, 0.1)
+material = SubResource("pane")
+
+[node name="WindowSill1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 2.1, -7.8)
+use_collision = false
+size = Vector3(2.3, 0.2, 0.4)
+material = ExtResource("slab_tres")
+
+[node name="Window2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.6, 3.4, -7.86)
+use_collision = false
+size = Vector3(1.9, 2.4, 0.1)
+material = SubResource("pane")
+
+[node name="WindowSill2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.6, 2.1, -7.8)
+use_collision = false
+size = Vector3(2.3, 0.2, 0.4)
+material = ExtResource("slab_tres")
+
+[node name="Window3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.2, 3.4, -7.86)
+use_collision = false
+size = Vector3(1.9, 2.4, 0.1)
+material = SubResource("pane")
+
+[node name="WindowSill3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.2, 2.1, -7.8)
+use_collision = false
+size = Vector3(2.3, 0.2, 0.4)
+material = ExtResource("slab_tres")
+
+[node name="Window4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.6, 3.4, -7.86)
+use_collision = false
+size = Vector3(1.9, 2.4, 0.1)
+material = SubResource("pane")
+
+[node name="WindowSill4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.6, 2.1, -7.8)
+use_collision = false
+size = Vector3(2.3, 0.2, 0.4)
+material = ExtResource("slab_tres")
+
+[node name="Window5" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 3.4, -7.86)
+use_collision = false
+size = Vector3(1.9, 2.4, 0.1)
+material = SubResource("pane")
+
+[node name="WindowSill5" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 2.1, -7.8)
+use_collision = false
+size = Vector3(2.3, 0.2, 0.4)
+material = ExtResource("slab_tres")
+
+[node name="Window6" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.4, 3.4, -7.86)
+use_collision = false
+size = Vector3(1.9, 2.4, 0.1)
+material = SubResource("pane")
+
+[node name="WindowSill6" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.4, 2.1, -7.8)
+use_collision = false
+size = Vector3(2.3, 0.2, 0.4)
+material = ExtResource("slab_tres")
+
+[node name="DoorStep" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.15, -7.5)
+use_collision = true
+size = Vector3(4.6, 0.3, 1.2)
+material = ExtResource("slab_tres")
+
+[node name="Door" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, -7.84)
+pixel_size = 0.054
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("porta_escola_png")
+hframes = 2
+frame = 0
+
+[node name="Banner" type="Sprite3D" parent="Props"]
+transform = Transform3D(0.998, -0.06, 0, 0.06, 0.998, 0, 0, 0, 1, -6.4, 5, -7.7)
+pixel_size = 0.042
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("faixa_escola_png")
+
+[node name="Mast" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -4)
+
+[node name="Base" type="MeshInstance3D" parent="Props/Mast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("cil_0_9_1_0_4_243")
+
+[node name="Pole" type="MeshInstance3D" parent="Props/Mast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
+mesh = SubResource("cil_0_07_0_1_6_2_612")
+
+[node name="Flag" type="CSGBox3D" parent="Props/Mast"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.95, 5.6, 0)
+size = Vector3(1.8, 1.1, 0.05)
+material = SubResource("flag")
+
+[node name="MastBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 1, -4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/MastBody"]
+shape = SubResource("mastbody_shape")
+
+[node name="Bench1" parent="Props" instance=ExtResource("bench_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 0, -5.4)
+
+[node name="Bench2" parent="Props" instance=ExtResource("bench_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.6, 0, -5.4)
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.6, 0, -5.8)
+
+[node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.4, 0, -6)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 0, -6.2)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13, 0, -5.8)
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -18, 0, 2)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -20.6, 0, 1.1)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 18, 0, 0.2)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 20.6, 0, 2)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 0, 6.6)
+
+[node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0, 7.2)
+
+[node name="Bush5" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.6, 0, 6.8)
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.4)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.5, 0, 1.4)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_2a.tscn"
+target_spawn = &"FromRight"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_2c.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Mast" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -2.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("mastro_tres")
+radius = 2.2
+
+[node name="Door" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("porta_da_frente_tres")
+radius = 2.2
+
+[node name="Inspector" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, 2)
+id = &"2b_inspetor"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("inspetor_de_osso_tres")])
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.4)
+
+[editable path="Ambience"]

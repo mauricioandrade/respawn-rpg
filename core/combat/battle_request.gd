@@ -2,11 +2,16 @@ class_name BattleRequest
 extends RefCounted
 ## Quem enfrentar e para onde voltar no mapa depois da luta.
 
+## Cenário de luta comum, à beira do lago.
+const DEFAULT_STAGE: String = "res://scenes/battle/battle.tscn"
+
 var enemies: Array[EnemyData]
 var room_path: String
 var encounter_id: StringName
 var encounter_position: Vector3
 var hero_position: Vector3
+## Cena de batalha: a sala escolhe o cenário.
+var stage: String = DEFAULT_STAGE
 var is_retry: bool = false
 
 

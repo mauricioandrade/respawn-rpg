@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Vila do Recreio. Todo mundo foi embora no mesmo dia, no meio da aula."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Casa fechada, rua vazia. Parece posto às três da manhã.",
+&"dodo": "Uma escola lá em cima, com a luz acesa. Algum colega esqueceu de ir para casa.",
+&"daniel": "Vila abandonada, escola na colina, uma janela acesa. Eu já vi esse jogo. Não acaba bem.",
+&"gustavo": "Vila vazia, uai. Aqui ninguém me cobra. Aqui eu moro.",
+&"serginho": "Tudo fechado em pleno expediente? Cadê o gerente disso aqui?",
+&"rael": "Tanta casa e ninguém na janela. Nem uma cortina mexendo por mim.",
+&"mauricio": "Abandono coletivo de lar. Isso dá um processo de mil páginas.",
+&"anderson": "Uma luz acesa numa escola vazia. Ou é defeito, ou é alguém. Prefiro defeito.",
+&"pedro": "Rua plana, ar puro, ladeira no fim. Aquecimento perfeito, bora!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Tem uma diretora lá dentro que não aceita férias. Nem a própria morte."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

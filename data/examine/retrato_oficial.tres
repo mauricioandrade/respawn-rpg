@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Os olhos dela acompanham a gente. Vou passar rápido.",
+&"dodo": "\"Diretora do ano.\" Do ano, sim. Faltou dizer de qual século.",
+&"daniel": "Retrato que segue com o olhar. Sai fora. Sai fora, moça.",
+&"gustavo": "Essa aí tem cara de quem anota tudo. Tô conhecendo o tipo.",
+&"serginho": "Moldura no nível certinho. Dela eu tenho medo, mas respeito.",
+&"rael": "Que olhar firme. Ela me reprovaria em tudo e eu agradeceria.",
+&"mauricio": "Autoridade competente, a julgar pelo coque.",
+&"anderson": "Os óculos brilham no escuro. Ou é tinta especial, ou é problema.",
+&"pedro": "Pescoço para a frente, ombro fechado. Muita mesa, pouca remada."
+})

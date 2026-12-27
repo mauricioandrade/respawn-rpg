@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Corrente e cadeado. A lateral está aberta, vou por lá.",
+&"dodo": "Porta principal trancada em dia letivo. No meu tempo, trancavam só os alunos.",
+&"daniel": "Porta da frente fechada. Óbvio. Porta da frente nunca abre, é decoração.",
+&"gustavo": "Trancada. Mas eu nunca entrei em escola pela porta da frente mesmo.",
+&"serginho": "Entrada de clientes fechada. Vou pela de serviço, já estou acostumado.",
+&"rael": "Trancada com corrente. Até escola faz isso comigo.",
+&"mauricio": "Local lacrado sem auto de lacração. Entro pela lateral, sob protesto.",
+&"anderson": "Cadeado sem furo de chave. Só abre por dentro. Interessante.",
+&"pedro": "Porta fechada é convite para dar a volta correndo!"
+})
