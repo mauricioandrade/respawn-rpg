@@ -46,12 +46,12 @@ O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles de
 O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele.
 
 ## Os nove generais demônio
-Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e pares estão definidos. História, falas e habilidades quem cria é o autor; até ele passar, não inventar.
+Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e pares estão definidos. História, falas e habilidades quem cria é o autor; o que ele pediu para sugerir está marcado.
 
 | Herói | General | Quem é | Aparência de referência |
 |---|---|---|---|
 | Dodo | **Tarkrysio** | Quem cortou o orçamento dos professores | Cabelo grisalho curto, terno azul-marinho, gravata azul estampada, testa franzida |
-| Binga | *falta definir* | | |
+| Binga | **Seu Completa** | O cliente chato do posto | Sem imagem |
 | Daniel | **Rito Jogos** | A empresa do jogo em forma de gente | Gigante cósmico: casaco feito de céu estrelado, olhos acesos, sorriso, planetas em volta das mãos |
 | Gustavo | **Tonho Strala** | O agiota que cobra dele | Cavanhaque desenhado, óculos de lente escura, terno risca de giz, gravata florida frouxa |
 | Serginho | **Vraunelas** | Médico perito do INSS que cortou a aposentadoria dele | Idoso, calvo, camisa listrada, dedo levantado de quem dá conselho |
@@ -85,17 +85,31 @@ Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender cort
 - **Mokutoco: Floresta de Farpas:** espinhos e estacas de madeira. Sangramento de 20% da vida.
 - **Mil Tapas de Tora:** uma estátua de mil mãos estapeia o herói. 45% de dano.
 
-**Rito Jogos** (Daniel): *provocação a definir. Porcentagens a definir.*
-- **Restrição:** causa dano e deixa o Daniel um turno sem poder agir.
-- **Chora Noob:** causa dano e aumenta o dano do próximo golpe dela.
-- **Juízo Final:** avisado um turno antes. Causa o dano máximo se o Daniel usar o Carry.
+**Rito Jogos** (Daniel): "Tá tiltadinho?", "Solado, maluco!", "Chora, noob!"
+- Mais provocações **[sugestão]**: "Reporta o jungle!", "Seu ping está ótimo. O problema é você.", "Quer revanche? Compra uma skin."
+- **Restrição:** 15% de dano e deixa o Daniel um turno sem poder agir.
+- **Chora Noob:** 20% de dano, e o próximo golpe dela sai 25% mais forte.
+- **Juízo Final:** avisado um turno antes. 30% de dano, ou 50% se o Daniel usar o Carry.
 
-**Bolsolauro** (Mauricio): *provocação a definir. Porcentagens a definir; golpes em análise.*
-- **Rachadinha:** causa dano e deixa Ruptura: o herói sofre dano por 2 turnos.
-- **Esquerdalha:** deixa o herói tonto por 2 turnos: os ataques dele saem mais fracos.
-- **Comunistinha:** causa muito dano.
+**Bolsolauro** (Mauricio): "Toma esse 22 no peito!", "Comunistinha safado!", "Esquerdalha!", "Seu socialista metido a filósofo!"
+- **Rachadinha:** 15% de dano e deixa Ruptura: mais 5% por turno, por 2 turnos.
+- **Esquerdalha:** 10% de dano e deixa o herói tonto por 2 turnos: os ataques dele saem 25% mais fracos.
+- **Comunistinha:** avisado um turno antes. 40% de dano.
 
-Faltam: Tonho Strala, Hepson, o general do Binga, e a provocação e os números de Rito Jogos e Bolsolauro.
+**Seu Completa** (Binga): "Completa aí, mas só vinte reais!"
+- **Confere o Óleo:** 15% de dano, e o Binga perde uma ação no turno seguinte.
+- **Tá Mais Barato no Outro Posto:** 20% de dano, e o próximo golpe do Binga sai 25% mais fraco.
+- **Quero Falar com o Gerente:** avisado um turno antes. 40% de dano.
+
+**Tonho Strala** (Gustavo) **[sugestão]**: "Sumiu, hein, Gustavo? Vim trazer um abraço e a conta."
+- **Juros do Dia:** 15% de dano e leva 15% das moedas.
+- **Só Uma Conversinha:** 20% de dano. O próximo golpe do Gustavo sai 25% mais fraco, de medo.
+- **Venceu Hoje:** avisado um turno antes. 30% de dano, ou 45% se a Dívida do Gustavo estiver alta.
+
+**Hepson** (Anderson) **[sugestão]**: "PC LOAD LETTER. VOCÊ NÃO SABE O QUE É? NEM EU."
+- **Papel Atolado:** 15% de dano, e o Anderson perde uma ação no turno seguinte.
+- **Cartucho Não Original:** 20% de dano e esvazia uma das tintas do Anderson.
+- **Imprimir Tudo:** avisado um turno antes. Uma rajada de folhas, 40% de dano.
 
 - As imagens ficam em `referencias/generais/`, fora do repositório.
 - São caricaturas: parecidas de propósito, para reconhecer na hora, mas com desenho nosso em pixel art, não cópia. É tudo ficção.
