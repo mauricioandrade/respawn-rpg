@@ -2,6 +2,7 @@ class_name Encounter
 extends Area3D
 ## Grupo de inimigos visível no mapa. Encostou, começa a luta.
 
+const START_SOUND: AudioStream = preload("res://assets/sons/mundo/encontro.wav")
 const IDLE_FRAMES: int = 2
 const IDLE_SECONDS: float = 0.45
 const COOLDOWN_SECONDS: float = 2.5
@@ -60,6 +61,7 @@ func _start_battle(hero: Hero) -> void:
 	request.stage = (owner as Room).battle_stage
 	request.encounter_position = global_position
 	rest()
+	AudioBus.play(START_SOUND, 0.0, false)
 	SceneRouter.go_to_battle(request)
 
 

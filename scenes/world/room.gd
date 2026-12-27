@@ -13,11 +13,14 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 ## Conversa logo depois de vencer o encontro closing_encounter.
 @export var closing: DialogueData
 @export var closing_encounter: StringName
+## Passo do herói no piso desta sala.
+@export var step_sound: AudioStream = preload("res://assets/sons/mundo/passo_grama.wav")
 ## Cenário das lutas desta sala.
 @export_file("*.tscn") var battle_stage: String = BattleRequest.DEFAULT_STAGE
 
 
 func _ready() -> void:
+	hero.step_sound = step_sound
 	var points: Array[ExaminePoint] = []
 	points.assign($ExaminePoints.get_children())
 	($ExamineUI as ExamineUI).setup(hero, camera, points)

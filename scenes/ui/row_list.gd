@@ -39,16 +39,26 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or event.is_echo():
 		return
 	if event.is_action_pressed("move_up"):
-		_point_to(posmod(_index - 1, _texts.size()))
+		_move_to(posmod(_index - 1, _texts.size()))
 	elif event.is_action_pressed("move_down"):
-		_point_to(posmod(_index + 1, _texts.size()))
+		_move_to(posmod(_index + 1, _texts.size()))
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		_choose()
 	elif event.is_action_pressed("ui_cancel"):
+		# Lista sem saída, como a do título, não responde.
+		if cancelled.has_connections():
+			MenuSounds.back()
 		cancelled.emit()
 	else:
 		return
 	get_viewport().set_input_as_handled()
+
+
+# Escolha do jogador; ao montar a lista, a primeira linha é apontada em silêncio.
+func _move_to(index: int) -> void:
+	if index != _index:
+		MenuSounds.move()
+	_point_to(index)
 
 
 func _point_to(index: int) -> void:
@@ -61,15 +71,18 @@ func _point_to(index: int) -> void:
 
 
 func _choose() -> void:
-	if _enabled[_index]:
-		chosen.emit(_index)
+	if not _enabled[_index]:
+		MenuSounds.denied()
+		return
+	MenuSounds.confirm()
+	chosen.emit(_index)
 
 
 func _on_row_input(event: InputEvent, index: int) -> void:
 	# Só o mouse que anda escolhe: parado em cima da lista, ele não muda a linha inicial.
 	var motion := event as InputEventMouseMotion
 	if motion != null and motion.relative != Vector2.ZERO and index != _index:
-		_point_to(index)
+		_move_to(index)
 	var button := event as InputEventMouseButton
 	if button != null and button.pressed and button.button_index == MOUSE_BUTTON_LEFT:
 		_point_to(index)

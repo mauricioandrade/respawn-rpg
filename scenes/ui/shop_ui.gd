@@ -4,6 +4,7 @@ extends PixelCanvas
 
 signal _closed
 
+const BUY_SOUND: AudioStream = preload("res://assets/sons/batalha/moeda.wav")
 const LEAVE: String = "Sair"
 const ROW: int = 12
 const GOLD_LIGHT := Color("ffe27a")
@@ -41,9 +42,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not visible or event.is_echo():
 		return
 	if event.is_action_pressed("move_up"):
-		_select(posmod(_index - 1, _labels.size()))
+		_move_to(posmod(_index - 1, _labels.size()))
 	elif event.is_action_pressed("move_down"):
-		_select(posmod(_index + 1, _labels.size()))
+		_move_to(posmod(_index + 1, _labels.size()))
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		_confirm()
 	elif event.is_action_pressed("ui_cancel"):
@@ -62,10 +63,16 @@ func _build_rows() -> void:
 		label.position = Vector2(0, i * ROW)
 		label.size = Vector2(_list.size.x, ROW)
 		label.mouse_filter = Control.MOUSE_FILTER_STOP
-		label.mouse_entered.connect(_select.bind(i))
+		label.mouse_entered.connect(_move_to.bind(i))
 		label.gui_input.connect(_on_row_input.bind(i))
 		_list.add_child(label)
 		_labels.append(label)
+
+
+func _move_to(index: int) -> void:
+	if index != _index:
+		MenuSounds.move()
+	_select(index)
 
 
 func _select(index: int) -> void:
@@ -93,11 +100,16 @@ func _confirm() -> void:
 	if _index == _stock.size():
 		_close()
 	else:
+		if GameState.progress.can_buy(_stock[_index]):
+			AudioBus.play(BUY_SOUND)
+		else:
+			MenuSounds.denied()
 		GameState.progress.buy(_stock[_index])
 		_select(_index)
 
 
 func _close() -> void:
+	MenuSounds.back()
 	hide()
 	_closed.emit()
 

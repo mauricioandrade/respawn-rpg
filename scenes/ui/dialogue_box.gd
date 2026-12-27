@@ -3,6 +3,9 @@ extends PixelPanel
 ## Caixa de fala: retrato, nome e texto que aparece letra por letra.
 
 const LETTERS_PER_SECOND: float = 45.0
+const LETTER_SOUND: AudioStream = preload("res://assets/sons/mundo/letra.wav")
+## Um toque a cada tantas letras.
+const LETTERS_PER_SOUND: int = 4
 ## Sem retrato, o texto ocupa também o lugar dele.
 const TEXT_X: float = 112.0
 const TEXT_X_ALONE: float = 14.0
@@ -37,4 +40,7 @@ func advance() -> bool:
 func _process(delta: float) -> void:
 	if visible:
 		_letters += LETTERS_PER_SECOND * delta
+		var before: int = _text.visible_characters
 		_text.visible_characters = mini(int(_letters), _text.text.length())
+		if _text.visible_characters / LETTERS_PER_SOUND > before / LETTERS_PER_SOUND:
+			AudioBus.play(LETTER_SOUND)

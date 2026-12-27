@@ -2,6 +2,7 @@ class_name BridgeGate
 extends RouteGate
 ## Ponte levantada, presa por uma corda no alto. A flecha sai torta, bate em tudo e corta a corda.
 
+const FALL_SOUND: AudioStream = preload("res://assets/sons/batalha/porta.wav")
 const HAND := Vector3(0.0, 1.8, 0.3)
 const ARROW_SPEED: float = 20.0
 const FALL_SECONDS: float = 0.7
@@ -28,6 +29,7 @@ func _play_opening() -> void:
 		($Ping as AudioStreamPlayer).play()
 	shot.queue_free()
 	_cut_rope()
+	AudioBus.play(FALL_SOUND)
 	var fall: Tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BOUNCE)
 	await fall.tween_property($Plank, "rotation:x", LOWERED_ANGLE, FALL_SECONDS).finished
 

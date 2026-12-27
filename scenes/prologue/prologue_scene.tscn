@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_ladrilho.wav" id="som_passo"]
 [ext_resource type="Script" path="res://scenes/prologue/prologue_scene.gd" id="prologue_scene_gd"]
 [ext_resource type="PackedScene" path="res://scenes/world/hero.tscn" id="hero_tscn"]
 [ext_resource type="Script" path="res://scenes/world/room_camera.gd" id="room_camera_gd"]
@@ -30,6 +31,7 @@ camera = NodePath("RoomCamera")
 
 [node name="Hero" parent="." instance=ExtResource("hero_tscn")]
 wears_earth_clothes = true
+step_sound = ExtResource("som_passo")
 
 [node name="RoomCamera" type="Camera3D" parent="." node_paths=PackedStringArray("target")]
 transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.9, 25)

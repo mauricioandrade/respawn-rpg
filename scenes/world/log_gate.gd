@@ -2,6 +2,7 @@ class_name LogGate
 extends RouteGate
 ## Tronco caído no caminho. Dois cortes, e o pedaço do meio rola para fora.
 
+const ROLL_SOUND: AudioStream = preload("res://assets/sons/mundo/arrasta.wav")
 const STROKES: int = 3
 const STROKE_SECONDS: float = 0.42
 const DUST_FRAMES: int = 11
@@ -23,6 +24,7 @@ func _play_opening() -> void:
 		cut.show()
 	var middle: Node3D = $Trunk/Middle
 	await create_tween().tween_property(middle, "position:y", -0.12, DROP_SECONDS).as_relative().finished
+	AudioBus.play(ROLL_SOUND)
 	var roll: Tween = create_tween().set_parallel().set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
 	roll.tween_property(middle, "position", ($Rolled as Node3D).position, ROLL_SECONDS)
 	roll.tween_property(middle, "rotation:x", TAU, ROLL_SECONDS)

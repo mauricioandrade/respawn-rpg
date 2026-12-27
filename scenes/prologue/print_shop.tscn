@@ -356,14 +356,17 @@ data = ExtResource("loja_janela_tres")
 radius = 1.7
 
 [node name="Beep" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("bipe_erro_wav")
 volume_db = -6.0
 
 [node name="Printing" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("imprimindo_wav")
 volume_db = -4.0
 
 [node name="Thunder" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("trovao_wav")
 volume_db = -2.0
 

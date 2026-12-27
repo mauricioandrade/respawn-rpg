@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/fogueira.wav" id="som_fogueira"]
 [ext_resource type="Script" path="res://scenes/world/campfire.gd" id="script"]
 [ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood"]
 [ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab"]
@@ -74,3 +75,10 @@ transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0.2, 0.15)
 [node name="CampfireMenu" parent="." instance=ExtResource("menu")]
 
 [node name="SkillsUI" parent="." instance=ExtResource("skills")]
+
+[node name="Crackle" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("som_fogueira")
+unit_size = 14.0
+max_distance = 40.0
+autoplay = true
+bus = &"Efeitos"

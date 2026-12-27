@@ -4,9 +4,13 @@ extends CharacterBody3D
 
 const COLUMNS: int = 4
 const MIN_STEP: float = 0.004
+## Um pé toca o chão a cada dois quadros da folha.
+const FRAMES_PER_STEP: int = 2
 
 @export var walk: WalkConfig
 @export var wears_earth_clothes: bool = false
+## Depende do piso da sala.
+@export var step_sound: AudioStream
 
 var facing: Facing.Direction = Facing.Direction.DOWN:
 	set(value):
@@ -31,7 +35,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	# Empurrando uma parede de frente ele fica parado, sem marchar no lugar.
 	if global_position.distance_to(before) > MIN_STEP:
+		var steps: int = _steps()
 		_walk_time += delta
+		if _steps() > steps and step_sound != null:
+			AudioBus.play(step_sound)
 	else:
 		_walk_time = 0.0
 	facing = Facing.from_movement(movement, facing)
@@ -69,6 +76,10 @@ func _process(_delta: float) -> void:
 	RenderingServer.global_shader_parameter_set(
 		"hero_position", get_global_transform_interpolated().origin
 	)
+
+
+func _steps() -> int:
+	return int(_walk_time * walk.frames_per_second + 1.0) / FRAMES_PER_STEP
 
 
 func _show_frame() -> void:

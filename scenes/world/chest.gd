@@ -3,6 +3,7 @@ extends StaticBody3D
 ## Baú: abre uma vez só e entrega moedas.
 
 const OPEN_ANGLE: float = -1.9
+const OPEN_SOUND: AudioStream = preload("res://assets/sons/mundo/bau.wav")
 const OPEN_SECONDS: float = 0.35
 
 @export var id: StringName
@@ -29,5 +30,6 @@ func _on_used() -> void:
 	GameState.save()
 	room.refresh_status()
 	room.hero.stop()
+	AudioBus.play(OPEN_SOUND)
 	await create_tween().tween_property(_lid, "rotation:x", OPEN_ANGLE, OPEN_SECONDS).finished
 	room.talk(after)

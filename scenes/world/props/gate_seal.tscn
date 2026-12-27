@@ -113,6 +113,7 @@ texture = SubResource("gavel_picture")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.7, 0, 2.2)
 
 [node name="Bang" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("malhete_wav")
 volume_db = -6.0
 

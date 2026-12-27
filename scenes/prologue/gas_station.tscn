@@ -450,4 +450,5 @@ radius = 2.6
 [node name="FuelMeter" parent="." instance=ExtResource("fuel_meter_tscn")]
 
 [node name="Beep" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("bipe_wav")

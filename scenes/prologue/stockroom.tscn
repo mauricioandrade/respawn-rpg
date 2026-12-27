@@ -633,9 +633,11 @@ data = ExtResource("estoque_caixas_tres")
 radius = 1.8
 
 [node name="Crash" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("desaba_wav")
 
 [node name="Rolling" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("lata_rolando_wav")
 
 [node name="Hero" parent="."]

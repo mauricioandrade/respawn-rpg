@@ -400,6 +400,7 @@ omni_range = 12
 shadow_enabled = false
 
 [node name="Crash" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("tombo_wav")
 
 [node name="Hero" parent="."]

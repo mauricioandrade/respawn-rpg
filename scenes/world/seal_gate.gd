@@ -2,6 +2,7 @@ class_name SealGate
 extends RouteGate
 ## Portão lacrado: o herói lê o mandado, bate o malhete três vezes e as portas obedecem.
 
+const OPEN_SOUND: AudioStream = preload("res://assets/sons/ranger.wav")
 const BLOWS: int = 3
 const RAISE_SECONDS: float = 0.35
 const BLOW_SECONDS: float = 0.1
@@ -26,6 +27,7 @@ func _play_opening() -> void:
 	($Seal as Node3D).hide()
 	await create_tween().tween_interval(REST_SECONDS).finished
 	gavel.hide()
+	AudioBus.play(OPEN_SOUND)
 	var doors: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	doors.tween_property($DoorLeft, "rotation:y", OPEN_ANGLE, OPEN_SECONDS)
 	doors.tween_property($DoorRight, "rotation:y", -OPEN_ANGLE, OPEN_SECONDS)

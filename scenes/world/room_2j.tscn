@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_madeira.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_2j.png" id="chao_2j_png"]
 [ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
@@ -92,6 +93,7 @@ emission = Color(1, 0.8, 0.45, 1)
 emission_energy_multiplier = 2.4
 
 [node name="Room2J" instance=ExtResource("room_tscn")]
+step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_escola.tscn"
 
 [node name="Sun" parent="Ambience"]

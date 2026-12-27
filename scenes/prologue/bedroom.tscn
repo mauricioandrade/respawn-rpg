@@ -452,6 +452,7 @@ radius = 2
 [node name="MatchMeter" parent="." instance=ExtResource("match_meter_tscn")]
 
 [node name="Defeat" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("derrota_wav")
 
 [node name="Hero" parent="."]

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_areia.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_3d.png" id="chao_3d_png"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="chao_3e_png"]
@@ -326,6 +327,7 @@ sound = ExtResource("ricochete_wav")
 size = Vector3(2.4, 4, 0.5)
 
 [node name="Room3D" instance=ExtResource("room_tscn")]
+step_sound = ExtResource("som_passo")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.6, 0.3, 1)

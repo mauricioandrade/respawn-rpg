@@ -535,6 +535,7 @@ data = ExtResource("beco_bar_tres")
 radius = 1.6
 
 [node name="Ping" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("ricochete_wav")
 volume_db = -6.0
 

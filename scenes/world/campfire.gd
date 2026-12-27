@@ -2,6 +2,9 @@ class_name Campfire
 extends StaticBody3D
 ## Fogueira: descansa, troca as habilidades e vira o lugar para onde o herói volta quando perde.
 
+const REST_SOUND: AudioStream = preload("res://assets/sons/mundo/descanso.wav")
+const FUSION_SOUND: AudioStream = preload("res://assets/sons/mundo/fusao.wav")
+
 @export var point: ExaminePoint
 @export var after: DialogueData
 
@@ -23,6 +26,7 @@ func _on_used() -> void:
 		await _choose_skills(room)
 		choice = await _menu.open(choice)
 	if choice == CampfireMenu.Choice.REST:
+		AudioBus.play(REST_SOUND, 0.0, false)
 		GameState.progress.recover(GameState.camp_heal_ratio())
 		GameState.save()
 		room.refresh_status()
@@ -34,6 +38,7 @@ func _on_used() -> void:
 func _choose_skills(room: Room) -> void:
 	var fusion: FusionData = await _skills.open()
 	while fusion != null:
+		AudioBus.play(FUSION_SOUND, 0.0, false)
 		GameState.progress.fuse(fusion)
 		GameState.save()
 		await room.talk(fusion.lesson)

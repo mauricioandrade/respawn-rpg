@@ -376,10 +376,12 @@ radius = 1.7
 [node name="SawMeter" parent="." instance=ExtResource("saw_meter_tscn")]
 
 [node name="Saw" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("serrada_wav")
 volume_db = -6.0
 
 [node name="Ending" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("tiro_e_silencio_wav")
 volume_db = -3.0
 

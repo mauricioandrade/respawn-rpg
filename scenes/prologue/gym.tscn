@@ -474,10 +474,12 @@ data = ExtResource("academia_espelho_tres")
 radius = 1.6
 
 [node name="Clang" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("disco_wav")
 volume_db = -8.0
 
 [node name="Ending" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("barra_wav")
 volume_db = -3.0
 

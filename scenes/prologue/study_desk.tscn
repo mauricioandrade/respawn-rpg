@@ -1070,9 +1070,11 @@ data = ExtResource("concurso_calendario_tres")
 radius = 1.2
 
 [node name="Book" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("apostila_wav")
 
 [node name="Alarm" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("despertador_wav")
 
 [node name="Hero" parent="."]

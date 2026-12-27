@@ -98,6 +98,7 @@ alpha_cut = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 1.1)
 
 [node name="Clang" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("disco_wav")
 volume_db = -8.0
 

@@ -2,6 +2,7 @@ class_name CratesGate
 extends RouteGate
 ## Caixas jogadas embaixo de uma janela alta. Arrumadas, viram uma escada.
 
+const LAND_SOUND: AudioStream = preload("res://assets/sons/batalha/baque.wav")
 const HOP: float = 0.7
 const HOP_SECONDS: float = 0.17
 
@@ -15,6 +16,7 @@ func _play_opening() -> void:
 		tween.tween_property(crate, "position", place + Vector3.UP * HOP, HOP_SECONDS)
 		tween.parallel().tween_property(crate, "rotation", Vector3.ZERO, HOP_SECONDS)
 		tween.tween_property(crate, "position", place, HOP_SECONDS)
+		tween.tween_callback(AudioBus.play.bind(LAND_SOUND))
 	await tween.finished
 
 

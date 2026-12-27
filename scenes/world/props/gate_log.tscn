@@ -137,6 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0.85, 2.9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.9, 0, 2.3)
 
 [node name="Saw" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
 stream = ExtResource("serrada_wav")
 volume_db = -8.0
 

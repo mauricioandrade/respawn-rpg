@@ -85,7 +85,7 @@ func test_the_fight_is_heard_from_the_menu_to_the_ending() -> void:
 	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 1.0)])
 	await _play(scene, 0)
 	for sound: AudioStream in [
-		BattleMenu.CONFIRM_SOUND, scene.battle.hero.data.basic_attack.effect.steps[0].sound,
+		MenuSounds.CONFIRM, scene.battle.hero.data.basic_attack.effect.steps[0].sound,
 		BattleScene.HIT_SOUND, BattleScene.VICTORY_SOUND,
 	]:
 		assert_true(_heard().has(sound), sound.resource_path if sound != null else "golpe sem som")
@@ -99,7 +99,7 @@ func test_a_forbidden_option_only_beeps() -> void:
 		await get_tree().process_frame
 	_press(menu, &"move_up")
 	_press(menu, &"ui_accept")
-	assert_eq(_heard().slice(-2), [BattleMenu.MOVE_SOUND, BattleMenu.DENIED_SOUND])
+	assert_eq(_heard().slice(-2), [MenuSounds.MOVE, MenuSounds.DENIED])
 
 
 func _heard() -> Array:

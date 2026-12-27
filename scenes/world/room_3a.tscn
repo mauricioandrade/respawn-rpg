@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_areia.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/3a_chegada.tres" id="3a_chegada_tres"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_3a.png" id="chao_3a_png"]
@@ -160,6 +161,7 @@ radial_segments = 8
 rings = 4
 
 [node name="Room3A" instance=ExtResource("room_tscn")]
+step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_deserto.tscn"
 opening = ExtResource("3a_chegada_tres")
 opening_id = &"3a_chegada"

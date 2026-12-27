@@ -71,13 +71,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		_back()
 	elif _step == Step.HERO:
 		if event.is_action_pressed("move_left"):
+			MenuSounds.move()
 			_select_hero(posmod(_hero_index - 1, heroes.size()))
 		elif event.is_action_pressed("move_right"):
+			MenuSounds.move()
 			_select_hero(posmod(_hero_index + 1, heroes.size()))
 	elif event.is_action_pressed("move_up"):
-		_select_option(posmod(_option_index - 1, _options.size()))
+		_point_to(posmod(_option_index - 1, _options.size()))
 	elif event.is_action_pressed("move_down"):
-		_select_option(posmod(_option_index + 1, _options.size()))
+		_point_to(posmod(_option_index + 1, _options.size()))
 
 
 func _add_column(index: int) -> void:
@@ -113,12 +115,14 @@ func _on_hero_input(event: InputEvent, index: int) -> void:
 	if _step == Step.HERO and index == _hero_index:
 		_confirm()
 	else:
+		MenuSounds.move()
 		_hero_index = index
 		_go_to(Step.HERO)
 
 
 func _on_more_input(event: InputEvent, step: int) -> void:
 	if not _is_leaving and _is_click(event):
+		MenuSounds.move()
 		_hero_index = posmod(_hero_index + step, heroes.size())
 		_go_to(Step.HERO)
 
@@ -185,7 +189,7 @@ func _build_options() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.mouse_filter = Control.MOUSE_FILTER_STOP
 		label.gui_input.connect(_on_option_input.bind(i))
-		label.mouse_entered.connect(_select_option.bind(i))
+		label.mouse_entered.connect(_point_to.bind(i))
 		_option_list.add_child(label)
 
 
@@ -222,6 +226,12 @@ func _show_column(index: int) -> void:
 	_more_right.visible = _first + HeroStage.VISIBLE < heroes.size()
 
 
+func _point_to(index: int) -> void:
+	if not _is_leaving and index != _option_index:
+		MenuSounds.move()
+	_select_option(index)
+
+
 func _select_option(index: int) -> void:
 	if _is_leaving:
 		return
@@ -234,6 +244,7 @@ func _select_option(index: int) -> void:
 
 
 func _confirm() -> void:
+	MenuSounds.confirm()
 	var hero: HeroData = heroes[_hero_index]
 	match _step:
 		Step.HERO:
@@ -256,6 +267,7 @@ func _confirm() -> void:
 
 
 func _back() -> void:
+	MenuSounds.back()
 	match _step:
 		Step.HERO:
 			_is_leaving = true

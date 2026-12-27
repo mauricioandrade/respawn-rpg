@@ -38,11 +38,6 @@ class Option:
 		is_enabled = enabled
 
 
-const MOVE_SOUND: AudioStream = preload("res://assets/sons/batalha/cursor.wav")
-const CONFIRM_SOUND: AudioStream = preload("res://assets/sons/batalha/confirma.wav")
-const BACK_SOUND: AudioStream = preload("res://assets/sons/batalha/volta.wav")
-const DENIED_SOUND: AudioStream = preload("res://assets/sons/batalha/negado.wav")
-
 var _battle: Battle
 var _ground: FloorData
 var _options: Array[Option] = []
@@ -77,7 +72,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 		_confirm()
 	elif event.is_action_pressed("ui_cancel") and _back.is_valid():
-		AudioBus.play(BACK_SOUND, 0.0, false)
+		MenuSounds.back()
 		_back.call()
 	else:
 		return
@@ -256,7 +251,7 @@ func _show_options(options: Array[Option], back: Callable) -> void:
 # Escolha do jogador; ao abrir uma lista, a primeira linha é apontada em silêncio.
 func _point_to(index: int) -> void:
 	if index != _index:
-		AudioBus.play(MOVE_SOUND, 0.0, false)
+		MenuSounds.move()
 	_select(index)
 
 
@@ -272,9 +267,9 @@ func _select(index: int) -> void:
 
 func _confirm() -> void:
 	if not _options[_index].is_enabled:
-		AudioBus.play(DENIED_SOUND, 0.0, false)
+		MenuSounds.denied()
 		return
-	AudioBus.play(CONFIRM_SOUND, 0.0, false)
+	MenuSounds.confirm()
 	_options[_index].choose.call()
 
 
