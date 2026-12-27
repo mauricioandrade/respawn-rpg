@@ -12,7 +12,6 @@ from scipy import signal
 RATE = 32000
 NAMES = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
 CHORDS = {"": (0, 4, 7), "m": (0, 3, 7), "7": (0, 4, 10), "dim": (0, 3, 6), "sus": (0, 5, 7)}
-LOUDNESS = 0.11
 PEAK = 0.8
 
 
@@ -81,10 +80,10 @@ class Song:
             wet += repeat[:, ::-1] if i % 2 else repeat
         self.tracks[track] = wet
 
-    def master(self, levels):
+    def master(self, levels, loudness=0.11):
         out = sum(x * levels.get(name, 1.0) for name, x in self.tracks.items())
         out -= out.mean(axis=0)
-        out *= LOUDNESS / np.sqrt(np.mean(out ** 2))
+        out *= loudness / np.sqrt(np.mean(out ** 2))
         # Joelho suave: só os picos são achatados.
         over = np.abs(out) > 0.45
         out[over] = np.sign(out[over]) * (0.45 + (PEAK - 0.45) * np.tanh((np.abs(out[over]) - 0.45) / (PEAK - 0.45)))
@@ -120,6 +119,38 @@ def strings(midi, size):
 def brass(midi, size):
     phase = np.cumsum(hertz(midi) * (1 + 0.02 * np.exp(-np.arange(size) / RATE / 0.02))) / RATE
     return lowpass(saw(phase) + saw(phase * 1.005), 2600) * shape(size, 0.012, 0.12, 0.6, 0.04) / 2
+
+
+def flute(midi, size):
+    t = np.arange(size) / RATE
+    vibrato = 1 + 0.004 * np.sin(2 * np.pi * 5.2 * t) * np.clip((t - 0.25) / 0.2, 0, 1)
+    phase = 2 * np.pi * np.cumsum(hertz(midi) * vibrato) / RATE
+    breath = lowpass(np.random.default_rng(int(midi) * 7919 + size).normal(size=size), 3000) * 0.05
+    x = np.sin(phase) + 0.28 * np.sin(2 * phase) + 0.1 * np.sin(3 * phase) + breath
+    return x * shape(size, 0.035, 0.5, 0.75, 0.08)
+
+
+def celesta(midi, size):
+    """Caixinha de música: soa além da nota."""
+    t = np.arange(size + int(RATE * 0.5)) / RATE
+    f = 2 * np.pi * hertz(midi) * t
+    x = np.sin(f) * np.exp(-t / 0.4) + 0.35 * np.sin(4 * f) * np.exp(-t / 0.12) + 0.15 * np.sin(6.2 * f) * np.exp(-t / 0.05)
+    return x * np.minimum(1, t / 0.003) * np.clip((t[-1] - t) / 0.1, 0, 1)
+
+
+def strum(midi, size):
+    """Corda dedilhada, de harpa ou alaúde."""
+    t = np.arange(size + int(RATE * 0.35)) / RATE
+    x = sum(np.sin(2 * np.pi * hertz(midi) * k * t) / k * np.exp(-t * (2.2 + 1.7 * k)) for k in range(1, 7))
+    return x * np.minimum(1, t / 0.002) * np.clip((t[-1] - t) / 0.1, 0, 1)
+
+
+def reed(midi, size):
+    """Palheta do deserto, com a nota chegando de baixo."""
+    t = np.arange(size) / RATE
+    bend = 1 - 0.03 * np.exp(-t / 0.04) + 0.008 * np.sin(2 * np.pi * 5.5 * t) * np.clip((t - 0.2) / 0.2, 0, 1)
+    phase = np.cumsum(hertz(midi) * bend) / RATE
+    return highpass(lowpass(pulse(phase, 0.38) + 0.4 * saw(phase), 2800), 350) * shape(size, 0.02, 0.4, 0.7, 0.05)
 
 
 # ---- bateria ----
@@ -162,7 +193,7 @@ def melody(song, track, start, notes, play, volume=1.0, pan=0.0, shift=0):
     return at - start
 
 
-# ---- tema de batalha ----
+# ---- lutas ----
 THEME = "D5 .75 E5 .25 F5 .5 D5 .5 A5 1.5 G5 .5 | F5 .5 E5 .5 D5 .5 E5 .5 F5 1 D5 1 | D5 .75 F5 .25 Bb5 1 A5 .5 Bb5 .5 A5 .5 F5 .5 | G5 1.5 E5 .5 C5 1 E5 1 | "
 BATTLE = [
     (
@@ -184,10 +215,39 @@ BATTLE = [
 ]
 
 
+BOSS = [
+    (
+        "Em F Em F Em G F B",
+        "E5 .5 E5 .5 F5 .5 E5 .5 B5 1 G5 1 | A5 .5 C6 .5 A5 .5 F5 .5 C5 2 | E5 .5 E5 .5 F5 .5 E5 .5 B5 1 D6 1 | C6 1.5 A5 .5 F5 2 | E5 .75 F#5 .25 G5 .5 E5 .5 B5 1.5 A5 .5 | G5 .5 B5 .5 D6 1 B5 1 G5 1 | A5 1 C6 1 F6 1 C6 1 | B5 1 F#5 .5 B5 .5 D#6 1 B5 1",
+    ),
+    (
+        "Em C Am B Em C F B",
+        "E6 1.5 D6 .5 B5 1 G5 1 | C6 1.5 B5 .5 G5 1 E5 1 | A5 1 C6 1 E6 1.5 C6 .5 | D#6 1 B5 1 F#5 1 B5 1 | E6 1 G6 .5 F#6 .5 E6 1 B5 1 | G5 1 C6 1 E6 1 C6 1 | F6 1.5 E6 .5 C6 1 A5 1 | B5 1 D#6 1 F#6 2",
+    ),
+    (
+        "Am Em F C Am Em F B",
+        "A5 3 C6 1 | B5 2 G5 2 | A5 2 F5 1 C6 1 | G5 3 - 1 | C6 2 E6 1 A5 1 | B5 2 E5 1 G5 1 | F5 1 A5 1 C6 1 F6 1 | D#6 2 B5 1 F#5 1",
+    ),
+    (
+        "C D Em Em C D B B7",
+        "E6 1 E6 .5 D6 .5 C6 1 G5 1 | F#6 1 F#6 .5 E6 .5 D6 1 A5 1 | G6 1.5 F#6 .5 E6 1 B5 1 | E6 .5 D6 .5 B5 1 G5 1 E5 1 | C6 1 E6 1 G6 1 E6 1 | D6 1 F#6 1 A6 1 F#6 1 | B5 .5 D#6 .5 F#6 1 D#6 1 B5 1 | A5 .5 B5 .5 D#6 .5 F#6 .5 B5 1 - 1",
+    ),
+]
+
+
 def battle():
-    song = Song(152, 4 * sum(len(chords.split()) for chords, _ in BATTLE))
+    return fight(152, BATTLE)
+
+
+def boss():
+    return fight(170, BOSS)
+
+
+def fight(bpm, parts):
+    """Quatro partes: a terceira é a calma, e na quarta entra a segunda voz."""
+    song = Song(bpm, 4 * sum(len(chords.split()) for chords, _ in parts))
     start = 0
-    for part, (chords, notes) in enumerate(BATTLE):
+    for part, (chords, notes) in enumerate(parts):
         names = chords.split()
         is_calm = part == 2
         length = melody(song, "lead", start, notes, lambda m, n: lead(m, n, 0.5 if is_calm else 0.25))
@@ -238,12 +298,199 @@ def drums(song, at, bar, part, is_calm, is_last):
         song.add("snare", at + 3.75, snare(seed + 9))
 
 
-SONGS = {"batalha": battle}
+# ---- título e regiões ----
+TITLE = [
+    (
+        "D A Bm G D A G A",
+        "D5 .75 E5 .25 F#5 .5 D5 .5 A5 2 | G5 .5 F#5 .5 E5 1 C#5 1 A4 1 | B4 .75 C#5 .25 D5 .5 B4 .5 F#5 2 | E5 .5 D5 .5 B4 1 G4 1 B4 1 | D5 .75 E5 .25 F#5 .5 D5 .5 A5 2 | C#5 1 E5 1 A5 1.5 G5 .5 | B5 1.5 A5 .5 G5 1 D5 1 | E5 3 - 1",
+    ),
+    (
+        "Bm G D A Bm G Em A",
+        "F#5 1.5 E5 .5 D5 1 B4 1 | D5 1 G5 1 B5 2 | A5 1.5 F#5 .5 D5 1 F#5 1 | E5 3 C#5 1 | D5 1 F#5 1 B5 1.5 A5 .5 | G5 1 B5 1 D6 2 | E6 1 D6 .5 B5 .5 G5 1 E5 1 | A5 2 C#6 2",
+    ),
+    (
+        "D A Bm G D G A D",
+        "D5 .75 E5 .25 F#5 .5 D5 .5 A5 1.5 D6 .5 | C#6 1 A5 1 E5 1 A5 1 | B5 .75 C#6 .25 D6 .5 B5 .5 F#5 1.5 A5 .5 | G5 1 B5 1 D6 2 | F#6 1.5 E6 .5 D6 1 A5 1 | B5 1 D6 .5 C#6 .5 B5 1 G5 1 | A5 1.5 B5 .5 C#6 1 E6 1 | D6 3 - 1",
+    ),
+]
+LAKE = [
+    (
+        "G D Em C G D C D",
+        "B4 1 D5 1 G5 1.5 F#5 .5 | A5 2 F#5 1 D5 1 | G5 1.5 F#5 .5 E5 1 B4 1 | C5 1 E5 1 G5 2 | B5 1.5 A5 .5 G5 1 D5 1 | F#5 1 A5 1 D5 2 | E5 1 G5 .5 F#5 .5 E5 1 C5 1 | D5 3 - 1",
+    ),
+    (
+        "G D Em C G C D G",
+        "B4 1 D5 1 G5 1.5 F#5 .5 | A5 2 F#5 1 A5 1 | B5 1.5 A5 .5 G5 1 E5 1 | G5 1 E5 1 C5 2 | D5 1 G5 1 B5 1 D6 1 | C6 1.5 B5 .5 G5 1 E5 1 | A5 1 F#5 1 D5 1 F#5 1 | G5 3 - 1",
+    ),
+    (
+        "Em Bm C G Am Bm C D",
+        "E5 2 G5 1 B5 1 | F#5 2 D5 1 B4 1 | C5 1 E5 1 G5 1 E5 1 | D5 3 - 1 | C5 1 E5 1 A5 1.5 G5 .5 | F#5 1 D5 1 B4 2 | E5 1 G5 1 C6 1 B5 1 | A5 3 - 1",
+    ),
+    (
+        "C D Bm Em C D G G",
+        "E5 1.5 F#5 .5 G5 1 C6 1 | D6 1.5 C6 .5 A5 1 F#5 1 | B5 1.5 A5 .5 F#5 1 D5 1 | G5 1 F#5 .5 E5 .5 B4 2 | C5 .5 D5 .5 E5 1 G5 1 A5 1 | F#5 1.5 G5 .5 A5 1 C6 1 | B5 1 G5 1 D5 1 B4 1 | G4 3 - 1",
+    ),
+]
+WALTZ = "E5 1 A5 1 C6 1 | B5 .5 C6 .5 A5 2 | F5 1 A5 1 D6 1 | C6 .5 B5 .5 G#5 2 | "
+WALTZ_END = ("Am Am Dm E F Dm E Am", WALTZ + "A5 1 C6 1 F5 1 | D6 1 A5 1 F5 1 | E5 .5 G#5 .5 B5 1 D6 1 | A5 2 - 1")
+SCHOOL = [
+    ("Am Am Dm E Am F Bdim E", WALTZ + "A5 .5 G#5 .5 A5 1 E5 1 | F5 .5 E5 .5 F5 1 C5 1 | D5 1 F5 1 B5 1 | G#5 2 - 1"),
+    WALTZ_END,
+    (
+        "C G Am Em F C Dm E",
+        "G5 2 E5 1 | D5 1 G5 1 B5 1 | C6 2 A5 1 | G5 1 E5 1 B4 1 | A5 2 F5 1 | E5 1 G5 1 C6 1 | D6 1 C6 .5 A5 .5 F5 1 | E5 1 G#5 1 B5 1",
+    ),
+    WALTZ_END,
+    (
+        "Am E Am Dm Bb F E E",
+        "A5 1 - 1 A5 1 | G#5 1 - 1 G#5 1 | A5 1 C6 1 E6 1 | D6 2 A5 1 | Bb5 1 D6 1 F6 1 | C6 2 A5 1 | B5 1 G#5 1 E5 1 | G#5 2 - 1",
+    ),
+]
+CARAVAN = (
+    "E E F E E F Dm E",
+    "E5 1.5 F5 .5 G#5 1 B5 1 | A5 .5 G#5 .5 F5 .5 G#5 .5 E5 2 | F5 1 A5 1 C6 1 A5 1 | B5 .5 A5 .5 G#5 3 | B5 1 E5 .5 F5 .5 G#5 2 | A5 .5 B5 .5 C6 1 A5 1 F5 1 | D5 .5 E5 .5 F5 1 A5 1 F5 1 | E5 3 - 1",
+)
+DESERT = [
+    CARAVAN,
+    (
+        "Am G F E Am Dm F E",
+        "C6 1.5 B5 .5 A5 1 E5 1 | B5 1.5 A5 .5 G5 1 D5 1 | A5 1.5 G5 .5 F5 1 C5 1 | G#5 1 F5 .5 G#5 .5 E5 2 | A5 .5 B5 .5 C6 1 E6 1.5 C6 .5 | D6 1 A5 1 F5 1 A5 1 | C6 1 A5 .5 G5 .5 F5 1 A5 1 | G#5 1 B5 1 E5 2",
+    ),
+    (
+        "E E F E Dm F E E",
+        "B4 3 E5 1 | G#5 1 F5 1 E5 2 | C5 3 F5 1 | E5 3 - 1 | D5 1 F5 1 A5 2 | C6 1.5 A5 .5 F5 2 | E5 .5 F5 .5 G#5 1 B5 2 | E5 3 - 1",
+    ),
+    CARAVAN,
+]
+
+
+def bars(song, parts, meter):
+    """Toca a melodia de cada parte e devolve cada compasso: parte, número, batida e acorde."""
+    start = 0
+    for part, (chords, notes) in enumerate(parts):
+        names = chords.split()
+        for bar, words in enumerate(notes.split("|")):
+            assert abs(sum(map(float, words.split()[1::2])) - meter) < 1e-6, (part, bar, words)
+        assert bar == len(names) - 1, (part, bar)
+        for bar, name in enumerate(names):
+            root, tones = chord(name)
+            yield part, bar, start + bar * meter, root - 12 if root > 45 else root, tones
+        start += meter * len(names)
+
+
+def sing(song, parts, meter, play, only=None, track="lead", shift=0):
+    for part, (chords, notes) in enumerate(parts):
+        if only is None or part in only:
+            melody(song, track, part * 8 * meter, notes, play, 1.0, 0.0, shift)
+
+
+def title():
+    """Começa na caixinha de música e cresce até a orquestra. O motivo é o da batalha, em tom maior."""
+    song = Song(92, 96)
+    sing(song, TITLE, 4, celesta, (0,))
+    sing(song, TITLE, 4, flute, (1,), "flute")
+    sing(song, TITLE, 4, lambda m, n: lead(m, n, 0.5), (2,), "horn")
+    sing(song, TITLE, 4, celesta, (2,), "lead", 12)
+    for part, bar, at, low, tones in bars(song, TITLE, 4):
+        for i, k in enumerate((0, 1, 2, 3, 4, 3, 2, 1)):
+            song.add("harp", at + i / 2, strum(tones[k % 3] + 12 * (k // 3), song.seconds(0.5)), 1.0, 0.4 - i * 0.1)
+        for i, tone in enumerate(tones):
+            song.add("pad", at, strings(tone + 12, song.seconds(3.96)), 0.5 + 0.25 * part, (i - 1) * 0.6)
+        if part > 0:
+            for beat in (0, 2, 3) if part == 2 else (0, 2):
+                song.add("bass", at + beat, bass(low, song.seconds(0.9)))
+        if part == 2:
+            for beat in (0, 2):
+                song.add("kick", at + beat, kick())
+            for beat in (1, 2.5, 3):
+                song.add("snare", at + beat, snare(bar * 10 + int(beat * 2)), 0.5 if beat == 2.5 else 1.0)
+        if bar == 0 and part == 2:
+            song.add("crash", at, crash(part), 1.0, 0.2)
+        if bar == 7 and part == 1:
+            for i in range(8):
+                song.add("snare", at + 2 + i / 4, snare(500 + i), 0.3 + 0.09 * i)
+    song.echo("lead", 0.75, 0.3)
+    song.echo("flute", 0.75, 0.25)
+    return song.master({
+        "lead": 0.42, "flute": 0.34, "horn": 0.42, "harp": 0.3, "pad": 0.42, "bass": 0.34, "kick": 0.36, "snare": 0.36, "crash": 0.4,
+    }, 0.09)
+
+
+def lake():
+    """Região 1: passeio à beira do lago, com flauta e harpa."""
+    song = Song(108, 128)
+    sing(song, LAKE, 4, flute)
+    sing(song, LAKE, 4, celesta, (1, 3), "bells", 12)
+    for part, bar, at, low, tones in bars(song, LAKE, 4):
+        for i, k in enumerate((0, 2, 3, 2, 4, 3, 2, 1)):
+            song.add("harp", at + i / 2, strum(tones[k % 3] + 12 * (k // 3), song.seconds(0.5)), 1.0, 0.5 if i % 2 else -0.5)
+        for i, tone in enumerate(tones):
+            song.add("pad", at, strings(tone + 12, song.seconds(3.96)), 1.0, (i - 1) * 0.6)
+        for beat, step in ((0, 0), (1.5, 0), (2, 7)):
+            song.add("bass", at + beat, bass(low + step, song.seconds(0.8 if beat != 1.5 else 0.4)))
+        if part > 0:
+            for i in range(8):
+                song.add("shaker", at + i / 2, hat(part * 100 + bar * 10 + i, 0.025), 1.0 if i % 4 == 2 else 0.45, 0.3)
+            song.add("drum", at, tom(90))
+            song.add("drum", at + 2.5, tom(120), 0.6)
+    song.echo("lead", 1, 0.25)
+    return song.master({"lead": 0.34, "bells": 0.14, "harp": 0.34, "pad": 0.26, "bass": 0.27, "shaker": 0.8, "drum": 0.3}, 0.07)
+
+
+def school():
+    """Região 2: valsa de caixinha de música para uma escola assombrada."""
+    song = Song(126, 120)
+    sing(song, SCHOOL, 3, celesta)
+    sing(song, SCHOOL, 3, flute, (2, 3), "flute", -12)
+    for part, bar, at, low, tones in bars(song, SCHOOL, 3):
+        song.add("bass", at, bass(low, song.seconds(0.7)))
+        for beat in (1, 2):
+            for i, tone in enumerate(tones):
+                song.add("pizz", at + beat, strum(tone + 12, song.seconds(0.2)), 1.0, (i - 1) * 0.5)
+        for i, tone in enumerate(tones):
+            song.add("pad", at, strings(tone, song.seconds(2.96)), 1.0 if part > 1 else 0.6, (i - 1) * 0.6)
+        if part > 0:
+            # O tique-taque do relógio da sala.
+            for beat in range(3):
+                song.add("clock", at + beat, hat(bar * 10 + beat, 0.012), 1.0 if beat == 0 else 0.6, 0.5 if beat % 2 else -0.5)
+    song.echo("lead", 1, 0.32)
+    return song.master({"lead": 0.5, "flute": 0.24, "bass": 0.32, "pizz": 0.2, "pad": 0.3, "clock": 0.5}, 0.07)
+
+
+def desert():
+    """Região 3: caravana no óleo negro, com palheta, alaúde e tambor de mão."""
+    song = Song(104, 128)
+    sing(song, DESERT, 4, reed, (0, 1, 3))
+    sing(song, DESERT, 4, strum, (2,), "lute")
+    sing(song, DESERT, 4, strum, (3,), "lute", -12)
+    for part, bar, at, low, tones in bars(song, DESERT, 4):
+        for i, k in enumerate((0, 2, 1, 2, 0, 2, 3, 2)):
+            song.add("strings", at + i / 2, strum(tones[k % 3] + 12 * (k // 3), song.seconds(0.4)), 1.0 if i % 4 == 0 else 0.7, -0.35)
+        # Bordão grave: a nota do deserto não sai do lugar.
+        song.add("drone", at, strings(pitch("E2"), song.seconds(3.98)))
+        song.add("drone", at, strings(pitch("B2"), song.seconds(3.98)), 0.6)
+        for beat in (0, 1.5, 2.5):
+            song.add("bass", at + beat, bass(low, song.seconds(0.6)))
+        if part != 2 or bar > 3:
+            for beat, freq, volume in ((0, 85, 1.0), (1, 190, 0.5), (1.5, 190, 0.6), (2, 85, 0.9), (3, 190, 0.7), (3.5, 190, 0.4)):
+                song.add("drum", at + beat, tom(freq), volume, 0.2 if freq > 100 else 0.0)
+        for i in range(16):
+            song.add("shaker", at + i / 4, hat(part * 1000 + bar * 20 + i, 0.018), 1.0 if i % 4 == 2 else 0.35, 0.4)
+    song.echo("lead", 0.75, 0.28)
+    song.echo("lute", 0.75, 0.3)
+    return song.master({"lead": 0.3, "lute": 0.5, "strings": 0.28, "drone": 0.22, "bass": 0.27, "drum": 0.4, "shaker": 0.6}, 0.07)
+
+
+SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert}
 
 if __name__ == "__main__":
     import soundfile
 
     folder = sys.argv[1] if len(sys.argv) > 1 else "assets/musica"
     os.makedirs(folder, exist_ok=True)
-    for title, compose in SONGS.items():
-        soundfile.write(f"{folder}/{title}.ogg", compose(), RATE, format="OGG", subtype="VORBIS")
+    for name, compose in SONGS.items():
+        music = compose()
+        with soundfile.SoundFile(f"{folder}/{name}.ogg", "w", RATE, 2, format="OGG", subtype="VORBIS") as out:
+            # Em blocos: de uma vez só, o codificador estoura a pilha em música longa.
+            for i in range(0, len(music), RATE):
+                out.write(music[i:i + RATE])
