@@ -6,11 +6,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/orbe.png" id="orbe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/gota.png" id="gota"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/espirro.png" id="espirro"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/agua.wav" id="som_agua"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_binga")
 frames = 8
 fps = 14.0
@@ -25,6 +29,8 @@ light_energy = 1.1
 script = ExtResource("step")
 place = 0
 start = 0.1
+sound = ExtResource("som_arremesso")
+volume = -3.0
 sheet = ExtResource("orbe")
 frames = 4
 fps = 14.0
@@ -38,6 +44,8 @@ glow = 1.6
 script = ExtResource("step")
 place = 2
 start = 0.45
+sound = ExtResource("som_agua")
+volume = -8.0
 sheet = ExtResource("gota")
 frames = 4
 fps = 18.0
@@ -54,6 +62,7 @@ glow = 1.15
 script = ExtResource("step")
 place = 1
 start = 0.74
+sound = ExtResource("som_agua")
 sheet = ExtResource("espirro")
 frames = 8
 fps = 16.0
@@ -70,6 +79,7 @@ shake = 0.1
 script = ExtResource("step")
 place = 1
 start = 0.95
+sound = ExtResource("som_agua")
 sheet = ExtResource("espirro")
 frames = 8
 fps = 16.0

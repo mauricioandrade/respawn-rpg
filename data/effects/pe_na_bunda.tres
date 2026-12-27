@@ -9,11 +9,17 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra.png" id="corte_serra"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra_volta.png" id="corte_serra_volta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/coracao.wav" id="som_coracao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_coracao")
 sheet = ExtResource("coracao")
 frames = 4
 fps = 8.0
@@ -28,6 +34,8 @@ glow = 1.2
 script = ExtResource("step")
 place = 0
 start = 0.35
+sound = ExtResource("som_silencio")
+volume = -3.0
 sheet = ExtResource("fora")
 frames = 6
 fps = 11.0
@@ -43,6 +51,7 @@ shake = 0.1
 script = ExtResource("step")
 place = 0
 start = 0.45
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_rael")
 frames = 8
 fps = 14.0
@@ -57,6 +66,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 1
 start = 0.75
+sound = ExtResource("som_serra")
+volume = -5.0
 sheet = ExtResource("serra")
 frames = 4
 fps = 28.0
@@ -73,6 +84,8 @@ glow = 1.4
 script = ExtResource("step")
 place = 1
 start = 1.25
+sound = ExtResource("som_serra")
+volume = -2.0
 sheet = ExtResource("corte_serra")
 frames = 6
 fps = 24.0
@@ -95,6 +108,7 @@ glow = 1.4
 script = ExtResource("step")
 place = 1
 start = 1.29
+sound = ExtResource("som_explosao")
 sheet = ExtResource("explosao")
 frames = 10
 fps = 18.0

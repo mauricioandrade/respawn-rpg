@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/carta_amarela.png" id="carta_amarela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_carta")
 sheet = ExtResource("carta_amarela")
 frames = 8
 fps = 24.0
@@ -42,6 +45,8 @@ shake = 0.13
 script = ExtResource("step")
 place = 1
 start = 0.52
+sound = ExtResource("som_onda")
+volume = -2.0
 sheet = ExtResource("onda")
 frames = 9
 fps = 20.0

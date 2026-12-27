@@ -4,11 +4,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/leque.png" id="leque"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.05
+sound = ExtResource("som_carta")
 sheet = ExtResource("leque")
 frames = 6
 fps = 12.0
@@ -23,6 +26,8 @@ light_energy = 1.6
 script = ExtResource("step")
 place = 0
 start = 0.3
+sound = ExtResource("som_brilho")
+volume = -6.0
 sheet = ExtResource("estrela")
 frames = 5
 fps = 20.0

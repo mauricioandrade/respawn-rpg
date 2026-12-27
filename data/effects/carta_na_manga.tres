@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/carta_amarela.png" id="carta_amarela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.05
+sound = ExtResource("som_carta")
 sheet = ExtResource("carta_amarela")
 frames = 8
 fps = 20.0

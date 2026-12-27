@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_rael.png" id="circulo_rael"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/serra.png" id="serra"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_rael")
 frames = 8
 fps = 14.0
@@ -33,6 +37,8 @@ offset = Vector3(0.6, 1.2, 0.6)
 script = ExtResource("step")
 place = 0
 start = 0.34
+sound = ExtResource("som_baque")
+volume = -8.0
 sheet = ExtResource("fumaca")
 frames = 8
 fps = 14.0
@@ -43,6 +49,7 @@ shake = 0.08
 script = ExtResource("step")
 place = 0
 start = 0.56
+sound = ExtResource("som_serra")
 sheet = ExtResource("serra")
 frames = 4
 fps = 26.0

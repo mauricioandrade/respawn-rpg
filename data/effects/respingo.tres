@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/lama.png" id="lama"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/espirro_lama.png" id="espirro_lama"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/lama.wav" id="som_lama"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_lama")
 sheet = ExtResource("lama")
 frames = 4
 fps = 14.0
@@ -24,6 +26,7 @@ spread = Vector3(0.25, 0.35, 0.1)
 script = ExtResource("step")
 place = 1
 start = 0.66
+sound = ExtResource("som_lama")
 sheet = ExtResource("espirro_lama")
 frames = 8
 fps = 16.0

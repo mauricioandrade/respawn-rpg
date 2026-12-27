@@ -4,11 +4,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/carta_vermelha.png" id="carta_vermelha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_carta")
 sheet = ExtResource("carta_vermelha")
 frames = 8
 fps = 24.0
@@ -24,6 +27,7 @@ glow = 1.35
 script = ExtResource("step")
 place = 1
 start = 0.52
+sound = ExtResource("som_explosao")
 sheet = ExtResource("explosao")
 frames = 10
 fps = 22.0

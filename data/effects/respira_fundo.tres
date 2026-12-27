@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura_tilt.png" id="aura_tilt"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/orbe_alma.png" id="orbe_alma"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/aura.wav" id="som_aura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_aura")
 sheet = ExtResource("aura_tilt")
 frames = 10
 fps = 16.0
@@ -23,6 +26,7 @@ light_energy = 1.5
 script = ExtResource("step")
 place = 0
 start = 0.5
+sound = ExtResource("som_aura")
 sheet = ExtResource("aura")
 frames = 10
 fps = 16.0
@@ -39,6 +43,8 @@ spark_speed = 4.0
 script = ExtResource("step")
 place = 0
 start = 0.55
+sound = ExtResource("som_invoca")
+volume = -6.0
 sheet = ExtResource("orbe_alma")
 frames = 4
 fps = 12.0

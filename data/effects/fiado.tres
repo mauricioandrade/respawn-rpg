@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_gustavo.png" id="circulo_gustavo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/nota.png" id="nota"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fiado.png" id="fiado"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -24,6 +26,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 0
 start = 0.05
+sound = ExtResource("som_moeda")
+volume = -3.0
 sheet = ExtResource("nota")
 frames = 4
 fps = 12.0
@@ -42,6 +46,7 @@ glow = 1.2
 script = ExtResource("step")
 place = 0
 start = 0.35
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("fiado")
 frames = 7
 fps = 12.0

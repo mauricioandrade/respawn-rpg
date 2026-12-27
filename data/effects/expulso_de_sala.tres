@@ -7,11 +7,17 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/porta.png" id="porta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/expulso.png" id="expulso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/porta.wav" id="som_porta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_dodo")
 frames = 8
 fps = 14.0
@@ -26,6 +32,7 @@ light_energy = 1.5
 script = ExtResource("step")
 place = 0
 start = 0.25
+sound = ExtResource("som_silencio")
 sheet = ExtResource("silencio")
 frames = 6
 fps = 16.0
@@ -38,6 +45,7 @@ offset = Vector3(0.6, 1, 0.5)
 script = ExtResource("step")
 place = 1
 start = 0.4
+sound = ExtResource("som_porta")
 sheet = ExtResource("porta")
 frames = 7
 fps = 12.0
@@ -51,6 +59,7 @@ grow_in = 0.12
 script = ExtResource("step")
 place = 1
 start = 0.97
+sound = ExtResource("som_baque")
 sheet = ExtResource("poeira")
 frames = 8
 fps = 14.0
@@ -67,6 +76,7 @@ shake = 0.6
 script = ExtResource("step")
 place = 1
 start = 1.2
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("expulso")
 frames = 7
 fps = 7.0

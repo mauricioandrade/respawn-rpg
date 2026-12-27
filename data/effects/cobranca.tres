@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/agiotas.png" id="agiotas"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/nota.png" id="nota"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_baque")
 sheet = ExtResource("agiotas")
 frames = 8
 fps = 8.0
@@ -39,6 +42,8 @@ shake = 0.3
 script = ExtResource("step")
 place = 0
 start = 0.62
+sound = ExtResource("som_moeda")
+volume = -3.0
 sheet = ExtResource("nota")
 frames = 4
 fps = 11.0

@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/caixas.png" id="caixas"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/lata.png" id="lata"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/caixas.wav" id="som_caixas"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/lata.wav" id="som_lata"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.05
+sound = ExtResource("som_caixas")
 sheet = ExtResource("caixas")
 frames = 8
 fps = 9.0
@@ -32,6 +35,9 @@ offset = Vector3(0.7, 0, 0.9)
 script = ExtResource("step")
 place = 0
 start = 0.4
+sound = ExtResource("som_lata")
+volume = -3.0
+repeats_sound = true
 sheet = ExtResource("lata")
 frames = 6
 fps = 14.0

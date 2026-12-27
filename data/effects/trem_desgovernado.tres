@@ -6,11 +6,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/ping.png" id="ping"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/flecha.wav" id="som_flecha"]
+[ext_resource type="AudioStream" path="res://assets/sons/ricochete.wav" id="som_ricochete"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_gustavo")
 frames = 8
 fps = 14.0
@@ -25,6 +29,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 0
 start = 0.34
+sound = ExtResource("som_flecha")
+repeats_sound = true
 sheet = ExtResource("flecha")
 frames = 3
 fps = 18.0
@@ -42,6 +48,8 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.62
+sound = ExtResource("som_flecha")
+repeats_sound = true
 sheet = ExtResource("flecha")
 frames = 3
 fps = 18.0
@@ -60,6 +68,8 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.78
+sound = ExtResource("som_ricochete")
+volume = -4.0
 sheet = ExtResource("ping")
 frames = 5
 fps = 18.0

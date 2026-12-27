@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_daniel.png" id="circulo_daniel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/falha.png" id="falha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/coluna.png" id="coluna"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/falha.wav" id="som_falha"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_daniel")
 frames = 8
 fps = 14.0
@@ -24,6 +28,8 @@ light_energy = 1.5
 script = ExtResource("step")
 place = 0
 start = 0.3
+sound = ExtResource("som_falha")
+volume = -7.0
 sheet = ExtResource("falha")
 frames = 6
 fps = 12.0
@@ -41,6 +47,8 @@ spark_color = Color(0.208, 0.878, 0.878, 1)
 script = ExtResource("step")
 place = 0
 start = 0.45
+sound = ExtResource("som_invoca")
+volume = -3.0
 sheet = ExtResource("coluna")
 frames = 9
 fps = 16.0

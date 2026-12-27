@@ -3,11 +3,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.42
+sound = ExtResource("som_corte")
+volume = -4.0
 sheet = ExtResource("estrela")
 frames = 5
 fps = 18.0

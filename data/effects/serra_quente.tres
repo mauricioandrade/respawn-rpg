@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/serra.png" id="serra"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_quente.png" id="corte_quente"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -25,6 +27,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 0
 start = 0.05
+sound = ExtResource("som_serra")
+volume = -5.0
 sheet = ExtResource("serra")
 frames = 4
 fps = 24.0
@@ -43,6 +47,8 @@ light_energy = 2.4
 script = ExtResource("step")
 place = 1
 start = 0.55
+sound = ExtResource("som_serra")
+volume = -5.0
 sheet = ExtResource("serra")
 frames = 4
 fps = 24.0
@@ -63,6 +69,7 @@ shake = 0.14
 script = ExtResource("step")
 place = 1
 start = 0.84
+sound = ExtResource("som_serra")
 sheet = ExtResource("corte_quente")
 frames = 6
 fps = 22.0
@@ -80,6 +87,7 @@ shake = 0.26
 script = ExtResource("step")
 place = 1
 start = 0.92
+sound = ExtResource("som_fogo")
 sheet = ExtResource("fogo")
 frames = 6
 fps = 14.0

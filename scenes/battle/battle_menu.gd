@@ -38,6 +38,11 @@ class Option:
 		is_enabled = enabled
 
 
+const MOVE_SOUND: AudioStream = preload("res://assets/sons/batalha/cursor.wav")
+const CONFIRM_SOUND: AudioStream = preload("res://assets/sons/batalha/confirma.wav")
+const BACK_SOUND: AudioStream = preload("res://assets/sons/batalha/volta.wav")
+const DENIED_SOUND: AudioStream = preload("res://assets/sons/batalha/negado.wav")
+
 var _battle: Battle
 var _ground: FloorData
 var _options: Array[Option] = []
@@ -66,12 +71,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
 	if event.is_action_pressed("move_up"):
-		_select(posmod(_index - 1, _options.size()))
+		_point_to(posmod(_index - 1, _options.size()))
 	elif event.is_action_pressed("move_down"):
-		_select(posmod(_index + 1, _options.size()))
+		_point_to(posmod(_index + 1, _options.size()))
 	elif event.is_action_pressed("ui_accept") or event.is_action_pressed("interact"):
 		_confirm()
 	elif event.is_action_pressed("ui_cancel") and _back.is_valid():
+		AudioBus.play(BACK_SOUND, 0.0, false)
 		_back.call()
 	else:
 		return
@@ -240,11 +246,18 @@ func _show_options(options: Array[Option], back: Callable) -> void:
 		label.position = Vector2(0, i * row)
 		label.size = Vector2(size.x, row)
 		label.mouse_filter = MOUSE_FILTER_STOP
-		label.mouse_entered.connect(_select.bind(i))
+		label.mouse_entered.connect(_point_to.bind(i))
 		label.gui_input.connect(_on_label_input.bind(i))
 		add_child(label)
 		_labels.append(label)
 	_select(0)
+
+
+# Escolha do jogador; ao abrir uma lista, a primeira linha é apontada em silêncio.
+func _point_to(index: int) -> void:
+	if index != _index:
+		AudioBus.play(MOVE_SOUND, 0.0, false)
+	_select(index)
 
 
 func _select(index: int) -> void:
@@ -258,8 +271,11 @@ func _select(index: int) -> void:
 
 
 func _confirm() -> void:
-	if _options[_index].is_enabled:
-		_options[_index].choose.call()
+	if not _options[_index].is_enabled:
+		AudioBus.play(DENIED_SOUND, 0.0, false)
+		return
+	AudioBus.play(CONFIRM_SOUND, 0.0, false)
+	_options[_index].choose.call()
 
 
 func _on_label_input(event: InputEvent, index: int) -> void:

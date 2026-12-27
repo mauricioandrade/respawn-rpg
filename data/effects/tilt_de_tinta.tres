@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/tontura.png" id="tontura"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/tonto.wav" id="som_tonto"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_tonto")
 sheet = ExtResource("tontura")
 frames = 8
 fps = 10.0

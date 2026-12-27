@@ -6,11 +6,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/faisca.png" id="faisca"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/raio.png" id="raio"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/arco_eletrico.png" id="arco_eletrico"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/choque.wav" id="som_choque"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_binga")
 frames = 8
 fps = 14.0
@@ -25,6 +28,8 @@ light_energy = 1.5
 script = ExtResource("step")
 place = 0
 start = 0.1
+sound = ExtResource("som_choque")
+volume = -6.0
 sheet = ExtResource("faisca")
 frames = 4
 fps = 20.0
@@ -40,6 +45,7 @@ glow = 1.7
 script = ExtResource("step")
 place = 1
 start = 0.74
+sound = ExtResource("som_choque")
 sheet = ExtResource("raio")
 frames = 8
 fps = 18.0
@@ -57,6 +63,8 @@ shake = 0.35
 script = ExtResource("step")
 place = 1
 start = 0.86
+sound = ExtResource("som_choque")
+volume = -3.0
 sheet = ExtResource("arco_eletrico")
 frames = 6
 fps = 20.0

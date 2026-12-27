@@ -6,11 +6,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_dodo")
 frames = 8
 fps = 14.0
@@ -25,6 +29,7 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 1
 start = 0.25
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 12.0
@@ -40,6 +45,7 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.37
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 12.0
@@ -55,6 +61,7 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.49
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 12.0
@@ -87,6 +94,8 @@ shake = 0.26
 script = ExtResource("step")
 place = 1
 start = 0.74
+sound = ExtResource("som_onda")
+volume = -2.0
 sheet = ExtResource("onda")
 frames = 9
 fps = 20.0

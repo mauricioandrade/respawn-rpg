@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/expulso.png" id="expulso"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao_alma.png" id="explosao_alma"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/aura.wav" id="som_aura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao_magica.wav" id="som_explosao_magica"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_aura")
 sheet = ExtResource("aura")
 frames = 10
 fps = 12.0
@@ -24,6 +28,7 @@ light_energy = 3.0
 script = ExtResource("step")
 place = 1
 start = 0.7
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("expulso")
 frames = 7
 fps = 14.0
@@ -36,6 +41,7 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.74
+sound = ExtResource("som_explosao_magica")
 sheet = ExtResource("explosao_alma")
 frames = 10
 fps = 16.0

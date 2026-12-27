@@ -4,11 +4,15 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta_solta.png" id="etiqueta_solta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta.png" id="etiqueta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_arremesso")
+volume = -5.0
 sheet = ExtResource("etiqueta_solta")
 frames = 8
 fps = 20.0
@@ -22,6 +26,7 @@ glow = 1.1
 script = ExtResource("step")
 place = 1
 start = 0.48
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("etiqueta")
 frames = 6
 fps = 16.0

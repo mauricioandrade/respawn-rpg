@@ -4,11 +4,13 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/flecha.wav" id="som_flecha"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.0
+sound = ExtResource("som_flecha")
 sheet = ExtResource("flecha")
 frames = 3
 fps = 18.0

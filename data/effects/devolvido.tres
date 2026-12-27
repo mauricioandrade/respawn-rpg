@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/livro.png" id="livro"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_papel")
+volume = 3.0
 sheet = ExtResource("livro")
 frames = 6
 fps = 20.0

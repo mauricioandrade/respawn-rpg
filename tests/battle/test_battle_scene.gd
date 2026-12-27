@@ -80,6 +80,34 @@ func test_defeat_goes_back_to_last_save() -> void:
 	assert_eq(_left, [Battle.Outcome.DEFEAT])
 
 
+func test_the_fight_is_heard_from_the_menu_to_the_ending() -> void:
+	watch_signals(AudioBus)
+	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 1.0)])
+	await _play(scene, 0)
+	for sound: AudioStream in [
+		BattleMenu.CONFIRM_SOUND, scene.battle.hero.data.basic_attack.effect.steps[0].sound,
+		BattleScene.HIT_SOUND, BattleScene.VICTORY_SOUND,
+	]:
+		assert_true(_heard().has(sound), sound.resource_path if sound != null else "golpe sem som")
+
+
+func test_a_forbidden_option_only_beeps() -> void:
+	watch_signals(AudioBus)
+	var scene := _open(&"dodo", [_enemy("javali_de_musgo")])
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	while not menu.visible:
+		await get_tree().process_frame
+	_press(menu, &"move_up")
+	_press(menu, &"ui_accept")
+	assert_eq(_heard().slice(-2), [BattleMenu.MOVE_SOUND, BattleMenu.DENIED_SOUND])
+
+
+func _heard() -> Array:
+	return range(get_signal_emit_count(AudioBus, "played")).map(
+		func(i: int) -> AudioStream: return get_signal_parameters(AudioBus, "played", i)[0]
+	)
+
+
 func test_cannot_flee_from_the_boar() -> void:
 	var scene := _open(&"dodo", [_enemy("javali_de_musgo")])
 	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
@@ -160,6 +188,7 @@ func test_every_effect_is_complete() -> void:
 		var effect: EffectData = load("res://data/effects/%s" % file)
 		assert_gt(effect.steps.size(), 0, file)
 		assert_lte(effect.release_time, effect.hit_time, file)
+		assert_true(effect.steps.any(func(step: EffectStep) -> bool: return step.sound != null), "sem som: " + file)
 		for step: EffectStep in effect.steps:
 			if step.sheet != null:
 				assert_eq(step.sheet.get_width() % step.frames, 0, file)

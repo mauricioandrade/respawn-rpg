@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/desacato.png" id="desacato"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/autos.png" id="autos"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.0
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("desacato")
 frames = 6
 fps = 8.0
@@ -22,6 +25,8 @@ glow = 1.1
 script = ExtResource("step")
 place = 1
 start = 0.3
+sound = ExtResource("som_arremesso")
+volume = -3.0
 sheet = ExtResource("autos")
 frames = 6
 fps = 16.0

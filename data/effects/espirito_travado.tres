@@ -4,11 +4,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao_alma.png" id="explosao_alma"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/falha.png" id="falha"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao_magica.wav" id="som_explosao_magica"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/falha.wav" id="som_falha"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.2
+sound = ExtResource("som_explosao_magica")
 sheet = ExtResource("explosao_alma")
 frames = 10
 fps = 22.0
@@ -25,6 +28,8 @@ shake = 0.12
 script = ExtResource("step")
 place = 1
 start = 0.26
+sound = ExtResource("som_falha")
+volume = -7.0
 sheet = ExtResource("falha")
 frames = 6
 fps = 14.0

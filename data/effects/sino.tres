@@ -3,11 +3,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/ping.png" id="ping"]
+[ext_resource type="AudioStream" path="res://assets/sons/ricochete.wav" id="som_ricochete"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.1
+sound = ExtResource("som_ricochete")
+volume = -4.0
 sheet = ExtResource("ping")
 frames = 5
 fps = 16.0
@@ -26,6 +29,8 @@ shake = 0.1
 script = ExtResource("step")
 place = 0
 start = 0.38
+sound = ExtResource("som_ricochete")
+volume = -4.0
 sheet = ExtResource("ping")
 frames = 5
 fps = 16.0
@@ -44,6 +49,8 @@ shake = 0.1
 script = ExtResource("step")
 place = 0
 start = 0.66
+sound = ExtResource("som_ricochete")
+volume = -4.0
 sheet = ExtResource("ping")
 frames = 5
 fps = 16.0

@@ -4,11 +4,15 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_brilho")
+volume = -4.0
 sheet = ExtResource("brilho")
 frames = 10
 fps = 12.0
@@ -24,6 +28,7 @@ light_energy = 3.0
 script = ExtResource("step")
 place = 0
 start = 0.1
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 8.0

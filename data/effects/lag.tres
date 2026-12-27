@@ -6,11 +6,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/orbe_alma.png" id="orbe_alma"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/falha.png" id="falha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/carregando.png" id="carregando"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/falha.wav" id="som_falha"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_daniel")
 frames = 8
 fps = 14.0
@@ -25,6 +29,8 @@ light_energy = 1.5
 script = ExtResource("step")
 place = 2
 start = 0.5
+sound = ExtResource("som_invoca")
+volume = -6.0
 sheet = ExtResource("orbe_alma")
 frames = 4
 fps = 18.0
@@ -41,6 +47,8 @@ glow = 1.7
 script = ExtResource("step")
 place = 1
 start = 0.82
+sound = ExtResource("som_falha")
+volume = -7.0
 sheet = ExtResource("falha")
 frames = 6
 fps = 12.0
@@ -58,6 +66,8 @@ spark_color = Color(0.208, 0.878, 0.878, 1)
 script = ExtResource("step")
 place = 1
 start = 1.1
+sound = ExtResource("som_falha")
+volume = -7.0
 sheet = ExtResource("falha")
 frames = 6
 fps = 14.0
@@ -70,6 +80,8 @@ glow = 1.4
 script = ExtResource("step")
 place = 1
 start = 0.95
+sound = ExtResource("som_falha")
+volume = -10.0
 sheet = ExtResource("carregando")
 frames = 8
 fps = 12.0

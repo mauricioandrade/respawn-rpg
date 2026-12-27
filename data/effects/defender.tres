@@ -3,11 +3,13 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/escudo.png" id="escudo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/escudo.wav" id="som_escudo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_escudo")
 sheet = ExtResource("escudo")
 frames = 9
 fps = 16.0

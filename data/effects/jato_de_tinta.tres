@@ -4,11 +4,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/jato_tinta.png" id="jato_tinta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/agua.wav" id="som_agua"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.32
+sound = ExtResource("som_agua")
+volume = -3.0
 sheet = ExtResource("jato_tinta")
 frames = 4
 fps = 14.0

@@ -21,6 +21,7 @@ config/windows_native_icon="res://assets/titulo/icone.ico"
 
 GameState="*res://autoload/game_state.gd"
 SceneRouter="*res://autoload/scene_router.gd"
+AudioBus="*res://autoload/audio_bus.gd"
 
 [display]
 

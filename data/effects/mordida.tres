@@ -3,11 +3,13 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/mordida.png" id="mordida"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.wav" id="som_mordida"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.3
+sound = ExtResource("som_mordida")
 sheet = ExtResource("mordida")
 frames = 7
 fps = 22.0

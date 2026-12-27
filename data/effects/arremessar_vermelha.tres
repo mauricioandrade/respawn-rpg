@@ -6,11 +6,16 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/frasco_vermelho.png" id="frasco_vermelho"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_anderson")
 frames = 8
 fps = 14.0
@@ -25,6 +30,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 2
 start = 0.4
+sound = ExtResource("som_arremesso")
+volume = -3.0
 sheet = ExtResource("frasco_vermelho")
 frames = 6
 fps = 18.0
@@ -39,6 +46,7 @@ glow = 1.15
 script = ExtResource("step")
 place = 1
 start = 0.7
+sound = ExtResource("som_explosao")
 sheet = ExtResource("explosao")
 frames = 10
 fps = 18.0
@@ -56,6 +64,8 @@ shake = 0.32
 script = ExtResource("step")
 place = 1
 start = 0.86
+sound = ExtResource("som_baque")
+volume = -8.0
 sheet = ExtResource("fumaca")
 frames = 8
 fps = 12.0

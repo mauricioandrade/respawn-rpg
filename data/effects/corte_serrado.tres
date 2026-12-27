@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/serra.png" id="serra"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra.png" id="corte_serra"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.36
+sound = ExtResource("som_serra")
+volume = -5.0
 sheet = ExtResource("serra")
 frames = 4
 fps = 24.0
@@ -96,6 +99,8 @@ spread = Vector3(0.5, 0.5, 0.1)
 script = ExtResource("step")
 place = 1
 start = 0.92
+sound = ExtResource("som_serra")
+volume = -2.0
 sheet = ExtResource("corte_serra")
 frames = 6
 fps = 24.0

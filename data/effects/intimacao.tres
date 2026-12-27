@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_mauricio.png" id="circulo_mauricio"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/intimacao.png" id="intimacao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_mauricio")
 frames = 8
 fps = 14.0
@@ -24,6 +28,7 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 2
 start = 0.4
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 12.0
@@ -38,6 +43,7 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.7
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("intimacao")
 frames = 8
 fps = 10.0

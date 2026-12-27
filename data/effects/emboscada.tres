@@ -6,11 +6,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/presas.png" id="presas"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/mordida.png" id="mordida"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/lama.wav" id="som_lama"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.wav" id="som_mordida"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.3
+sound = ExtResource("som_lama")
 sheet = ExtResource("espirro_oleo")
 frames = 8
 fps = 14.0
@@ -25,6 +28,7 @@ shake = 0.4
 script = ExtResource("step")
 place = 1
 start = 0.4
+sound = ExtResource("som_mordida")
 sheet = ExtResource("presas")
 frames = 6
 fps = 18.0

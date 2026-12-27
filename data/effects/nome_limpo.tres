@@ -8,11 +8,17 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/alvo.png" id="alvo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mira.wav" id="som_mira"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_gustavo")
 frames = 8
 fps = 14.0
@@ -27,6 +33,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_moeda")
+volume = -3.0
 sheet = ExtResource("nota")
 frames = 4
 fps = 14.0
@@ -60,6 +68,7 @@ shake = 0.34
 script = ExtResource("step")
 place = 1
 start = 0.7
+sound = ExtResource("som_explosao")
 sheet = ExtResource("explosao")
 frames = 10
 fps = 20.0
@@ -71,6 +80,8 @@ glow = 1.2
 script = ExtResource("step")
 place = 0
 start = 0.85
+sound = ExtResource("som_brilho")
+volume = -4.0
 sheet = ExtResource("brilho")
 frames = 10
 fps = 16.0
@@ -86,6 +97,7 @@ light_energy = 2.0
 script = ExtResource("step")
 place = 1
 start = 0.9
+sound = ExtResource("som_mira")
 sheet = ExtResource("alvo")
 frames = 8
 fps = 16.0

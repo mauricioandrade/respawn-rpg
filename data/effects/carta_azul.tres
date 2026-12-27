@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/carta_azul.png" id="carta_azul"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao_azul.png" id="explosao_azul"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho_agua.png" id="brilho_agua"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao_magica.wav" id="som_explosao_magica"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/agua.wav" id="som_agua"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_carta")
 sheet = ExtResource("carta_azul")
 frames = 8
 fps = 24.0
@@ -25,6 +29,7 @@ glow = 1.35
 script = ExtResource("step")
 place = 1
 start = 0.52
+sound = ExtResource("som_explosao_magica")
 sheet = ExtResource("explosao_azul")
 frames = 10
 fps = 20.0
@@ -41,6 +46,8 @@ shake = 0.1
 script = ExtResource("step")
 place = 0
 start = 0.6
+sound = ExtResource("som_agua")
+volume = -6.0
 sheet = ExtResource("brilho_agua")
 frames = 10
 fps = 14.0

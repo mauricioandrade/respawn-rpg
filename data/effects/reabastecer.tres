@@ -5,11 +5,16 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/bomba.png" id="bomba"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/orbe.png" id="orbe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho_agua.png" id="brilho_agua"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/abastece.wav" id="som_abastece"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/agua.wav" id="som_agua"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_abastece")
+volume = -2.0
 sheet = ExtResource("bomba")
 frames = 8
 fps = 8.0
@@ -24,6 +29,8 @@ shake = 0.05
 script = ExtResource("step")
 place = 0
 start = 0.25
+sound = ExtResource("som_arremesso")
+volume = -3.0
 sheet = ExtResource("orbe")
 frames = 4
 fps = 16.0
@@ -41,6 +48,8 @@ glow = 1.7
 script = ExtResource("step")
 place = 0
 start = 0.95
+sound = ExtResource("som_agua")
+volume = -6.0
 sheet = ExtResource("brilho_agua")
 frames = 10
 fps = 16.0

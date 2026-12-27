@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_serginho.png" id="circulo_serginho"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta.png" id="etiqueta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/vencido.png" id="vencido"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_serginho")
 frames = 8
 fps = 14.0
@@ -24,6 +27,7 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 2
 start = 0.3
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("etiqueta")
 frames = 6
 fps = 16.0
@@ -38,6 +42,7 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 0.6
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("vencido")
 frames = 7
 fps = 14.0

@@ -8,6 +8,9 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra_volta.png" id="corte_serra_volta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/coracao.wav" id="som_coracao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -27,6 +30,7 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_coracao")
 sheet = ExtResource("coracao")
 frames = 4
 fps = 8.0
@@ -46,6 +50,8 @@ light_energy = 2.0
 script = ExtResource("step")
 place = 1
 start = 0.56
+sound = ExtResource("som_serra")
+volume = -2.0
 sheet = ExtResource("corte_serra")
 frames = 6
 fps = 24.0
@@ -85,6 +91,8 @@ shake = 0.36
 script = ExtResource("step")
 place = 0
 start = 0.9
+sound = ExtResource("som_brilho")
+volume = -4.0
 sheet = ExtResource("brilho")
 frames = 10
 fps = 16.0

@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_dodo.png" id="circulo_dodo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/silencio.png" id="silencio"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_dodo")
 frames = 8
 fps = 14.0
@@ -24,6 +28,7 @@ light_energy = 1.5
 script = ExtResource("step")
 place = 0
 start = 0.3
+sound = ExtResource("som_silencio")
 sheet = ExtResource("silencio")
 frames = 6
 fps = 16.0
@@ -36,6 +41,8 @@ offset = Vector3(0.6, 1, 0.5)
 script = ExtResource("step")
 place = 0
 start = 0.5
+sound = ExtResource("som_onda")
+volume = -2.0
 sheet = ExtResource("onda")
 frames = 9
 fps = 15.0
@@ -50,6 +57,8 @@ light_energy = 3.0
 script = ExtResource("step")
 place = 0
 start = 0.66
+sound = ExtResource("som_onda")
+volume = -2.0
 sheet = ExtResource("onda")
 frames = 9
 fps = 15.0
@@ -61,6 +70,8 @@ glow = 1.5
 script = ExtResource("step")
 place = 1
 start = 0.82
+sound = ExtResource("som_onda")
+volume = -2.0
 sheet = ExtResource("onda")
 frames = 9
 fps = 18.0

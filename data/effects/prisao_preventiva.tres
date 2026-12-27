@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_mauricio.png" id="circulo_mauricio"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/grades.png" id="grades"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corrente.wav" id="som_corrente"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_mauricio")
 frames = 8
 fps = 14.0
@@ -24,6 +28,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 1
 start = 0.4
+sound = ExtResource("som_corrente")
+volume = 2.0
 sheet = ExtResource("grades")
 frames = 8
 fps = 11.0
@@ -36,6 +42,7 @@ glow = 1.15
 script = ExtResource("step")
 place = 1
 start = 0.6
+sound = ExtResource("som_baque")
 sheet = ExtResource("poeira")
 frames = 8
 fps = 14.0

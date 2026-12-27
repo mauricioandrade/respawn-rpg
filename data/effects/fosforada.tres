@@ -4,11 +4,15 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_curto.png" id="corte_curto"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.36
+sound = ExtResource("som_corte")
+volume = -2.0
 sheet = ExtResource("corte_curto")
 frames = 6
 fps = 22.0
@@ -19,6 +23,7 @@ offset = Vector3(0, 0, 0.6)
 script = ExtResource("step")
 place = 1
 start = 0.4
+sound = ExtResource("som_explosao")
 sheet = ExtResource("explosao")
 frames = 10
 fps = 18.0

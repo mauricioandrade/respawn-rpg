@@ -4,11 +4,15 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fosforo.png" id="fosforo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.35
+sound = ExtResource("som_fogo")
+volume = -5.0
 sheet = ExtResource("fosforo")
 frames = 4
 fps = 14.0
@@ -23,6 +27,7 @@ glow = 1.5
 script = ExtResource("step")
 place = 1
 start = 0.76
+sound = ExtResource("som_explosao")
 sheet = ExtResource("explosao")
 frames = 10
 fps = 18.0

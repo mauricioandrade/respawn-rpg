@@ -1,6 +1,6 @@
 class_name EffectPlayer
 extends Node3D
-## Toca um EffectData: movimento de quem age, desenhos, luz, fagulhas, câmera e fundo escuro.
+## Toca um EffectData: movimento de quem age, desenhos, sons, luz, fagulhas, câmera e fundo escuro.
 ## Tudo aqui dentro para junto quando o palco congela no impacto.
 
 const LIGHT_SECONDS: float = 0.45
@@ -59,6 +59,8 @@ func _schedule(
 
 
 func _show_step(step: EffectStep, is_first: bool, source: BattleUnit, targets: Array[BattleUnit]) -> void:
+	if step.sound != null and (is_first or step.repeats_sound):
+		AudioBus.play(step.sound, step.volume)
 	# x positivo é a direção do adversário, seja quem for que age.
 	var mirror := Vector3(source.forward, 1.0, 1.0)
 	var places: Array[BattleUnit] = targets

@@ -4,11 +4,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/bolha_oleo.png" id="bolha_oleo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/espirro_oleo.png" id="espirro_oleo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/lama.wav" id="som_lama"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.4
+sound = ExtResource("som_lama")
+volume = -4.0
 sheet = ExtResource("bolha_oleo")
 frames = 4
 fps = 12.0
@@ -35,6 +38,8 @@ arc = 0.7
 script = ExtResource("step")
 place = 2
 start = 0.54
+sound = ExtResource("som_lama")
+volume = -4.0
 sheet = ExtResource("bolha_oleo")
 frames = 4
 fps = 12.0
@@ -61,6 +66,8 @@ arc = 0.7
 script = ExtResource("step")
 place = 2
 start = 0.68
+sound = ExtResource("som_lama")
+volume = -4.0
 sheet = ExtResource("bolha_oleo")
 frames = 4
 fps = 12.0
@@ -88,6 +95,7 @@ shake = 0.35
 script = ExtResource("step")
 place = 1
 start = 0.9
+sound = ExtResource("som_lama")
 sheet = ExtResource("espirro_oleo")
 frames = 8
 fps = 14.0

@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_curto.png" id="corte_curto"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta.png" id="etiqueta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -25,6 +27,8 @@ light_energy = 1.3
 script = ExtResource("step")
 place = 1
 start = 0.32
+sound = ExtResource("som_corte")
+volume = -2.0
 sheet = ExtResource("corte_curto")
 frames = 6
 fps = 24.0
@@ -36,6 +40,8 @@ glow = 1.4
 script = ExtResource("step")
 place = 1
 start = 0.46
+sound = ExtResource("som_corte")
+volume = -2.0
 sheet = ExtResource("corte_curto")
 frames = 6
 fps = 24.0
@@ -47,6 +53,8 @@ glow = 1.4
 script = ExtResource("step")
 place = 1
 start = 0.6
+sound = ExtResource("som_corte")
+volume = -2.0
 sheet = ExtResource("corte_curto")
 frames = 6
 fps = 24.0
@@ -109,6 +117,7 @@ shake = 0.24
 script = ExtResource("step")
 place = 1
 start = 0.7
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("etiqueta")
 frames = 6
 fps = 16.0

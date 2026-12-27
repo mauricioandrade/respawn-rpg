@@ -4,11 +4,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/coracao.png" id="coracao"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fora.png" id="fora"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/coracao.wav" id="som_coracao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.05
+sound = ExtResource("som_coracao")
 sheet = ExtResource("coracao")
 frames = 4
 fps = 8.0
@@ -27,6 +30,7 @@ light_energy = 1.2
 script = ExtResource("step")
 place = 2
 start = 0.5
+sound = ExtResource("som_coracao")
 sheet = ExtResource("coracao")
 frames = 4
 fps = 10.0
@@ -44,6 +48,8 @@ glow = 1.2
 script = ExtResource("step")
 place = 1
 start = 1.05
+sound = ExtResource("som_silencio")
+volume = -3.0
 sheet = ExtResource("fora")
 frames = 6
 fps = 9.0

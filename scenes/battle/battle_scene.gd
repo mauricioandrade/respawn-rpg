@@ -22,6 +22,19 @@ const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
 const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
+const HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.wav")
+const BIG_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_forte.wav")
+const HERO_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_no_heroi.wav")
+const HEAL_SOUND: AudioStream = preload("res://assets/sons/batalha/cura.wav")
+const BOOST_SOUND: AudioStream = preload("res://assets/sons/batalha/reforco.wav")
+const AILMENT_SOUND: AudioStream = preload("res://assets/sons/batalha/estado.wav")
+const SHELL_SOUND: AudioStream = preload("res://assets/sons/batalha/casco.wav")
+const THREAT_SOUND: AudioStream = preload("res://assets/sons/batalha/ameaca.wav")
+const DIVE_SOUND: AudioStream = preload("res://assets/sons/batalha/mergulho.wav")
+const FLEE_SOUND: AudioStream = preload("res://assets/sons/batalha/fuga.wav")
+const VICTORY_SOUND: AudioStream = preload("res://assets/sons/batalha/vitoria.wav")
+const LEVEL_SOUND: AudioStream = preload("res://assets/sons/batalha/nivel.wav")
+const DEFEAT_SOUND: AudioStream = preload("res://assets/sons/batalha/derrota_batalha.wav")
 const RALLY_STATUS: StringName = &"reforcado"
 const SUBMERGED_STATUS: StringName = &"mergulhado"
 const STATUS_PATH: String = "res://data/status/%s.tres"
@@ -128,6 +141,7 @@ func _run(events: Array[BattleEvent]) -> void:
 			leave.call(battle.outcome)
 		Battle.Outcome.FLED:
 			GameState.progress.keep_from(battle)
+			AudioBus.play(FLEE_SOUND)
 			_ui.say("Você fugiu!")
 			await _pause(0.7)
 			leave.call(battle.outcome)
@@ -141,8 +155,10 @@ func _show_victory() -> void:
 	var text: String = "Venceu em %d turnos.\n" % battle.turn
 	if reward.experience > 0:
 		text += "+%d de experiência\n" % reward.experience
+	AudioBus.play(VICTORY_SOUND, 0.0, false)
 	await _ui.show_ending("VITÓRIA!", text + "+%d moedas" % reward.coins)
 	if reward.new_level > 0:
+		AudioBus.play(LEVEL_SOUND, 0.0, false)
 		var stats: HeroBattleData = progress.stats
 		await _ui.show_ending("Nível %d!" % reward.new_level, "Vida %d   Magia %d\nAtaque %d   Defesa %d\nVida e magia recuperadas." % [
 			roundi(stats.life), stats.magic, roundi(stats.attack), roundi(stats.defense)
@@ -150,6 +166,7 @@ func _show_victory() -> void:
 
 
 func _show_defeat() -> void:
+	AudioBus.play(DEFEAT_SOUND, 0.0, false)
 	await _ui.show_ending("DEUS", SCOLDS.lines.pick_random())
 	if _mode.retry_life_bonus > 0.0 and not _request.is_retry:
 		_request.is_retry = true
@@ -166,6 +183,7 @@ func _play(event: BattleEvent) -> void:
 			_ui.status.set_actions(CONFIG.actions_per_turn)
 		BattleEvent.Type.TURN_LOST:
 			_ui.status.set_actions(0)
+			AudioBus.play(AILMENT_SOUND)
 			_ui.say("%s perdeu a cabeça e o turno!" % _hero_data.display_name)
 			await _pause(0.9)
 		BattleEvent.Type.INTENT:
@@ -192,6 +210,7 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.EXECUTED:
 			_ui.pop_number(_head(event.target) + Vector3.UP * 0.5, EXECUTED_TEXT, HURT)
 		BattleEvent.Type.HEAL:
+			AudioBus.play(HEAL_SOUND)
 			_ui.status.change_life(event.amount)
 			_ui.pop_number(_head(BattleEvent.HERO), "+%d" % roundi(event.amount), HEAL)
 			await _pause(0.35)
@@ -214,6 +233,7 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.STATUS_ADDED:
 			var status: StatusData = _status(event.key)
+			AudioBus.play(AILMENT_SOUND)
 			_enemy_units[event.target].add_status(status)
 			_ui.pop_number(_head(event.target) + Vector3.DOWN * 0.7, status.display_name, status.color)
 			await _pause(0.3 * _pace)
@@ -231,9 +251,11 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 			await _pause(0.4)
 		BattleEvent.Type.BARRIER_ADDED:
+			AudioBus.play(BOOST_SOUND)
 			_hero_unit.add_status(_status(event.key))
 			await _pause(0.3)
 		BattleEvent.Type.BOOST_ADDED:
+			AudioBus.play(BOOST_SOUND)
 			_hero_unit.add_status(_status(event.key))
 			_ui.pop_number(_head(BattleEvent.HERO), _status(event.key).display_name, _status(event.key).color)
 			await _pause(0.3)
@@ -249,6 +271,7 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.INK_CHANGED:
 			_ui.status.set_ink(event.target, int(event.amount))
 		BattleEvent.Type.DRINK_ADDED:
+			AudioBus.play(BOOST_SOUND)
 			_change_doses(event.key, 1)
 			var drink: StatusData = _status(event.key)
 			_ui.pop_number(_head(BattleEvent.HERO), drink.display_name, drink.color)
@@ -285,6 +308,7 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.SHELL_RESTORED:
 			await _play_shell(event.target, false)
 		BattleEvent.Type.INTENT_BLOCKED:
+			AudioBus.play(AILMENT_SOUND)
 			_ui.plate(event.target).block_intent()
 			_enemy_units[event.target].hurt()
 			await _pause(0.6)
@@ -297,17 +321,20 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(BREAK_EFFECT, _hero_unit, [_enemy_units[event.target]])
 			await _pause(0.4)
 		BattleEvent.Type.ENEMY_HEALED:
+			AudioBus.play(HEAL_SOUND)
 			_enemy_life[event.target] += event.amount
 			_ui.plate(event.target).set_life(_enemy_life[event.target] / battle.enemies[event.target].max_life)
 			_ui.pop_number(_head(event.target), "+%d" % maxi(1, roundi(event.amount)), HEAL)
 			await _pause(0.35)
 		BattleEvent.Type.RALLIED:
+			AudioBus.play(BOOST_SOUND)
 			_enemy_units[event.target].add_status(_status(RALLY_STATUS))
 			_ui.pop_number(_head(event.target) + Vector3.DOWN * 0.7, _status(RALLY_STATUS).display_name, _status(RALLY_STATUS).color)
 			await _pause(0.3)
 		BattleEvent.Type.RALLY_ENDED:
 			_enemy_units[event.target].remove_status(_status(RALLY_STATUS))
 		BattleEvent.Type.AILMENT_ADDED:
+			AudioBus.play(AILMENT_SOUND)
 			_hero_unit.add_status(_status(event.key))
 			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, _status(event.key).display_name, _status(event.key).color)
 			await _pause(0.4)
@@ -319,6 +346,7 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.AILMENT_ENDED:
 			_hero_unit.remove_status(_status(event.key))
 		BattleEvent.Type.PHASE_STARTED:
+			AudioBus.play(THREAT_SOUND)
 			var boss: EnemyData = battle.enemies[event.source].data
 			_ui.say(boss.phases[int(event.amount)].announcement)
 			_enemy_units[event.source].hurt()
@@ -346,10 +374,12 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(_effect, _hero_unit, [burned])
 			await _play_damage(event)
 		BattleEvent.Type.SUBMERGED:
+			AudioBus.play(DIVE_SOUND)
 			_ui.pop_number(_head(event.target), "Mergulhou!", _status(SUBMERGED_STATUS).color)
 			await _enemy_units[event.target].sink()
 			_enemy_units[event.target].add_status(_status(SUBMERGED_STATUS))
 		BattleEvent.Type.SURFACED:
+			AudioBus.play(DIVE_SOUND)
 			_enemy_units[event.target].remove_status(_status(SUBMERGED_STATUS))
 			if event.amount > 0.0:
 				_ui.say("O fogo tirou %s do fundo!" % battle.enemies[event.target].data.display_name)
@@ -417,6 +447,7 @@ func _change_doses(status: StringName, difference: int) -> void:
 
 func _play_shell(target: int, is_broken: bool) -> void:
 	var enemy: EnemyData = battle.enemies[target].data
+	AudioBus.play(SHELL_SOUND if is_broken else BOOST_SOUND)
 	_enemy_units[target].change_sheet(enemy.broken_sheet if is_broken else enemy.battle_sheet)
 	var label: String = enemy.broken_label if is_broken else enemy.restored_label
 	_ui.pop_number(_head(target) + Vector3.UP * 0.6, label, DAMAGE if is_broken else HEAL)
@@ -425,11 +456,16 @@ func _play_shell(target: int, is_broken: bool) -> void:
 
 func _play_damage(event: BattleEvent) -> void:
 	var amount: int = maxi(1, roundi(event.amount))
+	if _effect.is_big:
+		AudioBus.play(BIG_HIT_SOUND)
 	if event.target == BattleEvent.HERO:
+		AudioBus.play(HERO_HIT_SOUND)
 		_ui.status.change_life(-event.amount)
 		_ui.pop_number(_head(BattleEvent.HERO), str(amount), HURT, _effect.is_big)
 		_hero_unit.hurt(_effect.is_big)
 	else:
+		if not _effect.is_big:
+			AudioBus.play(HIT_SOUND)
 		var left: float = maxf(0.0, _enemy_life[event.target] - event.amount)
 		_enemy_life[event.target] = left
 		_ui.plate(event.target).set_life(left / battle.enemies[event.target].max_life)

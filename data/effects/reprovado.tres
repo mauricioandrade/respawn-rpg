@@ -7,11 +7,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/reprovado.png" id="reprovado"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
+sound = ExtResource("som_conjura")
 sheet = ExtResource("circulo_dodo")
 frames = 8
 fps = 14.0
@@ -26,6 +30,7 @@ light_energy = 1.1
 script = ExtResource("step")
 place = 1
 start = 0.38
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("carimbo")
 frames = 1
 fps = 10.0
@@ -40,6 +45,7 @@ falls = true
 script = ExtResource("step")
 place = 1
 start = 0.72
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("carimbo")
 frames = 1
 fps = 10.0
@@ -68,6 +74,7 @@ shake = 0.5
 script = ExtResource("step")
 place = 1
 start = 0.76
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 10.0
@@ -84,6 +91,7 @@ spread = Vector3(2.2, 1, 0.3)
 script = ExtResource("step")
 place = 1
 start = 1.08
+sound = ExtResource("som_carimbo")
 sheet = ExtResource("reprovado")
 frames = 7
 fps = 7.0

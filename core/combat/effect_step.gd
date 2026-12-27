@@ -1,6 +1,6 @@
 class_name EffectStep
 extends Resource
-## Uma peça de um efeito de batalha: desenho, luz, fagulhas ou tremor.
+## Uma peça de um efeito de batalha: desenho, som, luz, fagulhas ou tremor.
 ## As peças são independentes, para uma habilidade nova poder juntar as de outras.
 
 enum Place {
@@ -13,8 +13,15 @@ enum Place {
 ## Segundos desde o começo da ação.
 @export var start: float
 
+@export_group("Som")
+@export var sound: AudioStream
+## Em decibéis. 0 é o volume em que o som foi gravado.
+@export var volume: float
+## Toca em cada cópia da peça, e não só na primeira.
+@export var repeats_sound: bool
+
 @export_group("Desenho")
-## Folha horizontal. Sem ela, a peça é só luz, fagulhas ou tremor.
+## Folha horizontal. Sem ela, a peça é só som, luz, fagulhas ou tremor.
 @export var sheet: Texture2D
 @export var frames: int = 1
 @export var fps: float = 16.0

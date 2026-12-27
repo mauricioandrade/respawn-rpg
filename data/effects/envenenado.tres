@@ -3,11 +3,14 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/gotas_veneno.png" id="gotas_veneno"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/veneno.wav" id="som_veneno"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.0
+sound = ExtResource("som_veneno")
+volume = -3.0
 sheet = ExtResource("gotas_veneno")
 frames = 8
 fps = 16.0

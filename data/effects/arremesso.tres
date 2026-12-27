@@ -5,11 +5,15 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/autos.png" id="autos"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 2
 start = 0.36
+sound = ExtResource("som_arremesso")
+volume = -3.0
 sheet = ExtResource("autos")
 frames = 6
 fps = 16.0
@@ -41,6 +45,7 @@ shake = 0.13
 script = ExtResource("step")
 place = 1
 start = 0.62
+sound = ExtResource("som_papel")
 sheet = ExtResource("papel")
 frames = 4
 fps = 10.0

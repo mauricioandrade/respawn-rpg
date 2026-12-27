@@ -5,11 +5,14 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/presas.png" id="presas"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_curto.png" id="corte_curto"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.wav" id="som_mordida"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.38
+sound = ExtResource("som_mordida")
 sheet = ExtResource("presas")
 frames = 6
 fps = 18.0
@@ -21,6 +24,8 @@ glow = 1.3
 script = ExtResource("step")
 place = 1
 start = 0.42
+sound = ExtResource("som_corte")
+volume = -2.0
 sheet = ExtResource("corte_curto")
 frames = 6
 fps = 22.0
