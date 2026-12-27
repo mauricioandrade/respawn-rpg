@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://data/skills/sofrencia.tres" id="sofrencia"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_sofrencia.tres" id="lesson_2"]
 [ext_resource type="Resource" path="res://data/skills/serra_quente.tres" id="serra_quente"]
+[ext_resource type="Resource" path="res://data/skills/ferida_aberta.tres" id="ferida_aberta"]
 
 [sub_resource type="Resource" id="marcas"]
 script = ExtResource("marks")
@@ -57,7 +58,7 @@ attack = 29.0
 defense = 17.0
 basic_attack = ExtResource("serrada")
 skills = Array[ExtResource("2")]([ExtResource("corte_serrado"), ExtResource("puxar_a_corda"), ExtResource("cantada")])
-later_skills = Array[ExtResource("2")]([ExtResource("corte_final"), ExtResource("coracao_partido"), ExtResource("serra_quente")])
+later_skills = Array[ExtResource("2")]([ExtResource("corte_final"), ExtResource("coracao_partido"), ExtResource("serra_quente"), ExtResource("ferida_aberta")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 marks = SubResource("marcas")

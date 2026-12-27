@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bituca_acesa.tres" id="fx_bituca_acesa"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"bituca_acesa"
+turns = 2
+burst_power = 44.0
+burst_status = &"encharcado"
+burst_multiplier = 2.0
+
+[resource]
+script = ExtResource("1")
+id = &"bituca_acesa"
+display_name = "Bituca Acesa"
+description = "Explode no turno que vem. Molhado, dobra."
+scope = 1
+magic_cost = 10
+curse = SubResource("curse")
+effect = ExtResource("fx_bituca_acesa")

@@ -28,6 +28,16 @@ func _open(hero: StringName, enemies: Array[EnemyData], mode: String = "aventura
 	return scene
 
 
+## Com uma habilidade a mais, que ele ainda não teria.
+func _open_with(hero: StringName, enemies: Array[EnemyData], skill: String) -> BattleScene:
+	var scene := _open(hero, enemies)
+	scene.battle.hero.data = scene.battle.hero.data.duplicate()
+	scene.battle.hero.data.skills = scene.battle.hero.data.skills.duplicate()
+	scene.battle.hero.data.skills.append(load("res://data/skills/%s.tres" % skill))
+	await _menu((scene.get_node("BattleUI") as BattleUI).menu)
+	return scene
+
+
 func _enemy(id: String, life: float = 0.0) -> EnemyData:
 	var enemy: EnemyData = (load("res://data/enemies/%s.tres" % id) as EnemyData).duplicate()
 	if life > 0.0:
@@ -161,6 +171,17 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 		scene.battle.hero.charge = null
 		if skill.summon_strength > 0.0 and scene.battle.hero.summons.is_empty():
 			scene.battle.hero.summons.append(ActiveSummon.new((load("res://data/skills/invocar.tres") as SkillData).summon))
+		# Estas gastam o que outra deixou antes: a dose bebida ou o espírito em campo.
+		var before: int = -1
+		if skill.inks_per_drink > 0:
+			before = playable.find_custom(func(other: SkillData) -> bool: return other.drink != null)
+		elif skill.takes_summon and scene.battle.hero.summons.is_empty():
+			before = playable.find_custom(func(other: SkillData) -> bool: return other.summon != null)
+		if before >= 0:
+			scene.battle.hero.magic = data.battle.magic
+			menu._choose(BattleAction.use_skill(playable[before]))
+			while not menu.visible:
+				await get_tree().process_frame
 		if skill.required_status != &"":
 			scene.battle.enemies[0].statuses.append(skill.required_status)
 		if data.battle.deck != null:
@@ -453,3 +474,31 @@ func test_every_rival_fight_plays_to_the_end(hero: StringName = use_parameters(H
 	_left.clear()
 	await _play(scene, 0)
 	assert_eq(_left, [Battle.Outcome.VICTORY])
+
+
+func test_menu_explains_why_the_tower_skills_wait() -> void:
+	var daniel : BattleScene = await _open_with(&"daniel", [_enemy("lobo_cinzento")], "incorporar")
+	assert_string_contains(_description_of(daniel, "Incorporar"), "Chame um espírito")
+	var anderson : BattleScene = await _open_with(&"anderson", [_enemy("lobo_cinzento")], "limpar_cabecote")
+	assert_string_contains(_description_of(anderson, "Limpar Cabeçote"), "beba uma fórmula")
+	var binga : BattleScene = await _open_with(&"binga", [_enemy("lobo_cinzento", 999.0)], "bituca_acesa")
+	assert_string_contains(_description_of(binga, "Bituca Acesa"), "Explode")
+	binga.battle.enemies[0].add_curse((load("res://data/skills/bituca_acesa.tres") as SkillData).curse)
+	assert_string_contains(_description_of(binga, "Bituca Acesa"), "Já está no alvo")
+
+
+func test_superset_tells_the_second_card_and_always_asks_for_a_target() -> void:
+	var scene : BattleScene = await _open_with(&"pedro", [_enemy("lobo_cinzento", 999.0), _enemy("lobo_cinzento", 999.0)], "superset")
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	var hand: CardHand = scene.battle.hero.hand
+	menu._show_cards(load("res://data/skills/superset.tres"))
+	assert_eq(menu._options.size(), 3)
+	assert_string_contains(menu._options[0].description, "Depois sai a %s" % hand.next().display_name)
+	menu._options[0].choose.call()
+	assert_eq(menu._options.size(), 2, "escolhe quem recebe as cartas")
+
+
+func _description_of(scene: BattleScene, skill: String) -> String:
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	menu._show_skills()
+	return menu._options[menu._options.find_custom(func(option: BattleMenu.Option) -> bool: return option.label == skill)].description

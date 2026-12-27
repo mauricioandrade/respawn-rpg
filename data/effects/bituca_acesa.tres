@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_binga.png" id="circulo_binga"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bituca.png" id="bituca"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/gotas.wav" id="som_gotas"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_binga")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.35
+sound = ExtResource("som_arremesso")
+sheet = ExtResource("bituca")
+frames = 4
+fps = 16.0
+duration = 0.34
+loop_from = 0
+anchor = 0.8
+offset = Vector3(0.7, 0.2, 0.5)
+arc = 1.3
+glow = 1.3
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.4
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.7
+sound = ExtResource("som_gotas")
+sheet = ExtResource("fumaca")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.7)
+glow = 1.0
+shake = 0.04
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.35
+hit_time = 0.72
+dim = 0.3
+zoom = 0.15
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

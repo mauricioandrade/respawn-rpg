@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bituca.png" id="bituca"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fumaca_preta.png" id="fumaca_preta"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.05
+sound = ExtResource("som_explosao")
+sheet = ExtResource("explosao")
+frames = 10
+fps = 16.0
+anchor = 0.35
+offset = Vector3(0, 0, 0.8)
+glow = 1.5
+sparks = 30
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 9.0
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 5.0
+shake = 0.42
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.08
+sheet = ExtResource("bituca")
+frames = 4
+fps = 16.0
+duration = 0.6
+loop_from = 0
+anchor = 0.5
+offset = Vector3(0, 0.3, 0.9)
+drift = Vector3(1.4, 2.2, 0)
+arc = 0.6
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.3
+sheet = ExtResource("fumaca_preta")
+frames = 8
+fps = 11.0
+anchor = 0.7
+offset = Vector3(0, 0.4, 0.6)
+drift = Vector3(0, 0.8, 0)
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.16
+dim = 0.4
+hit_stop = 0.1
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

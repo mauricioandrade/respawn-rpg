@@ -70,6 +70,14 @@ func take(index: int) -> CardData:
 	return card
 
 
+## Tira a que está no topo do baralho, sem passar pela mão.
+func take_next() -> CardData:
+	var card: CardData = _pile.pop_back()
+	_discard.append(card)
+	_refill()
+	return card
+
+
 ## Tira a mão inteira, na ordem.
 func take_all() -> Array[CardData]:
 	var taken: Array[CardData] = cards.duplicate()

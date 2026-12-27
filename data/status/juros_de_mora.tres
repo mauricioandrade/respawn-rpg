@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/intimacao.png" id="intimacao"]
+[ext_resource type="Resource" path="res://data/effects/juros_cobrados.tres" id="dor"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("intimacao")
+frames = 8
+fps = 7.0
+duration = 1.14
+loop_from = 0
+is_mirrored = false
+offset = Vector3(-1.2, 2.4, 0.4)
+glow = 1.1
+
+[resource]
+script = ExtResource("status")
+id = &"juros_de_mora"
+display_name = "Juros"
+color = Color(0.65, 0.48, 0.94, 1)
+tint = Color(0.98, 0.88, 1.12, 1)
+loop = SubResource("step_1")
+hurt_effect = ExtResource("dor")

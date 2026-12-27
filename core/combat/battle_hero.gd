@@ -89,6 +89,14 @@ func attack() -> float:
 	return value
 
 
+## Quanto o dano dos golpes dele aumenta.
+func hit_multiplier() -> float:
+	var value: float = 1.0
+	for active: ActiveDrink in drinks:
+		value *= active.data.hit_multiplier
+	return value
+
+
 func defense() -> float:
 	var value: float = data.defense
 	for active: ActiveDrink in drinks:
@@ -131,6 +139,16 @@ func scarcest_ink() -> int:
 	return inks.find(inks.min())
 
 
+## Fora do laboratório o efeito não soma: o repetido só recomeça a contar. Devolve true se ele é novo.
+func renew_drink(drink: DrinkData) -> bool:
+	for active: ActiveDrink in drinks:
+		if active.data.status == drink.status:
+			active.turns_left = drink.turns
+			return false
+	drinks.append(ActiveDrink.new(drink))
+	return true
+
+
 ## Fim do turno: tira e devolve as doses que acabaram.
 func age_drinks() -> Array[ActiveDrink]:
 	var ended: Array[ActiveDrink] = []
@@ -156,8 +174,13 @@ func summon_protection() -> float:
 
 ## Quanto do dano passa pela proteção dele. Elas não somam: vale a que proteger mais.
 func shelter(defend_multiplier: float) -> float:
-	var passes: float = minf(defend_multiplier if is_defending else 1.0, 1.0 - evasion)
+	var passes: float = own_shelter(defend_multiplier)
 	return minf(passes, barrier.data.damage_multiplier) if barrier != null else passes
+
+
+## O mesmo, sem contar a barreira: só a defesa e o esconderijo.
+func own_shelter(defend_multiplier: float) -> float:
+	return minf(defend_multiplier if is_defending else 1.0, 1.0 - evasion)
 
 
 ## Fim do turno: tira e devolve a barreira se ela acabou agora.

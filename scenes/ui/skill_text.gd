@@ -14,7 +14,7 @@ static func describe(skill: SkillData, hero: HeroBattleData) -> String:
 	if skill.magic_cost > 0:
 		text += "\nCusta %d de magia." % skill.magic_cost
 	if skill.gauge_cost > 0 and skill.empties_gauge:
-		text += "\nGasta o %s." % hero.gauge.display_name
+		text += "\nZera %s." % hero.gauge.display_name
 	elif skill.gauge_cost > 0:
 		text += "\nCusta %d de %s." % [skill.gauge_cost, hero.gauge.display_name]
 	var ink_cost: Array[int] = skill.ink_cost

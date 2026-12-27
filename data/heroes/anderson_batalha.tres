@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://data/skills/frente_e_verso.tres" id="frente_e_verso"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_frente_e_verso.tres" id="lesson_2"]
 [ext_resource type="Resource" path="res://data/skills/modo_rascunho.tres" id="modo_rascunho"]
+[ext_resource type="Resource" path="res://data/skills/limpar_cabecote.tres" id="limpar_cabecote"]
 
 [sub_resource type="Resource" id="tintas"]
 script = ExtResource("lab")
@@ -48,6 +49,6 @@ attack = 27.0
 defense = 16.0
 basic_attack = ExtResource("jato_de_tinta")
 skills = Array[ExtResource("2")]([ExtResource("formula_vermelha"), ExtResource("formula_azul"), ExtResource("trocar_cartucho")])
-later_skills = Array[ExtResource("2")]([ExtResource("formula_verde"), ExtResource("atolamento"), ExtResource("modo_rascunho")])
+later_skills = Array[ExtResource("2")]([ExtResource("formula_verde"), ExtResource("atolamento"), ExtResource("modo_rascunho"), ExtResource("limpar_cabecote")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 lab = SubResource("tintas")

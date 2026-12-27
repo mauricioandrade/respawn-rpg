@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/incorporar.tres" id="fx_incorporar"]
+[ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
+
+[sub_resource type="Resource" id="drink"]
+script = ExtResource("drink_script")
+status = &"incorporado"
+turns = 3
+hit_multiplier = 1.5
+
+[resource]
+script = ExtResource("1")
+id = &"incorporar"
+display_name = "Incorporar"
+description = "1 espírito vira +50% de dano. Não gasta ação."
+magic_cost = 4
+is_free = true
+takes_summon = true
+drink = SubResource("drink")
+effect = ExtResource("fx_incorporar")

@@ -18,6 +18,7 @@ enum CardUse {
 	REPEAT, ## joga de novo a última
 	PLAY_HAND, ## joga a mão inteira
 	REDRAW, ## troca a mão inteira
+	PLAY_NEXT, ## joga a escolhida e a próxima do baralho
 }
 
 @export var id: StringName
@@ -90,6 +91,8 @@ enum CardUse {
 @export var ink_gain: int
 @export var refills_inks: bool
 @export var drink: DrinkData
+## Tira tudo o que ele bebeu e devolve estas doses de cada tinta por efeito tirado. 0: não tira nada.
+@export var inks_per_drink: int
 
 @export_group("Cartas")
 @export var card_use: CardUse = CardUse.NONE
@@ -124,12 +127,16 @@ enum CardUse {
 @export var life_steal: float
 ## Parte da vida máxima que ele recupera na hora.
 @export var heal_ratio: float
+## O mesmo, por ponto da barra que a habilidade gasta.
+@export var heal_per_gauge: float
 ## Tira todos os males que os inimigos deixaram nele.
 @export var clears_ailments: bool
 ## A próxima habilidade que gasta magia sai de graça.
 @export var makes_next_free: bool
 ## Os espíritos em campo agem na hora, com esta força. 0: esperam o fim do turno.
 @export var summon_strength: float
+## Recolhe o espírito mais antigo em campo. Sem nenhum, não dá para usar.
+@export var takes_summon: bool
 ## Aparece no herói enquanto a vantagem acima, ou a da próxima carta, não é gasta.
 @export var hero_status: StringName
 @export var summon: SummonData
@@ -138,7 +145,7 @@ enum CardUse {
 
 ## Se o jogador precisa escolher uma carta da mão.
 func needs_card() -> bool:
-	return card_use == CardUse.PLAY or card_use == CardUse.KEEP
+	return card_use in [CardUse.PLAY, CardUse.KEEP, CardUse.PLAY_NEXT]
 
 
 func needs_target() -> bool:

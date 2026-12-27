@@ -89,6 +89,8 @@ func set_ink(index: int, value: int) -> void:
 
 ## Fórmulas que ele bebeu e ainda valem, contra o que o corpo aguenta.
 func change_doses(difference: int) -> void:
+	if _hero.data.lab == null:
+		return
 	_dose_count += difference
 	var limit: int = _hero.data.lab.dose_limit
 	_doses.text = "Doses %d/%d" % [_dose_count, limit]

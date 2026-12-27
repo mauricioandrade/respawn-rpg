@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/ferida_aberta.tres" id="fx_ferida_aberta"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"ferida_aberta"
+turns = 3
+keeps_marks = true
+
+[resource]
+script = ExtResource("1")
+id = &"ferida_aberta"
+display_name = "Ferida Aberta"
+description = "As marcas não somem por 3 turnos."
+scope = 1
+magic_cost = 5
+power = 18.0
+curse = SubResource("curse")
+effect = ExtResource("fx_ferida_aberta")

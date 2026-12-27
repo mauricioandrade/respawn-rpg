@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/recreio.tres" id="fx_recreio"]
+
+[resource]
+script = ExtResource("1")
+id = &"recreio"
+display_name = "Recreio"
+description = "Cura 6% da vida por ponto."
+gauge_cost = 1
+empties_gauge = true
+heal_per_gauge = 0.06
+effect = ExtResource("fx_recreio")

@@ -117,10 +117,14 @@ func _show_skills() -> void:
 			details = "Indeferida! Faltam %d turnos." % _battle.hero.locked_turns_left
 		elif not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
-		elif skill.summon_strength > 0.0 and _battle.hero.summons.is_empty():
+		elif (skill.summon_strength > 0.0 or skill.takes_summon) and _battle.hero.summons.is_empty():
 			details = "Chame um espírito antes."
 		elif skill.makes_next_free and _battle.hero.credit != null or skill.next_card_multiplier > 1.0 and _battle.hero.charge != null:
 			details = "Já está valendo."
+		elif skill.inks_per_drink > 0 and _battle.hero.drinks.is_empty():
+			details = "Não há nada para limpar: beba uma fórmula antes."
+		elif skill.curse != null and skill.curse.burst_power > 0.0 and _battle.hero.can_pay(skill) and not is_ready and not _targets().is_empty():
+			details = "Já está no alvo."
 		elif skill.required_status != &"" and _battle.hero.can_pay(skill) and not is_ready:
 			details = "Ninguém está %s." % (load(BattleScene.STATUS_PATH % skill.required_status) as StatusData).display_name
 		elif skill.scope != SkillData.Scope.HERO and _targets().is_empty() and not is_ready:
@@ -152,7 +156,8 @@ func _show_variants(skill: SkillData) -> void:
 func _show_cards(skill: SkillData) -> void:
 	var hand: CardHand = _battle.hero.hand
 	var places: Array = range(hand.cards.size())
-	if skill.card_use == SkillData.CardUse.PLAY and hand.sleeve != null:
+	var plays: bool = skill.card_use in [SkillData.CardUse.PLAY, SkillData.CardUse.PLAY_NEXT]
+	if plays and hand.sleeve != null:
 		places.append(CardHand.SLEEVE)
 	var options: Array[Option] = []
 	for place: int in places:
@@ -160,11 +165,14 @@ func _show_cards(skill: SkillData) -> void:
 		var text: String = "Manga: " + card.display_name if place == CardHand.SLEEVE else card.display_name
 		var details: String = card.skill.description
 		var pick: Callable = _choose.bind(BattleAction.use_skill(skill, 0, place))
-		if skill.card_use == SkillData.CardUse.PLAY:
+		if plays:
 			var combo: CardHand.Combo = hand.combo_with(card)
 			details += COMBO_TEXTS.get(combo, "")
-			# Quem acerta todos não precisa escolher um.
-			pick = _pick_target.bind(skill, place, combo != CardHand.Combo.ALL_DIFFERENT)
+			if skill.card_use == SkillData.CardUse.PLAY_NEXT:
+				details += "\nDepois sai a %s." % hand.next().display_name
+			# Quem acerta todos não precisa escolher um, a não ser que venha outra carta atrás.
+			var hits_all: bool = combo == CardHand.Combo.ALL_DIFFERENT and skill.card_use == SkillData.CardUse.PLAY
+			pick = _pick_target.bind(skill, place, not hits_all)
 		var option := Option.new(text, details, pick)
 		option.color = card.color
 		options.append(option)

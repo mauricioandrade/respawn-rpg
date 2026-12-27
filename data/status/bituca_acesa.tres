@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bituca_acesa.png" id="bituca_acesa"]
+[ext_resource type="Resource" path="res://data/effects/bituca_explode.tres" id="dor"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("bituca_acesa")
+frames = 8
+fps = 8.0
+duration = 1.0
+loop_from = 0
+stands = true
+is_mirrored = false
+offset = Vector3(0.7, 0, 0.8)
+glow = 1.15
+
+[resource]
+script = ExtResource("status")
+id = &"bituca_acesa"
+display_name = "Bituca"
+color = Color(1, 0.6, 0.23, 1)
+tint = Color(1.1, 0.98, 0.9, 1)
+loop = SubResource("step_1")
+hurt_effect = ExtResource("dor")

@@ -57,6 +57,17 @@ func defense() -> float:
 	return value
 
 
+func taken_multiplier() -> float:
+	var value: float = 1.0
+	for curse: ActiveCurse in curses:
+		value *= curse.data.taken_multiplier
+	return value
+
+
+func keeps_marks() -> bool:
+	return curses.any(func(curse: ActiveCurse) -> bool: return curse.data.keeps_marks)
+
+
 func hit_multiplier() -> float:
 	var value: float = rally_multiplier
 	for curse: ActiveCurse in curses:

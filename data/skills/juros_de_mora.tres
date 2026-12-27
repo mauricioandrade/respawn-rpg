@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/juros_de_mora.tres" id="fx_juros_de_mora"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"juros_de_mora"
+turns = 4
+marks_per_turn = 1
+attack_ratio_per_turn = 0.2
+
+[resource]
+script = ExtResource("1")
+id = &"juros_de_mora"
+display_name = "Juros de Mora"
+description = "+1 ano por turno, e cada um machuca."
+scope = 1
+magic_cost = 6
+curse = SubResource("curse")
+effect = ExtResource("fx_juros_de_mora")

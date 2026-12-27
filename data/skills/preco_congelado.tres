@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/preco_congelado.tres" id="fx_preco_congelado"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"congelado"
+turns = 2
+taken_multiplier = 1.5
+
+[resource]
+script = ExtResource("1")
+id = &"preco_congelado"
+display_name = "Preço Congelado"
+description = "Golpes no alvo doem 50% a mais. 2 turnos."
+scope = 1
+magic_cost = 5
+power = 14.0
+curse = SubResource("curse")
+effect = ExtResource("fx_preco_congelado")
