@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Abriu. Só precisava de um empurrão, igual à turma do fundão.",
+&"anderson": "Três gotas na dobradiça. Isso é visita técnica, e eu cobro.",
+&"pedro": "Levantei a porta inteira! Boa série. Essa porta tem futuro."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])

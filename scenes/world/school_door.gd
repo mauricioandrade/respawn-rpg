@@ -1,6 +1,6 @@
 class_name SchoolDoor
 extends RouteGate
-## Porta acorrentada que três heróis sabem abrir, cada um com a sua habilidade de mapa.
+## Passagem trancada (porta, cerca ou cortina de areia) que três heróis sabem abrir, cada um com a sua habilidade de mapa.
 
 const OPEN_FRAME: int = 1
 const JOLT_SECONDS: float = 0.12

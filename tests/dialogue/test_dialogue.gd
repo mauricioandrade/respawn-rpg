@@ -46,6 +46,7 @@ func test_every_line_fits() -> void:
 func _speakers(file: String) -> Array[StringName]:
 	const DOORS: Dictionary[String, String] = {
 		"2d_biblioteca.tres": "room_2h", "2d_laboratorio.tres": "room_2i", "2d_quadra.tres": "room_2j",
+		"3d_valvulas.tres": "room_3h", "3d_poco.tres": "room_3i", "3d_tempestade.tres": "room_3j",
 	}
 	return WorldRooms.visitors(DOORS.get(file, "room_" + file.get_slice("_", 0)) if not file.begins_with("1") else "")
 

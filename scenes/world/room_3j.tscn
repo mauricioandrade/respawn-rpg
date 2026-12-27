@@ -1,0 +1,390 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3j.png" id="chao_3j_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="chao_3e_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/carroca.png" id="carroca_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/bau_viajante.png" id="bau_viajante_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/ossada.png" id="ossada_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cacto.png" id="cacto_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/carroca_enterrada.tres" id="carroca_enterrada_tres"]
+[ext_resource type="Resource" path="res://data/examine/ossos_da_tempestade.tres" id="ossos_da_tempestade_tres"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="skill_data_gd"]
+[ext_resource type="Resource" path="res://data/skills/duo.tres" id="duo_tres"]
+[ext_resource type="Resource" path="res://data/skills/reposicao.tres" id="reposicao_tres"]
+[ext_resource type="Resource" path="res://data/skills/habeas_corpus.tres" id="habeas_corpus_tres"]
+[ext_resource type="Script" path="res://scenes/world/skill_shrine.gd" id="skill_shrine_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/3j_licao.tres" id="3j_licao_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/boi_de_carga.tres" id="boi_de_carga_tres"]
+[ext_resource type="Resource" path="res://data/enemies/minhoca_de_graxa.tres" id="minhoca_de_graxa_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_3j_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 20)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 14)
+
+[sub_resource type="StandardMaterial3D" id="dune"]
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 0.95
+metallic_specular = 0.1
+uv1_scale = Vector3(0.018, 0.036, 0.036)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="SphereMesh" id="dune_mesh1"]
+material = SubResource("dune")
+radius = 13
+height = 7.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh2"]
+material = SubResource("dune")
+radius = 16
+height = 9.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh3"]
+material = SubResource("dune")
+radius = 14
+height = 7.6
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh4"]
+material = SubResource("dune")
+radius = 13
+height = 8.8
+radial_segments = 28
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="rock"]
+albedo_color = Color(0.72, 0.52, 0.42, 1)
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 1.0
+uv1_scale = Vector3(0.05, 0.12, 0.05)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="cil_1_8_2_8_6_4_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.8
+bottom_radius = 2.8
+height = 6.4
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_4_2_4_4_4_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.4
+bottom_radius = 2.4
+height = 4.4
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_1_8_2_8_e__rock__"]
+material = SubResource("rock")
+top_radius = 1
+bottom_radius = 1.8
+height = 2.8
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_2_2_3_6_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.2
+bottom_radius = 2
+height = 3.6
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_6_2_6_5_8_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.6
+bottom_radius = 2.6
+height = 5.8
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_8_2_8_6_8_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.8
+bottom_radius = 2.8
+height = 6.8
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="grain_mat"]
+shading_mode = 0
+albedo_color = Color(0.86, 0.66, 0.4, 1)
+
+[sub_resource type="BoxMesh" id="grain"]
+material = SubResource("grain_mat")
+size = Vector3(0.34, 0.04, 0.04)
+
+[sub_resource type="BoxMesh" id="grain_far"]
+material = SubResource("grain_mat")
+size = Vector3(0.8, 0.07, 0.07)
+
+[sub_resource type="BoxShape3D" id="wagonbody_shape"]
+size = Vector3(4.4, 2, 1.1)
+
+[sub_resource type="BoxShape3D" id="trunkbody_shape"]
+size = Vector3(2.1, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="bonesbody_shape"]
+size = Vector3(3.2, 2, 0.8)
+
+[sub_resource type="BoxShape3D" id="cactusbody_shape"]
+size = Vector3(1, 2, 0.7)
+
+[node name="Room3J" instance=ExtResource("room_tscn")]
+battle_stage = "res://scenes/battle/battle_deserto.tscn"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(0.95, 0.66, 0.4, 1)
+light_energy = 1.5
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 0.72
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_3j_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -8)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 8)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="Dune1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -24, -0.15, -24)
+mesh = SubResource("dune_mesh1")
+
+[node name="Dune2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -6, -0.15, -28)
+mesh = SubResource("dune_mesh2")
+
+[node name="Dune3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 13, -0.15, -25)
+mesh = SubResource("dune_mesh3")
+
+[node name="Dune4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 29, -0.15, -27)
+mesh = SubResource("dune_mesh4")
+
+[node name="Rock0" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.4, 3.1, -9.2)
+mesh = SubResource("cil_1_8_2_8_6_4_e__rock__")
+
+[node name="Rock1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.4, 2.1, -10)
+mesh = SubResource("cil_1_4_2_4_4_4_e__rock__")
+
+[node name="Rock2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 1.3, -10.6)
+mesh = SubResource("cil_1_1_8_2_8_e__rock__")
+
+[node name="Rock3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 1.7, -10.4)
+mesh = SubResource("cil_1_2_2_3_6_e__rock__")
+
+[node name="Rock4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.4, 2.8, -9.8)
+mesh = SubResource("cil_1_6_2_6_5_8_e__rock__")
+
+[node name="Rock5" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14, 3.3, -9.2)
+mesh = SubResource("cil_1_8_2_8_6_8_e__rock__")
+
+[node name="StormBack" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 3.4, -11)
+amount = 320
+lifetime = 2.2
+preprocess = 2.2
+mesh = SubResource("grain_far")
+emission_shape = 3
+emission_box_extents = Vector3(16, 3.4, 2.4)
+direction = Vector3(1, 0.06, 0)
+spread = 4.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 9.0
+initial_velocity_max = 14.0
+
+[node name="StormRoom" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 2.4, -3)
+amount = 150
+lifetime = 2.0
+preprocess = 2.0
+mesh = SubResource("grain")
+emission_shape = 3
+emission_box_extents = Vector3(15, 2.4, 4)
+direction = Vector3(1, 0.05, 0)
+spread = 4.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 8.0
+initial_velocity_max = 12.0
+
+[node name="StormFront" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 1.6, 6)
+amount = 70
+lifetime = 1.8
+preprocess = 1.8
+mesh = SubResource("grain")
+emission_shape = 3
+emission_box_extents = Vector3(14, 1.6, 1.4)
+direction = Vector3(1, 0.04, 0)
+spread = 4.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 9.0
+initial_velocity_max = 13.0
+
+[node name="Wagon" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.6, 1.62, -5.3)
+pixel_size = 0.05
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("carroca_png")
+
+[node name="WagonBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.6, 1, -5.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/WagonBody"]
+shape = SubResource("wagonbody_shape")
+
+[node name="Trunk" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 0.92, -4.7)
+pixel_size = 0.042
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("bau_viajante_png")
+
+[node name="TrunkBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 1, -4.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/TrunkBody"]
+shape = SubResource("trunkbody_shape")
+
+[node name="TrunkLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 1.9, -3.8)
+light_color = Color(1, 0.85, 0.5, 1)
+light_energy = 2.2
+omni_range = 4.5
+
+[node name="Bones" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0.86, -5.4)
+pixel_size = 0.044
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("ossada_png")
+
+[node name="BonesBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 1, -5.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/BonesBody"]
+shape = SubResource("bonesbody_shape")
+
+[node name="Cactus" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.8, 1.72, -5.4)
+pixel_size = 0.055
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 0
+
+[node name="CactusBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.8, 1, -5.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/CactusBody"]
+shape = SubResource("cactusbody_shape")
+
+[node name="Lantern" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -5.8)
+
+[node name="Trunk" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 0, -3.2)
+script = ExtResource("examine_point_gd")
+action = "Examinar"
+radius = 2
+
+[node name="Wagon" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.8, 0, -3.7)
+script = ExtResource("examine_point_gd")
+data = ExtResource("carroca_enterrada_tres")
+radius = 1.8
+
+[node name="Bones" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, -4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("ossos_da_tempestade_tres")
+radius = 1.8
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.4)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3d.tscn"
+target_spawn = &"FromStorm"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Shrine" type="Node3D" parent="Props" node_paths=PackedStringArray("point")]
+script = ExtResource("skill_shrine_gd")
+id = &"3j_licao"
+hero_skills = Dictionary[StringName, ExtResource("skill_data_gd")]({&"daniel": ExtResource("duo_tres"), &"serginho": ExtResource("reposicao_tres"), &"mauricio": ExtResource("habeas_corpus_tres")})
+point = NodePath("../../ExaminePoints/Trunk")
+lesson = ExtResource("3j_licao_tres")
+
+[node name="Guards" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, 2)
+id = &"3j_boi"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("boi_de_carga_tres"), ExtResource("minhoca_de_graxa_tres")])
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.4)
+
+[editable path="Ambience"]

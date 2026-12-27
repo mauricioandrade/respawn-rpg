@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Dois espíritos presos na tempestade. Um pergunta se o outro joga de suporte.",
+&"serginho": "Mala de representante! Mostruário, nota fiscal e tabela de reposição.",
+&"mauricio": "Código de Processo do Reino, edição de bolso. Soterrado, como a justiça."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Os dois juntos, na mesma hora, sem discutir. Eu nunca vi isso numa partida.",
+&"serginho": "Prateleira vazia é vergonha. Repôs, respirou, seguiu.",
+&"mauricio": "Ninguém será mantido envenenado sem o devido processo. Artigo primeiro."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Daniel aprendeu Duo! Os espíritos em campo agem na hora, e mais fortes.",
+&"serginho": "Serginho aprendeu Reposição! Enche o Estoque de latas de uma vez.",
+&"mauricio": "Mauricio aprendeu Habeas Corpus! Tira os males e recupera parte da vida."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

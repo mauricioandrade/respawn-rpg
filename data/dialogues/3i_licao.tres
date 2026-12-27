@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Aviso chamuscado: \"Não encher o tanque perto de faísca.\" Obrigado. Eu sabia.",
+&"gustavo": "A caderneta de fiado do ferreiro. Meu nome não está aqui. Ainda.",
+&"rael": "Um disco de serra esquecido na brasa. Vermelho de tanto esperar."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Mas se está todo mundo encharcado, basta uma faísca. Vinte anos evitando isso.",
+&"gustavo": "Leva agora, paga depois. É a frase mais bonita que existe.",
+&"rael": "Quente, ela corta mais fundo. Eu também já fui assim."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga aprendeu Tanque Cheio! Explode de uma vez todos os Encharcados.",
+&"gustavo": "Gustavo aprendeu Fiado! A próxima habilidade não gasta magia, mas a Dívida sobe.",
+&"rael": "Rael aprendeu Serra Quente! Com o chão em chamas, deixa duas marcas."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"dodo": "\"Gire no sentido horário.\" Alguém girou no outro. Sempre tem um.",
+&"anderson": "Válvula mestra espanada. Forçaram. Eu sei, eles sempre forçam.",
+&"pedro": "Volante de ferro! Isso é treino de pegada. Três séries de dez!"
+})

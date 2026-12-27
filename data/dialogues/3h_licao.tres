@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "O manual da casa, aberto na página certa. E ninguém leu. Que surpresa.",
+&"anderson": "Anotações do técnico anterior, impressas bem clarinhas. Ele economizava tinta.",
+&"pedro": "Carga máxima: 900 quilos. Está escrito aqui. Isso é um convite!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Quem me interromper leva a matéria de volta na cara.",
+&"anderson": "Modo rascunho. Sai pior, sai barato, e sai. Às vezes é só isso que importa.",
+&"pedro": "Uma repetição só, com tudo! A guarda abre, mas que carta vai sair!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Dodo aprendeu Livro Aberto! Neste turno, metade do golpe volta em quem bateu.",
+&"anderson": "Anderson aprendeu Modo Rascunho! Fórmulas mais fracas, por metade da tinta.",
+&"pedro": "Pedro aprendeu Carga Máxima! A próxima carta sai mais forte, mas ele se expõe."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

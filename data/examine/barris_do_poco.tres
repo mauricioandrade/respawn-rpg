@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Barril cheio, do lado do fogo, sem tampa. Contei três infrações.",
+&"gustavo": "Três barris sem dono. Se eu levar um, continua sem dono.",
+&"rael": "Três barris juntinhos. Até barril tem companhia."
+})

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "O espírito achou o caminho no meio da areia. Enfim alguém olhou o mapa.",
+&"serginho": "Parede de caixa, bem alinhada. O vento que dê a volta.",
+&"mauricio": "Vento embargado por falta de alvará. Passagem liberada."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])

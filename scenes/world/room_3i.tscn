@@ -1,0 +1,573 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3i.png" id="chao_3i_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="chao_3e_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/flame.tscn" id="flame_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/bigorna.png" id="bigorna_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/aviso_fogo.png" id="aviso_fogo_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/barrel.tscn" id="barrel_tscn"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/torre_em_chamas.tres" id="torre_em_chamas_tres"]
+[ext_resource type="Resource" path="res://data/examine/barris_do_poco.tres" id="barris_do_poco_tres"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="skill_data_gd"]
+[ext_resource type="Resource" path="res://data/skills/tanque_cheio.tres" id="tanque_cheio_tres"]
+[ext_resource type="Resource" path="res://data/skills/fiado.tres" id="fiado_tres"]
+[ext_resource type="Resource" path="res://data/skills/serra_quente.tres" id="serra_quente_tres"]
+[ext_resource type="Script" path="res://scenes/world/skill_shrine.gd" id="skill_shrine_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/3i_licao.tres" id="3i_licao_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/diabrete_da_brasa.tres" id="diabrete_da_brasa_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_3i_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 20)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 14)
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.13, 0.12, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="dune"]
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 0.95
+metallic_specular = 0.1
+uv1_scale = Vector3(0.018, 0.036, 0.036)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="SphereMesh" id="dune_mesh1"]
+material = SubResource("dune")
+radius = 13
+height = 7.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh2"]
+material = SubResource("dune")
+radius = 16
+height = 9.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh3"]
+material = SubResource("dune")
+radius = 14
+height = 7.6
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh4"]
+material = SubResource("dune")
+radius = 13
+height = 8.8
+radial_segments = 28
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="rock"]
+albedo_color = Color(0.72, 0.52, 0.42, 1)
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 1.0
+uv1_scale = Vector3(0.05, 0.12, 0.05)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="cil_1_6_2_6_4_8_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.6
+bottom_radius = 2.6
+height = 4.8
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_2_2_3_2_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.2
+bottom_radius = 2
+height = 3.2
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_4_2_3_4_2_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.4
+bottom_radius = 2.3
+height = 4.2
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_7_2_6_5_6_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.7
+bottom_radius = 2.6
+height = 5.6
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_2_2_3_e__rock__"]
+material = SubResource("rock")
+top_radius = 1.2
+bottom_radius = 2
+height = 3
+radial_segments = 7
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="ember_mat"]
+shading_mode = 0
+albedo_color = Color(2.2, 1, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="ember"]
+material = SubResource("ember_mat")
+size = Vector3(0.08, 0.08, 0.08)
+
+[sub_resource type="BoxShape3D" id="anvilbody_shape"]
+size = Vector3(2.6, 2, 0.9)
+
+[sub_resource type="BoxShape3D" id="warningbody_shape"]
+size = Vector3(0.6, 2, 0.4)
+
+[node name="Room3I" instance=ExtResource("room_tscn")]
+battle_stage = "res://scenes/battle/battle_deserto.tscn"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.46, 0.22, 1)
+light_energy = 2.6
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(1, 0.74, 0.58, 1)
+light_energy = 0.62
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_3i_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -8)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 8)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="Dune1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -24, -0.15, -24)
+mesh = SubResource("dune_mesh1")
+
+[node name="Dune2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -6, -0.15, -28)
+mesh = SubResource("dune_mesh2")
+
+[node name="Dune3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 13, -0.15, -25)
+mesh = SubResource("dune_mesh3")
+
+[node name="Dune4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 29, -0.15, -27)
+mesh = SubResource("dune_mesh4")
+
+[node name="Rock0" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 2.3, -9.4)
+mesh = SubResource("cil_1_6_2_6_4_8_e__rock__")
+
+[node name="Rock1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.6, 1.5, -10)
+mesh = SubResource("cil_1_2_2_3_2_e__rock__")
+
+[node name="Rock2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 2, -9.6)
+mesh = SubResource("cil_1_4_2_3_4_2_e__rock__")
+
+[node name="Rock3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.6, 2.7, -9.2)
+mesh = SubResource("cil_1_7_2_6_5_6_e__rock__")
+
+[node name="Rock4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.6, 1.4, -8.8)
+mesh = SubResource("cil_1_2_2_3_e__rock__")
+
+[node name="Ring0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.1, -9.9)
+use_collision = false
+size = Vector3(5.3, 0.18, 0.18)
+material = SubResource("soot")
+
+[node name="Brace0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 0.85, -9.95)
+use_collision = false
+size = Vector3(4.8, 0.1, 0.1)
+material = SubResource("soot")
+
+[node name="Leg0_0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.75, -10.08)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg0_1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.72, 0.75, -14.72)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg0_2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.92, 0.75, -10.08)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg0_3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.92, 0.75, -14.72)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Ring1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.6, -10.26)
+use_collision = false
+size = Vector3(4.58, 0.18, 0.18)
+material = SubResource("soot")
+
+[node name="Brace1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 2.35, -10.31)
+use_collision = false
+size = Vector3(4.08, 0.1, 0.1)
+material = SubResource("soot")
+
+[node name="Leg1_0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 2.25, -10.44)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg1_1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36, 2.25, -14.36)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg1_2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.56, 2.25, -10.44)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg1_3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.56, 2.25, -14.36)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Ring2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.1, -10.62)
+use_collision = false
+size = Vector3(3.86, 0.18, 0.18)
+material = SubResource("soot")
+
+[node name="Brace2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 3.85, -10.67)
+use_collision = false
+size = Vector3(3.36, 0.1, 0.1)
+material = SubResource("soot")
+
+[node name="Leg2_0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -10.8)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg2_1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.75, -14)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg2_2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 3.75, -10.8)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg2_3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 3.75, -14)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Ring3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 4.6, -10.98)
+use_collision = false
+size = Vector3(3.14, 0.18, 0.18)
+material = SubResource("soot")
+
+[node name="Brace3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 5.35, -11.03)
+use_collision = false
+size = Vector3(2.64, 0.1, 0.1)
+material = SubResource("soot")
+
+[node name="Leg3_0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 5.25, -11.16)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg3_1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 5.25, -13.64)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg3_2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.84, 5.25, -11.16)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg3_3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.84, 5.25, -13.64)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Ring4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 6.1, -11.34)
+use_collision = false
+size = Vector3(2.42, 0.18, 0.18)
+material = SubResource("soot")
+
+[node name="Brace4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 6.85, -11.39)
+use_collision = false
+size = Vector3(1.92, 0.1, 0.1)
+material = SubResource("soot")
+
+[node name="Leg4_0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 6.75, -11.52)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg4_1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.72, 6.75, -13.28)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg4_2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.48, 6.75, -11.52)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg4_3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.48, 6.75, -13.28)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Ring5" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 7.6, -11.7)
+use_collision = false
+size = Vector3(1.7, 0.18, 0.18)
+material = SubResource("soot")
+
+[node name="Brace5" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 8.35, -11.75)
+use_collision = false
+size = Vector3(1.2, 0.1, 0.1)
+material = SubResource("soot")
+
+[node name="Leg5_0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 8.25, -11.88)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg5_1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.08, 8.25, -12.92)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg5_2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, 8.25, -11.88)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Leg5_3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, 8.25, -12.92)
+use_collision = false
+size = Vector3(0.22, 1.6, 0.22)
+material = SubResource("soot")
+
+[node name="Head" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 9.3, -12.4)
+use_collision = false
+size = Vector3(1.3, 0.6, 1.3)
+material = SubResource("soot")
+
+[node name="Fire0" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(3.2, 0, 0, 0, 3.2, 0, -0, 0, 3.2, 1.6, 0.6, -11.4)
+
+[node name="Fire1" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, -0, 0, 2, 0.2, 0.4, -9.8)
+
+[node name="Fire2" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, -0, 0, 2, 3, 0.4, -9.8)
+
+[node name="Fire3" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(2.6, 0, 0, 0, 2.6, 0, -0, 0, 2.6, 1.6, 3.6, -12)
+
+[node name="Fire4" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(1.8, 0, 0, 0, 1.8, 0, -0, 0, 1.8, 1.6, 6.4, -12.2)
+
+[node name="Fire5" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, -0, 0, 1.4, -3.4, 0.3, -9.4)
+
+[node name="Fire6" parent="Props" instance=ExtResource("flame_tscn")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, -0, 0, 1.5, 6, 0.3, -9.6)
+
+[node name="WellLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 4, -8.4)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 5.0
+omni_range = 15.0
+
+[node name="Embers" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 1.5, -9)
+amount = 60
+lifetime = 3.0
+preprocess = 3.0
+mesh = SubResource("ember")
+emission_shape = 3
+emission_box_extents = Vector3(8, 1, 3)
+direction = Vector3(0.25, 1, 0.2)
+spread = 14.0
+gravity = Vector3(0.4, 0.3, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 2.4
+
+[node name="Anvil" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 0.96, -4.7)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("bigorna_png")
+
+[node name="AnvilBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 1, -4.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/AnvilBody"]
+shape = SubResource("anvilbody_shape")
+
+[node name="AnvilLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.2, 2.2, -3.8)
+light_color = Color(1, 0.55, 0.25, 1)
+light_energy = 0.7
+omni_range = 4.0
+
+[node name="Warning" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 1.9, -5.9)
+pixel_size = 0.034
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("aviso_fogo_png")
+
+[node name="WarningPost" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 0.85, -6)
+use_collision = false
+size = Vector3(0.2, 1.7, 0.2)
+material = ExtResource("wood_tres")
+
+[node name="WarningBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 1, -6)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/WarningBody"]
+shape = SubResource("warningbody_shape")
+
+[node name="Barrel0" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.6, 0, -5.6)
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.6, 0, -5)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.4, 0, -4.4)
+
+[node name="Anvil" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 0, -3.2)
+script = ExtResource("examine_point_gd")
+action = "Examinar"
+radius = 2
+
+[node name="Derrick" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.8, 0, -6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("torre_em_chamas_tres")
+radius = 1.7
+
+[node name="Barrels" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.8, 0, -3.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("barris_do_poco_tres")
+radius = 1.8
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.4)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3d.tscn"
+target_spawn = &"FromWell"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Shrine" type="Node3D" parent="Props" node_paths=PackedStringArray("point")]
+script = ExtResource("skill_shrine_gd")
+id = &"3i_licao"
+hero_skills = Dictionary[StringName, ExtResource("skill_data_gd")]({&"binga": ExtResource("tanque_cheio_tres"), &"gustavo": ExtResource("fiado_tres"), &"rael": ExtResource("serra_quente_tres")})
+point = NodePath("../../ExaminePoints/Anvil")
+lesson = ExtResource("3i_licao_tres")
+
+[node name="Guards" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, 2)
+id = &"3i_diabretes"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("diabrete_da_brasa_tres"), ExtResource("diabrete_da_brasa_tres")])
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.4)
+
+[editable path="Ambience"]

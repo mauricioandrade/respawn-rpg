@@ -22,6 +22,28 @@
 [ext_resource type="Resource" path="res://data/examine/poco_em_chamas.tres" id="poco_em_chamas_tres"]
 [ext_resource type="Resource" path="res://data/examine/tempestade.tres" id="tempestade_tres"]
 [ext_resource type="Resource" path="res://data/examine/planta_oleodutos.tres" id="planta_oleodutos_tres"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="daniel_png"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/desaba.wav" id="desaba_wav"]
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way_gd"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/intimacao.png" id="intimacao_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/malhete.wav" id="malhete_wav"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo_png"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/gota.png" id="gota_png"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/serragem.png" id="serragem_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/serrada.wav" id="serrada_wav"]
+[ext_resource type="AudioStream" path="res://assets/sons/disco.wav" id="disco_wav"]
+[ext_resource type="Texture2D" path="res://assets/texturas/caixa.png" id="caixa_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/tombo.wav" id="tombo_wav"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/ricochete.wav" id="ricochete_wav"]
+[ext_resource type="Script" path="res://scenes/world/school_door.gd" id="school_door_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/valve_door.tscn" id="valve_door_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/well_fence.tscn" id="well_fence_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/sand_curtain.tscn" id="sand_curtain_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/3d_valvulas.tres" id="3d_valvulas_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/3d_poco.tres" id="3d_poco_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/3d_tempestade.tres" id="3d_tempestade_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3d_png")
@@ -87,10 +109,6 @@ uv1_triplanar = true
 uv1_world_triplanar = true
 texture_filter = 4
 
-[sub_resource type="StandardMaterial3D" id="rustdoor"]
-albedo_color = Color(0.42, 0.2, 0.11, 1)
-roughness = 0.8
-
 [sub_resource type="CylinderMesh" id="cil_0_5_0_5_4_6_779"]
 material = SubResource("sheet")
 top_radius = 0.5
@@ -111,9 +129,6 @@ bottom_radius = 0.66
 height = 0.26
 radial_segments = 14
 rings = 1
-
-[sub_resource type="BoxShape3D" id="planksbody_shape"]
-size = Vector3(5, 2, 0.8)
 
 [sub_resource type="StandardMaterial3D" id="soot"]
 albedo_color = Color(0.13, 0.12, 0.15, 1)
@@ -172,9 +187,6 @@ rings = 1
 albedo_color = Color(0.55, 0.38, 0.24, 1)
 roughness = 1.0
 
-[sub_resource type="BoxShape3D" id="gapbody_shape"]
-size = Vector3(3.6, 2, 0.8)
-
 [sub_resource type="BoxShape3D" id="signstormbody_shape"]
 size = Vector3(0.6, 2, 0.4)
 
@@ -194,6 +206,124 @@ size = Vector3(1, 2, 0.7)
 
 [sub_resource type="BoxShape3D" id="cactus2body_shape"]
 size = Vector3(1, 2, 0.7)
+
+[sub_resource type="AtlasTexture" id="ghost"]
+atlas = ExtResource("daniel_png")
+region = Rect2(55, 21, 16, 20)
+
+[sub_resource type="Resource" id="way_empurrar"]
+script = ExtResource("door_way_gd")
+ability = &"empurrar"
+action = "Empurrar"
+sheet = ExtResource("poeira_png")
+frames = 8
+pixel_size = 0.03
+path = Array[Vector3]([Vector3(0, 0.8, 0.7)])
+repeats = 3
+seconds = 0.45
+jolt = Vector3(0, 0, -0.18)
+sound = ExtResource("desaba_wav")
+
+[sub_resource type="Resource" id="way_intimar"]
+script = ExtResource("door_way_gd")
+ability = &"intimar"
+action = "Embargar"
+sheet = ExtResource("intimacao_png")
+frames = 8
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(0, 2.2, 0.7)])
+seconds = 1.1
+jolt = Vector3(0.08, 0, 0)
+sound = ExtResource("malhete_wav")
+
+[sub_resource type="Resource" id="way_espirito"]
+script = ExtResource("door_way_gd")
+ability = &"espirito"
+action = "Mandar o espírito"
+sheet = SubResource("ghost")
+frames = 1
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(-1.6, 2, 2.6), Vector3(-0.8, 2.8, 1.4), Vector3(0, 1.9, 0.2)])
+seconds = 1.1
+jolt = Vector3(0.06, 0, 0)
+
+[sub_resource type="Resource" id="way_queimar"]
+script = ExtResource("door_way_gd")
+ability = &"queimar"
+action = "Queimar"
+sheet = ExtResource("fogo_png")
+frames = 6
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(0, 2, 0.6)])
+seconds = 1.3
+jolt = Vector3(0.06, 0, 0)
+
+[sub_resource type="Resource" id="way_pingar"]
+script = ExtResource("door_way_gd")
+ability = &"pingar"
+action = "Pingar óleo"
+sheet = ExtResource("gota_png")
+frames = 4
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(-1.1, 3.4, 0.6), Vector3(-1.1, 1.2, 0.6)])
+repeats = 3
+seconds = 0.4
+
+[sub_resource type="Resource" id="way_serrar"]
+script = ExtResource("door_way_gd")
+ability = &"serrar"
+action = "Serrar"
+sheet = ExtResource("serragem_png")
+frames = 11
+pixel_size = 0.03
+path = Array[Vector3]([Vector3(0, 1.5, 0.7)])
+repeats = 3
+seconds = 0.45
+jolt = Vector3(0.06, 0, 0)
+sound = ExtResource("serrada_wav")
+
+[sub_resource type="Resource" id="way_levantar"]
+script = ExtResource("door_way_gd")
+ability = &"levantar"
+action = "Levantar"
+sheet = ExtResource("poeira_png")
+frames = 8
+pixel_size = 0.02
+path = Array[Vector3]([Vector3(0, 0.6, 0.7)])
+repeats = 3
+seconds = 0.4
+jolt = Vector3(0, 0.5, 0)
+sound = ExtResource("disco_wav")
+
+[sub_resource type="Resource" id="way_empilhar"]
+script = ExtResource("door_way_gd")
+ability = &"empilhar"
+action = "Empilhar"
+sheet = ExtResource("caixa_png")
+frames = 1
+pixel_size = 0.034
+path = Array[Vector3]([Vector3(-1.2, 0.55, 2.2), Vector3(0.6, 3.6, 1.2), Vector3(2.5, 0.55, 0.8)])
+repeats = 3
+seconds = 0.5
+step = Vector3(0, 1.09, 0)
+stays = true
+sound = ExtResource("tombo_wav")
+
+[sub_resource type="Resource" id="way_atirar"]
+script = ExtResource("door_way_gd")
+ability = &"atirar"
+action = "Atirar"
+sheet = ExtResource("flecha_png")
+frames = 3
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(-2.2, 1.8, 2.7), Vector3(-3.4, 4.6, 0.6), Vector3(2.6, 5, 0.6), Vector3(0, 1.7, 0.4)])
+repeats = 1
+seconds = 1.1
+points_ahead = true
+sound = ExtResource("ricochete_wav")
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
 
 [node name="Room3D" instance=ExtResource("room_tscn")]
 
@@ -258,30 +388,6 @@ use_collision = false
 size = Vector3(7, 0.3, 3.8)
 material = ExtResource("iron_tres")
 
-[node name="ShedDoor" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 1.5, -7.44)
-use_collision = false
-size = Vector3(2.6, 3, 0.16)
-material = SubResource("rustdoor")
-
-[node name="ShedDoorBar0" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 0.7, -7.32)
-use_collision = false
-size = Vector3(2.7, 0.16, 0.1)
-material = ExtResource("iron_tres")
-
-[node name="ShedDoorBar1" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 1.6, -7.32)
-use_collision = false
-size = Vector3(2.7, 0.16, 0.1)
-material = ExtResource("iron_tres")
-
-[node name="ShedDoorBar2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 2.5, -7.32)
-use_collision = false
-size = Vector3(2.7, 0.16, 0.1)
-material = ExtResource("iron_tres")
-
 [node name="SignValves" type="Sprite3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 3.7, -7.4)
 pixel_size = 0.034
@@ -315,62 +421,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.4, 0.5, -8.2)
 size = Vector3(0.8, 1, 0.9)
 material = ExtResource("slab_tres")
 
-[node name="Plank0" type="CSGBox3D" parent="Props"]
-transform = Transform3D(0.99955, 0, 0.03, 0, 1, 0, -0.03, 0, 0.99955, -1.9, 1.4, -7.2)
-use_collision = false
-size = Vector3(0.62, 2.7, 0.14)
-material = ExtResource("wood_tres")
-
-[node name="Plank1" type="CSGBox3D" parent="Props"]
-transform = Transform3D(0.99955, 0, -0.03, 0, 1, 0, 0.03, 0, 0.99955, -1.14, 1.4, -7.2)
-use_collision = false
-size = Vector3(0.62, 2.95, 0.14)
-material = ExtResource("wood_tres")
-
-[node name="Plank2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(0.99955, 0, 0.03, 0, 1, 0, -0.03, 0, 0.99955, -0.38, 1.4, -7.2)
-use_collision = false
-size = Vector3(0.62, 3.2, 0.14)
-material = ExtResource("wood_tres")
-
-[node name="Plank3" type="CSGBox3D" parent="Props"]
-transform = Transform3D(0.99955, 0, -0.03, 0, 1, 0, 0.03, 0, 0.99955, 0.38, 1.4, -7.2)
-use_collision = false
-size = Vector3(0.62, 2.7, 0.14)
-material = ExtResource("wood_tres")
-
-[node name="Plank4" type="CSGBox3D" parent="Props"]
-transform = Transform3D(0.99955, 0, 0.03, 0, 1, 0, -0.03, 0, 0.99955, 1.14, 1.4, -7.2)
-use_collision = false
-size = Vector3(0.62, 2.95, 0.14)
-material = ExtResource("wood_tres")
-
-[node name="Plank5" type="CSGBox3D" parent="Props"]
-transform = Transform3D(0.99955, 0, -0.03, 0, 1, 0, 0.03, 0, 0.99955, 1.9, 1.4, -7.2)
-use_collision = false
-size = Vector3(0.62, 3.2, 0.14)
-material = ExtResource("wood_tres")
-
-[node name="PlankBar1" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.9, -7.1)
-use_collision = false
-size = Vector3(4.8, 0.24, 0.12)
-material = ExtResource("wood_tres")
-
-[node name="PlankBar2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.1, -7.1)
-use_collision = false
-size = Vector3(4.8, 0.24, 0.12)
-material = ExtResource("wood_tres")
-
-[node name="PlanksBody" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, -7.3)
-
-[node name="Shape" type="CollisionShape3D" parent="Props/PlanksBody"]
-shape = SubResource("planksbody_shape")
-
 [node name="SignWell" type="Sprite3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.2, -6.98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.2, -7.1)
 pixel_size = 0.034
 shaded = true
 texture_filter = 0
@@ -570,12 +622,6 @@ use_collision = false
 size = Vector3(3.2, 4, 0.2)
 material = SubResource("sandwall")
 
-[node name="GapBody" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 1, -7.6)
-
-[node name="Shape" type="CollisionShape3D" parent="Props/GapBody"]
-shape = SubResource("gapbody_shape")
-
 [node name="SignStormPost" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 0.85, -6.68)
 use_collision = false
@@ -728,6 +774,87 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0, -4.8)
 script = ExtResource("examine_point_gd")
 action = "Abrir"
 radius = 1.7
+
+[node name="WellPost1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.45, 2.3, -7.2)
+use_collision = false
+size = Vector3(0.3, 4.6, 0.3)
+material = ExtResource("wood_tres")
+
+[node name="WellPost2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.45, 2.3, -7.2)
+use_collision = false
+size = Vector3(0.3, 4.6, 0.3)
+material = ExtResource("wood_tres")
+
+[node name="WellBeam" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.5, -7.2)
+use_collision = false
+size = Vector3(5.4, 0.24, 0.24)
+material = ExtResource("wood_tres")
+
+[node name="DoorValves" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("valve_door_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 0, -7.36)
+script = ExtResource("school_door_gd")
+ways = Array[ExtResource("door_way_gd")]([SubResource("way_empurrar"), SubResource("way_pingar"), SubResource("way_levantar")])
+id = &"3d_valvulas"
+point = NodePath("../../ExaminePoints/Valves")
+exit = NodePath("../../Exits/Valves")
+after = ExtResource("3d_valvulas_tres")
+
+[node name="Valves" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 2, -6.9)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3h.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Valves"]
+shape = SubResource("route_shape")
+
+[node name="FromValves" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 0, -4.6)
+
+[node name="DoorWell" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("well_fence_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -7.2)
+script = ExtResource("school_door_gd")
+ways = Array[ExtResource("door_way_gd")]([SubResource("way_queimar"), SubResource("way_atirar"), SubResource("way_serrar")])
+id = &"3d_poco"
+point = NodePath("../../ExaminePoints/Well")
+exit = NodePath("../../Exits/Well")
+after = ExtResource("3d_poco_tres")
+
+[node name="Well" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6.9)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3i.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Well"]
+shape = SubResource("route_shape")
+
+[node name="FromWell" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -4.6)
+
+[node name="DoorStorm" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("sand_curtain_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 0, -7.2)
+script = ExtResource("school_door_gd")
+ways = Array[ExtResource("door_way_gd")]([SubResource("way_espirito"), SubResource("way_empilhar"), SubResource("way_intimar")])
+id = &"3d_tempestade"
+point = NodePath("../../ExaminePoints/Storm")
+exit = NodePath("../../Exits/Storm")
+after = ExtResource("3d_tempestade_tres")
+
+[node name="Storm" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 2, -6.9)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3j.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Storm"]
+shape = SubResource("route_shape")
+
+[node name="FromStorm" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 0, -4.6)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.5, 0, 1.6)
