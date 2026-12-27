@@ -69,6 +69,8 @@ A turma, o fantasma, as texturas e os sons da sala de aula e do quarto saem de `
 
 Os cobradores, as caixas, as prateleiras, as bancas da feira, o alvo, o espantalho e os sons do beco e do estoque saem de `tools/beco_e_estoque.py`. As mesmas texturas servem aos prólogos e às salas do Gustavo e do Serginho. Os cobradores são capangas sem nome: o Tonho Strala, general do Gustavo, não aparece aqui.
 
+A cliente e o marido, as toras, a serraria, o quarto de estudo, o posto da guarda, o tribunal e os sons deles saem de `tools/serraria_e_concurso.py`. A cliente e o marido são inventados, sem referência em ninguém.
+
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lobo Alfa e o Javali com o musgo seco são trocas de cor em `tools/inimigos.py`.
 
@@ -83,4 +85,4 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, inimigos das regiões 3 a 5, chefe da região 2, Rei Demônio, demais NPCs, cenários dos prólogos do Rael em diante, ícones.
+Animação de queda, ataque com roupa da Terra, inimigos das regiões 3 a 5, chefe da região 2, Rei Demônio, demais NPCs, cenários dos prólogos do Anderson e do Pedro, ícones.

@@ -68,23 +68,34 @@ Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir cai
 - Mais tarde: **Leve 3 Pague 2** (três cortes pelo custo de dois), **Vencido** (tira a validade do golpe anunciado).
 
 ### Rael: amor e serra circular (fase 6)
-Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**. Isso está definido; daqui para baixo é **[sugestão]**.
-- **Sangramento:** cada acerto deixa uma marca no alvo (até 5). No fim do turno, cada marca tira um pouco de vida.
-- **Rotação** (0 a 3): o recurso dele. A serra acelera quando ele ataca e desacelera quando defende. Quanto mais rápida, mais marcas por golpe.
-- **Corte Serrado:** dano e sangramento conforme a Rotação.
-- **Puxar a Corda:** Rotação no máximo na hora, mas ele defende pior até o próximo turno.
-- **Serragem:** joga pó de madeira nos olhos. O próximo golpe do alvo sai mais fraco.
-- Mais tarde: **Corte Final** (gasta todas as marcas em um golpe só), **Coração Partido** (quanto menos vida, mais forte), **Cantada** (sempre leva um fora; o inimigo perde a concentração e ele ganha Rotação de raiva).
+Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**.
+- **Atributos:** vida 102, magia 30, ataque 29, defesa 17.
+- **Sangramento:** marcas no inimigo (0 a 5), que aparecem em cima dele como "Sangra 3". Antes de os inimigos agirem, cada marca tira 8% do ataque do Rael em vida, e uma delas some.
+- **Rotação** (0 a 3): o recurso dele. Sobe quando ele ataca e desce quando defende. Quanto mais rápida, mais marcas a Serrada deixa.
+- **Serrada:** o ataque básico. 1 marca, ou 2 com a Rotação no máximo. Rotação +1.
+- **Corte Serrado** (magia): gasta a Rotação toda. O dano e as marcas crescem com ela.
+- **Puxar a Corda:** Rotação no máximo na hora, mas ele recebe 5% a mais de dano neste turno.
+- **Cantada** (magia): sempre leva um fora. O golpe seguinte do alvo sai 35% mais fraco e a Rotação sobe 1.
+- **Corte Final** (aprende na rota dele): gasta as marcas do alvo num golpe só, mais forte por marca.
+- **Fusão, Pé na Bunda** (Cantada + Corte Final): gasta as marcas de todos os inimigos.
+- **No mapa:** serra o tronco caído na clareira. **Rota:** a serraria abandonada.
+- Mais tarde: **Coração Partido** (quanto menos vida, mais forte) **[sugestão]**.
 - Diferença para o Dodo: o Dodo aguenta e devolve; o Rael ganha no desgaste e precisa continuar batendo.
 
 ### Mauricio Joker: Juiz Carrasco (fase 6)
-Na Terra, é ex-militar e trabalha no tribunal. Condena os inimigos, lança maldições e arremessa livros e processos. A arma é um malhete que também é machado. Isso está definido; daqui para baixo é **[sugestão]**.
-- **Pena:** o recurso dele fica no inimigo, em anos (0 a 10). Cada condenação aumenta a Pena.
-- **Intimação:** maldição que proíbe o golpe que o inimigo anunciou. Se ele usar mesmo assim, sofre dano e ganha +3 anos por desacato.
-- **Arremesso de Processo:** joga os autos na cara do alvo. Dano médio, +1 ano, e pesa mais em quem já tem Pena.
-- **Agravante:** maldição que baixa a defesa, +2 anos.
-- **Sentença:** o golpe do machado. Gasta a Pena toda, e o dano cresce com os anos.
-- Mais tarde: **Prisão Preventiva** (o alvo perde a vez), **Recurso Negado** (o inimigo não se cura nem refaz a couraça), **Pena Máxima** (com 10 anos, executa inimigo comum com pouca vida; em chefe, vira dano alto).
+Na Terra, é ex-militar e trabalha no tribunal. Condena os inimigos, lança maldições e arremessa livros e processos. A arma é um malhete que também é machado.
+- **Atributos:** vida 100, magia 22, ataque 27, defesa 17.
+- **Pena:** o recurso dele fica no inimigo, em anos (0 a 10), e aparece em cima dele como "Pena 4". Não some sozinha.
+- **Martelada:** o ataque básico. +1 ano.
+- **Intimação** (magia): se o inimigo bater mesmo assim, sofre dano e ganha +3 anos por desacato.
+- **Arremesso de Processo** (magia): dano médio, +1 ano, e pesa mais em quem já tem Pena. No menu aparece como "Arremesso", por causa do espaço.
+- **Agravante** (magia): defesa pela metade por 3 turnos, +2 anos.
+- **Sentença** (magia): gasta a Pena toda, e o dano cresce com os anos.
+- **Prisão Preventiva** (aprende na rota dele): o alvo perde a vez, +1 ano.
+- **Fusão, Trânsito em Julgado** (Intimação + Prisão Preventiva): o alvo perde a vez e ganha +5 anos. No menu aparece como "Trânsito Julgado".
+- **No mapa:** lê um mandado, bate o malhete e o portão lacrado se abre. **Rota:** o tribunal em ruínas.
+- Ele começa com quatro habilidades, então precisa trocar uma na fogueira para usar a que aprende.
+- Mais tarde **[sugestão]**: **Recurso Negado** (o inimigo não se cura nem refaz a couraça), **Pena Máxima** (com 10 anos, executa inimigo comum com pouca vida; em chefe, vira dano alto).
 
 ### Anderson Cagnin: o químico das tintas (fase 6)
 Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortalecer e cria fórmulas para acabar com os monstros. Isso está definido; daqui para baixo é **[sugestão]**.
@@ -115,8 +126,8 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Trinca** (três da mesma cor seguidas): o efeito da cor sai dobrado. **Sequência** (uma de cada, em qualquer ordem): a terceira carta acerta todos.
 - Mais tarde: **Carta na Manga** (guarda uma carta para quando quiser), **Mais Uma Repetição** (joga de novo a última carta), **Chuva de Cartas** (joga a mão toda de uma vez).
 
-### A definir para os quatro novos
-Atributos, habilidade no mapa e rota exclusiva do Rael, do Mauricio, do Anderson e do Pedro.
+### A definir para os dois últimos
+Atributos, habilidade no mapa e rota exclusiva do Anderson e do Pedro.
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.

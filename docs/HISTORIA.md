@@ -15,9 +15,9 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 
 **Serginho, estoque do mercado.** Repositor, no fim do expediente. Uma pilha de refrigerantes cai em cima dele no estoque. Ele vê uma latinha torta lá embaixo, não resiste e puxa para arrumar. A tela escurece com o barulho de lata rolando.
 
-**Rael, serraria.** Opera máquina de cortar madeira e vive apaixonado, sempre pela pessoa errada. Dessa vez cantou uma mulher casada, e o marido revoltado aparece no trabalho dele com uma arma. Tudo em tom de comédia: a tela corta antes, só se ouve o tiro e a serra parando. **[sugestão]** O Deus lê a ficha: "Causa da morte: bom dia, princesa."
+**Rael, serraria.** Opera máquina de cortar madeira e vive apaixonado, sempre pela pessoa errada. Dessa vez cantou uma mulher casada, e o marido revoltado aparece no trabalho dele com uma arma. Tudo em tom de comédia: a tela corta antes, só se ouve o tiro e a serra parando. O jogador serra três toras no ritmo e, entre uma e outra, escolhe a cantada; toda opção piora a situação. O Deus lê a ficha: "Causa da morte: bom dia, princesa."
 
-**Mauricio Joker, a mesa de estudos.** Ex-militar, hoje trabalha no tribunal e estuda para concurso de madrugada, até o corpo desistir de burnout. **[sugestão]** O jogador resolve questões enquanto as apostilas empilham e o relógio pula de hora em hora. Ele diz "só mais uma" e a tela apaga. O Deus: "Causa da morte: só mais uma questão."
+**Mauricio Joker, a mesa de estudos.** Ex-militar, hoje trabalha no tribunal e estuda para concurso de madrugada, até o corpo desistir de burnout. O jogador resolve questões cada vez mais absurdas enquanto as apostilas empilham e o relógio pula das 22h às 5h. Ele diz "só mais uma", a tela apaga e o despertador toca para ninguém. O Deus: "Causa da morte: só mais uma questão."
 
 **Anderson Cagnin, manutenção de impressora.** Está consertando uma impressora durante uma tempestade e leva uma descarga de raio. **[sugestão]** Ele troca o cartucho, tira o papel atolado, reinicia. A máquina enfim imprime uma página, "ERRO", e o raio cai.
 
@@ -111,8 +111,8 @@ Faltam: Tonho Strala, Hepson, o general do Binga, e a provocação e os números
 - **Daniel:** reclama de tudo e é quem mais se importa.
 - **Gustavo:** sotaque entre mineiro e goiano ("uai", "moço", "trem", "cê tá doido"). Nunca admite que errou: "Uai, moço, esse trem tava torto!", "Cê tá doido, sô, foi o vento."
 - **Serginho:** caprichoso, não aguenta ver nada fora do lugar. Fala como quem ainda está no turno: etiqueta, corredor, estoque.
-- **Rael [sugestão]:** romântico sem freio, se apaixona no meio da luta e leva fora até de monstro.
-- **Mauricio [sugestão]:** seco e formal, fala como quem lê sentença. Não tira os óculos nem de noite.
+- **Rael:** romântico sem freio, se apaixona no meio da luta e leva fora até de monstro.
+- **Mauricio:** seco e formal, fala como quem lê sentença. Não tira os óculos nem de noite.
 - **Anderson [sugestão]:** tranquilo e curioso, trata tudo como defeito de impressora: "já tentou desligar e ligar?"
 - **Pedro [sugestão]:** animado e motivador, conta golpe como repetição ("mais uma!") e dá dica de postura até para monstro.
 

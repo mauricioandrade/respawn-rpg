@@ -25,7 +25,9 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
 - [ ] **6. Dodo, Daniel, Gustavo, Serginho, Rael, Mauricio, Anderson e Pedro na região 1.** Prólogos e rotas exclusivas. O Gustavo entra do zero: regras da Mira Torta e da Dívida, seleção, falas nos pontos do mapa, roupa da Terra e balanceamento. O Serginho, o Rael, o Mauricio, o Anderson e o Pedro também: fechar as habilidades sugeridas no `GDD.md`, regras, seleção, falas, prólogo e balanceamento. **[sugestão]** Dividir em 6a (Dodo e Daniel), 6b (Gustavo e Serginho) e 6c (Rael, Mauricio, Anderson e Pedro), e deixar dois ou três heróis abrirem a mesma passagem, cada um do seu jeito.
   - [x] **6a. Dodo e Daniel:** prólogo da sala de aula e do quarto, início próprio, rota exclusiva com Silêncio na Sala e Lag. As fusões dos dois já podem ser criadas na campanha.
   - [x] **6b. Gustavo e Serginho:** regras da Mira Torta, da Dívida e do Estoque, prólogos do beco e do estoque, inícios próprios, rotas com Trem Desgovernado e Pilha de Refri, e as fusões Calote Geral e Queima de Estoque. A seleção agora anda de lado para caber todo mundo.
-  - [ ] **6c. Rael, Mauricio, Anderson e Pedro.**
+  - [ ] **6c. Rael, Mauricio, Anderson e Pedro.** Em duas partes.
+    - [x] **Parte 1, Rael e Mauricio:** regras de marcas, maldições e Rotação, prólogos da serraria e da mesa de estudos com escolhas de fala, inícios próprios, rotas com Corte Final e Prisão Preventiva, e as fusões Pé na Bunda e Trânsito em Julgado.
+    - [ ] **Parte 2, Anderson e Pedro.**
 - [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os nove antes de passar para a próxima.
 - [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
 
