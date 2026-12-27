@@ -41,8 +41,9 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 
 ### 3. Deserto de Óleo Negro
 - **Mecânica:** o chão pega fogo e vale para os dois lados.
-- **Dodo** abre válvulas emperradas. **Binga** incendeia poças para criar ponte de vidro. **Daniel** atravessa a tempestade com o espírito como guia.
-- **Chefe, Verme da Refinaria:** mergulha no óleo; o fogo errado machuca você também.
+- **Rotas (parte 2, ainda não feitas):** três salas de três heróis. Casa das Válvulas: Dodo, Anderson e Pedro. Poço em Chamas: Binga, Gustavo e Rael. Tempestade: Daniel, Serginho e Mauricio. As três entradas já aparecem fechadas na encruzilhada.
+- **Inimigos:** Minhoca de Graxa derrama óleo; Besouro de Betume tem casco duro que o fogo amolece; Boi de Carga avisa um golpe pesado; Diabrete da Brasa acende o óleo e se cura no fogo; Escaravelho Blindado (elite) quase não sente golpe fora do fogo.
+- **Chefe, Verme da Refinaria:** mergulha no óleo e ninguém o alcança. Se o óleo pega fogo com ele no fundo, ele sobe tonto. Se o chão já estava em chamas, a emboscada dele sai mais forte. A golfada dele lava a barreira do herói.
 
 ### 4. Torre dos Espíritos
 - **Mecânica:** gerir recurso em sequência, 3 batalhas sem acampamento.
@@ -83,6 +84,19 @@ O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a D
 | 2H Biblioteca | 24 x 14 | Rota opcional. Múmia com Inspetor. Livros que voam. O livro do pedestal ensina Prova Surpresa (Dodo), Recurso Negado (Mauricio) ou Suporte (Daniel) |
 | 2I Laboratório | 24 x 14 | Rota opcional. Dois Inspetores. Um esqueleto de aula que não é inimigo. A bancada ensina Barreira de Calor (Binga), Atolamento (Anderson) ou Coração Partido (Rael) |
 | 2J Quadra | 24 x 14 | Rota opcional. Três Repetentes. Placar no sete a sete e uma bola que quica sozinha. O quadro de jogadas ensina Carta Marcada (Pedro), Vencido (Serginho) ou Passa o Pix (Gustavo) |
+
+## Terceira região, sala a sala
+O portão dos fundos da 2G abre depois da Diretora. O herói chega no nível 10 e encontra o Verme no 13.
+
+| Sala | Tamanho | Conteúdo |
+|---|---|---|
+| 3A Entrada do deserto | 32 x 12 | Sem luta. Placa, ossada e aviso de fogo proibido, com a escola ao longe |
+| 3B Dunas | 28 x 16 | Uma Minhoca sozinha ensina o óleo e o fogo |
+| 3C Oleoduto | 36 x 12 | Besouro com Minhoca; Diabrete com Minhoca. Válvula emperrada e manômetro no vermelho |
+| 3D Encruzilhada | 26 x 14 | Sem luta. Baú com 25 moedas, planta dos oleodutos e as três entradas fechadas das rotas |
+| 3E Tanque virado | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
+| 3F Pátio da refinaria | 32 x 14 | Boi com Diabrete; Escaravelho Blindado, a Prova da região |
+| 3G Tanque principal | 24 x 14 | Verme da Refinaria |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco

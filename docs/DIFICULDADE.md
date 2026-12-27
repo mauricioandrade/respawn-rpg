@@ -120,6 +120,38 @@ Em Aventura as vitórias levam de 11 a 17 turnos, e 19 com o Daniel. Todos ficam
 | Carniçal da Cantina | 150 | 31 | 15 |
 | Diretora Espectral | 460 | 38 | 17 |
 
+## Região 3
+`tests/simulation/test_region_three_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa. Cada herói chega no nível 10, com as duas lições, as duas fusões e três poções, e encontra o Verme no nível 13. As rotas ainda não existem, então ninguém aprende nada novo aqui. O jogador simulado espera o Verme mergulhar para acender o óleo e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
+
+| Vitória contra o Verme | História | Aventura | Isekai Raiz |
+|---|---|---|---|
+| Dodo | 98% | 65% | 32% |
+| Binga | 99% | 61% | 36% |
+| Daniel | 100% | 78% | 48% |
+| Gustavo | 95% | 78% | 60% |
+| Serginho | 99% | 78% | 50% |
+| Rael | 100% | 70% | 46% |
+| Mauricio Joker | 99% | 70% | 42% |
+| Anderson Cagnin | 98% | 60% | 36% |
+| Pedro Polises | 99% | 74% | 48% |
+
+A coluna de Aventura vem de uma medida à parte, com 1.500 campanhas por herói. Daniel, Gustavo e Serginho ficam em 78%, um pouco acima da meta de 60 a 75%.
+
+Em Aventura as vitórias levam de 10 a 16 turnos. As lutas comuns custam até 25% da vida, e o Escaravelho Blindado, até 35%.
+
+- **Nenhum golpe do Verme passa de 60% da vida**, nem a Emboscada saindo do fogo, que é o mais forte. O teste confere isso com os nove heróis no nível 13.
+- **O fogo do chão** tira 4% da vida máxima do herói e 11 de cada inimigo por turno, durante 3 turnos.
+- **Quando as rotas entrarem**, a habilidade nova vai subir estas chances, e o Verme precisa ser medido de novo.
+
+| | Vida | Ataque | Defesa |
+|---|---|---|---|
+| Minhoca de Graxa | 62 | 25 | 15 |
+| Besouro de Betume | 34 | 24 | 44 (13 no fogo) |
+| Diabrete da Brasa | 46 | 26 | 13 (cura 12% por turno no fogo) |
+| Boi de Carga | 74 | 27 | 16 |
+| Escaravelho Blindado | 170 | 37 | 60 (15 no fogo) |
+| Verme da Refinaria | 430 | 48 | 18 |
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

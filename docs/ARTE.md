@@ -80,6 +80,10 @@ Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Ca
 
 Os chãos, as placas, os armários, as portas, os quadros e o retrato da Diretora saem de `tools/escola.py`. As lutas dentro da escola usam `scenes/battle/battle_escola.tscn`: cada sala escolhe o cenário no campo `battle_stage`.
 
+Os inimigos da região 3 (Minhoca de Graxa, Besouro de Betume, Boi de Carga, Diabrete da Brasa e Escaravelho Blindado) e o Verme da Refinaria saem de `tools/inimigos_regiao3.py`. O Besouro e o Escaravelho têm uma segunda folha, `besouro_quente.png` e `escaravelho_quente.png`, usada enquanto o fogo amolece o casco.
+
+A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o manômetro, as placas e a planta dos oleodutos saem de `tools/deserto.py`. As lutas do deserto usam `scenes/battle/battle_deserto.tscn`. O óleo e o fogo no chão da batalha são montados em `scenes/battle/floor_view.gd`, e os efeitos deles saem de `tools/efeitos.py`.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
@@ -89,4 +93,4 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, inimigos das regiões 3 a 5, Rei Demônio, demais NPCs, ícones.
+Animação de queda, ataque com roupa da Terra, inimigos das regiões 4 e 5, Rei Demônio, demais NPCs, ícones.
