@@ -19,6 +19,8 @@ var _config: CombatConfig
 var _calculator: DamageCalculator
 var _rng: RandomNumberGenerator
 var _events: Array[BattleEvent] = []
+# Ainda não fez nada neste turno.
+var _is_turn_fresh: bool = false
 
 
 ## is_retry vale para a nova tentativa depois de uma derrota, que em alguns modos dá mais vida.
@@ -40,6 +42,8 @@ func _init(
 	_config = config
 	_rng = rng
 	_calculator = DamageCalculator.new(config, rng)
+	if hero_data.deck != null:
+		hero.hand = CardHand.new(hero_data.deck, rng)
 
 
 func start() -> Array[BattleEvent]:
@@ -47,6 +51,8 @@ func start() -> Array[BattleEvent]:
 	if hero.data.aim != null:
 		hero.roll_aim(_rng)
 		_announce_aim()
+	if hero.hand != null:
+		_emit(BattleEvent.Type.HAND_CHANGED)
 	_announce_intents()
 	_begin_turn()
 	return _take_events()
@@ -57,10 +63,12 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 	if not is_valid(action):
 		push_error("Ação inválida na batalha.")
 		return []
-	actions_left -= 1
+	if action.skill == null or not action.skill.is_free:
+		actions_left -= 1
+		_is_turn_fresh = false
 	match action.kind:
 		BattleAction.Kind.SKILL:
-			_use_skill(action.skill, action.target)
+			_use_skill(action.skill, action.target, action.card)
 		BattleAction.Kind.ITEM:
 			_use_item(action.item)
 		BattleAction.Kind.DEFEND:
@@ -80,7 +88,11 @@ func is_valid(action: BattleAction) -> bool:
 		return false
 	match action.kind:
 		BattleAction.Kind.SKILL:
-			return _can_use(action.skill) and _is_target_valid(action.skill, action.target)
+			return (
+				_can_use(action.skill)
+				and _is_target_valid(action.skill, action.target)
+				and _is_card_valid(action.skill, action.card)
+			)
 		BattleAction.Kind.ITEM:
 			return items.get(action.item, 0) > 0
 		BattleAction.Kind.FLEE:
@@ -90,7 +102,7 @@ func is_valid(action: BattleAction) -> bool:
 
 ## Fugir gasta o turno todo, então só vale antes da primeira ação.
 func can_flee() -> bool:
-	if actions_left < _config.actions_per_turn:
+	if not _is_turn_fresh:
 		return false
 	return not enemies.any(func(enemy: BattleEnemy) -> bool: return enemy.data.is_boss)
 
@@ -100,14 +112,14 @@ func valid_actions() -> Array[BattleAction]:
 	var candidates: Array[BattleAction] = [BattleAction.defend()]
 	for item: ItemData in items:
 		candidates.append(BattleAction.use_item(item))
-	var skills: Array[SkillData] = [hero.data.basic_attack]
-	skills.append_array(hero.data.skills)
-	for skill: SkillData in skills:
-		if skill.needs_target():
-			for i: int in enemies.size():
-				candidates.append(BattleAction.use_skill(skill, i))
-		else:
-			candidates.append(BattleAction.use_skill(skill))
+	for skill: SkillData in _usable_skills():
+		var targets: Array = range(enemies.size()) if skill.needs_target() else [0]
+		var cards: Array = [0]
+		if skill.needs_card():
+			cards = range(CardHand.SLEEVE, hero.hand.cards.size())
+		for target: int in targets:
+			for card: int in cards:
+				candidates.append(BattleAction.use_skill(skill, target, card))
 	return candidates.filter(is_valid)
 
 
@@ -121,8 +133,29 @@ func ricochet_target(target: int) -> int:
 
 
 func _can_use(skill: SkillData) -> bool:
-	var is_known: bool = skill == hero.data.basic_attack or skill in hero.data.skills
-	return is_known and hero.can_pay(skill) and hero.has_room_for(skill.summon)
+	return skill in _usable_skills() and hero.can_pay(skill) and hero.has_room_for(skill.summon)
+
+
+# O ataque básico e as que ele leva. Quem tem jeitos de usar entra com eles no lugar.
+func _usable_skills() -> Array[SkillData]:
+	var skills: Array[SkillData] = [hero.data.basic_attack]
+	for skill: SkillData in hero.data.skills:
+		if skill.variants.is_empty():
+			skills.append(skill)
+		else:
+			skills.append_array(skill.variants)
+	return skills
+
+
+func _is_card_valid(skill: SkillData, index: int) -> bool:
+	match skill.card_use:
+		SkillData.CardUse.PLAY:
+			return hero.hand.has(index)
+		SkillData.CardUse.KEEP:
+			return hero.hand.sleeve == null and index != CardHand.SLEEVE and hero.hand.has(index)
+		SkillData.CardUse.REPEAT:
+			return hero.hand.last_played != null
+	return true
 
 
 func _is_target(index: int) -> bool:
@@ -149,7 +182,9 @@ func _begin_turn() -> void:
 		_emit(BattleEvent.Type.TURN_LOST)
 		_finish_turn()
 	else:
-		actions_left = _config.actions_per_turn
+		actions_left = maxi(1, _config.actions_per_turn - hero.actions_owed)
+		_is_turn_fresh = true
+	hero.actions_owed = 0
 
 
 func _finish_turn() -> void:
@@ -157,6 +192,9 @@ func _finish_turn() -> void:
 	if outcome != Outcome.ONGOING:
 		return
 	_marks_hurt()
+	if outcome != Outcome.ONGOING:
+		return
+	_curses_hurt()
 	if outcome != Outcome.ONGOING:
 		return
 	_enemies_attack()
@@ -169,11 +207,12 @@ func _finish_turn() -> void:
 			_emit(BattleEvent.Type.SHELL_RESTORED, BattleEvent.HERO, i)
 		for curse: ActiveCurse in enemies[i].age_curses():
 			_emit(BattleEvent.Type.CURSE_ENDED, BattleEvent.HERO, i, 0.0, curse.data.status)
+	_drinks_work()
 	_announce_intents()
 	_begin_turn()
 
 
-func _use_skill(skill: SkillData, target: int) -> void:
+func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	var targets: Array[int] = _targets_of(skill, target)
 	var is_crooked: bool = skill.follows_aim and hero.aim() == BattleHero.Aim.CROOKED
 	var multiplier: float = hero.shot_multiplier if skill.follows_aim else 1.0
@@ -182,6 +221,12 @@ func _use_skill(skill: SkillData, target: int) -> void:
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), float(is_crooked), skill.id)
 	_change_magic(skill.magic_restored - skill.magic_cost)
 	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
+	_spend_inks(skill)
+	if skill.drink != null:
+		_drink(skill.drink)
+	if skill.card_use != SkillData.CardUse.NONE:
+		_use_cards(skill, target, card)
+		return
 	if skill.summon != null:
 		hero.summons.append(ActiveSummon.new(skill.summon))
 		_emit(BattleEvent.Type.SUMMONED)
@@ -206,6 +251,86 @@ func _use_skill(skill: SkillData, target: int) -> void:
 		hero.steady(skill)
 		_announce_aim()
 	_charge_full_gauge()
+
+
+func _spend_inks(skill: SkillData) -> void:
+	for i: int in skill.ink_cost.size():
+		_change_ink(i, -skill.ink_cost[i])
+	for dose: int in skill.ink_gain:
+		_change_ink(hero.scarcest_ink(), 1)
+	if skill.refills_inks:
+		for i: int in hero.inks.size():
+			_change_ink(i, hero.data.lab.maximum)
+
+
+func _change_ink(index: int, difference: int) -> void:
+	var value: int = clampi(hero.inks[index] + difference, 0, hero.data.lab.maximum)
+	if value != hero.inks[index]:
+		hero.inks[index] = value
+		_emit(BattleEvent.Type.INK_CHANGED, BattleEvent.HERO, index, value)
+
+
+# Dose repetida soma. Acima do limite, perde todas e a próxima ação.
+func _drink(drink: DrinkData) -> void:
+	if hero.drinks.size() < hero.data.lab.dose_limit:
+		hero.drinks.append(ActiveDrink.new(drink))
+		_emit(BattleEvent.Type.DRINK_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, drink.status)
+		return
+	_emit(BattleEvent.Type.OVERDOSE)
+	for active: ActiveDrink in hero.drinks:
+		_emit(BattleEvent.Type.DRINK_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
+	hero.drinks.clear()
+	if actions_left > 0:
+		actions_left -= 1
+	else:
+		hero.actions_owed = 1
+
+
+# Fim do turno: as doses curam antes de perder força.
+func _drinks_work() -> void:
+	for active: ActiveDrink in hero.drinks:
+		if active.data.heal_ratio > 0.0 and hero.life < hero.max_life:
+			var healed: float = hero.heal(hero.max_life * active.data.heal_ratio)
+			_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, healed)
+	for active: ActiveDrink in hero.age_drinks():
+		_emit(BattleEvent.Type.DRINK_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
+
+
+func _use_cards(skill: SkillData, target: int, index: int) -> void:
+	var played: Array[CardData] = []
+	match skill.card_use:
+		SkillData.CardUse.PLAY:
+			played = [hero.hand.take(index)]
+		SkillData.CardUse.REPEAT:
+			played = [hero.hand.last_played]
+		SkillData.CardUse.PLAY_HAND:
+			played = hero.hand.take_all()
+		SkillData.CardUse.REDRAW:
+			hero.hand.take_all()
+		SkillData.CardUse.KEEP:
+			hero.hand.keep(index)
+	_emit(BattleEvent.Type.HAND_CHANGED)
+	for card: CardData in played:
+		# Quem caiu no meio da chuva passa a vez de alvo para o próximo.
+		_play_card(card, target if enemies[target].is_alive() else _first_alive(), skill.card_strength)
+		if outcome != Outcome.ONGOING:
+			return
+
+
+func _play_card(card: CardData, target: int, card_strength: float) -> void:
+	var combo: CardHand.Combo = hero.hand.record(card)
+	var hits_all: bool = combo == CardHand.Combo.ALL_DIFFERENT
+	var strength: float = hero.data.deck.same_multiplier if combo == CardHand.Combo.ALL_SAME else 1.0
+	_emit(
+		BattleEvent.Type.CARD_PLAYED, BattleEvent.HERO,
+		BattleEvent.ALL_ENEMIES if hits_all else target, combo, card.id
+	)
+	_change_magic(roundi(card.skill.magic_restored * strength))
+	for i: int in enemies.size():
+		if enemies[i].is_alive() and (hits_all or i == target):
+			_strike(card.skill, i, strength * card_strength, 0.0, strength)
+			if outcome != Outcome.ONGOING:
+				return
 
 
 func _announce_aim() -> void:
@@ -244,7 +369,9 @@ func _target_mark(skill: SkillData, target: int) -> int:
 	return BattleEvent.HERO
 
 
-func _strike(skill: SkillData, target: int, multiplier: float, extra_power: float) -> void:
+func _strike(
+	skill: SkillData, target: int, multiplier: float, extra_power: float, curse_strength: float = 1.0
+) -> void:
 	var enemy: BattleEnemy = enemies[target]
 	var power: float = skill.power + skill.missing_life_power * enemy.missing_life_ratio() + extra_power
 	power += skill.power_per_mark * enemy.marks
@@ -264,7 +391,7 @@ func _strike(skill: SkillData, target: int, multiplier: float, extra_power: floa
 	if not enemy.is_alive():
 		return
 	_block_intent(target, skill.intent_effect)
-	if skill.curse != null and enemy.add_curse(skill.curse):
+	if skill.curse != null and enemy.add_curse(skill.curse, curse_strength):
 		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, skill.curse.status)
 	if skill.applied_status != &"" and skill.applied_status not in enemy.statuses:
 		enemy.statuses.append(skill.applied_status)
@@ -272,7 +399,7 @@ func _strike(skill: SkillData, target: int, multiplier: float, extra_power: floa
 
 
 func _damage_enemy(target: int, power: float, element: float = 1.0) -> void:
-	var damage: float = _calculator.calculate(power, hero.data.attack, enemies[target].defense(), element)
+	var damage: float = _calculator.calculate(power, hero.attack(), enemies[target].defense(), element)
 	_hurt_enemy(target, damage, BattleEvent.Type.DAMAGE)
 
 
@@ -327,11 +454,22 @@ func _marks_hurt() -> void:
 		if not enemy.is_alive() or enemy.marks == 0:
 			continue
 		if marks.attack_ratio_per_mark > 0.0:
-			_hurt_enemy(i, hero.data.attack * marks.attack_ratio_per_mark * enemy.marks, BattleEvent.Type.MARKS_HURT)
+			_hurt_enemy(i, hero.attack() * marks.attack_ratio_per_mark * enemy.marks, BattleEvent.Type.MARKS_HURT)
 			if outcome != Outcome.ONGOING:
 				return
 		if enemy.is_alive():
 			_change_marks(i, -marks.lost_per_turn)
+
+
+func _curses_hurt() -> void:
+	for i: int in enemies.size():
+		for curse: ActiveCurse in enemies[i].curses:
+			if not enemies[i].is_alive() or curse.data.attack_ratio_per_turn <= 0.0:
+				continue
+			var damage: float = hero.attack() * curse.data.attack_ratio_per_turn
+			_hurt_enemy(i, damage, BattleEvent.Type.CURSE_HURT, curse.data.status)
+			if outcome != Outcome.ONGOING:
+				return
 
 
 func _change_marks(target: int, difference: int) -> void:
@@ -390,7 +528,7 @@ func _end_hit_curses(index: int) -> void:
 		_emit(BattleEvent.Type.CURSE_ENDED, BattleEvent.HERO, index, 0.0, curse.data.status)
 		if curse.data.punish_power > 0.0:
 			var damage: float = _calculator.calculate(
-				curse.data.punish_power, hero.data.attack, enemies[index].defense()
+				curse.data.punish_power, hero.attack(), enemies[index].defense()
 			)
 			_hurt_enemy(index, damage, BattleEvent.Type.PUNISHED, curse.data.status)
 			if not enemies[index].is_alive():
@@ -409,7 +547,7 @@ func _hit_hero(index: int, move: EnemyMoveData) -> void:
 	var shelter: float = _config.defend_multiplier if hero.is_defending else 1.0
 	protection *= minf(shelter, 1.0 - hero.evasion) * (1.0 + hero.exposure) * enemies[index].hit_multiplier()
 	var damage: float = _calculator.calculate(
-		move.power, enemies[index].data.attack, hero.data.defense, 1.0, _mode.enemy_damage_multiplier, protection
+		move.power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
 	)
 	hero.take_damage(damage)
 	_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, move.id)

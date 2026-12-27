@@ -17,3 +17,7 @@ extends Resource
 @export var aim: AimData
 ## Só para quem acumula marcas no inimigo.
 @export var marks: MarkData
+## Só para quem mistura tintas.
+@export var lab: LabData
+## Só para quem luta com cartas.
+@export var deck: DeckData

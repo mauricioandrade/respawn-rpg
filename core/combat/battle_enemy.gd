@@ -48,7 +48,7 @@ func defense() -> float:
 func hit_multiplier() -> float:
 	var value: float = 1.0
 	for curse: ActiveCurse in curses:
-		value *= curse.data.hit_multiplier
+		value *= pow(curse.data.hit_multiplier, curse.strength)
 	return value
 
 
@@ -57,12 +57,13 @@ func has_curse(status: StringName) -> bool:
 
 
 ## Devolve true se a maldição é nova. A que ele já tem só recomeça a contar.
-func add_curse(curse_data: CurseData) -> bool:
+func add_curse(curse_data: CurseData, strength: float = 1.0) -> bool:
 	for curse: ActiveCurse in curses:
 		if curse.data.status == curse_data.status:
 			curse.turns_left = curse_data.turns
+			curse.strength = maxf(curse.strength, strength)
 			return false
-	curses.append(ActiveCurse.new(curse_data))
+	curses.append(ActiveCurse.new(curse_data, strength))
 	return true
 
 

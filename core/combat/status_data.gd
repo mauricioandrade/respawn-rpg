@@ -10,6 +10,9 @@ extends Resource
 ## Desenho que se repete em volta de quem está com o estado.
 @export var loop: EffectStep
 
+## Toca quando o estado tira vida no fim do turno.
+@export var hurt_effect: EffectData
+
 @export_group("Castigo")
 ## Para maldições que castigam quem bate.
 @export var punish_message: String

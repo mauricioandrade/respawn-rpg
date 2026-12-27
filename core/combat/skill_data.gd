@@ -10,11 +10,25 @@ enum IntentEffect {
 	DELAY, ## perde a vez, mas o golpe fica para o turno seguinte
 }
 
+## O que a habilidade faz com as cartas de quem luta com baralho.
+enum CardUse {
+	NONE,
+	PLAY, ## joga a escolhida
+	KEEP, ## guarda a escolhida na manga
+	REPEAT, ## joga de novo a última
+	PLAY_HAND, ## joga a mão inteira
+	REDRAW, ## troca a mão inteira
+}
+
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
 ## Quem recebe a habilidade.
 @export var scope: Scope = Scope.HERO
+## Jeitos de usar, como beber ou arremessar. Com eles, a habilidade só abre a escolha.
+@export var variants: Array[SkillData] = []
+## Não gasta ação do turno.
+@export var is_free: bool
 
 @export_group("Animação")
 @export var effect: EffectData
@@ -24,6 +38,8 @@ enum IntentEffect {
 @export_group("Custo")
 @export var magic_cost: int
 @export var gauge_cost: int
+## Doses de cada tinta, na ordem de LabData. Vazio: não usa tinta.
+@export var ink_cost: Array[int] = []
 
 @export_group("Dano")
 ## Com poder 0, a habilidade não causa dano.
@@ -53,6 +69,17 @@ enum IntentEffect {
 @export var power_per_mark: float
 @export var spends_marks: bool
 
+@export_group("Tintas")
+## Doses que voltam, sempre na tinta que mais falta.
+@export var ink_gain: int
+@export var refills_inks: bool
+@export var drink: DrinkData
+
+@export_group("Cartas")
+@export var card_use: CardUse = CardUse.NONE
+## Força das cartas jogadas por ela (0.8 = 80%).
+@export var card_strength: float = 1.0
+
 @export_group("Mira")
 ## O golpe sai certo ou torto conforme a mira do herói.
 @export var follows_aim: bool
@@ -72,6 +99,11 @@ enum IntentEffect {
 @export var empties_gauge: bool
 @export var magic_restored: int
 @export var summon: SummonData
+
+
+## Se o jogador precisa escolher uma carta da mão.
+func needs_card() -> bool:
+	return card_use == CardUse.PLAY or card_use == CardUse.KEEP
 
 
 func needs_target() -> bool:

@@ -22,6 +22,14 @@ var steady_shots: int = 0
 ## Força da próxima flecha.
 var shot_multiplier: float = 1.0
 
+## Doses de cada tinta, na ordem de LabData.
+var inks: Array[int] = []
+var drinks: Array[ActiveDrink] = []
+## Vazio para quem não luta com cartas.
+var hand: CardHand
+## Ações que ele deixa de ter no próximo turno.
+var actions_owed: int = 0
+
 var _next_is_straight: bool = false
 var _crooked_in_a_row: int = 0
 
@@ -30,6 +38,9 @@ func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
 	super(hero_data.life * life_multiplier)
 	data = hero_data
 	magic = hero_data.magic
+	if hero_data.lab != null:
+		inks.resize(hero_data.lab.ink_names.size())
+		inks.fill(hero_data.lab.maximum)
 
 
 ## Entra na luta com o que sobrou da anterior.
@@ -43,7 +54,41 @@ func gauge_ratio() -> float:
 
 
 func can_pay(skill: SkillData) -> bool:
+	for i: int in skill.ink_cost.size():
+		if i >= inks.size() or inks[i] < skill.ink_cost[i]:
+			return false
 	return magic >= skill.magic_cost and gauge >= skill.gauge_cost
+
+
+## Com o que ele bebeu.
+func attack() -> float:
+	var value: float = data.attack
+	for active: ActiveDrink in drinks:
+		value *= active.data.attack_multiplier
+	return value
+
+
+func defense() -> float:
+	var value: float = data.defense
+	for active: ActiveDrink in drinks:
+		value *= active.data.defense_multiplier
+	return value
+
+
+## A tinta que mais falta. Empate: a primeira.
+func scarcest_ink() -> int:
+	return inks.find(inks.min())
+
+
+## Fim do turno: tira e devolve as doses que acabaram.
+func age_drinks() -> Array[ActiveDrink]:
+	var ended: Array[ActiveDrink] = []
+	for active: ActiveDrink in drinks:
+		active.turns_left -= 1
+		if active.turns_left <= 0:
+			ended.append(active)
+	drinks = drinks.filter(func(active: ActiveDrink) -> bool: return active not in ended)
+	return ended
 
 
 func has_room_for(new_summon: SummonData) -> bool:

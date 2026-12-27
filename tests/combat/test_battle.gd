@@ -365,7 +365,7 @@ func _fused(battle: Battle) -> Battle:
 
 
 func test_every_hero_has_a_fusion_from_two_of_his_skills() -> void:
-	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho", "rael", "mauricio"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho", "rael", "mauricio", "anderson", "pedro"]:
 		var data := _hero(id)
 		assert_gt(data.fusions.size(), 0, id)
 		var skills: Array[SkillData] = data.skills + data.later_skills
@@ -683,3 +683,187 @@ func test_sentence_grows_with_the_years_and_spends_them() -> void:
 	var heavy := float(_damages(_use(battle, "sentenca"), BattleEvent.HERO)[0])
 	assert_almost_eq(heavy, plain * 55.0 / 10.0, 0.05)
 	assert_eq(battle.enemies[0].marks, 0)
+
+
+func _known(battle: Battle, id: String) -> SkillData:
+	for skill: SkillData in battle._usable_skills():
+		if skill.id == id:
+			return skill
+	return null
+
+
+func _give_cards(battle: Battle, ids: Array[StringName]) -> void:
+	var deck: Array[CardData] = battle.hero.data.deck.cards
+	battle.hero.hand.cards.clear()
+	for id: StringName in ids:
+		battle.hero.hand.cards.append(deck[deck.find_custom(func(card: CardData) -> bool: return card.id == id)])
+
+
+func _play(battle: Battle, place: int, target: int = 0) -> Array[BattleEvent]:
+	return battle.act(BattleAction.use_skill(battle.hero.data.basic_attack, target, place))
+
+
+func test_formula_spends_ink_and_the_basic_attack_refills_the_scarcest() -> void:
+	var battle := _battle("anderson", [_enemy(9999.0, 0.001)])
+	assert_eq(battle.hero.inks, [2, 2, 2] as Array[int])
+	_use(battle, "arremessar_vermelha")
+	assert_eq(battle.hero.inks, [2, 1, 1] as Array[int])
+	_use(battle, "jato_de_tinta")
+	assert_eq(battle.hero.inks, [2, 2, 1] as Array[int], "empate: a primeira")
+	battle.hero.inks = [0, 0, 1]
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("arremessar_azul"))))
+	_use(battle, "trocar_cartucho")
+	assert_eq(battle.hero.inks, [2, 2, 2] as Array[int])
+
+
+func test_formula_is_used_only_by_drinking_or_throwing() -> void:
+	var battle := _battle("anderson", [_enemy(9999.0, 0.001)])
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("formula_vermelha"))))
+	assert_true(battle.is_valid(BattleAction.use_skill(_skill("beber_vermelha"))))
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("beber_verde"))), "ainda não aprendeu")
+
+
+func test_drinks_raise_attack_and_defense_until_they_wear_off() -> void:
+	var battle := _battle("anderson", [_enemy(9999.0, 0.001)])
+	var drink: DrinkData = _skill("beber_vermelha").drink
+	_use(battle, "beber_vermelha")
+	assert_almost_eq(battle.hero.attack(), battle.hero.data.attack * drink.attack_multiplier, 0.01)
+	_use(battle, "beber_azul")
+	assert_gt(battle.hero.defense(), battle.hero.data.defense)
+	for action: int in (drink.turns - 1) * 2:
+		assert_false(battle.hero.drinks.is_empty())
+		battle.act(BattleAction.defend())
+	assert_eq(battle.hero.attack(), battle.hero.data.attack)
+	assert_eq(battle.hero.defense(), battle.hero.data.defense)
+
+
+func test_green_drink_heals_every_turn() -> void:
+	var battle := _trained(_battle("anderson", [_enemy(9999.0, 0.001)]))
+	battle.hero.life = 20.0
+	_use(battle, "beber_verde")
+	var heals := _of(battle.act(BattleAction.defend()), Type.HEAL)
+	assert_eq(heals.size(), 1)
+	assert_almost_eq(heals[0].amount, battle.hero.max_life * _skill("beber_verde").drink.heal_ratio, 0.01)
+
+
+func test_fourth_dose_makes_him_sick() -> void:
+	var battle := _battle("anderson", [_enemy(9999.0, 0.001)])
+	for dose: int in 3:
+		battle.hero.drinks.append(ActiveDrink.new(_skill("beber_azul").drink))
+	var events := _use(battle, "beber_vermelha")
+	assert_eq(_of(events, Type.OVERDOSE).size(), 1)
+	assert_eq(_of(events, Type.DRINK_ENDED).size(), 3)
+	assert_true(battle.hero.drinks.is_empty())
+	assert_eq(battle.turn, 2, "a segunda ação do turno foi perdida")
+	assert_eq(battle.actions_left, 2)
+	battle.act(BattleAction.defend())
+	for dose: int in 3:
+		battle.hero.drinks.append(ActiveDrink.new(_skill("beber_azul").drink))
+	_use(battle, "beber_vermelha")
+	assert_eq(battle.turn, 3)
+	assert_eq(battle.actions_left, 1, "sem ação sobrando, paga no turno seguinte")
+	battle.act(BattleAction.defend())
+	assert_eq(battle.actions_left, 2)
+
+
+func test_poison_hurts_before_the_enemy_acts_and_can_win() -> void:
+	var battle := _trained(_battle("anderson", [_enemy(9999.0, 0.001)]))
+	_use(battle, "arremessar_verde")
+	var events := battle.act(BattleAction.defend())
+	var poison := _of(events, Type.CURSE_HURT)
+	assert_eq(poison.size(), 1)
+	assert_almost_eq(poison[0].amount, battle.hero.data.attack * _skill("arremessar_verde").curse.attack_ratio_per_turn, 0.01)
+	battle.enemies[0].life = 1.0
+	battle.act(BattleAction.defend())
+	events = battle.act(BattleAction.defend())
+	assert_eq(battle.outcome, Battle.Outcome.VICTORY)
+	assert_eq(_damages(events, 0), [], "caiu antes de bater")
+
+
+func test_black_ink_spends_every_color_on_everyone() -> void:
+	var battle := _fused(_battle("anderson", [_enemy(9999.0, 0.001), _enemy(9999.0, 0.001)]))
+	assert_eq(_damages(_use(battle, "tinta_preta"), BattleEvent.HERO).size(), 2)
+	assert_lt(battle.hero.inks.max(), 2)
+	battle.hero.inks = [2, 2, 0]
+	assert_false(battle.is_valid(BattleAction.use_skill(_known(battle, "tinta_preta"))))
+
+
+func test_pedro_always_has_a_full_hand_and_sees_the_next_card() -> void:
+	var battle := _battle("pedro", [_enemy(99999.0, 0.001)])
+	for action: int in 20:
+		assert_eq(battle.hero.hand.cards.size(), 3)
+		var next: CardData = battle.hero.hand.next()
+		_play(battle, 0)
+		assert_eq(battle.hero.hand.cards.back(), next, "a que ele viu é a que entrou")
+
+
+func test_deck_keeps_nine_cards() -> void:
+	var battle := _battle("pedro", [_enemy(99999.0, 0.001)])
+	for action: int in 25:
+		_play(battle, 0)
+	var hand: CardHand = battle.hero.hand
+	assert_eq(hand.cards.size() + hand._pile.size() + hand._discard.size(), 9)
+
+
+func test_third_card_of_the_same_color_hits_twice_as_hard() -> void:
+	var battle := _battle("pedro", [_enemy(99999.0, 0.001)])
+	_give_cards(battle, [&"vermelha", &"vermelha", &"vermelha"])
+	var first := _damages(_play(battle, 0), BattleEvent.HERO)
+	_play(battle, 0)
+	var third := _play(battle, 0)
+	assert_eq(int(_of(third, Type.CARD_PLAYED)[0].amount), CardHand.Combo.ALL_SAME)
+	assert_almost_eq(float(_damages(third, BattleEvent.HERO)[0]), float(first[0]) * 2.0, 0.02)
+	assert_true(battle.hero.hand.sequence().is_empty(), "a combinação recomeça")
+
+
+func test_three_colors_make_the_last_one_hit_everyone() -> void:
+	var battle := _battle("pedro", [_enemy(9999.0, 0.001), _enemy(9999.0, 0.001)])
+	_give_cards(battle, [&"azul", &"vermelha", &"amarela"])
+	assert_eq(_damages(_play(battle, 0), BattleEvent.HERO).size(), 1)
+	_play(battle, 0)
+	var third := _play(battle, 0)
+	assert_eq(_of(third, Type.CARD_PLAYED)[0].target, BattleEvent.ALL_ENEMIES)
+	assert_eq(_damages(third, BattleEvent.HERO).size(), 2)
+	assert_true(battle.enemies.all(func(enemy: BattleEnemy) -> bool: return enemy.has_curse(&"ofuscado")))
+
+
+func test_blue_card_gives_magic_back() -> void:
+	var battle := _battle("pedro", [_enemy(9999.0, 0.001)])
+	battle.hero.magic = 5
+	_give_cards(battle, [&"azul", &"vermelha", &"amarela"])
+	_play(battle, 0)
+	assert_eq(battle.hero.magic, 5 + _skill("carta_azul").magic_restored)
+
+
+func test_sleeve_keeps_one_card_without_spending_an_action() -> void:
+	var battle := _battle("pedro", [_enemy(9999.0, 0.001)])
+	_give_cards(battle, [&"azul", &"vermelha", &"amarela"])
+	battle.act(BattleAction.use_skill(_skill("carta_na_manga"), 0, 1))
+	assert_eq(battle.actions_left, 2)
+	assert_eq(battle.hero.hand.sleeve.id, &"vermelha")
+	assert_eq(battle.hero.hand.cards.size(), 3)
+	assert_true(battle.can_flee(), "ainda não gastou nada do turno")
+	assert_false(battle.is_valid(BattleAction.use_skill(_skill("carta_na_manga"), 0, 0)), "só cabe uma")
+	var events := _play(battle, CardHand.SLEEVE)
+	assert_eq(_of(events, Type.CARD_PLAYED)[0].key, &"vermelha")
+	assert_null(battle.hero.hand.sleeve)
+	assert_false(battle.is_valid(BattleAction.use_skill(battle.hero.data.basic_attack, 0, CardHand.SLEEVE)))
+
+
+func test_repetition_plays_the_last_card_again() -> void:
+	var battle := _trained(_battle("pedro", [_enemy(9999.0, 0.001)]))
+	var again := BattleAction.use_skill(_skill("mais_uma_repeticao"))
+	assert_false(battle.is_valid(again), "nada foi jogado ainda")
+	_give_cards(battle, [&"amarela", &"vermelha", &"azul"])
+	_play(battle, 0)
+	assert_eq(_of(battle.act(again), Type.CARD_PLAYED)[0].key, &"amarela")
+
+
+func test_rain_plays_the_whole_hand_and_moves_on_when_the_target_falls() -> void:
+	var battle := _fused(_battle("pedro", [_enemy(1.0, 0.001), _enemy(9999.0, 0.001)]))
+	_give_cards(battle, [&"vermelha", &"vermelha", &"amarela"])
+	var events := battle.act(BattleAction.use_skill(_known(battle, "chuva_de_cartas"), 0))
+	var targets: Array = _of(events, Type.CARD_PLAYED).map(func(event: BattleEvent) -> int: return event.target)
+	assert_eq(targets, [0, 1, 1])
+	assert_eq(battle.actions_left, 1)
+	assert_eq(battle.hero.hand.cards.size(), 3)

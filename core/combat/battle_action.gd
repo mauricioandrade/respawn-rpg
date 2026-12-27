@@ -8,6 +8,8 @@ var kind: Kind
 var skill: SkillData
 var item: ItemData
 var target: int
+## Posição da carta na mão, ou CardHand.SLEEVE.
+var card: int
 
 
 func _init(action_kind: Kind, target_index: int = 0) -> void:
@@ -16,9 +18,10 @@ func _init(action_kind: Kind, target_index: int = 0) -> void:
 
 
 ## Serve também para o ataque básico, que é uma habilidade sem custo.
-static func use_skill(chosen: SkillData, target_index: int = 0) -> BattleAction:
+static func use_skill(chosen: SkillData, target_index: int = 0, card_index: int = 0) -> BattleAction:
 	var action := BattleAction.new(Kind.SKILL, target_index)
 	action.skill = chosen
+	action.card = card_index
 	return action
 
 

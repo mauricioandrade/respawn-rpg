@@ -20,6 +20,13 @@ enum Type {
 	PUNISHED, ## target: inimigo castigado por bater; amount: dano; key: estado da maldição
 	MARKS_CHANGED, ## target: inimigo; amount: valor novo
 	MARKS_HURT, ## target: inimigo; amount: dano das marcas no fim do turno
+	CURSE_HURT, ## target: inimigo; amount: dano no fim do turno; key: estado da maldição
+	INK_CHANGED, ## target: qual tinta, na ordem de LabData; amount: doses
+	DRINK_ADDED, ## key: estado da dose, uma vez por dose
+	DRINK_ENDED, ## key: estado da dose
+	OVERDOSE, ## bebeu demais e perdeu uma ação
+	HAND_CHANGED,
+	CARD_PLAYED, ## target: quem ela atinge; key: carta; amount: CardHand.Combo
 	INTENT_BLOCKED, ## key: golpe que não vai sair neste turno
 	TURN_SKIPPED, ## source: inimigo que perdeu a vez
 	SHELL_BROKEN, ## target: inimigo que perdeu a couraça
