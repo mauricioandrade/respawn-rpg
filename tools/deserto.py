@@ -12,6 +12,8 @@ CHAOS={
  '3d':dict(seed=64,trilha=lambda x:1.6+.2*np.sin(x*.3),oleo=[(10,5.4,2,.8)],laje=[(0,-1,9.6,4.6)]),
  '3e':dict(seed=65,trilha=lambda x:2.4+.3*np.sin(x*.5),oleo=[],laje=[]),
  '3f':dict(seed=66,trilha=lambda x:1.6+.0*x,oleo=[(-4.6,2,3.4,1.5),(8.4,1.4,3.6,1.6),(1.8,-4.8,2.2,.9)],laje=[(1,-.6,14,5.6)]),
+ '3i':dict(seed=69,trilha=lambda x:2.0+.4*np.sin(x*.3),oleo=[(3.2,-3.6,3.6,1.6),(-6,4.6,2.4,1.0),(9.4,3.8,2.2,1.0)]),
+ '3j':dict(seed=70,trilha=lambda x:1.8+.9*np.sin(x*.34),oleo=[]),
  '3g':dict(seed=67,trilha=lambda x:np.where(x<-6,1.6,99),oleo=[(3.4,1,7,4)],laje=[(1.6,.6,10.6,6)])}
 def ruido(rng,s,h=CH,w=CW):
     n=nd.gaussian_filter(rng.random((h,w)),s); return (n-n.mean())/n.std()
@@ -74,9 +76,76 @@ def planta():
     d.line([(6,28),(66,28)],fill=k)
     for x,t in((16,'V'),(36,'P'),(56,'T')): d.line([(x,28),(x,14)],fill=k); d.rectangle([x-5,5,x+5,15],outline=k); txt(d,x-3,6,t,k)
     d.ellipse([28,36,44,50],outline=esc('crm',3)); txt(d,33,39,'!',esc('crm',3)); d.line([(36,28),(36,36)],fill=k); return a
+def grade_piso():
+    """piso de metal da Casa das Valvulas: placas com antiderrapante e um rastro de oleo"""
+    rng=np.random.default_rng(68); yy,xx=np.mgrid[:CH,:CW]; X=xx/16-28; Z=yy/16-12; n=ruido(rng,5); g=ruido(rng,26); C=hx('2e363e 3c4650 4a5660 5c6a74'); F=hx('4a261a 6a3822')
+    v=1+(g>.9)*1-(g<-1.1)*1; k=((xx//4+yy//4)%2==0)&(xx%4==1)&(yy%4<3); v=np.where(k,v+1,v); v=np.where((xx%48<1)|(yy%48<1),0,np.where((xx%48<2)|(yy%48<2),v+1,v)); b=C[np.clip(v,0,3)].astype(float)
+    r=(n+g*.5>1.5); b[r]=F[(n[r]>1.6).astype(int)]
+    for x,z,a,c in((-7,4.4,2.4,.9),(6.6,-1.4,2.8,1.1)):
+        m=((X-x)/a)**2+((Z-z)/c)**2+n*.12; b=np.where((m<1.28)[...,None],b*.72,b); b[m<1]=OLEO[1]; b[(m<1)&(m>.86)]=OLEO[0]; b[(m<.7)&(np.abs(np.sin(X*1.1+Z*3.2+n*.5))>.985)]=OLEO[3]
+    return Image.fromarray(np.clip(b,0,255).astype(np.uint8))
+def porta_ferro(i):
+    """porta de correr da Casa das Valvulas, 56x68: 0 emperrada, 1 aberta para o escuro"""
+    c=S(56,68); c.f([(0,0),(56,0),(56,68),(0,68)],'st',-1.2,3,False)
+    if i: c.flat(c.poly([(4,4),(52,4),(52,68),(4,68)],False),'coal',0); c.f([(44,4),(52,4),(52,68),(44,68)],'mol2',-1.1,2,False); return c.out()
+    c.f([(4,4),(52,4),(52,68),(4,68)],'mol2',-.9,3,False)
+    for y in(16,34,52): c.f([(5,y-2),(51,y-2),(51,y+2),(5,y+2)],'st',.3,2,False)
+    for x in(8,48):
+        for y in(16,34,52): c.px(x,y,'st',4)
+    c.e(28,34,9,9,'crm',.5); c.e(28,34,5.6,5.6,'coal',0,2,False)
+    for a in range(4): c.l([(28,34),(28+8*math.cos(a*math.pi/2+.4),34+8*math.sin(a*math.pi/2+.4))],2,'crm',3)
+    return c.out()
+def cerca(i):
+    """cerca de tabuas do Poco em Chamas, 72x60: 0 fechada, 1 com um rombo no meio"""
+    c=S(72,60)
+    for k in range(6):
+        x=1+k*12; y=(9,4,1,8,3,6)[k]
+        if i and k in(2,3): c.f([(x,46+k*2),(x+4,42),(x+7,48),(x+11,44),(x+11,60),(x,60)],'wood',-.4,3,False); continue
+        c.f([(x,y+4),(x+5,y),(x+11,y+3),(x+11,60),(x,60)],'wood',.5+.25*(k%2),3,False); c.px(x+5,20,'coal',0); c.px(x+5,44,'coal',0)
+    for y in(18,42):
+        for a,b in(((0,24),(49,72)) if i else((0,72),)): c.f([(a,y),(b,y),(b,y+5),(a,y+5)],'wood',-.2,3,False)
+    return c.out()
+def cortina(i):
+    """cortina de areia da Tempestade, 80x72: 0 fechada, 1 com a passagem aberta no meio"""
+    h,w=72,80; o=np.zeros((h,w,4),np.uint8); yy,xx=np.mgrid[:h,:w]; rng=np.random.default_rng(72); n=ruido(rng,5,h,w); f=ruido(rng,1.4,h,w)
+    risco=np.sin(yy*.62+xx*.16+n*1.6)+f*.35; v=np.clip(np.round(2+risco*1.1),0,4).astype(int); d=np.minimum(np.minimum(xx,w-1-xx)/9.,(yy+2)/9.)+n*.25; m=(d>.55)&(risco>-1.15)
+    if i: m&=(np.abs(xx-w/2)>19+n*2.5+(yy<14)*-30)
+    o[m,:3]=AREIA[v[m]]; o[m,3]=255; return Image.fromarray(o)
+def painel():
+    """painel de controle com alavancas, manometros e um manual aberto em cima, 88x60"""
+    c=S(88,60); c.f([(2,20),(86,20),(86,60),(2,60)],'mol2',-1,4,False); c.f([(0,16),(88,16),(84,24),(4,24)],'st',.7,3,False)
+    for x in(16,72): c.e(x,38,9.5,9.5,'st',.6); c.e(x,38,7.4,7.4,'pap',1.1,3); c.l([(x,38),(x+4,33)],1.6,'crm',2); c.px(x,38,'coal',0)
+    for k,x in enumerate((34,44,54)): c.f([(x-2,32),(x+2,32),(x+2,50),(x-2,50)],'coal',0,2,False); y=(34,46,38)[k]; c.l([(x,42),(x,y)],2,'st',4); c.e(x,y,3.2,3.2,('crm','au','lou')[k],.8)
+    for s in(-1,1): c.f([(44,10),(44+s*17,5),(44+s*17,15),(44,20)],'pap',.8,4,False); c.l([(44+s*4,11.5),(44+s*14,8.6)],1.2,'lou',3); c.l([(44+s*4,14.5),(44+s*14,11.6)],1.2,'lou',3)
+    return c.out()
+def volante():
+    """volante de valvula, 36x36"""
+    c=S(36,36); c.e(18,18,16,16,'crm',.5); c.flat(c.ell(18,18,11,11),'coal',0)
+    for a in range(4): c.l([(18,18),(18+13*math.cos(a*math.pi/2+.4),18+13*math.sin(a*math.pi/2+.4))],3.4,'crm',3)
+    c.e(18,18,4.4,4.4,'st',.8); q=np.asarray(c.out()).copy(); yy,xx=np.mgrid[:36,:36]; r=np.hypot(xx-17.5,yy-17.5); fundo_=(q[...,:3].sum(-1)<75)&(r<10.6); q[fundo_]=0; return Image.fromarray(q)
+def bigorna():
+    """bigorna com ferramentas em brasa, 72x48; e onde se aprende no Poco"""
+    c=S(72,48); c.f([(10,40),(62,40),(66,48),(6,48)],'wood',.4,3); c.f([(24,24),(48,24),(52,41),(20,41)],'st',-.4,4); c.f([(6,12),(20,10),(62,10),(62,24),(28,26),(16,20)],'st',.3,4)
+    c.l([(24,9),(56,5)],3.4,'coral',3); c.l([(40,7),(56,5)],2.4,'au',4); c.l([(58,12),(66,2)],2.4,'wood',3); return c.out()
+def carroca():
+    """carroca meio enterrada na areia, com a lona rasgada, 104x72"""
+    c=S(104,72); c.f([(14,40),(92,30),(94,54),(18,66)],'wood',.3,4,False)
+    for k in range(4): c.l([(16+k*.8,45+k*5.4),(93,34.5+k*5.6)],1,'wood',1)
+    for x,q in((22,14),(48,8),(74,4)): c.l([(x,40-(x-14)*.12),(x+3,q+6),(x+12,q)],2.2,'st',2)
+    c.f([(20,38),(24,16),(36,8),(52,9),(50,22),(60,14),(78,4),(88,8),(90,31)],'pap',.1,6,False); c.l([(50,22),(46,35)],1.4,'pap',1)
+    c.e(34,62,13,13,'wood',.6); c.flat(c.ell(34,62,8.6,8.6),'wood',0)
+    for a in range(3): c.l([(34+10*math.cos(a*math.pi/3),62+10*math.sin(a*math.pi/3)),(34-10*math.cos(a*math.pi/3),62-10*math.sin(a*math.pi/3))],2.2,'wood',3)
+    c.e(34,62,2.8,2.8,'st',.8); q=np.asarray(c.out()).copy(); yy,xx=np.mgrid[:72,:104]; q[yy>66+2*np.sin(xx*.15)]=0; return Image.fromarray(q)
+def bau_viajante():
+    """mala de viajante aberta com livros, fita e uma lanterna, 56x44"""
+    c=S(56,44); c.f([(4,2),(52,2),(50,20),(6,20)],'wood',-.4,3,False); c.f([(7,5),(49,5),(48,19),(8,19)],'lou',.1,3,False); c.f([(2,20),(54,20),(52,44),(4,44)],'wood',.6,4,False)
+    for x in(12,44): c.f([(x-2,20),(x+2,20),(x+2,44),(x-2,44)],'au',.2,2,False)
+    c.f([(12,14),(26,12),(27,20),(12,20)],'crm',.6,3,False); c.f([(28,10),(38,10),(38,20),(28,20)],'pap',.8,3,False); c.e(43,15,3.6,4.6,'au',1.2); c.f([(25,26),(31,26),(31,32),(25,32)],'au',.8,2,False); return c.out()
 if __name__=='__main__':
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     os.makedirs(f'{A}/texturas',exist_ok=True)
     for n,k in CHAOS.items(): areia(**k).save(f'{A}/texturas/chao_{n}.png')
+    grade_piso().save(f'{A}/texturas/chao_3h.png')
     T=dict(poca_de_oleo=poca(),chapa=chapa(),cacto=fila([cacto(i) for i in(0,1)]),ossada=ossada(),aviso_fogo=aviso(),manometro=manometro(),planta_oleodutos=planta(),placa_deserto=placa('Deserto de Óleo'),placa_valvulas=placa('Válvulas',w=96),placa_poco=placa('Poço',w=72),placa_tempestade=placa('Tempestade',w=100),placa_refinaria=placa('Refinaria','coal','au',96))
+    T.update(porta_ferro=fila([porta_ferro(i) for i in(0,1)]),cerca_poco=fila([cerca(i) for i in(0,1)]),cortina_areia=fila([cortina(i) for i in(0,1)]),painel_valvulas=painel(),volante=volante(),bigorna=bigorna(),carroca=carroca(),bau_viajante=bau_viajante())
     for n,q in T.items(): q.save(f'{A}/texturas/{n}.png')

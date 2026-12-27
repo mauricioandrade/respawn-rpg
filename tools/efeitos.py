@@ -581,6 +581,23 @@ def leque(i):
     if i==5: o[ruido(w,h,2.2,620)*.5+.5<.45]=0
     return o
 
+# ---------- licoes do deserto ----------
+def livro(i):
+    """livro aberto de frente, virando uma pagina; e o escudo do Dodo"""
+    w,h=88,64; c=S(w,h); X=w/2
+    for s in(-1,1): c.f([(X,20),(X+s*36,12),(X+s*36,50),(X,58)],'agua',-.4,4,False); c.f([(X,16),(X+s*32,9),(X+s*32,45),(X,53)],'lin',.7,5,False)
+    for s in(-1,1):
+        for k in range(5): c.l([(X+s*5,23.5+k*5.6),(X+s*(27-6*(k==4)),18.6+k*5.6)],1.5,'aco',0)
+    a=(1,.72,.3,-.3,-.72,-1)[i]; c.f([(X,15),(X+30*a,6-5*(1-abs(a))),(X+30*a,42-5*(1-abs(a))),(X,52)],'lin',1.1,4,False)
+    return np.asarray(c.out()).copy()
+def halter(i):
+    """barra de supino com as anilhas nas cores das cartas; sobe e enverga"""
+    w,h=120,60; c=S(w,h); y=(36,32,26,23,25,25)[i]; v=(3,3,2,0,1,1)[i]; X=w/2
+    c.l([(10,y+v),(X-22,y),(X,y-v*.4),(X+22,y),(110,y+v)],3,'st',4)
+    for s in(-1,1):
+        for k,(r,q) in enumerate((('crm',20),('ouro',16),('agua',12))): x=X+s*(30+k*7); c.f([(x-3,y-q+v*.6),(x+3,y-q+v*.6),(x+3,y+q+v*.6),(x-3,y+q+v*.6)],r,.6,3,False)
+    return np.asarray(c.out()).copy()
+
 R['ciano']=hexs('0a3a56 0f7fa8 22b8e0 7fe4f8 f0feff')
 R['magenta']=hexs('560a3a a8156e e0349c ff8acb fff0fa')
 R['amarelo']=hexs('5e4408 b88a10 f2c81e ffe97a fffde0')
@@ -610,6 +627,8 @@ EFEITOS={
  'carta_vermelha':(lambda i:carta(i,'crm','losango'),8),'carta_amarela':(lambda i:carta(i,'ouro','sol'),8),'carta_azul':(lambda i:carta(i,'agua','gota'),8),'leque':(leque,6),'circulo_pedro':(lambda i:circulo(i,'agua',3,12),8),
  'lama':(lama,4),'espirro_lama':(lambda i:espirro(i,'lodo',96,56,6,.8),8),'mordida':(mordida,7),'garras':(garras,6),'poeira':(poeira,8),'vento':(vento,7),
  'presas':(lambda i:corte(i,'osso',120,112,-.9,3),6),'brilho':(lambda i:brilho(i,'verde'),10),'fumaca':(lambda i:nuvem(i,'vapor',80,8,85),8),
+ 'livro':(livro,6),'halter':(halter,6),'fiado':(lambda i:reprovado(i,'FIADO'),7),'liberado':(lambda i:reprovado(i,'LIBERADO'),7),
+ 'corte_quente':(lambda i:corte(i,'fogo',136,124,.25,14),6),
  'espirro_oleo':(lambda i:espirro(i,'preta',128,88,15,1.15),8),'bolha_oleo':(lambda i:lama(i,'preta'),4),'bolhas_oleo':(lambda i:bolhas(i,'preta'),10),'fumaca_preta':(lambda i:nuvem(i,'preta',80,8,86),8),'barril':(barril,4),'fosforo':(fosforo,4),
 }
 def quadro(pedido): nome,i=pedido; return EFEITOS[nome][0](i)
