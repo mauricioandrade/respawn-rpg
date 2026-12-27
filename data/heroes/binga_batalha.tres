@@ -11,6 +11,8 @@
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/curto_circuito.tres" id="curto_circuito"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_curto_circuito.tres" id="lesson"]
+[ext_resource type="Resource" path="res://data/skills/ducha_gratis.tres" id="ducha_gratis"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_ducha_gratis.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="fusao"]
 script = ExtResource("fusion")
@@ -18,6 +20,13 @@ first = ExtResource("poca")
 second = ExtResource("faisca")
 result = ExtResource("curto_circuito")
 lesson = ExtResource("lesson")
+
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("barreira_de_calor")
+second = ExtResource("jato")
+result = ExtResource("ducha_gratis")
+lesson = ExtResource("lesson_2")
 
 [resource]
 script = ExtResource("1")
@@ -28,4 +37,4 @@ defense = 14.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), ExtResource("reabastecer")])
 later_skills = Array[ExtResource("2")]([ExtResource("poca"), ExtResource("barreira_de_calor")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])

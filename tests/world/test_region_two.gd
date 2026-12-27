@@ -123,6 +123,7 @@ func test_each_hero_opens_one_door_and_learns_there(params: Array = use_paramete
 	await _finish_talk(room)
 	var known: Array = GameState.progress.known_skills().map(func(skill: SkillData) -> StringName: return skill.id)
 	assert_true(params[5] in known)
+	assert_true(GameState.progress.can_fuse(GameState.hero.battle.fusions[1]), "já dá para criar a segunda fusão")
 	assert_false(_point(_open(params[3]), params[4]).is_active, "a lição é uma só")
 
 

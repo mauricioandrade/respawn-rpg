@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/baralho_viciado.tres" id="fx_baralho_viciado"]
+[ext_resource type="Resource" path="res://data/cards/vermelha.tres" id="card"]
+
+[resource]
+script = ExtResource("1")
+id = &"viciar_vermelha"
+display_name = "Vermelha"
+description = "A mão vira toda vermelha."
+is_free = true
+magic_cost = 10
+effect = ExtResource("fx_baralho_viciado")
+gathered_card = ExtResource("card")

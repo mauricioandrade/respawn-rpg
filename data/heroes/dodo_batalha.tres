@@ -10,6 +10,8 @@
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/expulso_de_sala.tres" id="expulso_de_sala"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_expulso_de_sala.tres" id="lesson"]
+[ext_resource type="Resource" path="res://data/skills/conselho_de_classe.tres" id="conselho_de_classe"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_conselho_de_classe.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -24,6 +26,13 @@ second = ExtResource("reprovado")
 result = ExtResource("expulso_de_sala")
 lesson = ExtResource("lesson")
 
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("prova_surpresa")
+second = ExtResource("reprovado")
+result = ExtResource("conselho_de_classe")
+lesson = ExtResource("lesson_2")
+
 [resource]
 script = ExtResource("1")
 life = 110.0
@@ -34,4 +43,4 @@ basic_attack = ExtResource("espadada")
 skills = Array[ExtResource("2")]([ExtResource("reprovado")])
 later_skills = Array[ExtResource("2")]([ExtResource("silencio_na_sala"), ExtResource("prova_surpresa")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])

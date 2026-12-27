@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/carry.tres" id="fx_carry"]
+
+[resource]
+script = ExtResource("1")
+id = &"carry"
+display_name = "Carry"
+description = "Gasta todo o Tilt em um golpe só."
+scope = 1
+magic_cost = 8
+power = 12.0
+power_per_gauge = 1.2
+empties_gauge = true
+effect = ExtResource("fx_carry")

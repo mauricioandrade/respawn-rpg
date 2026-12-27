@@ -15,6 +15,8 @@
 [ext_resource type="Resource" path="res://data/cards/vermelha.tres" id="vermelha"]
 [ext_resource type="Resource" path="res://data/cards/amarela.tres" id="amarela"]
 [ext_resource type="Resource" path="res://data/cards/azul.tres" id="azul"]
+[ext_resource type="Resource" path="res://data/skills/baralho_viciado.tres" id="baralho_viciado"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_baralho_viciado.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="baralho"]
 script = ExtResource("deck")
@@ -31,6 +33,13 @@ second = ExtResource("mais_uma_repeticao")
 result = ExtResource("chuva_de_cartas")
 lesson = ExtResource("lesson")
 
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("carta_marcada")
+second = ExtResource("embaralhar")
+result = ExtResource("baralho_viciado")
+lesson = ExtResource("lesson_2")
+
 [resource]
 script = ExtResource("1")
 life = 96.0
@@ -40,5 +49,5 @@ defense = 16.0
 basic_attack = ExtResource("jogar_carta")
 skills = Array[ExtResource("2")]([ExtResource("embaralhar"), ExtResource("carta_na_manga")])
 later_skills = Array[ExtResource("2")]([ExtResource("mais_uma_repeticao"), ExtResource("carta_marcada")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 deck = SubResource("baralho")

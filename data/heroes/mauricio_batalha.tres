@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://data/skills/transito_em_julgado.tres" id="transito_em_julgado"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_transito_em_julgado.tres" id="lesson"]
 [ext_resource type="Script" path="res://core/combat/mark_data.gd" id="marks"]
+[ext_resource type="Resource" path="res://data/skills/pena_maxima.tres" id="pena_maxima"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_pena_maxima.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="marcas"]
 script = ExtResource("marks")
@@ -28,6 +30,13 @@ second = ExtResource("prisao_preventiva")
 result = ExtResource("transito_em_julgado")
 lesson = ExtResource("lesson")
 
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("recurso_negado")
+second = ExtResource("sentenca")
+result = ExtResource("pena_maxima")
+lesson = ExtResource("lesson_2")
+
 [resource]
 script = ExtResource("1")
 life = 100.0
@@ -37,5 +46,5 @@ defense = 17.0
 basic_attack = ExtResource("martelada")
 skills = Array[ExtResource("2")]([ExtResource("intimacao"), ExtResource("arremesso_de_processo"), ExtResource("agravante"), ExtResource("sentenca")])
 later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva"), ExtResource("recurso_negado")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 marks = SubResource("marcas")

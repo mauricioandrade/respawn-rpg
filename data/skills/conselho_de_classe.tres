@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/conselho_de_classe.tres" id="fx_conselho_de_classe"]
+
+[resource]
+script = ExtResource("1")
+id = &"conselho_de_classe"
+display_name = "Conselho Classe"
+description = "Acerta todos. Pesa mais nos feridos."
+scope = 2
+gauge_cost = 4
+power = 48.0
+missing_life_power = 36.0
+effect = ExtResource("fx_conselho_de_classe")

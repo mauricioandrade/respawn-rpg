@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/pena_maxima.tres" id="fx_pena_maxima"]
+
+[resource]
+script = ExtResource("1")
+id = &"pena_maxima"
+display_name = "Pena Máxima"
+description = "Gasta 10 anos. Derruba quem tem meia vida."
+scope = 1
+magic_cost = 5
+power = 70.0
+marks_needed = 10
+spends_marks = true
+execution_life = 0.5
+effect = ExtResource("fx_pena_maxima")

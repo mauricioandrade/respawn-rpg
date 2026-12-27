@@ -14,6 +14,8 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_calote_geral.tres" id="lesson"]
 [ext_resource type="Resource" path="res://data/effects/cobranca.tres" id="fx_cobranca"]
 [ext_resource type="Resource" path="res://data/effects/ricochete.tres" id="fx_ricochete"]
+[ext_resource type="Resource" path="res://data/skills/nome_limpo.tres" id="nome_limpo"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_nome_limpo.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -39,6 +41,13 @@ ricochet_multiplier = 0.8
 same_target_multiplier = 0.5
 ricochet_effect = ExtResource("fx_ricochete")
 
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("passa_o_pix")
+second = ExtResource("agora_vai")
+result = ExtResource("nome_limpo")
+lesson = ExtResource("lesson_2")
+
 [resource]
 script = ExtResource("1")
 life = 104.0
@@ -49,5 +58,5 @@ basic_attack = ExtResource("flechada")
 skills = Array[ExtResource("2")]([ExtResource("pega_emprestado"), ExtResource("agora_vai")])
 later_skills = Array[ExtResource("2")]([ExtResource("trem_desgovernado"), ExtResource("passa_o_pix")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 aim = SubResource("mira")

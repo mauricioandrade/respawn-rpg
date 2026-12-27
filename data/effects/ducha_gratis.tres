@@ -1,0 +1,132 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_binga.png" id="circulo_binga"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirro.png" id="espirro"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_binga")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.15
+sheet = ExtResource("espirro")
+frames = 8
+fps = 14.0
+anchor = 0.6
+offset = Vector3(-0.9, 0.6, 0.6)
+glow = 1.2
+sparks = 10
+spark_color = Color(0.72, 0.85, 1, 1)
+spark_speed = 5.0
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 1.4
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.23
+sheet = ExtResource("espirro")
+frames = 8
+fps = 14.0
+anchor = 0.6
+offset = Vector3(0, 0.6, 0.6)
+glow = 1.2
+sparks = 10
+spark_color = Color(0.72, 0.85, 1, 1)
+spark_speed = 5.0
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 1.4
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.31
+sheet = ExtResource("espirro")
+frames = 8
+fps = 14.0
+anchor = 0.6
+offset = Vector3(0.9, 0.6, 0.6)
+glow = 1.2
+sparks = 10
+spark_color = Color(0.72, 0.85, 1, 1)
+spark_speed = 5.0
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 1.4
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 0
+start = 0.45
+sheet = ExtResource("fogo")
+frames = 6
+fps = 14.0
+duration = 0.7
+loop_from = 0
+stands = true
+offset = Vector3(-1.1, 0, 0.5)
+glow = 1.2
+sparks = 8
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 4.0
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.2
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+place = 0
+start = 0.55
+sheet = ExtResource("fogo")
+frames = 6
+fps = 14.0
+duration = 0.7
+loop_from = 0
+stands = true
+offset = Vector3(1.1, 0, 0.5)
+glow = 1.2
+sparks = 8
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 4.0
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.2
+
+[sub_resource type="Resource" id="step_7"]
+script = ExtResource("step")
+place = 0
+start = 0.65
+sheet = ExtResource("fogo")
+frames = 6
+fps = 14.0
+duration = 0.7
+loop_from = 0
+stands = true
+offset = Vector3(0, 0, 0.9)
+glow = 1.2
+sparks = 8
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 4.0
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 1.2
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.95
+dim = 0.3
+zoom = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6"), SubResource("step_7")])

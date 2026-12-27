@@ -13,6 +13,8 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_tinta_preta.tres" id="lesson"]
 [ext_resource type="Script" path="res://core/combat/lab_data.gd" id="lab"]
 [ext_resource type="Resource" path="res://data/effects/tilt_de_tinta.tres" id="fx_tilt"]
+[ext_resource type="Resource" path="res://data/skills/frente_e_verso.tres" id="frente_e_verso"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_frente_e_verso.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="tintas"]
 script = ExtResource("lab")
@@ -30,6 +32,13 @@ second = ExtResource("formula_verde")
 result = ExtResource("tinta_preta")
 lesson = ExtResource("lesson")
 
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("atolamento")
+second = ExtResource("formula_azul")
+result = ExtResource("frente_e_verso")
+lesson = ExtResource("lesson_2")
+
 [resource]
 script = ExtResource("1")
 life = 96.0
@@ -39,5 +48,5 @@ defense = 16.0
 basic_attack = ExtResource("jato_de_tinta")
 skills = Array[ExtResource("2")]([ExtResource("formula_vermelha"), ExtResource("formula_azul"), ExtResource("trocar_cartucho")])
 later_skills = Array[ExtResource("2")]([ExtResource("formula_verde"), ExtResource("atolamento")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 lab = SubResource("tintas")

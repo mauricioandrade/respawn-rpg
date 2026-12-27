@@ -94,7 +94,7 @@ func test_support_spirit_heals_instead_of_attacking() -> void:
 	var events := _defend(battle)
 	assert_eq(_of(events, Type.SUMMON_ATTACK).size(), 0)
 	assert_eq(_of(events, Type.SUMMON_HEAL).size(), 1)
-	assert_almost_eq(battle.hero.life, 20.0 + battle.hero.max_life * 0.07, 0.01)
+	assert_almost_eq(battle.hero.life, 20.0 + battle.hero.max_life * 0.04, 0.01)
 	assert_eq(battle.enemies[0].life, 2000.0)
 
 

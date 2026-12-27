@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/leve_3_pague_2.tres" id="fx_leve_3_pague_2"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"em_promocao"
+hit_multiplier = 0.8
+
+[resource]
+script = ExtResource("1")
+id = &"leve_3_pague_2"
+display_name = "Leve 3 Pague 2"
+description = "Três cortes. O golpe dele sai 20% mais fraco."
+scope = 1
+gauge_cost = 2
+power = 10.0
+hits = 3
+effect = ExtResource("fx_leve_3_pague_2")
+curse = SubResource("curse")

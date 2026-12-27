@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/nome_limpo.tres" id="fx_nome_limpo"]
+
+[resource]
+script = ExtResource("1")
+id = &"nome_limpo"
+display_name = "Nome Limpo"
+description = "Joga a Dívida nele. 2 flechas certas depois."
+scope = 1
+magic_cost = 8
+power = 16.0
+power_per_gauge = 0.45
+empties_gauge = true
+steady_shots = 2
+effect = ExtResource("fx_nome_limpo")

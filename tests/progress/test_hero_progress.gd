@@ -167,7 +167,7 @@ func test_new_skill_is_equipped_while_there_is_room() -> void:
 	assert_true(fusion.first in _progress.known_skills() and fusion.second in _progress.known_skills())
 	assert_true(fusion.result in _progress.known_skills())
 	assert_false(_progress.is_equipped(fusion.result), "não cabe mais")
-	assert_eq(_progress.open_fusions().size(), 0)
+	assert_eq(_progress.open_fusions(), [_binga.fusions[1]] as Array[FusionData])
 
 
 func test_fusion_needs_both_skills() -> void:

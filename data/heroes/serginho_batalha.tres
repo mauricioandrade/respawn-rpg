@@ -11,6 +11,8 @@
 [ext_resource type="Resource" path="res://data/skills/pilha_de_refri.tres" id="pilha_de_refri"]
 [ext_resource type="Resource" path="res://data/skills/queima_de_estoque.tres" id="queima_de_estoque"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_queima_de_estoque.tres" id="lesson"]
+[ext_resource type="Resource" path="res://data/skills/leve_3_pague_2.tres" id="leve_3_pague_2"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_leve_3_pague_2.tres" id="lesson_2"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -25,6 +27,13 @@ second = ExtResource("pilha_de_refri")
 result = ExtResource("queima_de_estoque")
 lesson = ExtResource("lesson")
 
+[sub_resource type="Resource" id="fusao_2"]
+script = ExtResource("fusion")
+first = ExtResource("vencido")
+second = ExtResource("etiqueta")
+result = ExtResource("leve_3_pague_2")
+lesson = ExtResource("lesson_2")
+
 [resource]
 script = ExtResource("1")
 life = 106.0
@@ -35,4 +44,4 @@ basic_attack = ExtResource("estiletada")
 skills = Array[ExtResource("2")]([ExtResource("etiqueta"), ExtResource("pega_no_fundo")])
 later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResource("vencido")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
