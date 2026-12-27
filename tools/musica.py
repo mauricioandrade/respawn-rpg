@@ -481,14 +481,62 @@ def desert():
     return song.master({"lead": 0.3, "lute": 0.5, "strings": 0.28, "drone": 0.22, "bass": 0.27, "drum": 0.4, "shaker": 0.6}, 0.07)
 
 
-SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert}
+TOWER = [
+    (
+        "Dm Bb Gm A Dm Bb Gm A",
+        "D5 1.5 F5 .5 A5 2 | Bb5 1 A5 1 F5 2 | G5 1.5 Bb5 .5 D6 1 Bb5 1 | A5 3 - 1 | D6 1.5 C6 .5 A5 2 | Bb5 1 F5 1 D5 2 | G5 1 F5 1 E5 1 D5 1 | C#5 3 - 1",
+    ),
+    (
+        "F C Gm Dm Bb F Gm A",
+        "A5 2 C6 1 A5 1 | G5 1.5 E5 .5 C5 2 | D5 1 G5 1 Bb5 1 A5 1 | F5 3 - 1 | D5 1 F5 1 Bb5 2 | C6 1.5 A5 .5 F5 2 | Bb5 1 A5 1 G5 1 E5 1 | A5 1 G5 1 E5 1 C#5 1",
+    ),
+    (
+        "Dm Gm Dm A Bb Gm Edim A",
+        "- 1 D5 1 F5 1 D5 1 | G5 3 - 1 | - 1 A5 1 D6 1 A5 1 | E5 3 - 1 | - 1 F5 1 Bb5 1 D6 1 | Bb5 2 G5 2 | E5 1 G5 1 Bb5 1 G5 1 | A5 2 C#6 2",
+    ),
+    (
+        "Dm Bb Gm A Dm Bb A Dm",
+        "D5 1.5 F5 .5 A5 2 | Bb5 1 A5 1 F5 2 | G5 1.5 Bb5 .5 D6 1 Bb5 1 | A5 3 - 1 | D6 1.5 C6 .5 A5 2 | Bb5 1 F5 1 D5 2 | E5 1 G5 1 A5 1 C#6 1 | D6 3 - 1",
+    ),
+]
+
+
+def tower():
+    """Região 4: música de sala de espera, do lado de lá. Coro, relógio e o sininho da senha."""
+    song = Song(88, 128)
+    sing(song, TOWER, 4, celesta, (0, 2, 3))
+    sing(song, TOWER, 4, flute, (1, 3), "flute")
+    for part, bar, at, low, tones in bars(song, TOWER, 4):
+        for i, tone in enumerate(tones):
+            song.add("choir", at, strings(tone + 12, song.seconds(3.98)), 1.0, (i - 1) * 0.7)
+        # Balanço de elevador: baixo no 1 e no 3 e meio, acorde no contratempo.
+        for beat, step in ((0, 0), (2.5, 7), (3, 0)) if part != 2 else ((0, 0),):
+            song.add("bass", at + beat, bass(low + step, song.seconds(0.8)))
+        for beat in (1, 2, 3.5) if part != 2 else ():
+            for i, tone in enumerate(tones):
+                song.add("harp", at + beat, strum(tone + 12, song.seconds(0.3)), 1.0, (i - 1) * 0.5)
+        for beat in range(4):
+            song.add("clock", at + beat, hat(bar * 10 + beat, 0.012), 1.0 if beat % 2 == 0 else 0.6, 0.5 if beat % 2 else -0.5)
+        if bar == 7:
+            # Chamaram uma senha. Não é a sua.
+            song.add("bell", at + 3, celesta(pitch("E6"), song.seconds(0.5)))
+            song.add("bell", at + 3.5, celesta(pitch("C#6"), song.seconds(0.5)))
+    song.echo("lead", 0.75, 0.35)
+    song.echo("flute", 1, 0.25)
+    song.echo("bell", 0.5, 0.4)
+    return song.master({"lead": 0.46, "flute": 0.24, "choir": 0.34, "bass": 0.27, "harp": 0.17, "clock": 0.45, "bell": 0.3}, 0.07)
+
+
+SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower}
 
 if __name__ == "__main__":
     import soundfile
 
     folder = sys.argv[1] if len(sys.argv) > 1 else "assets/musica"
     os.makedirs(folder, exist_ok=True)
-    for name, compose in SONGS.items():
+    # Só as músicas pedidas depois da pasta; sem pedido, todas.
+    for name in sys.argv[2:] or SONGS:
+        compose = SONGS[name]
         music = compose()
         with soundfile.SoundFile(f"{folder}/{name}.ogg", "w", RATE, 2, format="OGG", subtype="VORBIS") as out:
             # Em blocos: de uma vez só, o codificador estoura a pilha em música longa.
