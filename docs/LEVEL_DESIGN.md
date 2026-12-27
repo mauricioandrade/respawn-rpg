@@ -35,8 +35,9 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 
 ### 2. Vila do Recreio e Academia Abandonada
 - **Mecânica:** interromper magia antes que ela saia.
-- **Dodo** arromba portas de sala. **Binga** acende os candelabros que mostram o caminho. **Daniel** conversa com os alunos fantasmas.
-- **Chefe, Diretora Espectral:** proíbe uma ação diferente a cada fase.
+- **Rotas (parte 2):** três salas, cada uma de três heróis. Biblioteca: Dodo, Mauricio e Daniel. Laboratório: Binga, Anderson e Rael. Quadra: Pedro, Serginho e Gustavo.
+- **Inimigos:** Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina (elite).
+- **Chefe, Diretora Espectral:** proíbe uma ação por etapa: itens, depois habilidades (50% da vida), depois Defender (32%). Na segunda etapa ela se cura com magia; na primeira e na última, prepara um golpe pesado que dá para interromper.
 
 ### 3. Deserto de Óleo Negro
 - **Mecânica:** o chão pega fogo e vale para os dois lados.
@@ -66,6 +67,19 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 | 1F Acampamento | 16 x 12 | Fogueira que cura e salva, Cogu vendendo poção. Quem perde volta para cá |
 | 1G Ruínas | 36 x 16 | Duas batalhas, uma com o Lobo Alfa, e duas passagens: porta presa por engrenagem (Anderson) e grade caída (Pedro). Os dois voltam uma sala, até a fogueira da 1F, para criar a fusão |
 | 1H Arena | 24 x 14 | Javali de Musgo |
+
+## Segunda região, sala a sala
+O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a Diretora no 9.
+
+| Sala | Tamanho | Conteúdo |
+|---|---|---|
+| 2A Portão da vila | 32 x 12 | Sem luta. Casas fechadas, balanço, amarelinha e a escola ao longe com a luz acesa |
+| 2B Pátio | 28 x 16 | Um Inspetor sozinho ensina a interromper magia |
+| 2C Corredor | 36 x 12 | Dois Repetentes; Inspetor com Repetente. Armários e o retrato oficial |
+| 2D Encruzilhada | 26 x 14 | Sem luta. Baú com 20 moedas, mapa e as três portas trancadas das rotas da parte 2 |
+| 2E Sala dos professores | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
+| 2F Refeitório | 32 x 14 | Múmia com Repetente; Carniçal da Cantina, a Prova da região |
+| 2G Diretoria | 24 x 14 | Diretora Espectral |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco

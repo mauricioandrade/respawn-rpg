@@ -90,6 +90,31 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 
 Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
 
+## Região 2, parte 1
+`tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa, com cada herói chegando no nível 6, com a habilidade da rota, a fusão e três poções. O jogador simulado bate primeiro em quem prepara magia. Aceita até 7 pontos de diferença.
+
+| Vitória contra a Diretora | História | Aventura | Isekai Raiz |
+|---|---|---|---|
+| Dodo | 100% | 95% | 76% |
+| Binga | 99% | 86% | 61% |
+| Daniel | 100% | 77% | 24% |
+| Gustavo | 98% | 80% | 65% |
+| Serginho | 100% | 85% | 35% |
+| Rael | 100% | 56% | 22% |
+| Mauricio Joker | 100% | 97% | 52% |
+| Anderson Cagnin | 99% | 94% | 67% |
+| Pedro Polises | 100% | 97% | 91% |
+
+Em Aventura as vitórias levam de 9 a 13 turnos, e 19 com o Daniel. **Ainda está fora da meta:** só o Daniel e o Gustavo ficam entre 65 e 80%. O acerto fica para a parte 2, quando cada um ganha a habilidade da região. As lutas comuns custam até 25% da vida e a do Carniçal até 35%.
+
+| | Vida | Ataque | Defesa |
+|---|---|---|---|
+| Repetente | 48 | 26 | 13 |
+| Inspetor de Osso | 62 | 26 | 14 |
+| Múmia da Enfermaria | 54 | 25 | 13 |
+| Carniçal da Cantina | 150 | 31 | 15 |
+| Diretora Espectral | 340 | 37 | 17 |
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

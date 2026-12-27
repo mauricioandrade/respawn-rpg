@@ -140,6 +140,9 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - O herói tem **2 ações por turno**. É o que faz lutar sozinho ser interessante: dá para preparar e bater, ou bater e se proteger.
 - **Intenção visível:** cada inimigo mostra o que fará no próximo turno. Perder tem que parecer erro seu, não azar.
 - Um inimigo que perdeu a vez não pode perder a seguinte, para ninguém ficar travado a luta toda.
+- **Magia se interrompe (região 2 em diante):** a intenção de magia vem em roxo, com uma barra de Concentração. Qualquer dano gasta a barra, inclusive de marca, espírito e veneno. Se ela zerar antes da vez do inimigo, a magia falha e ele perde o turno. A regra de não perder duas vezes seguidas vale aqui também.
+- **Truques dos inimigos:** reforçar os outros por alguns turnos, curar o grupo, ficar mais forte a cada vez que repete o golpe, recuperar vida ao morder e envenenar. Defender evita o veneno, e o veneno nunca dá o golpe final.
+- **Proibições:** um chefe pode mudar de golpes por etapa de vida e proibir itens, habilidades ou Defender. O ataque básico nunca é proibido, e a etapa só muda no fim do turno.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.
 - Dano: `max(1, poder * ataque / (ataque + defesa) * elemento * modo * variação)`, com variação de 0,95 a 1,05.
 - Derrota: volta ao último acampamento com uma bronca do Deus. Não perde itens: o que gastou na luta perdida volta para a bolsa.
