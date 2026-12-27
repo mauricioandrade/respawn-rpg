@@ -44,6 +44,13 @@ Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão,
 2. No Godot, clique em **Importar** e escolha o `project.godot`.
 3. Aperte **F5**, escolha **Novo jogo**, o herói e a dificuldade com as setas e Enter, e ande com as setas ou WASD. A tecla **E** examina o que estiver por perto. Na batalha, setas escolhem, Enter confirma e Esc volta.
 
+## Como exportar
+Instale os modelos de exportação no Godot (**Editor > Gerenciar modelos de exportação**) e rode:
+```
+tools/exportar.sh
+```
+Os pacotes de Windows e Linux saem em `build/`, com instruções para quem vai testar e as licenças. A versão vem de `config/version`, no `project.godot`.
+
 ## Testes
 No editor, abra o painel **GUT** e clique em **Run All**. Pelo terminal, com o executável do Godot disponível como `godot`:
 ```

@@ -36,7 +36,10 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **7b. Região 3, Deserto de Óleo Negro.** Em duas partes.
     - [x] **Parte 1:** óleo e fogo no chão, inimigo que mergulha; cinco inimigos, o Verme da Refinaria e as sete salas comuns, da Diretoria ao tanque principal, com falas dos nove.
     - [x] **Parte 2:** três rotas compartilhadas (Casa das Válvulas, Poço em Chamas e Tempestade), uma habilidade nova por herói e o balanceamento final da região.
-- [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
+- [ ] **8. Acabamento.** Em três partes.
+  - [x] **8a. Exportação:** pacotes de Windows e Linux por `tools/exportar.sh`, com ícone, instruções e licenças.
+  - [ ] **8b. Som:** efeitos de batalha, passos, ambiente e música.
+  - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code
 ```

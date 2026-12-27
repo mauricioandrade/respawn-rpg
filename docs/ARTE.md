@@ -25,7 +25,7 @@ Estilo: **HD-2D**. A referência principal é o protótipo em `docs/prototipo-hd
 | Fonte | 8 px (Press Start 2P, licença OFL) | `assets/fonts/` |
 
 ## Tela de início
-O logo e o subtítulo saem de `tools/titulo.py` para `assets/titulo/`. As letras de RESPAWN são desenhadas ali, com pena larga e relevo de ouro. O subtítulo usa a Jacquard 12 (licença OFL), que fica em `tools/fontes/` e não vai no jogo.
+O logo e o subtítulo saem de `tools/titulo.py` para `assets/titulo/`. As letras de RESPAWN são desenhadas ali, com pena larga e relevo de ouro. O subtítulo usa a Jacquard 12 (licença OFL), que fica em `tools/fontes/` e não vai no jogo. O ícone é o R do logo e sai de `tools/icone.py`.
 
 ## Folha de batalha
 Heróis (1152x96), virados para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano, 2 canalizando e 1 soltando a magia.
