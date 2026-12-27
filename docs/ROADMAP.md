@@ -42,6 +42,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Batalha:** um som em cada efeito, mais dano, cura, estados, fim de luta e menu de batalha.
     - [x] **Mundo e menus:** passos por tipo de piso, passagens, baús, fogueira, lições, fusões, começo de luta, falas e todas as listas.
     - [x] **Música:** título, uma por região, luta e chefe.
+  - [x] **Opções:** volume da música e dos efeitos, tela cheia (F11) e sair para o início. Esc abre em qualquer lugar.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

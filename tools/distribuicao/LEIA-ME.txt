@@ -14,7 +14,8 @@ CONTROLES
 Andar: setas ou WASD
 Examinar e conversar: E, Enter ou Espaço
 Menus e batalha: setas escolhem, Enter confirma, Esc volta
-Se a janela não couber na tela, maximize: o jogo se ajusta.
+Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
+Tela cheia: F11 ou Alt+Enter
 
 O QUE TEM NESTA VERSÃO
 Três regiões completas, com nove heróis. Ela termina depois do Verme da
