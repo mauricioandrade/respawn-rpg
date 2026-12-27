@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/porta_elevador.png" id="porta_elevador_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/barra.wav" id="barra_wav"]
+
+[sub_resource type="BoxShape3D" id="closed_shape"]
+size = Vector3(3, 2, 0.6)
+
+[node name="LiftGate" type="Node3D"]
+
+[node name="Door" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.908, 0)
+pixel_size = 0.053
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("porta_elevador_png")
+hframes = 2
+
+[node name="Aside" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.2, 0, 2.7)
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
+volume_db = -6.0
+
+[node name="Creak" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
+stream = ExtResource("barra_wav")
+volume_db = -8.0
+
+[node name="Closed" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0.1)
+shape = SubResource("closed_shape")

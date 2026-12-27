@@ -47,7 +47,7 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 
 ### 4. Torre dos Espíritos
 - **Mecânica:** gerir recurso em sequência, 3 batalhas sem acampamento.
-- **Dodo** segura plataformas. **Binga** queima selos de papel. **Daniel** negocia passagem.
+- **Rotas:** três salas, cada uma de três heróis, que abrem a mesma porta cada um do seu jeito. Arquivo Morto: Binga queima os selos, Anderson derrete a cola com solvente, Gustavo acerta o lacre com flecha. Elevador: Dodo segura a plataforma no ombro, Serginho empilha caixas como contrapeso, Rael serra a corrente presa. Portaria: Daniel manda o espírito negociar, Mauricio lê um mandado, Pedro ergue a cancela no braço.
 - **Chefe, O Rival:** copia as habilidades do herói escolhido. É a prova de que você entendeu a sua classe.
 
 ### 5. Castelo do Rei Demônio
@@ -109,10 +109,13 @@ A passagem no fundo do tanque (3G) abre depois do Verme. O herói chega no níve
 | 4A Pé da torre | 32 x 12 | Sem luta. Máquina de senha, quem ficou esperando e o portão, com o deserto atrás |
 | 4B Atendimento | 28 x 16 | Uma Vela Penada sozinha ensina que a magia também se perde. Guichês fechados e o painel parado no 0003 |
 | 4C Corredor da fila | 36 x 12 | Guarda com Alma; Escrivão com Vela. O único guichê aceso está vazio |
-| 4D Encruzilhada | 26 x 14 | Sem luta. Baú com 35 moedas e as três portas das rotas, ainda fechadas: Arquivo Morto, Elevador e Portaria |
+| 4D Encruzilhada | 26 x 14 | Sem luta. Baú com 35 moedas e as três portas das rotas: Arquivo Morto, Elevador e Portaria |
 | 4E Fogueira | 16 x 12 | Fogueira, filial do Cogu e o placar de quem subiu, com o nome de outro herói |
 | 4F A subida | 32 x 14 | Três lutas sem descanso: Alma com Vela, Guarda com Escrivão e o Carcereiro das Almas, a Prova da região |
 | 4G Topo | 24 x 14 | Fogueira na chegada, o espelho e o Rival, que é a sombra do herói escolhido |
+| 4H Arquivo Morto | 24 x 14 | Rota opcional. Escrivão com Alma. Estantes até o teto e pilhas de processos. A mesa do arquivista ensina Bituca Acesa (Binga), Limpar Cabeçote (Anderson) ou Fiador (Gustavo) |
+| 4I Elevador | 24 x 14 | Rota opcional. Dois Guardas. O poço aberto, com polias e contrapeso. O painel ensina Recreio (Dodo), Preço Congelado (Serginho) ou Ferida Aberta (Rael) |
+| 4J Portaria | 24 x 14 | Rota opcional. Duas Velas com Alma. Catracas, quadro de chaves e quem veio visitar. O balcão ensina Incorporar (Daniel), Juros de Mora (Mauricio) ou Superset (Pedro) |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco

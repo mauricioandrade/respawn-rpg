@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "O crachá do porteiro. O espírito dele ainda está dentro. Ele me deu oi.",
+&"mauricio": "Livro de visitas com multa por atraso. A mais antiga rende juros desde 1926.",
+&"pedro": "Um halter na portaria! E a ficha de treino: \"duas séries sem descanso\"."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Em vez de mandar na frente, eu posso emprestar o corpo. Só não mexe no meu cabelo.",
+&"mauricio": "A dívida cresce sozinha enquanto o réu dorme. É a parte mais bonita do Direito.",
+&"pedro": "Superset! Uma carta e, sem soltar o peso, a próxima. É aqui que o corpo muda!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Daniel aprendeu Incorporar! Recolhe um espírito, e os golpes de Daniel saem 50% mais fortes por 3 turnos.",
+&"mauricio": "Mauricio aprendeu Juros de Mora! Por 4 turnos a Pena cresce sozinha, e cada ano novo machuca.",
+&"pedro": "Pedro aprendeu Superset! Joga a carta escolhida e a próxima do baralho na mesma ação."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"dodo": "\"Não segure a porta.\" Alguém segurou. Sempre tem um aluno.",
+&"serginho": "Contrapeso de quinze toneladas, bem empilhado. Quem fez isso era do ramo.",
+&"rael": "Um sobe porque o outro desce. É a relação mais estável que eu já vi."
+})

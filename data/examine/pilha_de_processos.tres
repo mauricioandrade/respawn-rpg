@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Pilha torta de papel, do lado de uma vela. Eu vou só passar devagar.",
+&"gustavo": "\"Urgente\", carimbado em 1931. Então está em dia com as minhas contas.",
+&"anderson": "Atolou aqui, foram empilhando em cima. O erro é sempre a primeira folha."
+})

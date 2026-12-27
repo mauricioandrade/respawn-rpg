@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Um cinzeiro com uma bituca ainda acesa. Desde 1926. Isso é um risco de incêndio histórico.",
+&"gustavo": "Uma pasta com meu nome: \"Procura-se fiador\". Assinada. Alguém confiou em mim!",
+&"anderson": "Kit de limpeza de cabeçote, lacrado, na caixa. O arquivista era dos meus."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "A pessoa joga, vai embora e só depois vê o estrago. Eu conheço esse golpe.",
+&"gustavo": "Metade da pancada fica no nome de outro. Depois a gente conversa.",
+&"anderson": "Tinta parada entope. Tira tudo, aproveita o que der e recomeça."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga aprendeu Bituca Acesa! Ela explode no fim do próximo turno, e dói o dobro em quem estiver Encharcado.",
+&"gustavo": "Gustavo aprendeu Fiador! Por 3 turnos, metade do dano que ele levaria vira Dívida.",
+&"anderson": "Anderson aprendeu Limpar Cabeçote! Tira os efeitos bebidos e devolve tinta por cada um."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

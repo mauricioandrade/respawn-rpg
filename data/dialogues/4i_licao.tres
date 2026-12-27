@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "O sino do elevador. Toca igualzinho ao do recreio. Meus ombros já desceram.",
+&"serginho": "Etiqueta de carga com data de 1926. O preço nunca mudou. Que gestão.",
+&"rael": "Um cabo desfiado, preso por um fio. Cem anos assim, sem ninguém remendar."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Quinze minutos sem ninguém me chamar de professor. É o que me mantém vivo.",
+&"serginho": "Preço congelado: vale para tudo na loja, até acabar o prazo.",
+&"rael": "Tem ferida que não fecha porque a gente fica mexendo. Eu vou mexer."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Dodo aprendeu Recreio! Gasta toda a Autoridade e cura um pouco da vida por ponto.",
+&"serginho": "Serginho aprendeu Preço Congelado! Por 2 turnos, todo golpe no alvo dói 50% a mais.",
+&"rael": "Rael aprendeu Ferida Aberta! Por 3 turnos, as marcas do alvo não somem."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])
