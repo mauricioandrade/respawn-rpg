@@ -10,6 +10,7 @@ enum Type {
 	RICOCHET, ## target: quem a flecha torta acerta de verdade
 	AIM_CHANGED, ## amount: BattleHero.Aim da próxima flecha
 	DAMAGE, ## amount: dano com decimais
+	EXECUTED, ## target: inimigo derrubado de uma vez; o dano vem no DAMAGE seguinte
 	HEAL,
 	MAGIC_CHANGED, ## amount: valor novo
 	GAUGE_CHANGED, ## amount: valor novo

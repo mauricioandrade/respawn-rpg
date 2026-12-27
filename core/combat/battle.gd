@@ -171,6 +171,8 @@ func _usable_skills() -> Array[SkillData]:
 func _is_card_valid(skill: SkillData, index: int) -> bool:
 	if skill.next_card != null:
 		return hero.hand.can_mark(skill.next_card)
+	if skill.gathered_card != null:
+		return hero.hand.can_gather(skill.gathered_card)
 	match skill.card_use:
 		SkillData.CardUse.PLAY:
 			return hero.hand.has(index)
@@ -188,7 +190,7 @@ func _is_target(index: int) -> bool:
 func _is_target_valid(skill: SkillData, index: int) -> bool:
 	if not skill.needs_target():
 		return true
-	if not _is_target(index):
+	if not _is_target(index) or enemies[index].marks < skill.marks_needed:
 		return false
 	if skill.intent_effect == SkillData.IntentEffect.NONE:
 		return true
@@ -265,6 +267,9 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		return
 	if skill.next_card != null:
 		hero.hand.mark(skill.next_card)
+		_emit(BattleEvent.Type.HAND_CHANGED)
+	if skill.gathered_card != null:
+		hero.hand.gather(skill.gathered_card)
 		_emit(BattleEvent.Type.HAND_CHANGED)
 	if skill.barrier != null:
 		var is_new: bool = hero.barrier == null
@@ -439,18 +444,30 @@ func _strike(
 		_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
 		if enemy.break_shell(skill.consumed_status):
 			_emit(BattleEvent.Type.SHELL_BROKEN, BattleEvent.HERO, target)
+	if skill.execution_life > 0.0 and not enemy.data.is_boss and enemy.life <= enemy.max_life * skill.execution_life:
+		_emit(BattleEvent.Type.EXECUTED, BattleEvent.HERO, target)
+		_hurt_enemy(target, enemy.life, BattleEvent.Type.DAMAGE)
+		return
+	var life_before: float = enemy.life
 	if power > 0.0:
 		for hit: int in skill.hits:
 			if enemy.is_alive():
 				_damage_enemy(target, power * multiplier, element, skill.concentration_multiplier)
+	if skill.life_steal > 0.0 and hero.life < hero.max_life and outcome == Outcome.ONGOING:
+		var stolen: float = hero.heal((life_before - enemy.life) * skill.life_steal)
+		_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, stolen)
 	if not enemy.is_alive():
 		return
 	_block_intent(target, skill.intent_effect)
 	if skill.curse != null and enemy.add_curse(skill.curse, curse_strength):
 		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, skill.curse.status)
-	if skill.applied_status != &"" and skill.applied_status not in enemy.statuses:
-		enemy.statuses.append(skill.applied_status)
-		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, skill.applied_status)
+	_add_status(target, skill.applied_status)
+
+
+func _add_status(target: int, status: StringName) -> void:
+	if status != &"" and status not in enemies[target].statuses:
+		enemies[target].statuses.append(status)
+		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, status)
 
 
 func _damage_enemy(target: int, power: float, element: float = 1.0, concentration_multiplier: float = 1.0) -> void:
@@ -681,6 +698,8 @@ func _burn_on_barrier(index: int) -> void:
 	var barrier: BarrierData = hero.barrier.data
 	var burn: float = _calculator.calculate(barrier.burn_power, hero.attack(), enemies[index].defense())
 	_hurt_enemy(index, burn, BattleEvent.Type.PUNISHED, barrier.status)
+	if enemies[index].is_alive():
+		_add_status(index, barrier.applied_status)
 
 
 func _charge_gauge_when_hit() -> void:

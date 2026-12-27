@@ -24,6 +24,7 @@ const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
 const RALLY_STATUS: StringName = &"reforcado"
 const STATUS_PATH: String = "res://data/status/%s.tres"
+const EXECUTED_TEXT: String = "Cumpra-se!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.NONE: "!",
 	CardHand.Combo.ALL_SAME: ": trinca, em dobro!",
@@ -185,6 +186,8 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(_effect, _hero_unit, [])
 		BattleEvent.Type.DAMAGE:
 			await _play_damage(event)
+		BattleEvent.Type.EXECUTED:
+			_ui.pop_number(_head(event.target) + Vector3.UP * 0.5, EXECUTED_TEXT, HURT)
 		BattleEvent.Type.HEAL:
 			_ui.status.change_life(event.amount)
 			_ui.pop_number(_head(BattleEvent.HERO), "+%d" % roundi(event.amount), HEAL)

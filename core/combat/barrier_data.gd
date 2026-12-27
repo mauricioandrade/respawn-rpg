@@ -10,3 +10,5 @@ extends Resource
 @export var damage_multiplier: float = 1.0
 ## Dano em quem bate, uma vez por turno dele.
 @export var burn_power: float
+## Estado que fica em quem bate.
+@export var applied_status: StringName

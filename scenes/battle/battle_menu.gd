@@ -105,6 +105,8 @@ func _show_skills() -> void:
 			details = "A manga já tem uma carta."
 		elif skill.card_use == SkillData.CardUse.REPEAT and _battle.hero.hand.last_played == null:
 			details = "Jogue uma carta antes."
+		elif skill.marks_needed > 0 and _battle.hero.can_pay(skill) and not is_ready:
+			details = "Precisa de alguém com %d de %s." % [skill.marks_needed, _battle.hero.data.marks.display_name]
 		options.append(Option.new(skill.display_name, details, _pick_skill.bind(skill), is_ready))
 	_show_options(options, _show_root)
 

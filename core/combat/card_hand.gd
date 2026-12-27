@@ -85,6 +85,23 @@ func keep(index: int) -> void:
 	_refill()
 
 
+## Se trocar a mão por esta cor traz alguma carta nova dela.
+func can_gather(card: CardData) -> bool:
+	return card in _pile or card in _discard
+
+
+## Devolve as outras cores e puxa todas as desta. Se faltar, completa com as próximas do baralho.
+func gather(card: CardData) -> void:
+	var others: Array[CardData] = cards.filter(func(held: CardData) -> bool: return held != card)
+	cards = cards.filter(func(held: CardData) -> bool: return held == card)
+	while cards.size() < _deck.hand_size and can_gather(card):
+		var from: Array[CardData] = _pile if card in _pile else _discard
+		from.erase(card)
+		cards.append(card)
+	_discard.append_array(others)
+	_refill()
+
+
 ## A combinação que esta carta fecharia agora.
 func combo_with(card: CardData) -> Combo:
 	if _sequence.size() < _deck.combo_length - 1:

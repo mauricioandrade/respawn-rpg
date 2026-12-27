@@ -74,6 +74,10 @@ enum CardUse {
 ## Poder somado por marca que o alvo já tem.
 @export var power_per_mark: float
 @export var spends_marks: bool
+## Só pega em quem tem pelo menos estas marcas.
+@export var marks_needed: int
+## Derruba de vez quem está com esta parte da vida ou menos (0.3 = 30%). Chefe só leva o dano.
+@export var execution_life: float
 
 @export_group("Tintas")
 ## Doses que voltam, sempre na tinta que mais falta.
@@ -85,6 +89,8 @@ enum CardUse {
 @export var card_use: CardUse = CardUse.NONE
 ## Força das cartas jogadas por ela (0.8 = 80%).
 @export var card_strength: float = 1.0
+## Cor que a mão inteira passa a ter, até onde o baralho deixar.
+@export var gathered_card: CardData
 ## Carta que passa a ser a próxima do baralho.
 @export var next_card: CardData
 
@@ -106,6 +112,8 @@ enum CardUse {
 @export var gauge_gain: int
 @export var empties_gauge: bool
 @export var magic_restored: int
+## Parte do dano que volta como vida (0.3 = 30%).
+@export var life_steal: float
 @export var summon: SummonData
 @export var barrier: BarrierData
 
