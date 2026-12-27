@@ -104,4 +104,5 @@ Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/b
 - **Listas:** toda tela de escolha usa `MenuSounds`.
 - **Quem toca:** `AudioBus.play(som, volume)`, no canal `Efeitos` de `default_bus_layout.tres`. Um limitador na saída impede que muitos sons juntos estourem.
 - **Música:** sai de `tools/musica.py` para `assets/musica/`, em OGG (precisa do pacote `soundfile`). Cada tema é uma lista de acordes e notas escrita no próprio arquivo, sem melodia de terceiros, e repete sem emenda: no import, `loop` fica ligado. `AudioBus.play_music` toca no canal `Musica`, mais baixo que os efeitos.
-- **Tema de batalha:** ré menor, 152 batidas por minuto, 50 segundos, em quatro partes de oito compassos.
+- **Temas:** batalha (ré menor, rápido), chefe (mi menor, mais rápido ainda), título (o motivo da batalha em tom maior), região 1 (flauta e harpa), região 2 (valsa de caixinha de música) e região 3 (palheta e tambor de mão). Os do mapa são mais baixos que os das lutas.
+- **Quando toca:** cada sala diz a sua em `Room.music`; ela segue de sala em sala e, depois da luta, volta de onde parou. A do chefe toca quando há um inimigo com `is_boss`. A abertura não tem música.
