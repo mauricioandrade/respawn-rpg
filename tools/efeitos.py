@@ -520,6 +520,61 @@ def grades(i):
     return o
 def desacato(i): return balao(i,'DESACATO!')
 
+# ---------- tintas (Anderson) ----------
+def frasco(i,r):
+    """frasco de formula girando no ar, com o liquido da cor"""
+    w=h=36; a=i*math.pi/3; c=S(w,h); u,v=(math.cos(a),math.sin(a)),(-math.sin(a),math.cos(a)); P=lambda p,q:(18+u[0]*p+v[0]*q,18+u[1]*p+v[1]*q)
+    c.f([P(-3,-12),P(3,-12),P(3,-4),P(10,8),P(8,12),P(-8,12),P(-10,8),P(-3,-4)],'vapor',.6,4,False); c.f([P(-5,2),P(5,2),P(8.5,8),P(7,10.5),P(-7,10.5),P(-8.5,8)],r,.5,4,False)
+    c.f([P(-3.6,-15),P(3.6,-15),P(3.6,-11),P(-3.6,-11)],'mad',.4,3,False); c.l([P(-5,5),P(-6,8)],1.4,r,4); return np.asarray(c.out()).copy()
+def jato_tinta(i):
+    """tres gotas de tinta, uma de cada cor, voando juntas"""
+    w,h=56,32; o=vazio(w,h); x,y=grade(w,h)
+    for k,r in enumerate(('ciano','magenta','amarelo')):
+        cx,cy=(12,0,-12)[k],math.sin((i/4+k/3)*2*math.pi)*6; X,Y=x-cx,y-cy; d=np.sqrt((np.where(X>0,X,X*.45)/6.4)**2+(Y/5.4)**2)
+        pinta(o,d<1.15,r,0); pinta(o,d<1,r,2); pinta(o,d<.62,r,3); pinta(o,disco(w,h,cx+1.6,cy-1.8,1.2),r,4)
+    return o
+def bolhas(i,r):
+    """bolhas da formula subindo em volta de quem bebeu"""
+    w,h=80,96; o=vazio(w,h); g=np.random.default_rng(600)
+    for k in range(13):
+        f=(i/10+g.uniform(0,1))%1; cx=g.uniform(-30,30)+math.sin(f*7+k)*3; cy=42-f*86; q=g.uniform(2.2,5.2)*math.sin(min(1,f*1.6+.15)*math.pi*.5)
+        if f>.93: continue
+        pinta(o,disco(w,h,cx,cy,q+.9),r,1); pinta(o,disco(w,h,cx,cy,q-.3),r,3); pinta(o,disco(w,h,cx-q*.35,cy-q*.35,q*.3),r,4)
+    return o
+def tontura(i):
+    """estrelinhas das tres tintas rodando sobre a cabeca de quem bebeu demais"""
+    w,h=88,36; o=vazio(w,h); x,y=grade(w,h)
+    for k in sorted(range(6),key=lambda k:math.sin((i/8+k/6)*2*math.pi)):
+        a=(i/8+k/6)*2*math.pi; cx,cy=math.cos(a)*34,math.sin(a)*10; s=np.abs(x-cx)**.7+np.abs(y-cy)**.7; r=('ciano','magenta','amarelo')[k%3]; pinta(o,s<4.4,r,1); pinta(o,s<3.4,r,3)
+    return o
+def gotas_veneno(i):
+    """o mesmo pingar do sangramento, em verde"""
+    o=gotas(i); m=o[...,3]>0; claro=(o[...,:3]==R['crm'][3]).all(-1); o[m]=(*R['lodo'][1],255); o[m&claro]=(*R['lodo'][4],255); return o
+
+# ---------- baralho (Pedro) ----------
+def carta(i,r,simbolo):
+    """carta voando deitada, girando no proprio eixo"""
+    w=h=44; a=i*math.pi/4; k=(1,.8,.45,.8)[i%4]; c=S(w,h); u,v=(math.cos(a),math.sin(a)),(-math.sin(a)*k,math.cos(a)*k); P=lambda p,q:(22+u[0]*p+v[0]*q,22+u[1]*p+v[1]*q)
+    ret=lambda b,l:[P(-b,-l),P(b,-l),P(b,l),P(-b,l)]
+    c.f(ret(11,15.5),'lin',.3,3,False); c.f(ret(9,13.5),r,.4,5,False)
+    if simbolo=='losango': c.f([P(0,-8),P(5.5,0),P(0,8),P(-5.5,0)],'lin',.8,3,False)
+    elif simbolo=='sol': c.f([P(math.cos(q*math.pi/6)*(7 if q%2 else 3.6),math.sin(q*math.pi/6)*(7 if q%2 else 3.6)) for q in range(12)],'lin',.8,3,False)
+    else: c.f([P(0,-8),P(5,2),P(3.4,6.4),P(0,7.8),P(-3.4,6.4),P(-5,2)],'lin',.8,3,False)
+    return np.asarray(c.out()).copy()
+def leque(i):
+    """as tres cartas se abrem em leque sobre a cabeca"""
+    w,h=112,72; t=(0,.35,.75,1,1,1)[i]; c=S(w,h)
+    for k,r in((-1,'crm'),(1,'agua'),(0,'ouro')):
+        a=k*.52*t; X,Y=56,66; u,v=(math.cos(a),math.sin(a)),(-math.sin(a),math.cos(a)); P=lambda p,q:(X+u[0]*p+v[0]*q,Y+u[1]*p+v[1]*q)
+        c.f([P(-12,-54),P(12,-54),P(12,-18),P(-12,-18)],'lin',.3,3,False); c.f([P(-9.6,-51.6),P(9.6,-51.6),P(9.6,-20.4),P(-9.6,-20.4)],r,.4,5,False); c.f([P(0,-44),P(5,-36),P(0,-28),P(-5,-36)],'lin',.8,3,False)
+    o=np.asarray(c.out()).copy()
+    if i==5: o[ruido(w,h,2.2,620)*.5+.5<.45]=0
+    return o
+
+R['ciano']=hexs('0a3a56 0f7fa8 22b8e0 7fe4f8 f0feff')
+R['magenta']=hexs('560a3a a8156e e0349c ff8acb fff0fa')
+R['amarelo']=hexs('5e4408 b88a10 f2c81e ffe97a fffde0')
+R['preta']=hexs('07070d 14141f 26263a 4a4a68 8a8ab0 e8e8ff ffffff')
 R['pena']=hexs('1c0f3a 3d2377 6a3fc0 a57af0 e2d0ff')
 R['noi']=hexs('07070f 0e0f1e 181a30 262a48 3a4068')
 R['verde']=hexs('17513f 2a8250 55b565 9be07f f0ffd8')
@@ -539,6 +594,10 @@ EFEITOS={
  'corte_curto':(lambda i:corte(i,'fogo',96,88,.7,7),6),'corte_volta':(lambda i:corte(i,'aco',96,88,-.7,8),6),
  'serra':(serra,4),'gotas':(gotas,8),'coracao':(coracao,4),'fora':(fora,6),'serragem':(serragem,11),'circulo_rael':(lambda i:circulo(i,'ouro',9,6),8),'corte_serra':(lambda i:corte(i,'corte_v',128,120,.25,9),6),'corte_serra_volta':(lambda i:corte(i,'ouro',128,120,-.45,10),6),
  'autos':(autos,6),'malhete':(malhete,8),'intimacao':(intimacao,8),'algema':(algema,8),'grades':(grades,8),'desacato':(desacato,6),'culpado':(lambda i:reprovado(i,'CULPADO'),7),'julgado':(lambda i:reprovado(i,'JULGADO'),7),'circulo_mauricio':(lambda i:circulo(i,'pena',5,8),8),
+ 'jato_tinta':(jato_tinta,4),'frasco_vermelho':(lambda i:frasco(i,'crm'),6),'frasco_azul':(lambda i:frasco(i,'agua'),6),'frasco_verde':(lambda i:frasco(i,'lodo'),6),'frasco_preto':(lambda i:frasco(i,'preta'),6),
+ 'bolhas_vermelhas':(lambda i:bolhas(i,'crm'),10),'bolhas_azuis':(lambda i:bolhas(i,'agua'),10),'bolhas_verdes':(lambda i:bolhas(i,'verde'),10),'tontura':(tontura,8),'gotas_veneno':(gotas_veneno,8),
+ 'explosao_preta':(lambda i:explosao(i,'preta',128,630),10),'explosao_azul':(lambda i:explosao(i,'agua',88,640),10),'nuvem_verde':(lambda i:nuvem(i,'lodo',112,10,650),10),'circulo_anderson':(lambda i:circulo(i,'ciano',6,11),8),
+ 'carta_vermelha':(lambda i:carta(i,'crm','losango'),8),'carta_amarela':(lambda i:carta(i,'ouro','sol'),8),'carta_azul':(lambda i:carta(i,'agua','gota'),8),'leque':(leque,6),'circulo_pedro':(lambda i:circulo(i,'agua',3,12),8),
  'lama':(lama,4),'espirro_lama':(lambda i:espirro(i,'lodo',96,56,6,.8),8),'mordida':(mordida,7),'garras':(garras,6),'poeira':(poeira,8),'vento':(vento,7),
  'presas':(lambda i:corte(i,'osso',120,112,-.9,3),6),'brilho':(lambda i:brilho(i,'verde'),10),'fumaca':(lambda i:nuvem(i,'vapor',80,8,85),8),
 }
