@@ -38,7 +38,10 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Parte 2:** três rotas compartilhadas (Casa das Válvulas, Poço em Chamas e Tempestade), uma habilidade nova por herói e o balanceamento final da região.
 - [ ] **8. Acabamento.** Em três partes.
   - [x] **8a. Exportação:** pacotes de Windows e Linux por `tools/exportar.sh`, com ícone, instruções e licenças.
-  - [ ] **8b. Som:** efeitos de batalha, passos, ambiente e música.
+  - [ ] **8b. Som.** Em três partes.
+    - [x] **Batalha:** um som em cada efeito, mais dano, cura, estados, fim de luta e menu de batalha.
+    - [ ] **Mundo e menus:** passos, portas, baús, fogueira e as outras listas.
+    - [ ] **Ambiente e música:** título, regiões, luta e chefe. Começa pelo tema de batalha.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code
