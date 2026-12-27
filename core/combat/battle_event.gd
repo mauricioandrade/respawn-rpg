@@ -28,6 +28,15 @@ enum Type {
 	HAND_CHANGED,
 	CARD_PLAYED, ## target: quem ela atinge; key: carta; amount: CardHand.Combo
 	INTENT_BLOCKED, ## key: golpe que não vai sair neste turno
+	CONCENTRATION_CHANGED, ## target: inimigo; amount: parte que ainda resta, de 0 a 1
+	SPELL_BROKEN, ## target: inimigo que levou dano demais; key: magia que falhou
+	ENEMY_HEALED, ## target: inimigo; amount: vida que voltou
+	RALLIED, ## target: inimigo que passou a bater mais forte
+	RALLY_ENDED, ## target: inimigo
+	AILMENT_ADDED, ## key: estado no herói
+	AILMENT_HURT, ## amount: dano no fim do turno; key: estado
+	AILMENT_ENDED, ## key: estado
+	PHASE_STARTED, ## source: chefe; amount: etapa, a partir de 0
 	TURN_SKIPPED, ## source: inimigo que perdeu a vez
 	SHELL_BROKEN, ## target: inimigo que perdeu a couraça
 	SHELL_RESTORED, ## target: inimigo que a recuperou

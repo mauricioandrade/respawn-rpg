@@ -27,6 +27,8 @@ var inks: Array[int] = []
 var drinks: Array[ActiveDrink] = []
 ## Vazio para quem não luta com cartas.
 var hand: CardHand
+## Males que os inimigos deixaram nele.
+var ailments: Array[ActiveAilment] = []
 ## Ações que ele deixa de ter no próximo turno.
 var actions_owed: int = 0
 
@@ -129,3 +131,22 @@ func spend_shot(rng: RandomNumberGenerator) -> void:
 func steady(skill: SkillData) -> void:
 	steady_shots = maxi(steady_shots, skill.steady_shots)
 	shot_multiplier = maxf(shot_multiplier, skill.next_shot_multiplier)
+
+
+## Devolve true se o mal é novo. O que ele já tem só recomeça a contar.
+func add_ailment(ailment: AilmentData) -> bool:
+	for active: ActiveAilment in ailments:
+		if active.data.status == ailment.status:
+			active.turns_left = ailment.turns
+			return false
+	ailments.append(ActiveAilment.new(ailment))
+	return true
+
+
+## Fim do turno: tira e devolve os que acabaram.
+func age_ailments() -> Array[ActiveAilment]:
+	for active: ActiveAilment in ailments:
+		active.turns_left -= 1
+	var ended: Array[ActiveAilment] = ailments.filter(func(active: ActiveAilment) -> bool: return active.turns_left <= 0)
+	ailments = ailments.filter(func(active: ActiveAilment) -> bool: return active.turns_left > 0)
+	return ended

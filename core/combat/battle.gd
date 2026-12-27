@@ -53,6 +53,9 @@ func start() -> Array[BattleEvent]:
 		_announce_aim()
 	if hero.hand != null:
 		_emit(BattleEvent.Type.HAND_CHANGED)
+	for i: int in enemies.size():
+		if not enemies[i].data.phases.is_empty():
+			_emit(BattleEvent.Type.PHASE_STARTED, i)
 	_announce_intents()
 	_begin_turn()
 	return _take_events()
@@ -86,6 +89,8 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 func is_valid(action: BattleAction) -> bool:
 	if outcome != Outcome.ONGOING or actions_left <= 0:
 		return false
+	if is_banned(action):
+		return false
 	match action.kind:
 		BattleAction.Kind.SKILL:
 			return (
@@ -98,6 +103,22 @@ func is_valid(action: BattleAction) -> bool:
 		BattleAction.Kind.FLEE:
 			return can_flee()
 	return true
+
+
+## Um chefe de pé pode proibir um tipo de ação. O ataque básico escapa sempre.
+func is_banned(action: BattleAction) -> bool:
+	match action.kind:
+		BattleAction.Kind.SKILL:
+			return action.skill != hero.data.basic_attack and has_ban(EnemyPhaseData.Ban.SKILLS)
+		BattleAction.Kind.ITEM:
+			return has_ban(EnemyPhaseData.Ban.ITEM)
+		BattleAction.Kind.DEFEND:
+			return has_ban(EnemyPhaseData.Ban.DEFEND)
+	return false
+
+
+func has_ban(ban: EnemyPhaseData.Ban) -> bool:
+	return enemies.any(func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.ban() == ban)
 
 
 ## Fugir gasta o turno todo, então só vale antes da primeira ação.
@@ -207,6 +228,12 @@ func _finish_turn() -> void:
 			_emit(BattleEvent.Type.SHELL_RESTORED, BattleEvent.HERO, i)
 		for curse: ActiveCurse in enemies[i].age_curses():
 			_emit(BattleEvent.Type.CURSE_ENDED, BattleEvent.HERO, i, 0.0, curse.data.status)
+		if enemies[i].age_rally():
+			_emit(BattleEvent.Type.RALLY_ENDED, i, i)
+		# Só entre um turno e outro: a proibição nunca muda no meio da vez do herói.
+		if enemies[i].advance_phase():
+			_emit(BattleEvent.Type.PHASE_STARTED, i, BattleEvent.HERO, enemies[i].phase)
+	_ailments_hurt()
 	_drinks_work()
 	_announce_intents()
 	_begin_turn()
@@ -294,6 +321,17 @@ func _drinks_work() -> void:
 			_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, healed)
 	for active: ActiveDrink in hero.age_drinks():
 		_emit(BattleEvent.Type.DRINK_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
+
+
+# O mal cobra, mas deixa o herói de pé.
+func _ailments_hurt() -> void:
+	for active: ActiveAilment in hero.ailments:
+		var damage: float = minf(hero.max_life * active.data.life_ratio_per_turn, maxf(0.0, hero.life - 1.0))
+		if damage > 0.0:
+			hero.take_damage(damage)
+			_emit(BattleEvent.Type.AILMENT_HURT, BattleEvent.HERO, BattleEvent.HERO, damage, active.data.status)
+	for active: ActiveAilment in hero.age_ailments():
+		_emit(BattleEvent.Type.AILMENT_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
 
 
 func _use_cards(skill: SkillData, target: int, index: int) -> void:
@@ -411,6 +449,21 @@ func _hurt_enemy(target: int, damage: float, type: BattleEvent.Type, key: String
 		_emit(BattleEvent.Type.DEATH, BattleEvent.HERO, target)
 		if _first_alive() < 0:
 			_finish(Outcome.VICTORY)
+	else:
+		_shake_concentration(target, damage)
+
+
+# Dano de qualquer origem conta. Quando a concentração acaba, a magia falha.
+func _shake_concentration(target: int, damage: float) -> void:
+	var enemy: BattleEnemy = enemies[target]
+	if enemy.concentration <= 0.0 or not enemy.can_be_blocked():
+		return
+	enemy.concentration = maxf(0.0, enemy.concentration - damage)
+	var full: float = enemy.max_life * enemy.intent().concentration
+	_emit(BattleEvent.Type.CONCENTRATION_CHANGED, BattleEvent.HERO, target, enemy.concentration / full)
+	if enemy.concentration == 0.0:
+		enemy.blocked = SkillData.IntentEffect.CANCEL
+		_emit(BattleEvent.Type.SPELL_BROKEN, BattleEvent.HERO, target, 0.0, enemy.intent().id)
 
 
 func _use_item(item: ItemData) -> void:
@@ -504,7 +557,7 @@ func _enemies_attack() -> void:
 			return
 
 
-# Devolve false se ele perdeu a vez.
+# Devolve false se ele não bateu: perdeu a vez ou só ajudou os outros.
 func _enemy_attacks(index: int) -> bool:
 	var enemy: BattleEnemy = enemies[index]
 	if enemy.blocked != SkillData.IntentEffect.NONE:
@@ -513,13 +566,35 @@ func _enemy_attacks(index: int) -> bool:
 		return false
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
-	_hit_hero(index, move)
-	if hero.is_alive():
+	var power: float = enemy.spend_power(move)
+	_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, move.id)
+	if power > 0.0:
+		_hit_hero(index, move, power)
+	_help_allies(index, move)
+	if hero.is_alive() and power > 0.0:
 		_charge_gauge_when_hit()
 	for i: int in extra_hits(enemy):
 		if hero.is_alive():
-			_hit_hero(index, enemy.data.extra_move)
-	return true
+			_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, enemy.data.extra_move.id)
+			_hit_hero(index, enemy.data.extra_move, enemy.data.extra_move.power)
+	return power > 0.0
+
+
+func _help_allies(index: int, move: EnemyMoveData) -> void:
+	for i: int in enemies.size():
+		if not enemies[i].is_alive():
+			continue
+		if move.heal_ratio > 0.0:
+			_heal_enemy(i, enemies[i].max_life * move.heal_ratio)
+		if move.rally_turns > 0:
+			enemies[i].rally(move.rally_multiplier, move.rally_turns)
+			_emit(BattleEvent.Type.RALLIED, index, i)
+
+
+func _heal_enemy(target: int, amount: float) -> void:
+	var healed: float = enemies[target].heal(amount)
+	if healed > 0.0:
+		_emit(BattleEvent.Type.ENEMY_HEALED, target, target, healed)
 
 
 # Quem bateu mesmo amaldiçoado paga por isso. Quem perdeu a vez continua amaldiçoado.
@@ -541,17 +616,21 @@ func extra_hits(enemy: BattleEnemy) -> int:
 	return _mode.extra_boss_hits if enemy.data.is_boss and enemy.data.extra_move != null else 0
 
 
-func _hit_hero(index: int, move: EnemyMoveData) -> void:
+func _hit_hero(index: int, move: EnemyMoveData, power: float) -> void:
 	var protection: float = hero.summon_protection()
 	# Defender e se esconder não somam: vale o que proteger mais.
 	var shelter: float = _config.defend_multiplier if hero.is_defending else 1.0
 	protection *= minf(shelter, 1.0 - hero.evasion) * (1.0 + hero.exposure) * enemies[index].hit_multiplier()
 	var damage: float = _calculator.calculate(
-		move.power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
+		power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
 	)
 	hero.take_damage(damage)
-	_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, move.id)
 	_emit(BattleEvent.Type.DAMAGE, index, BattleEvent.HERO, damage)
+	if move.drain > 0.0:
+		_heal_enemy(index, damage * move.drain)
+	if move.ailment != null and hero.is_alive() and not hero.is_defending:
+		if hero.add_ailment(move.ailment):
+			_emit(BattleEvent.Type.AILMENT_ADDED, index, BattleEvent.HERO, 0.0, move.ailment.status)
 
 
 func _charge_gauge_when_hit() -> void:
@@ -583,6 +662,7 @@ func _change_gauge(difference: int) -> void:
 func _announce_intents() -> void:
 	for i: int in enemies.size():
 		if enemies[i].is_alive():
+			enemies[i].focus()
 			_emit(BattleEvent.Type.INTENT, i, BattleEvent.HERO, 0.0, enemies[i].intent().id)
 
 

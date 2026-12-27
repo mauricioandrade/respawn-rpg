@@ -14,6 +14,8 @@ extends Resource
 @export var moves: Array[EnemyMoveData] = []
 ## Golpe a mais, usado só por chefe nos modos que têm extra_boss_hits.
 @export var extra_move: EnemyMoveData
+## Etapas em ordem, para chefe. Com elas, os golpes vêm da etapa, não de moves.
+@export var phases: Array[EnemyPhaseData] = []
 
 @export_group("Couraça")
 ## Quando um golpe consome este estado, a couraça quebra. Vazio: não tem couraça.

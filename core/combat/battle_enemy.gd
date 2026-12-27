@@ -14,7 +14,14 @@ var curses: Array[ActiveCurse] = []
 ## Turnos que faltam para a couraça voltar. 0: está inteira.
 var broken_turns_left: int = 0
 
+## Vida que falta ele perder para a magia anunciada falhar. 0: não está preparando nenhuma.
+var concentration: float = 0.0
+var phase: int = 0
+var rally_multiplier: float = 1.0
+var rally_turns_left: int = 0
+
 var _move_index: int = 0
+var _uses: Dictionary[StringName, int] = {}
 # Quem acabou de perder a vez não perde a seguinte, senão nunca mais agiria.
 var _just_skipped: bool = false
 
@@ -26,11 +33,14 @@ func _init(enemy_data: EnemyData, life_multiplier: float) -> void:
 
 ## O golpe que ele vai usar neste turno, já visível para o jogador.
 func intent() -> EnemyMoveData:
-	return data.moves[_move_index]
+	return _moves()[_move_index]
 
 
 func move_by_id(id: StringName) -> EnemyMoveData:
-	for move: EnemyMoveData in data.moves:
+	var known: Array[EnemyMoveData] = data.moves.duplicate()
+	for each: EnemyPhaseData in data.phases:
+		known.append_array(each.moves)
+	for move: EnemyMoveData in known:
 		if move.id == id:
 			return move
 	if data.extra_move != null and data.extra_move.id == id:
@@ -46,7 +56,7 @@ func defense() -> float:
 
 
 func hit_multiplier() -> float:
-	var value: float = 1.0
+	var value: float = rally_multiplier
 	for curse: ActiveCurse in curses:
 		value *= pow(curse.data.hit_multiplier, curse.strength)
 	return value
@@ -104,12 +114,55 @@ func regrow_shell() -> bool:
 
 
 func advance_intent() -> void:
-	_move_index = (_move_index + 1) % data.moves.size()
+	_move_index = (_move_index + 1) % _moves().size()
 	_just_skipped = false
 
 
 func can_be_blocked() -> bool:
 	return blocked == SkillData.IntentEffect.NONE and not _just_skipped
+
+
+func ban() -> EnemyPhaseData.Ban:
+	return data.phases[phase].ban if not data.phases.is_empty() else EnemyPhaseData.Ban.NONE
+
+
+## Vai para a etapa que a vida atual pede. Devolve true se mudou.
+func advance_phase() -> bool:
+	var wanted: int = phase
+	while wanted + 1 < data.phases.size() and life <= max_life * data.phases[wanted + 1].life_ratio:
+		wanted += 1
+	if wanted == phase:
+		return false
+	phase = wanted
+	_move_index = 0
+	return true
+
+
+## Começa a preparar a magia anunciada. Quem acabou de perder a vez não se deixa interromper.
+func focus() -> void:
+	concentration = max_life * intent().concentration if can_be_blocked() else 0.0
+
+
+## Poder do golpe agora, contando as repetições, e registra mais um uso.
+func spend_power(move: EnemyMoveData) -> float:
+	var used: int = _uses.get(move.id, 0)
+	_uses[move.id] = used + 1
+	return move.power + move.power_per_use * used
+
+
+func rally(multiplier: float, turns: int) -> void:
+	rally_multiplier = maxf(rally_multiplier, multiplier)
+	rally_turns_left = maxi(rally_turns_left, turns)
+
+
+## Fim do turno. Devolve true se o reforço acabou agora.
+func age_rally() -> bool:
+	if rally_turns_left == 0:
+		return false
+	rally_turns_left -= 1
+	if rally_turns_left == 0:
+		rally_multiplier = 1.0
+	return rally_turns_left == 0
 
 
 ## Passa a vez sem agir. O golpe adiado continua sendo o próximo.
@@ -118,3 +171,7 @@ func skip_turn() -> void:
 		advance_intent()
 	blocked = SkillData.IntentEffect.NONE
 	_just_skipped = true
+
+
+func _moves() -> Array[EnemyMoveData]:
+	return data.phases[phase].moves if not data.phases.is_empty() else data.moves
