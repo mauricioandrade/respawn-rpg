@@ -29,10 +29,10 @@ effect = ExtResource("fx_chamada")
 script = ExtResource("2")
 id = &"suspensao"
 display_name = "Suspensão"
-power = 58.0
+power = 56.0
 is_heavy = true
 effect = ExtResource("fx_suspensao")
-concentration = 0.055
+concentration = 0.034
 
 [sub_resource type="Resource" id="bilhete"]
 script = ExtResource("2")
@@ -41,23 +41,23 @@ display_name = "Bilhete aos Pais"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_bilhete")
-concentration = 0.035
+concentration = 0.023
 heal_ratio = 0.05
 
 [sub_resource type="Resource" id="expulsao"]
 script = ExtResource("2")
 id = &"expulsao"
 display_name = "Expulsão"
-power = 64.0
+power = 62.0
 is_heavy = true
 effect = ExtResource("fx_suspensao")
-concentration = 0.055
+concentration = 0.034
 
 [sub_resource type="Resource" id="advertencia"]
 script = ExtResource("2")
 id = &"advertencia"
 display_name = "Advertência"
-power = 4.0
+power = 1.0
 is_heavy = false
 effect = ExtResource("fx_chamada")
 
@@ -88,8 +88,8 @@ id = &"diretora_espectral"
 display_name = "Diretora Espectral"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 340.0
-attack = 37.0
+life = 460.0
+attack = 38.0
 defense = 17.0
 extra_move = SubResource("advertencia")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2"), SubResource("fase_3")])

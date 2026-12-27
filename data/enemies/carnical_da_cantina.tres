@@ -50,5 +50,5 @@ attack = 31.0
 defense = 15.0
 moves = Array[ExtResource("2")]([SubResource("conchada"), SubResource("marmita_vencida"), SubResource("bocada")])
 level = 8
-experience = 70
+experience = 130
 coins = 18

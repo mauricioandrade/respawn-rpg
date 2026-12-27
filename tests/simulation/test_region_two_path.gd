@@ -13,33 +13,63 @@ const PATH: Array[Array] = [
 	["inspetor_de_osso"],
 	["repetente", "repetente"],
 	["inspetor_de_osso", "repetente"],
+	[],
 	["mumia_da_enfermaria", "repetente"],
 	["carnical_da_cantina"],
 	["diretora_espectral"],
 ]
+## A luta vazia do caminho é a da rota de cada um, e nela ele aprende a segunda lição.
+const ROUTE_STEP: int = 3
+const LIBRARY: Array = ["mumia_da_enfermaria", "inspetor_de_osso"]
+const LABORATORY: Array = ["inspetor_de_osso", "inspetor_de_osso"]
+const COURT: Array = ["repetente", "repetente", "repetente"]
+const ROUTES: Dictionary[StringName, Array] = {
+	&"dodo": LIBRARY, &"mauricio": LIBRARY, &"daniel": LIBRARY,
+	&"binga": LABORATORY, &"anderson": LABORATORY, &"rael": LABORATORY,
+	&"pedro": COURT, &"serginho": COURT, &"gustavo": COURT,
+}
+## O que ele leva depois da rota, sempre com a habilidade nova.
+const BUILDS: Dictionary[StringName, Array] = {
+	&"dodo": [&"reprovado", &"silencio_na_sala", &"prova_surpresa", &"expulso_de_sala"],
+	&"binga": [&"jato", &"faisca", &"reabastecer", &"barreira_de_calor"],
+	&"daniel": [&"invocar", &"respira_fundo", &"lag", &"suporte"],
+	&"gustavo": [&"pega_emprestado", &"agora_vai", &"passa_o_pix", &"calote_geral"],
+	&"serginho": [&"etiqueta", &"pega_no_fundo", &"vencido", &"queima_de_estoque"],
+	&"rael": [&"corte_serrado", &"puxar_a_corda", &"corte_final", &"coracao_partido"],
+	&"mauricio": [&"arremesso_de_processo", &"agravante", &"sentenca", &"recurso_negado"],
+	&"anderson": [&"formula_vermelha", &"formula_azul", &"trocar_cartucho", &"atolamento"],
+	&"pedro": [&"embaralhar", &"carta_na_manga", &"carta_marcada", &"chuva_de_cartas"],
+}
 ## Vitória contra a Diretora. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	100.0, 95.0, 76.0,
-	99.0, 86.0, 61.0,
-	100.0, 77.0, 24.0,
-	98.0, 80.0, 65.0,
-	100.0, 85.0, 35.0,
-	100.0, 56.0, 22.0,
-	100.0, 97.0, 52.0,
-	99.0, 94.0, 67.0,
-	100.0, 97.0, 91.0,
+	100.0, 77.0, 28.0,
+	100.0, 73.0, 43.0,
+	100.0, 68.0, 31.0,
+	97.0, 69.0, 62.0,
+	100.0, 71.0, 31.0,
+	100.0, 71.0, 41.0,
+	100.0, 65.0, 26.0,
+	100.0, 78.0, 46.0,
+	100.0, 84.0, 58.0,
 ]
 
 
 func test_path_and_boss_match_the_document() -> void:
 	var simulator := BattleSimulator.new()
-	var path: Array[Array] = []
-	for ids: Array in PATH:
-		path.append(ids.map(func(id: String) -> EnemyData: return load("res://data/enemies/%s.tres" % id)))
 	var heroes: Array[HeroData] = []
 	var modes: Array[ModeData] = []
 	var starts: Array[ProgressSnapshot] = []
+	var paths: Array[Array] = []
+	var builds: Array[Array] = []
 	for id: StringName in HEROES:
+		var path: Array[Array] = []
+		for ids: Array in PATH:
+			var foes: Array = ids if not ids.is_empty() else ROUTES[id]
+			path.append(foes.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe)))
+		paths.append(path)
+		var build: Array[StringName] = []
+		build.assign(BUILDS[id])
+		builds.append(build)
 		heroes.append(load("res://data/heroes/%s.tres" % id) as HeroData)
 		starts.append(_arrival(heroes[-1]))
 	for id: StringName in MODES:
@@ -47,7 +77,11 @@ func test_path_and_boss_match_the_document() -> void:
 	var results: Array[Array] = []
 	results.resize(EXPECTED.size())
 	var simulate: Callable = func(i: int) -> void:
-		results[i] = simulator.run_path(heroes[i / 3], modes[i % 3], path, FIGHTS, 40 + i, starts[i / 3])
+		var hero: HeroData = heroes[i / 3]
+		results[i] = simulator.run_path(
+			hero, modes[i % 3], paths[i / 3], FIGHTS, 40 + i, starts[i / 3],
+			hero.battle.later_skills[1], ROUTE_STEP, builds[i / 3]
+		)
 	var group: int = WorkerThreadPool.add_group_task(simulate, EXPECTED.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
 	for i: int in EXPECTED.size():
@@ -55,14 +89,32 @@ func test_path_and_boss_match_the_document() -> void:
 		var name_in_log: String = "%s / %s" % [HEROES[i / 3], MODES[i % 3]]
 		for step: int in steps.size():
 			var at: Vector4 = steps[step]
-			var label: String = "%s / %s" % [name_in_log, " + ".join(PATH[step])]
+			var label: String = "%s / %s" % [name_in_log, " + ".join(PATH[step]) if step != ROUTE_STEP else "rota"]
 			gut.p("%s: chegou e venceu %.0f%%, %.1f turnos, -%.0f%%, nível %.1f" % [label, at.x, at.y, at.z, at.w])
 			if step < steps.size() - 1:
 				assert_gt(at.x, 95.0, label)
 				if MODES[i % 3] == &"aventura":
-					assert_lte(at.z, ELITE_LOSS if step == steps.size() - 2 else COMMON_LOSS, label)
+					assert_lte(at.z, ELITE_LOSS if step in [ROUTE_STEP, steps.size() - 2] else COMMON_LOSS, label)
 		assert_almost_eq((steps[-1] as Vector4).x, EXPECTED[i], TOLERANCE, name_in_log)
 		assert_between((steps[-1] as Vector4).w, 8.5, 9.0, "nível no chefe: " + name_in_log)
+
+
+func test_skipping_the_route_still_reaches_the_boss_at_level_nine() -> void:
+	var config: CampaignConfig = load("res://data/campaign_config.tres")
+	var hero: HeroData = load("res://data/heroes/dodo.tres")
+	var progress := HeroProgress.new(hero.battle, config)
+	progress.restore(_arrival(hero))
+	for ids: Array in PATH.slice(0, -1):
+		if ids.is_empty():
+			continue
+		var enemies: Array[EnemyData] = []
+		for id: String in ids:
+			enemies.append(load("res://data/enemies/%s.tres" % id))
+		progress.win(Battle.new(
+			progress.stats, progress.items, enemies, load("res://data/modes/aventura.tres"),
+			load("res://data/combat_config.tres"), RandomNumberGenerator.new()
+		))
+	assert_eq(progress.level, 9)
 
 
 # Fim da região 1: nível 6, descansado, com a habilidade da rota, a fusão e três poções.

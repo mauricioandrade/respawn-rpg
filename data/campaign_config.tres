@@ -12,7 +12,7 @@ ExtResource("pocao"): 3
 })
 items = Array[ExtResource("2")]([ExtResource("pocao")])
 equipped_limit = 4
-experience_needed = Array[int]([20, 30, 40, 50, 60, 90, 110, 120, 180])
+experience_needed = Array[int]([20, 30, 40, 50, 60, 100, 120, 155, 180])
 reference_level = 5
 first_level_ratio = 0.8
 level_gap = 2
