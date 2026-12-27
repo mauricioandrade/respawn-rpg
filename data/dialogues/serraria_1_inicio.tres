@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Sol na janela, serra afiada e coração vazio. Hoje eu me apaixono, estou sentindo."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Mas primeiro o serviço. Três toras, no ritmo da música."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ande com WASD ou com as setas. [E] fala, examina e confirma."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Na bancada, aperte [E] quando o traço passar pelo verde. Assim a serra corta mais fundo."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

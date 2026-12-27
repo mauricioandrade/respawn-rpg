@@ -1,0 +1,1079 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/study_desk.gd" id="study_desk_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/concurso_1_inicio.tres" id="concurso_1_inicio_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/concurso_2_sono.tres" id="concurso_2_sono_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/concurso_3_cafe.tres" id="concurso_3_cafe_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/taco.png" id="taco_png"]
+[ext_resource type="Script" path="res://core/dialogue/choice_data.gd" id="choice_data_gd"]
+[ext_resource type="Resource" path="res://data/choices/questao_1.tres" id="questao_1_tres"]
+[ext_resource type="Resource" path="res://data/choices/questao_2.tres" id="questao_2_tres"]
+[ext_resource type="Resource" path="res://data/choices/questao_3.tres" id="questao_3_tres"]
+[ext_resource type="Resource" path="res://data/choices/questao_final.tres" id="questao_final_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/reboco.png" id="reboco_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/janela_quarto.png" id="janela_quarto_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/edital.png" id="edital_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/calendario.png" id="calendario_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/relogio.png" id="relogio_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/apostila.png" id="apostila_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/caneca.png" id="caneca_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/concurso_edital.tres" id="concurso_edital_tres"]
+[ext_resource type="Resource" path="res://data/examine/concurso_calendario.tres" id="concurso_calendario_tres"]
+[ext_resource type="AudioStream" path="res://assets/sons/apostila.wav" id="apostila_wav"]
+[ext_resource type="AudioStream" path="res://assets/sons/despertador.wav" id="despertador_wav"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.03, 0.03, 0.07, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6, 0.62, 0.92, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("taco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(40, 24)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(30, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.62, 0.66, 0.8, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="wall_low"]
+albedo_color = Color(0.32, 0.36, 0.52, 1)
+albedo_texture = ExtResource("reboco_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="deskbody_shape"]
+size = Vector3(5, 2, 1.7)
+
+[sub_resource type="StandardMaterial3D" id="paper"]
+albedo_color = Color(0.95, 0.93, 0.86, 1)
+
+[sub_resource type="StandardMaterial3D" id="lamp"]
+albedo_color = Color(1, 0.86, 0.5, 1)
+emission_enabled = true
+emission = Color(1, 0.75, 0.36, 1)
+emission_energy_multiplier = 1.3
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="StandardMaterial3D" id="book1"]
+albedo_color = Color(0.62, 0.12, 0.16, 1)
+
+[sub_resource type="StandardMaterial3D" id="book2"]
+albedo_color = Color(0.14, 0.42, 0.3, 1)
+
+[sub_resource type="StandardMaterial3D" id="book3"]
+albedo_color = Color(0.7, 0.5, 0.18, 1)
+
+[sub_resource type="StandardMaterial3D" id="book0"]
+albedo_color = Color(0.12, 0.3, 0.62, 1)
+
+[sub_resource type="BoxShape3D" id="pilesleft_shape"]
+size = Vector3(3.8, 2, 1.4)
+
+[sub_resource type="BoxShape3D" id="pilesright_shape"]
+size = Vector3(3.8, 2, 1.6)
+
+[sub_resource type="BoxShape3D" id="standbody_shape"]
+size = Vector3(1.2, 2, 1)
+
+[node name="StudyDesk" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("study_desk_gd")
+intro = ExtResource("concurso_1_inicio_tres")
+sleepy = ExtResource("concurso_2_sono_tres")
+coffee = ExtResource("concurso_3_cafe_tres")
+questions = Array[ExtResource("choice_data_gd")]([ExtResource("questao_1_tres"), ExtResource("questao_2_tres"), ExtResource("questao_3_tres")])
+last_question = ExtResource("questao_final_tres")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+mesh = SubResource("ground_mesh")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.4)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 0.6
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(0.6, 0.68, 1, 1)
+light_energy = 0.35
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.5, -5.25)
+size = Vector3(18, 9, 0.5)
+material = SubResource("wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.25, 4.5, 1)
+size = Vector3(0.5, 9, 16)
+material = SubResource("wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.25, 4.5, 1)
+size = Vector3(0.5, 9, 16)
+material = SubResource("wall")
+
+[node name="BackLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, -4.97)
+size = Vector3(16, 1.5, 0.08)
+material = SubResource("wall_low")
+
+[node name="BackRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.55, -4.94)
+size = Vector3(16, 0.14, 0.14)
+material = ExtResource("wood_tres")
+
+[node name="LeftLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="RightLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="Window" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 4.8, -4.92)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("janela_quarto_png")
+hframes = 2
+
+[node name="Edital" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 4.4, -4.92)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("edital_png")
+
+[node name="Calendar" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.4, 4.8, -4.92)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("calendario_png")
+
+[node name="DeskTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.7, -3.4)
+size = Vector3(5, 0.18, 1.7)
+material = ExtResource("wood_tres")
+
+[node name="DeskLeg1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.3, 0.85, -3.4)
+size = Vector3(0.2, 1.7, 1.5)
+material = ExtResource("wood_tres")
+
+[node name="DeskLeg2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.3, 0.85, -3.4)
+size = Vector3(0.2, 1.7, 1.5)
+material = ExtResource("wood_tres")
+
+[node name="DeskBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, -3.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/DeskBody"]
+shape = SubResource("deskbody_shape")
+
+[node name="Notebook" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.83, -3.1)
+size = Vector3(1.5, 0.08, 1)
+material = SubResource("paper")
+
+[node name="NotebookFold" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.84, -3.1)
+size = Vector3(0.04, 0.1, 1)
+material = ExtResource("iron_tres")
+
+[node name="LampBase" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.7, 1.84, -3.7)
+size = Vector3(0.5, 0.1, 0.5)
+material = ExtResource("iron_tres")
+
+[node name="LampPole" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.7, 2.4, -3.8)
+size = Vector3(0.1, 1.2, 0.1)
+material = ExtResource("iron_tres")
+
+[node name="LampHead" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 3.05, -3.6)
+size = Vector3(0.8, 0.24, 0.5)
+material = SubResource("lamp")
+
+[node name="LampLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 2.9, -2.6)
+light_color = Color(1, 0.78, 0.46, 1)
+light_energy = 3.4
+omni_range = 8
+shadow_enabled = true
+
+[node name="Clock" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 2.25, -3.5)
+pixel_size = 0.04
+texture_filter = 0
+texture = ExtResource("relogio_png")
+hframes = 4
+
+[node name="ClockLight" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.5, 2.4, -2.8)
+light_color = Color(1, 0.25, 0.2, 1)
+light_energy = 0.7
+omni_range = 2.5
+shadow_enabled = false
+
+[node name="Fill" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 5, 2)
+light_color = Color(0.55, 0.62, 1, 1)
+light_energy = 1.4
+omni_range = 12
+shadow_enabled = false
+
+[node name="Piles" type="Node3D" parent="."]
+
+[node name="Night1" type="Node3D" parent="Piles"]
+visible = false
+
+[node name="Pile1" type="Node3D" parent="Piles/Night1"]
+
+[node name="Book1" type="CSGBox3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.67, 0.16, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine1" type="Sprite3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.67, 0.16, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book2" type="CSGBox3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0.47, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine2" type="Sprite3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 0.47, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book3" type="CSGBox3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.53, 0.78, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine3" type="Sprite3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.53, 0.78, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book4" type="CSGBox3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.67, 1.09, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine4" type="Sprite3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.67, 1.09, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book5" type="CSGBox3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 1.4, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine5" type="Sprite3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.6, 1.4, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book6" type="CSGBox3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.53, 1.71, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine6" type="Sprite3D" parent="Piles/Night1/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.53, 1.71, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Night2" type="Node3D" parent="Piles"]
+visible = false
+
+[node name="Pile1" type="Node3D" parent="Piles/Night2"]
+
+[node name="Book1" type="CSGBox3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.57, 2.02, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine1" type="Sprite3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.57, 2.02, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book2" type="CSGBox3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.43, 2.33, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine2" type="Sprite3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.43, 2.33, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book3" type="CSGBox3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.5, 2.64, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine3" type="Sprite3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.5, 2.64, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book4" type="CSGBox3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.57, 2.95, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine4" type="Sprite3D" parent="Piles/Night2/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.57, 2.95, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Pile2" type="Node3D" parent="Piles/Night2"]
+
+[node name="Book1" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 0.16, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine1" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 0.16, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book2" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 0.47, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine2" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 0.47, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book3" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 0.78, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine3" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 0.78, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book4" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 1.09, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine4" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 1.09, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book5" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 1.4, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine5" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 1.4, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book6" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 1.71, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine6" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 1.71, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book7" type="CSGBox3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 2.02, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine7" type="Sprite3D" parent="Piles/Night2/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 2.02, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Night3" type="Node3D" parent="Piles"]
+visible = false
+
+[node name="Pile1" type="Node3D" parent="Piles/Night3"]
+
+[node name="Book1" type="CSGBox3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 2.33, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine1" type="Sprite3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 2.33, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book2" type="CSGBox3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 2.64, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine2" type="Sprite3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 2.64, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book3" type="CSGBox3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.97, 2.95, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine3" type="Sprite3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.97, 2.95, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book4" type="CSGBox3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 3.26, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine4" type="Sprite3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.83, 3.26, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book5" type="CSGBox3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 3.57, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine5" type="Sprite3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.9, 3.57, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book6" type="CSGBox3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.97, 3.88, -4)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine6" type="Sprite3D" parent="Piles/Night3/Pile1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.97, 3.88, -3.44)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Pile2" type="Node3D" parent="Piles/Night3"]
+
+[node name="Book1" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.83, 0.16, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine1" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.83, 0.16, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book2" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.97, 0.47, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine2" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.97, 0.47, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book3" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.9, 0.78, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine3" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.9, 0.78, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book4" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.83, 1.09, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine4" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.83, 1.09, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book5" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.97, 1.4, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine5" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.97, 1.4, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book6" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.9, 1.71, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine6" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.9, 1.71, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book7" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.83, 2.02, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine7" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.83, 2.02, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book8" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.97, 2.33, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine8" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.97, 2.33, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book9" type="CSGBox3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.9, 2.64, -3.6)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine9" type="Sprite3D" parent="Piles/Night3/Pile2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.9, 2.64, -3.04)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Pile3" type="Node3D" parent="Piles/Night3"]
+
+[node name="Book1" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 0.16, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine1" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 0.16, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book2" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 0.47, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine2" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 0.47, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book3" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 0.78, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine3" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 0.78, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book4" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 1.09, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine4" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 1.09, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book5" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 1.4, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine5" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 1.4, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book6" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 1.71, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine6" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 1.71, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="Book7" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.02, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book1")
+
+[node name="Spine7" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.02, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 1
+
+[node name="Book8" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.33, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book2")
+
+[node name="Spine8" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.33, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 2
+
+[node name="Book9" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.64, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book3")
+
+[node name="Spine9" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.64, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 3
+
+[node name="Book10" type="CSGBox3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.95, -3.8)
+size = Vector3(1.6, 0.3, 1.1)
+material = SubResource("book0")
+
+[node name="Spine10" type="Sprite3D" parent="Piles/Night3/Pile3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.47, 2.95, -3.24)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+texture = ExtResource("apostila_png")
+vframes = 4
+frame = 0
+
+[node name="PilesLeft" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.5, 1, -3.7)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/PilesLeft"]
+shape = SubResource("pilesleft_shape")
+
+[node name="PilesRight" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.9, 1, -3.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/PilesRight"]
+shape = SubResource("pilesright_shape")
+
+[node name="Stand" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.9, 0.7, -1.2)
+size = Vector3(1.2, 1.4, 1)
+material = ExtResource("wood_tres")
+
+[node name="StandBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.9, 1, -1.2)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/StandBody"]
+shape = SubResource("standbody_shape")
+
+[node name="Mug" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.9, 1.8, -1)
+pixel_size = 0.0416667
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("caneca_png")
+
+[node name="Pot" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.25, 1.8, -1.4)
+size = Vector3(0.5, 0.8, 0.4)
+material = ExtResource("iron_tres")
+
+[node name="Desk" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -2)
+script = ExtResource("examine_point_gd")
+action = "Estudar"
+radius = 2.2
+
+[node name="Coffee" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.2, 0, -0.2)
+script = ExtResource("examine_point_gd")
+action = "Tomar café"
+radius = 1.9
+
+[node name="Edital" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 0, -2.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("concurso_edital_tres")
+radius = 1.7
+
+[node name="Calendar" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.7, 0, -2.2)
+script = ExtResource("examine_point_gd")
+data = ExtResource("concurso_calendario_tres")
+radius = 1.2
+
+[node name="Book" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("apostila_wav")
+
+[node name="Alarm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("despertador_wav")
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, 0.8)

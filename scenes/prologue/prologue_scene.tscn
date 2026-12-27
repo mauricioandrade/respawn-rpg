@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scenes/world/room_camera.gd" id="room_camera_gd"]
 [ext_resource type="PackedScene" path="res://scenes/ui/examine_ui.tscn" id="examine_ui_tscn"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_ui.tscn" id="dialogue_ui_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/ui/choice_ui.tscn" id="choice_ui_tscn"]
 
 [sub_resource type="CameraAttributesPractical" id="lens"]
 resource_local_to_scene = true
@@ -42,6 +43,8 @@ target = NodePath("../Hero")
 [node name="ExamineUI" parent="." instance=ExtResource("examine_ui_tscn")]
 
 [node name="DialogueUI" parent="." instance=ExtResource("dialogue_ui_tscn")]
+
+[node name="ChoiceUI" parent="." instance=ExtResource("choice_ui_tscn")]
 
 [node name="Flash" type="CanvasLayer" parent="."]
 layer = 50

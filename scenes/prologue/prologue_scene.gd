@@ -23,6 +23,13 @@ func talk(dialogue: DialogueData) -> void:
 	hero.resume()
 
 
+## Pergunta ao jogador e toca a conversa da resposta.
+func ask(choice: ChoiceData) -> void:
+	hero.stop()
+	var option: ChoiceOption = await ($ChoiceUI as ChoiceUI).ask(choice)
+	await talk(option.reply)
+
+
 func flash_to(alpha: float, seconds: float) -> void:
 	var tween: Tween = create_tween()
 	tween.tween_property(_flash, "color:a", alpha, seconds)

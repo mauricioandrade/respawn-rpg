@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Gabarito: o sítio era alugado."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Era alugado. Estava na nota de rodapé. Só mais uma."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

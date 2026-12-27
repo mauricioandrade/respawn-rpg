@@ -1,0 +1,387 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/prologue/prologue_scene.tscn" id="prologue_scene_tscn"]
+[ext_resource type="Script" path="res://scenes/prologue/sawmill.gd" id="sawmill_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/serraria_1_inicio.tres" id="serraria_1_inicio_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/serraria_2_cliente.tres" id="serraria_2_cliente_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/serraria_3_marido.tres" id="serraria_3_marido_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/taco.png" id="taco_png"]
+[ext_resource type="Script" path="res://core/dialogue/choice_data.gd" id="choice_data_gd"]
+[ext_resource type="Resource" path="res://data/choices/cantada_1.tres" id="cantada_1_tres"]
+[ext_resource type="Resource" path="res://data/choices/cantada_2.tres" id="cantada_2_tres"]
+[ext_resource type="Resource" path="res://data/choices/cantada_3.tres" id="cantada_3_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/tabua.png" id="tabua_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/janela_dia.png" id="janela_dia_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/placa_serraria.png" id="placa_serraria_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/quadro_pedidos.png" id="quadro_pedidos_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/casca.png" id="casca_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/log_pile.tscn" id="log_pile_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/serra_circular.png" id="serra_circular_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
+[ext_resource type="Texture2D" path="res://assets/npcs/cliente_serraria.png" id="cliente_serraria_png"]
+[ext_resource type="Texture2D" path="res://assets/npcs/marido.png" id="marido_png"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/serraria_pedidos.tres" id="serraria_pedidos_tres"]
+[ext_resource type="Resource" path="res://data/examine/serraria_tabuas.tres" id="serraria_tabuas_tres"]
+[ext_resource type="PackedScene" path="res://scenes/prologue/saw_meter.tscn" id="saw_meter_tscn"]
+[ext_resource type="AudioStream" path="res://assets/sons/serrada.wav" id="serrada_wav"]
+[ext_resource type="AudioStream" path="res://assets/sons/tiro_e_silencio.wav" id="tiro_e_silencio_wav"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.5, 0.72, 0.86, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.84, 0.8, 1)
+ambient_light_energy = 0.5
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.04
+glow_hdr_threshold = 1.05
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(1, 1, 1, 1)
+albedo_texture = ExtResource("tabua_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("floor")
+size = Vector2(40, 24)
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 24)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(30, 4, 2)
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(1, 0.95, 0.88, 1)
+albedo_texture = ExtResource("tabua_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="wall_low"]
+albedo_color = Color(0.72, 0.6, 0.5, 1)
+albedo_texture = ExtResource("tabua_png")
+roughness = 0.85
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="bark"]
+albedo_texture = ExtResource("casca_png")
+roughness = 0.95
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="log_4_0_45"]
+material = SubResource("bark")
+top_radius = 0.45
+bottom_radius = 0.45
+height = 4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="log_1_4_0_45"]
+material = SubResource("bark")
+top_radius = 0.45
+bottom_radius = 0.45
+height = 1.4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="boardbody_shape"]
+size = Vector3(3.2, 2, 1.1)
+
+[node name="Sawmill" instance=ExtResource("prologue_scene_tscn")]
+script = ExtResource("sawmill_gd")
+intro = ExtResource("serraria_1_inicio_tres")
+client_arrives = ExtResource("serraria_2_cliente_tres")
+husband_arrives = ExtResource("serraria_3_marido_tres")
+pick_up_lines = Array[ExtResource("choice_data_gd")]([ExtResource("cantada_1_tres"), ExtResource("cantada_2_tres"), ExtResource("cantada_3_tres")])
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+mesh = SubResource("ground_mesh")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -6)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 5.4)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 2.0
+
+[node name="Flash" parent="."]
+layer = 60
+
+[node name="FrontLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.9578, -0.1129, 0.2643, 0, 0.9196, 0.3929, -0.2874, -0.3763, 0.8808, 6, 9, 20)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.1
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 60.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.5, -5.25)
+size = Vector3(24, 9, 0.5)
+material = SubResource("wall")
+
+[node name="LeftWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.25, 4.5, 1)
+size = Vector3(0.5, 9, 16)
+material = SubResource("wall")
+
+[node name="RightWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11.25, 4.5, 1)
+size = Vector3(0.5, 9, 16)
+material = SubResource("wall")
+
+[node name="BackLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.75, -4.97)
+size = Vector3(22, 1.5, 0.08)
+material = SubResource("wall_low")
+
+[node name="BackRail" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.55, -4.94)
+size = Vector3(22, 0.14, 0.14)
+material = ExtResource("wood_tres")
+
+[node name="LeftLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="RightLow" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.98, 0.75, 1)
+size = Vector3(0.08, 1.5, 16)
+material = SubResource("wall_low")
+
+[node name="Window1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8, 4.6, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("janela_dia_png")
+
+[node name="Window2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 4.6, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("janela_dia_png")
+
+[node name="Sign" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 6.6, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("placa_serraria_png")
+
+[node name="Orders" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.8, 3.6, -4.9)
+pixel_size = 0.0625
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("quadro_pedidos_png")
+
+[node name="Bench" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0.5, -1.6)
+use_collision = true
+size = Vector3(4.8, 1, 1.4)
+material = ExtResource("wood_tres")
+
+[node name="Rest1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.9, 1.15, -1.6)
+size = Vector3(0.3, 0.35, 1.5)
+material = ExtResource("wood_tres")
+
+[node name="Rest2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.1, 1.15, -1.6)
+size = Vector3(0.3, 0.35, 1.5)
+material = ExtResource("wood_tres")
+
+[node name="Logs" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 1.62, -1.6)
+
+[node name="Log1" type="Node3D" parent="Logs"]
+
+[node name="Trunk" type="MeshInstance3D" parent="Logs/Log1"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.7, 0.1, 0)
+mesh = SubResource("log_4_0_45")
+
+[node name="Piece" type="Node3D" parent="Logs/Log1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.05, 0.1, 0)
+
+[node name="Wood" type="MeshInstance3D" parent="Logs/Log1/Piece"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("log_1_4_0_45")
+
+[node name="Log2" type="Node3D" parent="Logs"]
+visible = false
+
+[node name="Trunk" type="MeshInstance3D" parent="Logs/Log2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.7, 0.1, 0)
+mesh = SubResource("log_4_0_45")
+
+[node name="Piece" type="Node3D" parent="Logs/Log2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.05, 0.1, 0)
+
+[node name="Wood" type="MeshInstance3D" parent="Logs/Log2/Piece"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("log_1_4_0_45")
+
+[node name="Log3" type="Node3D" parent="Logs"]
+visible = false
+
+[node name="Trunk" type="MeshInstance3D" parent="Logs/Log3"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.7, 0.1, 0)
+mesh = SubResource("log_4_0_45")
+
+[node name="Piece" type="Node3D" parent="Logs/Log3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.05, 0.1, 0)
+
+[node name="Wood" type="MeshInstance3D" parent="Logs/Log3/Piece"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("log_1_4_0_45")
+
+[node name="PieceFloor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -1.2, 0)
+
+[node name="Pile1" parent="Props" instance=ExtResource("log_pile_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.4, 0, -3)
+
+[node name="Pile2" parent="Props" instance=ExtResource("log_pile_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 8.6, 0, -3.2)
+
+[node name="Board1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0.1, -3.6)
+size = Vector3(3.2, 0.14, 1)
+material = ExtResource("wood_tres")
+
+[node name="Board2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.99955, 0, 0.03, 0, 1, 0, -0.03, 0, 0.99955, 4.48, 0.26, -3.6)
+size = Vector3(3.2, 0.14, 1)
+material = ExtResource("wood_tres")
+
+[node name="Board3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.9982, 0, 0.05996, 0, 1, 0, -0.05996, 0, 0.9982, 4.4, 0.42, -3.6)
+size = Vector3(3.2, 0.14, 1)
+material = ExtResource("wood_tres")
+
+[node name="Board4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.48, 0.58, -3.6)
+size = Vector3(3.2, 0.14, 1)
+material = ExtResource("wood_tres")
+
+[node name="Board5" type="CSGBox3D" parent="Props"]
+transform = Transform3D(0.99955, 0, 0.03, 0, 1, 0, -0.03, 0, 0.99955, 4.4, 0.74, -3.6)
+size = Vector3(3.2, 0.14, 1)
+material = ExtResource("wood_tres")
+
+[node name="BoardBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 1, -3.6)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/BoardBody"]
+shape = SubResource("boardbody_shape")
+
+[node name="Blade" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.2, 5.4, -4.9)
+pixel_size = 0.04
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("serra_circular_png")
+
+[node name="Lamp1" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 6.6, -0.5)
+light_color = Color(1, 0.86, 0.6, 1)
+light_energy = 1.6
+omni_range = 11
+shadow_enabled = false
+
+[node name="Lamp2" type="OmniLight3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 6.6, -0.5)
+light_color = Color(1, 0.86, 0.6, 1)
+light_energy = 1.6
+omni_range = 11
+shadow_enabled = false
+
+[node name="Client" parent="." instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14, 0, 0.2)
+visible = false
+sheet = ExtResource("cliente_serraria_png")
+seconds_per_frame = 0.6
+
+[node name="Husband" parent="." instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 0, -0.4)
+visible = false
+sheet = ExtResource("marido_png")
+seconds_per_frame = 0.7
+
+[node name="ClientStop" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, 0.2)
+
+[node name="HusbandStop" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.6, 0, -0.4)
+
+[node name="Bench" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2, 0, -0.2)
+script = ExtResource("examine_point_gd")
+action = "Serrar"
+radius = 2.4
+
+[node name="Orders" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 0, -3.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("serraria_pedidos_tres")
+radius = 1.9
+
+[node name="Boards" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0, -2.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("serraria_tabuas_tres")
+radius = 1.7
+
+[node name="SawMeter" parent="." instance=ExtResource("saw_meter_tscn")]
+
+[node name="Saw" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("serrada_wav")
+volume_db = -6.0
+
+[node name="Ending" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("tiro_e_silencio_wav")
+volume_db = -3.0
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.4, 0, 0.8)

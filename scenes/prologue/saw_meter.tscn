@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="pixel_panel_gd"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="pixel_theme_tres"]
+[ext_resource type="Script" path="res://scenes/prologue/saw_meter.gd" id="saw_meter_gd"]
+
+[node name="SawMeter" type="CanvasLayer"]
+visible = false
+script = ExtResource("saw_meter_gd")
+
+[node name="Panel" type="Control" parent="."]
+texture_filter = 1
+offset_left = 140.0
+offset_top = 196.0
+offset_right = 340.0
+offset_bottom = 262.0
+mouse_filter = 2
+theme = ExtResource("pixel_theme_tres")
+script = ExtResource("pixel_panel_gd")
+
+[node name="Hint" type="Label" parent="Panel"]
+offset_left = 10.0
+offset_top = 11.0
+offset_right = 190.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "[E] no meio do ritmo"
+horizontal_alignment = 1
+
+[node name="Rhythm" type="ColorRect" parent="Panel"]
+offset_left = 14.0
+offset_top = 25.0
+offset_right = 186.0
+offset_bottom = 37.0
+mouse_filter = 2
+color = Color(0.047, 0.039, 0.086, 1)
+
+[node name="Good" type="ColorRect" parent="Panel/Rhythm"]
+offset_left = 61.0
+offset_top = 1.0
+offset_right = 111.0
+offset_bottom = 11.0
+mouse_filter = 2
+color = Color(0.25, 0.6, 0.33, 1)
+
+[node name="Marker" type="ColorRect" parent="Panel/Rhythm"]
+offset_left = 84.0
+offset_right = 88.0
+offset_bottom = 12.0
+mouse_filter = 2
+color = Color(1, 0.97, 0.88, 1)
+
+[node name="CutTitle" type="Label" parent="Panel"]
+offset_left = 14.0
+offset_top = 45.0
+offset_right = 60.0
+offset_bottom = 53.0
+text = "TORA"
+
+[node name="CutBack" type="ColorRect" parent="Panel"]
+offset_left = 62.0
+offset_top = 45.0
+offset_right = 186.0
+offset_bottom = 53.0
+mouse_filter = 2
+color = Color(0.047, 0.039, 0.086, 1)
+
+[node name="Cut" type="ColorRect" parent="Panel/CutBack"]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 1.0
+offset_bottom = 7.0
+mouse_filter = 2
+color = Color(0.92, 0.72, 0.25, 1)

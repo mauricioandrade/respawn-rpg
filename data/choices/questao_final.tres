@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="ChoiceData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/choice_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/choice_option.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/questao_final_1.tres" id="resposta_1"]
+[ext_resource type="Resource" path="res://data/dialogues/questao_final_2.tres" id="resposta_2"]
+[ext_resource type="Resource" path="res://data/dialogues/questao_final_3.tres" id="resposta_3"]
+
+[sub_resource type="Resource" id="opcao_1"]
+script = ExtResource("2")
+text = "Só mais uma"
+reply = ExtResource("resposta_1")
+
+[sub_resource type="Resource" id="opcao_2"]
+script = ExtResource("2")
+text = "Só mais uma"
+reply = ExtResource("resposta_2")
+
+[sub_resource type="Resource" id="opcao_3"]
+script = ExtResource("2")
+text = "A última. Dou a minha palavra"
+reply = ExtResource("resposta_3")
+
+[resource]
+script = ExtResource("1")
+question = "São cinco da manhã. O corpo pede para dormir. Decida."
+options = Array[ExtResource("2")]([SubResource("opcao_1"), SubResource("opcao_2"), SubResource("opcao_3")])
