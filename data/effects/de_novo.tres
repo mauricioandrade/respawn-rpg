@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/corte_curto.png" id="corte_curto"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.1
+sheet = ExtResource("poeira")
+frames = 8
+fps = 16.0
+stands = true
+offset = Vector3(0, 0, 0.4)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.5
+sheet = ExtResource("corte_curto")
+frames = 6
+fps = 22.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.6)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.54
+sheet = ExtResource("estrela")
+frames = 5
+fps = 20.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.5)
+glow = 1.3
+sparks = 26
+spark_color = Color(0.95, 0.9, 0.75, 1)
+spark_speed = 7.0
+light_color = Color(0.95, 0.9, 0.75, 1)
+light_energy = 2.0
+shake = 0.3
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.52
+sheet = ExtResource("papel")
+frames = 4
+fps = 10.0
+duration = 0.7
+loop_from = 0
+anchor = 0.9
+offset = Vector3(0, 0.2, 0.7)
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.52
+reach = 1.0
+leap = 1.2
+hit_stop = 0.1
+is_big = true
+dim = 0.25
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/lama.png" id="lama"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/nuvem_verde.png" id="nuvem_verde"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 2
+start = 0.35
+sheet = ExtResource("lama")
+frames = 4
+fps = 12.0
+duration = 0.35
+loop_from = 0
+anchor = 0.6
+offset = Vector3(1, 0.3, 0.4)
+arc = 1.2
+glow = 1.1
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.7
+sheet = ExtResource("nuvem_verde")
+frames = 10
+fps = 12.0
+anchor = 0.45
+offset = Vector3(0, 0, 0.7)
+glow = 1.1
+sparks = 16
+spark_color = Color(0.55, 0.9, 0.4, 1)
+spark_speed = 6.0
+light_color = Color(0.55, 0.9, 0.4, 1)
+light_energy = 2.6
+shake = 0.16
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.35
+hit_time = 0.72
+hit_stop = 0.05
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

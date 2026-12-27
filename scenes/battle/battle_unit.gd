@@ -115,6 +115,8 @@ func hurt(is_big: bool = false) -> void:
 
 
 func add_status(status: StatusData) -> void:
+	if _statuses.has(status):
+		return
 	var sprite: EffectSprite = null
 	if status.loop != null:
 		sprite = EffectSprite.new()

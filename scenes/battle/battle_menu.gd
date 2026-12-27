@@ -11,6 +11,7 @@ const GOLD_LIGHT := Color("ffe27a")
 const MUTED := Color("b8bed8")
 const DISABLED := Color("5a6592")
 const NO_TARGET: int = -1
+const BANNED: String = "Proibido!"
 const COMBO_TEXTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.ALL_SAME: "\nTrinca: em dobro!",
 	CardHand.Combo.ALL_DIFFERENT: "\nTrês cores: acerta todos!",
@@ -78,11 +79,15 @@ func _show_root() -> void:
 	if _battle.enemies.any(func(enemy: BattleEnemy) -> bool: return enemy.data.is_boss):
 		flee_text = "Não dá para fugir de um chefe."
 	var has_items: bool = _battle.items.values().any(func(amount: int) -> bool: return amount > 0)
+	var can_use_items: bool = not _battle.has_ban(EnemyPhaseData.Ban.ITEM)
+	var can_use_skills: bool = not _battle.has_ban(EnemyPhaseData.Ban.SKILLS)
+	var can_defend: bool = not _battle.has_ban(EnemyPhaseData.Ban.DEFEND)
+	var item_text: String = "Usa algo da bolsa." if has_items else "A bolsa está vazia."
 	_show_options([
 		Option.new(attack.display_name, SkillText.describe(attack, _battle.hero.data), _pick_skill.bind(attack)),
-		Option.new("Habilidade", "Golpes da sua classe.", _show_skills),
-		Option.new("Item", "Usa algo da bolsa." if has_items else "A bolsa está vazia.", _show_items, has_items),
-		Option.new("Defender", "Recebe menos da metade do dano neste turno.", _choose.bind(BattleAction.defend())),
+		Option.new("Habilidade", "Golpes da sua classe." if can_use_skills else BANNED, _show_skills, can_use_skills),
+		Option.new("Item", item_text if can_use_items else BANNED, _show_items, has_items and can_use_items),
+		Option.new("Defender", "Recebe menos da metade do dano neste turno." if can_defend else BANNED, _choose.bind(BattleAction.defend()), can_defend),
 		Option.new("Fugir", flee_text, _choose.bind(BattleAction.flee()), can_flee),
 	], Callable())
 

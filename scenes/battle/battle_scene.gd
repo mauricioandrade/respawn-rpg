@@ -21,6 +21,8 @@ const ENEMY_PLACES: Array[Array] = [
 const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
 const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
+const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
+const RALLY_STATUS: StringName = &"reforcado"
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.NONE: "!",
@@ -164,7 +166,8 @@ func _play(event: BattleEvent) -> void:
 			await _pause(0.9)
 		BattleEvent.Type.INTENT:
 			_ui.plate(event.source).show_intent(
-				battle.enemies[event.source].move_by_id(event.key), battle.extra_hits(battle.enemies[event.source])
+				battle.enemies[event.source].move_by_id(event.key),
+				battle.extra_hits(battle.enemies[event.source]), battle.enemies[event.source].concentration > 0.0
 			)
 		BattleEvent.Type.ACTION:
 			await _play_action(event)
@@ -257,6 +260,41 @@ func _play(event: BattleEvent) -> void:
 			_ui.plate(event.target).block_intent()
 			_enemy_units[event.target].hurt()
 			await _pause(0.6)
+		BattleEvent.Type.CONCENTRATION_CHANGED:
+			_ui.plate(event.target).set_concentration(event.amount)
+		BattleEvent.Type.SPELL_BROKEN:
+			_ui.plate(event.target).block_intent()
+			_ui.say("%s perdeu a concentração!" % battle.enemies[event.target].data.display_name)
+			_ui.pop_number(_head(event.target) + Vector3.UP * 0.6, "Interrompeu!", EnemyPlate.SPELL)
+			await _effects.play(BREAK_EFFECT, _hero_unit, [_enemy_units[event.target]])
+			await _pause(0.4)
+		BattleEvent.Type.ENEMY_HEALED:
+			_enemy_life[event.target] += event.amount
+			_ui.plate(event.target).set_life(_enemy_life[event.target] / battle.enemies[event.target].max_life)
+			_ui.pop_number(_head(event.target), "+%d" % maxi(1, roundi(event.amount)), HEAL)
+			await _pause(0.35)
+		BattleEvent.Type.RALLIED:
+			_enemy_units[event.target].add_status(_status(RALLY_STATUS))
+			_ui.pop_number(_head(event.target) + Vector3.DOWN * 0.7, _status(RALLY_STATUS).display_name, _status(RALLY_STATUS).color)
+			await _pause(0.3)
+		BattleEvent.Type.RALLY_ENDED:
+			_enemy_units[event.target].remove_status(_status(RALLY_STATUS))
+		BattleEvent.Type.AILMENT_ADDED:
+			_hero_unit.add_status(_status(event.key))
+			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, _status(event.key).display_name, _status(event.key).color)
+			await _pause(0.4)
+		BattleEvent.Type.AILMENT_HURT:
+			_effect = _status(event.key).hurt_effect
+			_pace = AREA_PACE
+			await _effects.play(_effect, _hero_unit, [_hero_unit])
+			await _play_damage(event)
+		BattleEvent.Type.AILMENT_ENDED:
+			_hero_unit.remove_status(_status(event.key))
+		BattleEvent.Type.PHASE_STARTED:
+			var boss: EnemyData = battle.enemies[event.source].data
+			_ui.say(boss.phases[int(event.amount)].announcement)
+			_enemy_units[event.source].hurt()
+			await _pause(1.3)
 		BattleEvent.Type.TURN_SKIPPED:
 			_ui.say("%s perdeu a vez!" % battle.enemies[event.source].data.display_name)
 			_ui.plate(event.source).clear_intent()
