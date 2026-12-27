@@ -47,5 +47,20 @@ func test_a_song_asked_during_the_fade_plays_at_full_volume() -> void:
 	AudioBus.stop_music(0.0)
 
 
-func test_the_battle_song_repeats() -> void:
-	assert_true((BattleScene.MUSIC as AudioStreamOggVorbis).loop)
+func test_every_song_repeats() -> void:
+	for file: String in ResourceLoader.list_directory("res://assets/musica"):
+		assert_true((load("res://assets/musica/" + file) as AudioStreamOggVorbis).loop, file)
+
+
+func test_the_map_song_continues_after_a_fight() -> void:
+	var map_song: AudioStream = load("res://assets/musica/regiao_1.ogg")
+	AudioBus._paused_at.clear()
+	AudioBus.play_music(map_song, true)
+	await wait_seconds(0.6)
+	AudioBus.play_music(BattleScene.MUSIC)
+	var place: float = AudioBus._paused_at[map_song]
+	assert_gt(place, 0.2)
+	AudioBus.play_music(map_song, true)
+	await wait_seconds(0.2)
+	assert_gt(AudioBus._music_player.get_playback_position(), place)
+	AudioBus.stop_music(0.0)

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/musica/regiao_3.ogg" id="musica"]
 [ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_areia.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/3g_chegada.tres" id="3g_chegada_tres"]
@@ -178,6 +179,7 @@ radial_segments = 8
 rings = 4
 
 [node name="Room3G" instance=ExtResource("room_tscn")]
+music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_deserto.tscn"
 opening = ExtResource("3g_chegada_tres")

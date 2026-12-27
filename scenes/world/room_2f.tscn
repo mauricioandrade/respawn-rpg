@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/musica/regiao_2.ogg" id="musica"]
 [ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_ladrilho.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_2f.png" id="chao_2f_png"]
@@ -94,6 +95,7 @@ emission = Color(1, 0.8, 0.45, 1)
 emission_energy_multiplier = 2.4
 
 [node name="Room2F" instance=ExtResource("room_tscn")]
+music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_escola.tscn"
 

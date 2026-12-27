@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/musica/regiao_3.ogg" id="musica"]
 [ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_areia.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/3e_chegada.tres" id="3e_chegada_tres"]
@@ -114,6 +115,7 @@ size = Vector3(1, 2, 0.7)
 size = Vector3(1, 2, 0.7)
 
 [node name="Room3E" instance=ExtResource("room_tscn")]
+music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 opening = ExtResource("3e_chegada_tres")
 opening_id = &"3e_chegada"

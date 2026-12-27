@@ -38,6 +38,7 @@ func go_to_battle(request: BattleRequest) -> void:
 	if _is_changing:
 		return
 	GameState.battle = request
+	AudioBus.stop_music(FADE_SECONDS)
 	_change_scene(request.stage, Callable())
 
 

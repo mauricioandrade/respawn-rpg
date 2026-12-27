@@ -23,6 +23,7 @@ const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
 const MUSIC: AudioStream = preload("res://assets/musica/batalha.ogg")
+const BOSS_MUSIC: AudioStream = preload("res://assets/musica/chefe.ogg")
 ## A música some rápido para a vitória e a derrota aparecerem.
 const MUSIC_FADE: float = 0.4
 const HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.wav")
@@ -86,7 +87,8 @@ func _ready() -> void:
 	if GameState.battle == null:
 		GameState.battle = BattleRequest.new([DEFAULT_ENEMY], DEFAULT_ROOM, Vector3(-7, 0, 1.5))
 	_request = GameState.battle
-	AudioBus.play_music(MUSIC)
+	var has_boss: bool = _request.enemies.any(func(enemy: EnemyData) -> bool: return enemy.is_boss)
+	AudioBus.play_music(BOSS_MUSIC if has_boss else MUSIC)
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	var progress: HeroProgress = GameState.progress

@@ -2,6 +2,9 @@ class_name PrologueScene
 extends Node3D
 ## Base das cenas de abertura: o herói com a roupa da Terra, conversas e o clarão branco.
 
+## A abertura não tem música: a do título se despede aqui.
+const MUSIC_FADE: float = 1.5
+
 @export var hero: Hero
 @export var camera: RoomCamera
 
@@ -10,6 +13,7 @@ extends Node3D
 
 
 func _ready() -> void:
+	AudioBus.stop_music(MUSIC_FADE)
 	var points: Array[ExaminePoint] = []
 	points.assign($ExaminePoints.get_children())
 	($ExamineUI as ExamineUI).setup(hero, camera, points)

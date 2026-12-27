@@ -2,6 +2,7 @@ class_name TitleScreen
 extends Node3D
 ## Tela de início: continua a campanha mais recente ou vai para a escolha do herói.
 
+const MUSIC: AudioStream = preload("res://assets/musica/titulo.ogg")
 const HERO_SELECT: String = "res://scenes/ui/hero_select.tscn"
 const SWAY: float = 0.35
 const SWAY_SPEED: float = 0.25
@@ -29,6 +30,7 @@ var _time: float = 0.0
 
 
 func _ready() -> void:
+	AudioBus.play_music(MUSIC)
 	_find_latest_campaign()
 	var texts: Array[String] = []
 	if _save != null:

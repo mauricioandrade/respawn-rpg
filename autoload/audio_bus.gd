@@ -17,6 +17,8 @@ var music: AudioStream
 var _player := AudioStreamPlayer.new()
 var _music_player := AudioStreamPlayer.new()
 var _fade: Tween
+## Onde cada música estava quando parou.
+var _paused_at: Dictionary[AudioStream, float] = {}
 var _last_played: Dictionary[AudioStream, int] = {}
 
 
@@ -43,22 +45,30 @@ func play(sound: AudioStream, volume: float = 0.0, varies: bool = true) -> void:
 	played.emit(sound)
 
 
-## Começa do início. Se já é ela que está tocando, segue sem recomeçar.
-func play_music(song: AudioStream) -> void:
+## Se já é ela que está tocando, segue sem recomeçar.
+## resumes: volta de onde parou, como a do mapa depois de uma luta.
+func play_music(song: AudioStream, resumes: bool = false) -> void:
 	if song == music:
 		return
+	_remember_place()
 	music = song
 	if _fade != null:
 		_fade.kill()
 	_music_player.stream = song
 	_music_player.volume_db = 0.0
-	_music_player.play()
+	_music_player.play(_paused_at.get(song, 0.0) if resumes else 0.0)
 
 
 func stop_music(seconds: float) -> void:
 	if music == null:
 		return
+	_remember_place()
 	music = null
 	_fade = create_tween()
 	_fade.tween_property(_music_player, "volume_db", SILENCE, seconds)
 	_fade.tween_callback(_music_player.stop)
+
+
+func _remember_place() -> void:
+	if music != null:
+		_paused_at[music] = _music_player.get_playback_position()

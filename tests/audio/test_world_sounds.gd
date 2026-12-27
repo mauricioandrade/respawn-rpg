@@ -70,3 +70,18 @@ func test_a_list_tells_moving_choosing_and_refusing_apart() -> void:
 	_press(list, &"move_down")
 	_press(list, &"ui_accept")
 	assert_eq(_heard(), ["confirma", "cursor", "negado"])
+
+
+func test_each_region_has_its_own_song() -> void:
+	for id: String in WorldRooms.HALF_SIZES:
+		var room := _open(id)
+		assert_eq(AudioBus.music, room.music)
+		assert_eq(room.music.resource_path.get_file(), "regiao_%s.ogg" % id.substr(5, 1), id)
+		room.free()
+
+
+func test_a_boss_has_its_own_song() -> void:
+	var enemies: Array[EnemyData] = [load("res://data/enemies/javali_de_musgo.tres")]
+	GameState.battle = BattleRequest.new(enemies, "", Vector3.ZERO)
+	add_child_autofree((load(BattleRequest.DEFAULT_STAGE) as PackedScene).instantiate())
+	assert_eq(AudioBus.music, BattleScene.BOSS_MUSIC)

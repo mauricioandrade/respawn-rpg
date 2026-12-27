@@ -15,12 +15,15 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 @export var closing_encounter: StringName
 ## Passo do herói no piso desta sala.
 @export var step_sound: AudioStream = preload("res://assets/sons/mundo/passo_grama.wav")
+## Salas com a mesma música: ela segue tocando de uma para a outra.
+@export var music: AudioStream = preload("res://assets/musica/regiao_1.ogg")
 ## Cenário das lutas desta sala.
 @export_file("*.tscn") var battle_stage: String = BattleRequest.DEFAULT_STAGE
 
 
 func _ready() -> void:
 	hero.step_sound = step_sound
+	AudioBus.play_music(music, true)
 	var points: Array[ExaminePoint] = []
 	points.assign($ExaminePoints.get_children())
 	($ExamineUI as ExamineUI).setup(hero, camera, points)

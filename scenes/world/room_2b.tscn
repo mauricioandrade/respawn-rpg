@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/musica/regiao_2.ogg" id="musica"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/2b_inspetor.tres" id="2b_inspetor_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/2b_fim.tres" id="2b_fim_tres"]
@@ -110,6 +111,7 @@ roughness = 0.9
 size = Vector3(1.8, 2, 1.6)
 
 [node name="Room2B" instance=ExtResource("room_tscn")]
+music = ExtResource("musica")
 opening = ExtResource("2b_inspetor_tres")
 opening_id = &"2b_inspetor"
 closing = ExtResource("2b_fim_tres")
