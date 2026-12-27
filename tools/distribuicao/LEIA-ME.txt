@@ -1,0 +1,29 @@
+RESPAWN - versão de teste
+
+COMO ABRIR
+Windows: extraia o zip inteiro e abra Respawn.exe. O Windows pode avisar que
+não conhece o programa, porque ele não tem assinatura digital. Se você recebeu
+o arquivo de quem fez o jogo, clique em "Mais informações" e "Executar assim
+mesmo".
+Linux: extraia o pacote e rode ./Respawn.x86_64
+
+Precisa de Windows 10 ou Linux de 64 bits e de uma placa de vídeo com Vulkan ou
+Direct3D 12.
+
+CONTROLES
+Andar: setas ou WASD
+Examinar e conversar: E, Enter ou Espaço
+Menus e batalha: setas escolhem, Enter confirma, Esc volta
+Se a janela não couber na tela, maximize: o jogo se ajusta.
+
+O QUE TEM NESTA VERSÃO
+Três regiões completas, com nove heróis. Ela termina depois do Verme da
+Refinaria. Cada herói tem um save separado. Ainda há poucos sons e nenhuma
+música.
+
+O QUE AJUDA CONTAR DEPOIS
+- Herói e dificuldade que você jogou
+- Onde morreu, e quantas vezes
+- Onde ficou perdido ou não entendeu o que fazer
+- Luta que pareceu fácil, longa ou injusta
+- Qualquer erro, travamento ou lentidão, com uma foto da tela
