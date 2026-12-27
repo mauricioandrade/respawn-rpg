@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/inspetor_de_osso.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/reguada.tres" id="fx_reguada"]
+[ext_resource type="Resource" path="res://data/effects/sino.tres" id="fx_sino"]
+
+[sub_resource type="Resource" id="sino"]
+script = ExtResource("2")
+id = &"sino"
+display_name = "Sino"
+power = 0.0
+is_heavy = false
+effect = ExtResource("fx_sino")
+concentration = 0.4
+rally_multiplier = 1.35
+rally_turns = 2
+
+[sub_resource type="Resource" id="reguada"]
+script = ExtResource("2")
+id = &"reguada"
+display_name = "Reguada"
+power = 15.0
+is_heavy = false
+effect = ExtResource("fx_reguada")
+
+[resource]
+script = ExtResource("1")
+id = &"inspetor_de_osso"
+display_name = "Inspetor de Osso"
+battle_sheet = ExtResource("3")
+life = 62.0
+attack = 26.0
+defense = 14.0
+moves = Array[ExtResource("2")]([SubResource("sino"), SubResource("reguada"), SubResource("reguada")])
+level = 6
+experience = 40
+coins = 10

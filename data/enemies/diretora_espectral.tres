@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/diretora_espectral.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/bilhete.tres" id="fx_bilhete"]
+[ext_resource type="Resource" path="res://data/effects/chamada.tres" id="fx_chamada"]
+[ext_resource type="Resource" path="res://data/effects/reguada.tres" id="fx_reguada"]
+[ext_resource type="Resource" path="res://data/effects/suspensao.tres" id="fx_suspensao"]
+
+[sub_resource type="Resource" id="regua"]
+script = ExtResource("2")
+id = &"regua"
+display_name = "Régua"
+power = 37.0
+is_heavy = false
+effect = ExtResource("fx_reguada")
+
+[sub_resource type="Resource" id="chamada"]
+script = ExtResource("2")
+id = &"chamada"
+display_name = "Chamada Oral"
+power = 47.0
+is_heavy = false
+effect = ExtResource("fx_chamada")
+
+[sub_resource type="Resource" id="suspensao"]
+script = ExtResource("2")
+id = &"suspensao"
+display_name = "Suspensão"
+power = 58.0
+is_heavy = true
+effect = ExtResource("fx_suspensao")
+concentration = 0.055
+
+[sub_resource type="Resource" id="bilhete"]
+script = ExtResource("2")
+id = &"bilhete"
+display_name = "Bilhete aos Pais"
+power = 0.0
+is_heavy = false
+effect = ExtResource("fx_bilhete")
+concentration = 0.035
+heal_ratio = 0.05
+
+[sub_resource type="Resource" id="expulsao"]
+script = ExtResource("2")
+id = &"expulsao"
+display_name = "Expulsão"
+power = 64.0
+is_heavy = true
+effect = ExtResource("fx_suspensao")
+concentration = 0.055
+
+[sub_resource type="Resource" id="advertencia"]
+script = ExtResource("2")
+id = &"advertencia"
+display_name = "Advertência"
+power = 4.0
+is_heavy = false
+effect = ExtResource("fx_chamada")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("regua"), SubResource("chamada"), SubResource("suspensao")])
+ban = 2
+announcement = "Nada de lanche na aula!"
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.5
+moves = Array[ExtResource("2")]([SubResource("regua"), SubResource("bilhete"), SubResource("chamada")])
+ban = 1
+announcement = "Celular e cola na gaveta!"
+
+[sub_resource type="Resource" id="fase_3"]
+script = ExtResource("4")
+life_ratio = 0.32
+moves = Array[ExtResource("2")]([SubResource("chamada"), SubResource("regua"), SubResource("expulsao")])
+ban = 3
+announcement = "Ninguém se esconde de mim!"
+
+[resource]
+script = ExtResource("1")
+id = &"diretora_espectral"
+display_name = "Diretora Espectral"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 340.0
+attack = 37.0
+defense = 17.0
+extra_move = SubResource("advertencia")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2"), SubResource("fase_3")])
+level = 9
+experience = 180
+coins = 60

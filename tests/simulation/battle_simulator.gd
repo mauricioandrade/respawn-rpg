@@ -49,8 +49,10 @@ func run(
 ## Joga as batalhas em ordem, com vida, magia, poções e nível passando de uma para a outra.
 ## Devolve um Vector4 por batalha: x = quantos por cento chegaram e venceram, y = turnos,
 ## z = porcentagem da vida perdida e w = nível médio ao entrar.
+## start: como ele chega à região. Sem ele, é o começo da campanha.
 func run_path(
-	hero: HeroData, mode: ModeData, path: Array[Array], fights: int, random_seed: int
+	hero: HeroData, mode: ModeData, path: Array[Array], fights: int, random_seed: int,
+	start: ProgressSnapshot = null
 ) -> Array[Vector4]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = random_seed
@@ -58,6 +60,8 @@ func run_path(
 	totals.resize(path.size())
 	for i: int in fights:
 		var progress := HeroProgress.new(hero.battle, _campaign)
+		if start != null:
+			progress.restore(start)
 		for step: int in path.size():
 			var enemies: Array[EnemyData] = []
 			enemies.assign(path[step])
@@ -90,7 +94,10 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 		if rng.randf() < MISTAKE_CHANCE:
 			var options: Array[BattleAction] = battle.valid_actions()
 			action = options[rng.randi_range(0, options.size() - 1)]
-		elif battle.hero.life < battle.hero.max_life * LOW_LIFE and battle.items[_potion] > 0:
+		elif (
+			battle.hero.life < battle.hero.max_life * LOW_LIFE
+			and battle.is_valid(BattleAction.use_item(_potion))
+		):
 			action = BattleAction.use_item(_potion)
 		elif _expects_heavy_hit(battle) and _blocker(battle) != null:
 			action = BattleAction.use_skill(_blocker(battle), _target(battle))
@@ -98,18 +105,39 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 			action = _shelter(battle)
 		else:
 			var skill: SkillData = strategy.call(battle)
+			if battle.has_ban(EnemyPhaseData.Ban.SKILLS):
+				skill = battle.hero.data.basic_attack
 			action = BattleAction.use_skill(skill, _target(battle), _best_card(battle, skill))
+		if not battle.is_valid(action):
+			var attack: SkillData = battle.hero.data.basic_attack
+			action = BattleAction.use_skill(attack, _target(battle), _best_card(battle, attack))
 		battle.act(action)
 
 
 func _expects_heavy_hit(battle: Battle) -> bool:
 	return battle.enemies.any(
-		func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.intent().is_heavy
+		func(enemy: BattleEnemy) -> bool:
+			return enemy.is_alive() and enemy.intent().is_heavy and not _can_break(battle, enemy)
 	)
 
 
-# O primeiro ainda de pé.
+# Com as ações que restam, bater basta para a magia falhar?
+func _can_break(battle: Battle, enemy: BattleEnemy) -> bool:
+	if enemy.concentration <= 0.0:
+		return false
+	var hero: BattleHero = battle.hero
+	var power: float = hero.data.basic_attack.power if hero.hand == null else hero.hand.at(0).skill.power
+	var hit: float = power * hero.attack() / (hero.attack() + enemy.defense())
+	return enemy.concentration <= hit * battle.actions_left
+
+
+# Quem está preparando magia; senão, o primeiro ainda de pé.
 func _target(battle: Battle) -> int:
+	var caster: int = battle.enemies.find_custom(
+		func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.concentration > 0.0 and enemy.can_be_blocked()
+	)
+	if caster >= 0:
+		return caster
 	return battle.enemies.find_custom(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())
 
 

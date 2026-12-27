@@ -169,9 +169,18 @@ func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 					assert_true(status == &"" or ResourceLoader.exists(BattleScene.STATUS_PATH % status), file)
 			else:
 				assert_not_null((resource as EnemyData).battle_sheet, file)
-				assert_gt((resource as EnemyData).moves.size(), 0, file)
-				for move: EnemyMoveData in (resource as EnemyData).moves:
-					assert_not_null(move.effect, "%s / %s" % [file, move.display_name])
+				# Quem tem etapas guarda os golpes nelas.
+				var lists: Array = (resource as EnemyData).phases.map(
+					func(phase: EnemyPhaseData) -> Array[EnemyMoveData]: return phase.moves
+				)
+				if lists.is_empty():
+					lists = [(resource as EnemyData).moves]
+				for moves: Array[EnemyMoveData] in lists:
+					assert_gt(moves.size(), 0, file)
+					for move: EnemyMoveData in moves:
+						assert_not_null(move.effect, "%s / %s" % [file, move.display_name])
+						if move.ailment != null:
+							assert_true(ResourceLoader.exists(BattleScene.STATUS_PATH % move.ailment.status), file)
 
 
 func test_every_skill_fits_the_battle_panel(hero: StringName = use_parameters(HEROES)) -> void:
@@ -262,3 +271,55 @@ func test_card_menu_shows_the_hand_the_sleeve_and_the_combo() -> void:
 	assert_string_contains(interface.menu._options[0].description, "acerta todos")
 	_press(interface.menu, &"ui_accept")
 	assert_false(interface.menu.visible, "acerta todos: não pergunta em quem")
+
+
+func test_school_battle_plays_every_trick_until_the_boss_falls() -> void:
+	# Pouca vida e muitos golpes: passa pelas três etapas, com cura, ajuda e veneno no caminho.
+	for enemies: Array in [
+		[_enemy("inspetor_de_osso", 60.0), _enemy("carnical_da_cantina", 60.0)],
+		[_enemy("mumia_da_enfermaria", 60.0), _enemy("repetente", 60.0)],
+		[_enemy("diretora_espectral", 90.0)],
+	]:
+		_left.clear()
+		var group: Array[EnemyData] = []
+		group.assign(enemies)
+		var scene := _open(&"dodo", group, "historia")
+		scene.battle.hero.life = 9999.0
+		await _play(scene, 0)
+		assert_eq(_left, [Battle.Outcome.VICTORY], enemies[0].display_name)
+
+
+func test_spell_shows_its_concentration_until_it_breaks() -> void:
+	var scene := _open(&"dodo", [_enemy("inspetor_de_osso", 200.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	while not interface.menu.visible:
+		await get_tree().process_frame
+	assert_eq(scene.battle.enemies[0].intent().id, &"sino")
+	assert_gt(scene.battle.enemies[0].concentration, 0.0)
+	scene.battle.enemies[0].concentration = 1.0
+	_press(interface.menu, &"ui_accept")
+	if interface.menu.visible:
+		_press(interface.menu, &"ui_accept")
+	while not interface.menu.visible:
+		await get_tree().process_frame
+	assert_eq(scene.battle.enemies[0].concentration, 0.0)
+	assert_eq(scene.battle.actions_left, 1)
+
+
+func test_banned_options_are_shown_but_do_not_open() -> void:
+	var scene := _open(&"dodo", [_enemy("diretora_espectral")])
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	while not menu.visible:
+		await get_tree().process_frame
+	# Uma etapa por linha: itens, habilidades e Defender.
+	var banned: Array[int] = [2, 1, 3]
+	for phase: int in 3:
+		scene.battle.enemies[0].phase = phase
+		menu.open()
+		for i: int in range(1, 4):
+			assert_eq(menu._options[i].description == BattleMenu.BANNED, i == banned[phase], "etapa %d, opção %d" % [phase, i])
+		for step: int in banned[phase]:
+			_press(menu, &"move_down")
+		_press(menu, &"ui_accept")
+		assert_eq(menu._options.size(), 5, "continua no menu principal")
+		assert_eq(scene.battle.actions_left, 2)
