@@ -18,8 +18,8 @@ Se a janela não couber na tela, maximize: o jogo se ajusta.
 
 O QUE TEM NESTA VERSÃO
 Três regiões completas, com nove heróis. Ela termina depois do Verme da
-Refinaria. Cada herói tem um save separado. Já tem efeitos sonoros,
-mas ainda não tem música.
+Refinaria. Cada herói tem um save separado. Já tem efeitos sonoros;
+a música, por enquanto, só toca nas lutas.
 
 O QUE AJUDA CONTAR DEPOIS
 - Herói e dificuldade que você jogou
