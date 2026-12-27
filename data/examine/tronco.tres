@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Tronco desse tamanho? Lá na roça isso dava uma mesa e três prestações.",
 &"serginho": "Corredor interditado. E nem puseram o cone.",
 &"rael": "Coitada, caiu sozinha. Fica calma, moça. Dois cortes e você está livre.",
-&"mauricio": "Obstrução de via pública. O réu é uma árvore e não quis se manifestar."
+&"mauricio": "Obstrução de via pública. O réu é uma árvore e não quis se manifestar.",
+&"anderson": "Um tronco atolado no caminho. Puxar com força só piora. Sempre piora.",
+&"pedro": "Isso é treino de lenhador. Bonito, mas exige ferramenta."
 })

@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/brick.tres" id="brick_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="FontFile" path="res://assets/fonts/PressStart2P.ttf" id="PressStart2P_ttf"]
+[ext_resource type="AudioStream" path="res://assets/sons/disco.wav" id="disco_wav"]
+
+[sub_resource type="BoxShape3D" id="closed_shape"]
+size = Vector3(2.9, 2, 0.8)
+
+[node name="GateGrate" type="Node3D"]
+
+[node name="Pier" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, -0.26, -4.6)
+size = Vector3(2.8, 0.5, 9)
+material = ExtResource("slab_tres")
+
+[node name="PillarLeft" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.85, 2.8, 0)
+use_collision = true
+size = Vector3(0.9, 5.6, 1)
+material = ExtResource("brick_tres")
+
+[node name="PillarRight" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.85, 2.8, 0)
+use_collision = true
+size = Vector3(0.9, 5.6, 1)
+material = ExtResource("brick_tres")
+
+[node name="Lintel" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.9, 0)
+size = Vector3(5, 0.7, 1.2)
+material = ExtResource("slab_tres")
+
+[node name="Grate" type="Node3D" parent="."]
+
+[node name="Bar1" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 1.8, 0)
+size = Vector3(0.13, 3.5, 0.13)
+material = ExtResource("iron_tres")
+
+[node name="Bar2" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.72, 1.8, 0)
+size = Vector3(0.13, 3.5, 0.13)
+material = ExtResource("iron_tres")
+
+[node name="Bar3" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.24, 1.8, 0)
+size = Vector3(0.13, 3.5, 0.13)
+material = ExtResource("iron_tres")
+
+[node name="Bar4" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.24, 1.8, 0)
+size = Vector3(0.13, 3.5, 0.13)
+material = ExtResource("iron_tres")
+
+[node name="Bar5" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.72, 1.8, 0)
+size = Vector3(0.13, 3.5, 0.13)
+material = ExtResource("iron_tres")
+
+[node name="Bar6" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.2, 1.8, 0)
+size = Vector3(0.13, 3.5, 0.13)
+material = ExtResource("iron_tres")
+
+[node name="Beam1" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.5, 0.04)
+size = Vector3(2.76, 0.26, 0.24)
+material = ExtResource("wood_tres")
+
+[node name="Beam2" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.9, 0.04)
+size = Vector3(2.76, 0.26, 0.24)
+material = ExtResource("wood_tres")
+
+[node name="Beam3" type="CSGBox3D" parent="Grate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.3, 0.04)
+size = Vector3(2.76, 0.26, 0.24)
+material = ExtResource("wood_tres")
+
+[node name="Count" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 4.1, 1.3)
+visible = false
+pixel_size = 0.0416667
+texture_filter = 0
+text = "1"
+font = ExtResource("PressStart2P_ttf")
+font_size = 32
+outline_size = 8
+modulate = Color(1, 0.886, 0.478, 1)
+outline_modulate = Color(0.05, 0.04, 0.09, 1)
+alpha_cut = 1
+
+[node name="Aside" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 1.1)
+
+[node name="Clang" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("disco_wav")
+volume_db = -8.0
+
+[node name="Closed" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("closed_shape")

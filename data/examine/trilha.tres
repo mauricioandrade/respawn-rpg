@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Pegada grande, indo pra lá. Então eu vou... pra lá também, uai. Só tem um caminho.",
 &"serginho": "Pegada no piso todo. E quem limpa depois?",
 &"rael": "Pegada grande, passo firme. Quem será? Já estou curioso.",
-&"mauricio": "Pegadas. O suspeito seguiu para o leste. A diligência continua."
+&"mauricio": "Pegadas. O suspeito seguiu para o leste. A diligência continua.",
+&"anderson": "Pegadas fundas e borradas. Precisa alinhar o cabeçote desse bicho.",
+&"pedro": "Pisada pesada, tornozelo caindo para dentro. Eu corrigia isso em um mês."
 })

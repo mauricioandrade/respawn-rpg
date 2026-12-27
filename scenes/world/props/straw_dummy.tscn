@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/boneco_palha.png" id="boneco_palha_png"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(1.28333, 2, 0.8)
+
+[node name="StrawDummy" type="Node3D"]
+
+[node name="Picture" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.66667, 0)
+pixel_size = 0.0416667
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("boneco_palha_png")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")

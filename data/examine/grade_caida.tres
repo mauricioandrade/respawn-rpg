@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Grade de ferro no chão. Se fosse gasolina eu dava um jeito. Ferro, não.",
+&"dodo": "Pesada demais. E eu já carrego trinta provas para corrigir.",
+&"daniel": "Precisa de Força 18. Eu botei tudo em Inteligência.",
+&"gustavo": "Eita, trem pesado! Isso aí nem o meu cunhado levanta, e ele me deve.",
+&"serginho": "Grade baixada fora do horário. Alguém fechou a loja antes da hora.",
+&"rael": "Ferro frio e pesado. Já tentei abrir coração assim. Machuca.",
+&"mauricio": "Grade caída, passagem obstruída. Sem força policial, nada feito.",
+&"anderson": "O contrapeso soltou. Dá para consertar em dois dias úteis, com a peça.",
+&"pedro": "Uns cento e vinte quilos, pegada boa... Três repetições e ela trava em cima. Bora!"
+})

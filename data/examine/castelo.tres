@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Castelão, hein? Quem mora ali não deve nada pra ninguém.",
 &"serginho": "Um castelo daquele tamanho. Imagina repor aquilo tudo.",
 &"rael": "Um castelo daqueles tem princesa. Se não tiver, tem rainha. Eu espero.",
-&"mauricio": "Residência do réu. Endereço confirmado para a citação."
+&"mauricio": "Residência do réu. Endereço confirmado para a citação.",
+&"anderson": "Pontas demais e nenhum para-raios. Isso ainda vai dar chamado.",
+&"pedro": "Olha essas escadas! Trezentos degraus, no mínimo. Que cardio!"
 })

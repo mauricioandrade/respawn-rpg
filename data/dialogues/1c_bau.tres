@@ -18,7 +18,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Dezesseis moedas! Dá pra pagar... não, dá pra gastar.",
 &"serginho": "Baú sem etiqueta de preço. Então é brinde.",
 &"rael": "Dezesseis moedas. Dá para um jantar a dois. Falta o outro.",
-&"mauricio": "Dezesseis moedas. Recolhidas a título de custas."
+&"mauricio": "Dezesseis moedas. Recolhidas a título de custas.",
+&"anderson": "Dezesseis moedas. É mais do que me pagavam pela visita técnica.",
+&"pedro": "Dezesseis moedas! Dá para uma dúzia de ovos. Isso sim é tesouro."
 })
 
 [resource]

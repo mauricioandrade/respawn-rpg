@@ -19,7 +19,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Uai, e a recompensa? Era pra abater da dívida.",
 &"serginho": "Pode dar baixa. Um javali, com avaria.",
 &"rael": "Terminou assim, sem nem uma carta. E agora, para onde eu vou?",
-&"mauricio": "Processo encerrado. Quem assina a sentença, o senhor ou eu?"
+&"mauricio": "Processo encerrado. Quem assina a sentença, o senhor ou eu?",
+&"anderson": "Chamado encerrado. O senhor assina aqui, por favor?",
+&"pedro": "Última série, até a falha! ... A dele, no caso. Boa luta, campeão!"
 })
 
 [sub_resource type="Resource" id="fala_3"]

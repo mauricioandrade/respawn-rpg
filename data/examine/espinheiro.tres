@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Isso aí agarra na roupa e não solta mais. Conheço gente assim.",
 &"serginho": "Planta com espinho na passagem. Cadê a plaquinha de cuidado?",
 &"rael": "Toda flor tem espinho. Esta aqui esqueceu a flor.",
-&"mauricio": "Espinheiro em flagrante. Trinta anos, sem direito a poda."
+&"mauricio": "Espinheiro em flagrante. Trinta anos, sem direito a poda.",
+&"anderson": "Emaranhado, igual cabo atrás de mesa de escritório. Não puxo nem morto. De novo.",
+&"pedro": "Cheio de espinho e sem flexibilidade nenhuma. Falta alongar."
 })

@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Bomba de gasolina no meio do mato. Se tiver caderno de fiado, eu tô em casa.",
 &"serginho": "Uma bomba de gasolina largada aqui. E ninguém deu baixa no estoque.",
 &"rael": "Uma bomba de gasolina, sozinha no mato. Eu te entendo, viu?",
-&"mauricio": "Bomba de combustível sem alvará. Apreendida. Só falta quem carregue."
+&"mauricio": "Bomba de combustível sem alvará. Apreendida. Só falta quem carregue.",
+&"anderson": "Mostrador apagado, mangueira seca. Já tentaram desligar e ligar?",
+&"pedro": "Combustível é comida boa e oito horas de sono. Isto aqui é só enfeite."
 })

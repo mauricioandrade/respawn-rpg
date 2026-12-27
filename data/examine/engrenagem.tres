@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Está toda enferrujada. No posto a gente resolvia com um esguicho e uma reza.",
+&"dodo": "Engrenagem parada, igual aluno em segunda-feira. Falta quem dê o empurrão certo.",
+&"daniel": "Porta com puzzle de engrenagem. Falta o item. Sempre falta o item.",
+&"gustavo": "Uai, isso aí travou de vez. Precisa de um óleo, e óleo eu estou devendo.",
+&"serginho": "Equipamento parado e sem etiqueta de manutenção. Inadmissível.",
+&"rael": "Dentes lindos. Pena que ela não se abre comigo.",
+&"mauricio": "Máquina inerte há séculos. Configurado o abandono.",
+&"anderson": "Ferrugem até no eixo. Isso eu conheço. Três gotas de solvente e ela lembra quem é.",
+&"pedro": "Engrenagem travada é falta de alongamento. Mas disso eu não entendo."
+})

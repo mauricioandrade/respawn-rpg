@@ -1,5 +1,4 @@
 [gd_scene format=3]
-
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_1g.png" id="chao_1g_png"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
@@ -17,6 +16,19 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/lobo_cinzento.tres" id="lobo_cinzento_tres"]
 [ext_resource type="Resource" path="res://data/enemies/lobo_alfa.tres" id="lobo_alfa_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_gear.tscn" id="gate_gear_tscn_n"]
+[ext_resource type="Script" path="res://scenes/world/gear_gate.gd" id="gear_gate_gd_n"]
+[ext_resource type="Resource" path="res://data/dialogues/1g_engrenagem.tres" id="1g_engrenagem_tres_n"]
+[ext_resource type="Resource" path="res://data/examine/engrenagem.tres" id="engrenagem_tres_n"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_grate.tscn" id="gate_grate_tscn_n"]
+[ext_resource type="Script" path="res://scenes/world/grate_gate.gd" id="grate_gate_gd_n"]
+[ext_resource type="Resource" path="res://data/dialogues/1g_grade.tres" id="1g_grade_tres_n"]
+[ext_resource type="Resource" path="res://data/examine/grade_caida.tres" id="grade_caida_tres_n"]
+[ext_resource type="Texture2D" path="res://assets/texturas/engrenagem_limpa.png" id="engrenagem_n"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca_n"]
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1g_png")
@@ -110,23 +122,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.6, 0, -1.4)
 [node name="Pillar6" parent="Props" instance=ExtResource("pillar_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.4, 0, -0.8)
 
-[node name="Lintel1" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.4, 5.7, -5.7)
-use_collision = false
-size = Vector3(5.4, 0.6, 1.2)
-material = ExtResource("slab_tres")
-
 [node name="Lintel2" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.5, 5.7, -6.1)
 use_collision = false
 size = Vector3(5.6, 0.6, 1.2)
 material = ExtResource("slab_tres")
-
-[node name="Wall1" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.4, 1.2, -7.2)
-use_collision = true
-size = Vector3(4, 2.4, 0.7)
-material = ExtResource("brick_tres")
 
 [node name="Wall2" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.7, 0.75, -7.2)
@@ -165,7 +165,7 @@ size = Vector3(0.4, 1.2, 0.4)
 material = ExtResource("slab_tres")
 
 [node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -3.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.3, 0, -4)
 
 [node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0, -4)
@@ -237,6 +237,65 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 0, 1.4)
 id = &"1g_lobo_alfa"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("lobo_alfa_tres")])
 patrol_range = 1.8
+
+[node name="GateGear" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_gear_tscn_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -6.9)
+script = ExtResource("gear_gate_gd_n")
+id = &"1g_engrenagem"
+ability = &"pingar"
+action = "Pingar solvente"
+point = NodePath("../../ExaminePoints/Gear")
+exit = NodePath("../../Exits/RouteAnderson")
+after = ExtResource("1g_engrenagem_tres_n")
+clean_gear = ExtResource("engrenagem_n")
+smoke = ExtResource("fumaca_n")
+
+[node name="Gear" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -5.8)
+script = ExtResource("examine_point_gd")
+data = ExtResource("engrenagem_tres_n")
+radius = 2.2
+
+[node name="RouteAnderson" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 2, -6.9)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1e_anderson.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteAnderson"]
+shape = SubResource("route_shape")
+
+[node name="FromRouteAnderson" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -4.4)
+
+[node name="GateGrate" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_grate_tscn_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -6.9)
+script = ExtResource("grate_gate_gd_n")
+id = &"1g_grade"
+ability = &"levantar"
+action = "Levantar"
+point = NodePath("../../ExaminePoints/Grate")
+exit = NodePath("../../Exits/RoutePedro")
+after = ExtResource("1g_grade_tres_n")
+lifts = Array[float]([1.0, 1.5, 3.1])
+
+[node name="Grate" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -5.8)
+script = ExtResource("examine_point_gd")
+data = ExtResource("grade_caida_tres_n")
+radius = 2.2
+
+[node name="RoutePedro" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2, -6.9)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1e_pedro.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RoutePedro"]
+shape = SubResource("route_shape")
+
+[node name="FromRoutePedro" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0, -4.4)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.2)

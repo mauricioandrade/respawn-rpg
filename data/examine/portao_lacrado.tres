@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Coisa de justiça? Vou nem encostar, moço. Eles têm o meu nome.",
 &"serginho": "Lacre intacto. Se violar, não tem troca.",
 &"rael": "Um portão fechado com fita vermelha. Parece presente. Ou o meu último namoro.",
-&"mauricio": "Lacrado sem prazo e sem assinatura. Vício de forma. Trago o mandado comigo."
+&"mauricio": "Lacrado sem prazo e sem assinatura. Vício de forma. Trago o mandado comigo.",
+&"anderson": "Lacre de segurança. Se romper, perde a garantia.",
+&"pedro": "Lacre vermelho. Deve ser suplemento importado."
 })

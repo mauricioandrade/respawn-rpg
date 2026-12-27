@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Hum. Raio, clarão, mato. O aterramento daquela loja era só no papel."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "E as tintas vieram comigo. Ciano, magenta, amarelo. O preto, claro, não."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Vamos ver qual é o defeito deste lugar. Todo defeito tem conserto. Ou garantia."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "A partida parou no meio. Cinco cartas na mesa e ninguém para cobrar a aposta."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Alguém repetiu a mesma carta três vezes. Ou é trapaça, ou é treino de verdade."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Entendi. Acabou a série? Mais uma!"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Pedro aprendeu Mais Uma! Joga de novo a última carta, e ela conta na sequência."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Com ela e a Carta na Manga, dá para criar uma fusão na fogueira do acampamento."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

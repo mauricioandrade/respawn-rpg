@@ -13,7 +13,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Uma gosma no meio do caminho. Pelo menos essa não veio me cobrar.",
 &"serginho": "Vazamento no corredor. Ah, não... esse aí olhou pra mim.",
 &"rael": "Uma gosma no caminho. Verde, macia, brilhante... Não, Rael. Foco.",
-&"mauricio": "Uma gosma obstrui a via. Primeira audiência do dia."
+&"mauricio": "Uma gosma obstrui a via. Primeira audiência do dia.",
+&"anderson": "Uma gosma verde vazando no caminho. É cartucho original ou recarregado?",
+&"pedro": "Gosma na pista! Zero músculo, mas olha essa flexibilidade!"
 })
 
 [sub_resource type="Resource" id="fala_2"]

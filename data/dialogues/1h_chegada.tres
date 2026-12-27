@@ -13,7 +13,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Moço, esse porco é do tamanho de um trator. Uai... ele tá olhando pra cá.",
 &"serginho": "Esse aí não cabe em prateleira nenhuma.",
 &"rael": "Que olhar intenso. Ele vai me matar ou me amar. Aceito os dois.",
-&"mauricio": "O réu está presente. Que se levante. Ah, já está de pé. Que se sente."
+&"mauricio": "O réu está presente. Que se levante. Ah, já está de pé. Que se sente.",
+&"anderson": "Mil quilos, dois dentes e nenhum botão de desligar. Vou precisar improvisar.",
+&"pedro": "Olha o tamanho desse trapézio! Você treina onde, fera?"
 })
 
 [sub_resource type="Resource" id="fala_2"]

@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Pedra em roda. Lá na roça isso era fogueira, viola e conta pra dividir.",
 &"serginho": "Pedra em círculo, bem espaçada. Alguém aqui tem capricho.",
 &"rael": "Pedras de mãos dadas, em roda. Até elas têm alguém.",
-&"mauricio": "Assembleia de pedras, sem ata. Nula de pleno direito."
+&"mauricio": "Assembleia de pedras, sem ata. Nula de pleno direito.",
+&"anderson": "Pedras em círculo, tudo alinhado. Parece página de teste.",
+&"pedro": "Um círculo certinho para alongar. Bora girar esse quadril!"
 })

@@ -18,7 +18,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "O senhor vende fiado?",
 &"serginho": "Um cogumelo atendendo. Eu já trabalhei com gente mais verde.",
 &"rael": "Que chapéu lindo. O senhor é casado?",
-&"mauricio": "Alvará de funcionamento, por favor."
+&"mauricio": "Alvará de funcionamento, por favor.",
+&"anderson": "Que cogumelo é esse na sua cabeça? Tem ficha técnica?",
+&"pedro": "E aí, mestre! Tem alguma coisa com proteína?"
 })
 
 [sub_resource type="Resource" id="fala_3"]

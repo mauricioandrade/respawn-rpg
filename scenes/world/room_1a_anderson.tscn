@@ -1,0 +1,326 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/1a_raio.tres" id="1a_raio_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_1a_anderson.png" id="chao_1a_anderson_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/pagina_erro.png" id="pagina_erro_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/low_wall.tscn" id="low_wall_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/stump.tscn" id="stump_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/arvore_partida.tres" id="arvore_partida_tres"]
+[ext_resource type="Resource" path="res://data/examine/pagina_perdida.tres" id="pagina_perdida_tres"]
+[ext_resource type="Resource" path="res://data/examine/placa_queimada.tres" id="placa_queimada_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_1a_anderson_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="StandardMaterial3D" id="charred"]
+albedo_color = Color(0.1, 0.075, 0.07, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="ember"]
+albedo_color = Color(1, 0.4, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.35, 0.08, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="CylinderMesh" id="cil_0_95_1_25_1_2_442"]
+material = SubResource("charred")
+top_radius = 0.95
+bottom_radius = 1.25
+height = 1.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_3_0_62_5_4_442"]
+material = SubResource("charred")
+top_radius = 0.3
+bottom_radius = 0.62
+height = 5.4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_28_0_6_4_6_442"]
+material = SubResource("charred")
+top_radius = 0.28
+bottom_radius = 0.6
+height = 4.6
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_1_0_2_2_2_442"]
+material = SubResource("charred")
+top_radius = 0.1
+bottom_radius = 0.2
+height = 2.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_1_0_2_2_442"]
+material = SubResource("charred")
+top_radius = 0.1
+bottom_radius = 0.2
+height = 2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_05_0_3_1_1_611"]
+material = SubResource("ember")
+top_radius = 0.05
+bottom_radius = 0.3
+height = 1.1
+radial_segments = 12
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="smoke_mat"]
+shading_mode = 0
+vertex_color_use_as_albedo = true
+transparency = 1
+albedo_color = Color(0.6, 0.62, 0.7, 0.55)
+
+[sub_resource type="BoxMesh" id="smoke_mesh"]
+material = SubResource("smoke_mat")
+size = Vector3(0.22, 0.22, 0.22)
+
+[sub_resource type="BoxShape3D" id="splittreebody_shape"]
+size = Vector3(2.4, 2, 2.2)
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.09, 0.07, 0.08, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="scorch"]
+material = SubResource("soot")
+top_radius = 2.5
+bottom_radius = 2.5
+height = 0.03
+radial_segments = 18
+
+[node name="Room1A" instance=ExtResource("room_tscn")]
+opening = ExtResource("1a_raio_tres")
+opening_id = &"1a_despertar"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.58, 0.32, 1)
+light_energy = 2.3
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(0.9, 0.8, 0.85, 1)
+light_energy = 0.6
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_1a_anderson_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="SplitTree" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -4.4)
+
+[node name="Base" type="MeshInstance3D" parent="Props/SplitTree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+mesh = SubResource("cil_0_95_1_25_1_2_442")
+
+[node name="HalfLeft" type="MeshInstance3D" parent="Props/SplitTree"]
+transform = Transform3D(0.9131, -0.4078, 0, 0.4078, 0.9131, 0, 0, 0, 1, -1.451, 3.265, 0)
+mesh = SubResource("cil_0_3_0_62_5_4_442")
+
+[node name="HalfRight" type="MeshInstance3D" parent="Props/SplitTree"]
+transform = Transform3D(0.8776, 0.4794, 0, -0.4794, 0.8776, 0, 0, 0, 1, 1.453, 2.818, 0)
+mesh = SubResource("cil_0_28_0_6_4_6_442")
+
+[node name="Branch1" type="MeshInstance3D" parent="Props/SplitTree"]
+transform = Transform3D(0.4976, -0.8674, 0, 0.8674, 0.4976, 0, 0, 0, 1, -2.954, 4.747, 0)
+mesh = SubResource("cil_0_1_0_2_2_2_442")
+
+[node name="Branch2" type="MeshInstance3D" parent="Props/SplitTree"]
+transform = Transform3D(0.4085, 0.9128, 0, -0.9128, 0.4085, 0, 0, 0, 1, 2.813, 4.008, 0)
+mesh = SubResource("cil_0_1_0_2_2_442")
+
+[node name="Ember" type="MeshInstance3D" parent="Props/SplitTree"]
+transform = Transform3D(0.9988, -0.04998, 0, 0.04998, 0.9988, 0, 0, 0, 1, -0.02749, 1.549, 0.35)
+mesh = SubResource("cil_0_05_0_3_1_1_611")
+
+[node name="EmberLight" type="OmniLight3D" parent="Props/SplitTree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.8, 1.4)
+light_color = Color(1, 0.5, 0.2, 1)
+light_energy = 2.2
+omni_range = 6.0
+
+[node name="Smoke" type="CPUParticles3D" parent="Props/SplitTree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.8, 0.2)
+amount = 26
+lifetime = 3.2
+preprocess = 3.2
+mesh = SubResource("smoke_mesh")
+direction = Vector3(0.25, 1, 0)
+spread = 14.0
+gravity = Vector3(0.12, 0.25, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 1.5
+scale_amount_min = 0.5
+scale_amount_max = 1.4
+
+[node name="SplitTreeBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 1, -4.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/SplitTreeBody"]
+shape = SubResource("splittreebody_shape")
+
+[node name="Scorch" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0.02, -3.4)
+mesh = SubResource("scorch")
+
+[node name="Page" type="Sprite3D" parent="Props"]
+transform = Transform3D(0.94, 0.342, 0, 0, 0, 1, 0.342, -0.94, 0, -1.6, 0.08, -0.9)
+pixel_size = 0.034
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("pagina_erro_png")
+
+[node name="BurntPost" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.4, 1.2, -3.6)
+use_collision = true
+size = Vector3(0.24, 2.4, 0.24)
+material = SubResource("charred")
+
+[node name="BurntBoard" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.5, 2.1, -3.44)
+use_collision = false
+size = Vector3(2, 0.9, 0.14)
+material = SubResource("charred")
+
+[node name="LowWall1" parent="Props" instance=ExtResource("low_wall_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 0, -5.6)
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0, -3.2)
+
+[node name="Stump1" parent="Props" instance=ExtResource("stump_tscn")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, -0, 0, 0.8, -9.6, 0, -4.6)
+
+[node name="Stump2" parent="Props" instance=ExtResource("stump_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 10.6, 0, -3.4)
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -15.4, 0, -8.6)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -10.6, 0, -9.5)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 0.6, 0, -10.4)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 4.6, 0, -8.6)
+
+[node name="Tree5" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 9.6, 0, -9.5)
+
+[node name="Tree6" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 14, 0, -10.4)
+
+[node name="Tree7" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -17, 0, 1)
+
+[node name="Tree8" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -20, 0, 0.1)
+
+[node name="Tree9" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, 17.4, 0, 4.6)
+
+[node name="Tree10" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 20.6, 0, 3.7)
+
+[node name="Tree11" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -17.4, 0, 2.8)
+
+[node name="Tree12" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, -20, 0, 4.6)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.6, 0, -3.6)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, 5.4)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0, 5.5)
+
+[node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0, -5.4)
+
+[node name="Start" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, 0.6)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.5, 0, 1.8)
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1b.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Tree" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -2.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("arvore_partida_tres")
+radius = 1.9
+
+[node name="Page" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 0, -0.9)
+script = ExtResource("examine_point_gd")
+data = ExtResource("pagina_perdida_tres")
+radius = 1.5
+
+[node name="Board" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.4, 0, -2.8)
+script = ExtResource("examine_point_gd")
+data = ExtResource("placa_queimada_tres")
+radius = 1.7
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, 0.6)
+
+[editable path="Ambience"]

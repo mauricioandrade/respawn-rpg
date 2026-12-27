@@ -1,0 +1,245 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/1a_treino.tres" id="1a_treino_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_1a_pedro.png" id="chao_1a_pedro_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/straw_dummy.tscn" id="straw_dummy_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/alvo_palha.png" id="alvo_palha_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/stone_weight.tscn" id="stone_weight_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/hay_bale.tscn" id="hay_bale_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/boneco_palha.tres" id="boneco_palha_tres"]
+[ext_resource type="Resource" path="res://data/examine/alvo_palha.tres" id="alvo_palha_tres"]
+[ext_resource type="Resource" path="res://data/examine/peso_pedra.tres" id="peso_pedra_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_1a_pedro_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="BoxShape3D" id="targetbody_shape"]
+size = Vector3(1.8, 2, 0.8)
+
+[node name="Room1A" instance=ExtResource("room_tscn")]
+opening = ExtResource("1a_treino_tres")
+opening_id = &"1a_despertar"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.62, 0.32, 1)
+light_energy = 2.5
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(1, 0.79, 0.69, 1)
+light_energy = 0.6
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_1a_pedro_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="StrawDummy1" parent="Props" instance=ExtResource("straw_dummy_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.2, 0, -4.2)
+
+[node name="StrawDummy2" parent="Props" instance=ExtResource("straw_dummy_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.8, 0, -4.6)
+
+[node name="StrawDummy3" parent="Props" instance=ExtResource("straw_dummy_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -4.2)
+
+[node name="FenceTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 1.7, -6)
+use_collision = false
+size = Vector3(13, 0.2, 0.2)
+material = ExtResource("wood_tres")
+
+[node name="FenceMid" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 1, -6)
+use_collision = true
+size = Vector3(13, 0.2, 0.2)
+material = ExtResource("wood_tres")
+
+[node name="FencePost1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.6, 1.05, -6)
+use_collision = false
+size = Vector3(0.28, 2.1, 0.28)
+material = ExtResource("wood_tres")
+
+[node name="FencePost2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.1, 1.05, -6)
+use_collision = false
+size = Vector3(0.28, 2.1, 0.28)
+material = ExtResource("wood_tres")
+
+[node name="FencePost3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 1.05, -6)
+use_collision = false
+size = Vector3(0.28, 2.1, 0.28)
+material = ExtResource("wood_tres")
+
+[node name="FencePost4" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.1, 1.05, -6)
+use_collision = false
+size = Vector3(0.28, 2.1, 0.28)
+material = ExtResource("wood_tres")
+
+[node name="FencePost5" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.6, 1.05, -6)
+use_collision = false
+size = Vector3(0.28, 2.1, 0.28)
+material = ExtResource("wood_tres")
+
+[node name="FencePost6" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.9, 1.05, -6)
+use_collision = false
+size = Vector3(0.28, 2.1, 0.28)
+material = ExtResource("wood_tres")
+
+[node name="Target" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 1.55, -4.4)
+pixel_size = 0.048
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("alvo_palha_png")
+
+[node name="TargetBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 1, -4.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/TargetBody"]
+shape = SubResource("targetbody_shape")
+
+[node name="StoneWeight1" parent="Props" instance=ExtResource("stone_weight_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0, -3.6)
+
+[node name="HayBale1" parent="Props" instance=ExtResource("hay_bale_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.2, 0, -4.8)
+
+[node name="HayBale2" parent="Props" instance=ExtResource("hay_bale_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 10.4, 0, -4.2)
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.2, 0, -4.6)
+
+[node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 0, -3)
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -15.4, 0, -8.8)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -10, 0, -9.7)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -4.6, 0, -10.6)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 0.8, 0, -8.8)
+
+[node name="Tree5" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 6.4, 0, -9.7)
+
+[node name="Tree6" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 11.4, 0, -10.6)
+
+[node name="Tree7" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 15.6, 0, -8.8)
+
+[node name="Tree8" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -17, 0, 1)
+
+[node name="Tree9" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -20, 0, 0.1)
+
+[node name="Tree10" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, 17.4, 0, 4.6)
+
+[node name="Tree11" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 20.6, 0, 3.7)
+
+[node name="Tree12" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -17.4, 0, 2.8)
+
+[node name="Tree13" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, -20, 0, 4.6)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, 5.4)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0, 5.5)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.8, 0, -5)
+
+[node name="Start" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, 0.6)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.5, 0, 1.8)
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1b.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Dummies" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.8, 0, -2.8)
+script = ExtResource("examine_point_gd")
+data = ExtResource("boneco_palha_tres")
+radius = 2.2
+
+[node name="Target" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.4, 0, -3.2)
+script = ExtResource("examine_point_gd")
+data = ExtResource("alvo_palha_tres")
+radius = 1.7
+
+[node name="Weight" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0, -2.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("peso_pedra_tres")
+radius = 2.2
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, 0.6)
+
+[editable path="Ambience"]

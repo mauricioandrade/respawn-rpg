@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Um bloco desse tamanho? Deixa quieto, sô. Tem outro caminho.",
 &"serginho": "Isso não empilha, não rola e não tem etiqueta. Não é da minha seção.",
 &"rael": "Pedra não tem veio, não tem cheiro, não tem jeito. Nunca me dei bem com pedra.",
-&"mauricio": "Bloco de pedra em via de passagem. Notifique-se o proprietário."
+&"mauricio": "Bloco de pedra em via de passagem. Notifique-se o proprietário.",
+&"anderson": "Bloco atolado no caminho. Sem bandeja para abrir, não é comigo.",
+&"pedro": "Isso é peso morto. Meu negócio é barra, não bloco."
 })

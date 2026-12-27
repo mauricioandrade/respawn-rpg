@@ -11,5 +11,7 @@ lines = Dictionary[StringName, String]({
 &"gustavo": "Olha o tamanho desse risco. Cê tá doido, eu não chego perto disso nem pago.",
 &"serginho": "Bateram com força aqui. Se fosse no corredor três, eu ouvia até do estoque.",
 &"rael": "Que mordida apaixonada. Tomara que não seja comigo.",
-&"mauricio": "Marca de presa. A perícia sou eu. O laudo é: javali."
+&"mauricio": "Marca de presa. A perícia sou eu. O laudo é: javali.",
+&"anderson": "Marca de dente. Isso não está coberto pela garantia.",
+&"pedro": "Que mordida! Esse aí não pula a perna. Nem o pescoço."
 })

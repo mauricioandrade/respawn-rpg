@@ -1,0 +1,346 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_1e_anderson.png" id="chao_1e_anderson_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/brick.tres" id="brick_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Material" path="res://scenes/world/materials/iron.tres" id="iron_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/estante_frascos.png" id="estante_frascos_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/alambique.png" id="alambique_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/barrel.tscn" id="barrel_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/bush.tscn" id="bush_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/skill_shrine.gd" id="skill_shrine_gd"]
+[ext_resource type="Resource" path="res://data/skills/formula_verde.tres" id="formula_verde_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/1e_formula_verde.tres" id="1e_formula_verde_tres"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/alambique.tres" id="alambique_tres"]
+[ext_resource type="Resource" path="res://data/examine/estante_frascos.tres" id="estante_frascos_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_1e_anderson_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(34, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="BoxShape3D" id="tablebody_shape"]
+size = Vector3(4.4, 2, 1.4)
+
+[sub_resource type="CylinderMesh" id="cil_1_15_0_8_1_3_216"]
+material = ExtResource("iron_tres")
+top_radius = 1.15
+bottom_radius = 0.8
+height = 1.3
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_25_1_2_0_14_216"]
+material = ExtResource("iron_tres")
+top_radius = 1.25
+bottom_radius = 1.2
+height = 0.14
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="brew"]
+albedo_color = Color(0.3, 0.9, 0.3, 1)
+emission_enabled = true
+emission = Color(0.3, 1, 0.35, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="CylinderMesh" id="cil_1_08_1_08_0_04_445"]
+material = SubResource("brew")
+top_radius = 1.08
+bottom_radius = 1.08
+height = 0.04
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="bubble_mat"]
+shading_mode = 0
+albedo_color = Color(0.6, 1.3, 0.55, 1)
+
+[sub_resource type="BoxMesh" id="bubble_mesh"]
+material = SubResource("bubble_mat")
+size = Vector3(0.14, 0.14, 0.14)
+
+[sub_resource type="BoxShape3D" id="cauldronbody_shape"]
+size = Vector3(2.4, 2, 2.2)
+
+[node name="Room1E" instance=ExtResource("room_tscn")]
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.55, 0.3, 1)
+light_energy = 1.9
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(0.82, 0.86, 1, 1)
+light_energy = 0.6
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_1e_anderson_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 5.0
+
+[node name="BackWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1, 2.2, -6.6)
+use_collision = true
+size = Vector3(13, 4.4, 0.5)
+material = ExtResource("brick_tres")
+
+[node name="BackWallHigh" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.4, 5.2, -6.6)
+use_collision = false
+size = Vector3(4, 1.6, 0.5)
+material = ExtResource("brick_tres")
+
+[node name="SideWall" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 1.5, -5.4)
+use_collision = true
+size = Vector3(0.5, 3, 2.6)
+material = ExtResource("brick_tres")
+
+[node name="WallTop" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 4.5, -6.6)
+use_collision = false
+size = Vector3(9, 0.3, 0.8)
+material = ExtResource("slab_tres")
+
+[node name="Shelf1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.6, 2.4, -6.28)
+pixel_size = 0.0555
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("estante_frascos_png")
+
+[node name="Shelf2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 2.4, -6.28)
+pixel_size = 0.0555
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("estante_frascos_png")
+
+[node name="Table" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.6, 1.4, -4.4)
+use_collision = false
+size = Vector3(4.4, 0.2, 1.4)
+material = ExtResource("wood_tres")
+
+[node name="TableLeg1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3.7, 0.7, -4.4)
+use_collision = false
+size = Vector3(0.24, 1.4, 1.2)
+material = ExtResource("wood_tres")
+
+[node name="TableLeg2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.5, 0.7, -4.4)
+use_collision = false
+size = Vector3(0.24, 1.4, 1.2)
+material = ExtResource("wood_tres")
+
+[node name="TableBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.6, 1, -4.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/TableBody"]
+shape = SubResource("tablebody_shape")
+
+[node name="Still" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 2.83, -4.2)
+pixel_size = 0.0416667
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("alambique_png")
+
+[node name="Cauldron" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -3.8)
+
+[node name="Pot" type="MeshInstance3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("cil_1_15_0_8_1_3_216")
+
+[node name="Rim" type="MeshInstance3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+mesh = SubResource("cil_1_25_1_2_0_14_216")
+
+[node name="Brew" type="MeshInstance3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+mesh = SubResource("cil_1_08_1_08_0_04_445")
+
+[node name="CauldronFoot1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.7, 0.2, -3.3)
+use_collision = false
+size = Vector3(0.3, 0.4, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="CauldronFoot2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.1, 0.2, -3.3)
+use_collision = false
+size = Vector3(0.3, 0.4, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="CauldronFoot3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0.2, -4.5)
+use_collision = false
+size = Vector3(0.3, 0.4, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="BrewLight" type="OmniLight3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.5, 0.6)
+light_color = Color(0.45, 1, 0.45, 1)
+light_energy = 2.6
+omni_range = 6.0
+
+[node name="Bubbles" type="CPUParticles3D" parent="Props/Cauldron"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.75, 0)
+amount = 12
+lifetime = 1.6
+preprocess = 1.6
+mesh = SubResource("bubble_mesh")
+emission_shape = 1
+emission_sphere_radius = 0.7
+direction = Vector3(0, 1, 0)
+spread = 8.0
+gravity = Vector3(0, 0.2, 0)
+initial_velocity_min = 0.5
+initial_velocity_max = 1.0
+scale_amount_min = 0.4
+scale_amount_max = 1.0
+
+[node name="CauldronBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 1, -3.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/CauldronBody"]
+shape = SubResource("cauldronbody_shape")
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.2, 0, -4.8)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.4, 0, -4.4)
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 0, -3.4)
+
+[node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.6, 0, -2.4)
+
+[node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -15.4, 0, -8.8)
+
+[node name="Tree2" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -11, 0, -9.7)
+
+[node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -7.4, 0, -10.6)
+
+[node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 9.6, 0, -8.8)
+
+[node name="Tree5" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, 12.6, 0, -9.7)
+
+[node name="Tree6" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, 15.8, 0, -10.6)
+
+[node name="Tree7" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -17, 0, 3)
+
+[node name="Tree8" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 17, 0, 2.1)
+
+[node name="Tree9" parent="Props" instance=ExtResource("tree_tscn")]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, 18.6, 0, 1.2)
+
+[node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, 5.3)
+
+[node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, 5.4)
+
+[node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10, 0, 4.8)
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.8)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1g.tscn"
+target_spawn = &"FromRouteAnderson"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Shrine" type="Node3D" parent="Props" node_paths=PackedStringArray("point")]
+script = ExtResource("skill_shrine_gd")
+id = &"1e_formula_verde"
+skill = ExtResource("formula_verde_tres")
+point = NodePath("../../ExaminePoints/Cauldron")
+lesson = ExtResource("1e_formula_verde_tres")
+
+[node name="Cauldron" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -2)
+script = ExtResource("examine_point_gd")
+action = "Examinar"
+radius = 2
+
+[node name="Still" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, -3.1)
+script = ExtResource("examine_point_gd")
+data = ExtResource("alambique_tres")
+radius = 1.8
+
+[node name="Shelf" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.6, 0, -5)
+script = ExtResource("examine_point_gd")
+data = ExtResource("estante_frascos_tres")
+radius = 1.9
+
+[node name="Slimes" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.4, 0, 2.8)
+id = &"1e_gosmas_anderson"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("gosma_de_musgo_tres"), ExtResource("gosma_de_musgo_tres")])
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.8)
+
+[editable path="Ambience"]

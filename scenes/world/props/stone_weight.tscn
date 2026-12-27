@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+
+[sub_resource type="StandardMaterial3D" id="stone_dark"]
+albedo_color = Color(0.3, 0.31, 0.42, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="cil_0_09_0_09_5_66"]
+material = ExtResource("wood_tres")
+top_radius = 0.09
+bottom_radius = 0.09
+height = 5
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_1_1_0_36_788"]
+material = SubResource("stone_dark")
+top_radius = 1
+bottom_radius = 1
+height = 0.36
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_7_0_7_0_24_788"]
+material = SubResource("stone_dark")
+top_radius = 0.7
+bottom_radius = 0.7
+height = 0.24
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(4.8, 2, 1.2)
+
+[node name="StoneWeight" type="Node3D"]
+
+[node name="Bar" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.5, 0)
+mesh = SubResource("cil_0_09_0_09_5_66")
+
+[node name="Leg1" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.2, 0.75, 0)
+size = Vector3(0.24, 1.5, 0.7)
+material = ExtResource("wood_tres")
+
+[node name="Leg2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.2, 0.75, 0)
+size = Vector3(0.24, 1.5, 0.7)
+material = ExtResource("wood_tres")
+
+[node name="Disc1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -2.1, 1.5, 0)
+mesh = SubResource("cil_1_1_0_36_788")
+
+[node name="Disc2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 2.1, 1.5, 0)
+mesh = SubResource("cil_1_1_0_36_788")
+
+[node name="DiscSmall1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -1.75, 1.5, 0)
+mesh = SubResource("cil_0_7_0_7_0_24_788")
+
+[node name="DiscSmall2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 1.75, 1.5, 0)
+mesh = SubResource("cil_0_7_0_7_0_24_788")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")
