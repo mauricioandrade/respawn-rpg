@@ -85,7 +85,17 @@ Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender cort
 - **Mokutoco: Floresta de Farpas:** espinhos e estacas de madeira. Sangramento de 20% da vida.
 - **Mil Tapas de Tora:** uma estátua de mil mãos estapeia o herói. 45% de dano.
 
-Faltam: Rito Jogos, Tonho Strala, Bolsolauro, Hepson e o general do Binga.
+**Rito Jogos** (Daniel): *provocação a definir. Porcentagens a definir.*
+- **Restrição:** causa dano e deixa o Daniel um turno sem poder agir.
+- **Chora Noob:** causa dano e aumenta o dano do próximo golpe dela.
+- **Juízo Final:** avisado um turno antes. Causa o dano máximo se o Daniel usar o Carry.
+
+**Bolsolauro** (Mauricio): *provocação a definir. Porcentagens a definir; golpes em análise.*
+- **Rachadinha:** causa dano e deixa Ruptura: o herói sofre dano por 2 turnos.
+- **Esquerdalha:** deixa o herói tonto por 2 turnos: os ataques dele saem mais fracos.
+- **Comunistinha:** causa muito dano.
+
+Faltam: Tonho Strala, Hepson, o general do Binga, e a provocação e os números de Rito Jogos e Bolsolauro.
 
 - As imagens ficam em `referencias/generais/`, fora do repositório.
 - São caricaturas: parecidas de propósito, para reconhecer na hora, mas com desenho nosso em pixel art, não cópia. É tudo ficção.
