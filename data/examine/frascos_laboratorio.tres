@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Tudo sem tampa e do lado do bico de gás. Vou respirar devagar.",
+&"anderson": "Frascos sem rótulo. Um deles é tinta magenta. Reconheço pelo desperdício.",
+&"rael": "Perfume, será? ... Não era perfume."
+})

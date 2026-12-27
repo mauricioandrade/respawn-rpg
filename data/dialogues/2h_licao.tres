@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Um banco de questões inteiro, com gabarito. Cem provas que ninguém estava esperando.",
+&"mauricio": "Regimento interno, artigo nono: pedido de cura fora do prazo será negado.",
+&"daniel": "Tem um espírito sentado aqui, lendo. Ele levantou a cabeça e perguntou se eu estou bem."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Guardem o material. Uma folha por fila, e ninguém olha para o lado.",
+&"mauricio": "Então existe base legal para isso. Que coisa linda.",
+&"daniel": "Fazia tempo que ninguém perguntava. Vem. Você joga de suporte."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Dodo aprendeu Prova Surpresa! Acerta todos e tira o dobro de Concentração.",
+&"mauricio": "Mauricio aprendeu Recurso Negado! Por 3 turnos o alvo não se cura nem se reforça.",
+&"daniel": "Daniel aprendeu Suporte! Um espírito que não ataca, mas cura todo turno."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

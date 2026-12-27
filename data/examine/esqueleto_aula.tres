@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Esse não levanta. Já esperei um pouco, para garantir.",
+&"anderson": "Modelo de anatomia, 206 peças, manual perdido. Prefiro impressora.",
+&"rael": "Ossinhos no lugar, postura firme. Só falta o coração. Eu entendo você."
+})

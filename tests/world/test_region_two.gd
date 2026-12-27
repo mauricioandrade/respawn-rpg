@@ -3,6 +3,21 @@ extends GutTest
 
 const SAVES: String = "user://test_region_two_saves"
 const SCHOOL_STAGE: String = "res://scenes/battle/battle_escola.tscn"
+const FAST: float = 20.0
+const TALK_TIMEOUT: float = 30.0
+## Herói, ponto da porta na 2D, verbo, sala, objeto da lição e habilidade.
+const ROUTES: Array[Array] = [
+	["dodo", "Library", "Empurrar", "room_2h", "Lectern", &"prova_surpresa"],
+	["mauricio", "Library", "Ler o mandado", "room_2h", "Lectern", &"recurso_negado"],
+	["daniel", "Library", "Mandar o espírito", "room_2h", "Lectern", &"suporte"],
+	["binga", "Laboratory", "Queimar", "room_2i", "Kit", &"barreira_de_calor"],
+	["anderson", "Laboratory", "Pingar solvente", "room_2i", "Kit", &"atolamento"],
+	["rael", "Laboratory", "Serrar", "room_2i", "Kit", &"coracao_partido"],
+	["pedro", "Court", "Levantar", "room_2j", "Board", &"carta_marcada"],
+	["serginho", "Court", "Empilhar", "room_2j", "Board", &"vencido"],
+	["gustavo", "Court", "Atirar", "room_2j", "Board", &"passa_o_pix"],
+]
+const DOORS: Array[String] = ["Library", "Laboratory", "Court"]
 
 
 func before_each() -> void:
@@ -42,7 +57,7 @@ func test_village_gate_opens_only_after_the_boar() -> void:
 
 
 func test_battles_inside_the_school_use_its_scenery() -> void:
-	for id: String in ["room_2c", "room_2d", "room_2e", "room_2f", "room_2g"]:
+	for id: String in ["room_2c", "room_2d", "room_2e", "room_2f", "room_2g", "room_2h", "room_2i", "room_2j"]:
 		assert_eq(_open(id).battle_stage, SCHOOL_STAGE, id)
 	for id: String in ["room_1b", "room_2b"]:
 		assert_eq(_open(id).battle_stage, BattleRequest.DEFAULT_STAGE, id)
@@ -57,10 +72,65 @@ func test_teachers_room_is_a_camp_with_a_shop() -> void:
 	assert_true((room.get_node("ShopUI") as ShopUI).visible)
 
 
-func test_closed_doors_only_get_a_comment() -> void:
-	var room := _open("room_2d")
-	for id: String in ["Library", "Laboratory", "Court"]:
-		assert_not_null((room.get_node("ExaminePoints/" + id) as ExaminePoint).data, id)
+func _begin(hero: String) -> void:
+	GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/aventura.tres"))
+
+
+func _point(room: Room, id: String) -> ExaminePoint:
+	return room.get_node("ExaminePoints/" + id)
+
+
+func _finish_talk(room: Room) -> void:
+	var interface: DialogueUI = room.get_node("DialogueUI")
+	Engine.time_scale = FAST
+	await wait_until(func() -> bool: return interface.is_playing, TALK_TIMEOUT)
+	assert_true(interface.is_playing, "ninguém falou nada")
+	var event := InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = true
+	while interface.is_playing:
+		interface.call("_unhandled_input", event)
+	await wait_process_frames(2)
+	assert_false(room.hero.is_busy())
+
+
+func test_each_hero_opens_one_door_and_learns_there(params: Array = use_parameters(ROUTES)) -> void:
+	_begin(params[0])
+	var crossroads := _open("room_2d")
+	for door: String in DOORS:
+		var is_his: bool = door == params[1]
+		assert_eq(_point(crossroads, door).data == null, is_his, door)
+		assert_false((crossroads.get_node("Exits/" + door) as RoomExit).monitoring, door)
+	assert_eq(_point(crossroads, params[1]).action, params[2])
+	_point(crossroads, params[1]).used.emit()
+	await _finish_talk(crossroads)
+	var exit: RoomExit = crossroads.get_node("Exits/" + params[1])
+	assert_true(exit.monitoring)
+	assert_eq(exit.destination(), WorldRooms.path(params[3]))
+	var closed_door: Node3D = _open("room_2d").get_node("Props/Door%s/Door" % params[1])
+	var opened: Node3D = crossroads.get_node("Props/Door%s/Door" % params[1])
+	assert_almost_eq(opened.position, closed_door.position, Vector3.ONE * 0.001, "os trancos não tiram a porta do lugar")
+	var again := _open("room_2d")
+	assert_true((again.get_node("Exits/" + params[1]) as RoomExit).monitoring, "continua aberta na volta")
+	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, SchoolDoor.OPEN_FRAME)
+	assert_eq(
+		_sprites(again.get_node("Props/Door" + params[1])), _sprites(crossroads.get_node("Props/Door" + params[1])),
+		"a porta aberta fica igual na volta"
+	)
+	var room := _open(params[3])
+	assert_not_null(crossroads.get_node_or_null("Spawns/%s" % (room.get_node("Exits/Left") as RoomExit).target_spawn))
+	_point(room, params[4]).used.emit()
+	await _finish_talk(room)
+	var known: Array = GameState.progress.known_skills().map(func(skill: SkillData) -> StringName: return skill.id)
+	assert_true(params[5] in known)
+	assert_false(_point(_open(params[3]), params[4]).is_active, "a lição é uma só")
+
+
+## Onde está cada desenho da porta, em centésimos, para comparar sem erro de conta.
+func _sprites(door: Node) -> Array:
+	return door.find_children("*", "Sprite3D", false, false).filter(
+		func(sprite: Node) -> bool: return not sprite.is_queued_for_deletion()
+	).map(func(sprite: Sprite3D) -> Vector3i: return Vector3i(sprite.position * 100.0))
 
 
 func test_boss_and_first_inspector_close_with_a_talk() -> void:

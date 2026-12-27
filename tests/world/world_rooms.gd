@@ -36,16 +36,26 @@ const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_2e": Vector2(8, 6),
 	"room_2f": Vector2(16, 7),
 	"room_2g": Vector2(12, 7),
+	"room_2h": Vector2(12, 7),
+	"room_2i": Vector2(12, 7),
+	"room_2j": Vector2(12, 7),
+}
+## Salas de rota divididas por três heróis.
+const SHARED: Dictionary[String, Array] = {
+	"room_2h": [&"dodo", &"mauricio", &"daniel"],
+	"room_2i": [&"binga", &"anderson", &"rael"],
+	"room_2j": [&"pedro", &"serginho", &"gustavo"],
 }
 
 const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 
 
-## Quem entra na sala: só o dono, se ela é exclusiva. A 1A sem nome é a do Binga.
+## Quem entra na sala: só os donos, se ela é exclusiva. A 1A sem nome é a do Binga.
 static func visitors(room: String) -> Array[StringName]:
 	var owners: Array[StringName] = HEROES.filter(func(hero: StringName) -> bool: return room.ends_with(hero))
 	if room == "room_1a":
 		owners = [&"binga"]
+	owners.assign(SHARED.get(room, owners))
 	return owners if not owners.is_empty() else HEROES
 
 

@@ -3,7 +3,10 @@ extends Node3D
 ## Lugar escondido onde o herói descobre uma habilidade nova.
 
 @export var id: StringName
+## Vazio quando cada herói aprende uma coisa diferente aqui.
 @export var skill: SkillData
+## Para salas divididas por mais de um herói. Chave: id do herói.
+@export var hero_skills: Dictionary[StringName, SkillData] = {}
 @export var point: ExaminePoint
 @export var lesson: DialogueData
 
@@ -18,6 +21,6 @@ func _ready() -> void:
 func _on_used() -> void:
 	point.is_active = false
 	await (owner as Room).talk(lesson)
-	GameState.progress.learn(skill)
+	GameState.progress.learn(hero_skills.get(GameState.hero_or_default().id, skill))
 	GameState.progress.clear(id)
 	GameState.save()

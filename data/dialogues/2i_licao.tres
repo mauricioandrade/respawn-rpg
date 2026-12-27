@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Um aluno anotou: calor sem faísca não explode. Nota dez para esse menino.",
+&"anderson": "Apostila rodada em mimeógrafo, toda amassada. Sei de cor o barulho que isso fez.",
+&"rael": "Um coração de vidro, de aula de anatomia. Rachado bem no meio. Usaram o meu de modelo."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Se eu segurar o calor em volta de mim, quem encostar é que se queima.",
+&"anderson": "Atolar folha, eu conserto. Atolar o golpe dos outros, eu faço de propósito.",
+&"rael": "Quanto mais ele quebra, mais ele corta. Então era para isso que servia."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga aprendeu Barreira de Calor! Protege por 2 turnos e queima quem bater.",
+&"anderson": "Anderson aprendeu Atolamento! O golpe sai pela metade, e o resto volta no dono.",
+&"rael": "Rael aprendeu Coração Partido! Quanto menos vida ele tem, mais forte bate."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

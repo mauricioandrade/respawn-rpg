@@ -35,11 +35,19 @@ func test_every_line_fits() -> void:
 	var label: Label = box.get_node("Text")
 	for file: String in ResourceLoader.list_directory(FOLDER):
 		var dialogue: DialogueData = load(FOLDER.path_join(file))
-		for hero: StringName in HEROES:
+		for hero: StringName in _speakers(file):
 			assert_gt(dialogue.lines_for(hero).size(), 0, "%s sem falas para %s" % [file, hero])
 			for line: DialogueLine in dialogue.lines_for(hero):
 				box.show_line("", load("res://assets/retratos/binga.png"), line.text_for(hero))
 				assert_lte(label.get_line_count(), TEXT_LINES, line.text_for(hero))
+
+
+## Quem ouve a conversa. As da sala dividida por três heróis só existem para os três.
+func _speakers(file: String) -> Array[StringName]:
+	const DOORS: Dictionary[String, String] = {
+		"2d_biblioteca.tres": "room_2h", "2d_laboratorio.tres": "room_2i", "2d_quadra.tres": "room_2j",
+	}
+	return WorldRooms.visitors(DOORS.get(file, "room_" + file.get_slice("_", 0)) if not file.begins_with("1") else "")
 
 
 func test_hero_text_replaces_the_common_one() -> void:
