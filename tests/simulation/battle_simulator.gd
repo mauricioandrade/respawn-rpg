@@ -50,9 +50,10 @@ func run(
 ## Devolve um Vector4 por batalha: x = quantos por cento chegaram e venceram, y = turnos,
 ## z = porcentagem da vida perdida e w = nível médio ao entrar.
 ## start: como ele chega à região. Sem ele, é o começo da campanha.
+## lesson: habilidade que ele aprende depois da luta lesson_step, já levando build para as seguintes.
 func run_path(
 	hero: HeroData, mode: ModeData, path: Array[Array], fights: int, random_seed: int,
-	start: ProgressSnapshot = null
+	start: ProgressSnapshot = null, lesson: SkillData = null, lesson_step: int = -1, build: Array[StringName] = []
 ) -> Array[Vector4]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = random_seed
@@ -81,10 +82,22 @@ func run_path(
 			var lost: float = 100.0 * (before - battle.hero.life) / battle.hero.max_life
 			totals[step] += Vector4(1.0, battle.turn, lost, level)
 			progress.win(battle)
+			if step == lesson_step:
+				progress.learn(lesson)
+				_equip(progress, build)
 	for step: int in path.size():
 		var wins: float = maxf(1.0, totals[step].x)
 		totals[step] = Vector4(100.0 * totals[step].x / fights, totals[step].y / wins, totals[step].z / wins, totals[step].w / wins)
 	return totals
+
+
+func _equip(progress: HeroProgress, build: Array[StringName]) -> void:
+	for skill: SkillData in progress.known_skills():
+		if progress.is_equipped(skill) and skill.id not in build:
+			progress.toggle(skill)
+	for skill: SkillData in progress.known_skills():
+		if skill.id in build and not progress.is_equipped(skill):
+			progress.toggle(skill)
 
 
 func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> void:
@@ -202,7 +215,11 @@ func _blocker(battle: Battle) -> SkillData:
 	if not battle.enemies[_target(battle)].intent().is_heavy:
 		return null
 	for skill: SkillData in battle.hero.data.skills:
-		if skill.intent_effect != SkillData.IntentEffect.NONE and _usable(battle, skill.id) != null:
+		var weakens: bool = (
+			skill.curse != null and skill.curse.returned_damage > 0.0
+			and not battle.enemies[_target(battle)].has_curse(skill.curse.status)
+		)
+		if (weakens or skill.intent_effect != SkillData.IntentEffect.NONE) and _usable(battle, skill.id) != null:
 			return skill
 	return null
 
@@ -227,7 +244,15 @@ func _first_usable(battle: Battle, ids: Array[StringName]) -> SkillData:
 
 
 func _play_dodo(battle: Battle) -> SkillData:
+	# O Reprovado só compensa a espera em quem já está ferido.
+	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	if _alive(battle) > 1 or enemy.concentration > 0.0 or enemy.missing_life_ratio() < 0.6:
+		return _first_usable(battle, [&"prova_surpresa", &"reprovado", &"expulso_de_sala"])
 	return _first_usable(battle, [&"reprovado", &"expulso_de_sala"])
+
+
+func _alive(battle: Battle) -> int:
+	return battle.enemies.filter(func(enemy: BattleEnemy) -> bool: return enemy.is_alive()).size()
 
 
 func _play_binga(battle: Battle) -> SkillData:
@@ -236,6 +261,9 @@ func _play_binga(battle: Battle) -> SkillData:
 	var is_soaked: bool = SOAKED in battle.enemies[_target(battle)].statuses
 	var bolts: Array[StringName] = [&"faisca", &"curto_circuito"]
 	var water: Array[StringName] = [&"jato", &"poca"]
+	var is_long: bool = is_group or battle.enemies[_target(battle)].life > 100.0
+	if is_long and battle.hero.barrier == null and _usable(battle, &"barreira_de_calor") != null:
+		return _usable(battle, &"barreira_de_calor")
 	if is_group:
 		bolts.reverse()
 		water.reverse()
@@ -249,6 +277,8 @@ func _play_gustavo(battle: Battle) -> SkillData:
 	var hero: BattleHero = battle.hero
 	if hero.aim() == BattleHero.Aim.STRONG:
 		return hero.data.basic_attack
+	if hero.gauge >= 60 and _usable(battle, &"passa_o_pix") != null:
+		return _usable(battle, &"passa_o_pix")
 	# Só pega emprestado enquanto a conta não estoura.
 	if hero.gauge + 50 < hero.data.gauge.maximum and _usable(battle, &"calote_geral") != null:
 		return _usable(battle, &"calote_geral")
@@ -262,6 +292,9 @@ func _play_gustavo(battle: Battle) -> SkillData:
 func _play_serginho(battle: Battle) -> SkillData:
 	var hero: BattleHero = battle.hero
 	var is_tagged: bool = TAGGED in battle.enemies[_target(battle)].statuses
+	# Em luta longa, as latas rendem mais tirando a vez do inimigo do que no arremesso.
+	if battle.enemies[_target(battle)].life > 60.0 and _usable(battle, &"vencido") != null:
+		return _usable(battle, &"vencido")
 	var piles: Array[StringName] = [&"queima_de_estoque", &"pilha_de_refri"]
 	var has_pile: bool = _first_usable(battle, piles) != hero.data.basic_attack
 	# Pilha quase cheia cai em alvo marcado; sem ela, a marca serve para os cortes.
@@ -284,6 +317,8 @@ func _play_rael(battle: Battle) -> SkillData:
 		return _usable(battle, &"cantada")
 	if enemy.marks >= hero.data.marks.maximum - 1:
 		return _first_usable(battle, finishers)
+	if hero.missing_life_ratio() > 0.35 and _usable(battle, &"coracao_partido") != null:
+		return _usable(battle, &"coracao_partido")
 	if hero.gauge >= 2:
 		return _first_usable(battle, [&"corte_serrado"])
 	# Só acelera de uma vez se der para aproveitar com a outra ação deste turno.
@@ -297,12 +332,19 @@ func _play_mauricio(battle: Battle) -> SkillData:
 	if enemy.marks >= 7:
 		return _first_usable(battle, [&"sentenca", &"arremesso_de_processo"])
 	var wanted: Array[StringName] = []
+	var can_heal: bool = enemy.data.phases.any(func(phase: EnemyPhaseData) -> bool: return phase.moves.any(_heals))
+	if (can_heal or enemy.data.moves.any(_heals)) and not enemy.has_curse(&"indeferido"):
+		wanted.append(&"recurso_negado")
 	if enemy.life > 100.0 and not enemy.has_curse(&"agravado"):
 		wanted.append(&"agravante")
 	if enemy.life > 40.0 and not enemy.has_curse(&"intimado"):
 		wanted.append(&"intimacao")
 	wanted.append(&"arremesso_de_processo")
 	return _first_usable(battle, wanted)
+
+
+func _heals(move: EnemyMoveData) -> bool:
+	return move.heal_ratio > 0.0 or move.drain > 0.0
 
 
 func _play_anderson(battle: Battle) -> SkillData:
@@ -339,6 +381,11 @@ func _play_pedro(battle: Battle) -> SkillData:
 	# A mão que já fecha uma combinação sozinha rende três golpes em uma ação.
 	if _usable(battle, &"chuva_de_cartas") != null:
 		return _usable(battle, &"chuva_de_cartas")
+	# Falta uma para a trinca e ela não está na mão: marca no baralho.
+	for mark: SkillData in _ways_to_use(battle):
+		if mark.next_card != null and hand.combo_with(mark.next_card) == CardHand.Combo.ALL_SAME:
+			if mark.next_card not in hand.cards and _usable(battle, mark.id) != null:
+				return mark
 	var last: CardData = hand.last_played
 	if last != null and hand.combo_with(last) == CardHand.Combo.ALL_SAME:
 		if _usable(battle, &"mais_uma_repeticao") != null and _card_score(battle, last) >= _card_score(battle, best):
@@ -350,6 +397,9 @@ func _play_daniel(battle: Battle) -> SkillData:
 	var hero: BattleHero = battle.hero
 	if hero.gauge >= HIGH_TILT:
 		return _first_usable(battle, [&"respira_fundo", &"invocar", &"espirito_bugado"])
+	var has_healer: bool = hero.summons.any(func(summon: ActiveSummon) -> bool: return summon.data.heal_ratio > 0.0)
+	if hero.missing_life_ratio() > 0.3 and not has_healer and _usable(battle, &"suporte") != null:
+		return _usable(battle, &"suporte")
 	# Um bugado basta: o mesmo inimigo não perde a vez duas vezes seguidas.
 	var wanted: Array[StringName] = [&"invocar"]
 	if not hero.summons.any(func(summon: ActiveSummon) -> bool: return summon.data.intent_effect != SkillData.IntentEffect.NONE):

@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_anderson.png" id="circulo_anderson"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/explosao_preta.png" id="explosao_preta"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_anderson")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.35, 0.85, 1, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.3
+sheet = ExtResource("papel")
+frames = 4
+fps = 16.0
+duration = 0.3
+loop_from = 0
+anchor = 0.6
+offset = Vector3(1, 0.1, 0.4)
+arc = 0.5
+copies = 3
+interval = 0.08
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.7
+sheet = ExtResource("explosao_preta")
+frames = 10
+fps = 20.0
+anchor = 0.45
+offset = Vector3(0, 0, 0.7)
+glow = 1.1
+sparks = 16
+spark_color = Color(1, 0.45, 0.75, 1)
+spark_speed = 6.0
+light_color = Color(0.35, 0.85, 1, 1)
+light_energy = 2.2
+shake = 0.16
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.74
+dim = 0.3
+zoom = 0.15
+hit_stop = 0.05
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

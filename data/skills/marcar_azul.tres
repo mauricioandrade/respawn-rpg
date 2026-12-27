@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/carta_marcada.tres" id="fx_carta_marcada"]
+[ext_resource type="Resource" path="res://data/cards/azul.tres" id="card"]
+
+[resource]
+script = ExtResource("1")
+id = &"marcar_azul"
+display_name = "Azul"
+description = "A próxima carta do baralho será azul."
+is_free = true
+magic_cost = 3
+effect = ExtResource("fx_carta_marcada")
+next_card = ExtResource("card")

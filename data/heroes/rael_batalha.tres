@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
 [ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/skills/coracao_partido.tres" id="coracao_partido"]
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/serrada.tres" id="serrada"]
 [ext_resource type="Resource" path="res://data/skills/corte_serrado.tres" id="corte_serrado"]
@@ -46,7 +47,7 @@ attack = 29.0
 defense = 17.0
 basic_attack = ExtResource("serrada")
 skills = Array[ExtResource("2")]([ExtResource("corte_serrado"), ExtResource("puxar_a_corda"), ExtResource("cantada")])
-later_skills = Array[ExtResource("2")]([ExtResource("corte_final")])
+later_skills = Array[ExtResource("2")]([ExtResource("corte_final"), ExtResource("coracao_partido")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
 marks = SubResource("marcas")

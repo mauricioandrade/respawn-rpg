@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CardData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/card_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/skills/carta_vermelha.tres" id="skill"]
+
+[resource]
+script = ExtResource("1")
+id = &"vermelha"
+display_name = "Vermelha"
+color = Color(0.95, 0.38, 0.32, 1)
+skill = ExtResource("skill")

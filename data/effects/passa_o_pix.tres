@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_gustavo.png" id="circulo_gustavo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/nota.png" id="nota"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/agiotas.png" id="agiotas"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_gustavo")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.55, 0.9, 0.4, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.3
+sheet = ExtResource("nota")
+frames = 4
+fps = 14.0
+duration = 0.32
+loop_from = 0
+anchor = 0.6
+offset = Vector3(1, 0.1, 0.4)
+arc = 0.6
+copies = 5
+interval = 0.06
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.66
+sheet = ExtResource("agiotas")
+frames = 8
+fps = 12.0
+anchor = 0.0
+stands = true
+offset = Vector3(0.4, 0, 0.7)
+glow = 1.1
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.86
+sheet = ExtResource("estrela")
+frames = 5
+fps = 20.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.5)
+glow = 1.3
+sparks = 30
+spark_color = Color(0.55, 0.9, 0.4, 1)
+spark_speed = 7.0
+light_color = Color(0.55, 0.9, 0.4, 1)
+light_energy = 2.0
+shake = 0.34
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.9
+dim = 0.45
+zoom = 0.25
+hit_stop = 0.1
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

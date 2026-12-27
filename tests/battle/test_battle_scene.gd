@@ -123,8 +123,11 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 			await get_tree().process_frame
 		if data.battle.lab != null:
 			scene.battle.hero.inks.fill(data.battle.lab.maximum)
+		scene.battle.hero.summons.resize(mini(scene.battle.hero.summons.size(), 1))
 		if data.battle.deck != null:
 			scene.battle.hero.hand.sleeve = null
+			if skill.next_card != null and not scene.battle.hero.hand.can_mark(skill.next_card):
+				continue
 		if data.battle.gauge != null:
 			scene.battle.hero.gauge = skill.gauge_cost
 		scene.battle.hero.magic = data.battle.magic

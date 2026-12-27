@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/vencido.tres" id="fx_vencido"]
+
+[resource]
+script = ExtResource("1")
+id = &"vencido"
+display_name = "Vencido"
+description = "Cancela o golpe. Não pega em magia."
+scope = 1
+gauge_cost = 3
+intent_effect = 1
+spares_spells = true
+effect = ExtResource("fx_vencido")

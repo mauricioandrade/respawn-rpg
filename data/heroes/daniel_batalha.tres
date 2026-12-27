@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/skills/respira_fundo.tres" id="respira_fundo"]
 [ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
 [ext_resource type="Resource" path="res://data/skills/lag.tres" id="lag"]
+[ext_resource type="Resource" path="res://data/skills/suporte.tres" id="suporte"]
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/espirito_bugado.tres" id="espirito_bugado"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_espirito_bugado.tres" id="lesson"]
@@ -34,6 +35,6 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_fundo")])
-later_skills = Array[ExtResource("2")]([ExtResource("lag")])
+later_skills = Array[ExtResource("2")]([ExtResource("lag"), ExtResource("suporte")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao")])

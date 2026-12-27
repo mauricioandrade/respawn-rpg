@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skills/atolamento.tres" id="atolamento"]
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/jato_de_tinta.tres" id="jato_de_tinta"]
 [ext_resource type="Resource" path="res://data/skills/formula_vermelha.tres" id="formula_vermelha"]
@@ -37,6 +38,6 @@ attack = 27.0
 defense = 16.0
 basic_attack = ExtResource("jato_de_tinta")
 skills = Array[ExtResource("2")]([ExtResource("formula_vermelha"), ExtResource("formula_azul"), ExtResource("trocar_cartucho")])
-later_skills = Array[ExtResource("2")]([ExtResource("formula_verde")])
+later_skills = Array[ExtResource("2")]([ExtResource("formula_verde"), ExtResource("atolamento")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
 lab = SubResource("tintas")

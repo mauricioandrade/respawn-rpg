@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
 [ext_resource type="Script" path="res://core/combat/gauge_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/skills/vencido.tres" id="vencido"]
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/estiletada.tres" id="estiletada"]
 [ext_resource type="Resource" path="res://data/skills/etiqueta.tres" id="etiqueta"]
@@ -32,6 +33,6 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("estiletada")
 skills = Array[ExtResource("2")]([ExtResource("etiqueta"), ExtResource("pega_no_fundo")])
-later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri")])
+later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResource("vencido")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao")])

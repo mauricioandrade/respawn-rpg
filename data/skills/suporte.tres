@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/suporte.tres" id="fx_suporte"]
+[ext_resource type="Resource" path="res://data/effects/suporte_cura.tres" id="fx_cura"]
+
+[sub_resource type="AtlasTexture" id="ghost"]
+atlas = ExtResource("3")
+region = Rect2(55, 21, 16, 20)
+
+[sub_resource type="Resource" id="spirit"]
+script = ExtResource("2")
+display_name = "Suporte"
+sprite = SubResource("ghost")
+heal_ratio = 0.07
+tint = Color(0.62, 1.1, 0.7, 1)
+turns = 3
+limit = 2
+absorption = 0.12
+effect = ExtResource("fx_cura")
+
+[resource]
+script = ExtResource("1")
+id = &"suporte"
+display_name = "Suporte"
+description = "Espírito que cura 7% por turno. Dura 3."
+magic_cost = 7
+summon = SubResource("spirit")
+effect = ExtResource("fx_suporte")

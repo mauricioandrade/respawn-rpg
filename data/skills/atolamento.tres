@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/atolamento.tres" id="fx_atolamento"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"atolado"
+hit_multiplier = 0.5
+returned_damage = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"atolamento"
+display_name = "Atolamento"
+description = "Metade do golpe dele volta nele mesmo."
+scope = 1
+power = 10.0
+effect = ExtResource("fx_atolamento")
+curse = SubResource("curse")
+ink_cost = Array[int]([1, 1, 1])

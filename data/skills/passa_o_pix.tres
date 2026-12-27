@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/passa_o_pix.tres" id="fx_passa_o_pix"]
+
+[resource]
+script = ExtResource("1")
+id = &"passa_o_pix"
+display_name = "Passa o Pix"
+description = "Joga a Dívida nele e zera a conta."
+scope = 1
+magic_cost = 6
+power = 16.0
+power_per_gauge = 0.6
+empties_gauge = true
+effect = ExtResource("fx_passa_o_pix")

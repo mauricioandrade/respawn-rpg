@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/skills/faisca.tres" id="faisca"]
 [ext_resource type="Resource" path="res://data/skills/reabastecer.tres" id="reabastecer"]
 [ext_resource type="Resource" path="res://data/skills/poca.tres" id="poca"]
+[ext_resource type="Resource" path="res://data/skills/barreira_de_calor.tres" id="barreira_de_calor"]
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/curto_circuito.tres" id="curto_circuito"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_curto_circuito.tres" id="lesson"]
@@ -26,5 +27,5 @@ attack = 36.0
 defense = 14.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), ExtResource("reabastecer")])
-later_skills = Array[ExtResource("2")]([ExtResource("poca")])
+later_skills = Array[ExtResource("2")]([ExtResource("poca"), ExtResource("barreira_de_calor")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao")])

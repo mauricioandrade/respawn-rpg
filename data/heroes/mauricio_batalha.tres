@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/hero_battle_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/skills/recurso_negado.tres" id="recurso_negado"]
 [ext_resource type="Script" path="res://core/combat/fusion_data.gd" id="fusion"]
 [ext_resource type="Resource" path="res://data/skills/martelada.tres" id="martelada"]
 [ext_resource type="Resource" path="res://data/skills/intimacao.tres" id="intimacao"]
@@ -35,6 +36,6 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("martelada")
 skills = Array[ExtResource("2")]([ExtResource("intimacao"), ExtResource("arremesso_de_processo"), ExtResource("agravante"), ExtResource("sentenca")])
-later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva")])
+later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva"), ExtResource("recurso_negado")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao")])
 marks = SubResource("marcas")

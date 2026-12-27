@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/recurso_negado.tres" id="fx_recurso_negado"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_script")
+status = &"indeferido"
+turns = 3
+blocks_recovery = true
+
+[resource]
+script = ExtResource("1")
+id = &"recurso_negado"
+display_name = "Recurso Negado"
+description = "Sem cura nem reforço por 3 turnos. +2 anos."
+scope = 1
+magic_cost = 4
+power = 26.0
+marks = 2
+effect = ExtResource("fx_recurso_negado")
+curse = SubResource("curse")

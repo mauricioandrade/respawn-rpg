@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/prova_surpresa.tres" id="fx_prova_surpresa"]
+
+[resource]
+script = ExtResource("1")
+id = &"prova_surpresa"
+display_name = "Prova Surpresa"
+description = "Acerta todos. Dobro na Concentração."
+scope = 2
+gauge_cost = 2
+power = 52.0
+concentration_multiplier = 2.0
+effect = ExtResource("fx_prova_surpresa")
