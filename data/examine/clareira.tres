@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Um círculo de pedras. Alguém deu aula ao ar livre aqui, que inveja.",
 &"daniel": "Círculo no meio da clareira. Ou é ritual ou é área de luta. Ou os dois.",
 &"gustavo": "Pedra em roda. Lá na roça isso era fogueira, viola e conta pra dividir.",
-&"serginho": "Pedra em círculo, bem espaçada. Alguém aqui tem capricho."
+&"serginho": "Pedra em círculo, bem espaçada. Alguém aqui tem capricho.",
+&"rael": "Pedras de mãos dadas, em roda. Até elas têm alguém.",
+&"mauricio": "Assembleia de pedras, sem ata. Nula de pleno direito."
 })

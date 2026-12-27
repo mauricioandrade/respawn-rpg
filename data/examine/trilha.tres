@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Pegadas. Quatro dedos, passo largo, indo para o leste. Excelente material de aula.",
 &"daniel": "Pegada gigante no chão. Isso é aviso de chefe, todo mundo sabe.",
 &"gustavo": "Pegada grande, indo pra lá. Então eu vou... pra lá também, uai. Só tem um caminho.",
-&"serginho": "Pegada no piso todo. E quem limpa depois?"
+&"serginho": "Pegada no piso todo. E quem limpa depois?",
+&"rael": "Pegada grande, passo firme. Quem será? Já estou curioso.",
+&"mauricio": "Pegadas. O suspeito seguiu para o leste. A diligência continua."
 })

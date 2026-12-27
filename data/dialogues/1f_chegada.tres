@@ -16,7 +16,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Um cogumelo comerciante. A biologia que me perdoe.",
 &"daniel": "Vendedor antes do chefe. Então tem chefe.",
 &"gustavo": "O senhor vende fiado?",
-&"serginho": "Um cogumelo atendendo. Eu já trabalhei com gente mais verde."
+&"serginho": "Um cogumelo atendendo. Eu já trabalhei com gente mais verde.",
+&"rael": "Que chapéu lindo. O senhor é casado?",
+&"mauricio": "Alvará de funcionamento, por favor."
 })
 
 [sub_resource type="Resource" id="fala_3"]

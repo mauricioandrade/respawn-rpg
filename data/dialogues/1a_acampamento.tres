@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Mato, madeira e uma serra na mão. Se isso é a morte, ela tem bom gosto."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Será que ela está bem? A moça das tábuas. Eu nem perguntei o nome."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Adiante. O amor da minha vida pode estar atrás da próxima árvore. Eu serro e descubro."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

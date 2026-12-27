@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Que lâmina... Redonda, brilhante, cheia de dente. Oi. Você vem sempre aqui?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Entendi. Você corta pouco, corta sempre, e no fim corta tudo de uma vez."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Ninguém nunca me explicou o amor assim."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Rael aprendeu Corte Final! Gasta as marcas de corte do inimigo num golpe só."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Quanto mais marcas, maior o dano. Três golpes com marca, e aí o Corte Final."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Esse eu empurro. Só preciso me aquecer antes, que a coluna já deu aula demais.",
 &"daniel": "Nem pensar. Eu pedia ajuda até pra abrir pote de azeitona.",
 &"gustavo": "Um bloco desse tamanho? Deixa quieto, sô. Tem outro caminho.",
-&"serginho": "Isso não empilha, não rola e não tem etiqueta. Não é da minha seção."
+&"serginho": "Isso não empilha, não rola e não tem etiqueta. Não é da minha seção.",
+&"rael": "Pedra não tem veio, não tem cheiro, não tem jeito. Nunca me dei bem com pedra.",
+&"mauricio": "Bloco de pedra em via de passagem. Notifique-se o proprietário."
 })

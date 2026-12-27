@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "O portão da vila. Fechado para reforma, pelo visto.",
 &"daniel": "Portão fechado. Conteúdo que ainda vai sair, sei como é.",
 &"gustavo": "Trancado. Quando é pra eu entrar tranca, quando é pra eu sair também.",
-&"serginho": "Fechado. Volta amanhã, a partir das oito."
+&"serginho": "Fechado. Volta amanhã, a partir das oito.",
+&"rael": "Fechado. Conheço essa resposta.",
+&"mauricio": "Portão fechado sem despacho fundamentado. Voltarei com o recurso."
 })

@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "A corda está alta demais. E em cadeira eu não subo mais.",
 &"daniel": "A corda está lá em cima. Sabia que ia faltar um arqueiro nesse time.",
 &"gustavo": "Uma corda lá no alto. Com uma flechada eu baixo esse trem.",
-&"serginho": "Ponte erguida e corda lá no alto. A escada ficou no mercado."
+&"serginho": "Ponte erguida e corda lá no alto. A escada ficou no mercado.",
+&"rael": "Um nó lá no alto. Minha serra é forte, mas não voa.",
+&"mauricio": "Ponte içada sem aviso prévio. Cabe multa."
 })

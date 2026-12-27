@@ -11,7 +11,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Musgo no lombo e cara de poucos amigos. Aluno repetente, com certeza.",
 &"daniel": "Barra de vida grande, música de chefe na minha cabeça... É ele.",
 &"gustavo": "Moço, esse porco é do tamanho de um trator. Uai... ele tá olhando pra cá.",
-&"serginho": "Esse aí não cabe em prateleira nenhuma."
+&"serginho": "Esse aí não cabe em prateleira nenhuma.",
+&"rael": "Que olhar intenso. Ele vai me matar ou me amar. Aceito os dois.",
+&"mauricio": "O réu está presente. Que se levante. Ah, já está de pé. Que se sente."
 })
 
 [sub_resource type="Resource" id="fala_2"]

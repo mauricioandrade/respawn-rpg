@@ -16,7 +16,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "E se eu não passar de primeira?",
 &"daniel": "E se eu perder? Hipoteticamente. Não vou perder.",
 &"gustavo": "E se eu morrer de novo? A dívida zera?",
-&"serginho": "E se eu quebrar alguma coisa lá?"
+&"serginho": "E se eu quebrar alguma coisa lá?",
+&"rael": "E se eu me apaixonar de novo?",
+&"mauricio": "E se eu discordar da regra?"
 })
 
 [sub_resource type="Resource" id="fala_3"]
@@ -31,7 +33,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "O senhor mandou mais alguém para lá hoje?",
 &"daniel": "Vou jogar com quem? Tem time?",
 &"gustavo": "E lá tem cobrador?",
-&"serginho": "Tem horário de almoço?"
+&"serginho": "Tem horário de almoço?",
+&"rael": "Lá tem alguém solteira?",
+&"mauricio": "Cabe recurso?"
 })
 
 [sub_resource type="Resource" id="fala_5"]
@@ -42,7 +46,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Hoje? Uma pilha. Está tudo na mesma pasta... eu acho. Próximo!",
 &"daniel": "Sozinho. Assim ninguém leva a culpa por você. Próximo!",
 &"gustavo": "Tem. Dívida não morre, só troca de endereço. Próximo!",
-&"serginho": "Não. Mas o Rei Demônio também não tira folga. Próximo!"
+&"serginho": "Não. Mas o Rei Demônio também não tira folga. Próximo!",
+&"rael": "Tem um javali. Não me consta que seja casado. Próximo!",
+&"mauricio": "Cabe. Prazo de resposta: a eternidade. Próximo!"
 })
 
 [resource]

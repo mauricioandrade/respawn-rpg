@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Sulcos na coluna, na altura do meu peito. O animal é grande. Defesa em dia.",
 &"daniel": "Presa de javali na coluna. Se ele faz isso com pedra, imagina comigo.",
 &"gustavo": "Olha o tamanho desse risco. Cê tá doido, eu não chego perto disso nem pago.",
-&"serginho": "Bateram com força aqui. Se fosse no corredor três, eu ouvia até do estoque."
+&"serginho": "Bateram com força aqui. Se fosse no corredor três, eu ouvia até do estoque.",
+&"rael": "Que mordida apaixonada. Tomara que não seja comigo.",
+&"mauricio": "Marca de presa. A perícia sou eu. O laudo é: javali."
 })

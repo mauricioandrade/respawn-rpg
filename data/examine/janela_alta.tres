@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Caixas espalhadas e uma janela lá em cima. Quem subir nisso leva advertência.",
 &"daniel": "Dá pra entrar pela janela? Pulo não alcança. Então é cenário.",
 &"gustavo": "Janela alta, boa pra fugir. Ruim é chegar nela.",
-&"serginho": "Que bagunça. Caixa pesada em cima de caixa leve... Me dá um minuto."
+&"serginho": "Que bagunça. Caixa pesada em cima de caixa leve... Me dá um minuto.",
+&"rael": "Janela alta, igual às das serenatas. Pena que não tem ninguém nela.",
+&"mauricio": "Invasão pela janela é furto qualificado. Aguardo uma porta."
 })

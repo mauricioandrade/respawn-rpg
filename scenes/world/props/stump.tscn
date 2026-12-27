@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/casca.png" id="casca_png"]
+
+[sub_resource type="StandardMaterial3D" id="bark"]
+albedo_texture = ExtResource("casca_png")
+roughness = 0.95
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="trunk"]
+material = SubResource("bark")
+top_radius = 0.55
+bottom_radius = 0.7
+height = 0.8
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="cut"]
+albedo_color = Color(0.82, 0.6, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="top"]
+material = SubResource("cut")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(1.2, 2, 1.2)
+
+[node name="Stump" type="Node3D"]
+
+[node name="Trunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("trunk")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.81, 0)
+mesh = SubResource("top")
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("body_shape")

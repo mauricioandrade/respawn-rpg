@@ -16,7 +16,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Achado não é roubado. Mas anotei, caso o dono apareça.",
 &"daniel": "Baú atrás da pedra. Eu sabia. Sempre olho atrás da pedra.",
 &"gustavo": "Dezesseis moedas! Dá pra pagar... não, dá pra gastar.",
-&"serginho": "Baú sem etiqueta de preço. Então é brinde."
+&"serginho": "Baú sem etiqueta de preço. Então é brinde.",
+&"rael": "Dezesseis moedas. Dá para um jantar a dois. Falta o outro.",
+&"mauricio": "Dezesseis moedas. Recolhidas a título de custas."
 })
 
 [resource]

@@ -23,6 +23,15 @@
 [ext_resource type="Resource" path="res://data/dialogues/1c_ponte.tres" id="1c_ponte_tres_n"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha_png_n"]
 [ext_resource type="Resource" path="res://data/examine/corda.tres" id="corda_tres_n"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_log.tscn" id="gate_log_tscn_n"]
+[ext_resource type="Script" path="res://scenes/world/log_gate.gd" id="log_gate_gd_n"]
+[ext_resource type="Resource" path="res://data/dialogues/1c_tronco.tres" id="1c_tronco_tres_n"]
+[ext_resource type="Resource" path="res://data/examine/tronco.tres" id="tronco_tres_n"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/serragem.png" id="serragem_n"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_seal.tscn" id="gate_seal_tscn_n"]
+[ext_resource type="Script" path="res://scenes/world/seal_gate.gd" id="seal_gate_gd_n"]
+[ext_resource type="Resource" path="res://data/dialogues/1c_portao.tres" id="1c_portao_tres_n"]
+[ext_resource type="Resource" path="res://data/examine/portao_lacrado.tres" id="portao_lacrado_tres_n"]
 
 [sub_resource type="BoxShape3D" id="route_shape"]
 size = Vector3(2.4, 4, 0.5)
@@ -88,7 +97,7 @@ transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -18, 0, -9.2)
 transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -13.6, 0, -10.1)
 
 [node name="Tree3" parent="Props" instance=ExtResource("tree_tscn")]
-transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -9.4, 0, -11)
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -6.6, 0, -10.6)
 
 [node name="Tree4" parent="Props" instance=ExtResource("tree_tscn")]
 transform = Transform3D(1.37, 0, 0, 0, 1.37, 0, -0, 0, 1.37, -4, 0, -9.2)
@@ -115,7 +124,7 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, -0, 0, 1.2, -20.6, 0, 1.2)
 transform = Transform3D(1.32, 0, 0, 0, 1.32, 0, -0, 0, 1.32, 20.6, 0, 3)
 
 [node name="Bush1" parent="Props" instance=ExtResource("bush_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.4, 0, -6.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14, 0, -5.4)
 
 [node name="Bush2" parent="Props" instance=ExtResource("bush_tscn")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -5, 0, -6.9)
@@ -139,7 +148,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -3.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 10.2, 0, -3.2)
 
 [node name="Pillar1" parent="Props" instance=ExtResource("pillar_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, -5.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, -5)
 
 [node name="PillarBroken1" parent="Props" instance=ExtResource("pillar_broken_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.4, 0, -1.4)
@@ -148,10 +157,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.4, 0, -1.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.4, 0, -4)
 
 [node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.4, 0, 1.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 0, 1.2)
 
 [node name="Tree12" parent="Props" instance=ExtResource("tree_tscn")]
-transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, -0, 0, 1.1, 7.4, 0, -7.6)
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, -0, 0, 1.1, 5.2, 0, -8.8)
 
 [node name="Stone1" type="CSGBox3D" parent="Props"]
 transform = Transform3D(0.95534, 0, 0.29552, 0, 1, 0, -0.29552, 0, 0.95534, 2.05708, 0.25, 0.902384)
@@ -282,6 +291,63 @@ shape = SubResource("route_shape")
 
 [node name="FromRoute" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -4.6)
+
+[node name="GateLog" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_log_tscn_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -7.4)
+script = ExtResource("log_gate_gd_n")
+id = &"1c_tronco"
+ability = &"serrar"
+action = "Serrar"
+point = NodePath("../../ExaminePoints/Log")
+exit = NodePath("../../Exits/RouteRael")
+after = ExtResource("1c_tronco_tres_n")
+dust = ExtResource("serragem_n")
+
+[node name="Log" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -5.9)
+script = ExtResource("examine_point_gd")
+data = ExtResource("tronco_tres_n")
+radius = 2.2
+
+[node name="RouteRael" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2, -7.4)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1e_rael.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteRael"]
+shape = SubResource("route_shape")
+
+[node name="FromRouteRael" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -4.6)
+
+[node name="GateSeal" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_seal_tscn_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, -7.4)
+script = ExtResource("seal_gate_gd_n")
+id = &"1c_portao"
+ability = &"intimar"
+action = "Ler o mandado"
+point = NodePath("../../ExaminePoints/Seal")
+exit = NodePath("../../Exits/RouteMauricio")
+after = ExtResource("1c_portao_tres_n")
+
+[node name="Seal" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, -6.2)
+script = ExtResource("examine_point_gd")
+data = ExtResource("portao_lacrado_tres_n")
+radius = 2.2
+
+[node name="RouteMauricio" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 2, -7.4)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1e_mauricio.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/RouteMauricio"]
+shape = SubResource("route_shape")
+
+[node name="FromRouteMauricio" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.2, 0, -4.9)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 2)

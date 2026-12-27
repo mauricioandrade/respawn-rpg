@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Estátua sem cabeça e sem placa. Quem cuidou disso merece recuperação.",
 &"daniel": "Sem cabeça, sem braço. Igualzinho ao meu time.",
 &"gustavo": "Perdeu a cabeça. Deve ter ido cobrar alguém.",
-&"serginho": "Está sem cabeça. Produto com avaria, a gente separa pra troca."
+&"serginho": "Está sem cabeça. Produto com avaria, a gente separa pra troca.",
+&"rael": "Perdeu a cabeça por alguém. Já passei por isso, amiga.",
+&"mauricio": "Testemunha sem cabeça. Dispensada."
 })

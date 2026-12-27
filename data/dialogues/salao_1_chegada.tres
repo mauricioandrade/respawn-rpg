@@ -16,7 +16,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Que lugar organizado... Espera, eu caí da cadeira ou da vida?",
 &"daniel": "Tela de carregamento estranha. Cadê o botão de sair?",
 &"gustavo": "Moço, se for cobrança, eu não moro mais aqui.",
-&"serginho": "Essa fila tá torta. Posso arrumar?"
+&"serginho": "Essa fila tá torta. Posso arrumar?",
+&"rael": "Cadê ela? Ela está bem? O senhor viu para onde ela foi?",
+&"mauricio": "Quem preside esta sessão? Exijo ver os autos."
 })
 
 [resource]

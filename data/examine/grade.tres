@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "A alavanca ficou do lado de lá. Planejamento: nota dois.",
 &"daniel": "Alavanca atrás da grade. Eu não passo, mas conheço um fantasma que passa.",
 &"gustavo": "A alavanca tá do lado de lá. Flecha até passa, mas entorta no caminho.",
-&"serginho": "Grade fechada, igual loja depois das dez. Só abre por dentro."
+&"serginho": "Grade fechada, igual loja depois das dez. Só abre por dentro.",
+&"rael": "Grade de ferro. Serra de madeira. Um amor impossível.",
+&"mauricio": "Grade fechada por dentro. Prisão domiciliar, pelo visto."
 })

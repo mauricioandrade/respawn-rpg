@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Tronco grosso e verde. Isso não queima, só faz fumaça.",
+&"dodo": "Uma árvore deitada em horário de aula. E eu não posso nem chamar a atenção.",
+&"daniel": "Tronco no caminho. Precisa de um machado que eu, claro, não tenho.",
+&"gustavo": "Tronco desse tamanho? Lá na roça isso dava uma mesa e três prestações.",
+&"serginho": "Corredor interditado. E nem puseram o cone.",
+&"rael": "Coitada, caiu sozinha. Fica calma, moça. Dois cortes e você está livre.",
+&"mauricio": "Obstrução de via pública. O réu é uma árvore e não quis se manifestar."
+})

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Lacre de cera. Se eu esquentar, derrete... mas aí é crime, né?",
+&"dodo": "\"Lacrado por ordem do juiz.\" Boa letra. Respeito a letra.",
+&"daniel": "Selo vermelho com balança. É missão de outra classe, certeza.",
+&"gustavo": "Coisa de justiça? Vou nem encostar, moço. Eles têm o meu nome.",
+&"serginho": "Lacre intacto. Se violar, não tem troca.",
+&"rael": "Um portão fechado com fita vermelha. Parece presente. Ou o meu último namoro.",
+&"mauricio": "Lacrado sem prazo e sem assinatura. Vício de forma. Trago o mandado comigo."
+})

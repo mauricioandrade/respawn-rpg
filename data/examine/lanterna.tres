@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Acesa antes de escurecer. Na escola, isso dava reunião.",
 &"daniel": "Iluminação dinâmica. Pelo menos o gráfico daqui é bom.",
 &"gustavo": "Luz acesa o dia inteiro. Alguém vai levar um susto com essa conta.",
-&"serginho": "Lâmpada boa. Conheço corredor que passou um ano piscando."
+&"serginho": "Lâmpada boa. Conheço corredor que passou um ano piscando.",
+&"rael": "Luz baixinha, fim de tarde... Falta só a companhia.",
+&"mauricio": "Iluminação adequada. Único serviço público em funcionamento."
 })

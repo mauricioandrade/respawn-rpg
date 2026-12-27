@@ -12,7 +12,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Douglas, professor. Causa da morte: queda de cadeira, no meio da aula.",
 &"daniel": "Daniel, jogador. Causa da morte: raiva do próprio time.",
 &"gustavo": "Gustavo, devedor. Causa da morte: uma pedrada que errou o alvo.",
-&"serginho": "Serginho, repositor. Causa da morte: pilha de refrigerante. Eram trezentas latas."
+&"serginho": "Serginho, repositor. Causa da morte: pilha de refrigerante. Eram trezentas latas.",
+&"rael": "Rael, serrador. Causa da morte: bom dia, princesa.",
+&"mauricio": "Mauricio, concurseiro. Causa da morte: só mais uma questão."
 })
 
 [sub_resource type="Resource" id="fala_2"]
@@ -22,7 +24,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Pode ser Dodo. Eu só queria alcançar o topo da lousa.",
 &"daniel": "Então põe aí que a culpa foi deles.",
 &"gustavo": "A pedra tava torta, uai!",
-&"serginho": "Trezentas e doze. Eu contei."
+&"serginho": "Trezentas e doze. Eu contei.",
+&"rael": "Valeu cada sílaba.",
+&"mauricio": "Eu acertei a questão?"
 })
 
 [sub_resource type="Resource" id="fala_3"]
@@ -33,7 +37,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Encarou uma sala cheia sozinho todo dia? Guerreiro. Carimbado.",
 &"daniel": "Reclama até com quem não está aqui... Invocador. Carimbado.",
 &"gustavo": "Mira torta, foge bem e nunca paga... Arqueiro. Carimbado.",
-&"serginho": "Entra e sai sem ninguém notar, e anda com estilete... Ladino. Carimbado."
+&"serginho": "Entra e sai sem ninguém notar, e anda com estilete... Ladino. Carimbado.",
+&"rael": "Serra na mão, coração na frente e juízo nenhum... Guerreiro da Serra. Carimbado.",
+&"mauricio": "Julga até quem não pediu e nunca tira os óculos... Juiz Carrasco. Carimbado."
 })
 
 [sub_resource type="Resource" id="fala_4"]
@@ -43,7 +49,9 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Guerreiro? Eu tenho dor nas costas!",
 &"daniel": "Invocador? Isso é classe de suporte!",
 &"gustavo": "Arqueiro? Moço, o senhor leu a causa da morte?",
-&"serginho": "Ladino? Eu nunca levei nem uma bala sem pagar!"
+&"serginho": "Ladino? Eu nunca levei nem uma bala sem pagar!",
+&"rael": "Guerreiro? Moço, eu sou é romântico.",
+&"mauricio": "Juiz, sem prova oral? Registre-se: eu não reclamei."
 })
 
 [sub_resource type="Resource" id="fala_5"]

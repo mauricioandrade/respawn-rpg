@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "Espinheiro. Plural: espinheiros. Recomendação: não encostar.",
 &"daniel": "Isso dá dano por contato, certeza. Não vou testar.",
 &"gustavo": "Isso aí agarra na roupa e não solta mais. Conheço gente assim.",
-&"serginho": "Planta com espinho na passagem. Cadê a plaquinha de cuidado?"
+&"serginho": "Planta com espinho na passagem. Cadê a plaquinha de cuidado?",
+&"rael": "Toda flor tem espinho. Esta aqui esqueceu a flor.",
+&"mauricio": "Espinheiro em flagrante. Trinta anos, sem direito a poda."
 })

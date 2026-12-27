@@ -9,5 +9,7 @@ lines = Dictionary[StringName, String]({
 &"dodo": "O castelo do Rei Demônio. Respira fundo, Douglas.",
 &"daniel": "Dá pra ir direto no chefe final? Eu solo.",
 &"gustavo": "Castelão, hein? Quem mora ali não deve nada pra ninguém.",
-&"serginho": "Um castelo daquele tamanho. Imagina repor aquilo tudo."
+&"serginho": "Um castelo daquele tamanho. Imagina repor aquilo tudo.",
+&"rael": "Um castelo daqueles tem princesa. Se não tiver, tem rainha. Eu espero.",
+&"mauricio": "Residência do réu. Endereço confirmado para a citação."
 })
