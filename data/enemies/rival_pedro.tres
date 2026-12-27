@@ -1,0 +1,88 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rival_pedro.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/carta_azul.tres" id="fx_carta_azul"]
+[ext_resource type="Resource" path="res://data/effects/carta_vermelha.tres" id="fx_carta_vermelha"]
+[ext_resource type="Resource" path="res://data/effects/chuva_de_cartas.tres" id="fx_chuva_de_cartas"]
+[ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
+[ext_resource type="Resource" path="res://data/effects/mais_uma_repeticao.tres" id="fx_mais_uma_repeticao"]
+[ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
+
+[sub_resource type="Resource" id="rival_carta_vermelha"]
+script = ExtResource("2")
+id = &"rival_carta_vermelha"
+display_name = "Carta Vermelha"
+power = 62.0
+effect = ExtResource("fx_carta_vermelha")
+
+[sub_resource type="Resource" id="rival_carta_azul"]
+script = ExtResource("2")
+id = &"rival_carta_azul"
+display_name = "Carta Azul"
+power = 48.0
+effect = ExtResource("fx_carta_azul")
+magic_drain = 10
+dry_multiplier = 1.3
+
+[sub_resource type="Resource" id="espelho"]
+script = ExtResource("2")
+id = &"espelho"
+display_name = "Espelho"
+power = 42.0
+effect = ExtResource("fx_espelho")
+is_heavy = true
+mirror_ratio = 1.5
+mirror_limit = 88.0
+
+[sub_resource type="Resource" id="rival_mais_uma_repeticao"]
+script = ExtResource("2")
+id = &"rival_mais_uma_repeticao"
+display_name = "Mais Uma!"
+power = 54.0
+effect = ExtResource("fx_mais_uma_repeticao")
+power_per_use = 5.0
+
+[sub_resource type="Resource" id="rival_chuva_de_cartas"]
+script = ExtResource("2")
+id = &"rival_chuva_de_cartas"
+display_name = "Chuva de Cartas"
+power = 84.0
+effect = ExtResource("fx_chuva_de_cartas")
+is_heavy = true
+
+[sub_resource type="Resource" id="reflexo"]
+script = ExtResource("2")
+id = &"reflexo"
+display_name = "Reflexo"
+power = 1.0
+effect = ExtResource("fx_reflexo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rival_carta_vermelha"), SubResource("rival_carta_azul"), SubResource("espelho"), SubResource("rival_mais_uma_repeticao")])
+announcement = "Tudo o que você faz, eu já fiz melhor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("rival_mais_uma_repeticao"), SubResource("rival_chuva_de_cartas"), SubResource("rival_carta_vermelha"), SubResource("espelho")])
+announcement = "Chega. Agora só sobra um de nós."
+
+[resource]
+script = ExtResource("1")
+id = &"rival_pedro"
+display_name = "O Rival"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 395.0
+attack = 40.0
+defense = 20.0
+level = 16
+experience = 400
+coins = 100
+extra_move = SubResource("reflexo")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

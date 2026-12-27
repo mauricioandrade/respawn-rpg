@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/guarda_da_cripta.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/lapidada.tres" id="fx_lapidada"]
+[ext_resource type="Resource" path="res://data/effects/macada.tres" id="fx_macada"]
+
+[sub_resource type="Resource" id="macada"]
+script = ExtResource("2")
+id = &"macada"
+display_name = "Maçada"
+power = 14.0
+effect = ExtResource("fx_macada")
+
+[sub_resource type="Resource" id="lapidada"]
+script = ExtResource("2")
+id = &"lapidada"
+display_name = "Lapidada"
+power = 23.0
+effect = ExtResource("fx_lapidada")
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"guarda_da_cripta"
+display_name = "Guarda da Cripta"
+battle_sheet = ExtResource("3")
+life = 60.0
+attack = 28.0
+defense = 18.0
+level = 14
+experience = 70
+coins = 13
+cover_multiplier = 0.5
+moves = Array[ExtResource("2")]([SubResource("macada"), SubResource("lapidada")])

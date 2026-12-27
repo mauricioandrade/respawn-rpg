@@ -28,6 +28,22 @@ extends Resource
 ## Derruba a barreira do herói antes de acertar.
 @export var breaks_barrier: bool
 
+@export_group("Recurso")
+## Magia que ele tira do herói que não estiver defendendo.
+@export var magic_drain: int
+## Quanto o golpe cresce quando não há magia bastante para tirar.
+@export var dry_multiplier: float = 1.0
+## Parte da vida máxima que ele recupera por ponto de magia tirado.
+@export var heal_per_magic: float
+## Tranca a última habilidade usada pelo herói que não estiver defendendo, por estes turnos.
+@export var lock_turns: int
+
+@export_group("Espelho")
+## Parte do dano da última habilidade do herói que vira poder do golpe. 0: golpe comum.
+@export var mirror_ratio: float
+## Poder máximo do golpe devolvido. O mínimo é power.
+@export var mirror_limit: float
+
 @export_group("Chão")
 ## O que ele faz com o óleo e o fogo do chão, depois de acertar.
 @export var floor_effect: FloorData.Effect = FloorData.Effect.NONE

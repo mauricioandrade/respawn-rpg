@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/carcereiro_das_almas.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/correntada.tres" id="fx_correntada"]
+[ext_resource type="Resource" path="res://data/effects/cutelada.tres" id="fx_cutelada"]
+[ext_resource type="Resource" path="res://data/effects/execucao.tres" id="fx_execucao"]
+[ext_resource type="Resource" path="res://data/effects/gaiola_de_almas.tres" id="fx_gaiola_de_almas"]
+
+[sub_resource type="Resource" id="cutelada"]
+script = ExtResource("2")
+id = &"cutelada"
+display_name = "Cutelada"
+power = 21.0
+effect = ExtResource("fx_cutelada")
+
+[sub_resource type="Resource" id="gaiola_de_almas"]
+script = ExtResource("2")
+id = &"gaiola_de_almas"
+display_name = "Gaiola de Almas"
+power = 14.0
+effect = ExtResource("fx_gaiola_de_almas")
+concentration = 0.14
+magic_drain = 12
+dry_multiplier = 1.4
+heal_per_magic = 0.012
+
+[sub_resource type="Resource" id="correntada"]
+script = ExtResource("2")
+id = &"correntada"
+display_name = "Correntada"
+power = 18.0
+effect = ExtResource("fx_correntada")
+
+[sub_resource type="Resource" id="execucao"]
+script = ExtResource("2")
+id = &"execucao"
+display_name = "Execução"
+power = 36.0
+effect = ExtResource("fx_execucao")
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"carcereiro_das_almas"
+display_name = "Carcereiro das Almas"
+battle_sheet = ExtResource("3")
+life = 225.0
+attack = 54.0
+defense = 20.0
+level = 16
+experience = 260
+coins = 40
+moves = Array[ExtResource("2")]([SubResource("cutelada"), SubResource("gaiola_de_almas"), SubResource("correntada"), SubResource("execucao")])

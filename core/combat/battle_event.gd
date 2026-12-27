@@ -46,6 +46,11 @@ enum Type {
 	SHELL_RESTORED, ## target: inimigo que a recuperou
 	BOOST_ADDED, ## vantagem guardada no herói até a próxima habilidade ou carta; key: estado
 	BOOST_ENDED, ## key: estado
+	COVER_STARTED, ## target: inimigo protegido por outro
+	COVER_ENDED, ## target: inimigo que ficou sem proteção
+	MAGIC_DRAINED, ## source: inimigo; amount: magia que tirou do herói
+	SKILL_LOCKED, ## key: habilidade do herói; amount: turnos
+	SKILL_UNLOCKED, ## key: habilidade do herói
 	DEFENDED,
 	FLOOR_CHANGED, ## amount: FloorData.State novo; target: turnos de fogo que faltam
 	FLOOR_LIT, ## o herói gastou a ação para acender o óleo

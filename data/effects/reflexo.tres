@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/explosao_alma.png" id="explosao_alma"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.1
+sound = ExtResource("som_onda")
+sheet = ExtResource("explosao_alma")
+frames = 10
+fps = 24.0
+anchor = 0.5
+offset = Vector3(0.2, 0, 0.7)
+glow = 1.2
+
+[resource]
+script = ExtResource("effect")
+motion = 0
+hit_time = 0.18
+hit_stop = 0.03
+steps = Array[ExtResource("step")]([SubResource("step_1")])

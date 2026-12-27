@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/vento.wav" id="som_vento"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/orbe_alma.png" id="orbe_alma"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/bolhas.wav" id="som_bolhas"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bolhas_azuis.png" id="bolhas_azuis"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_vento")
+sheet = ExtResource("brilho")
+frames = 10
+fps = 14.0
+anchor = 0.8
+offset = Vector3(0.4, 0, 0.6)
+glow = 1.4
+light_color = Color(0.4, 0.75, 1, 1)
+light_energy = 2.0
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.4
+sound = ExtResource("som_onda")
+sheet = ExtResource("orbe_alma")
+frames = 4
+fps = 16.0
+duration = 0.42
+loop_from = 0
+anchor = 0.5
+offset = Vector3(0, 0, 0.6)
+drift = Vector3(-7.4, 0.4, 0)
+spread = Vector3(0.4, 0.5, 0)
+copies = 4
+interval = 0.06
+glow = 1.7
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.8200000000000001
+sound = ExtResource("som_bolhas")
+sheet = ExtResource("bolhas_azuis")
+frames = 10
+fps = 14.0
+anchor = 0.6
+offset = Vector3(0, 0, 0.6)
+is_mirrored = false
+glow = 1.4
+light_color = Color(0.4, 0.75, 1, 1)
+light_energy = 2.6
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.35
+hit_time = 0.6
+hit_stop = 0.04
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

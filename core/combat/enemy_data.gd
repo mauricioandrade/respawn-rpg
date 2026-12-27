@@ -27,6 +27,10 @@ extends Resource
 @export var restored_label: String
 @export var broken_sheet: Texture2D
 
+@export_group("Escudo")
+## Quanto do golpe do herói passa para os outros enquanto ele está de pé (0.5 = metade).
+@export var cover_multiplier: float = 1.0
+
 @export_group("Fogo no chão")
 ## Quanto da queimadura ele sente (0 = nada).
 @export var fire_multiplier: float = 1.0

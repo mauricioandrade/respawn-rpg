@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rival_daniel.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/carry.tres" id="fx_carry"]
+[ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
+[ext_resource type="Resource" path="res://data/effects/espirito.tres" id="fx_espirito"]
+[ext_resource type="Resource" path="res://data/effects/invocar.tres" id="fx_invocar"]
+[ext_resource type="Resource" path="res://data/effects/lag.tres" id="fx_lag"]
+[ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
+
+[sub_resource type="Resource" id="rival_espirito"]
+script = ExtResource("2")
+id = &"rival_espirito"
+display_name = "Espírito Tóxico"
+power = 60.0
+effect = ExtResource("fx_espirito")
+
+[sub_resource type="Resource" id="rival_lag"]
+script = ExtResource("2")
+id = &"rival_lag"
+display_name = "Lag"
+power = 30.0
+effect = ExtResource("fx_lag")
+concentration = 0.08
+lock_turns = 2
+
+[sub_resource type="Resource" id="espelho"]
+script = ExtResource("2")
+id = &"espelho"
+display_name = "Espelho"
+power = 42.0
+effect = ExtResource("fx_espelho")
+is_heavy = true
+mirror_ratio = 1.5
+mirror_limit = 88.0
+
+[sub_resource type="Resource" id="rival_invocar"]
+script = ExtResource("2")
+id = &"rival_invocar"
+display_name = "Invocar"
+power = 0.0
+effect = ExtResource("fx_invocar")
+rally_multiplier = 1.3
+rally_turns = 2
+
+[sub_resource type="Resource" id="rival_carry"]
+script = ExtResource("2")
+id = &"rival_carry"
+display_name = "Carry"
+power = 86.0
+effect = ExtResource("fx_carry")
+is_heavy = true
+
+[sub_resource type="Resource" id="reflexo"]
+script = ExtResource("2")
+id = &"reflexo"
+display_name = "Reflexo"
+power = 1.0
+effect = ExtResource("fx_reflexo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rival_espirito"), SubResource("rival_lag"), SubResource("espelho"), SubResource("rival_invocar")])
+announcement = "Tudo o que você faz, eu já fiz melhor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("rival_invocar"), SubResource("rival_carry"), SubResource("rival_espirito"), SubResource("espelho")])
+announcement = "Chega. Agora só sobra um de nós."
+
+[resource]
+script = ExtResource("1")
+id = &"rival_daniel"
+display_name = "O Rival"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 485.0
+attack = 90.0
+defense = 20.0
+level = 16
+experience = 400
+coins = 100
+extra_move = SubResource("reflexo")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

@@ -22,6 +22,8 @@ var _rng: RandomNumberGenerator
 var _events: Array[BattleEvent] = []
 # Ainda não fez nada neste turno.
 var _is_turn_fresh: bool = false
+# Dano que a habilidade em andamento já causou.
+var _dealt: float = 0.0
 
 
 ## is_retry vale para a nova tentativa depois de uma derrota, que em alguns modos dá mais vida.
@@ -58,6 +60,8 @@ func start() -> Array[BattleEvent]:
 	for i: int in enemies.size():
 		if not enemies[i].data.phases.is_empty():
 			_emit(BattleEvent.Type.PHASE_STARTED, i)
+		if is_covered(i):
+			_emit(BattleEvent.Type.COVER_STARTED, BattleEvent.HERO, i)
 	_announce_intents()
 	_begin_turn()
 	return _take_events()
@@ -73,7 +77,9 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 		_is_turn_fresh = false
 	match action.kind:
 		BattleAction.Kind.SKILL:
+			_dealt = 0.0
 			_use_skill(action.skill, action.target, action.card)
+			_remember(action.skill)
 		BattleAction.Kind.ITEM:
 			_use_item(action.item)
 		BattleAction.Kind.DEFEND:
@@ -116,6 +122,8 @@ func is_valid(action: BattleAction) -> bool:
 func is_banned(action: BattleAction) -> bool:
 	match action.kind:
 		BattleAction.Kind.SKILL:
+			if hero.locked_skill != null and hero.taught_skill(action.skill) == hero.locked_skill:
+				return true
 			return action.skill != hero.data.basic_attack and has_ban(EnemyPhaseData.Ban.SKILLS)
 		BattleAction.Kind.ITEM:
 			return has_ban(EnemyPhaseData.Ban.ITEM)
@@ -126,6 +134,22 @@ func is_banned(action: BattleAction) -> bool:
 
 func has_ban(ban: EnemyPhaseData.Ban) -> bool:
 	return enemies.any(func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.ban() == ban)
+
+
+## Tem outro inimigo de pé segurando o escudo na frente dele?
+func is_covered(index: int) -> bool:
+	return cover_of(index) < 1.0
+
+
+## Quanto do golpe do herói passa. Quem segura escudo não se esconde atrás de outro.
+func cover_of(index: int) -> float:
+	var passes: float = enemies[index].data.cover_multiplier
+	if passes < 1.0 or not enemies[index].is_alive():
+		return 1.0
+	for enemy: BattleEnemy in enemies:
+		if enemy.is_alive():
+			passes = minf(passes, enemy.data.cover_multiplier)
+	return passes
 
 
 ## Fugir gasta o turno todo, então só vale antes da primeira ação.
@@ -257,6 +281,8 @@ func _finish_turn() -> void:
 	_curses_hurt()
 	if outcome != Outcome.ONGOING:
 		return
+	# Antes da vez deles: a que trancarem agora vale o próximo turno inteiro.
+	_announce_unlock(hero.age_lock())
 	_enemies_attack()
 	if outcome != Outcome.ONGOING:
 		return
@@ -343,6 +369,23 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	_charge_full_gauge()
 
 
+# Para o espelho e para a tranca. Quem joga carta deu o golpe da carta.
+func _remember(skill: SkillData) -> void:
+	var taught: SkillData = hero.taught_skill(skill)
+	if taught != null:
+		hero.last_taught_skill = taught
+	if skill.is_free:
+		return
+	var is_card: bool = skill.card_use in [SkillData.CardUse.PLAY, SkillData.CardUse.REPEAT]
+	hero.last_skill = hero.hand.last_played.skill if is_card else skill
+	hero.last_skill_damage = _dealt
+
+
+func _announce_unlock(skill: SkillData) -> void:
+	if skill != null:
+		_emit(BattleEvent.Type.SKILL_UNLOCKED, BattleEvent.HERO, BattleEvent.HERO, 0.0, skill.id)
+
+
 # A habilidade que sai fiado gasta a vantagem, não a magia.
 func _pay_magic(skill: SkillData) -> void:
 	_change_magic(skill.magic_restored - hero.magic_cost(skill))
@@ -362,6 +405,7 @@ func _help_hero(skill: SkillData) -> void:
 		for active: ActiveAilment in hero.ailments:
 			_emit(BattleEvent.Type.AILMENT_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
 		hero.ailments.clear()
+		_announce_unlock(hero.unlock())
 	if skill.heal_ratio > 0.0 and hero.life < hero.max_life:
 		_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * skill.heal_ratio))
 
@@ -539,7 +583,7 @@ func _add_status(target: int, status: StringName) -> void:
 
 
 func _damage_enemy(target: int, power: float, element: float = 1.0, concentration_multiplier: float = 1.0) -> void:
-	var damage: float = _calculator.calculate(power, hero.attack(), enemies[target].defense(), element)
+	var damage: float = _calculator.calculate(power, hero.attack(), enemies[target].defense(), element) * cover_of(target)
 	_hurt_enemy(target, damage, BattleEvent.Type.DAMAGE, &"", concentration_multiplier)
 
 
@@ -547,10 +591,16 @@ func _hurt_enemy(
 	target: int, damage: float, type: BattleEvent.Type, key: StringName = &"", concentration_multiplier: float = 1.0
 ) -> void:
 	var enemy: BattleEnemy = enemies[target]
+	var covered: Array = range(enemies.size()).filter(is_covered)
 	enemy.take_damage(damage)
+	if type == BattleEvent.Type.DAMAGE:
+		_dealt += damage
 	_emit(type, BattleEvent.HERO, target, damage, key)
 	if not enemy.is_alive():
 		_emit(BattleEvent.Type.DEATH, BattleEvent.HERO, target)
+		for i: int in covered:
+			if enemies[i].is_alive() and not is_covered(i):
+				_emit(BattleEvent.Type.COVER_ENDED, BattleEvent.HERO, i)
 		if _first_alive() < 0:
 			_finish(Outcome.VICTORY)
 	else:
@@ -686,6 +736,11 @@ func _enemy_attacks(index: int) -> bool:
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
 	var power: float = enemy.spend_power(move)
+	if move.mirror_ratio > 0.0:
+		power = clampf(hero.last_skill_damage * move.mirror_ratio, power, move.mirror_limit)
+	var drained: int = 0 if hero.is_defending else mini(hero.magic, move.magic_drain)
+	if drained < move.magic_drain and not hero.is_defending:
+		power *= move.dry_multiplier
 	if ground.is_burning():
 		power *= move.burning_multiplier
 	if enemy.is_submerged:
@@ -701,6 +756,9 @@ func _enemy_attacks(index: int) -> bool:
 		_burn_on_barrier(index, blow)
 	if not enemy.is_alive():
 		return true
+	if hero.is_alive():
+		_take_magic(index, move, drained)
+		_lock_skill(index, move)
 	_help_allies(index, move)
 	_change_floor(move.floor_effect)
 	if move.dives:
@@ -713,6 +771,25 @@ func _enemy_attacks(index: int) -> bool:
 			_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, enemy.data.extra_move.id)
 			_hit_hero(index, enemy.data.extra_move, enemy.data.extra_move.power)
 	return power > 0.0
+
+
+func _take_magic(index: int, move: EnemyMoveData, amount: int) -> void:
+	if amount <= 0:
+		return
+	_emit(BattleEvent.Type.MAGIC_DRAINED, index, BattleEvent.HERO, amount)
+	_change_magic(-amount)
+	if move.heal_per_magic > 0.0:
+		_heal_enemy(index, enemies[index].max_life * move.heal_per_magic * amount)
+
+
+# O ataque básico nunca fica trancado.
+func _lock_skill(index: int, move: EnemyMoveData) -> void:
+	if move.lock_turns <= 0 or hero.is_defending or hero.last_taught_skill == null:
+		return
+	if hero.locked_skill != hero.last_taught_skill:
+		_announce_unlock(hero.unlock())
+	hero.lock(hero.last_taught_skill, move.lock_turns)
+	_emit(BattleEvent.Type.SKILL_LOCKED, index, BattleEvent.HERO, move.lock_turns, hero.locked_skill.id)
 
 
 func _help_allies(index: int, move: EnemyMoveData) -> void:

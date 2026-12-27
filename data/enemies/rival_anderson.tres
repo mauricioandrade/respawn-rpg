@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rival_anderson.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/effects/arremessar_verde.tres" id="fx_arremessar_verde"]
+[ext_resource type="Resource" path="res://data/effects/beber_vermelha.tres" id="fx_beber_vermelha"]
+[ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
+[ext_resource type="Resource" path="res://data/effects/jato_de_tinta.tres" id="fx_jato_de_tinta"]
+[ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
+[ext_resource type="Resource" path="res://data/effects/tinta_preta.tres" id="fx_tinta_preta"]
+
+[sub_resource type="Resource" id="rival_jato_de_tinta"]
+script = ExtResource("2")
+id = &"rival_jato_de_tinta"
+display_name = "Jato de Tinta"
+power = 60.0
+effect = ExtResource("fx_jato_de_tinta")
+
+[sub_resource type="Resource" id="rival_beber_vermelha"]
+script = ExtResource("2")
+id = &"rival_beber_vermelha"
+display_name = "Fórmula Vermelha"
+power = 0.0
+effect = ExtResource("fx_beber_vermelha")
+rally_multiplier = 1.3
+rally_turns = 2
+
+[sub_resource type="Resource" id="espelho"]
+script = ExtResource("2")
+id = &"espelho"
+display_name = "Espelho"
+power = 42.0
+effect = ExtResource("fx_espelho")
+is_heavy = true
+mirror_ratio = 1.5
+mirror_limit = 88.0
+
+[sub_resource type="Resource" id="veneno"]
+script = ExtResource("5")
+status = &"envenenado"
+turns = 3
+life_ratio_per_turn = 0.05
+
+[sub_resource type="Resource" id="rival_arremessar_verde"]
+script = ExtResource("2")
+id = &"rival_arremessar_verde"
+display_name = "Fórmula Verde"
+power = 50.0
+effect = ExtResource("fx_arremessar_verde")
+ailment = SubResource("veneno")
+
+[sub_resource type="Resource" id="rival_tinta_preta"]
+script = ExtResource("2")
+id = &"rival_tinta_preta"
+display_name = "Tinta Preta"
+power = 84.0
+effect = ExtResource("fx_tinta_preta")
+is_heavy = true
+
+[sub_resource type="Resource" id="reflexo"]
+script = ExtResource("2")
+id = &"reflexo"
+display_name = "Reflexo"
+power = 1.0
+effect = ExtResource("fx_reflexo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rival_jato_de_tinta"), SubResource("rival_beber_vermelha"), SubResource("espelho"), SubResource("rival_arremessar_verde")])
+announcement = "Tudo o que você faz, eu já fiz melhor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("rival_arremessar_verde"), SubResource("rival_tinta_preta"), SubResource("rival_jato_de_tinta"), SubResource("espelho")])
+announcement = "Chega. Agora só sobra um de nós."
+
+[resource]
+script = ExtResource("1")
+id = &"rival_anderson"
+display_name = "O Rival"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 380.0
+attack = 44.0
+defense = 20.0
+level = 16
+experience = 400
+coins = 100
+extra_move = SubResource("reflexo")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

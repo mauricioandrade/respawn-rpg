@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/escrivao_de_chifre.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/carimbada.tres" id="fx_carimbada"]
+[ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
+
+[sub_resource type="Resource" id="carimbada"]
+script = ExtResource("2")
+id = &"carimbada"
+display_name = "Carimbada"
+power = 14.0
+effect = ExtResource("fx_carimbada")
+
+[sub_resource type="Resource" id="indeferimento"]
+script = ExtResource("2")
+id = &"indeferimento"
+display_name = "Indeferido!"
+power = 12.0
+effect = ExtResource("fx_indeferimento")
+concentration = 0.3
+lock_turns = 2
+
+[resource]
+script = ExtResource("1")
+id = &"escrivao_de_chifre"
+display_name = "Escrivão de Chifre"
+battle_sheet = ExtResource("3")
+life = 84.0
+attack = 30.0
+defense = 15.0
+level = 14
+experience = 75
+coins = 13
+moves = Array[ExtResource("2")]([SubResource("carimbada"), SubResource("indeferimento")])

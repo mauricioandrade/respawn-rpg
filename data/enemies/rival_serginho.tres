@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rival_serginho.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
+[ext_resource type="Resource" path="res://data/effects/estiletada.tres" id="fx_estiletada"]
+[ext_resource type="Resource" path="res://data/effects/leve_3_pague_2.tres" id="fx_leve_3_pague_2"]
+[ext_resource type="Resource" path="res://data/effects/pilha_de_refri.tres" id="fx_pilha_de_refri"]
+[ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
+[ext_resource type="Resource" path="res://data/effects/vencido.tres" id="fx_vencido"]
+
+[sub_resource type="Resource" id="rival_estiletada"]
+script = ExtResource("2")
+id = &"rival_estiletada"
+display_name = "Estiletada"
+power = 62.0
+effect = ExtResource("fx_estiletada")
+
+[sub_resource type="Resource" id="rival_vencido"]
+script = ExtResource("2")
+id = &"rival_vencido"
+display_name = "Vencido"
+power = 30.0
+effect = ExtResource("fx_vencido")
+concentration = 0.08
+lock_turns = 2
+
+[sub_resource type="Resource" id="espelho"]
+script = ExtResource("2")
+id = &"espelho"
+display_name = "Espelho"
+power = 42.0
+effect = ExtResource("fx_espelho")
+is_heavy = true
+mirror_ratio = 1.5
+mirror_limit = 88.0
+
+[sub_resource type="Resource" id="rival_leve_3_pague_2"]
+script = ExtResource("2")
+id = &"rival_leve_3_pague_2"
+display_name = "Leve 3 Pague 2"
+power = 68.0
+effect = ExtResource("fx_leve_3_pague_2")
+
+[sub_resource type="Resource" id="rival_pilha_de_refri"]
+script = ExtResource("2")
+id = &"rival_pilha_de_refri"
+display_name = "Pilha de Refri"
+power = 84.0
+effect = ExtResource("fx_pilha_de_refri")
+is_heavy = true
+
+[sub_resource type="Resource" id="reflexo"]
+script = ExtResource("2")
+id = &"reflexo"
+display_name = "Reflexo"
+power = 1.0
+effect = ExtResource("fx_reflexo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rival_estiletada"), SubResource("rival_vencido"), SubResource("espelho"), SubResource("rival_leve_3_pague_2")])
+announcement = "Tudo o que você faz, eu já fiz melhor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("rival_leve_3_pague_2"), SubResource("rival_pilha_de_refri"), SubResource("rival_estiletada"), SubResource("espelho")])
+announcement = "Chega. Agora só sobra um de nós."
+
+[resource]
+script = ExtResource("1")
+id = &"rival_serginho"
+display_name = "O Rival"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 350.0
+attack = 100.0
+defense = 20.0
+level = 16
+experience = 400
+coins = 100
+extra_move = SubResource("reflexo")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

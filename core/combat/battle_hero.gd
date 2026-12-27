@@ -38,6 +38,15 @@ var credit: SkillData
 ## Quem deixou a próxima carta mais forte. null: ela sai com a força de sempre.
 var charge: SkillData
 
+## O golpe que ele acabou de dar e quanto tirou. As que não gastam ação não contam.
+var last_skill: SkillData
+var last_skill_damage: float = 0.0
+## A última habilidade que ele usou, fora o ataque básico.
+var last_taught_skill: SkillData
+## null: nenhuma está trancada.
+var locked_skill: SkillData
+var locked_turns_left: int = 0
+
 var _next_is_straight: bool = false
 var _crooked_in_a_row: int = 0
 
@@ -85,6 +94,36 @@ func defense() -> float:
 	for active: ActiveDrink in drinks:
 		value *= active.data.defense_multiplier
 	return value
+
+
+## A habilidade que ele leva: a própria, ou a que abre este jeito de usar. null: é o ataque básico.
+func taught_skill(skill: SkillData) -> SkillData:
+	for known: SkillData in data.skills:
+		if skill == known or skill in known.variants:
+			return known
+	return null
+
+
+## Uma por vez: a nova solta a anterior.
+func lock(skill: SkillData, turns: int) -> void:
+	locked_skill = skill
+	locked_turns_left = turns
+
+
+## Devolve a habilidade que estava trancada, ou null.
+func unlock() -> SkillData:
+	var freed: SkillData = locked_skill
+	locked_skill = null
+	locked_turns_left = 0
+	return freed
+
+
+## Fim do turno. Devolve a habilidade que acabou de soltar, ou null.
+func age_lock() -> SkillData:
+	if locked_skill == null:
+		return null
+	locked_turns_left -= 1
+	return unlock() if locked_turns_left <= 0 else null
 
 
 ## A tinta que mais falta. Empate: a primeira.

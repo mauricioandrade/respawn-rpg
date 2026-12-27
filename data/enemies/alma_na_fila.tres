@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/alma_na_fila.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/minha_vez.tres" id="fx_minha_vez"]
+[ext_resource type="Resource" path="res://data/effects/senhada.tres" id="fx_senhada"]
+
+[sub_resource type="Resource" id="senhada"]
+script = ExtResource("2")
+id = &"senhada"
+display_name = "Senhada"
+power = 12.0
+effect = ExtResource("fx_senhada")
+power_per_use = 4.0
+
+[sub_resource type="Resource" id="minha_vez"]
+script = ExtResource("2")
+id = &"minha_vez"
+display_name = "Minha Vez!"
+power = 14.0
+effect = ExtResource("fx_minha_vez")
+power_per_use = 4.0
+
+[resource]
+script = ExtResource("1")
+id = &"alma_na_fila"
+display_name = "Alma na Fila"
+battle_sheet = ExtResource("3")
+life = 72.0
+attack = 27.0
+defense = 16.0
+level = 14
+experience = 60
+coins = 12
+moves = Array[ExtResource("2")]([SubResource("senhada"), SubResource("minha_vez")])

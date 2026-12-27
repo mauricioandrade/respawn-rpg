@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/vela_penada.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/cera_quente.tres" id="fx_cera_quente"]
+[ext_resource type="Resource" path="res://data/effects/sopro_da_vela.tres" id="fx_sopro_da_vela"]
+
+[sub_resource type="Resource" id="sopro_da_vela"]
+script = ExtResource("2")
+id = &"sopro_da_vela"
+display_name = "Sopro Gelado"
+power = 8.0
+effect = ExtResource("fx_sopro_da_vela")
+magic_drain = 8
+dry_multiplier = 1.6
+
+[sub_resource type="Resource" id="cera_quente"]
+script = ExtResource("2")
+id = &"cera_quente"
+display_name = "Cera Quente"
+power = 15.0
+effect = ExtResource("fx_cera_quente")
+
+[resource]
+script = ExtResource("1")
+id = &"vela_penada"
+display_name = "Vela Penada"
+battle_sheet = ExtResource("3")
+life = 56.0
+attack = 28.0
+defense = 14.0
+level = 14
+experience = 50
+coins = 10
+moves = Array[ExtResource("2")]([SubResource("sopro_da_vela"), SubResource("cera_quente")])

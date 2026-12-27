@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rival_dodo.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/espadada.tres" id="fx_espadada"]
+[ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
+[ext_resource type="Resource" path="res://data/effects/prova_surpresa.tres" id="fx_prova_surpresa"]
+[ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
+[ext_resource type="Resource" path="res://data/effects/reprovado.tres" id="fx_reprovado"]
+[ext_resource type="Resource" path="res://data/effects/silencio_na_sala.tres" id="fx_silencio_na_sala"]
+
+[sub_resource type="Resource" id="rival_espadada"]
+script = ExtResource("2")
+id = &"rival_espadada"
+display_name = "Espadada"
+power = 62.0
+effect = ExtResource("fx_espadada")
+
+[sub_resource type="Resource" id="rival_silencio_na_sala"]
+script = ExtResource("2")
+id = &"rival_silencio_na_sala"
+display_name = "Silêncio na Sala"
+power = 30.0
+effect = ExtResource("fx_silencio_na_sala")
+concentration = 0.08
+lock_turns = 2
+
+[sub_resource type="Resource" id="espelho"]
+script = ExtResource("2")
+id = &"espelho"
+display_name = "Espelho"
+power = 42.0
+effect = ExtResource("fx_espelho")
+is_heavy = true
+mirror_ratio = 1.5
+mirror_limit = 88.0
+
+[sub_resource type="Resource" id="rival_prova_surpresa"]
+script = ExtResource("2")
+id = &"rival_prova_surpresa"
+display_name = "Prova Surpresa"
+power = 68.0
+effect = ExtResource("fx_prova_surpresa")
+
+[sub_resource type="Resource" id="rival_reprovado"]
+script = ExtResource("2")
+id = &"rival_reprovado"
+display_name = "Reprovado"
+power = 84.0
+effect = ExtResource("fx_reprovado")
+is_heavy = true
+
+[sub_resource type="Resource" id="reflexo"]
+script = ExtResource("2")
+id = &"reflexo"
+display_name = "Reflexo"
+power = 1.0
+effect = ExtResource("fx_reflexo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rival_espadada"), SubResource("rival_silencio_na_sala"), SubResource("espelho"), SubResource("rival_prova_surpresa")])
+announcement = "Tudo o que você faz, eu já fiz melhor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("rival_prova_surpresa"), SubResource("rival_reprovado"), SubResource("rival_espadada"), SubResource("espelho")])
+announcement = "Chega. Agora só sobra um de nós."
+
+[resource]
+script = ExtResource("1")
+id = &"rival_dodo"
+display_name = "O Rival"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 425.0
+attack = 52.0
+defense = 20.0
+level = 16
+experience = 400
+coins = 100
+extra_move = SubResource("reflexo")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

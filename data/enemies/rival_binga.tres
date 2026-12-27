@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rival_binga.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/curto_circuito.tres" id="fx_curto_circuito"]
+[ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
+[ext_resource type="Resource" path="res://data/effects/faisca.tres" id="fx_faisca"]
+[ext_resource type="Resource" path="res://data/effects/jato.tres" id="fx_jato"]
+[ext_resource type="Resource" path="res://data/effects/reabastecer.tres" id="fx_reabastecer"]
+[ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
+
+[sub_resource type="Resource" id="rival_jato"]
+script = ExtResource("2")
+id = &"rival_jato"
+display_name = "Jato"
+power = 58.0
+effect = ExtResource("fx_jato")
+
+[sub_resource type="Resource" id="rival_reabastecer"]
+script = ExtResource("2")
+id = &"rival_reabastecer"
+display_name = "Reabastecer"
+power = 0.0
+effect = ExtResource("fx_reabastecer")
+concentration = 0.08
+heal_ratio = 0.05
+
+[sub_resource type="Resource" id="espelho"]
+script = ExtResource("2")
+id = &"espelho"
+display_name = "Espelho"
+power = 42.0
+effect = ExtResource("fx_espelho")
+is_heavy = true
+mirror_ratio = 1.5
+mirror_limit = 88.0
+
+[sub_resource type="Resource" id="rival_faisca"]
+script = ExtResource("2")
+id = &"rival_faisca"
+display_name = "Faísca"
+power = 70.0
+effect = ExtResource("fx_faisca")
+
+[sub_resource type="Resource" id="rival_curto_circuito"]
+script = ExtResource("2")
+id = &"rival_curto_circuito"
+display_name = "Curto-Circuito"
+power = 84.0
+effect = ExtResource("fx_curto_circuito")
+is_heavy = true
+
+[sub_resource type="Resource" id="reflexo"]
+script = ExtResource("2")
+id = &"reflexo"
+display_name = "Reflexo"
+power = 1.0
+effect = ExtResource("fx_reflexo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rival_jato"), SubResource("rival_reabastecer"), SubResource("espelho"), SubResource("rival_faisca")])
+announcement = "Tudo o que você faz, eu já fiz melhor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("rival_faisca"), SubResource("rival_curto_circuito"), SubResource("rival_jato"), SubResource("espelho")])
+announcement = "Chega. Agora só sobra um de nós."
+
+[resource]
+script = ExtResource("1")
+id = &"rival_binga"
+display_name = "O Rival"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 500.0
+attack = 52.0
+defense = 20.0
+level = 16
+experience = 400
+coins = 100
+extra_move = SubResource("reflexo")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
