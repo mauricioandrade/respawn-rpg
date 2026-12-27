@@ -2,7 +2,7 @@ extends GutTest
 ## Todas as builds que enchem os espaços, contra o Javali: nenhuma inútil, nenhuma fácil demais.
 
 const FIGHTS: int = 1500
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 
 
 func test_any_full_build_stays_in_range() -> void:

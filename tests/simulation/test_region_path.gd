@@ -6,7 +6,7 @@ const COMMON_LOSS: float = 25.0
 const ROUTE_LOSS: float = 30.0
 const ELITE_LOSS: float = 35.0
 const FIGHTS: int = 600
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 const PATH: Array[Array] = [
 	["gosma_de_musgo"],
 	["corvo_ladrao"],
@@ -24,11 +24,13 @@ const ROUTE_FIGHT: Dictionary[StringName, Array] = {
 	&"gustavo": ["corvo_ladrao", "corvo_ladrao"],
 	&"serginho": ["gosma_de_musgo", "gosma_de_musgo"],
 	&"rael": ["corvo_ladrao", "corvo_ladrao"],
-	&"mauricio": ["corvo_ladrao", "corvo_ladrao"],
+	&"mauricio": ["gosma_de_musgo", "gosma_de_musgo"],
+	&"anderson": ["gosma_de_musgo", "gosma_de_musgo"],
+	&"pedro": ["corvo_ladrao", "corvo_ladrao"],
 }
 const CROSSROADS: int = 4
-## A ponte do Gustavo fica na clareira, uma luta antes da encruzilhada.
-const EARLY_ROUTE: Dictionary[StringName, int] = {&"gustavo": 3}
+## Passagens fora da encruzilhada: a do Gustavo fica antes; as do salão em ruínas, depois.
+const OTHER_ROUTES: Dictionary[StringName, int] = {&"gustavo": 3, &"anderson": 5, &"pedro": 5}
 
 
 func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([false, true])) -> void:
@@ -70,7 +72,7 @@ func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([fals
 
 
 func _route_step(id: StringName) -> int:
-	return EARLY_ROUTE.get(id, CROSSROADS)
+	return OTHER_ROUTES.get(id, CROSSROADS)
 
 
 func _load_path(path_names: Array[Array]) -> Array[Array]:

@@ -2,7 +2,7 @@ extends GutTest
 ## Passa pela tela de seleção com teclado e mouse e confere o que ela escolhe.
 
 const DIRECTORY: String = "user://test_select_saves"
-const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
+const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 
 var _original_saves: SaveRepository
 var _screen: HeroSelect

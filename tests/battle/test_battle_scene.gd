@@ -3,7 +3,7 @@ extends GutTest
 
 const FAST: float = 25.0
 const TIMEOUT: int = 6000
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 
 var _left: Array = []
 
@@ -115,9 +115,16 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 	var scene := _open(hero, [_enemy("lobo_cinzento", 9999.0), _enemy("gosma_de_musgo", 9999.0)])
 	scene.battle.hero.data = data.battle
 	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	var playable: Array[SkillData] = [data.battle.basic_attack]
 	for skill: SkillData in data.battle.skills:
+		playable.append_array(skill.variants if not skill.variants.is_empty() else [skill] as Array[SkillData])
+	for skill: SkillData in playable:
 		while not menu.visible:
 			await get_tree().process_frame
+		if data.battle.lab != null:
+			scene.battle.hero.inks.fill(data.battle.lab.maximum)
+		if data.battle.deck != null:
+			scene.battle.hero.hand.sleeve = null
 		if data.battle.gauge != null:
 			scene.battle.hero.gauge = skill.gauge_cost
 		scene.battle.hero.magic = data.battle.magic
@@ -153,8 +160,13 @@ func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 				assert_ne((resource as SkillData).display_name, "", file)
 				assert_ne((resource as SkillData).description, "", file)
 				assert_not_null((resource as SkillData).effect, file)
-				var status: StringName = (resource as SkillData).applied_status
-				assert_true(status == &"" or ResourceLoader.exists(BattleScene.STATUS_PATH % status), file)
+				var statuses: Array[StringName] = [(resource as SkillData).applied_status]
+				if (resource as SkillData).curse != null:
+					statuses.append((resource as SkillData).curse.status)
+				if (resource as SkillData).drink != null:
+					statuses.append((resource as SkillData).drink.status)
+				for status: StringName in statuses:
+					assert_true(status == &"" or ResourceLoader.exists(BattleScene.STATUS_PATH % status), file)
 			else:
 				assert_not_null((resource as EnemyData).battle_sheet, file)
 				assert_gt((resource as EnemyData).moves.size(), 0, file)
@@ -170,8 +182,13 @@ func test_every_skill_fits_the_battle_panel(hero: StringName = use_parameters(HE
 	var known: Array[SkillData] = data.skills + data.later_skills
 	for fusion: FusionData in data.fusions:
 		known.append(fusion.result)
+	for skill: SkillData in known.duplicate():
+		known.append_array(skill.variants)
+	if data.deck != null:
+		for card: CardData in data.deck.cards:
+			known.append(card.skill)
 	for skill: SkillData in known:
-		description.text = SkillText.describe(skill, data.gauge)
+		description.text = SkillText.describe(skill, data)
 		assert_lte(description.get_line_count(), 5, skill.display_name)
 		var width: float = description.get_theme_font("font").get_string_size(
 			"> " + skill.display_name, HORIZONTAL_ALIGNMENT_LEFT, -1, description.get_theme_font_size("font_size")
@@ -200,3 +217,48 @@ func test_defeat_does_not_spend_the_bag() -> void:
 	await _play(_open(&"binga", [enemy]), 2)
 	assert_eq(_left, [Battle.Outcome.DEFEAT])
 	assert_eq(GameState.progress.items, before)
+
+
+func _texts(menu: BattleMenu) -> Array:
+	return menu._options.map(func(option: BattleMenu.Option) -> String: return option.label)
+
+
+func test_formula_opens_the_choice_between_drinking_and_throwing() -> void:
+	var scene := _open(&"anderson", [_enemy("lobo_cinzento", 9999.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	while not interface.menu.visible:
+		await get_tree().process_frame
+	interface.menu._show_skills()
+	_press(interface.menu, &"ui_accept")
+	assert_eq(_texts(interface.menu), ["Beber", "Arremessar"])
+	_press(interface.menu, &"ui_accept")
+	assert_false(interface.menu.visible)
+	assert_eq(scene._spoken_name(load("res://data/skills/beber_vermelha.tres")), "Fórmula Vermelha")
+	while not interface.menu.visible:
+		await get_tree().process_frame
+	assert_eq(interface.status._inks, scene.battle.hero.inks)
+	assert_eq(interface.status._dose_count, scene.battle.hero.drinks.size())
+
+
+func test_card_menu_shows_the_hand_the_sleeve_and_the_combo() -> void:
+	var scene := _open(&"pedro", [_enemy("lobo_cinzento", 9999.0), _enemy("gosma_de_musgo", 9999.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	var hand: CardHand = scene.battle.hero.hand
+	while not interface.menu.visible:
+		await get_tree().process_frame
+	assert_eq(interface.status._cards, hand.cards)
+	hand.sleeve = hand.cards[0]
+	_press(interface.menu, &"ui_accept")
+	assert_eq(interface.menu._options.size(), 4)
+	assert_string_starts_with(_texts(interface.menu)[3], "Manga")
+	_press(interface.menu, &"ui_accept")
+	assert_eq(interface.menu._options.size(), 2, "escolhe quem recebe a carta")
+	interface.menu._show_root()
+	var others: Array[CardData] = scene.battle.hero.data.deck.cards.filter(
+		func(card: CardData) -> bool: return card != hand.cards[0]
+	)
+	hand._sequence = others
+	_press(interface.menu, &"ui_accept")
+	assert_string_contains(interface.menu._options[0].description, "acerta todos")
+	_press(interface.menu, &"ui_accept")
+	assert_false(interface.menu.visible, "acerta todos: não pergunta em quem")

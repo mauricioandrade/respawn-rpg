@@ -6,20 +6,24 @@ const FOLDER: String = "res://scenes/world/"
 ## Metade da largura e da profundidade por onde o herói anda.
 const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_1a": Vector2(12, 6),
+	"room_1a_anderson": Vector2(12, 6),
 	"room_1a_daniel": Vector2(12, 6),
 	"room_1a_dodo": Vector2(12, 6),
 	"room_1a_gustavo": Vector2(12, 6),
 	"room_1a_mauricio": Vector2(12, 6),
+	"room_1a_pedro": Vector2(12, 6),
 	"room_1a_rael": Vector2(12, 6),
 	"room_1a_serginho": Vector2(12, 6),
 	"room_1b": Vector2(16, 6),
 	"room_1c": Vector2(14, 8),
 	"room_1d": Vector2(16, 7),
+	"room_1e_anderson": Vector2(12, 6),
 	"room_1e_binga": Vector2(12, 6),
 	"room_1e_daniel": Vector2(12, 6),
 	"room_1e_dodo": Vector2(12, 6),
 	"room_1e_gustavo": Vector2(12, 6),
 	"room_1e_mauricio": Vector2(12, 6),
+	"room_1e_pedro": Vector2(12, 6),
 	"room_1e_rael": Vector2(12, 6),
 	"room_1e_serginho": Vector2(12, 6),
 	"room_1f": Vector2(8, 6),
@@ -27,7 +31,7 @@ const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_1h": Vector2(12, 7),
 }
 
-const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
+const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 
 
 ## Quem entra na sala: só o dono, se ela é exclusiva. A 1A sem nome é a do Binga.

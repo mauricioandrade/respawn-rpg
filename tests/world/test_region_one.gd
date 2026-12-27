@@ -13,6 +13,8 @@ const ROUTES: Array[Array] = [
 	["serginho", "room_1d", "Crates", "Arrumar", "RouteSerginho", &"1d_caixas"],
 	["rael", "room_1c", "Log", "Serrar", "RouteRael", &"1c_tronco"],
 	["mauricio", "room_1c", "Seal", "Ler o mandado", "RouteMauricio", &"1c_portao"],
+	["anderson", "room_1g", "Gear", "Pingar solvente", "RouteAnderson", &"1g_engrenagem"],
+	["pedro", "room_1g", "Grate", "Levantar", "RoutePedro", &"1g_grade"],
 ]
 const LESSONS: Array[Array] = [
 	["binga", "Cistern"],
@@ -22,6 +24,8 @@ const LESSONS: Array[Array] = [
 	["serginho", "Pile"],
 	["rael", "Blade"],
 	["mauricio", "Bench"],
+	["anderson", "Cauldron"],
+	["pedro", "Table"],
 ]
 const MOVING_PARTS: Array[Array] = [
 	["dodo", "room_1d", "Boulder", "GateBoulder/Boulder"],
@@ -32,6 +36,9 @@ const MOVING_PARTS: Array[Array] = [
 	["serginho", "room_1d", "Crates", "GateCrates/Crates/Crate6"],
 	["rael", "room_1c", "Log", "GateLog/Trunk/Middle"],
 	["mauricio", "room_1c", "Seal", "GateSeal/DoorLeft"],
+	["anderson", "room_1g", "Gear", "GateGear/Door"],
+	["anderson", "room_1g", "Gear", "GateGear/Gear"],
+	["pedro", "room_1g", "Grate", "GateGrate/Grate"],
 ]
 const SAVES: String = "user://test_region_saves"
 

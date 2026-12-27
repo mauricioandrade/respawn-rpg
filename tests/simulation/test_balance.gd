@@ -4,7 +4,7 @@ extends GutTest
 const FIGHTS: int = 4000
 const POTIONS: int = 3
 const TOLERANCE: float = 5.0
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 const MODES: Array[StringName] = [&"historia", &"aventura", &"isekai_raiz"]
 ## Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
@@ -15,6 +15,8 @@ const EXPECTED: Array[float] = [
 	100.0, 89.0, 47.0,
 	100.0, 92.0, 68.0,
 	100.0, 89.0, 35.0,
+	100.0, 85.0, 37.0,
+	100.0, 83.0, 49.0,
 ]
 
 

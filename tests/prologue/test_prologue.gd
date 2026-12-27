@@ -8,8 +8,10 @@ const ALLEY: String = "res://scenes/prologue/back_alley.tscn"
 const STOCKROOM: String = "res://scenes/prologue/stockroom.tscn"
 const SAWMILL: String = "res://scenes/prologue/sawmill.tscn"
 const STUDY: String = "res://scenes/prologue/study_desk.tscn"
+const PRINT_SHOP: String = "res://scenes/prologue/print_shop.tscn"
+const GYM: String = "res://scenes/prologue/gym.tscn"
 const HALL: String = "res://scenes/prologue/god_hall.tscn"
-const HEROES: Array[String] = ["binga", "dodo", "daniel", "gustavo", "serginho", "rael", "mauricio"]
+const HEROES: Array[String] = ["binga", "dodo", "daniel", "gustavo", "serginho", "rael", "mauricio", "anderson", "pedro"]
 const TEXT_LINES: int = 3
 const FAST: float = 8.0
 const TIMEOUT_FRAMES: int = 3000
@@ -332,3 +334,50 @@ func test_every_hero_has_a_prologue_and_a_first_room() -> void:
 		assert_not_null(room.get_node_or_null("Spawns/%s" % GameState.FIRST_SPAWN), id)
 		room.free()
 	assert_true(ResourceLoader.exists(GameState.GOD_HALL))
+
+
+func test_print_shop_until_the_only_page_comes_out() -> void:
+	GameState.hero = load("res://data/heroes/anderson.tres")
+	var scene: PrintShop = _open(PRINT_SHOP)
+	var page: Node3D = scene.get_node("Props/Page")
+	await _finish_talk(scene)
+	await _use(scene, "Shelf", Vector3(0.0, 0.0, 0.6))
+	await _finish_talk(scene)
+	for i: int in scene.repairs.size():
+		assert_eq((scene.get_node("ExaminePoints/Printer") as ExaminePoint).action, scene.repairs[i])
+		assert_false(page.visible)
+		await _use(scene, "Printer", Vector3(0.0, 0.0, 0.6))
+		await _until_talking(scene)
+		assert_eq((scene.get_node("Props/Jam") as Node3D).visible, i == 0, "o papel só atola uma vez")
+		await _finish_talk(scene)
+	await _until_talking(scene)
+	assert_true(page.visible)
+	await _finish_talk(scene)
+	await _until(func() -> bool: return _has_left)
+	assert_eq((scene.get_node("Flash/White") as ColorRect).color, Color.WHITE)
+
+
+func test_gym_from_the_advice_to_the_bench() -> void:
+	GameState.hero = load("res://data/heroes/pedro.tres")
+	var scene: Gym = _open(GYM)
+	var students: Node3D = scene.get_node("Students")
+	await _finish_talk(scene)
+	for i: int in 3:
+		assert_true(students.visible)
+		await _use(scene, "Student%d" % (i + 1), Vector3(0.0, 0.0, 0.4))
+		await _answer(scene, i)
+		await _finish_talk(scene)
+	await _until_talking(scene)
+	assert_false(students.visible, "todo mundo foi embora")
+	await _finish_talk(scene)
+	for i: int in 3:
+		var pair: Node3D = scene.get_node("Props/Discs").get_child(i)
+		assert_false(pair.visible)
+		await _use(scene, "Bench", Vector3(0.0, 0.0, 0.6))
+		await _until_talking(scene)
+		assert_true(pair.visible)
+		await _finish_talk(scene)
+	await _use(scene, "Bench", Vector3(0.0, 0.0, 0.6))
+	await _finish_talk(scene)
+	await _until(func() -> bool: return _has_left)
+	assert_eq((scene.get_node("Flash/White") as ColorRect).color, Color.BLACK)

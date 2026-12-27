@@ -21,6 +21,8 @@ var _strategies: Dictionary[StringName, Callable] = {
 	&"serginho": _play_serginho,
 	&"rael": _play_rael,
 	&"mauricio": _play_mauricio,
+	&"anderson": _play_anderson,
+	&"pedro": _play_pedro,
 }
 
 
@@ -95,7 +97,8 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 		elif _expects_heavy_hit(battle) and not battle.hero.is_defending and battle.hero.evasion <= 0.0:
 			action = _shelter(battle)
 		else:
-			action = BattleAction.use_skill(strategy.call(battle), _target(battle))
+			var skill: SkillData = strategy.call(battle)
+			action = BattleAction.use_skill(skill, _target(battle), _best_card(battle, skill))
 		battle.act(action)
 
 
@@ -112,10 +115,58 @@ func _target(battle: Battle) -> int:
 
 ## A habilidade, se ele está levando e dá para usar agora no alvo.
 func _usable(battle: Battle, id: StringName) -> SkillData:
-	for skill: SkillData in battle.hero.data.skills:
+	for skill: SkillData in _ways_to_use(battle):
 		if skill.id == id and battle.is_valid(BattleAction.use_skill(skill, _target(battle))):
 			return skill
 	return null
+
+
+func _ways_to_use(battle: Battle) -> Array[SkillData]:
+	var ways: Array[SkillData] = []
+	for skill: SkillData in battle.hero.data.skills:
+		if skill.variants.is_empty():
+			ways.append(skill)
+		else:
+			ways.append_array(skill.variants)
+	return ways
+
+
+## A carta que rende mais agora, contando as combinações.
+func _best_card(battle: Battle, skill: SkillData) -> int:
+	if not skill.needs_card():
+		return 0
+	var hand: CardHand = battle.hero.hand
+	var best: int = 0
+	var best_score: float = -1.0
+	for place: int in range(CardHand.SLEEVE, hand.cards.size()):
+		if not hand.has(place):
+			continue
+		var score: float = _card_score(battle, hand.at(place))
+		if score > best_score:
+			best = place
+			best_score = score
+	return best
+
+
+func _card_score(battle: Battle, card: CardData) -> float:
+	var hand: CardHand = battle.hero.hand
+	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	var alive: int = battle.enemies.filter(func(other: BattleEnemy) -> bool: return other.is_alive()).size()
+	var score: float = card.skill.power
+	match hand.combo_with(card):
+		CardHand.Combo.ALL_SAME:
+			score *= battle.hero.data.deck.same_multiplier
+		CardHand.Combo.ALL_DIFFERENT:
+			score *= alive
+		CardHand.Combo.NONE:
+			# Repetir a cor aproxima a trinca.
+			if card in hand.sequence():
+				score += 8.0
+	if card.skill.curse != null and not enemy.has_curse(card.skill.curse.status):
+		score += 25.0 if enemy.intent().is_heavy else 8.0
+	if battle.hero.data.magic - battle.hero.magic >= card.skill.magic_restored:
+		score += card.skill.magic_restored * 2.0
+	return score
 
 
 ## Algo que impeça o golpe forte já anunciado, em vez de só defender.
@@ -224,6 +275,47 @@ func _play_mauricio(battle: Battle) -> SkillData:
 		wanted.append(&"intimacao")
 	wanted.append(&"arremesso_de_processo")
 	return _first_usable(battle, wanted)
+
+
+func _play_anderson(battle: Battle) -> SkillData:
+	var hero: BattleHero = battle.hero
+	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	var has_drunk: Callable = func(status: StringName) -> bool:
+		return hero.drinks.any(func(active: ActiveDrink) -> bool: return active.data.status == status)
+	var wanted: Array[StringName] = []
+	if battle.enemies.filter(func(other: BattleEnemy) -> bool: return other.is_alive()).size() > 1:
+		wanted.append(&"tinta_preta")
+	if hero.drinks.size() < hero.data.lab.dose_limit and enemy.life > 100.0:
+		if not has_drunk.call(&"formula_vermelha"):
+			wanted.append(&"beber_vermelha")
+		if hero.life < hero.max_life * 0.7 and not has_drunk.call(&"formula_verde"):
+			wanted.append(&"beber_verde")
+	if enemy.intent().is_heavy and not enemy.has_curse(&"manchado"):
+		wanted.push_front(&"arremessar_azul")
+	wanted.append(&"arremessar_vermelha")
+	if not enemy.has_curse(&"envenenado"):
+		wanted.append(&"arremessar_verde")
+	wanted.append(&"arremessar_azul")
+	# Só troca com os cartuchos quase vazios.
+	if hero.inks.reduce(func(sum: int, dose: int) -> int: return sum + dose) <= hero.data.lab.maximum:
+		wanted.push_front(&"trocar_cartucho")
+	return _first_usable(battle, wanted)
+
+
+func _play_pedro(battle: Battle) -> SkillData:
+	var hero: BattleHero = battle.hero
+	var hand: CardHand = hero.hand
+	if _usable(battle, &"carta_na_manga") != null:
+		return _usable(battle, &"carta_na_manga")
+	var best: CardData = hand.at(_best_card(battle, hero.data.basic_attack))
+	# A mão que já fecha uma combinação sozinha rende três golpes em uma ação.
+	if _usable(battle, &"chuva_de_cartas") != null:
+		return _usable(battle, &"chuva_de_cartas")
+	var last: CardData = hand.last_played
+	if last != null and hand.combo_with(last) == CardHand.Combo.ALL_SAME:
+		if _usable(battle, &"mais_uma_repeticao") != null and _card_score(battle, last) >= _card_score(battle, best):
+			return _usable(battle, &"mais_uma_repeticao")
+	return hero.data.basic_attack
 
 
 func _play_daniel(battle: Battle) -> SkillData:
