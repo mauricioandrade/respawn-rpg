@@ -18,9 +18,14 @@ def piso(tex,seed,fundo_z,mato):
     for m,q in((u+f*.16>mato+.35,D),(u+f*.16>mato+.6,G)):
         b[m]=q[m]; e=m&~nd.binary_erosion(m,iterations=2,border_value=1); b[e]*=.62
     return Image.fromarray(b.clip(0,255).astype(np.uint8))
+def letras_altas(t):
+    """como letras, com 2 px a mais em cima para o acento nao ser cortado; uma por vez, senao "fi" vira um simbolo so"""
+    im=Image.new('1',(len(t)*8,10)); d=ImageDraw.Draw(im)
+    for i,l in enumerate(t): d.text((i*8,2),l,font=F,fill=1)
+    return np.asarray(im).astype(bool)
 def placa(texto,r='wood',cor='au',w=None):
     """placa de porta com o nome da sala"""
-    w=w or len(texto)*8+14; a=fundo(w,20,r,1); d=moldura(a,r,0); d.rectangle([1,1,w-2,18],outline=esc(r,3)); q=np.asarray(a).copy(); m=letras(texto); x=(w-len(texto)*8)//2; cola3(q,m,x+1,7,esc(r,0)); cola3(q,m,x,6,R[cor][4]); return Image.fromarray(q)
+    w=w or len(texto)*8+14; a=fundo(w,20,r,1); d=moldura(a,r,0); d.rectangle([1,1,w-2,18],outline=esc(r,3)); q=np.asarray(a).copy(); m=letras_altas(texto); x=(w-len(texto)*8)//2; cola3(q,m,x+1,5,esc(r,0)); cola3(q,m,x,4,R[cor][4]); return Image.fromarray(q)
 def faixa():
     """faixa de boas-vindas que ninguem tirou, 176x24, rasgada numa ponta"""
     a=fundo(176,24,'lin',3).convert('RGBA'); d=ImageDraw.Draw(a); d.rectangle([0,0,175,2],fill=esc('refA',2)); d.rectangle([0,21,175,23],fill=esc('refA',2)); d.fontmode='1'; d.text((9,8),'Bem-vindo, aluno novo',font=F,fill=esc('dn',1))
