@@ -40,7 +40,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **8a. Exportação:** pacotes de Windows e Linux por `tools/exportar.sh`, com ícone, instruções e licenças.
   - [ ] **8b. Som.** Em três partes.
     - [x] **Batalha:** um som em cada efeito, mais dano, cura, estados, fim de luta e menu de batalha.
-    - [ ] **Mundo e menus:** passos, portas, baús, fogueira e as outras listas.
+    - [x] **Mundo e menus:** passos por tipo de piso, passagens, baús, fogueira, lições, fusões, começo de luta, falas e todas as listas.
     - [ ] **Ambiente e música:** título, regiões, luta e chefe. Começa pelo tema de batalha.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 

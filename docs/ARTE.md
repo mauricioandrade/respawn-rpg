@@ -96,8 +96,10 @@ Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geraç
 Animação de queda, ataque com roupa da Terra, inimigos das regiões 4 e 5, Rei Demônio, demais NPCs, ícones.
 
 ## Som
-Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/batalha/`. São sintetizados do zero, sem gravação de terceiros, e todos têm o mesmo volume percebido; a tabela `SOFTER` diz quais ficam mais baixos.
+Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/batalha/`, e os do mapa, de `tools/sons_mundo.py` para `assets/sons/mundo/`. As peças de síntese ficam em `tools/sintese.py`. São sintetizados do zero, sem gravação de terceiros, e todos têm o mesmo volume percebido; a tabela `SOFTER` de cada arquivo diz quais ficam mais baixos.
 
 - **Efeito:** o som fica na peça (`EffectStep.sound`), então toca junto com o desenho dela. Uma habilidade nova escolhe os sons no próprio `.tres`. O teste recusa efeito sem som.
 - **Resultado:** dano, cura, estados e fim de luta têm sons próprios, tocados por `battle_scene.gd`.
+- **Passos:** cada sala diz o som do piso em `Room.step_sound`. O padrão é grama.
+- **Listas:** toda tela de escolha usa `MenuSounds`.
 - **Quem toca:** `AudioBus.play(som, volume)`, no canal `Efeitos` de `default_bus_layout.tres`. Um limitador na saída impede que muitos sons juntos estourem.
