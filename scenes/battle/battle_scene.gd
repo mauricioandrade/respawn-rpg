@@ -519,7 +519,7 @@ func _freeze(seconds: float) -> void:
 
 
 func _pause(seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(seconds, false).timeout
 
 
 ## Beber e arremessar são jeitos de usar uma fórmula: o aviso diz o nome dela.

@@ -16,6 +16,7 @@ const LOGO_RISE: float = 14.0
 var continue_campaign: Callable = _continue_campaign
 var choose_hero: Callable = SceneRouter.go_to_scene.bind(HERO_SELECT)
 var quit: Callable = _quit
+var open_options: Callable = Options.open
 
 var _hero: HeroData
 var _mode: ModeData
@@ -37,8 +38,8 @@ func _ready() -> void:
 		var level: String = ", nível %d" % _save.progress.level if _save.progress != null else ""
 		texts.append("Continuar: %s%s" % [_hero.display_name, level])
 		_actions.append(func() -> void: continue_campaign.call(_hero, _mode, _save))
-	texts.append_array(["Novo jogo", "Sair"])
-	_actions.append_array([func() -> void: choose_hero.call(), func() -> void: quit.call()])
+	texts.append_array(["Novo jogo", "Opções", "Sair"])
+	_actions.append_array([func() -> void: choose_hero.call(), func() -> void: open_options.call(), func() -> void: quit.call()])
 	var enabled: Array[bool] = []
 	enabled.resize(texts.size())
 	enabled.fill(true)
@@ -79,7 +80,8 @@ func _reveal_logo() -> void:
 func _on_chosen(index: int) -> void:
 	if _is_leaving:
 		return
-	_is_leaving = true
+	# As opções abrem por cima: ninguém sai desta tela.
+	_is_leaving = index != _actions.size() - 2
 	_actions[index].call()
 
 

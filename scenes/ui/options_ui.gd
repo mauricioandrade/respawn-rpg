@@ -1,0 +1,118 @@
+class_name OptionsUI
+extends PixelCanvas
+## Tela de opções, por cima de tudo. Abre no título ou com Esc, quando nada na tela usa o Esc.
+## O jogo fica pausado enquanto ela está aberta.
+
+enum Row { MUSIC, EFFECTS, FULLSCREEN, CLOSE, LEAVE }
+
+const DETAILS: Array[String] = [
+	"Setas para os lados mudam.",
+	"Setas para os lados mudam.",
+	"F11 troca a qualquer hora.",
+	"Volta para o jogo.",
+	"Salva e volta para o título.",
+]
+
+## Trocável nos testes, para conferir a saída sem mudar de cena.
+var leave: Callable = _leave
+
+@onready var _list: RowList = $Panel/List
+@onready var _details: Label = $Panel/Details
+
+
+func _ready() -> void:
+	super()
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	hide()
+	_list.pointed.connect(func(index: int) -> void: _details.text = DETAILS[index])
+	_list.chosen.connect(_on_chosen)
+	_list.adjusted.connect(_on_adjusted)
+	_list.cancelled.connect(close)
+	Settings.changed.connect(_refresh)
+
+
+func open() -> void:
+	# Pausado sem esta tela: uma troca de cena no meio.
+	if visible or get_tree().paused:
+		return
+	get_tree().paused = true
+	_list.show_rows(_texts(), _all_enabled())
+	show()
+
+
+func close() -> void:
+	hide()
+	get_tree().paused = false
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible and event.is_action_pressed("ui_cancel") and not event.is_echo():
+		open()
+		get_viewport().set_input_as_handled()
+
+
+func _texts() -> Array[String]:
+	var data: SettingsData = Settings.data
+	var texts: Array[String] = [
+		"Música         < %d >" % data.music,
+		"Efeitos        < %d >" % data.effects,
+		"Tela cheia     < %s >" % ("sim" if data.is_fullscreen else "não"),
+		"Voltar",
+	]
+	# No meio de uma luta ou da abertura não há onde salvar.
+	if get_tree().current_scene is Room:
+		texts.append("Sair para o início")
+	return texts
+
+
+func _all_enabled() -> Array[bool]:
+	var enabled: Array[bool] = []
+	enabled.resize(Row.size())
+	enabled.fill(true)
+	return enabled
+
+
+func _refresh() -> void:
+	if visible:
+		_list.show_rows(_texts(), _all_enabled(), _list.pointed_index())
+
+
+func _on_chosen(row: Row) -> void:
+	match row:
+		Row.CLOSE:
+			close()
+		Row.LEAVE:
+			close()
+			leave.call()
+		Row.FULLSCREEN:
+			Settings.toggle_fullscreen()
+		_:
+			# Enter e clique sobem o volume e, no máximo, recomeçam do mudo.
+			_set_volume(row, posmod(_volume(row) + 1, SettingsData.MAX_VOLUME + 1))
+
+
+func _on_adjusted(row: Row, step: int) -> void:
+	if row == Row.FULLSCREEN:
+		Settings.toggle_fullscreen()
+	elif row in [Row.MUSIC, Row.EFFECTS]:
+		_set_volume(row, _volume(row) + step)
+	else:
+		return
+	# Depois de mudar, para ouvir já no volume novo.
+	MenuSounds.move()
+
+
+func _volume(row: Row) -> int:
+	return Settings.data.music if row == Row.MUSIC else Settings.data.effects
+
+
+func _set_volume(row: Row, volume: int) -> void:
+	if row == Row.MUSIC:
+		Settings.change_music(volume)
+	else:
+		Settings.change_effects(volume)
+
+
+func _leave() -> void:
+	GameState.save()
+	SceneRouter.go_to_scene(HeroSelect.TITLE)

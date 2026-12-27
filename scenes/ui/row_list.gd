@@ -5,6 +5,8 @@ extends Control
 signal pointed(index: int)
 signal chosen(index: int)
 signal cancelled
+## Seta para os lados na linha apontada: step é -1 ou 1.
+signal adjusted(index: int, step: int)
 
 const ROW: int = 12
 const GOLD_LIGHT := Color("ffe27a")
@@ -35,6 +37,10 @@ func show_rows(texts: Array[String], enabled: Array[bool], index: int = 0) -> vo
 	_point_to(index)
 
 
+func pointed_index() -> int:
+	return _index
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or event.is_echo():
 		return
@@ -44,10 +50,13 @@ func _unhandled_input(event: InputEvent) -> void:
 		_move_to(posmod(_index + 1, _texts.size()))
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		_choose()
-	elif event.is_action_pressed("ui_cancel"):
-		# Lista sem saída, como a do título, não responde.
-		if cancelled.has_connections():
-			MenuSounds.back()
+	elif event.is_action_pressed("move_left"):
+		adjusted.emit(_index, -1)
+	elif event.is_action_pressed("move_right"):
+		adjusted.emit(_index, 1)
+	# Lista sem saída, como a do título, deixa o Esc para a tela de opções.
+	elif event.is_action_pressed("ui_cancel") and cancelled.has_connections():
+		MenuSounds.back()
 		cancelled.emit()
 	else:
 		return

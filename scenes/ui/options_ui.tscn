@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/options_ui.gd" id="main"]
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://scenes/ui/row_list.gd" id="list"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+
+[node name="OptionsUI" type="CanvasLayer"]
+layer = 90
+script = ExtResource("main")
+
+[node name="Shade" type="ColorRect" parent="."]
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 2480.0
+offset_bottom = 2270.0
+color = Color(0, 0, 0, 0.55)
+
+[node name="Panel" type="Control" parent="."]
+texture_filter = 1
+offset_left = 104.0
+offset_top = 82.0
+offset_right = 376.0
+offset_bottom = 190.0
+theme = ExtResource("theme")
+script = ExtResource("panel")
+
+[node name="Title" type="Label" parent="Panel"]
+offset_left = 14.0
+offset_top = 12.0
+offset_right = 200.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "Opções"
+
+[node name="List" type="Control" parent="Panel"]
+offset_left = 14.0
+offset_top = 28.0
+offset_right = 260.0
+offset_bottom = 88.0
+mouse_filter = 2
+script = ExtResource("list")
+
+[node name="Details" type="Label" parent="Panel"]
+offset_left = 14.0
+offset_top = 92.0
+offset_right = 262.0
+offset_bottom = 100.0
