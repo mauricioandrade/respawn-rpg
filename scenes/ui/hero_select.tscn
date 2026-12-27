@@ -202,33 +202,33 @@ mouse_filter = 2
 theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
 
 [node name="SideTitle" type="Label" parent="Screen"]
-offset_left = 286.0
+offset_left = 302.0
 offset_top = 184.0
-offset_right = 462.0
+offset_right = 478.0
 offset_bottom = 192.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.922, 0.722, 0.247, 1)
 horizontal_alignment = 1
 
 [node name="SideText" type="Label" parent="Screen"]
-offset_left = 286.0
+offset_left = 302.0
 offset_top = 198.0
-offset_right = 462.0
+offset_right = 478.0
 offset_bottom = 206.0
 mouse_filter = 2
 horizontal_alignment = 1
 
 [node name="Options" type="Control" parent="Screen"]
-offset_left = 286.0
+offset_left = 302.0
 offset_top = 198.0
-offset_right = 462.0
+offset_right = 478.0
 offset_bottom = 234.0
 mouse_filter = 2
 
 [node name="Hint" type="Label" parent="Screen"]
-offset_left = 286.0
+offset_left = 302.0
 offset_top = 250.0
-offset_right = 462.0
+offset_right = 478.0
 offset_bottom = 258.0
 mouse_filter = 2
 text = "[Enter] Escolher"

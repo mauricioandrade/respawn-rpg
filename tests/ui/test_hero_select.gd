@@ -163,3 +163,24 @@ func test_each_hero_enters_the_map_alone(id: StringName = use_parameters(HEROES)
 	var result := GameState.read_save(id)
 	assert_eq(result.status, SaveResult.Status.OK)
 	assert_eq(result.data.room_id, &"room_1d")
+
+
+func test_the_hint_never_covers_an_option() -> void:
+	var screen: HeroSelect = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
+	add_child_autofree(screen)
+	screen._save = SaveResult.new(SaveResult.Status.OK)
+	for step: HeroSelect.Step in [HeroSelect.Step.CAMPAIGN, HeroSelect.Step.ERASE, HeroSelect.Step.MODE]:
+		screen._go_to(step)
+		var last: Label = screen._option_list.get_children().back()
+		assert_gte(screen._hint.global_position.y, last.global_position.y + HeroSelect.OPTION_HEIGHT)
+		assert_lt(screen._hint.global_position.y + 8.0, 260.0, "dentro da moldura")
+
+
+func test_the_mode_description_stays_clear_of_the_hint() -> void:
+	var screen: HeroSelect = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
+	add_child_autofree(screen)
+	screen._go_to(HeroSelect.Step.MODE)
+	var font: Font = screen._hint.get_theme_font("font")
+	var hint_width: float = font.get_string_size(screen._hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
+	var hint_left: float = screen._hint.position.x + (screen._hint.size.x - hint_width) / 2.0
+	assert_gt(hint_left, screen._description.position.x + screen._description.size.x)

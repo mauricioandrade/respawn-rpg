@@ -10,7 +10,8 @@ const MUTED := Color("b8bed8")
 const SHEET_FRAME := Rect2(0, 0, 80, 96)
 const OPTION_HEIGHT: int = 12
 const HINT_Y_ALONE: float = 212.0
-const HINT_Y_WITH_OPTIONS: float = 222.0
+## Espaço entre a última opção e a dica.
+const HINT_GAP: float = 6.0
 
 const CONTINUE: String = "Continuar"
 const NEW_CAMPAIGN: String = "Nova campanha"
@@ -161,7 +162,10 @@ func _go_to(step: Step) -> void:
 				_options.append(modes[i].display_name)
 				if modes[i].is_default:
 					_option_index = i
-	_hint.position.y = HINT_Y_ALONE if _options.is_empty() else HINT_Y_WITH_OPTIONS
+	_hint.position.y = (
+		HINT_Y_ALONE if _options.is_empty()
+		else _option_list.position.y + _options.size() * OPTION_HEIGHT + HINT_GAP
+	)
 	_build_options()
 	_select_hero(_hero_index)
 
