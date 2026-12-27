@@ -91,23 +91,23 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
 
 ## Região 2
-`tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e passa a levá-la. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
+`tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e na fogueira seguinte cria a segunda fusão, que passa a levar. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
 
 | Vitória contra a Diretora | História | Aventura | Isekai Raiz | Aventura, sem fazer a rota |
 |---|---|---|---|---|
-| Dodo | 100% | 77% | 28% | 39% |
-| Binga | 100% | 73% | 43% | 24% |
-| Daniel | 100% | 68% | 31% | 12% |
-| Gustavo | 97% | 69% | 62% | 45% |
-| Serginho | 100% | 71% | 31% | 44% |
-| Rael | 100% | 71% | 41% | 72% |
-| Mauricio Joker | 100% | 65% | 26% | 62% |
-| Anderson Cagnin | 100% | 78% | 46% | 55% |
-| Pedro Polises | 100% | 84% | 58% | 87% |
+| Dodo | 100% | 77% | 29% | 39% |
+| Binga | 100% | 77% | 48% | 24% |
+| Daniel | 100% | 76% | 34% | 12% |
+| Gustavo | 96% | 73% | 63% | 45% |
+| Serginho | 100% | 67% | 24% | 44% |
+| Rael | 100% | 73% | 45% | 72% |
+| Mauricio Joker | 100% | 79% | 54% | 62% |
+| Anderson Cagnin | 100% | 76% | 17% | 55% |
+| Pedro Polises | 100% | 75% | 54% | 87% |
 
 A última coluna é uma medição à parte, de 200 lutas por herói, e não entra no teste.
 
-Em Aventura as vitórias levam de 11 a 17 turnos, e 25 com o Daniel. Todos ficam na meta de 65 a 80%, menos o Pedro, que passa um pouco. As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
+Em Aventura as vitórias levam de 11 a 17 turnos, e 19 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93%, e a do Anderson com Trocar Cartucho, Atolamento, Tinta Preta e Frente e Verso ganha quase sempre. Falta decidir se isso fica. O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
 
 - **Concentração é parte da vida máxima.** Ao dar mais vida a um chefe, baixe a parte, senão o ataque básico deixa de quebrar a magia e a chance de vitória despenca.
 - **O nível 9 vem no Carniçal**, a última luta antes da Diretora, com ou sem a rota. Subir de nível cura tudo, e isso compensa o acampamento de 70% do Isekai Raiz.
