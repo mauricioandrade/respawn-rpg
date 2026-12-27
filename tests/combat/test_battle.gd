@@ -246,7 +246,7 @@ func test_cannot_flee_from_boss() -> void:
 
 
 func test_no_single_hit_takes_more_than_sixty_percent() -> void:
-	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho", "rael", "mauricio"]:
 		var battle := _battle(id, [_boar])
 		for move: EnemyMoveData in _boar.moves:
 			var worst: float = move.power * _boar.attack / (_boar.attack + battle.hero.data.defense) * 1.05
@@ -254,7 +254,7 @@ func test_no_single_hit_takes_more_than_sixty_percent() -> void:
 
 
 func test_later_skills_stay_out_of_region_one() -> void:
-	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho", "rael", "mauricio"]:
 		var battle := _battle(id, [_boar])
 		battle.hero.gauge = battle.hero.data.gauge.maximum if battle.hero.data.gauge != null else 0
 		assert_eq(battle.hero.data.later_skills.size(), 1, id)
@@ -365,7 +365,7 @@ func _fused(battle: Battle) -> Battle:
 
 
 func test_every_hero_has_a_fusion_from_two_of_his_skills() -> void:
-	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho"]:
+	for id: String in ["dodo", "binga", "daniel", "gustavo", "serginho", "rael", "mauricio"]:
 		var data := _hero(id)
 		assert_gt(data.fusions.size(), 0, id)
 		var skills: Array[SkillData] = data.skills + data.later_skills
@@ -568,3 +568,118 @@ func test_clearance_sale_leaves_everyone_tagged() -> void:
 	_use(battle, "queima_de_estoque")
 	for enemy: BattleEnemy in battle.enemies:
 		assert_true(&"etiquetado" in enemy.statuses)
+
+
+func test_saw_speeds_up_when_attacking_and_slows_when_defending() -> void:
+	var battle := _battle("rael", [_enemy(9999.0, 0.001)])
+	_use(battle, "serrada")
+	_use(battle, "serrada")
+	assert_eq(battle.hero.gauge, 2)
+	battle.act(BattleAction.defend())
+	assert_eq(battle.hero.gauge, 1)
+
+
+func test_faster_saw_leaves_more_marks_and_cuts_deeper() -> void:
+	var damages: Array[float] = []
+	for speed: int in [0, 3]:
+		var battle := _battle("rael", [_enemy(9999.0, 0.001)])
+		battle.hero.gauge = speed
+		damages.append(float(_damages(_use(battle, "corte_serrado"), BattleEvent.HERO)[0]))
+		assert_eq(battle.enemies[0].marks, 1 + speed)
+		assert_eq(battle.hero.gauge, 0, "o corte freia a serra")
+	assert_gt(damages[1], damages[0] * 2.0)
+
+
+func test_bleeding_hurts_before_the_enemy_acts_and_fades() -> void:
+	var battle := _battle("rael", [_enemy(9999.0)])
+	battle.enemies[0].marks = 3
+	battle.act(BattleAction.defend())
+	var events := battle.act(BattleAction.defend())
+	var bleed := _of(events, Type.MARKS_HURT)
+	assert_almost_eq(bleed[0].amount, battle.hero.data.attack * battle.hero.data.marks.attack_ratio_per_mark * 3.0, 0.01)
+	assert_lt(events.find(bleed[0]), events.find(_of(events, Type.ACTION)[0]))
+	assert_eq(battle.enemies[0].marks, 2)
+
+
+func test_bleeding_can_win_the_fight() -> void:
+	var battle := _battle("rael", [_enemy(2.0)])
+	battle.enemies[0].marks = 5
+	battle.act(BattleAction.defend())
+	var events := battle.act(BattleAction.defend())
+	assert_eq(battle.outcome, Battle.Outcome.VICTORY)
+	assert_eq(_of(events, Type.ACTION).size(), 0, "caiu antes de bater")
+
+
+func test_pulling_the_cord_leaves_him_exposed_for_one_turn() -> void:
+	var battle := _battle("rael", [_enemy(9999.0)])
+	_use(battle, "puxar_a_corda")
+	assert_eq(battle.hero.gauge, 3)
+	var exposed := float(_damages(_use(battle, "serrada"), 0)[0])
+	_use(battle, "serrada")
+	var normal := float(_damages(_use(battle, "serrada"), 0)[0])
+	assert_almost_eq(exposed, normal * 1.05, 0.01)
+
+
+func test_rejected_flirt_weakens_only_the_next_hit() -> void:
+	var battle := _battle("rael", [_enemy(9999.0)])
+	_use(battle, "cantada")
+	var weak := float(_damages(_use(battle, "serrada"), 0)[0])
+	assert_false(battle.enemies[0].has_curse(&"distraido"))
+	_use(battle, "serrada")
+	assert_almost_eq(weak, float(_damages(_use(battle, "serrada"), 0)[0]) * 0.65, 0.01)
+
+
+func test_final_cut_spends_the_marks() -> void:
+	var battle := _trained(_battle("rael", [_enemy(9999.0, 0.001)]))
+	var plain := float(_damages(_use(battle, "corte_final"), BattleEvent.HERO)[0])
+	battle.enemies[0].marks = 5
+	battle.hero.magic = 30
+	var marked := float(_damages(_use(battle, "corte_final"), BattleEvent.HERO)[0])
+	assert_almost_eq(marked, plain * 67.5 / 25.0, 0.02)
+	assert_eq(battle.enemies[0].marks, 0)
+
+
+func test_summoned_enemy_pays_for_hitting() -> void:
+	var battle := _battle("mauricio", [_enemy(9999.0)])
+	_use(battle, "intimacao")
+	assert_true(battle.enemies[0].has_curse(&"intimado"))
+	var events := battle.act(BattleAction.defend())
+	assert_eq(_of(events, Type.PUNISHED).size(), 1)
+	assert_eq(battle.enemies[0].marks, 3)
+	assert_false(battle.enemies[0].has_curse(&"intimado"))
+
+
+func test_summons_waits_while_the_enemy_is_locked_up() -> void:
+	var battle := _trained(_battle("mauricio", [_enemy(9999.0)]))
+	_use(battle, "intimacao")
+	assert_eq(_of(_use(battle, "prisao_preventiva"), Type.PUNISHED).size(), 0)
+	assert_true(battle.enemies[0].has_curse(&"intimado"), "quem não bateu continua intimado")
+
+
+func test_punishment_can_win_the_fight() -> void:
+	var battle := _battle("mauricio", [_enemy(5.0)])
+	_use(battle, "intimacao")
+	battle.act(BattleAction.defend())
+	assert_eq(battle.outcome, Battle.Outcome.VICTORY)
+
+
+func test_aggravated_enemy_has_less_defense_for_three_turns() -> void:
+	var battle := _battle("mauricio", [_enemy(9999.0, 0.001)])
+	_use(battle, "agravante")
+	assert_almost_eq(battle.enemies[0].defense(), 5.0, 0.01)
+	assert_eq(battle.enemies[0].marks, 2)
+	for i: int in 5:
+		assert_true(battle.enemies[0].has_curse(&"agravado"))
+		battle.act(BattleAction.defend())
+	assert_almost_eq(battle.enemies[0].defense(), 10.0, 0.01)
+
+
+func test_sentence_grows_with_the_years_and_spends_them() -> void:
+	var battle := _battle("mauricio", [_enemy(9999.0, 0.001)])
+	var plain := float(_damages(_use(battle, "sentenca"), BattleEvent.HERO)[0])
+	battle.enemies[0].marks = 9
+	_use(battle, "martelada")
+	assert_eq(battle.enemies[0].marks, 10, "dez anos é a pena máxima")
+	var heavy := float(_damages(_use(battle, "sentenca"), BattleEvent.HERO)[0])
+	assert_almost_eq(heavy, plain * 55.0 / 10.0, 0.05)
+	assert_eq(battle.enemies[0].marks, 0)

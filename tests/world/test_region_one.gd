@@ -11,8 +11,18 @@ const ROUTES: Array[Array] = [
 	["daniel", "room_1d", "Bars", "Mandar o espírito", "RouteDaniel", &"1d_grade"],
 	["gustavo", "room_1c", "Bridge", "Atirar", "RouteGustavo", &"1c_ponte"],
 	["serginho", "room_1d", "Crates", "Arrumar", "RouteSerginho", &"1d_caixas"],
+	["rael", "room_1c", "Log", "Serrar", "RouteRael", &"1c_tronco"],
+	["mauricio", "room_1c", "Seal", "Ler o mandado", "RouteMauricio", &"1c_portao"],
 ]
-const LESSONS: Array[Array] = [["binga", "Cistern"], ["dodo", "Board"], ["daniel", "Ghost"], ["gustavo", "Target"], ["serginho", "Pile"]]
+const LESSONS: Array[Array] = [
+	["binga", "Cistern"],
+	["dodo", "Board"],
+	["daniel", "Ghost"],
+	["gustavo", "Target"],
+	["serginho", "Pile"],
+	["rael", "Blade"],
+	["mauricio", "Bench"],
+]
 const MOVING_PARTS: Array[Array] = [
 	["dodo", "room_1d", "Boulder", "GateBoulder/Boulder"],
 	["dodo", "room_1d", "Boulder", "GateBoulder/Rubble"],
@@ -20,6 +30,8 @@ const MOVING_PARTS: Array[Array] = [
 	["gustavo", "room_1c", "Bridge", "GateBridge/Plank"],
 	["serginho", "room_1d", "Crates", "GateCrates/Crates/Crate1"],
 	["serginho", "room_1d", "Crates", "GateCrates/Crates/Crate6"],
+	["rael", "room_1c", "Log", "GateLog/Trunk/Middle"],
+	["mauricio", "room_1c", "Seal", "GateSeal/DoorLeft"],
 ]
 const SAVES: String = "user://test_region_saves"
 
@@ -115,7 +127,10 @@ func test_each_hero_learns_in_his_own_room_once(params: Array = use_parameters(L
 	_point(room, params[1]).used.emit()
 	await _finish_talk(room)
 	var skill: SkillData = GameState.hero.battle.later_skills[0]
-	assert_true(GameState.progress.is_equipped(skill), skill.display_name)
+	assert_true(skill in GameState.progress.known_skills(), skill.display_name)
+	# Quem já saiu da 1A com quatro habilidades troca uma na fogueira.
+	var had_room: bool = GameState.hero.battle.skills.size() < GameState.CONFIG.equipped_limit
+	assert_eq(GameState.progress.is_equipped(skill), had_room, skill.display_name)
 	assert_true(GameState.progress.can_fuse(GameState.hero.battle.fusions[0]), "já dá para fundir na fogueira")
 	assert_false(_point(_enter(id), params[1]).is_active)
 

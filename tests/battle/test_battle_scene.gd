@@ -3,7 +3,7 @@ extends GutTest
 
 const FAST: float = 25.0
 const TIMEOUT: int = 6000
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
 
 var _left: Array = []
 
@@ -120,6 +120,7 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 			await get_tree().process_frame
 		if data.battle.gauge != null:
 			scene.battle.hero.gauge = skill.gauge_cost
+		scene.battle.hero.magic = data.battle.magic
 		# Quem acabou de perder a vez recusaria a próxima habilidade que cancela.
 		scene.battle.enemies[0].advance_intent()
 		scene.battle.enemies[0].blocked = SkillData.IntentEffect.NONE

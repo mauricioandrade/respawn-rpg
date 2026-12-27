@@ -6,7 +6,7 @@ const COMMON_LOSS: float = 25.0
 const ROUTE_LOSS: float = 30.0
 const ELITE_LOSS: float = 35.0
 const FIGHTS: int = 600
-const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho"]
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
 const PATH: Array[Array] = [
 	["gosma_de_musgo"],
 	["corvo_ladrao"],
@@ -23,6 +23,8 @@ const ROUTE_FIGHT: Dictionary[StringName, Array] = {
 	&"daniel": ["corvo_ladrao", "corvo_ladrao"],
 	&"gustavo": ["corvo_ladrao", "corvo_ladrao"],
 	&"serginho": ["gosma_de_musgo", "gosma_de_musgo"],
+	&"rael": ["corvo_ladrao", "corvo_ladrao"],
+	&"mauricio": ["corvo_ladrao", "corvo_ladrao"],
 }
 const CROSSROADS: int = 4
 ## A ponte do Gustavo fica na clareira, uma luta antes da encruzilhada.

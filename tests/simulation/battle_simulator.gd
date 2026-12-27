@@ -19,6 +19,8 @@ var _strategies: Dictionary[StringName, Callable] = {
 	&"daniel": _play_daniel,
 	&"gustavo": _play_gustavo,
 	&"serginho": _play_serginho,
+	&"rael": _play_rael,
+	&"mauricio": _play_mauricio,
 }
 
 
@@ -190,6 +192,38 @@ func _play_serginho(battle: Battle) -> SkillData:
 	if not is_tagged and (is_ready or not has_pile):
 		return _first_usable(battle, [&"etiqueta"])
 	return hero.data.basic_attack
+
+
+func _play_rael(battle: Battle) -> SkillData:
+	var hero: BattleHero = battle.hero
+	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	var finishers: Array[StringName] = [&"corte_final", &"pe_na_bunda"]
+	if battle.enemies.filter(func(other: BattleEnemy) -> bool: return other.marks > 0).size() > 1:
+		finishers.reverse()
+	# No golpe forte, já defendido, o fora ainda corta o resto pela metade.
+	if enemy.intent().is_heavy and not enemy.has_curse(&"distraido") and _usable(battle, &"cantada") != null:
+		return _usable(battle, &"cantada")
+	if enemy.marks >= hero.data.marks.maximum - 1:
+		return _first_usable(battle, finishers)
+	if hero.gauge >= 2:
+		return _first_usable(battle, [&"corte_serrado"])
+	# Só acelera de uma vez se der para aproveitar com a outra ação deste turno.
+	if hero.gauge == 0 and battle.actions_left > 1:
+		return _first_usable(battle, [&"puxar_a_corda"])
+	return hero.data.basic_attack
+
+
+func _play_mauricio(battle: Battle) -> SkillData:
+	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	if enemy.marks >= 7:
+		return _first_usable(battle, [&"sentenca", &"arremesso_de_processo"])
+	var wanted: Array[StringName] = []
+	if enemy.life > 100.0 and not enemy.has_curse(&"agravado"):
+		wanted.append(&"agravante")
+	if enemy.life > 40.0 and not enemy.has_curse(&"intimado"):
+		wanted.append(&"intimacao")
+	wanted.append(&"arremesso_de_processo")
+	return _first_usable(battle, wanted)
 
 
 func _play_daniel(battle: Battle) -> SkillData:

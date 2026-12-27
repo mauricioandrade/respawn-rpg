@@ -2,7 +2,7 @@ extends GutTest
 ## Passa pela tela de seleção com teclado e mouse e confere o que ela escolhe.
 
 const DIRECTORY: String = "user://test_select_saves"
-const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho"]
+const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio"]
 
 var _original_saves: SaveRepository
 var _screen: HeroSelect
@@ -60,7 +60,7 @@ func test_new_campaign_uses_default_mode() -> void:
 
 func test_arrows_wrap_around_heroes_and_modes() -> void:
 	_press([&"move_left", &"ui_accept", &"move_down", &"ui_accept"])
-	assert_eq(_chosen, [&"serginho", &"isekai_raiz"])
+	assert_eq(_chosen, [HEROES[-1], &"isekai_raiz"])
 
 
 func test_line_moves_until_the_chosen_hero_is_on_screen() -> void:
@@ -132,6 +132,16 @@ func test_texts_fit_their_space() -> void:
 		_assert_lines_fit(hero.tagline)
 	for mode: ModeData in _screen.modes:
 		_assert_lines_fit(mode.description)
+
+
+func test_names_do_not_touch_the_side_column() -> void:
+	var hero_class: Label = _screen.get_node("Screen/HeroClass")
+	var side: Label = _screen.get_node("Screen/SideTitle")
+	for i: int in HEROES.size():
+		_press([&"move_right"])
+		var row := Rect2(hero_class.position, Vector2(8 * hero_class.text.length(), 8))
+		assert_lt(row.end.x, 480.0, hero_class.text)
+		assert_false(row.intersects(Rect2(side.position, side.size)), hero_class.text)
 
 
 # Fonte de 8 px em 220 px de largura: 27 letras por linha, em 2 linhas.
