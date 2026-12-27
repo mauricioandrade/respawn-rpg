@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/verme_da_refinaria.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/emboscada.tres" id="fx_emboscada"]
+[ext_resource type="Resource" path="res://data/effects/golfada.tres" id="fx_golfada"]
+[ext_resource type="Resource" path="res://data/effects/mergulho.tres" id="fx_mergulho"]
+[ext_resource type="Resource" path="res://data/effects/mordida_do_verme.tres" id="fx_mordida_do_verme"]
+[ext_resource type="Resource" path="res://data/effects/respingo_quente.tres" id="fx_respingo_quente"]
+
+[sub_resource type="Resource" id="mordida_do_verme"]
+script = ExtResource("2")
+id = &"mordida_do_verme"
+display_name = "Mordida"
+power = 76.0
+is_heavy = false
+effect = ExtResource("fx_mordida_do_verme")
+
+[sub_resource type="Resource" id="golfada"]
+script = ExtResource("2")
+id = &"golfada"
+display_name = "Golfada de Óleo"
+power = 56.0
+is_heavy = false
+effect = ExtResource("fx_golfada")
+floor_effect = 1
+breaks_barrier = true
+
+[sub_resource type="Resource" id="mergulho"]
+script = ExtResource("2")
+id = &"mergulho"
+display_name = "Mergulho"
+power = 0.0
+is_heavy = false
+effect = ExtResource("fx_mergulho")
+floor_effect = 1
+dives = true
+
+[sub_resource type="Resource" id="emboscada"]
+script = ExtResource("2")
+id = &"emboscada"
+display_name = "Emboscada"
+power = 76.0
+is_heavy = true
+effect = ExtResource("fx_emboscada")
+burning_multiplier = 1.35
+
+[sub_resource type="Resource" id="emboscada_funda"]
+script = ExtResource("2")
+id = &"emboscada_funda"
+display_name = "Emboscada Funda"
+power = 79.0
+is_heavy = true
+effect = ExtResource("fx_emboscada")
+burning_multiplier = 1.35
+
+[sub_resource type="Resource" id="mordida_em_brasa"]
+script = ExtResource("2")
+id = &"mordida_em_brasa"
+display_name = "Mordida em Brasa"
+power = 88.0
+is_heavy = false
+effect = ExtResource("fx_mordida_do_verme")
+
+[sub_resource type="Resource" id="respingo_quente"]
+script = ExtResource("2")
+id = &"respingo_quente"
+display_name = "Respingo Quente"
+power = 1.0
+is_heavy = false
+effect = ExtResource("fx_respingo_quente")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("mordida_do_verme"), SubResource("golfada"), SubResource("mergulho"), SubResource("emboscada")])
+ban = 0
+announcement = "O óleo está borbulhando..."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.45
+moves = Array[ExtResource("2")]([SubResource("golfada"), SubResource("mergulho"), SubResource("emboscada_funda"), SubResource("mordida_em_brasa")])
+ban = 0
+announcement = "A válvula estourou!"
+
+[resource]
+script = ExtResource("1")
+id = &"verme_da_refinaria"
+display_name = "Verme da Refinaria"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 430.0
+attack = 48.0
+defense = 18.0
+extra_move = SubResource("respingo_quente")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+level = 13
+experience = 290
+coins = 80

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fosforo.png" id="fosforo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.1
+sheet = ExtResource("estrela")
+frames = 5
+fps = 18.0
+anchor = 0.55
+offset = Vector3(0.6, 0.1, 0.6)
+glow = 1.6
+light_color = Color(1, 0.6, 0.23, 1)
+light_energy = 3.0
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.3
+sheet = ExtResource("fosforo")
+frames = 4
+fps = 14.0
+duration = 0.45
+loop_from = 0
+anchor = 0.3
+offset = Vector3(0.6, 0.6, 0.5)
+arc = 1.6
+glow = 1.5
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.72
+dim = 0.15
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

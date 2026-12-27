@@ -12,3 +12,4 @@ scope = 1
 power = 16.0
 applied_status = &"encharcado"
 effect = ExtResource("fx_jato")
+floor_effect = 3

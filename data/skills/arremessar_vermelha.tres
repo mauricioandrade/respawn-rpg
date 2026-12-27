@@ -12,3 +12,4 @@ scope = 1
 power = 47.0
 effect = ExtResource("fx_arremessar_vermelha")
 ink_cost = Array[int]([0, 1, 1])
+floor_effect = 2

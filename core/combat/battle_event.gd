@@ -45,6 +45,11 @@ enum Type {
 	SHELL_BROKEN, ## target: inimigo que perdeu a couraça
 	SHELL_RESTORED, ## target: inimigo que a recuperou
 	DEFENDED,
+	FLOOR_CHANGED, ## amount: FloorData.State novo; target: turnos de fogo que faltam
+	FLOOR_LIT, ## o herói gastou a ação para acender o óleo
+	BURNED, ## target: quem o fogo do chão queimou; amount: dano
+	SUBMERGED, ## target: inimigo que mergulhou no óleo
+	SURFACED, ## target: inimigo que voltou; amount: 1 se subiu tonto por causa do fogo
 	SUMMONED, ## entra depois dos que já estão em campo
 	SUMMON_ATTACK, ## amount: qual deles, a partir de 0
 	SUMMON_HEAL, ## amount: qual deles, a partir de 0; a cura vem no HEAL seguinte

@@ -12,6 +12,7 @@ var enemies: Array[BattleEnemy] = []
 var items: Dictionary[ItemData, int]
 var turn: int = 0
 var actions_left: int = 0
+var ground: BattleFloor
 var outcome: Outcome = Outcome.ONGOING
 
 var _mode: ModeData
@@ -40,6 +41,7 @@ func _init(
 		enemies.append(BattleEnemy.new(enemy_data, mode.enemy_life_multiplier))
 	_mode = mode
 	_config = config
+	ground = BattleFloor.new(config.ground.burn_turns)
 	_rng = rng
 	_calculator = DamageCalculator.new(config, rng)
 	if hero_data.deck != null:
@@ -79,6 +81,9 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 			_emit(BattleEvent.Type.DEFENDED)
 			if hero.data.gauge != null:
 				_change_gauge(hero.data.gauge.change_when_defending)
+		BattleAction.Kind.LIGHT:
+			_emit(BattleEvent.Type.FLOOR_LIT)
+			_change_floor(FloorData.Effect.LIGHT)
 		BattleAction.Kind.FLEE:
 			_flee()
 	if outcome == Outcome.ONGOING and actions_left == 0:
@@ -102,6 +107,8 @@ func is_valid(action: BattleAction) -> bool:
 			return items.get(action.item, 0) > 0
 		BattleAction.Kind.FLEE:
 			return can_flee()
+		BattleAction.Kind.LIGHT:
+			return ground.has_oil()
 	return true
 
 
@@ -130,7 +137,7 @@ func can_flee() -> bool:
 
 ## Todas as ações possíveis agora, menos fugir.
 func valid_actions() -> Array[BattleAction]:
-	var candidates: Array[BattleAction] = [BattleAction.defend()]
+	var candidates: Array[BattleAction] = [BattleAction.defend(), BattleAction.light()]
 	for item: ItemData in items:
 		candidates.append(BattleAction.use_item(item))
 	for skill: SkillData in _usable_skills():
@@ -148,7 +155,7 @@ func valid_actions() -> Array[BattleAction]:
 func ricochet_target(target: int) -> int:
 	for step: int in range(1, enemies.size()):
 		var other: int = (target + step) % enemies.size()
-		if enemies[other].is_alive():
+		if can_reach(other):
 			return other
 	return target
 
@@ -183,14 +190,25 @@ func _is_card_valid(skill: SkillData, index: int) -> bool:
 	return true
 
 
-func _is_target(index: int) -> bool:
-	return index >= 0 and index < enemies.size() and enemies[index].is_alive()
+## Quem está mergulhado no óleo fica fora de alcance.
+func can_reach(index: int) -> bool:
+	return index >= 0 and index < enemies.size() and enemies[index].is_alive() and not enemies[index].is_submerged
+
+
+# O fogo tira do óleo quem está no fundo, então a habilidade que acende alcança todos.
+func _will_reach(skill: SkillData, index: int) -> bool:
+	if can_reach(index):
+		return true
+	var lights_up: bool = skill.floor_effect == FloorData.Effect.LIGHT and ground.has_oil()
+	return lights_up and index >= 0 and index < enemies.size() and enemies[index].is_alive()
 
 
 func _is_target_valid(skill: SkillData, index: int) -> bool:
+	if skill.scope == SkillData.Scope.ALL_ENEMIES:
+		return range(enemies.size()).any(func(i: int) -> bool: return _will_reach(skill, i))
 	if not skill.needs_target():
 		return true
-	if not _is_target(index) or enemies[index].marks < skill.marks_needed:
+	if not _will_reach(skill, index) or enemies[index].marks < skill.marks_needed:
 		return false
 	if skill.intent_effect == SkillData.IntentEffect.NONE:
 		return true
@@ -229,6 +247,9 @@ func _finish_turn() -> void:
 	_enemies_attack()
 	if outcome != Outcome.ONGOING:
 		return
+	_floor_burns()
+	if outcome != Outcome.ONGOING:
+		return
 	for i: int in enemies.size():
 		if not enemies[i].is_alive():
 			continue
@@ -251,7 +272,6 @@ func _finish_turn() -> void:
 
 
 func _use_skill(skill: SkillData, target: int, card: int) -> void:
-	var targets: Array[int] = _targets_of(skill, target)
 	var is_crooked: bool = skill.follows_aim and hero.aim() == BattleHero.Aim.CROOKED
 	var multiplier: float = hero.shot_multiplier if skill.follows_aim else 1.0
 	var gauge_before: int = hero.gauge
@@ -260,6 +280,9 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	_change_magic(skill.magic_restored - skill.magic_cost)
 	_change_gauge(-hero.gauge if skill.empties_gauge else skill.gauge_gain - skill.gauge_cost)
 	_spend_inks(skill)
+	# Antes de escolher os alvos: o fogo pode trazer alguém do fundo.
+	_change_floor(skill.floor_effect)
+	var targets: Array[int] = _targets_of(skill, target)
 	if skill.drink != null:
 		_drink(skill.drink)
 	if skill.card_use != SkillData.CardUse.NONE:
@@ -372,7 +395,7 @@ func _use_cards(skill: SkillData, target: int, index: int) -> void:
 	_emit(BattleEvent.Type.HAND_CHANGED)
 	for card: CardData in played:
 		# Quem caiu no meio da chuva passa a vez de alvo para o próximo.
-		_play_card(card, target if enemies[target].is_alive() else _first_alive(), skill.card_strength)
+		_play_card(card, target if can_reach(target) else _first_reachable(), skill.card_strength)
 		if outcome != Outcome.ONGOING:
 			return
 
@@ -387,7 +410,7 @@ func _play_card(card: CardData, target: int, card_strength: float) -> void:
 	)
 	_change_magic(roundi(card.skill.magic_restored * strength))
 	for i: int in enemies.size():
-		if enemies[i].is_alive() and (hits_all or i == target):
+		if can_reach(i) and (hits_all or i == target):
 			_strike(card.skill, i, strength * card_strength, 0.0, strength)
 			if outcome != Outcome.ONGOING:
 				return
@@ -415,7 +438,7 @@ func _targets_of(skill: SkillData, target: int) -> Array[int]:
 			targets.append(target)
 		SkillData.Scope.ALL_ENEMIES:
 			for i: int in enemies.size():
-				if enemies[i].is_alive():
+				if can_reach(i):
 					targets.append(i)
 	return targets
 
@@ -525,7 +548,9 @@ func _summons_attack() -> void:
 			_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, healed)
 		if summon.power <= 0.0:
 			continue
-		var target: int = _first_alive()
+		var target: int = _first_reachable()
+		if target < 0:
+			continue
 		_emit(BattleEvent.Type.SUMMON_ATTACK, BattleEvent.HERO, target, i)
 		_damage_enemy(target, summon.power * (1.0 + summon.full_gauge_bonus * hero.gauge_ratio()))
 		if outcome != Outcome.ONGOING:
@@ -610,13 +635,26 @@ func _enemy_attacks(index: int) -> bool:
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
 	var power: float = enemy.spend_power(move)
+	if ground.is_burning():
+		power *= move.burning_multiplier
+	if enemy.is_submerged:
+		enemy.is_submerged = false
+		_emit(BattleEvent.Type.SURFACED, BattleEvent.HERO, index)
 	_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, move.id)
+	if move.breaks_barrier and hero.barrier != null:
+		var broken: StringName = hero.barrier.data.status
+		hero.barrier = null
+		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, broken)
 	if power > 0.0:
 		_hit_hero(index, move, power)
 		_burn_on_barrier(index)
 	if not enemy.is_alive():
 		return true
 	_help_allies(index, move)
+	_change_floor(move.floor_effect)
+	if move.dives:
+		enemy.is_submerged = true
+		_emit(BattleEvent.Type.SUBMERGED, BattleEvent.HERO, index)
 	if hero.is_alive() and power > 0.0:
 		_charge_gauge_when_hit()
 	for i: int in extra_hits(enemy):
@@ -733,6 +771,69 @@ func _announce_intents() -> void:
 		if enemies[i].is_alive():
 			enemies[i].focus()
 			_emit(BattleEvent.Type.INTENT, i, BattleEvent.HERO, 0.0, enemies[i].intent().id)
+
+
+func _change_floor(effect: FloorData.Effect) -> void:
+	if not ground.apply(effect):
+		return
+	_announce_floor()
+	if not ground.is_burning():
+		return
+	for i: int in enemies.size():
+		if not enemies[i].is_alive():
+			continue
+		if enemies[i].is_submerged:
+			_stun(i)
+		_heat_shell(i)
+
+
+func _announce_floor() -> void:
+	_emit(BattleEvent.Type.FLOOR_CHANGED, BattleEvent.HERO, ground.turns_left, ground.state)
+
+
+# O fogo pegou com ele no fundo.
+func _stun(index: int) -> void:
+	var enemy: BattleEnemy = enemies[index]
+	enemy.surface_stunned()
+	_emit(BattleEvent.Type.SURFACED, BattleEvent.HERO, index, 1.0)
+	_emit(BattleEvent.Type.INTENT_BLOCKED, BattleEvent.HERO, index, 0.0, enemy.intent().id)
+	if _config.ground.stun != null and enemy.add_curse(_config.ground.stun):
+		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, index, 0.0, _config.ground.stun.status)
+
+
+func _heat_shell(index: int) -> void:
+	if enemies[index].break_shell(_config.ground.shell_breaker):
+		_emit(BattleEvent.Type.SHELL_BROKEN, BattleEvent.HERO, index)
+
+
+# Queima os dois lados, mas deixa o herói de pé.
+func _floor_burns() -> void:
+	if not ground.is_burning():
+		return
+	for i: int in enemies.size():
+		if not can_reach(i):
+			continue
+		_heat_shell(i)
+		var data: EnemyData = enemies[i].data
+		if data.fire_heal_ratio > 0.0:
+			_heal_enemy(i, enemies[i].max_life * data.fire_heal_ratio)
+		if data.fire_multiplier > 0.0:
+			_hurt_enemy(i, _config.ground.enemy_damage * data.fire_multiplier, BattleEvent.Type.BURNED)
+			if outcome != Outcome.ONGOING:
+				return
+	var burn: float = hero.max_life * _config.ground.hero_life_ratio
+	if hero.is_defending:
+		burn *= _config.ground.defend_multiplier
+	burn = minf(burn, maxf(0.0, hero.life - 1.0))
+	if burn > 0.0:
+		hero.take_damage(burn)
+		_emit(BattleEvent.Type.BURNED, BattleEvent.HERO, BattleEvent.HERO, burn)
+	ground.age()
+	_announce_floor()
+
+
+func _first_reachable() -> int:
+	return range(enemies.size()).find_custom(can_reach)
 
 
 func _first_alive() -> int:

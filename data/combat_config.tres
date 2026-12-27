@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="CombatConfig" format=3]
 
 [ext_resource type="Script" path="res://core/combat/combat_config.gd" id="1"]
+[ext_resource type="Resource" path="res://data/floor/oleo.tres" id="oleo"]
 
 [resource]
 script = ExtResource("1")
@@ -9,3 +10,4 @@ min_variation = 0.95
 max_variation = 1.05
 actions_per_turn = 2
 defend_multiplier = 0.45
+ground = ExtResource("oleo")

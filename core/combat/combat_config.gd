@@ -11,3 +11,6 @@ extends Resource
 @export var actions_per_turn: int
 ## Quanto do dano passa quando o herói defende (0.45 = 45%).
 @export var defend_multiplier: float
+
+@export_group("Chão")
+@export var ground: FloorData

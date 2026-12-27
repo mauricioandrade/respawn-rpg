@@ -8,7 +8,7 @@
 script = ExtResource("1")
 id = &"faisca"
 display_name = "Faísca"
-description = "Dobro de dano em alvo Encharcado."
+description = "Dobro em alvo Encharcado."
 scope = 1
 magic_cost = 8
 power = 32.0
@@ -16,3 +16,4 @@ consumed_status = &"encharcado"
 consumed_multiplier = 2.0
 effect = ExtResource("fx_faisca")
 consumed_effect = ExtResource("fx_vapor")
+floor_effect = 2

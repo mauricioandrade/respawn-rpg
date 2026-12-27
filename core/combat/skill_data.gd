@@ -66,6 +66,8 @@ enum CardUse {
 
 ## Maldição que fica no alvo.
 @export var curse: CurseData
+## O que ela faz com o óleo e o fogo do chão, antes de acertar.
+@export var floor_effect: FloorData.Effect = FloorData.Effect.NONE
 
 @export_group("Marcas")
 ## Marcas que o golpe deixa no alvo, mais um tanto por ponto que a barra tinha antes dele.

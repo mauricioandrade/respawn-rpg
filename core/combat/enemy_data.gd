@@ -27,6 +27,12 @@ extends Resource
 @export var restored_label: String
 @export var broken_sheet: Texture2D
 
+@export_group("Fogo no chão")
+## Quanto da queimadura ele sente (0 = nada).
+@export var fire_multiplier: float = 1.0
+## Parte da vida máxima que o fogo devolve por turno.
+@export var fire_heal_ratio: float
+
 @export_group("Recompensa")
 @export var level: int = 1
 @export var experience: int

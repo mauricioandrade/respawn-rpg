@@ -13,3 +13,4 @@ magic_cost = 8
 power = 14.0
 applied_status = &"encharcado"
 effect = ExtResource("fx_poca")
+floor_effect = 3

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="FloorData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/floor_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/effects/acender_oleo.tres" id="acender"]
+[ext_resource type="Resource" path="res://data/effects/queima_do_chao.tres" id="queima"]
+
+[sub_resource type="Resource" id="tonto"]
+script = ExtResource("2")
+status = &"atordoado"
+turns = 2
+defense_multiplier = 0.5
+
+[resource]
+script = ExtResource("1")
+burn_turns = 3
+hero_life_ratio = 0.04
+defend_multiplier = 0.5
+enemy_damage = 11.0
+shell_breaker = &"fogo"
+stun = SubResource("tonto")
+light_name = "Acender óleo"
+light_description = "Queima todos por %d turnos, você também."
+light_effect = ExtResource("acender")
+burn_effect = ExtResource("queima")

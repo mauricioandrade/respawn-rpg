@@ -8,7 +8,7 @@
 script = ExtResource("1")
 id = &"curto_circuito"
 display_name = "Curto-Circuito"
-description = "Acerta todos. Dobro em Encharcado."
+description = "Todos. Dobro em Encharcado."
 scope = 2
 magic_cost = 12
 power = 30.0
@@ -16,3 +16,4 @@ consumed_status = &"encharcado"
 consumed_multiplier = 2.0
 consumed_effect = ExtResource("salto")
 effect = ExtResource("fx")
+floor_effect = 2

@@ -2,7 +2,7 @@ class_name BattleAction
 extends RefCounted
 ## Escolha do jogador para uma ação do turno.
 
-enum Kind { SKILL, ITEM, DEFEND, FLEE }
+enum Kind { SKILL, ITEM, DEFEND, FLEE, LIGHT }
 
 var kind: Kind
 var skill: SkillData
@@ -33,6 +33,11 @@ static func use_item(chosen: ItemData) -> BattleAction:
 
 static func defend() -> BattleAction:
 	return BattleAction.new(Kind.DEFEND)
+
+
+## Acende o óleo do chão. Qualquer herói pode.
+static func light() -> BattleAction:
+	return BattleAction.new(Kind.LIGHT)
 
 
 static func flee() -> BattleAction:

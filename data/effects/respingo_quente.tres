@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/espirro_oleo.png" id="espirro_oleo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.25
+sheet = ExtResource("espirro_oleo")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+sparks = 10
+spark_color = Color(0.42, 0.42, 0.62, 1)
+spark_speed = 7.0
+shake = 0.1
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.15
+hit_time = 0.3
+steps = Array[ExtResource("step")]([SubResource("step_1")])

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/minhoca_de_graxa.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/cuspe_de_graxa.tres" id="fx_cuspe_de_graxa"]
+[ext_resource type="Resource" path="res://data/effects/dentada.tres" id="fx_dentada"]
+
+[sub_resource type="Resource" id="cuspe_de_graxa"]
+script = ExtResource("2")
+id = &"cuspe_de_graxa"
+display_name = "Cuspe de Graxa"
+power = 10.0
+is_heavy = false
+effect = ExtResource("fx_cuspe_de_graxa")
+floor_effect = 1
+
+[sub_resource type="Resource" id="dentada"]
+script = ExtResource("2")
+id = &"dentada"
+display_name = "Dentada"
+power = 14.0
+is_heavy = false
+effect = ExtResource("fx_dentada")
+
+[resource]
+script = ExtResource("1")
+id = &"minhoca_de_graxa"
+display_name = "Minhoca de Graxa"
+battle_sheet = ExtResource("3")
+life = 62.0
+attack = 25.0
+defense = 15.0
+moves = Array[ExtResource("2")]([SubResource("cuspe_de_graxa"), SubResource("dentada"), SubResource("dentada")])
+level = 10
+experience = 70
+coins = 12

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/besouro_de_betume.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/atropelo.tres" id="fx_atropelo"]
+[ext_resource type="Resource" path="res://data/effects/cabecada.tres" id="fx_cabecada"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/besouro_quente.png" id="quente"]
+
+[sub_resource type="Resource" id="cabecada"]
+script = ExtResource("2")
+id = &"cabecada"
+display_name = "Cabeçada"
+power = 11.0
+is_heavy = false
+effect = ExtResource("fx_cabecada")
+
+[sub_resource type="Resource" id="atropelo"]
+script = ExtResource("2")
+id = &"atropelo"
+display_name = "Atropelo"
+power = 19.0
+is_heavy = true
+effect = ExtResource("fx_atropelo")
+
+[resource]
+script = ExtResource("1")
+id = &"besouro_de_betume"
+display_name = "Besouro de Betume"
+battle_sheet = ExtResource("3")
+life = 34.0
+attack = 24.0
+defense = 44.0
+moves = Array[ExtResource("2")]([SubResource("cabecada"), SubResource("cabecada"), SubResource("atropelo")])
+level = 10
+experience = 75
+coins = 12
+shell_breaker = &"fogo"
+broken_defense = 13.0
+broken_turns = 2
+broken_label = "Casco mole!"
+restored_label = "O casco esfriou"
+broken_sheet = ExtResource("quente")

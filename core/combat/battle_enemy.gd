@@ -17,6 +17,8 @@ var broken_turns_left: int = 0
 ## Vida que falta ele perder para a magia anunciada falhar. 0: não está preparando nenhuma.
 var concentration: float = 0.0
 var phase: int = 0
+## No fundo do óleo: ninguém o acerta e o fogo de cima não o queima.
+var is_submerged: bool = false
 var rally_multiplier: float = 1.0
 var rally_turns_left: int = 0
 
@@ -129,7 +131,7 @@ func advance_intent() -> void:
 
 
 func can_be_blocked() -> bool:
-	return blocked == SkillData.IntentEffect.NONE and not _just_skipped
+	return blocked == SkillData.IntentEffect.NONE and not _just_skipped and not is_submerged
 
 
 func ban() -> EnemyPhaseData.Ban:
@@ -138,6 +140,9 @@ func ban() -> EnemyPhaseData.Ban:
 
 ## Vai para a etapa que a vida atual pede. Devolve true se mudou.
 func advance_phase() -> bool:
+	# Mergulhado, ele ainda deve o golpe da subida.
+	if is_submerged:
+		return false
 	var wanted: int = phase
 	while wanted + 1 < data.phases.size() and life <= max_life * data.phases[wanted + 1].life_ratio:
 		wanted += 1
@@ -146,6 +151,13 @@ func advance_phase() -> bool:
 	phase = wanted
 	_move_index = 0
 	return true
+
+
+## O fogo pegou em cima dele: sobe tonto e perde o golpe que preparava.
+func surface_stunned() -> void:
+	is_submerged = false
+	concentration = 0.0
+	blocked = SkillData.IntentEffect.CANCEL
 
 
 ## Começa a preparar a magia anunciada. Quem acabou de perder a vez não se deixa interromper.

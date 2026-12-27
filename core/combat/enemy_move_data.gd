@@ -25,6 +25,16 @@ extends Resource
 @export var rally_turns: int
 ## Pega no herói que não estiver defendendo.
 @export var ailment: AilmentData
+## Derruba a barreira do herói antes de acertar.
+@export var breaks_barrier: bool
+
+@export_group("Chão")
+## O que ele faz com o óleo e o fogo do chão, depois de acertar.
+@export var floor_effect: FloorData.Effect = FloorData.Effect.NONE
+## Quanto o golpe cresce com o chão em chamas (1.4 = 40% a mais).
+@export var burning_multiplier: float = 1.0
+## Mergulha no óleo e fica fora de alcance até o golpe seguinte.
+@export var dives: bool
 
 
 func is_spell() -> bool:

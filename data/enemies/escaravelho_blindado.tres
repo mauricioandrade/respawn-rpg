@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/escaravelho_blindado.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/prensa.tres" id="fx_prensa"]
+[ext_resource type="Resource" path="res://data/effects/tesourada.tres" id="fx_tesourada"]
+[ext_resource type="Resource" path="res://data/effects/vazamento.tres" id="fx_vazamento"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/escaravelho_quente.png" id="quente"]
+
+[sub_resource type="Resource" id="vazamento"]
+script = ExtResource("2")
+id = &"vazamento"
+display_name = "Vazamento"
+power = 9.0
+is_heavy = false
+effect = ExtResource("fx_vazamento")
+floor_effect = 1
+
+[sub_resource type="Resource" id="tesourada"]
+script = ExtResource("2")
+id = &"tesourada"
+display_name = "Tesourada"
+power = 20.0
+is_heavy = false
+effect = ExtResource("fx_tesourada")
+
+[sub_resource type="Resource" id="prensa"]
+script = ExtResource("2")
+id = &"prensa"
+display_name = "Prensa"
+power = 34.0
+is_heavy = true
+effect = ExtResource("fx_prensa")
+
+[resource]
+script = ExtResource("1")
+id = &"escaravelho_blindado"
+display_name = "Escaravelho Blindado"
+battle_sheet = ExtResource("3")
+life = 170.0
+attack = 37.0
+defense = 60.0
+moves = Array[ExtResource("2")]([SubResource("vazamento"), SubResource("tesourada"), SubResource("prensa")])
+level = 12
+experience = 170
+coins = 25
+shell_breaker = &"fogo"
+broken_defense = 15.0
+broken_turns = 2
+broken_label = "Blindagem mole!"
+restored_label = "A blindagem esfriou"
+broken_sheet = ExtResource("quente")
