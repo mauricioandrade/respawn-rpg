@@ -98,36 +98,42 @@ Na Terra, é ex-militar e trabalha no tribunal. Condena os inimigos, lança mald
 - Mais tarde **[sugestão]**: **Recurso Negado** (o inimigo não se cura nem refaz a couraça), **Pena Máxima** (com 10 anos, executa inimigo comum com pouca vida; em chefe, vira dano alto).
 
 ### Anderson Cagnin: o químico das tintas (fase 6)
-Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortalecer e cria fórmulas para acabar com os monstros. Isso está definido; daqui para baixo é **[sugestão]**.
-- **Tintas:** ele carrega ciano, magenta e amarelo, com poucas doses de cada. Uma ação põe uma tinta no frasco; com duas, a fórmula sai.
+Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortalecer e cria fórmulas para acabar com os monstros.
+- **Atributos:** vida 96, magia 24, ataque 27, defesa 16.
+- **Tintas:** ciano, magenta e amarelo, até 2 doses de cada. Cada fórmula é uma ação só, gasta uma dose de duas tintas, e ele escolhe entre **beber** e **arremessar**.
 
-| Mistura | Beber | Arremessar |
-|---|---|---|
-| Ciano + magenta (azul) | Defesa | Congela: o próximo golpe sai mais fraco |
-| Ciano + amarelo (verde) | Cura aos poucos | Veneno |
-| Magenta + amarelo (vermelho) | Ataque | Fogo |
+| Fórmula | Gasta | Beber | Arremessar |
+|---|---|---|---|
+| Vermelha | Magenta + amarelo | Ataque +50% por 3 turnos | Fogo, dano alto |
+| Azul | Ciano + magenta | Defesa +40% por 3 turnos | Dano médio, e o próximo golpe do alvo sai 20% mais fraco |
+| Verde (aprende na rota dele) | Ciano + amarelo | Cura 4% da vida por turno, por 3 turnos | Dano baixo e veneno por 3 turnos |
 
-- **Toxicidade:** cada fórmula bebida soma. Com três efeitos ao mesmo tempo ele fica fortíssimo, mas passou do limite, dá tilt: perde uma ação e os efeitos somem.
-- **Trocar Cartucho:** repõe as tintas.
-- Mais tarde: **Tinta Preta** (as três juntas, explosão em todos), **Atolamento** (trava o golpe anunciado), **Modo Rascunho** (fórmulas mais fracas pela metade da tinta).
+- **Toxicidade:** aguenta 3 efeitos bebidos ao mesmo tempo. No quarto, dá tilt: perde uma ação e os efeitos somem. O painel mostra "Doses 2/3".
+- **Jato de Tinta:** o ataque básico. Repõe 1 dose da tinta que mais falta.
+- **Trocar Cartucho** (magia): repõe todas as tintas e não gasta ação.
+- **Fusão, Tinta Preta** (Vermelha + Verde): gasta 2 doses de cada tinta e explode em todos.
+- **No mapa:** pinga solvente na engrenagem enferrujada e a porta desce. **Rota:** o laboratório do alquimista.
+- Ele fica com quatro habilidades ao aprender a Verde, então precisa trocar uma na fogueira para usar a fusão.
+- Mais tarde **[sugestão]**: **Atolamento** (trava o golpe anunciado), **Modo Rascunho** (fórmulas mais fracas pela metade da tinta).
 
 ### Pedro Polises: a carta certa (fase 6)
-Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele tira: vermelha, amarela ou azul. Isso está definido; daqui para baixo é **[sugestão]**.
+Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele tira: vermelha, amarela ou azul.
+- **Atributos:** vida 96, magia 22, ataque 27, defesa 16.
 
 | Carta | Efeito |
 |---|---|
 | Vermelha | Dano alto |
-| Amarela | Dano médio, e o próximo golpe do alvo sai mais fraco |
-| Azul | Dano baixo e devolve magia |
+| Amarela | Dano médio, e o próximo golpe do alvo sai 25% mais fraco |
+| Azul | Dano baixo e devolve 2 de magia |
 
 - **Baralho:** 9 cartas, 3 de cada cor. As usadas só voltam quando o baralho acaba, então dá para contar o que ainda falta sair. A sorte existe, mas quem presta atenção joga melhor.
-- **Mão:** ele vê 3 cartas e escolhe qual jogar. A próxima do baralho aparece virada para cima.
-- **Embaralhar:** troca a mão inteira e recupera um pouco de magia.
-- **Trinca** (três da mesma cor seguidas): o efeito da cor sai dobrado. **Sequência** (uma de cada, em qualquer ordem): a terceira carta acerta todos.
-- Mais tarde: **Carta na Manga** (guarda uma carta para quando quiser), **Mais Uma Repetição** (joga de novo a última carta), **Chuva de Cartas** (joga a mão toda de uma vez).
-
-### A definir para os dois últimos
-Atributos, habilidade no mapa e rota exclusiva do Anderson e do Pedro.
+- **Jogar Carta:** o ataque básico. Ele vê 3 cartas na mão, mais a próxima do baralho, e escolhe qual jogar.
+- **Trinca** (três da mesma cor seguidas): o efeito da terceira sai dobrado. **Sequência** (uma de cada cor, em qualquer ordem): a terceira acerta todos.
+- **Embaralhar:** troca a mão inteira e recupera 3 de magia.
+- **Carta na Manga:** guarda uma carta para depois, sem gastar ação.
+- **Mais Uma Repetição** (magia, aprende na rota dele): joga de novo a última carta, e ela conta na sequência. No menu aparece como "Mais Uma!".
+- **Fusão, Chuva de Cartas** (Carta na Manga + Mais Uma Repetição): joga a mão toda de uma vez, com 70% da força.
+- **No mapa:** ergue no braço a grade caída, contando as repetições. **Rota:** a taverna abandonada.
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.

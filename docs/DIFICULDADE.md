@@ -23,6 +23,8 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Serginho | 106 | 40 | 27 | 17 |
 | Rael | 102 | 30 | 29 | 17 |
 | Mauricio Joker | 100 | 22 | 27 | 17 |
+| Anderson Cagnin | 96 | 24 | 27 | 16 |
+| Pedro Polises | 96 | 22 | 27 | 16 |
 | Javali de Musgo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
 
 **Musgo seco:** quando o Binga encharca o Javali e queima, a defesa cai de 18 para 13 naquele turno e no seguinte. **Golpe a mais (Isekai Raiz):** Coice, poder 4, junto de cada golpe.
@@ -39,6 +41,8 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Serginho | 100% | 89% | 47% |
 | Rael | 100% | 92% | 68% |
 | Mauricio Joker | 100% | 89% | 35% |
+| Anderson Cagnin | 100% | 85% | 37% |
+| Pedro Polises | 100% | 83% | 49% |
 
 As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
 
@@ -63,6 +67,9 @@ As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só co
 | Rael sem Corte Serrado | 77% | 32% |
 | Mauricio, a melhor das 15 | 95% | 67% |
 | Mauricio, a pior das 15 | 85% | 22% |
+| Anderson, a melhor das 5 (sem Vermelha) | 95% | 70% |
+| Anderson, a pior das 5 | 84% | 32% |
+| Pedro com as quatro | 93% | 71% |
 
 Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não entra na conta. Para fechar a faixa, a Poça passou a custar 8 (era 10) e a ter poder 14 (era 8).
 
@@ -78,6 +85,8 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 | Serginho | -19% | -22% | 90% |
 | Rael | -21% | -22% | 94% |
 | Mauricio Joker | -19% | -22% | 89% |
+| Anderson Cagnin | -19% | -22% | 86% |
+| Pedro Polises | -19% | -21% | 82% |
 
 Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
 

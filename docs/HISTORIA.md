@@ -19,9 +19,9 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 
 **Mauricio Joker, a mesa de estudos.** Ex-militar, hoje trabalha no tribunal e estuda para concurso de madrugada, até o corpo desistir de burnout. O jogador resolve questões cada vez mais absurdas enquanto as apostilas empilham e o relógio pula das 22h às 5h. Ele diz "só mais uma", a tela apaga e o despertador toca para ninguém. O Deus: "Causa da morte: só mais uma questão."
 
-**Anderson Cagnin, manutenção de impressora.** Está consertando uma impressora durante uma tempestade e leva uma descarga de raio. **[sugestão]** Ele troca o cartucho, tira o papel atolado, reinicia. A máquina enfim imprime uma página, "ERRO", e o raio cai.
+**Anderson Cagnin, manutenção de impressora.** Está consertando uma impressora durante uma tempestade e leva uma descarga de raio. O jogador troca o cartucho, tira o papel atolado e reinicia, e cada conserto mostra um erro novo. A máquina enfim imprime uma página, "ERRO", e o raio cai. O Deus: "Causa da morte: papel atolado."
 
-**Pedro Polises, a academia.** Personal trainer. Morre em um acidente no supino. **[sugestão]** Tudo em tom de comédia: ele passa o dia dizendo aos alunos para nunca treinar pesado sem ajuda. Na hora dele, sozinho na academia, põe mais um disco. A tela corta e só se ouve a barra. O Deus: "Causa da morte: não seguiu o próprio conselho."
+**Pedro Polises, a academia.** Personal trainer. Morre em um acidente no supino. Tudo em tom de comédia: o jogador corrige três alunos, e toda correção termina no mesmo conselho, nunca treinar pesado sem ajuda. Na hora dele, sozinho na academia, põe mais um disco. A tela corta e só se ouve a barra. O Deus: "Causa da morte: não seguiu o próprio conselho."
 
 ## O salão do Deus
 Um Deus com pressa e uma prancheta anuncia a classe e a regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio.
@@ -113,7 +113,7 @@ Faltam: Tonho Strala, Hepson, o general do Binga, e a provocação e os números
 - **Serginho:** caprichoso, não aguenta ver nada fora do lugar. Fala como quem ainda está no turno: etiqueta, corredor, estoque.
 - **Rael:** romântico sem freio, se apaixona no meio da luta e leva fora até de monstro.
 - **Mauricio:** seco e formal, fala como quem lê sentença. Não tira os óculos nem de noite.
-- **Anderson [sugestão]:** tranquilo e curioso, trata tudo como defeito de impressora: "já tentou desligar e ligar?"
-- **Pedro [sugestão]:** animado e motivador, conta golpe como repetição ("mais uma!") e dá dica de postura até para monstro.
+- **Anderson:** tranquilo e curioso, trata tudo como defeito de impressora: "já tentou desligar e ligar?"
+- **Pedro:** animado e motivador, conta golpe como repetição ("mais uma!") e dá dica de postura até para monstro.
 
 Os agiotas e o marido revoltado são uma piada entre amigos: é tudo ficção.
