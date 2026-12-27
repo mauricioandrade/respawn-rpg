@@ -41,7 +41,7 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 
 ### 3. Deserto de Óleo Negro
 - **Mecânica:** o chão pega fogo e vale para os dois lados.
-- **Rotas (parte 2, ainda não feitas):** três salas de três heróis. Casa das Válvulas: Dodo, Anderson e Pedro. Poço em Chamas: Binga, Gustavo e Rael. Tempestade: Daniel, Serginho e Mauricio. As três entradas já aparecem fechadas na encruzilhada.
+- **Rotas:** três salas, cada uma de três heróis, que abrem a mesma entrada cada um do seu jeito. Casa das Válvulas: Dodo empurra, Anderson pinga óleo na dobradiça, Pedro levanta a porta. Poço em Chamas: Binga queima a cerca, Gustavo atira na corda, Rael serra. Tempestade: Daniel manda o espírito, Serginho empilha caixas contra o vento, Mauricio embarga a areia.
 - **Inimigos:** Minhoca de Graxa derrama óleo; Besouro de Betume tem casco duro que o fogo amolece; Boi de Carga avisa um golpe pesado; Diabrete da Brasa acende o óleo e se cura no fogo; Escaravelho Blindado (elite) quase não sente golpe fora do fogo.
 - **Chefe, Verme da Refinaria:** mergulha no óleo e ninguém o alcança. Se o óleo pega fogo com ele no fundo, ele sobe tonto. Se o chão já estava em chamas, a emboscada dele sai mais forte. A golfada dele lava a barreira do herói.
 
@@ -93,10 +93,13 @@ O portão dos fundos da 2G abre depois da Diretora. O herói chega no nível 10 
 | 3A Entrada do deserto | 32 x 12 | Sem luta. Placa, ossada e aviso de fogo proibido, com a escola ao longe |
 | 3B Dunas | 28 x 16 | Uma Minhoca sozinha ensina o óleo e o fogo |
 | 3C Oleoduto | 36 x 12 | Besouro com Minhoca; Diabrete com Minhoca. Válvula emperrada e manômetro no vermelho |
-| 3D Encruzilhada | 26 x 14 | Sem luta. Baú com 25 moedas, planta dos oleodutos e as três entradas fechadas das rotas |
+| 3D Encruzilhada | 26 x 14 | Sem luta. Baú com 25 moedas, planta dos oleodutos e as entradas das três rotas |
 | 3E Tanque virado | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
 | 3F Pátio da refinaria | 32 x 14 | Boi com Diabrete; Escaravelho Blindado, a Prova da região |
 | 3G Tanque principal | 24 x 14 | Verme da Refinaria |
+| 3H Casa das Válvulas | 24 x 14 | Rota opcional. Dois Besouros. Canos, volantes e vapor. O painel ensina Livro Aberto (Dodo), Modo Rascunho (Anderson) ou Carga Máxima (Pedro) |
+| 3I Poço em Chamas | 24 x 14 | Rota opcional. Dois Diabretes. A torre pegando fogo ilumina a sala. A bigorna ensina Tanque Cheio (Binga), Fiado (Gustavo) ou Serra Quente (Rael) |
+| 3J Tempestade | 24 x 14 | Rota opcional. Boi com Minhoca. Areia voando e uma carroça enterrada. A mala do viajante ensina Duo (Daniel), Reposição (Serginho) ou Habeas Corpus (Mauricio) |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco

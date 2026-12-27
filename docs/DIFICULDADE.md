@@ -97,9 +97,9 @@ Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 
 |---|---|---|---|---|
 | Dodo | 100% | 77% | 29% | 39% |
 | Binga | 100% | 77% | 48% | 24% |
-| Daniel | 100% | 76% | 34% | 12% |
-| Gustavo | 96% | 73% | 63% | 45% |
-| Serginho | 100% | 67% | 24% | 44% |
+| Daniel | 100% | 68% | 29% | 12% |
+| Gustavo | 94% | 68% | 58% | 45% |
+| Serginho | 100% | 65% | 22% | 44% |
 | Rael | 100% | 73% | 45% | 72% |
 | Mauricio Joker | 100% | 79% | 54% | 62% |
 | Anderson Cagnin | 100% | 69% | 13% | 47% |
@@ -107,7 +107,7 @@ Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 
 
 A última coluna é uma medição à parte, de 200 lutas por herói, e não entra no teste.
 
-Em Aventura as vitórias levam de 11 a 17 turnos, e 19 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93%. O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
+Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93% (medido antes de as fusões de Daniel, Gustavo e Serginho enfraquecerem um pouco para a região 3). O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
 
 - **Concentração é parte da vida máxima.** Ao dar mais vida a um chefe, baixe a parte, senão o ataque básico deixa de quebrar a magia e a chance de vitória despenca.
 - **O nível 9 vem no Carniçal**, a última luta antes da Diretora, com ou sem a rota. Subir de nível cura tudo, e isso compensa o acampamento de 70% do Isekai Raiz.
@@ -121,34 +121,34 @@ Em Aventura as vitórias levam de 11 a 17 turnos, e 19 com o Daniel. Todos ficam
 | Diretora Espectral | 460 | 38 | 17 |
 
 ## Região 3
-`tests/simulation/test_region_three_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa. Cada herói chega no nível 10, com as duas lições, as duas fusões e três poções, e encontra o Verme no nível 13. As rotas ainda não existem, então ninguém aprende nada novo aqui. O jogador simulado espera o Verme mergulhar para acender o óleo e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
+`tests/simulation/test_region_three_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa. Cada herói chega no nível 10, com as duas lições, as duas fusões e três poções, faz a rota da encruzilhada, aprende a terceira lição e encontra o Verme no nível 13. Depois da rota ele leva a habilidade nova. O jogador simulado espera o Verme mergulhar para acender o óleo e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
 
 | Vitória contra o Verme | História | Aventura | Isekai Raiz |
 |---|---|---|---|
-| Dodo | 98% | 65% | 32% |
-| Binga | 99% | 61% | 36% |
-| Daniel | 100% | 78% | 48% |
-| Gustavo | 95% | 78% | 60% |
-| Serginho | 99% | 78% | 50% |
-| Rael | 100% | 70% | 46% |
-| Mauricio Joker | 99% | 70% | 42% |
-| Anderson Cagnin | 98% | 60% | 36% |
-| Pedro Polises | 99% | 74% | 48% |
+| Dodo | 98% | 74% | 36% |
+| Binga | 99% | 65% | 43% |
+| Daniel | 100% | 70% | 40% |
+| Gustavo | 95% | 75% | 59% |
+| Serginho | 97% | 70% | 46% |
+| Rael | 100% | 73% | 52% |
+| Mauricio Joker | 99% | 72% | 46% |
+| Anderson Cagnin | 98% | 65% | 34% |
+| Pedro Polises | 98% | 72% | 48% |
 
-A coluna de Aventura vem de uma medida à parte, com 1.500 campanhas por herói. Daniel, Gustavo e Serginho ficam em 78%, um pouco acima da meta de 60 a 75%.
+A coluna de Aventura vem de uma medida à parte, com 900 campanhas por herói. Todos ficam na meta de 60 a 75%.
 
-Em Aventura as vitórias levam de 10 a 16 turnos. As lutas comuns custam até 25% da vida, e o Escaravelho Blindado, até 35%.
+Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas comuns custam até 25% da vida; a da rota e o Escaravelho Blindado, até 35%.
 
 - **Nenhum golpe do Verme passa de 60% da vida**, nem a Emboscada saindo do fogo, que é o mais forte. O teste confere isso com os nove heróis no nível 13.
 - **O fogo do chão** tira 4% da vida máxima do herói e 11 de cada inimigo por turno, durante 3 turnos.
-- **Quando as rotas entrarem**, a habilidade nova vai subir estas chances, e o Verme precisa ser medido de novo.
+- **As fusões pesam mais que as lições.** Carry, Calote Geral, Nome Limpo e Leve 3 Pague 2 perderam um pouco de força para Daniel, Gustavo e Serginho voltarem à meta. Isso também vale na região 2, que foi medida de novo.
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
 | Minhoca de Graxa | 62 | 25 | 15 |
 | Besouro de Betume | 34 | 24 | 44 (13 no fogo) |
-| Diabrete da Brasa | 46 | 26 | 13 (cura 12% por turno no fogo) |
-| Boi de Carga | 74 | 27 | 16 |
+| Diabrete da Brasa | 46 | 25 | 13 (cura 12% por turno no fogo) |
+| Boi de Carga | 74 | 26 | 16 |
 | Escaravelho Blindado | 170 | 37 | 60 (15 no fogo) |
 | Verme da Refinaria | 430 | 48 | 18 |
 

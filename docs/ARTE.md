@@ -82,7 +82,7 @@ Os chãos, as placas, os armários, as portas, os quadros e o retrato da Diretor
 
 Os inimigos da região 3 (Minhoca de Graxa, Besouro de Betume, Boi de Carga, Diabrete da Brasa e Escaravelho Blindado) e o Verme da Refinaria saem de `tools/inimigos_regiao3.py`. O Besouro e o Escaravelho têm uma segunda folha, `besouro_quente.png` e `escaravelho_quente.png`, usada enquanto o fogo amolece o casco.
 
-A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o manômetro, as placas e a planta dos oleodutos saem de `tools/deserto.py`. As lutas do deserto usam `scenes/battle/battle_deserto.tscn`. O óleo e o fogo no chão da batalha são montados em `scenes/battle/floor_view.gd`, e os efeitos deles saem de `tools/efeitos.py`.
+A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o manômetro, as placas, a planta dos oleodutos e as peças das três rotas (portas, painel, bigorna, carroça e mala) saem de `tools/deserto.py`. As lutas do deserto usam `scenes/battle/battle_deserto.tscn`. O óleo e o fogo no chão da batalha são montados em `scenes/battle/floor_view.gd`, e os efeitos deles saem de `tools/efeitos.py`.
 
 ## Regerar
 ```

@@ -33,9 +33,9 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Parte 1:** magia que se interrompe, ajuda entre inimigos, veneno e proibições por etapa; quatro inimigos, a Diretora Espectral e as sete salas comuns, do portão à Diretoria, com falas dos nove.
     - [x] **Parte 2:** três rotas compartilhadas (Biblioteca, Laboratório e Quadra), uma habilidade nova por herói e o balanceamento final da região.
     - [x] **Fusões:** uma segunda fusão por herói, que usa a habilidade da rota da escola e pode ser criada na fogueira da Sala dos Professores.
-  - [ ] **7b. Região 3, Deserto de Óleo Negro.** Em duas partes.
+  - [x] **7b. Região 3, Deserto de Óleo Negro.** Em duas partes.
     - [x] **Parte 1:** óleo e fogo no chão, inimigo que mergulha; cinco inimigos, o Verme da Refinaria e as sete salas comuns, da Diretoria ao tanque principal, com falas dos nove.
-    - [ ] **Parte 2:** três rotas compartilhadas (Casa das Válvulas, Poço em Chamas e Tempestade) e uma habilidade nova por herói.
+    - [x] **Parte 2:** três rotas compartilhadas (Casa das Válvulas, Poço em Chamas e Tempestade), uma habilidade nova por herói e o balanceamento final da região.
 - [ ] **8. Acabamento.** Som, balanceamento com pessoas, exportação para Windows e Linux.
 
 ## Primeiro prompt para o Claude Code
