@@ -36,9 +36,9 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **7b. Região 3, Deserto de Óleo Negro.** Em duas partes.
     - [x] **Parte 1:** óleo e fogo no chão, inimigo que mergulha; cinco inimigos, o Verme da Refinaria e as sete salas comuns, da Diretoria ao tanque principal, com falas dos nove.
     - [x] **Parte 2:** três rotas compartilhadas (Casa das Válvulas, Poço em Chamas e Tempestade), uma habilidade nova por herói e o balanceamento final da região.
-  - [ ] **7c. Região 4, Torre dos Espíritos.** Em duas partes.
+  - [x] **7c. Região 4, Torre dos Espíritos.** Em duas partes.
     - [x] **Parte 1:** escudo, sopro de magia, habilidade trancada e espelho; cinco inimigos, o Rival de cada herói, as sete salas comuns com falas dos nove e a música da torre.
-    - [ ] **Parte 2:** três rotas compartilhadas (Arquivo Morto, Elevador e Portaria), uma habilidade nova por herói e o balanceamento final da região.
+    - [x] **Parte 2:** três rotas compartilhadas (Arquivo Morto, Elevador e Portaria), uma habilidade nova por herói e o balanceamento final da região.
 - [ ] **8. Acabamento.** Em três partes.
   - [x] **8a. Exportação:** pacotes de Windows e Linux por `tools/exportar.sh`, com ícone, instruções e licenças.
   - [x] **8b. Som.** Em três partes.

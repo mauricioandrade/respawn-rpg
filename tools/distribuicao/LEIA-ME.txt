@@ -18,9 +18,8 @@ Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
 Tela cheia: F11 ou Alt+Enter
 
 O QUE TEM NESTA VERSÃO
-Três regiões completas e o caminho principal da quarta, com nove heróis. Ela
-termina depois do Rival, no topo da torre. Cada herói tem um save separado. Já tem efeitos sonoros
-e música.
+Quatro regiões completas, com nove heróis. Ela termina depois do Rival, no topo
+da torre. Cada herói tem um save separado. Já tem efeitos sonoros e música.
 
 O QUE AJUDA CONTAR DEPOIS
 - Herói e dificuldade que você jogou
