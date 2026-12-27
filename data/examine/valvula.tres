@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Aberta até o fim e quebrada. Quem fecha isso não é a mão.",
+&"dodo": "Direita fecha, esquerda abre. Alguém faltou nessa aula.",
+&"daniel": "Válvula vermelha gigante e não dá para girar. Isso é maldade de cenário.",
+&"gustavo": "Girei e não mexeu. Se vazar mais depois, não fui eu.",
+&"serginho": "Emperrada. E ninguém botou um aviso de \"em manutenção\".",
+&"rael": "Presa no mesmo lugar há cem anos, sem conseguir se fechar. É o amor.",
+&"mauricio": "Falha no dever de fechar. Responsabilidade objetiva do dono.",
+&"anderson": "A rosca espanou. O problema vem de mais embaixo da linha.",
+&"pedro": "Dei três séries de dez nessa roda. Ela venceu. Volto amanhã."
+})

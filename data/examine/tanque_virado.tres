@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Tanque vazio e virado. Dá uma boa cama. Cheira a casa.",
+&"dodo": "Morar num cilindro. Diógenes fez igual, e era filósofo.",
+&"daniel": "Casa feita de tanque. Base aprovada. Só falta internet.",
+&"gustavo": "Moradia sem aluguel, sem conta e sem campainha. Meu sonho.",
+&"serginho": "Virado de lado, mas no nível. Alguém calçou direitinho.",
+&"rael": "Cabem dois aí dentro. Sempre cabem dois.",
+&"mauricio": "Imóvel sem habite-se. Mas aconchegante, admito.",
+&"anderson": "Chapa grossa, solda boa. Cem anos e nenhum furo. Isso é serviço.",
+&"pedro": "Dá para rolar isso morro acima! Depois do descanso. Prometo."
+})

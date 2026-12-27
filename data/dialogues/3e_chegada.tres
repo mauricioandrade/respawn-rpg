@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Freguês! Filial três. Promoção de verão: aqui é sempre verão."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Fogueira. Em cima de petróleo. O senhor já pensou nisso?",
+&"dodo": "Cogu, o senhor abre filiais mais rápido do que eu corrijo provas.",
+&"daniel": "Fogueira de salvar antes do chefe. De novo. Eu já nem finjo surpresa.",
+&"gustavo": "Cogu, meu amigo! Aquela conta das outras filiais era separada, né?",
+&"serginho": "Areia dentro dos frascos, Cogu. Areia. A gente conversou sobre isso.",
+&"rael": "Você atravessou o deserto por mim. Está suando de emoção. É cogumelo? Ah.",
+&"mauricio": "Comércio ambulante sem alvará, em área de risco. Me vê duas.",
+&"anderson": "Um tanque virado de lado servindo de casa. Reaproveitamento. Aprovo.",
+&"pedro": "Mestre Cogu! Hidratação em primeiro lugar. Desce uma poção."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Atrás da refinaria mora um Verme. Ele mergulha no óleo e ninguém acerta o bicho lá embaixo."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Mas se o óleo pegar fogo com ele no fundo, ele sobe tonto. Se já estiver aceso antes, ele sobe bravo."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

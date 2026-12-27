@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Esse aí não parou para abastecer.",
+&"dodo": "Doze costelas à mostra. Vertebrado. Grande. E ex.",
+&"daniel": "Osso gigante no começo do mapa. É aviso de chefe. Eu sei ler cenário.",
+&"gustavo": "Esse não pagou alguém. Eu conheço o estilo.",
+&"serginho": "Costelas por ordem de tamanho. Até na morte, organizado.",
+&"rael": "Morreu olhando para o horizonte, esperando alguém. Eu entendo.",
+&"mauricio": "Restos mortais sem inventário aberto. Quem são os herdeiros?",
+&"anderson": "Só a carcaça. Levaram todas as peças boas.",
+&"pedro": "Caixa torácica enorme! Imagina o supino desse bicho."
+})

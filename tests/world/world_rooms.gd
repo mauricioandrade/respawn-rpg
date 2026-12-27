@@ -39,6 +39,13 @@ const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_2h": Vector2(12, 7),
 	"room_2i": Vector2(12, 7),
 	"room_2j": Vector2(12, 7),
+	"room_3a": Vector2(16, 6),
+	"room_3b": Vector2(14, 8),
+	"room_3c": Vector2(18, 6),
+	"room_3d": Vector2(13, 7),
+	"room_3e": Vector2(8, 6),
+	"room_3f": Vector2(16, 7),
+	"room_3g": Vector2(12, 7),
 }
 ## Salas de rota divididas por três heróis.
 const SHARED: Dictionary[String, Array] = {

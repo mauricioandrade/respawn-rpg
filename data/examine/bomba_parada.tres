@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Bomba antiga. Parou no meio do movimento. Eu também paro assim.",
+&"dodo": "Um cavalo mecânico! Bombeava dia e noite. Lembra um professor.",
+&"daniel": "Parece um dinossauro. Se mexer, eu corro. Se não mexer, também.",
+&"gustavo": "Esse aí trabalhou até quebrar. Por isso que eu não começo.",
+&"serginho": "Falta graxa no eixo. No meio de um mar de óleo. Dá vontade de chorar.",
+&"rael": "Ficou de cabeça baixa no meio da areia. Já fui eu num casamento.",
+&"mauricio": "Bem abandonado há mais de cinco anos. Isso é usucapião.",
+&"anderson": "O motor está bom. O defeito é que ninguém voltou. Esse eu não conserto.",
+&"pedro": "Sobe e desce, sobe e desce. Agachamento eterno. Que inspiração!"
+})

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Válvula mestra. Se fechar essa, fecha tudo. Alguém já tentou.",
+&"dodo": "A válvula mestra, toda marcada de dentes. Dentes?",
+&"daniel": "Tem marca de mordida na válvula. Mordida grande. Vou contar até três.",
+&"gustavo": "Emperrada e mordida. Isso aí eu não assino embaixo.",
+&"serginho": "Marca de dente no ferro. Quem usa ferramenta assim precisa de treinamento.",
+&"rael": "Alguém se agarrou aqui com toda a força. Que inveja da válvula.",
+&"mauricio": "Vestígios de arcada dentária. Prova técnica irrefutável.",
+&"anderson": "Aberta e forçada para fechar. Várias vezes. Por alguém sem mãos.",
+&"pedro": "Que marcas de esforço! Alguém treinou pegada aqui a vida toda."
+})

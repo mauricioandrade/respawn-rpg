@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Poço pegando fogo. Vinte anos com medo de ver isso. Pronto, vi.",
+&"dodo": "Um poço em chamas atrás de umas tábuas. Quem aprovou essas tábuas?",
+&"daniel": "Sala de fogo com cerca de madeira. O cenário também não pensa.",
+&"gustavo": "Tá pegando fogo e tem dono? Não? Então não vi nada.",
+&"serginho": "Cerca de tábua segurando incêndio. Vou precisar sentar.",
+&"rael": "Arde sem que ninguém ouça. Eu te ouço, poço.",
+&"mauricio": "Incêndio em andamento, sem brigada. Volto quando houver perícia.",
+&"anderson": "Aquecimento muito acima do recomendado. Não chego perto.",
+&"pedro": "Que calor! Sauna de graça, mas sem saída. Melhor não."
+})

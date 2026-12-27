@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Verme se enrola na válvula mestra e ela gira. O óleo para de subir."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Ele estava tentando fechar a válvula. Só não tinha mãos. Descansa, colega.",
+&"dodo": "Cem anos segurando sozinho um vazamento. E ninguém deu um parabéns.",
+&"daniel": "O chefe era o cara da manutenção. Por que todo chefe tem que ser triste?",
+&"gustavo": "O bicho trabalhou cem anos de graça. Eu devo até pra ele, agora.",
+&"serginho": "Ele só queria arrumar o lugar. Eu fecho o turno por você, amigo.",
+&"rael": "Abraçado na válvula até o fim. Isso é que é amor. Me deem um minuto.",
+&"mauricio": "Absolvo o réu. Fica registrado: cumpriu a função social do tanque.",
+&"anderson": "Era só girar para a direita. Ele quase conseguiu. Eu termino.",
+&"pedro": "Cem anos de isometria naquela válvula. Atleta. Respeito total."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Válvula fechada. Meu relatório de impacto ambiental agradece."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "A próxima parada é a Torre dos Espíritos. Leve um casaco e não responda se chamarem seu nome."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

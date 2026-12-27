@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "No vermelho faz tempo. No posto a gente saía correndo.",
+&"dodo": "O ponteiro está no máximo. Assim como a minha paciência em dezembro.",
+&"daniel": "Barrinha no vermelho. É a barra de fúria de alguma coisa. Ótimo.",
+&"gustavo": "No vermelho. Igual minha conta. Tamo junto, ponteiro.",
+&"serginho": "Alguém pintou o verde menor que o vermelho. Já começou errado.",
+&"rael": "Pressão no limite, sem ninguém para desabafar. Coragem.",
+&"mauricio": "Instrumento sem aferição do órgão competente. Mas eu acredito nele.",
+&"anderson": "Pressão alta e subindo. Tem um entupimento vivo nessa linha.",
+&"pedro": "Batimento no máximo! Alguém manda essa tubulação respirar fundo."
+})

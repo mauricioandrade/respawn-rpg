@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Óleo cru. Não respira perto, não pisa e não acende.",
+&"dodo": "Mais denso que a água e menos que alguns alunos meus.",
+&"daniel": "Poça preta borbulhando. Não vou cutucar. Tá, só uma vez. Não.",
+&"gustavo": "Se eu engarrafar isso, vendo por quanto? Pergunta de amigo.",
+&"serginho": "Isso vai precisar de serragem, sabão e uns quatro turnos.",
+&"rael": "Olhei no fundo da poça e vi meu reflexo. Estava sozinho.",
+&"mauricio": "Prova material. Vou recolher uma amostra. Alguém tem um potinho?",
+&"anderson": "Viscosidade alta, cor uniforme. Um preto desses é difícil de achar.",
+&"pedro": "Escorregadio! Ótimo para treinar equilíbrio e péssimo para o resto."
+})

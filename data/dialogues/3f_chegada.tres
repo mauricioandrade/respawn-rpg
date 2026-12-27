@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Cheiro de posto. Quase chorei. Quase.",
+&"dodo": "Uma refinaria. Aula de campo, enfim! Ninguém se afaste do grupo. De mim.",
+&"daniel": "Área industrial com inimigo patrulhando. Penúltima sala, com certeza.",
+&"gustavo": "Tanto tambor de óleo e nenhum vigia. Quer dizer, tirando os monstros.",
+&"serginho": "Tambores fora do lugar. Etiqueta virada para a parede. Quem foi?",
+&"rael": "Essas chamas lá no alto nunca se apagam. Feito eu, às sextas.",
+&"mauricio": "Estabelecimento sem licença, sem extintor e sem saída de emergência.",
+&"anderson": "Uma máquina do tamanho de uma cidade. E a manutenção sou só eu.",
+&"pedro": "Quanto ferro! Isso aqui não é refinaria, é a academia dos meus sonhos."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O casco do Escaravelho quase não sente golpe. O fogo no chão amolece o casco."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele não derrama óleo o tempo todo. Quando derramar, é a sua chance."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

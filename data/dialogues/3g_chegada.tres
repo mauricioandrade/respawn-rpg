@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "O nível desse tanque está subindo. E eu não pus nada.",
+&"dodo": "Silêncio na sala. ... O óleo está fazendo perguntas.",
+&"daniel": "Arena redonda, música parou, nada na tela. Vem de baixo. Vem de baixo!",
+&"gustavo": "Uai, a poça piscou pra mim. Vou fingir que não devo nada a ela.",
+&"serginho": "Tem alguma coisa guardada aqui embaixo, e está fora da validade.",
+&"rael": "Algo se move nas profundezas. Finalmente alguém com sentimentos.",
+&"mauricio": "Fundo falso, réu oculto. Apareça e identifique-se.",
+&"anderson": "Pressão alta, ruído na tubulação. Afasta. Isso vai estourar.",
+&"pedro": "O chão respira! E respira errado, sem usar o diafragma!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Quando o Verme mergulha, ninguém o alcança. Acenda o óleo com ele lá embaixo para tirá-lo de lá."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se o chão já estiver em chamas, espere. A emboscada saindo do fogo machuca muito mais."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

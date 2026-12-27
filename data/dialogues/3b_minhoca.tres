@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Minhoca de óleo. Essa eu não ponho no tanque de ninguém.",
+&"dodo": "Um anelídeo! Reparem nos segmentos. Reparem de longe.",
+&"daniel": "Não era gigante. Ainda. Todo jogo começa com a pequena.",
+&"gustavo": "Dava uma isca danada de boa. Pena que ela pesca a gente.",
+&"serginho": "Ela suja por onde passa. Eu limpo por onde passo. Não vai dar certo.",
+&"rael": "Tão escorregadia. Igual a todo mundo que eu amei.",
+&"mauricio": "Poluidora contumaz, reincidente e sem coluna. Teje intimada.",
+&"anderson": "Fluido preto vazando de um corpo mole. É um cartucho com fome.",
+&"pedro": "Isso é que é flexibilidade! Zero articulação, dez de alongamento."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Óleo no chão pega fogo. Use \"Acender óleo\" no menu ou qualquer habilidade de fogo."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O fogo dura 3 turnos e queima todo mundo, você também. Defender corta a queimadura pela metade."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

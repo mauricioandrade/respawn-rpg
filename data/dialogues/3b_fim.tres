@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Vinte anos avisando para não acender. Hoje eu mesmo acendi.",
+&"dodo": "Experiência concluída. Não repitam isso em casa, turma.",
+&"daniel": "Dano em área que pega em mim também. Quem equilibrou esse jogo?",
+&"gustavo": "Se perguntarem do incêndio, já tava assim quando eu cheguei.",
+&"serginho": "Limpei. Quer dizer, queimei. Ficou limpo do mesmo jeito.",
+&"rael": "Ela ardeu e se foi. Eu conheço essa música. Eu escrevi essa música.",
+&"mauricio": "Legítima defesa com uso moderado de incêndio.",
+&"anderson": "Calor em excesso. Todo defeito acaba nisso.",
+&"pedro": "Queimou caloria e queimou minhoca. Treino completo!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])

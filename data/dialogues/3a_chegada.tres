@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Deserto de Óleo Negro. Alguém deixou uma válvula aberta e foi embora."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Tanto óleo no chão. No meu turno, isso dava advertência.",
+&"dodo": "Cem anos de vazamento. É o que acontece quando ninguém lê o manual.",
+&"daniel": "Mapa de deserto. Nunca tem sombra, sempre tem verme gigante. Anota aí.",
+&"gustavo": "Esse tanto de óleo e ninguém tomando conta? Já me sinto em casa.",
+&"serginho": "Piso molhado e nenhuma plaquinha amarela. Que desespero.",
+&"rael": "Um deserto inteiro, e o vento só sabe o meu nome.",
+&"mauricio": "Crime ambiental em flagrante contínuo. Que beleza de inicial isso dá.",
+&"anderson": "Vazou tudo. Cartucho de quem não faz manutenção é igualzinho.",
+&"pedro": "Areia fofa! Correr aqui vale o dobro. Bora, panturrilha!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "E, por favor, cuidado com fogo. O último herói acendeu um cigarro ali. Aquela mancha é ele."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

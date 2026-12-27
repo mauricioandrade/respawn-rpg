@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Porta de ferro emperrada. Ali dentro é onde se fecha a água. Digo, o óleo.",
+&"dodo": "Casa das Válvulas. A porta não abre. Ela que aguarde a reposição.",
+&"daniel": "Porta emperrada com placa própria. Tem coisa boa lá dentro. Eu sinto.",
+&"gustavo": "Emperrada. Tentei pela janela. Não tem janela.",
+&"serginho": "Dobradiça enferrujada. Um pinguinho de óleo resolvia. Olha a ironia.",
+&"rael": "Não abriu para mim. Coloca na lista.",
+&"mauricio": "Local de interesse da investigação. Voltarei com os papéis certos.",
+&"anderson": "Ferrugem na dobradiça e pressão do outro lado. Hoje não.",
+&"pedro": "Porta pesada, enferrujada e teimosa. Que rival. Um dia eu volto."
+})

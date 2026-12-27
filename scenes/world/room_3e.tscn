@@ -1,0 +1,312 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/3e_chegada.tres" id="3e_chegada_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="chao_3e_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chapa.png" id="chapa_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/caneca.png" id="caneca_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/barrel.tscn" id="barrel_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lantern.tscn" id="lantern_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cacto.png" id="cacto_png"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/tanque_virado.tres" id="tanque_virado_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/campfire.tscn" id="campfire_tscn"]
+[ext_resource type="Resource" path="res://data/dialogues/1f_descanso.tres" id="1f_descanso_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
+[ext_resource type="Script" path="res://scenes/world/vendor.gd" id="vendor_gd"]
+[ext_resource type="Script" path="res://core/combat/item_data.gd" id="item_data_gd"]
+[ext_resource type="Resource" path="res://data/items/pocao.tres" id="pocao_tres"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu_tres"]
+[ext_resource type="Texture2D" path="res://assets/npcs/cogu.png" id="cogu_png"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(26, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="StandardMaterial3D" id="dune"]
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 0.95
+metallic_specular = 0.1
+uv1_scale = Vector3(0.018, 0.036, 0.036)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="SphereMesh" id="dune_mesh1"]
+material = SubResource("dune")
+radius = 13
+height = 7.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh2"]
+material = SubResource("dune")
+radius = 16
+height = 9.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh3"]
+material = SubResource("dune")
+radius = 14
+height = 7.6
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh4"]
+material = SubResource("dune")
+radius = 13
+height = 8.8
+radial_segments = 28
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="sheet"]
+albedo_texture = ExtResource("chapa_png")
+roughness = 0.6
+metallic = 0.35
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="cil_2_2_5_779"]
+material = SubResource("sheet")
+top_radius = 2
+bottom_radius = 2
+height = 5
+radial_segments = 20
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.13, 0.12, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="cil_2_1_2_1_0_2_784"]
+material = SubResource("soot")
+top_radius = 2.1
+bottom_radius = 2.1
+height = 0.2
+radial_segments = 20
+rings = 1
+
+[sub_resource type="BoxShape3D" id="shellbody_shape"]
+size = Vector3(5.2, 2, 3.4)
+
+[sub_resource type="BoxShape3D" id="cactus1body_shape"]
+size = Vector3(1, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="cactus2body_shape"]
+size = Vector3(1, 2, 0.7)
+
+[node name="Room3E" instance=ExtResource("room_tscn")]
+opening = ExtResource("3e_chegada_tres")
+opening_id = &"3e_chegada"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.56, 0.34, 1)
+light_energy = 1.9
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(0.96, 0.82, 0.86, 1)
+light_energy = 0.66
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_3e_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 1.0
+
+[node name="Dune1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -24, -0.15, -17)
+mesh = SubResource("dune_mesh1")
+
+[node name="Dune2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -6, -0.15, -21)
+mesh = SubResource("dune_mesh2")
+
+[node name="Dune3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 13, -0.15, -18)
+mesh = SubResource("dune_mesh3")
+
+[node name="Dune4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 29, -0.15, -20)
+mesh = SubResource("dune_mesh4")
+
+[node name="Shell" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.2, 0, -5)
+
+[node name="Body" type="MeshInstance3D" parent="Props/Shell"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("cil_2_2_5_779")
+
+[node name="Band0" type="MeshInstance3D" parent="Props/Shell"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -2.2, 1, 0)
+mesh = SubResource("cil_2_1_2_1_0_2_784")
+
+[node name="Band1" type="MeshInstance3D" parent="Props/Shell"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("cil_2_1_2_1_0_2_784")
+
+[node name="Band2" type="MeshInstance3D" parent="Props/Shell"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 2.2, 1, 0)
+mesh = SubResource("cil_2_1_2_1_0_2_784")
+
+[node name="ShellBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.2, 1, -5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/ShellBody"]
+shape = SubResource("shellbody_shape")
+
+[node name="Counter" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0.6, -5)
+use_collision = true
+size = Vector3(3, 1.2, 1)
+material = ExtResource("wood_tres")
+
+[node name="Mug" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.7, 1.5, -4.7)
+pixel_size = 0.034
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("caneca_png")
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 7, 0, -4.6)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.6, 0, -5.8)
+
+[node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.8, 0, -5.4)
+
+[node name="Cactus1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 1.56, 4.8)
+pixel_size = 0.05
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 0
+
+[node name="Cactus1Body" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 1, 4.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cactus1Body"]
+shape = SubResource("cactus1body_shape")
+
+[node name="Cactus2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.2, 1.56, 5)
+pixel_size = 0.05
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 1
+
+[node name="Cactus2Body" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.2, 1, 5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cactus2Body"]
+shape = SubResource("cactus2body_shape")
+
+[node name="Camp" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.8)
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.6, 0, 2.4)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 0, 2.4)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3d.tscn"
+target_spawn = &"FromRight"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3f.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Fire" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0.2)
+script = ExtResource("examine_point_gd")
+action = "Acampar"
+radius = 2.2
+
+[node name="Vendor" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 0, -1.4)
+script = ExtResource("examine_point_gd")
+action = "Comprar"
+radius = 2.4
+
+[node name="Shell" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.2, 0, -2.6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("tanque_virado_tres")
+radius = 1.8
+
+[node name="Campfire" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("campfire_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -0.4)
+point = NodePath("../../ExaminePoints/Fire")
+after = ExtResource("1f_descanso_tres")
+
+[node name="Vendor" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("npc_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, -3.2)
+script = ExtResource("vendor_gd")
+point = NodePath("../../ExaminePoints/Vendor")
+stock = Array[ExtResource("item_data_gd")]([ExtResource("pocao_tres")])
+speaker = ExtResource("cogu_tres")
+sheet = ExtResource("cogu_png")
+seconds_per_frame = 0.7
+
+[node name="ShopUI" parent="." instance=ExtResource("shop_ui_tscn")]
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.8)
+
+[editable path="Ambience"]

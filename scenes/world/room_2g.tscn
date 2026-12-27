@@ -20,6 +20,9 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/diretora_espectral.tres" id="diretora_espectral_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_bars.tscn" id="gate_bars_tscn"]
+[ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
+[ext_resource type="Resource" path="res://data/examine/portao_dos_fundos.tres" id="portao_dos_fundos_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2g_png")
@@ -68,6 +71,9 @@ albedo_color = Color(0.15, 0.3, 0.45, 1)
 
 [sub_resource type="StandardMaterial3D" id="paper"]
 albedo_color = Color(0.9, 0.88, 0.8, 1)
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
 
 [node name="Room2G" instance=ExtResource("room_tscn")]
 battle_stage = "res://scenes/battle/battle_escola.tscn"
@@ -155,13 +161,6 @@ size = Vector3(15.2, 6, 0.4)
 material = SubResource("planks2")
 cast_shadow = 0
 
-[node name="WallLow2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0.95, -7.6)
-use_collision = true
-size = Vector3(2.8, 1.9, 0.4)
-material = SubResource("planks2")
-cast_shadow = 0
-
 [node name="WallHigh2" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 5.1, -7.6)
 use_collision = true
@@ -169,42 +168,12 @@ size = Vector3(2.8, 1.8, 0.4)
 material = SubResource("planks2")
 cast_shadow = 0
 
-[node name="Sill2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 1.96, -7.5)
-use_collision = false
-size = Vector3(3.1, 0.16, 0.7)
-material = SubResource("planks")
-
-[node name="Mullion2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 3.05, -7.6)
-use_collision = false
-size = Vector3(0.12, 2.3, 0.14)
-material = SubResource("planks")
-
-[node name="Transom2" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 3.1, -7.6)
-use_collision = false
-size = Vector3(2.8, 0.12, 0.14)
-material = SubResource("planks")
-
 [node name="Wall3" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.2, 3, -7.6)
 use_collision = true
 size = Vector3(19.6, 6, 0.4)
 material = SubResource("planks2")
 cast_shadow = 0
-
-[node name="Skirting" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.25, -7.34)
-use_collision = false
-size = Vector3(60, 0.5, 0.12)
-material = SubResource("planks")
-
-[node name="Rail" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.75, -7.35)
-use_collision = false
-size = Vector3(60, 0.14, 0.1)
-material = SubResource("planks")
 
 [node name="WallTop" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 6.1, -7.6)
@@ -280,10 +249,10 @@ alpha_cut = 1
 texture = ExtResource("placa_diretoria_png")
 
 [node name="SchoolDesk1" parent="Props" instance=ExtResource("school_desk_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7, 0, -4.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.2, 0, -4.6)
 
 [node name="Lantern1" parent="Props" instance=ExtResource("lantern_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7.4, 0, -5.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.8, 0, -5.8)
 
 [node name="Lantern2" parent="Props" instance=ExtResource("lantern_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.6, 0, -6)
@@ -316,7 +285,7 @@ data = ExtResource("trofeus_tres")
 radius = 2
 
 [node name="Window" type="Marker3D" parent="ExaminePoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, -6)
 script = ExtResource("examine_point_gd")
 data = ExtResource("janela_diretoria_tres")
 radius = 2
@@ -326,6 +295,55 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.6, 0, 1.2)
 id = &"2g_diretora"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("diretora_espectral_tres")])
 patrol_range = 0.0
+
+[node name="Skirting1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.3, 0.25, -7.34)
+use_collision = false
+size = Vector3(37.4, 0.5, 0.12)
+material = SubResource("planks")
+
+[node name="Skirting2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.2, 0.25, -7.34)
+use_collision = false
+size = Vector3(19.6, 0.5, 0.12)
+material = SubResource("planks")
+
+[node name="Rail1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.3, 1.75, -7.35)
+use_collision = false
+size = Vector3(37.4, 0.14, 0.1)
+material = SubResource("planks")
+
+[node name="Rail2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.2, 1.75, -7.35)
+use_collision = false
+size = Vector3(19.6, 0.14, 0.1)
+material = SubResource("planks")
+
+[node name="BackGate" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_bars_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, -7.7)
+script = ExtResource("victory_gate_gd")
+encounter_id = &"2g_diretora"
+point = NodePath("../../ExaminePoints/BackGate")
+exit = NodePath("../../Exits/Desert")
+
+[node name="Desert" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 2, -6.9)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3a.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Desert"]
+shape = SubResource("route_shape")
+
+[node name="FromDesert" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, -4.6)
+
+[node name="BackGate" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, -6)
+script = ExtResource("examine_point_gd")
+data = ExtResource("portao_dos_fundos_tres")
+radius = 2
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 1.6)

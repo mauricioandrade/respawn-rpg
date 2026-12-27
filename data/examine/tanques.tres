@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Um deles está cheio. O som muda quando bate. Não bate.",
+&"dodo": "Três cilindros. Volume é pi, erre ao quadrado, vezes a altura. E medo.",
+&"daniel": "Barril vermelho explode. Tanque cinza eu ainda não sei. Vou ficar longe.",
+&"gustavo": "Tudo isso de óleo parado. É dinheiro dormindo. Que nem eu.",
+&"serginho": "Um grande, um médio, um menor e fora de ordem. Me dói.",
+&"rael": "Tão cheios por dentro e ninguém pergunta como eles estão.",
+&"mauricio": "Depósito irregular de inflamável. São quatro artigos de uma vez.",
+&"anderson": "Tem solda nova no tanque do meio. Alguém andou consertando.",
+&"pedro": "Quer ver eu abraçar um tanque desses? Bom alongamento de peitoral!"
+})

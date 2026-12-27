@@ -1,0 +1,576 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3c.png" id="chao_3c_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="chao_3e_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chapa.png" id="chapa_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/manometro.png" id="manometro_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/wood.tres" id="wood_tres"]
+[ext_resource type="Texture2D" path="res://assets/texturas/aviso_fogo.png" id="aviso_fogo_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cacto.png" id="cacto_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/barrel.tscn" id="barrel_tscn"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
+[ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
+[ext_resource type="Resource" path="res://data/examine/valvula.tres" id="valvula_tres"]
+[ext_resource type="Resource" path="res://data/examine/manometro.tres" id="manometro_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/besouro_de_betume.tres" id="besouro_de_betume_tres"]
+[ext_resource type="Resource" path="res://data/enemies/minhoca_de_graxa.tres" id="minhoca_de_graxa_tres"]
+[ext_resource type="Resource" path="res://data/enemies/diabrete_da_brasa.tres" id="diabrete_da_brasa_tres"]
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_texture = ExtResource("chao_3c_png")
+roughness = 0.85
+metallic_specular = 0.2
+texture_filter = 4
+
+[sub_resource type="BoxShape3D" id="side_shape"]
+size = Vector3(2, 4, 18)
+
+[sub_resource type="BoxShape3D" id="front_shape"]
+size = Vector3(46, 4, 2)
+
+[sub_resource type="BoxShape3D" id="exit_shape"]
+size = Vector3(1, 4, 12)
+
+[sub_resource type="StandardMaterial3D" id="dune"]
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 0.95
+metallic_specular = 0.1
+uv1_scale = Vector3(0.018, 0.036, 0.036)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="SphereMesh" id="dune_mesh1"]
+material = SubResource("dune")
+radius = 13
+height = 7.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh2"]
+material = SubResource("dune")
+radius = 16
+height = 9.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh3"]
+material = SubResource("dune")
+radius = 14
+height = 7.6
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh4"]
+material = SubResource("dune")
+radius = 13
+height = 8.8
+radial_segments = 28
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="sheet"]
+albedo_texture = ExtResource("chapa_png")
+roughness = 0.6
+metallic = 0.35
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="cil_0_75_0_75_48_779"]
+material = SubResource("sheet")
+top_radius = 0.75
+bottom_radius = 0.75
+height = 48
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="copper"]
+albedo_color = Color(0.62, 0.34, 0.18, 1)
+roughness = 0.5
+metallic = 0.4
+
+[sub_resource type="CylinderMesh" id="cil_0_91_0_91_0_26_38"]
+material = SubResource("copper")
+top_radius = 0.91
+bottom_radius = 0.91
+height = 0.26
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_5_0_5_26_779"]
+material = SubResource("sheet")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 26
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_66_0_66_0_26_38"]
+material = SubResource("copper")
+top_radius = 0.66
+bottom_radius = 0.66
+height = 0.26
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_5_0_5_16_779"]
+material = SubResource("sheet")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 16
+radial_segments = 14
+rings = 1
+
+[sub_resource type="BoxShape3D" id="pipebody_shape"]
+size = Vector3(48, 2, 1.6)
+
+[sub_resource type="CylinderMesh" id="cil_0_12_0_12_0_9_38"]
+material = SubResource("copper")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.9
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_2_0_2_0_3_38"]
+material = SubResource("copper")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.3
+radial_segments = 8
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.13, 0.12, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="cil_0_5_0_5_0_1_784"]
+material = SubResource("soot")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.1
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="valvered"]
+albedo_color = Color(0.62, 0.13, 0.1, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="cil_0_72_0_72_0_14_61"]
+material = SubResource("valvered")
+top_radius = 0.72
+bottom_radius = 0.72
+height = 0.14
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="oil"]
+albedo_color = Color(0.05, 0.045, 0.09, 1)
+roughness = 0.1
+
+[sub_resource type="BoxShape3D" id="warningbody_shape"]
+size = Vector3(0.6, 2, 0.4)
+
+[sub_resource type="BoxShape3D" id="cactus1body_shape"]
+size = Vector3(1, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="cactus2body_shape"]
+size = Vector3(1, 2, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="oil_bubble_mat"]
+albedo_color = Color(0.09, 0.08, 0.15, 1)
+roughness = 0.1
+
+[sub_resource type="SphereMesh" id="oil_bubble"]
+material = SubResource("oil_bubble_mat")
+radius = 0.12
+height = 0.2
+radial_segments = 8
+rings = 4
+
+[node name="Room3C" instance=ExtResource("room_tscn")]
+battle_stage = "res://scenes/battle/battle_deserto.tscn"
+
+[node name="Sun" parent="Ambience"]
+light_color = Color(1, 0.6, 0.3, 1)
+light_energy = 2.7
+
+[node name="FrontLight" parent="Ambience"]
+light_color = Color(1, 0.8, 0.68, 1)
+light_energy = 0.62
+
+[node name="Ground" parent="."]
+surface_material_override/0 = SubResource("ground_material")
+
+[node name="Grass" parent="."]
+ground = ExtResource("chao_3c_png")
+
+[node name="Left" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -21, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Right" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 21, 2, 0)
+shape = SubResource("side_shape")
+
+[node name="Back" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, -7)
+shape = SubResource("front_shape")
+
+[node name="Front" type="CollisionShape3D" parent="Bounds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2, 7)
+shape = SubResource("front_shape")
+
+[node name="RoomCamera" parent="."]
+limit_x = 11.0
+
+[node name="Dune1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -24, -0.15, -18)
+mesh = SubResource("dune_mesh1")
+
+[node name="Dune2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -6, -0.15, -22)
+mesh = SubResource("dune_mesh2")
+
+[node name="Dune3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 13, -0.15, -19)
+mesh = SubResource("dune_mesh3")
+
+[node name="Dune4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 29, -0.15, -21)
+mesh = SubResource("dune_mesh4")
+
+[node name="PipeLow" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.2, -5.8)
+mesh = SubResource("cil_0_75_0_75_48_779")
+
+[node name="Flange0" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -24, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Flange1" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -18, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot1" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange2" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -12, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot2" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange3" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -6, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot3" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange4" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot4" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange5" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 6, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot5" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange6" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 12, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot6" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange7" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 18, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="Foot7" type="CSGBox3D" parent="Props/PipeLow"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18, 0.275, -5.8)
+size = Vector3(0.8, 0.55, 1.35)
+material = ExtResource("slab_tres")
+
+[node name="Flange8" type="MeshInstance3D" parent="Props/PipeLow"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 24, 1.2, -5.8)
+mesh = SubResource("cil_0_91_0_91_0_26_38")
+
+[node name="PipeHigh" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Props/PipeHigh"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -11, 3.1, -6.8)
+mesh = SubResource("cil_0_5_0_5_26_779")
+
+[node name="Flange0" type="MeshInstance3D" parent="Props/PipeHigh"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -24, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange1" type="MeshInstance3D" parent="Props/PipeHigh"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -17.5, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange2" type="MeshInstance3D" parent="Props/PipeHigh"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -11, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange3" type="MeshInstance3D" parent="Props/PipeHigh"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -4.5, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange4" type="MeshInstance3D" parent="Props/PipeHigh"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 2, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="PipeHigh2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Props/PipeHigh2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 16, 3.1, -6.8)
+mesh = SubResource("cil_0_5_0_5_16_779")
+
+[node name="Flange0" type="MeshInstance3D" parent="Props/PipeHigh2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 8, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange1" type="MeshInstance3D" parent="Props/PipeHigh2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 13.3333, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange2" type="MeshInstance3D" parent="Props/PipeHigh2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 18.6667, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="Flange3" type="MeshInstance3D" parent="Props/PipeHigh2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 24, 3.1, -6.8)
+mesh = SubResource("cil_0_66_0_66_0_26_38")
+
+[node name="PipeBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, -5.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/PipeBody"]
+shape = SubResource("pipebody_shape")
+
+[node name="Trestle0" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14, 1.5, -7.4)
+use_collision = false
+size = Vector3(0.3, 3, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="Trestle1" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5, 1.5, -7.4)
+use_collision = false
+size = Vector3(0.3, 3, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="Trestle2" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 1.5, -7.4)
+use_collision = false
+size = Vector3(0.3, 3, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="Trestle3" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 17, 1.5, -7.4)
+use_collision = false
+size = Vector3(0.3, 3, 0.3)
+material = ExtResource("slab_tres")
+
+[node name="Valve" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 2.2, -5.2)
+
+[node name="Stem" type="MeshInstance3D" parent="Props/Valve"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("cil_0_12_0_12_0_9_38")
+
+[node name="Hub" type="MeshInstance3D" parent="Props/Valve"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.35, 0.1)
+mesh = SubResource("cil_0_2_0_2_0_3_38")
+
+[node name="WheelIn" type="MeshInstance3D" parent="Props/Valve"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.35, 0.09)
+mesh = SubResource("cil_0_5_0_5_0_1_784")
+
+[node name="Wheel" type="MeshInstance3D" parent="Props/Valve"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.35, 0)
+mesh = SubResource("cil_0_72_0_72_0_14_61")
+
+[node name="Gauge" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 2.7, -5)
+pixel_size = 0.05
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("manometro_png")
+
+[node name="GaugeStem" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 2, -5.1)
+use_collision = false
+size = Vector3(0.14, 0.8, 0.14)
+material = SubResource("copper")
+
+[node name="Leak" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.4, 0.5, -4.98)
+use_collision = false
+size = Vector3(0.5, 0.9, 0.1)
+material = SubResource("oil")
+
+[node name="WarningPost" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.4, 0.95, -4.08)
+use_collision = false
+size = Vector3(0.2, 1.9, 0.2)
+material = ExtResource("wood_tres")
+
+[node name="Warning" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.4, 1.9, -4)
+pixel_size = 0.036
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("aviso_fogo_png")
+
+[node name="WarningBody" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.4, 1, -4.1)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/WarningBody"]
+shape = SubResource("warningbody_shape")
+
+[node name="Cactus1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.6, 1.72, 5.4)
+pixel_size = 0.055
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 0
+
+[node name="Cactus1Body" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -18.6, 1, 5.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cactus1Body"]
+shape = SubResource("cactus1body_shape")
+
+[node name="Cactus2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.4, 1.72, 5.4)
+pixel_size = 0.055
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 1
+
+[node name="Cactus2Body" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 18.4, 1, 5.4)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cactus2Body"]
+shape = SubResource("cactus2body_shape")
+
+[node name="OilBubbles1" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3, 0.05, -2.6)
+amount = 5
+lifetime = 1.8
+preprocess = 1.8
+mesh = SubResource("oil_bubble")
+emission_shape = 3
+emission_box_extents = Vector3(1.4, 0, 0.5)
+gravity = Vector3(0, 0.04, 0)
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 0.05
+
+[node name="OilBubbles2" type="CPUParticles3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.4, 0.05, 1.2)
+amount = 5
+lifetime = 1.8
+preprocess = 1.8
+mesh = SubResource("oil_bubble")
+emission_shape = 3
+emission_box_extents = Vector3(1.4, 0, 0.5)
+gravity = Vector3(0, 0.04, 0)
+direction = Vector3(0, 1, 0)
+initial_velocity_max = 0.05
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 0, -4)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -11.2, 0, -3.6)
+
+[node name="FromLeft" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.6)
+
+[node name="FromRight" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 16.5, 0, 1.6)
+
+[node name="Left" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -19.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3b.tscn"
+target_spawn = &"FromRight"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
+shape = SubResource("exit_shape")
+
+[node name="Right" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 19.2, 2, 0)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_3d.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
+shape = SubResource("exit_shape")
+
+[node name="Valve" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0, -3.8)
+script = ExtResource("examine_point_gd")
+data = ExtResource("valvula_tres")
+radius = 2
+
+[node name="Gauge" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, -3.8)
+script = ExtResource("examine_point_gd")
+data = ExtResource("manometro_tres")
+radius = 2
+
+[node name="Beetle" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3, 0, 2)
+id = &"3c_besouro"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("besouro_de_betume_tres"), ExtResource("minhoca_de_graxa_tres")])
+
+[node name="Imp" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.6, 0, 1.6)
+id = &"3c_diabrete"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("diabrete_da_brasa_tres"), ExtResource("minhoca_de_graxa_tres")])
+
+[node name="Hero" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.6)
+
+[editable path="Ambience"]

@@ -32,7 +32,7 @@ text = "Cem anos de alunos liberados de uma vez. Minha fila de atendimento vai a
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Depois da escola a estrada seca e o chão fica preto. Não acenda nada. É sério, Binga ou não."
+text = "O portão dos fundos abriu. Lá fora o chão é preto. Não acenda nada. É sério, Binga ou não."
 
 [resource]
 script = ExtResource("1")

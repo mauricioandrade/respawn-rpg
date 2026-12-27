@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Vento com areia. O para-brisa de ninguém aguenta isso.",
+&"dodo": "Erosão eólica! Em tamanho natural e na minha cara.",
+&"daniel": "Tempestade que só existe nesse pedaço. Parede invisível com enfeite.",
+&"gustavo": "Dá para sumir ali dentro e ninguém nunca mais me cobrar. Tentador.",
+&"serginho": "Areia voando para todo lado. Varrer isso é trabalho para a vida toda.",
+&"rael": "O vento uiva lá dentro. Tem alguém cantando pior do que eu.",
+&"mauricio": "Evento de força maior. Prazos suspensos.",
+&"anderson": "Areia em tudo que é engrenagem. Pesadelo de técnico.",
+&"pedro": "Corrida contra o vento, com resistência extra! Hoje falta preparo."
+})

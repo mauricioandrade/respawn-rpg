@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "\"Proibido fogo.\" Passei vinte anos ao lado dessa placa.",
+&"dodo": "Uma chama com um risco. Comunicação visual clara. Nota dez.",
+&"daniel": "Placa dizendo para não usar fogo. Ou seja, a solução é fogo.",
+&"gustavo": "Proibido acender. Nem um foguinho pequeno? Tô só perguntando.",
+&"serginho": "Placa certa, no lugar certo, na altura certa. Vou ficar aqui um pouco.",
+&"rael": "Proibido chama. E eu, que vivo ardendo, faço o que da vida?",
+&"mauricio": "Norma proibitiva sem sanção prevista. Mera sugestão.",
+&"anderson": "Risco de explosão. Desse aviso eu não discordo.",
+&"pedro": "Proibido fogo! Mas aquecimento pode. Aquecimento sempre pode."
+})

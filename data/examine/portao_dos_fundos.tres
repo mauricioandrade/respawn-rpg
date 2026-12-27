@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Portão de serviço. Trancado enquanto a dona estiver na sala.",
+&"dodo": "A saída fica atrás da mesa da Diretora. Estratégia pedagógica antiga.",
+&"daniel": "Porta trancada atrás do chefe. Ela é a chave. Sempre é.",
+&"gustavo": "Tem rota de fuga! Trancada, mas é o pensamento que conta.",
+&"serginho": "Saída de emergência com cadeado. Isso é proibido em qualquer loja.",
+&"rael": "Uma porta que só abre depois do adeus. Muito eu.",
+&"mauricio": "Obstrução de saída de emergência. Mais uma folha no processo.",
+&"anderson": "A tranca é ligada na mesa dela. Resolvendo a mesa, resolve a porta.",
+&"pedro": "Portão pesado! Dava para levantar, mas ela está olhando."
+})

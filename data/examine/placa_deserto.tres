@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Deserto de Óleo. Aqui a gasolina vinha de graça e ninguém veio.",
+&"dodo": "\"Deserto de Óleo\". Substantivo, preposição, substantivo e perigo.",
+&"daniel": "Deserto de Óleo. Dois tipos de dano no mesmo mapa. Obrigado.",
+&"gustavo": "Deserto de Óleo. Se tiver dono, eu tava só olhando.",
+&"serginho": "A placa está suja de óleo. A placa que avisa do óleo. Pensa nisso.",
+&"rael": "Um deserto com nome. Eu tenho nome e me sinto deserto.",
+&"mauricio": "Topônimo sem registro em cartório. A terra é de quem processar primeiro.",
+&"anderson": "Letra desbotada pelo sol. Faltou amarelo e sobrou preto.",
+&"pedro": "Deserto de Óleo. Escorrega e cansa: circuito funcional completo!"
+})

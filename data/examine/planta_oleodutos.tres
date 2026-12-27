@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Três linhas, e todas acabam no tanque grande. O problema é lá.",
+&"dodo": "Uma planta baixa! \"V\", \"P\", \"T\", e uma exclamação bem expressiva.",
+&"daniel": "Três caminhos opcionais e um ponto de exclamação. É o chefe.",
+&"gustavo": "Três entradas. Pra sair correndo, qual que é? Não tá marcado.",
+&"serginho": "Planta bem desenhada. Régua, legenda, tudo. Que alívio.",
+&"rael": "Três caminhos, e nenhum leva até alguém. Já sabia.",
+&"mauricio": "Anexo A: planta do local. Eu mesmo rubrico.",
+&"anderson": "Tudo desemboca no tanque. E tem um corpo estranho no tanque.",
+&"pedro": "Um circuito com três estações e desafio final. Montaria igual!"
+})
