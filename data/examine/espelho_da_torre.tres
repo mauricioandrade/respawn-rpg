@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Moldura limpa, vidro limpo. O defeito é só o cara que aparece.",
+&"dodo": "Ele levanta a mão antes de mim. Isso não é um espelho.",
+&"daniel": "O reflexo tem um atraso de meio segundo. Negativo.",
+&"gustavo": "O do espelho está com a carteira cheia. Agora ficou pessoal.",
+&"serginho": "Sem uma mancha. Alguém limpa este vidro todo dia. Por dentro.",
+&"rael": "Eu olho, ele olha. Nenhum dos dois pisca. Bonito e triste.",
+&"mauricio": "Reconheço a semelhança. Não reconheço a firma.",
+&"anderson": "Imagem espelhada. Conheço a opção. Fica na terceira tela do menu.",
+&"pedro": "Espelho de corpo inteiro! Só faltava isto na torre."
+})

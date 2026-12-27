@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "\"3º: Dodo, professor.\" Esse nome estava riscado numa lousa lá atrás.",
+&"dodo": "\"3º: Binga.\" Do lado, um adesivo de posto de gasolina. Quem é esse homem?",
+&"daniel": "\"3º: Pedro P.\" Com um desenho de braço. Então tem outro jogador aqui.",
+&"gustavo": "\"3º: Mauricio.\" Com carimbo e firma reconhecida. Esse aí me acha, hein.",
+&"serginho": "\"3º: Rael.\" E um coração cortado no meio. Vou limpar em volta. Só em volta.",
+&"rael": "\"3º: Serginho.\" A letra mais reta do quadro. Alguém cuidadoso passou aqui.",
+&"mauricio": "\"3º: Gustavo.\" E embaixo: \"pago depois\". O nome consta. O pagamento, não.",
+&"anderson": "\"3º: Daniel.\" Reclamou do placar no próprio placar. Tem razão, está torto.",
+&"pedro": "\"3º: Anderson.\" Escreveu bem clarinho, para economizar tinta. Mandou bem!"
+})

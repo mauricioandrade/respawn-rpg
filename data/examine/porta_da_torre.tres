@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Portão trancado por dentro do tanque. Só abre quando a pressão baixar.",
+&"dodo": "Uma passagem atrás da válvula. Fechada até a aula de hoje terminar.",
+&"daniel": "Porta depois do chefe. Então o chefe é aqui. Eu sabia.",
+&"gustavo": "Saída nos fundos, só que com grade. Quem fez isso não pensa em mim.",
+&"serginho": "Corredor de serviço bloqueado. Primeiro a gente resolve o vazamento.",
+&"rael": "Uma grade fria entre mim e o próximo adeus.",
+&"mauricio": "Passagem interditada até o fim da perícia. A perícia sou eu.",
+&"anderson": "A trava está ligada na válvula mestra. Uma abre a outra.",
+&"pedro": "Grade boa para barra fixa! Mas não abre."
+})

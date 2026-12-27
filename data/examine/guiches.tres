@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "\"Fechado\" e \"Volto já\". No meio, um cinzeiro. Já fui muito feliz.",
+&"dodo": "\"Volto já.\" A mentira mais antiga do serviço público.",
+&"daniel": "Dois NPCs sem diálogo. Conteúdo que cortaram na edição final.",
+&"gustavo": "\"Volto já.\" Essa frase é minha. Vou cobrar direitos.",
+&"serginho": "Duas portas fechadas e fila grande. Abre mais um caixa!",
+&"rael": "\"Volto já\", ele disse. Foi o que ela disse também.",
+&"mauricio": "Recusa de atendimento, com testemunhas. Mortas, mas testemunhas.",
+&"anderson": "Atrás da cortina tem uma impressora. Desligada. Que descanso.",
+&"pedro": "Balcão na altura certa para um tríceps. Pronto. Quinze."
+})

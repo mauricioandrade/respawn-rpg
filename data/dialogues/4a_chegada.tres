@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Torre dos Espíritos. É aqui que todo mundo que morre espera ser atendido."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Fila. Vinte anos de posto e eu nunca estive do lado de cá da fila.",
+&"dodo": "Uma repartição para os mortos. Agora entendo o recesso escolar.",
+&"daniel": "Tela de carregamento em forma de prédio. Cem anos de loading.",
+&"gustavo": "Fila eu conheço. Só que eu costumo sair antes de chamarem meu nome.",
+&"serginho": "Fila sem faixa no chão, sem caixa preferencial. Vou precisar de um gerente.",
+&"rael": "Um lugar inteiro feito de espera. Finalmente alguém me entende.",
+&"mauricio": "Morosidade administrativa. Cabe mandado de segurança. Cabem uns mil.",
+&"anderson": "Fila parada é igual a papel atolado. Alguém tem que abrir e olhar.",
+&"pedro": "Uma torre! E sem elevador, tomara. Hoje é dia de perna!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "O sistema caiu em 1926. Pega uma senha, não encara ninguém e sobe."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

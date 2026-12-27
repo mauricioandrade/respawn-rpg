@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Luz acesa, ninguém dentro. Quem paga essa conta?",
+&"dodo": "Um carimbo, uma almofada e um formulário em quatro vias. Todas em branco.",
+&"daniel": "Vidro, luz e ninguém. É exatamente assim que começa um filme ruim.",
+&"gustavo": "Tá aberto e sem ninguém. Se eu carimbar o meu perdão, vale?",
+&"serginho": "Guichê aceso e sem operador. Fecho o caixa ou assumo? Fecho.",
+&"rael": "Deixaram a luz acesa para alguém. Não era para mim. Nunca é.",
+&"mauricio": "Formulário 27-B: \"Pedido para pedir\". Indeferido de fábrica.",
+&"anderson": "A lâmpada é boa. O resto todo é que está queimado.",
+&"pedro": "Ninguém no posto! Foram treinar? Tomara que tenham ido treinar."
+})

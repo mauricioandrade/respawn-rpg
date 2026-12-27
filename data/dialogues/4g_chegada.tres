@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Um espelho. O sujeito do outro lado está com o cigarro aceso. Eu não acendi.",
+&"dodo": "Meu reflexo está corrigindo a minha postura. Que ousadia.",
+&"daniel": "Luta contra mim mesmo. Clássico. E eu sei que eu jogo sujo.",
+&"gustavo": "Olha, se for cobrança, é com ele ali do espelho.",
+&"serginho": "Ele está de avental. Passado. Melhor do que o meu. Não gostei.",
+&"rael": "Enfim alguém que me olha nos olhos. Por que ele tem que ser eu?",
+&"mauricio": "Autor e réu são a mesma pessoa. O processo devia ser extinto. Não vai ser.",
+&"anderson": "Cópia fiel. Frente e verso. Só que essa não fui eu quem tirou.",
+&"pedro": "Que shape! Espera. Sou eu. Que shape!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Rival devolve o último golpe que você deu, mais forte. Termine o turno com um golpe fraco."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ou aguente: Defender também segura o que volta do espelho."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

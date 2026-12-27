@@ -11,6 +11,8 @@ const PIXEL_SIZE: float = 1.0 / 24.0
 
 @export var id: StringName
 @export var enemies: Array[EnemyData] = []
+## Para quem muda conforme o herói, como o Rival. Chave: id do herói. Entra no lugar de enemies.
+@export var hero_enemies: Dictionary[StringName, EnemyData] = {}
 ## Quanto ele anda para cada lado a partir do lugar em que foi posto. 0: espera parado.
 @export var patrol_range: float = 1.5
 @export var patrol_speed: float = 1.1
@@ -26,6 +28,8 @@ func _ready() -> void:
 		queue_free()
 		return
 	_origin = position
+	if not hero_enemies.is_empty():
+		enemies = [hero_enemies[GameState.hero_or_default().id]]
 	for i: int in enemies.size():
 		_sprites.append(_make_sprite(enemies[i], Vector3(-1.5 * i, 0.0, -0.8 * i)))
 

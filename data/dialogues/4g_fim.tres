@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O reflexo sorri, pela primeira vez sem maldade, e volta para dentro do espelho."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Ele parou de fumar antes de mim. Foi por isso que quase ganhou.",
+&"dodo": "Nota dez para nós dois. E ninguém fica de recuperação.",
+&"daniel": "Venci o meu próprio recorde. Literalmente.",
+&"gustavo": "Se eu devia alguma coisa para mim, considero paga.",
+&"serginho": "Dobrou o avental antes de sumir. Era eu mesmo.",
+&"rael": "Perdi alguém igual a mim. Ganhei alguém igual a mim. Dói do mesmo jeito.",
+&"mauricio": "Conciliação entre as partes. As duas. Eu.",
+&"anderson": "O original ficou. A cópia volta para a bandeja.",
+&"pedro": "O adversário de hoje é quem eu era ontem! Está no pôster da academia!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Senha 9.999.999, guichê... Ah, é você. Passou na frente de cem anos de fila. Parabéns."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Do topo da torre dá para ver o castelo. O Rei Demônio também consegue ver você."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Apagou. Tá vendo? Bastava alguém cuidar.",
+&"dodo": "Assoprem a velinha, turma. E façam um pedido: férias.",
+&"daniel": "Matei o mob que come mana antes de ele comer a mana. Quase.",
+&"gustavo": "Se perguntarem, ela já tava apagada quando eu cheguei.",
+&"serginho": "Cera no chão, corredor bloqueado. Vou dar a volta.",
+&"rael": "Ela se apagou no meu colo. Quer dizer, no meu pé. Doeu.",
+&"mauricio": "Extinta. A chama e a punibilidade.",
+&"anderson": "Pavio curto. Todo equipamento que chora acaba assim.",
+&"pedro": "Respirou, soprou, venceu! Isso é controle de core!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O painel chama a próxima senha: 0003. A sua é a 9.999.999."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

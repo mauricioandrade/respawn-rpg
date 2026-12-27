@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Senha 9.999.999. No posto era só buzinar.",
+&"dodo": "Senha 9.999.999. Um número ímpar e divisível por nove. Bonito, até.",
+&"daniel": "Posição na fila: nove milhões. Servidor lotado.",
+&"gustavo": "9.999.999. Até o além sabe que eu só apareço no fim do mês.",
+&"serginho": "O papel sai torto. A máquina precisa de cinco minutos comigo.",
+&"rael": "Nove, nove, nove. Parece alguém dizendo \"não\" sete vezes.",
+&"mauricio": "Guardo a senha. É prova documental.",
+&"anderson": "Bobina torcida, faca cega. Conserto em dez minutos. Ninguém pediu.",
+&"pedro": "9.999.999! Quando for repetição, me chama!"
+})

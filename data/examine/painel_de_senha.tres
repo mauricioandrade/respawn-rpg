@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "0003. Faltam nove milhões e pouco. Dá para um cigarro.",
+&"dodo": "0003 de 9.999.999. Alguém quer calcular o tempo? Eu calculei. Não calculem.",
+&"daniel": "A barra de progresso está em zero por cento. Travou, com certeza.",
+&"gustavo": "Parado no três desde sempre. O três deve estar devendo.",
+&"serginho": "Painel parado, cliente parado. Tem que girar a mercadoria.",
+&"rael": "Três. Um a mais do que o necessário.",
+&"mauricio": "Três atendimentos em um século. Vou oficiar a corregedoria.",
+&"anderson": "Não travou. O contador anda. É quem aperta o botão que não.",
+&"pedro": "Três! Só três? Bora, painel, mais sete!"
+})

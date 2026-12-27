@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Três andares sem parada. É igual a turno de feriado: não gasta tudo de manhã.",
+&"dodo": "Três provas no mesmo dia. Eu proibiria isso no conselho de classe.",
+&"daniel": "Gauntlet. Três lutas com a mesma barra. Hora de jogar direito.",
+&"gustavo": "Três cobradores no caminho e nenhuma porta lateral. É o meu pesadelo.",
+&"serginho": "Três pedidos, um estoque só. Tem que dividir bem.",
+&"rael": "Três encontros marcados. Nenhum deles vai me ligar depois.",
+&"mauricio": "Três instâncias até a decisão final. Conheço bem esse caminho.",
+&"anderson": "Três serviços com um cartucho só. Vou imprimir no rascunho.",
+&"pedro": "Três séries sem intervalo! Cadencia, respira e não queima na primeira!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Guarda protege quem está atrás dele: os golpes nos outros caem pela metade."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Escrivão indefere a sua última habilidade por dois turnos. Escolha qual vai por último."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

@@ -17,6 +17,9 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/verme_da_refinaria.tres" id="verme_da_refinaria_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/gate_bars.tscn" id="gate_bars_tscn"]
+[ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
+[ext_resource type="Resource" path="res://data/examine/porta_da_torre.tres" id="porta_da_torre_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3g_png")
@@ -177,6 +180,13 @@ radius = 0.12
 height = 0.2
 radial_segments = 8
 rings = 4
+
+[sub_resource type="BoxShape3D" id="route_shape"]
+size = Vector3(2.4, 4, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="passage"]
+albedo_color = Color(0.02, 0.02, 0.06, 1)
+roughness = 1.0
 
 [node name="Room3G" instance=ExtResource("room_tscn")]
 music = ExtResource("musica")
@@ -586,6 +596,37 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.8, 0, 1.2)
 id = &"3g_verme"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("verme_da_refinaria_tres")])
 patrol_range = 0.0
+
+[node name="Passage" type="CSGBox3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 1.9, -7.55)
+use_collision = false
+size = Vector3(3.2, 3.8, 0.3)
+material = SubResource("passage")
+
+[node name="TowerGate" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_bars_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 0, -7)
+script = ExtResource("victory_gate_gd")
+encounter_id = &"3g_verme"
+point = NodePath("../../ExaminePoints/TowerGate")
+exit = NodePath("../../Exits/Tower")
+
+[node name="Tower" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 2, -6.4)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_4a.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Tower"]
+shape = SubResource("route_shape")
+
+[node name="FromTower" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 0, -4.2)
+
+[node name="TowerGate" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 6.6, 0, -5.4)
+script = ExtResource("examine_point_gd")
+data = ExtResource("porta_da_torre_tres")
+radius = 2
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 1.6)

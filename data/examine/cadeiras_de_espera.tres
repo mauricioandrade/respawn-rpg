@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Esse aí chegou cedo.",
+&"dodo": "Ele ainda está segurando a senha. Aluno exemplar.",
+&"daniel": "Ficou ausente e virou esqueleto. Cuidado com o AFK.",
+&"gustavo": "Morreu esperando pagamento. Eu respeito. Do lado certo da história, ele.",
+&"serginho": "Sentado, alinhado, senha na mão. Cliente perfeito.",
+&"rael": "Esperou tanto por alguém. Eu também, amigo. Eu também.",
+&"mauricio": "Prescreveu.",
+&"anderson": "Tempo de resposta: cem anos. E reclamam do meu.",
+&"pedro": "Cem anos sentado. É isso que acontece! Levanta, gente!"
+})

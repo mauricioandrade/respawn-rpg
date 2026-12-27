@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "\"Subida: 3 andares. Não há fogueira.\" Abasteça antes. Sempre.",
+&"dodo": "\"Subida: 3 andares.\" Leiam o enunciado inteiro antes de começar.",
+&"daniel": "\"3 andares, sem fogueira.\" Pelo menos avisaram. Ponto para o jogo.",
+&"gustavo": "\"Sem fogueira e sem devolução.\" Eu li bem o \"sem devolução\".",
+&"serginho": "\"3 andares.\" Confere a poção, confere a magia, confere o avental. Vai.",
+&"rael": "\"Suba sozinho.\" Precisava lembrar?",
+&"mauricio": "\"A administração não se responsabiliza.\" Responsabiliza, sim. Artigo 37.",
+&"anderson": "\"3 andares, sem fogueira.\" Economiza no começo e termina bem impresso.",
+&"pedro": "\"Subida: 3 andares.\" Essa placa é o amor da minha vida."
+})

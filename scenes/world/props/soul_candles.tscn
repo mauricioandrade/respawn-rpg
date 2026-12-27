@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/velas_torre.png" id="velas_torre_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chama_azul.png" id="chama_azul_png"]
+
+[sub_resource type="StandardMaterial3D" id="spark_mat"]
+shading_mode = 0
+albedo_color = Color(0.6, 1.1, 1.8, 1)
+
+[sub_resource type="BoxMesh" id="spark"]
+material = SubResource("spark_mat")
+size = Vector3(0.05, 0.05, 0.05)
+
+[node name="SoulCandles" type="Node3D"]
+
+[node name="Candles" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.7, 0)
+pixel_size = 0.04
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("velas_torre_png")
+
+[node name="Flame1" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.36, 0.92, 0.02)
+cast_shadow = 0
+modulate = Color(1.7, 1.7, 1.7, 1)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("chama_azul_png")
+
+[node name="Flame2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.04, 1.28, 0.02)
+cast_shadow = 0
+modulate = Color(1.7, 1.7, 1.7, 1)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("chama_azul_png")
+
+[node name="Flame3" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.44, 0.76, 0.02)
+cast_shadow = 0
+modulate = Color(1.7, 1.7, 1.7, 1)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("chama_azul_png")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.2, 0)
+amount = 6
+lifetime = 1.6
+preprocess = 1.6
+mesh = SubResource("spark")
+emission_shape = 3
+emission_box_extents = Vector3(0.4, 0.1, 0.05)
+direction = Vector3(0, 1, 0)
+spread = 12.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.7
+
+[node name="Light" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.7, 0.9)
+light_color = Color(0.45, 0.72, 1, 1)
+light_energy = 2.6
+omni_range = 6.5

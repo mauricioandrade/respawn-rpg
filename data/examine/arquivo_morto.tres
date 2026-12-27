@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Arquivo Morto, fechado com selo de papel. Papel. Interessante.",
+&"dodo": "Fechado por selos de papel. A burocracia segura mais do que aço.",
+&"daniel": "Porta com cinco selos. Hoje não dá, mas ela está no mapa.",
+&"gustavo": "Arquivo Morto. Minhas contas devem estar aí. Deixa fechado.",
+&"serginho": "Cinco selos, nenhum alinhado. Alguém colou com pressa.",
+&"rael": "Cartas presas numa porta. Ninguém leu nenhuma. Eu queria não ter visto.",
+&"mauricio": "Lacrada com cinco selos oficiais. Violação de lacre é crime. Ainda.",
+&"anderson": "Papel seco, cola velha. Cede fácil, na hora certa.",
+&"pedro": "Porta fechada com adesivo? Hoje ela está de descanso. Respeito."
+})

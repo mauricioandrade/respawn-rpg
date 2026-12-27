@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Elevador parado. O óleo do motor deve ter um século.",
+&"dodo": "\"Capacidade: três almas ou um professor.\" Fora de serviço.",
+&"daniel": "Atalho trancado. Todo jogo tem um elevador que só abre depois.",
+&"gustavo": "Elevador parado. Pra descer correndo eu ia preferir escada mesmo.",
+&"serginho": "Elevador de carga! Meu lugar no mundo. Pena que está parado.",
+&"rael": "Sobe e desce sem nunca ficar. Parecido com a minha vida.",
+&"mauricio": "Sem laudo de vistoria desde 1926. Não entro. Hoje.",
+&"anderson": "Contrapeso solto e grade emperrada. Preciso olhar por dentro.",
+&"pedro": "Está quebrado? Ótimo! Escada!"
+})

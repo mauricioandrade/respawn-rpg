@@ -1,0 +1,90 @@
+extends GutTest
+## O que é próprio da região 4: passagem do tanque, cenário de batalha, fogueiras, subida e o Rival de cada herói.
+
+const SAVES: String = "user://test_region_four_saves"
+const TOWER_STAGE: String = "res://scenes/battle/battle_torre.tscn"
+const LINE: Array[String] = ["room_4a", "room_4b", "room_4c", "room_4d", "room_4e", "room_4f", "room_4g"]
+
+
+func before_each() -> void:
+	# Nada aqui grava no save de verdade.
+	GameState.saves = SaveRepository.new(SAVES)
+	DirAccess.make_dir_recursive_absolute(SAVES)
+	_begin(&"binga")
+
+
+func after_each() -> void:
+	GameState.reset()
+	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
+	for file: String in DirAccess.get_files_at(SAVES):
+		DirAccess.remove_absolute(SAVES.path_join(file))
+	DirAccess.remove_absolute(SAVES)
+
+
+func _begin(hero: StringName) -> void:
+	GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/aventura.tres"))
+
+
+## Como no jogo, com as saídas ligadas.
+func _open(id: String) -> Room:
+	var room: Room = (load(WorldRooms.path(id)) as PackedScene).instantiate()
+	add_child_autofree(room)
+	return room
+
+
+func test_tower_gate_opens_only_after_the_worm() -> void:
+	var closed := _open("room_3g")
+	assert_false((closed.get_node("Exits/Tower") as RoomExit).monitoring)
+	assert_true((closed.get_node("ExaminePoints/TowerGate") as ExaminePoint).is_active)
+	GameState.progress.clear(&"3g_verme")
+	var open := _open("room_3g")
+	var exit: RoomExit = open.get_node("Exits/Tower")
+	assert_true(exit.monitoring)
+	assert_eq(exit.destination(), WorldRooms.path("room_4a"))
+	assert_false((open.get_node("ExaminePoints/TowerGate") as ExaminePoint).is_active)
+
+
+func test_rooms_are_connected_both_ways() -> void:
+	for i: int in LINE.size():
+		var room := _open(LINE[i])
+		var left: RoomExit = room.get_node("Exits/Left")
+		var before: String = LINE[i - 1] if i > 0 else "room_3g"
+		assert_eq(left.destination(), WorldRooms.path(before), LINE[i])
+		assert_not_null(_open(before).get_node_or_null("Spawns/%s" % left.target_spawn), LINE[i])
+		if i < LINE.size() - 1:
+			assert_eq((room.get_node("Exits/Right") as RoomExit).destination(), WorldRooms.path(LINE[i + 1]), LINE[i])
+
+
+func test_battles_in_the_tower_use_its_scenery() -> void:
+	assert_true(ResourceLoader.exists(TOWER_STAGE))
+	for id: String in LINE:
+		assert_eq(_open(id).battle_stage, TOWER_STAGE, id)
+
+
+func test_camps_are_before_the_climb_and_before_the_rival() -> void:
+	for id: String in ["room_4e", "room_4g"]:
+		var room := _open(id)
+		assert_eq(GameState.progress.camp, StringName(id))
+		assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN), id)
+	(_open("room_4e").get_node("ExaminePoints/Vendor") as ExaminePoint).used.emit()
+
+
+func test_climb_has_three_battles_and_no_camp() -> void:
+	var room := _open("room_4f")
+	assert_eq(room.get_node("Encounters").get_child_count(), 3)
+	assert_null(room.get_node_or_null("Props/Campfire"))
+
+
+func test_each_hero_meets_their_own_rival(hero: StringName = use_parameters(WorldRooms.HEROES)) -> void:
+	_begin(hero)
+	var rival: Encounter = _open("room_4g").get_node("Encounters/Rival")
+	assert_eq(rival.enemies.size(), 1)
+	assert_eq(rival.enemies[0].resource_path, "res://data/enemies/rival_%s.tres" % hero)
+
+
+func test_chest_gives_coins_once() -> void:
+	var room := _open("room_4d")
+	var before: int = GameState.progress.coins
+	(room.get_node("ExaminePoints/Chest") as ExaminePoint).used.emit()
+	assert_gt(GameState.progress.coins, before)
+	assert_false((_open("room_4d").get_node("ExaminePoints/Chest") as ExaminePoint).is_active)

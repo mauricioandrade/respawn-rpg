@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Ele deixou um lugar vago de cada lado. Educado.",
+&"dodo": "Na senha dele está escrito 0004. Ele era o próximo. Que crueldade.",
+&"daniel": "Senha 0004. Desconectou um segundo antes da vez.",
+&"gustavo": "Era o próximo. Moral da história: nunca espere a sua vez.",
+&"serginho": "Senha 0004. Chamaram? Não chamaram. Eu teria chamado.",
+&"rael": "Era o próximo. É sempre quando a gente desiste.",
+&"mauricio": "Legitimado com prioridade, e ninguém o intimou. Nulidade total.",
+&"anderson": "Senha 0004. O sistema caiu bem na vez dele. É sempre assim.",
+&"pedro": "Ombro caído, coluna curva. Faltou alongar entre uma década e outra."
+})

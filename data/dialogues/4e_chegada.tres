@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Freguês! Filial quatro. Morto não come, mas o ponto é ótimo: ninguém vai embora."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Fogueira dentro de prédio, sem saída de emergência. Me vê uma poção logo.",
+&"dodo": "Cogu, por favor me diga que o senhor não está na fila também.",
+&"daniel": "Mercador antes da sequência de lutas. Obrigado, designer. Que medo, designer.",
+&"gustavo": "Cogu! Aqui a conta também é outra, né? É outro plano. Literalmente.",
+&"serginho": "Quatro filiais e nenhum estoque organizado. Um dia eu arrumo tudo, Cogu.",
+&"rael": "Até entre os mortos você me espera. Isso é amor ou é ponto comercial?",
+&"mauricio": "Estabelecimento sem alvará no além. Não sei nem qual é a comarca.",
+&"anderson": "A lenha estala, a luz não pisca. É a melhor instalação daqui.",
+&"pedro": "Descanso é parte do treino! Descanso e poção!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Ouve bem: daqui para cima são três lutas seguidas. Não tem fogueira no meio."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Guarda magia. E quando o Carcereiro abrir a gaiola, defende, senão ele leva a sua."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

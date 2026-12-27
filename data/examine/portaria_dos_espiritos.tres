@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Uma cortina com cara de gente. Ela está pedindo documento.",
+&"dodo": "Uma portaria viva. \"Identifique-se\", ela sussurra. Professor. Ela suspira.",
+&"daniel": "Porteiro fantasma. Com espírito eu até sei conversar, mas ele quer senha.",
+&"gustavo": "Porteiro. Eles sempre lembram do meu rosto. Vou voltar outra hora.",
+&"serginho": "Entrada controlada. Crachá eu tenho, mas é de outra loja.",
+&"rael": "\"Seu nome não está na lista.\" Nunca está.",
+&"mauricio": "Controle de acesso sem previsão legal. Voltarei com a petição.",
+&"anderson": "Ela sussurra \"erro de leitura\". Eu também sussurraria.",
+&"pedro": "Barrado na porta da academia! Acontece quando atrasa a mensalidade."
+})
