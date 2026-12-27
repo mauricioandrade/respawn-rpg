@@ -113,6 +113,8 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 			and battle.is_valid(BattleAction.use_item(_potion))
 		):
 			action = BattleAction.use_item(_potion)
+		elif _should_light(battle):
+			action = _lighter(battle)
 		elif _expects_heavy_hit(battle) and _blocker(battle) != null:
 			action = BattleAction.use_skill(_blocker(battle), _target(battle))
 		elif _expects_heavy_hit(battle) and not battle.hero.is_defending and battle.hero.evasion <= 0.0:
@@ -125,7 +127,30 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 		if not battle.is_valid(action):
 			var attack: SkillData = battle.hero.data.basic_attack
 			action = BattleAction.use_skill(attack, _target(battle), _best_card(battle, attack))
+		# Com todos no fundo do óleo, sobra se proteger.
+		if not battle.is_valid(action):
+			action = BattleAction.defend()
 		battle.act(action)
+
+
+# Com alguém no fundo ou de casco duro, o óleo é a chance. Quem vai mergulhar ou gosta de fogo faz esperar.
+func _should_light(battle: Battle) -> bool:
+	if not battle.ground.has_oil():
+		return false
+	var alive: Array[BattleEnemy] = battle.enemies.filter(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())
+	if alive.any(func(enemy: BattleEnemy) -> bool: return enemy.is_submerged):
+		return true
+	if alive.any(func(enemy: BattleEnemy) -> bool: return enemy.data.is_boss or enemy.data.fire_heal_ratio > 0.0):
+		return false
+	return alive.any(func(enemy: BattleEnemy) -> bool: return enemy.data.shell_breaker != &"" and enemy.broken_turns_left == 0)
+
+
+## Habilidade de fogo que alcance o alvo; sem nenhuma, gasta a ação para acender.
+func _lighter(battle: Battle) -> BattleAction:
+	for skill: SkillData in _ways_to_use(battle):
+		if skill.floor_effect == FloorData.Effect.LIGHT and skill.power > 0.0 and _usable(battle, skill.id) != null:
+			return BattleAction.use_skill(skill, _target(battle))
+	return BattleAction.light()
 
 
 func _expects_heavy_hit(battle: Battle) -> bool:
@@ -152,15 +177,25 @@ func _target(battle: Battle) -> int:
 	)
 	if caster >= 0:
 		return caster
-	return battle.enemies.find_custom(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())
+	var reachable: int = range(battle.enemies.size()).find_custom(battle.can_reach)
+	return reachable if reachable >= 0 else battle.enemies.find_custom(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())
 
 
 ## A habilidade, se ele está levando e dá para usar agora no alvo.
 func _usable(battle: Battle, id: StringName) -> SkillData:
 	for skill: SkillData in _ways_to_use(battle):
+		if skill.floor_effect == FloorData.Effect.LIGHT and _fire_would_spoil(battle):
+			continue
 		if skill.id == id and battle.is_valid(BattleAction.use_skill(skill, _target(battle))):
 			return skill
 	return null
+
+
+# Acender logo antes do mergulho perde a chance de deixar o chefe tonto.
+func _fire_would_spoil(battle: Battle) -> bool:
+	return battle.ground.has_oil() and battle.enemies.any(
+		func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.intent().dives
+	)
 
 
 func _ways_to_use(battle: Battle) -> Array[SkillData]:
@@ -265,8 +300,10 @@ func _play_binga(battle: Battle) -> SkillData:
 	var bolts: Array[StringName] = [&"faisca", &"curto_circuito"]
 	var water: Array[StringName] = [&"jato", &"poca"]
 	var is_long: bool = is_group or battle.enemies[_target(battle)].life > 100.0
+	var is_washed: bool = alive.any(func(enemy: BattleEnemy) -> bool: return enemy.intent().breaks_barrier)
 	for barrier: StringName in [&"ducha_gratis", &"barreira_de_calor"]:
-		if is_long and battle.hero.barrier == null and _usable(battle, barrier) != null:
+		# Golpe que derruba barreira vindo aí: melhor guardar a magia.
+		if is_long and battle.hero.barrier == null and not is_washed and _usable(battle, barrier) != null:
 			return _usable(battle, barrier)
 	if is_group:
 		bolts.reverse()
