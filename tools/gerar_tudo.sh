@@ -16,6 +16,7 @@ python3 efeitos.py
 python3 abertura.py
 python3 prologos.py
 python3 beco_e_estoque.py
+python3 serraria_e_concurso.py
 python3 titulo.py
 python3 scenes.py
 python3 texturas_3d.py

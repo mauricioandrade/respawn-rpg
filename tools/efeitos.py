@@ -454,6 +454,73 @@ def caixas(i):
     if i>5: o[ruido(w,h,2.6,430)*.5+.5<(.3,.6)[i-6]]=0
     return o
 
+# ---------- serra e coracao (Rael) ----------
+def serra(i):
+    """disco de serra girando"""
+    w=h=56; x,y=grade(w,h); d=np.hypot(x,y); a=np.arctan2(y,x)+i*.13; dente=(a*12/(2*math.pi))%1; o=vazio(w,h); q=19+6.5*(1-dente)
+    pinta(o,d<q,'aco',0); pinta(o,d<q-1.6,'aco',2); pinta(o,(d<18)&(np.sin(a*3+d*.09)>.2),'aco',3); pinta(o,(d<18)&(np.sin(a*3+d*.09)>.86),'aco',4)
+    pinta(o,np.abs(d-13)<.8,'aco',1); pinta(o,d<7,'ouro',1); pinta(o,d<5.4,'ouro',3); pinta(o,d<1.9,'coal',0); return o
+def gotas(i):
+    """pingos vermelhos que escorrem em volta de quem esta sangrando"""
+    w,h=72,72; o=vazio(w,h); g=np.random.default_rng(510)
+    for k in range(6):
+        cx,f=g.uniform(-28,28),(i/8+k/6)%1; cy=-16+f*46; e=1.5+1.5*math.sin(f*math.pi); x,y=grade(w,h); X,Y=x-cx,y-cy
+        m=(X**2+Y**2<(e+1)**2)|((Y<0)&(Y>-e*3)&(np.abs(X)<(e+1)*(1+Y/(e*3)))); pinta(o,m,'crm',1); pinta(o,(X+.6)**2+(Y-.2)**2<(e*.7)**2,'crm',3)
+    return o
+def coracao_m(w,h,cx,cy,q):
+    x,y=grade(w,h); X,Y=(x-cx)/q,-(y-cy)/q; return (X**2+Y**2-1)**3-X**2*Y**3<0
+def coracao(i):
+    """coracao que bate"""
+    w=h=40; q=(11,13,12,11)[i]; o=vazio(w,h); pinta(o,coracao_m(w,h,0,1,q+1.6),'crm',0); pinta(o,coracao_m(w,h,0,1,q),'crm',2); pinta(o,coracao_m(w,h,-1,0,q*.72),'crm',3); pinta(o,disco(w,h,-q*.46,-q*.4,2.3),'lin',4); return o
+def fora(i):
+    """o coracao racha no meio e cai em dois pedacos"""
+    w,h=80,72; o=vazio(w,h); t=(0,0,.12,.4,.75,1)[i]; x,y=grade(w,h); corte_=np.array([((v//5)%2)*6-3 for v in range(h)])[:,None]
+    q=vazio(w,h); pinta(q,coracao_m(w,h,0,-6,19),'crm',0); pinta(q,coracao_m(w,h,0,-6,17),'crm',2); pinta(q,coracao_m(w,h,-1.4,-7.4,12.5),'crm',3); pinta(q,disco(w,h,-8,-14,3),'lin',4)
+    if i: q[(np.abs(x-corte_)<1.6)&(q[...,3]>0)]=(*R['coal'][0],255)
+    for s in(-1,1):
+        p=q.copy(); p[(x<corte_) if s>0 else (x>=corte_)]=0; dx,dy=int(s*t*15),int(t*t*22); p=np.roll(np.roll(p,dx,1),dy,0); m=p[...,3]>0; o[m]=p[m]
+    if i>3: o[ruido(w,h,2,520)*.5+.5<(i-3)*.28]=0
+    return o
+def serragem(i): return nuvem(i,'po',112,10,530)
+
+# ---------- tribunal (Mauricio) ----------
+def autos(i):
+    """pasta de processo girando, com folhas saindo"""
+    w=h=44; a=i*math.pi/3; c=S(w,h); u,v=(math.cos(a),math.sin(a)),(-math.sin(a),math.cos(a)); P=lambda p,q:(22+u[0]*p+v[0]*q,22+u[1]*p+v[1]*q)
+    c.f([P(-10,-15),P(13,-13),P(12,13),P(-9,15)],'lin',.3,3,False); c.f([P(-13,-14),P(9,-14),P(9,14),P(-13,14)],'crm',.2,6,False); c.f([P(-9,-8),P(5,-8),P(5,-1),P(-9,-1)],'lin',.8,3,False); c.l([P(-7,-5),P(3,-5)],1.2,'coal',1); c.l([P(-13,6),P(9,6)],2.2,'ouro',3)
+    return np.asarray(c.out()).copy()
+def malhete(i):
+    """martelo gigante que desce, bate e some; o pe do quadro e o chao"""
+    w,h=144,144; c=S(w,h); g=(-1.15,-.75,-.2,0,0,0,0,0)[i]; X0,Y0=134,112; P=lambda p,q:(X0-p*math.cos(g)+q*math.sin(g),Y0+p*math.sin(g)+q*math.cos(g))
+    c.f([P(0,-5),P(66,-5),P(66,5),P(0,5)],'mad',.5,4,False); c.f([P(0,-6),P(8,-6),P(8,6),P(0,6)],'ouro',.4,3,False)
+    c.f([P(58,-30),P(104,-30),P(104,30),P(58,30)],'mad',.8,10,False)
+    for q in(-30,20): c.f([P(55,q),P(107,q),P(107,q+10),P(55,q+10)],'ouro',.5,4,False)
+    c.l([P(64,-18),P(64,18)],2,'mad',4); o=np.asarray(c.out()).copy()
+    if i>5: o[ruido(w,h,2.4,540)*.5+.5<(.35,.68)[i-6]]=0
+    return o
+def intimacao(i):
+    """folha com lacre pairando na frente do alvo"""
+    w,h=48,60; c=S(w,h); s=(0,1,2,2,1,0,-1,-1)[i]; c.f([(9,6+s),(39,6+s),(39,50+s),(9,50+s)],'lin',.6,4,False); c.f([(9,6+s),(39,6+s),(39,12+s),(9,12+s)],'crm',.1,3,False)
+    for k,y in enumerate((18,23,28,33)): c.l([(13,y+s),(35-6*(k%2),y+s)],1.3,'coal',2)
+    c.f([(27,42+s),(24,55+s),(29,52+s),(33,55+s),(32,42+s)],'crm',.3,3,False); c.e(29.5,42+s,6,6,'crm',1.1,5,False); c.e(29.5,42+s,2.4,2.4,'ouro',1,3,False); return np.asarray(c.out()).copy()
+def algema(i):
+    """corrente que pesa no alvo: elos roxos descendo"""
+    w,h=88,40; o=vazio(w,h); x,y=grade(w,h)
+    for k in range(9):
+        cx=-36+k*9; cy=10-((cx/38)**2)*16+math.sin((i/8+k/9)*2*math.pi)*1.6; e=(5.6,3.4) if k%2 else (3.6,4.6); d=np.sqrt(((x-cx)/e[0])**2+((y-cy)/e[1])**2)
+        pinta(o,d<1.25,'pena',0); pinta(o,d<1.02,'pena',3 if (k+i)%8<6 else 4); pinta(o,d<.46,'pena',0)
+    return o
+def grades(i):
+    """as grades caem na frente do alvo; o pe do quadro e o chao"""
+    w,h=112,136; c=S(w,h); s=(-96,-40,0,-3,0,0,0,0)[i]; T,B=10+s,h-2+s
+    for k in range(6): x=12+k*17.6; c.f([(x-2.6,T),(x+2.6,T),(x+2.6,B),(x-2.6,B)],'aco',.1,4,False)
+    for y in(T+4,T+62,B-8): c.f([(4,y-3),(108,y-3),(108,y+3),(4,y+3)],'aco',-.4,3,False)
+    c.f([(46,T+50),(66,T+50),(66,T+76),(46,T+76)],'ouro',.4,4,False); c.e(56,T+61,3,3,'coal',0,2,False); o=np.asarray(c.out()).copy()
+    if i>5: o[ruido(w,h,2.4,550)*.5+.5<(.35,.68)[i-6]]=0
+    return o
+def desacato(i): return balao(i,'DESACATO!')
+
+R['pena']=hexs('1c0f3a 3d2377 6a3fc0 a57af0 e2d0ff')
 R['noi']=hexs('07070f 0e0f1e 181a30 262a48 3a4068')
 R['verde']=hexs('17513f 2a8250 55b565 9be07f f0ffd8')
 R['tilt']=hexs('3d0d2c 8f1f4a e2406a ff9db0 fff0f0')
@@ -470,6 +537,8 @@ EFEITOS={
  'flecha':(flecha,3),'alvo':(alvo,8),'nota':(nota,4),'agiotas':(agiotas,8),'ping':(ping,5),'circulo_gustavo':(lambda i:circulo(i,'verde',6,4),8),
  'lata':(lata,6),'lata_azul':(lata_flor,6),'etiqueta':(etiqueta,6),'etiqueta_solta':(etiqueta_solta,8),'rasga':(rasga,6),'caixas':(caixas,8),'circulo_serginho':(lambda i:circulo(i,'fogo',4,5),8),
  'corte_curto':(lambda i:corte(i,'fogo',96,88,.7,7),6),'corte_volta':(lambda i:corte(i,'aco',96,88,-.7,8),6),
+ 'serra':(serra,4),'gotas':(gotas,8),'coracao':(coracao,4),'fora':(fora,6),'serragem':(serragem,11),'circulo_rael':(lambda i:circulo(i,'ouro',9,6),8),'corte_serra':(lambda i:corte(i,'corte_v',128,120,.25,9),6),'corte_serra_volta':(lambda i:corte(i,'ouro',128,120,-.45,10),6),
+ 'autos':(autos,6),'malhete':(malhete,8),'intimacao':(intimacao,8),'algema':(algema,8),'grades':(grades,8),'desacato':(desacato,6),'culpado':(lambda i:reprovado(i,'CULPADO'),7),'julgado':(lambda i:reprovado(i,'JULGADO'),7),'circulo_mauricio':(lambda i:circulo(i,'pena',5,8),8),
  'lama':(lama,4),'espirro_lama':(lambda i:espirro(i,'lodo',96,56,6,.8),8),'mordida':(mordida,7),'garras':(garras,6),'poeira':(poeira,8),'vento':(vento,7),
  'presas':(lambda i:corte(i,'osso',120,112,-.9,3),6),'brilho':(lambda i:brilho(i,'verde'),10),'fumaca':(lambda i:nuvem(i,'vapor',80,8,85),8),
 }
