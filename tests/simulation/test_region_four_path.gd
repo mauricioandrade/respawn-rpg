@@ -1,5 +1,6 @@
 extends GutTest
 ## O caminho da região 4 nos três modos, com cada herói chegando como sai da região 3.
+## Na rota da encruzilhada ele aprende a quarta lição, e o acampamento vem logo depois.
 ## As três lutas da subida saem com uma fogueira só, antes da primeira.
 ## A tabela do chefe está em docs/DIFICULDADE.md.
 
@@ -15,13 +16,24 @@ const PATH: Array[Array] = [
 	["vela_penada"],
 	["guarda_da_cripta", "alma_na_fila"],
 	["escrivao_de_chifre", "vela_penada"],
+	[],
 	["alma_na_fila", "vela_penada"],
 	["guarda_da_cripta", "escrivao_de_chifre"],
 	["carcereiro_das_almas"],
 	[],
 ]
-## Antes da subida e no topo. A luta vazia do caminho é a do Rival de cada um.
-const CAMPS: Array[int] = [3, 6]
+## A primeira luta vazia é a da rota de cada um, e a última, a do Rival.
+const ROUTE_STEP: int = 3
+const ARCHIVE: Array = ["escrivao_de_chifre", "alma_na_fila"]
+const LIFT: Array = ["guarda_da_cripta", "guarda_da_cripta"]
+const LODGE: Array = ["vela_penada", "vela_penada", "alma_na_fila"]
+const ROUTES: Dictionary[StringName, Array] = {
+	&"binga": ARCHIVE, &"gustavo": ARCHIVE, &"anderson": ARCHIVE,
+	&"dodo": LIFT, &"serginho": LIFT, &"rael": LIFT,
+	&"daniel": LODGE, &"mauricio": LODGE, &"pedro": LODGE,
+}
+## Antes da subida e no topo.
+const CAMPS: Array[int] = [4, 7]
 ## O que ele leva ao chegar, com as três lições e as duas fusões aprendidas.
 const BUILDS: Dictionary[StringName, Array] = {
 	&"dodo": [&"reprovado", &"livro_aberto", &"prova_surpresa", &"conselho_de_classe"],
@@ -34,17 +46,29 @@ const BUILDS: Dictionary[StringName, Array] = {
 	&"anderson": [&"formula_vermelha", &"trocar_cartucho", &"modo_rascunho", &"frente_e_verso"],
 	&"pedro": [&"embaralhar", &"carta_na_manga", &"carga_maxima", &"baralho_viciado"],
 }
+## O que ele leva depois da rota. A lição entra no lugar da habilidade que menos ajuda contra o Rival.
+const ROUTE_BUILDS: Dictionary[StringName, Array] = {
+	&"dodo": [&"reprovado", &"livro_aberto", &"prova_surpresa", &"recreio"],
+	&"binga": [&"bituca_acesa", &"tanque_cheio", &"reabastecer", &"ducha_gratis"],
+	&"daniel": [&"invocar", &"respira_fundo", &"incorporar", &"carry"],
+	&"gustavo": [&"pega_emprestado", &"fiado", &"fiador", &"nome_limpo"],
+	&"serginho": [&"etiqueta", &"pega_no_fundo", &"vencido", &"preco_congelado"],
+	&"rael": [&"serra_quente", &"ferida_aberta", &"corte_final", &"sofrencia"],
+	&"mauricio": [&"arremesso_de_processo", &"juros_de_mora", &"habeas_corpus", &"pena_maxima"],
+	&"anderson": [&"limpar_cabecote", &"trocar_cartucho", &"modo_rascunho", &"frente_e_verso"],
+	&"pedro": [&"superset", &"carta_na_manga", &"carga_maxima", &"baralho_viciado"],
+}
 ## Vitória contra o Rival. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	98.0, 54.0, 18.0,
-	100.0, 63.0, 26.0,
-	100.0, 60.0, 11.0,
-	94.0, 61.0, 38.0,
-	99.0, 60.0, 30.0,
-	99.0, 56.0, 21.0,
-	100.0, 55.0, 14.0,
-	99.0, 66.0, 25.0,
-	100.0, 63.0, 33.0,
+	98.0, 60.0, 26.0,
+	98.0, 57.0, 35.0,
+	100.0, 63.0, 25.0,
+	98.0, 64.0, 32.0,
+	99.0, 62.0, 45.0,
+	100.0, 65.0, 14.0,
+	100.0, 59.0, 15.0,
+	100.0, 60.0, 18.0,
+	100.0, 57.0, 23.0,
 ]
 
 
@@ -54,10 +78,14 @@ func test_path_and_boss_match_the_document() -> void:
 	var starts: Array[ProgressSnapshot] = []
 	var paths: Array[Array] = []
 	var modes: Array[ModeData] = []
+	var builds: Array[Array] = []
 	for id: StringName in HEROES:
 		heroes.append(load("res://data/heroes/%s.tres" % id) as HeroData)
 		starts.append(_arrival(heroes[-1], id))
 		paths.append(_path_of(id))
+		var build: Array[StringName] = []
+		build.assign(ROUTE_BUILDS[id])
+		builds.append(build)
 	for id: StringName in MODES:
 		modes.append(load("res://data/modes/%s.tres" % id) as ModeData)
 	var results: Array[Array] = []
@@ -65,7 +93,7 @@ func test_path_and_boss_match_the_document() -> void:
 	var simulate: Callable = func(i: int) -> void:
 		results[i] = simulator.run_path(
 			heroes[i / 3], modes[i % 3], paths[i / 3], FIGHTS, 90 + i, starts[i / 3],
-			[] as Array[SkillData], -1, [] as Array[StringName], CAMPS
+			[heroes[i / 3].battle.later_skills[3]] as Array[SkillData], ROUTE_STEP, builds[i / 3], CAMPS
 		)
 	var group: int = WorkerThreadPool.add_group_task(simulate, EXPECTED.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
@@ -79,16 +107,17 @@ func test_path_and_boss_match_the_document() -> void:
 			if step < steps.size() - 1:
 				assert_gt(at.x, 95.0, label)
 				if MODES[i % 3] == &"aventura":
-					assert_lte(at.z, ELITE_LOSS if step == steps.size() - 2 else COMMON_LOSS, label)
+					assert_lte(at.z, ELITE_LOSS if step in [ROUTE_STEP, steps.size() - 2] else COMMON_LOSS, label)
 		assert_almost_eq((steps[-1] as Vector4).x, EXPECTED[i], TOLERANCE, name_in_log)
 		# Subir de nível cura tudo: no meio da subida, isso estragaria a sequência.
-		assert_eq((steps[3] as Vector4).w, (steps[5] as Vector4).w, "mesmo nível na subida: " + name_in_log)
+		assert_eq((steps[4] as Vector4).w, (steps[6] as Vector4).w, "mesmo nível na subida: " + name_in_log)
 
 
 func _path_of(id: StringName) -> Array[Array]:
 	var path: Array[Array] = []
 	for ids: Array in PATH:
 		path.append(ids.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe)))
+	path[ROUTE_STEP] = ROUTES[id].map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe))
 	path[-1] = [_rival(id)]
 	return path
 

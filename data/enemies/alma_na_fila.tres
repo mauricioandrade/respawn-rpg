@@ -31,6 +31,6 @@ life = 72.0
 attack = 27.0
 defense = 16.0
 level = 14
-experience = 60
+experience = 55
 coins = 12
 moves = Array[ExtResource("2")]([SubResource("senhada"), SubResource("minha_vez")])
