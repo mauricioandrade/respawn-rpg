@@ -11,6 +11,7 @@ python3 anderson.py
 python3 pedro.py
 python3 inimigos.py
 python3 inimigos_regiao2.py
+python3 diretora.py
 python3 regiao1.py
 python3 efeitos.py
 python3 abertura.py
@@ -18,6 +19,7 @@ python3 prologos.py
 python3 beco_e_estoque.py
 python3 serraria_e_concurso.py
 python3 impressora_e_academia.py
+python3 escola.py
 python3 titulo.py
 python3 scenes.py
 python3 texturas_3d.py
