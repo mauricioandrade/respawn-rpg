@@ -113,7 +113,9 @@ func _show_skills() -> void:
 	for skill: SkillData in _battle.hero.data.skills:
 		var details: String = SkillText.describe(skill, _battle.hero.data)
 		var is_ready: bool = _is_ready(skill) or skill.variants.any(_is_ready)
-		if not _battle.hero.has_room_for(skill.summon):
+		if skill == _battle.hero.locked_skill:
+			details = "Indeferida! Faltam %d turnos." % _battle.hero.locked_turns_left
+		elif not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
 		elif skill.summon_strength > 0.0 and _battle.hero.summons.is_empty():
 			details = "Chame um espírito antes."
@@ -209,6 +211,8 @@ func _pick_target(skill: SkillData, card: int, needs_target: bool) -> void:
 
 # A flecha torta não acerta quem ele mira: a caixa diz quem ela vai acertar.
 func _target_text(skill: SkillData, target: int) -> String:
+	if _battle.is_covered(target):
+		return "Atrás do escudo: recebe só %d%% do golpe." % roundi(_battle.cover_of(target) * 100.0)
 	if not skill.follows_aim or _battle.hero.aim() != BattleHero.Aim.CROOKED:
 		return "Quem recebe o golpe?"
 	var hit: BattleEnemy = _battle.enemies[_battle.ricochet_target(target)]

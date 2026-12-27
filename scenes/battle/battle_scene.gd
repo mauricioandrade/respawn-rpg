@@ -41,6 +41,10 @@ const LEVEL_SOUND: AudioStream = preload("res://assets/sons/batalha/nivel.wav")
 const DEFEAT_SOUND: AudioStream = preload("res://assets/sons/batalha/derrota_batalha.wav")
 const RALLY_STATUS: StringName = &"reforcado"
 const SUBMERGED_STATUS: StringName = &"mergulhado"
+const COVERED_STATUS: StringName = &"protegido"
+const LOCKED_STATUS: StringName = &"trancado"
+## Mais claro que a barra de magia, para ler sobre o cenário.
+const DRAINED_COLOR := Color(0.62, 0.88, 1.0)
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const EXECUTED_TEXT: String = "Cumpra-se!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
@@ -369,6 +373,25 @@ func _play(event: BattleEvent) -> void:
 			_ui.say("%s perdeu a vez!" % battle.enemies[event.source].data.display_name)
 			_ui.plate(event.source).clear_intent()
 			await _effects.play(SKIP_EFFECT, _hero_unit, [_enemy_units[event.source]])
+		BattleEvent.Type.COVER_STARTED:
+			_enemy_units[event.target].add_status(_status(COVERED_STATUS))
+		BattleEvent.Type.COVER_ENDED:
+			AudioBus.play(SHELL_SOUND)
+			_enemy_units[event.target].remove_status(_status(COVERED_STATUS))
+			_ui.pop_number(_head(event.target), "Sem proteção!", _status(COVERED_STATUS).color)
+			await _pause(0.4)
+		BattleEvent.Type.MAGIC_DRAINED:
+			AudioBus.play(AILMENT_SOUND)
+			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, "-%d de magia" % roundi(event.amount), DRAINED_COLOR)
+			await _pause(0.3)
+		BattleEvent.Type.SKILL_LOCKED:
+			AudioBus.play(AILMENT_SOUND)
+			_hero_unit.add_status(_status(LOCKED_STATUS))
+			_ui.say("%s trancada por %d turnos!" % [_skill_name(event.key), roundi(event.amount)])
+			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, _status(LOCKED_STATUS).display_name, _status(LOCKED_STATUS).color)
+			await _pause(0.9)
+		BattleEvent.Type.SKILL_UNLOCKED:
+			_hero_unit.remove_status(_status(LOCKED_STATUS))
 		BattleEvent.Type.DEFENDED:
 			_ui.say("%s se defende." % _hero_data.display_name)
 			await _effects.play(DEFEND_EFFECT, _hero_unit, [])
@@ -422,6 +445,11 @@ func _play_action(event: BattleEvent) -> void:
 		_ui.plate(event.source).clear_intent()
 		await _pause(0.2)
 		_effect = move.effect
+		var returned: SkillData = battle.hero.last_skill if move.mirror_ratio > 0.0 else null
+		# Sem dano para devolver, o espelho mostra o golpe dele mesmo.
+		if returned != null and battle.hero.last_skill_damage > 0.0 and returned.effect != null:
+			_ui.say("%s devolve %s!" % [enemy.data.display_name, returned.display_name])
+			_effect = returned.effect
 		await _effects.play(_effect, _enemy_units[event.source], [_hero_unit])
 	elif event.key == POTION.id:
 		_ui.say("%s usa %s." % [_hero_data.display_name, POTION.display_name])
@@ -520,6 +548,13 @@ func _freeze(seconds: float) -> void:
 
 func _pause(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
+
+
+func _skill_name(id: StringName) -> String:
+	for skill: SkillData in battle.hero.data.skills:
+		if skill.id == id:
+			return skill.display_name
+	return ""
 
 
 ## Beber e arremessar são jeitos de usar uma fórmula: o aviso diz o nome dela.

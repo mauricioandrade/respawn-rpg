@@ -405,3 +405,51 @@ func test_boss_dives_and_the_fire_brings_it_back() -> void:
 func _menu(menu: BattleMenu) -> void:
 	while not menu.visible:
 		await get_tree().process_frame
+
+
+## Escudo, tranca, sopro e espelho da torre: as marcas aparecem, somem e o menu avisa.
+func test_guard_shields_the_others_until_it_falls() -> void:
+	var guard := _enemy("guarda_da_cripta", 1.0)
+	var scene := _open(&"dodo", [_enemy("alma_na_fila", 900.0), guard])
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	await _menu(menu)
+	assert_true(scene.battle.is_covered(0))
+	assert_true(scene._enemy_units[0].has_status(BattleScene.COVERED_STATUS))
+	var attack: SkillData = scene.battle.hero.data.basic_attack
+	assert_string_contains(menu._target_text(attack, 0), "50%")
+	menu._choose(BattleAction.use_skill(attack, 1))
+	await _menu(menu)
+	assert_false(scene.battle.is_covered(0))
+	assert_false(scene._enemy_units[0].has_status(BattleScene.COVERED_STATUS))
+
+
+func test_clerk_locks_a_skill_and_the_menu_says_so() -> void:
+	var clerk := _enemy("escrivao_de_chifre", 9999.0)
+	clerk.attack = 0.1
+	var scene := _open(&"binga", [clerk])
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	await _menu(menu)
+	var skill: SkillData = scene.battle.hero.data.skills[0]
+	for turn: int in 6:
+		if scene.battle.hero.locked_skill != null:
+			break
+		scene.battle.hero.magic = 99
+		menu._choose(BattleAction.use_skill(skill, 0))
+		await _menu(menu)
+	assert_eq(scene.battle.hero.locked_skill, skill)
+	assert_true(scene._hero_unit.has_status(BattleScene.LOCKED_STATUS))
+	menu._show_skills()
+	assert_true(menu._options.any(func(option: BattleMenu.Option) -> bool: return option.description.begins_with("Indeferida!")))
+	menu.open()
+	while scene.battle.hero.locked_skill != null:
+		menu._choose(BattleAction.defend())
+		await _menu(menu)
+	assert_false(scene._hero_unit.has_status(BattleScene.LOCKED_STATUS))
+
+
+func test_every_rival_fight_plays_to_the_end(hero: StringName = use_parameters(HEROES)) -> void:
+	var scene := _open(hero, [_enemy("rival_%s" % hero, 220.0)], "historia")
+	scene.battle.hero.life = 9999.0
+	_left.clear()
+	await _play(scene, 0)
+	assert_eq(_left, [Battle.Outcome.VICTORY])
