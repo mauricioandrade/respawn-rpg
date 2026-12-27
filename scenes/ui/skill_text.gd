@@ -2,9 +2,15 @@ class_name SkillText
 extends RefCounted
 ## Texto que explica uma habilidade, igual na batalha e na fogueira.
 
+const FLOOR_TEXTS: Dictionary[FloorData.Effect, String] = {
+	FloorData.Effect.SPILL: "\nDerrama óleo.",
+	FloorData.Effect.LIGHT: "\nAcende óleo.",
+	FloorData.Effect.DOUSE: "\nApaga fogo.",
+}
+
 
 static func describe(skill: SkillData, hero: HeroBattleData) -> String:
-	var text: String = skill.description
+	var text: String = skill.description + FLOOR_TEXTS.get(skill.floor_effect, "")
 	if skill.magic_cost > 0:
 		text += "\nCusta %d de magia." % skill.magic_cost
 	if skill.gauge_cost > 0 and skill.empties_gauge:

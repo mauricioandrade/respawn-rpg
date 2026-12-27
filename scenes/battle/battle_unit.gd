@@ -19,6 +19,7 @@ const LUNGE: float = 1.1
 ## Distância entre os dois no golpe, para um não cobrir o outro.
 const CONTACT_GAP: float = 2.3
 const HURT_SECONDS: float = 0.32
+const DIVE_SECONDS: float = 0.35
 
 ## Altura do desenho em unidades do mundo, para pôr os avisos acima da cabeça.
 var height: float = 4.0
@@ -112,6 +113,26 @@ func hurt(is_big: bool = false) -> void:
 	_motion.tween_property(_sprite, "modulate", _tint, 0.12)
 	_motion.tween_property(_sprite, "position:x", 0.0, HURT_SECONDS - 0.19)
 	_motion.tween_callback(_rest)
+
+
+## Some no chão. Os avisos continuam no lugar da cabeça.
+func sink() -> void:
+	_start_motion()
+	_pose(WINDUP_FRAME)
+	_motion.tween_property(_sprite, "scale", Vector3(1.0, 0.02, 1.0), DIVE_SECONDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+	_motion.tween_callback(_sprite.hide)
+	await _motion.finished
+
+
+func rise() -> void:
+	_start_motion()
+	_sprite.position = Vector3.ZERO
+	_sprite.modulate = _tint
+	_sprite.show()
+	_pose(STRIKE_FRAME)
+	_motion.tween_property(_sprite, "scale", Vector3.ONE, DIVE_SECONDS).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
+	_motion.tween_callback(_rest)
+	await _motion.finished
 
 
 func add_status(status: StatusData) -> void:

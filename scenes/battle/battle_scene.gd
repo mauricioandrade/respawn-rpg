@@ -23,6 +23,7 @@ const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
 const RALLY_STATUS: StringName = &"reforcado"
+const SUBMERGED_STATUS: StringName = &"mergulhado"
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const EXECUTED_TEXT: String = "Cumpra-se!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
@@ -44,6 +45,7 @@ var _hero_data: HeroData
 var _mode: ModeData
 var _request: BattleRequest
 var _hero_unit := BattleUnit.new()
+var _floor := FloorView.new()
 var _enemy_units: Array[BattleUnit] = []
 var _enemy_life: Array[float] = []
 var _skill: SkillData
@@ -77,8 +79,9 @@ func _ready() -> void:
 	# A nova tentativa do modo História já começa com a vida cheia.
 	if not _request.is_retry:
 		battle.hero.enter_with(progress.life, progress.magic)
+	_stage.add_child(_floor)
 	_place_units()
-	_ui.setup(_hero_data, battle, _camera)
+	_ui.setup(_hero_data, battle, _camera, CONFIG.ground)
 	_ui.menu.action_chosen.connect(_on_action_chosen)
 	_ui.say("")
 	await get_tree().process_frame
@@ -321,6 +324,30 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.DEFENDED:
 			_ui.say("%s se defende." % _hero_data.display_name)
 			await _effects.play(DEFEND_EFFECT, _hero_unit, [])
+		BattleEvent.Type.FLOOR_LIT:
+			_ui.say("%s acende o óleo!" % _hero_data.display_name)
+			_effect = CONFIG.ground.light_effect
+			await _effects.play(_effect, _hero_unit, [_enemy_units[0]])
+		BattleEvent.Type.FLOOR_CHANGED:
+			_floor.show_state(int(event.amount) as FloorData.State)
+			_ui.show_floor(int(event.amount) as FloorData.State, event.target)
+			await _pause(0.3)
+		BattleEvent.Type.BURNED:
+			_ui.say("O chão está em chamas!")
+			_effect = CONFIG.ground.burn_effect
+			_pace = AREA_PACE
+			var burned: BattleUnit = _hero_unit if event.target == BattleEvent.HERO else _enemy_units[event.target]
+			await _effects.play(_effect, _hero_unit, [burned])
+			await _play_damage(event)
+		BattleEvent.Type.SUBMERGED:
+			_ui.pop_number(_head(event.target), "Mergulhou!", _status(SUBMERGED_STATUS).color)
+			await _enemy_units[event.target].sink()
+			_enemy_units[event.target].add_status(_status(SUBMERGED_STATUS))
+		BattleEvent.Type.SURFACED:
+			_enemy_units[event.target].remove_status(_status(SUBMERGED_STATUS))
+			if event.amount > 0.0:
+				_ui.say("O fogo tirou %s do fundo!" % battle.enemies[event.target].data.display_name)
+			await _enemy_units[event.target].rise()
 		BattleEvent.Type.SUMMONED:
 			_spirits.add(_skill.summon)
 			await _pause(0.4)

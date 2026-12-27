@@ -329,3 +329,38 @@ func test_banned_options_are_shown_but_do_not_open() -> void:
 		_press(menu, &"ui_accept")
 		assert_eq(menu._options.size(), 5, "continua no menu principal")
 		assert_eq(scene.battle.actions_left, 2)
+
+
+## O ciclo do Verme na tela: derrama, mergulha, some do alcance, o fogo o traz tonto e o chão volta ao normal.
+func test_boss_dives_and_the_fire_brings_it_back() -> void:
+	var boss := _enemy("verme_da_refinaria", 9999.0)
+	boss.attack = 0.1
+	var scene := _open(&"dodo", [boss])
+	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+	var tag: Control = scene.get_node("BattleUI/Screen/Floor")
+	var sprite: Sprite3D = scene._enemy_units[0]._sprite
+	await _menu(menu)
+	assert_eq(menu._options.size(), 5)
+	assert_false(tag.visible)
+	while not scene.battle.enemies[0].is_submerged:
+		menu._choose(BattleAction.defend())
+		await _menu(menu)
+	assert_eq(menu._options.size(), 6, "com óleo aparece Acender óleo")
+	assert_false(menu._options[0].is_enabled, "ninguém ao alcance do ataque")
+	assert_true(tag.visible)
+	assert_false(sprite.visible)
+	menu._choose(BattleAction.light())
+	await _menu(menu)
+	assert_true(sprite.visible)
+	assert_almost_eq(sprite.scale, Vector3.ONE, Vector3.ONE * 0.05)
+	assert_true(menu._options[0].is_enabled)
+	assert_eq(menu._options.size(), 5)
+	while scene.battle.ground.is_burning():
+		menu._choose(BattleAction.defend())
+		await _menu(menu)
+	assert_eq(tag.visible, scene.battle.ground.has_oil())
+
+
+func _menu(menu: BattleMenu) -> void:
+	while not menu.visible:
+		await get_tree().process_frame

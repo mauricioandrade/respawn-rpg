@@ -6,6 +6,8 @@ signal continued
 
 const NUMBER_RISE: float = 18.0
 const INK := Color("0c0a16")
+const OIL_TEXT: String = "Óleo no chão"
+const FIRE_TEXT: String = "Fogo no chão: %d"
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
@@ -13,6 +15,8 @@ var _is_waiting: bool = false
 
 @onready var menu: BattleMenu = $Screen/Menu
 @onready var status: BattleStatus = $Screen/Status
+@onready var _floor: Label = $Screen/Floor/Text
+@onready var _floor_box: Control = $Screen/Floor
 @onready var _screen: Control = $Screen
 @onready var _message: Label = $Screen/MessageBox/Message
 @onready var _message_box: Control = $Screen/MessageBox
@@ -24,11 +28,11 @@ var _is_waiting: bool = false
 @onready var _ending_hint: Label = $Screen/Ending/Hint
 
 
-func setup(hero_data: HeroData, battle: Battle, camera: Camera3D) -> void:
+func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorData) -> void:
 	_camera = camera
 	_hero_name.text = hero_data.display_name
 	status.setup(battle.hero, hero_data.accent)
-	menu.setup(battle)
+	menu.setup(battle, ground)
 	menu.description_changed.connect(func(text: String) -> void: _description.text = text)
 	menu.target_pointed.connect(_point_at)
 	for enemy: BattleEnemy in battle.enemies:
@@ -49,6 +53,13 @@ func place_plate(index: int, head: Vector3) -> void:
 func say(text: String) -> void:
 	_message.text = text
 	_message_box.visible = text != ""
+
+
+## turns: quantos o fogo ainda dura.
+func show_floor(state: FloorData.State, turns: int) -> void:
+	_floor_box.visible = state != FloorData.State.CLEAN
+	_floor.text = FIRE_TEXT % turns if state == FloorData.State.FIRE else OIL_TEXT
+	_floor.add_theme_color_override("font_color", EnemyPlate.HEAVY if state == FloorData.State.FIRE else BattleMenu.MUTED)
 
 
 func pop_number(place: Vector3, text: String, color: Color, is_big: bool = false) -> void:

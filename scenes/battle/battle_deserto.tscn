@@ -1,0 +1,718 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/battle_scene.gd" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/battle/battle_ui.tscn" id="ui"]
+[ext_resource type="Script" path="res://scenes/battle/battle_camera.gd" id="camera"]
+[ext_resource type="Script" path="res://scenes/battle/effect_player.gd" id="effects"]
+[ext_resource type="Script" path="res://scenes/battle/spirit_group.gd" id="spirits"]
+[ext_resource type="PackedScene" path="res://scenes/world/ambience.tscn" id="ambience"]
+[ext_resource type="Material" path="res://scenes/world/materials/tuft.tres" id="tuft"]
+[ext_resource type="Script" path="res://scenes/world/props/grass.gd" id="grass"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="ground_texture"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chao_3e.png" id="chao_3e_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/chapa.png" id="chapa_png"]
+[ext_resource type="Material" path="res://scenes/world/materials/slab.tres" id="slab_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/flame.tscn" id="flame_tscn"]
+[ext_resource type="Texture2D" path="res://assets/texturas/cacto.png" id="cacto_png"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/barrel.tscn" id="barrel_tscn"]
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_texture = ExtResource("ground_texture")
+roughness = 0.9
+metallic_specular = 0.1
+texture_filter = 4
+
+[sub_resource type="StandardMaterial3D" id="dune"]
+albedo_texture = ExtResource("chao_3e_png")
+roughness = 0.95
+metallic_specular = 0.1
+uv1_scale = Vector3(0.018, 0.036, 0.036)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="SphereMesh" id="dune_mesh1"]
+material = SubResource("dune")
+radius = 13
+height = 7.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh2"]
+material = SubResource("dune")
+radius = 16
+height = 9.2
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh3"]
+material = SubResource("dune")
+radius = 14
+height = 7.6
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh4"]
+material = SubResource("dune")
+radius = 13
+height = 8.8
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh5"]
+material = SubResource("dune")
+radius = 6
+height = 4.4
+radial_segments = 28
+rings = 10
+
+[sub_resource type="SphereMesh" id="dune_mesh6"]
+material = SubResource("dune")
+radius = 7
+height = 4.8
+radial_segments = 28
+rings = 10
+
+[sub_resource type="StandardMaterial3D" id="sheet"]
+albedo_texture = ExtResource("chapa_png")
+roughness = 0.6
+metallic = 0.35
+uv1_scale = Vector3(0.5, 0.5, 0.5)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 4
+
+[sub_resource type="CylinderMesh" id="cil_0_6_0_6_52_779"]
+material = SubResource("sheet")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 52
+radial_segments = 14
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="copper"]
+albedo_color = Color(0.62, 0.34, 0.18, 1)
+roughness = 0.5
+metallic = 0.4
+
+[sub_resource type="CylinderMesh" id="cil_0_76_0_76_0_26_38"]
+material = SubResource("copper")
+top_radius = 0.76
+bottom_radius = 0.76
+height = 0.26
+radial_segments = 14
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_2_4_2_4_4_4_779"]
+material = SubResource("sheet")
+top_radius = 2.4
+bottom_radius = 2.4
+height = 4.4
+radial_segments = 22
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="soot"]
+albedo_color = Color(0.13, 0.12, 0.15, 1)
+roughness = 0.9
+
+[sub_resource type="CylinderMesh" id="cil_2_49_2_49_0_2_784"]
+material = SubResource("soot")
+top_radius = 2.49
+bottom_radius = 2.49
+height = 0.2
+radial_segments = 22
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_84_2_4_0_4_779"]
+material = SubResource("sheet")
+top_radius = 0.84
+bottom_radius = 2.4
+height = 0.4
+radial_segments = 22
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_2_8_2_8_5_779"]
+material = SubResource("sheet")
+top_radius = 2.8
+bottom_radius = 2.8
+height = 5
+radial_segments = 22
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_2_89_2_89_0_2_784"]
+material = SubResource("soot")
+top_radius = 2.89
+bottom_radius = 2.89
+height = 0.2
+radial_segments = 22
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_98_2_8_0_4_779"]
+material = SubResource("sheet")
+top_radius = 0.98
+bottom_radius = 2.8
+height = 0.4
+radial_segments = 22
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_34_0_5_7_4_779"]
+material = SubResource("sheet")
+top_radius = 0.34
+bottom_radius = 0.5
+height = 7.4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cil_0_5_0_42_0_4_784"]
+material = SubResource("soot")
+top_radius = 0.5
+bottom_radius = 0.42
+height = 0.4
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxShape3D" id="cactus1body_shape"]
+size = Vector3(1, 2, 0.7)
+
+[sub_resource type="BoxShape3D" id="cactus2body_shape"]
+size = Vector3(1, 2, 0.7)
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(56, 28)
+
+[sub_resource type="CameraAttributesPractical" id="lens"]
+dof_blur_far_enabled = true
+dof_blur_far_distance = 27.0
+dof_blur_far_transition = 40.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 20.0
+dof_blur_near_transition = 4.0
+dof_blur_amount = 0.08
+
+[sub_resource type="StandardMaterial3D" id="backdrop_material"]
+resource_local_to_scene = true
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.03, 0.02, 0.09, 0)
+
+[sub_resource type="QuadMesh" id="backdrop_mesh"]
+size = Vector2(120, 60)
+
+[node name="Battle" type="Node3D"]
+script = ExtResource("main")
+
+[node name="Ambience" parent="." instance=ExtResource("ambience")]
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+mesh = SubResource("ground_mesh")
+surface_material_override/0 = SubResource("floor")
+
+[node name="FrontLight" parent="Ambience" index="1"]
+light_energy = 0.7
+
+[node name="Grass" type="MultiMeshInstance3D" parent="."]
+material_override = ExtResource("tuft")
+cast_shadow = 0
+script = ExtResource("grass")
+ground = ExtResource("ground_texture")
+area = Rect2(-26, -7, 52, 14)
+amount = 1
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="Dune1" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -24, -0.15, -19)
+mesh = SubResource("dune_mesh1")
+
+[node name="Dune2" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -6, -0.15, -23)
+mesh = SubResource("dune_mesh2")
+
+[node name="Dune3" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 13, -0.15, -20)
+mesh = SubResource("dune_mesh3")
+
+[node name="Dune4" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 29, -0.15, -22)
+mesh = SubResource("dune_mesh4")
+
+[node name="Dune5" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, -14, -0.15, -9)
+mesh = SubResource("dune_mesh5")
+
+[node name="Dune6" type="MeshInstance3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.6, 14, -0.15, -9.4)
+mesh = SubResource("dune_mesh6")
+
+[node name="PipeLine" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.1, -7.6)
+mesh = SubResource("cil_0_6_0_6_52_779")
+
+[node name="Flange0" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -26, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Flange1" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -20.2222, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot1" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -20.2222, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange2" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -14.4444, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot2" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.4444, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange3" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -8.66667, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot3" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.66667, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange4" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -2.88889, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot4" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.88889, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange5" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 2.88889, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot5" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.88889, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange6" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 8.66667, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot6" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.66667, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange7" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 14.4444, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot7" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.4444, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange8" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 20.2222, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Foot8" type="CSGBox3D" parent="Props/PipeLine"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 20.2222, 0.3, -7.6)
+size = Vector3(0.8, 0.6, 1.08)
+material = ExtResource("slab_tres")
+
+[node name="Flange9" type="MeshInstance3D" parent="Props/PipeLine"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 26, 1.1, -7.6)
+mesh = SubResource("cil_0_76_0_76_0_26_38")
+
+[node name="Tank1" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.4, 0, -10.6)
+
+[node name="Body" type="MeshInstance3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("cil_2_4_2_4_4_4_779")
+
+[node name="Band0" type="MeshInstance3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("cil_2_49_2_49_0_2_784")
+
+[node name="Band1" type="MeshInstance3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+mesh = SubResource("cil_2_49_2_49_0_2_784")
+
+[node name="Band2" type="MeshInstance3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.25, 0)
+mesh = SubResource("cil_2_49_2_49_0_2_784")
+
+[node name="Lid" type="MeshInstance3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.58, 0)
+mesh = SubResource("cil_0_84_2_4_0_4_779")
+
+[node name="Rung0" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 0.5, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung1" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 0.95, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung2" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 1.4, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung3" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 1.85, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung4" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 2.3, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung5" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 2.75, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung6" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 3.2, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung7" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 3.65, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung8" type="CSGBox3D" parent="Props/Tank1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.08, 4.1, 2.232)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Tank2" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 0, -11)
+
+[node name="Body" type="MeshInstance3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("cil_2_8_2_8_5_779")
+
+[node name="Band0" type="MeshInstance3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+mesh = SubResource("cil_2_89_2_89_0_2_784")
+
+[node name="Band1" type="MeshInstance3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+mesh = SubResource("cil_2_89_2_89_0_2_784")
+
+[node name="Band2" type="MeshInstance3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.85, 0)
+mesh = SubResource("cil_2_89_2_89_0_2_784")
+
+[node name="Lid" type="MeshInstance3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.18, 0)
+mesh = SubResource("cil_0_98_2_8_0_4_779")
+
+[node name="Rung0" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 0.5, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung1" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 0.95, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung2" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 1.4, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung3" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 1.85, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung4" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 2.3, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung5" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 2.75, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung6" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 3.2, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung7" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 3.65, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung8" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 4.1, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung9" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 4.55, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Rung10" type="CSGBox3D" parent="Props/Tank2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.26, 5, 2.604)
+size = Vector3(0.6, 0.07, 0.07)
+material = SubResource("soot")
+
+[node name="Tower" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.4, 0, -14)
+
+[node name="Ring0" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.1, 2.2)
+size = Vector3(4.6, 0.16, 0.16)
+material = SubResource("soot")
+
+[node name="LegLF0" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.04, 0.875, 2.04)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegLB0" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.04, 0.875, -2.04)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRF0" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.04, 0.875, 2.04)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRB0" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.04, 0.875, -2.04)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="Ring1" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.85, 1.88571)
+size = Vector3(3.97143, 0.16, 0.16)
+material = SubResource("soot")
+
+[node name="LegLF1" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.72571, 2.625, 1.72571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegLB1" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.72571, 2.625, -1.72571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRF1" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.72571, 2.625, 1.72571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRB1" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.72571, 2.625, -1.72571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="Ring2" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 3.6, 1.57143)
+size = Vector3(3.34286, 0.16, 0.16)
+material = SubResource("soot")
+
+[node name="LegLF2" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.41143, 4.375, 1.41143)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegLB2" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.41143, 4.375, -1.41143)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRF2" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.41143, 4.375, 1.41143)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRB2" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.41143, 4.375, -1.41143)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="Ring3" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 5.35, 1.25714)
+size = Vector3(2.71429, 0.16, 0.16)
+material = SubResource("soot")
+
+[node name="LegLF3" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.09714, 6.125, 1.09714)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegLB3" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -1.09714, 6.125, -1.09714)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRF3" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.09714, 6.125, 1.09714)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRB3" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.09714, 6.125, -1.09714)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="Ring4" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 7.1, 0.942857)
+size = Vector3(2.08571, 0.16, 0.16)
+material = SubResource("soot")
+
+[node name="LegLF4" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.782857, 7.875, 0.782857)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegLB4" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.782857, 7.875, -0.782857)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRF4" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.782857, 7.875, 0.782857)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRB4" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.782857, 7.875, -0.782857)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="Ring5" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 8.85, 0)
+size = Vector3(1.45714, 0.16, 1.45714)
+material = SubResource("soot")
+
+[node name="LegLF5" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.468571, 9.625, 0.468571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegLB5" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -0.468571, 9.625, -0.468571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRF5" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.468571, 9.625, 0.468571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="LegRB5" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.468571, 9.625, -0.468571)
+size = Vector3(0.2, 1.85, 0.2)
+material = SubResource("soot")
+
+[node name="Head" type="CSGBox3D" parent="Props/Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 10.8, 0)
+size = Vector3(1.2, 0.6, 1.2)
+material = SubResource("soot")
+
+[node name="Stack" type="Node3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -3.8, 0, -12.5)
+
+[node name="Pipe" type="MeshInstance3D" parent="Props/Stack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.7, 0)
+mesh = SubResource("cil_0_34_0_5_7_4_779")
+
+[node name="Mouth" type="MeshInstance3D" parent="Props/Stack"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.4, 0)
+mesh = SubResource("cil_0_5_0_42_0_4_784")
+
+[node name="Fire" parent="Props/Stack" instance=ExtResource("flame_tscn")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, -0, 0, 0.6, 0, 7.5, 0)
+
+[node name="Cactus1" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 1.72, -5)
+pixel_size = 0.055
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 0
+
+[node name="Cactus1Body" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -13, 1, -5)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cactus1Body"]
+shape = SubResource("cactus1body_shape")
+
+[node name="Cactus2" type="Sprite3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.4, 1.72, -4.8)
+pixel_size = 0.055
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("cacto_png")
+hframes = 2
+frame = 1
+
+[node name="Cactus2Body" type="StaticBody3D" parent="Props"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13.4, 1, -4.8)
+
+[node name="Shape" type="CollisionShape3D" parent="Props/Cactus2Body"]
+shape = SubResource("cactus2body_shape")
+
+[node name="Barrel1" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.8, 0, -5.9)
+
+[node name="Barrel2" parent="Props" instance=ExtResource("barrel_tscn")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 9.9, 0, -5.6)
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Units" type="Node3D" parent="Stage"]
+
+[node name="Spirits" type="Node3D" parent="Stage"]
+script = ExtResource("spirits")
+
+[node name="Effects" type="Node3D" parent="Stage"]
+script = ExtResource("effects")
+
+[node name="Backdrop" type="MeshInstance3D" parent="Stage/Effects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10, -3.2)
+visible = false
+cast_shadow = 0
+mesh = SubResource("backdrop_mesh")
+surface_material_override/0 = SubResource("backdrop_material")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9922, 0.125, 0, -0.125, 0.9922, 0, 5.1, 23)
+attributes = SubResource("lens")
+current = true
+fov = 26.0
+far = 200.0
+script = ExtResource("camera")
+
+[node name="BattleUI" parent="." instance=ExtResource("ui")]
+
+[editable path="Ambience"]

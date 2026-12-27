@@ -7,11 +7,15 @@ signal target_pointed(index: int)
 signal description_changed(text: String)
 
 const ROW: int = 11
+## Com o óleo no chão são seis opções, e elas se apertam para caber no painel.
+const TIGHT_ROW: int = 9
+const ROOMY_OPTIONS: int = 5
 const GOLD_LIGHT := Color("ffe27a")
 const MUTED := Color("b8bed8")
 const DISABLED := Color("5a6592")
 const NO_TARGET: int = -1
 const BANNED: String = "Proibido!"
+const OUT_OF_REACH: String = "Ninguém ao alcance."
 const COMBO_TEXTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.ALL_SAME: "\nTrinca: em dobro!",
 	CardHand.Combo.ALL_DIFFERENT: "\nTrês cores: acerta todos!",
@@ -35,14 +39,16 @@ class Option:
 
 
 var _battle: Battle
+var _ground: FloorData
 var _options: Array[Option] = []
 var _index: int = 0
 var _labels: Array[Label] = []
 var _back: Callable
 
 
-func setup(battle: Battle) -> void:
+func setup(battle: Battle, ground: FloorData) -> void:
 	_battle = battle
+	_ground = ground
 
 
 func open() -> void:
@@ -83,13 +89,22 @@ func _show_root() -> void:
 	var can_use_skills: bool = not _battle.has_ban(EnemyPhaseData.Ban.SKILLS)
 	var can_defend: bool = not _battle.has_ban(EnemyPhaseData.Ban.DEFEND)
 	var item_text: String = "Usa algo da bolsa." if has_items else "A bolsa está vazia."
-	_show_options([
-		Option.new(attack.display_name, SkillText.describe(attack, _battle.hero.data), _pick_skill.bind(attack)),
+	var can_attack: bool = _is_ready(attack)
+	var attack_text: String = SkillText.describe(attack, _battle.hero.data) if can_attack else OUT_OF_REACH
+	var options: Array[Option] = [
+		Option.new(attack.display_name, attack_text, _pick_skill.bind(attack), can_attack),
 		Option.new("Habilidade", "Golpes da sua classe." if can_use_skills else BANNED, _show_skills, can_use_skills),
 		Option.new("Item", item_text if can_use_items else BANNED, _show_items, has_items and can_use_items),
 		Option.new("Defender", "Recebe menos da metade do dano neste turno." if can_defend else BANNED, _choose.bind(BattleAction.defend()), can_defend),
 		Option.new("Fugir", flee_text, _choose.bind(BattleAction.flee()), can_flee),
-	], Callable())
+	]
+	# Só aparece com óleo no chão, e por último, para as outras não mudarem de lugar.
+	if _battle.is_valid(BattleAction.light()):
+		var light_text: String = _ground.light_description % _ground.burn_turns
+		var light := Option.new(_ground.light_name, light_text, _choose.bind(BattleAction.light()))
+		light.color = EnemyPlate.HEAVY
+		options.append(light)
+	_show_options(options, Callable())
 
 
 func _show_skills() -> void:
@@ -99,6 +114,8 @@ func _show_skills() -> void:
 		var is_ready: bool = _is_ready(skill) or skill.variants.any(_is_ready)
 		if not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
+		elif skill.scope != SkillData.Scope.HERO and _targets().is_empty() and not is_ready:
+			details = OUT_OF_REACH
 		elif skill.intent_effect != SkillData.IntentEffect.NONE and _battle.hero.can_pay(skill) and not is_ready:
 			details = "Não pega duas vezes seguidas." if not skill.spares_spells else "Não pega em magia, nem duas vezes seguidas."
 		elif skill.card_use == SkillData.CardUse.KEEP and _battle.hero.hand.sleeve != null:
@@ -166,6 +183,9 @@ func _pick_skill(skill: SkillData) -> void:
 
 func _pick_target(skill: SkillData, card: int, needs_target: bool) -> void:
 	var targets: Array[int] = _targets()
+	# Sem ninguém ao alcance, só chega aqui a habilidade que acende o óleo: quem está no fundo vai subir.
+	if targets.is_empty():
+		targets = [_battle.enemies.find_custom(func(enemy: BattleEnemy) -> bool: return enemy.is_alive())]
 	if not needs_target or targets.size() == 1:
 		_choose(BattleAction.use_skill(skill, targets[0], card))
 		return
@@ -191,7 +211,7 @@ func _target_text(skill: SkillData, target: int) -> String:
 func _targets() -> Array[int]:
 	var alive: Array[int] = []
 	for i: int in _battle.enemies.size():
-		if _battle.enemies[i].is_alive():
+		if _battle.can_reach(i):
 			alive.append(i)
 	return alive
 
@@ -208,10 +228,11 @@ func _show_options(options: Array[Option], back: Callable) -> void:
 		remove_child(label)
 		label.queue_free()
 	_labels.clear()
+	var row: int = ROW if options.size() <= ROOMY_OPTIONS else TIGHT_ROW
 	for i: int in options.size():
 		var label := Label.new()
-		label.position = Vector2(0, i * ROW)
-		label.size = Vector2(size.x, ROW)
+		label.position = Vector2(0, i * row)
+		label.size = Vector2(size.x, row)
 		label.mouse_filter = MOUSE_FILTER_STOP
 		label.mouse_entered.connect(_select.bind(i))
 		label.gui_input.connect(_on_label_input.bind(i))

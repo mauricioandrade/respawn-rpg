@@ -42,6 +42,22 @@ offset_bottom = 264.0
 mouse_filter = 2
 script = ExtResource("panel")
 
+[node name="Floor" type="Control" parent="Screen"]
+visible = false
+offset_left = 338.0
+offset_top = 24.0
+offset_right = 474.0
+offset_bottom = 42.0
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="Text" type="Label" parent="Screen/Floor"]
+offset_left = 0.0
+offset_top = 5.0
+offset_right = 136.0
+offset_bottom = 13.0
+horizontal_alignment = 1
+
 [node name="HeroName" type="Label" parent="Screen"]
 offset_left = 14.0
 offset_top = 198.0
