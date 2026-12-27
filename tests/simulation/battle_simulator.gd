@@ -50,10 +50,12 @@ func run(
 ## Devolve um Vector4 por batalha: x = quantos por cento chegaram e venceram, y = turnos,
 ## z = porcentagem da vida perdida e w = nível médio ao entrar.
 ## start: como ele chega à região. Sem ele, é o começo da campanha.
+## camps: antes de quais lutas ele passa pela fogueira.
 ## lessons: habilidades que ele aprende depois da luta lesson_step, já levando build para as seguintes.
 func run_path(
 	hero: HeroData, mode: ModeData, path: Array[Array], fights: int, random_seed: int,
-	start: ProgressSnapshot = null, lessons: Array[SkillData] = [], lesson_step: int = -1, build: Array[StringName] = []
+	start: ProgressSnapshot = null, lessons: Array[SkillData] = [], lesson_step: int = -1, build: Array[StringName] = [],
+	camps: Array[int] = [path.size() - 3, path.size() - 1]
 ) -> Array[Vector4]:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = random_seed
@@ -66,9 +68,9 @@ func run_path(
 		for step: int in path.size():
 			var enemies: Array[EnemyData] = []
 			enemies.assign(path[step])
-			# O acampamento fica depois da quarta luta, e dá para voltar a ele antes do chefe.
+			# Sem camps, o acampamento fica depois da quarta luta, e dá para voltar a ele antes do chefe.
 			# O jogador compra poções até ter três, se as moedas derem.
-			if step == path.size() - 3 or step == path.size() - 1:
+			if step in camps:
 				progress.recover(mode.camp_heal_ratio)
 				while progress.items[_potion] < 3 and progress.can_buy(_potion):
 					progress.buy(_potion)
