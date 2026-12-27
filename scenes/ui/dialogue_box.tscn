@@ -6,10 +6,8 @@
 [node name="DialogueBox" type="Control"]
 visible = false
 texture_filter = 1
-offset_left = 6.0
-offset_top = 192.0
-offset_right = 474.0
-offset_bottom = 264.0
+offset_right = 468.0
+offset_bottom = 72.0
 mouse_filter = 2
 theme = ExtResource("theme")
 script = ExtResource("main")

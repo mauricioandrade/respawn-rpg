@@ -7,3 +7,7 @@
 script = ExtResource("main")
 
 [node name="Box" parent="." instance=ExtResource("box")]
+offset_left = 6.0
+offset_top = 192.0
+offset_right = 474.0
+offset_bottom = 264.0
