@@ -16,9 +16,11 @@ func _king(hero_id: StringName) -> EnemyData:
 func _battle(hero_id: StringName, enemy: EnemyData) -> Battle:
 	var hero: HeroBattleData = (load("res://data/heroes/%s.tres" % hero_id) as HeroData).battle.duplicate()
 	hero.life = 5000.0
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 7
 	var battle := Battle.new(
 		hero, {_potion: 3}, [enemy] as Array[EnemyData], load("res://data/modes/aventura.tres"),
-		load("res://data/combat_config.tres"), RandomNumberGenerator.new()
+		load("res://data/combat_config.tres"), rng
 	)
 	battle.purse = 100
 	battle.start()
@@ -155,7 +157,7 @@ func test_offer_discards_the_strongest_card() -> void:
 		if card.skill.power > strongest.skill.power:
 			strongest = card
 	var before: int = hand.cards.count(strongest)
-	var next: CardData = hand.next_card() if hand.has_method("next_card") else null
+	var next: CardData = hand.next()
 	battle._spoil(0, _offer(&"pedro"))
 	assert_eq(hand.cards.size(), battle.hero.data.deck.hand_size)
 	if next != strongest:
