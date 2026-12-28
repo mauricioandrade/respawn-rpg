@@ -1,6 +1,6 @@
 extends GutTest
 ## O caminho comum do castelo nos três modos, com cada herói chegando como sai da torre.
-## As duas lutas da Ala do Óleo, a fogueira, as três da Ala da Guarda sem descanso no meio,
+## A entrada de cada um, onde ele aprende a última habilidade, as duas lutas da Ala do Óleo, a fogueira, as três da Ala da Guarda sem descanso no meio,
 ## outra fogueira e o general de cada um.
 ## A tabela está em docs/DIFICULDADE.md.
 
@@ -11,6 +11,16 @@ const FIGHTS: int = 400
 const ARRIVAL_LEVEL: int = 17
 const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 const MODES: Array[StringName] = [&"historia", &"aventura", &"isekai_raiz"]
+## A luta da entrada: Portão, Fornalhas e Cripta.
+const GATE: Array[String] = ["minotauro_da_seguranca", "estagiario_do_inferno"]
+const FURNACE: Array[String] = ["cobrador_de_metas", "estagiario_do_inferno"]
+const CRYPT: Array[String] = ["caveira_de_plantao", "caveira_de_plantao"]
+const ENTRIES: Dictionary[StringName, Array] = {
+	&"dodo": GATE, &"serginho": GATE, &"pedro": GATE,
+	&"binga": FURNACE, &"rael": FURNACE, &"anderson": FURNACE,
+	&"daniel": CRYPT, &"gustavo": CRYPT, &"mauricio": CRYPT,
+}
+const LESSON_STEP: int = 0
 const PATH: Array[Array] = [
 	["estagiario_do_inferno", "caveira_de_plantao"],
 	["cobrador_de_metas", "estagiario_do_inferno"],
@@ -19,7 +29,7 @@ const PATH: Array[Array] = [
 	["gerente_de_garras"],
 ]
 ## Entre as duas alas e na porta do general.
-const CAMPS: Array[int] = [2, 5]
+const CAMPS: Array[int] = [3, 6]
 const GENERALS: Dictionary[StringName, String] = {
 	&"dodo": "tarkrysio",
 	&"binga": "seu_completa",
@@ -34,19 +44,19 @@ const GENERALS: Dictionary[StringName, String] = {
 const TOLERANCE: float = 7.0
 ## Vitória contra o general. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	99.0, 60.0, 22.0,
-	100.0, 58.0, 30.0,
-	100.0, 55.0, 22.0,
-	98.0, 59.0, 28.0,
-	99.0, 54.0, 32.0,
-	99.0, 57.0, 22.0,
-	100.0, 63.0, 21.0,
-	99.0, 63.0, 15.0,
-	99.0, 53.0, 21.0,
+	100.0, 60.0, 22.0,
+	100.0, 60.0, 32.0,
+	100.0, 58.0, 22.0,
+	98.0, 59.0, 30.0,
+	99.0, 63.0, 34.0,
+	98.0, 59.0, 25.0,
+	100.0, 58.0, 14.0,
+	98.0, 56.0, 14.0,
+	100.0, 57.0, 23.0,
 ]
 ## Quem vence as cinco lutas comuns, por modo. No Isekai Raiz a Ala da Guarda já cobra caro.
 const LEAST_WINS: Dictionary[StringName, float] = {&"historia": 97.0, &"aventura": 93.0, &"isekai_raiz": 45.0}
-## O que ele leva, com as quatro lições e as duas fusões aprendidas.
+## O que ele leva ao chegar, com as quatro lições e as duas fusões aprendidas.
 const BUILDS: Dictionary[StringName, Array] = {
 	&"dodo": [&"reprovado", &"livro_aberto", &"prova_surpresa", &"recreio"],
 	&"binga": [&"bituca_acesa", &"tanque_cheio", &"reabastecer", &"ducha_gratis"],
@@ -57,6 +67,19 @@ const BUILDS: Dictionary[StringName, Array] = {
 	&"mauricio": [&"arremesso_de_processo", &"juros_de_mora", &"habeas_corpus", &"pena_maxima"],
 	&"anderson": [&"limpar_cabecote", &"trocar_cartucho", &"modo_rascunho", &"frente_e_verso"],
 	&"pedro": [&"superset", &"carta_na_manga", &"carga_maxima", &"baralho_viciado"],
+}
+
+## E depois da entrada, com a última habilidade.
+const LAST_BUILDS: Dictionary[StringName, Array] = {
+	&"dodo": [&"reprovado", &"livro_aberto", &"prova_surpresa", &"professor_titular"],
+	&"binga": [&"completa_ai", &"tanque_cheio", &"reabastecer", &"ducha_gratis"],
+	&"daniel": [&"invocar", &"respira_fundo", &"conta_smurf", &"carry"],
+	&"gustavo": [&"pega_emprestado", &"flecha_perdida", &"fiador", &"nome_limpo"],
+	&"serginho": [&"etiqueta", &"vencido", &"preco_congelado", &"fim_de_expediente"],
+	&"rael": [&"serra_quente", &"ferida_aberta", &"deu_match", &"sofrencia"],
+	&"mauricio": [&"arremesso_de_processo", &"pena_perpetua", &"habeas_corpus", &"pena_maxima"],
+	&"anderson": [&"coquetel_cmyk", &"trocar_cartucho", &"modo_rascunho", &"frente_e_verso"],
+	&"pedro": [&"superset", &"carta_na_manga", &"carga_maxima", &"ate_a_falha"],
 }
 
 
@@ -75,14 +98,21 @@ func test_path_matches_the_document() -> void:
 		path.append(ids.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe)))
 	var paths: Array[Array] = []
 	for id: StringName in HEROES:
-		var whole: Array[Array] = path.duplicate()
+		var whole: Array[Array] = [ENTRIES[id].map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe))]
+		whole.append_array(path)
 		whole.append([_general(id)])
 		paths.append(whole)
+	var builds: Array[Array] = []
+	for id: StringName in HEROES:
+		var build: Array[StringName] = []
+		build.assign(LAST_BUILDS[id])
+		builds.append(build)
 	var results: Array[Array] = []
 	results.resize(HEROES.size() * MODES.size())
 	var simulate: Callable = func(i: int) -> void:
 		results[i] = simulator.run_path(
-			heroes[i / 3], modes[i % 3], paths[i / 3], FIGHTS, 150 + i, starts[i / 3], [] as Array[SkillData], -1, [] as Array[StringName], CAMPS
+			heroes[i / 3], modes[i % 3], paths[i / 3], FIGHTS, 150 + i, starts[i / 3],
+			[heroes[i / 3].battle.later_skills[4]] as Array[SkillData], LESSON_STEP, builds[i / 3], CAMPS
 		)
 	var group: int = WorkerThreadPool.add_group_task(simulate, results.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
@@ -93,12 +123,12 @@ func test_path_matches_the_document() -> void:
 			var at: Vector4 = steps[step]
 			var label: String = "%s / luta %d" % [name_in_log, step + 1]
 			gut.p("%s: chegou e venceu %.0f%%, %.1f turnos, -%.0f%%, nível %.1f" % [label, at.x, at.y, at.z, at.w])
-			if MODES[i % 3] == &"aventura" and step < PATH.size():
-				assert_lte(at.z, ELITE_LOSS if step == PATH.size() - 1 else COMMON_LOSS, label)
+			if MODES[i % 3] == &"aventura" and step <= PATH.size():
+				assert_lte(at.z, ELITE_LOSS if step == PATH.size() else COMMON_LOSS, label)
 		assert_gt((steps[-2] as Vector4).x, LEAST_WINS[MODES[i % 3]], name_in_log)
 		assert_almost_eq((steps[-1] as Vector4).x, EXPECTED[i], TOLERANCE, name_in_log)
 		# Subir de nível cura tudo: no meio da Ala da Guarda, isso estragaria a sequência.
-		assert_eq((steps[2] as Vector4).w, (steps[-2] as Vector4).w, "mesmo nível na Ala da Guarda: " + name_in_log)
+		assert_eq((steps[3] as Vector4).w, (steps[-2] as Vector4).w, "mesmo nível na Ala da Guarda: " + name_in_log)
 
 
 func _general(id: StringName) -> EnemyData:
@@ -128,7 +158,7 @@ func test_no_blow_takes_more_than_the_limit() -> void:
 		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
 		var progress := HeroProgress.new(hero.battle, load("res://data/campaign_config.tres"))
 		progress.restore(_arrival(hero, id))
-		for foes: Array in PATH:
+		for foes: Array in PATH + ENTRIES.values():
 			var enemies: Array = foes.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe))
 			var rally: float = 1.0
 			for enemy: EnemyData in enemies:
