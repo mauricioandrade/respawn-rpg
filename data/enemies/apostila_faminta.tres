@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/apostila_faminta.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/mordida.tres" id="fx_mordida"]
+[ext_resource type="Resource" path="res://data/effects/engolida.tres" id="fx_engolida"]
+[ext_resource type="Resource" path="res://data/effects/papelada.tres" id="fx_papelada"]
+[ext_resource type="Resource" path="res://data/effects/boca_inteira.tres" id="fx_boca_inteira"]
+
+[sub_resource type="Resource" id="capa_dura"]
+script = ExtResource("2")
+id = &"capa_dura"
+display_name = "Capa Dura"
+power = 38.0
+effect = ExtResource("fx_mordida")
+
+[sub_resource type="Resource" id="dever_de_casa"]
+script = ExtResource("2")
+id = &"dever_de_casa"
+display_name = "Dever de Casa"
+power = 28.0
+effect = ExtResource("fx_engolida")
+lock_turns = 2
+
+[sub_resource type="Resource" id="decoreba"]
+script = ExtResource("2")
+id = &"decoreba"
+display_name = "Decoreba"
+power = 26.0
+effect = ExtResource("fx_papelada")
+power_per_use = 3.0
+
+[sub_resource type="Resource" id="capitulo_final"]
+script = ExtResource("2")
+id = &"capitulo_final"
+display_name = "Capítulo Final"
+power = 52.0
+effect = ExtResource("fx_boca_inteira")
+is_heavy = true
+drain = 0.3
+
+[sub_resource type="Resource" id="orelha_de_pagina"]
+script = ExtResource("2")
+id = &"orelha_de_pagina"
+display_name = "Orelha de Página"
+power = 4.0
+effect = ExtResource("fx_papelada")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("capa_dura"), SubResource("dever_de_casa"), SubResource("capitulo_final")])
+announcement = "A apostila se abriu sozinha."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("decoreba"), SubResource("dever_de_casa"), SubResource("capitulo_final")])
+announcement = "Isso cai na prova! TUDO cai na prova!"
+
+[resource]
+script = ExtResource("1")
+id = &"apostila_faminta"
+display_name = "Apostila Faminta"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 390.0
+attack = 41.0
+defense = 17.0
+level = 9
+experience = 80
+coins = 70
+fire_multiplier = 1.5
+extra_move = SubResource("orelha_de_pagina")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

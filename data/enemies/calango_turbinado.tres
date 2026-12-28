@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/calango_turbinado.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/cassetetada.tres" id="fx_cassetetada"]
+[ext_resource type="Resource" path="res://data/effects/investida.tres" id="fx_investida"]
+[ext_resource type="Resource" path="res://data/effects/fole.tres" id="fx_fole"]
+[ext_resource type="Resource" path="res://data/effects/atropelo.tres" id="fx_atropelo"]
+[ext_resource type="Resource" path="res://data/effects/coice.tres" id="fx_coice"]
+
+[sub_resource type="Resource" id="rabada"]
+script = ExtResource("2")
+id = &"rabada"
+display_name = "Rabada"
+power = 40.0
+effect = ExtResource("fx_cassetetada")
+
+[sub_resource type="Resource" id="arrancada"]
+script = ExtResource("2")
+id = &"arrancada"
+display_name = "Arrancada"
+power = 30.0
+effect = ExtResource("fx_investida")
+power_per_use = 4.0
+
+[sub_resource type="Resource" id="esquenta_o_motor"]
+script = ExtResource("2")
+id = &"esquenta_o_motor"
+display_name = "Esquenta o Motor"
+power = 0.0
+effect = ExtResource("fx_fole")
+rally_multiplier = 1.2
+rally_turns = 2
+
+[sub_resource type="Resource" id="volta_rapida"]
+script = ExtResource("2")
+id = &"volta_rapida"
+display_name = "Volta Rápida"
+power = 42.0
+effect = ExtResource("fx_atropelo")
+is_heavy = true
+
+[sub_resource type="Resource" id="buzina"]
+script = ExtResource("2")
+id = &"buzina"
+display_name = "Buzina"
+power = 4.0
+effect = ExtResource("fx_coice")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("rabada"), SubResource("arrancada"), SubResource("volta_rapida")])
+announcement = "Três, dois, um..."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("esquenta_o_motor"), SubResource("arrancada"), SubResource("volta_rapida")])
+announcement = "Última volta! Os escapamentos ficaram azuis!"
+
+[resource]
+script = ExtResource("1")
+id = &"calango_turbinado"
+display_name = "Calango Turbinado"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 500.0
+attack = 48.0
+defense = 18.0
+level = 12
+experience = 110
+coins = 90
+extra_move = SubResource("buzina")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

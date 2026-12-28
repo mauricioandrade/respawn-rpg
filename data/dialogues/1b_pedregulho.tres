@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/pedregulho.tres" id="pedregulho"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Você passou por esta pedra no primeiro dia. Ela tem ninho, musgo e, olhando bem, uma cara."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Senhor, aqui é faixa de rolamento. Dá uma ré, que eu oriento.",
+&"dodo": "Aposentado? Eu também contava os dias. Bom dia, colega.",
+&"daniel": "Eu sabia. Pedra desse tamanho em área inicial nunca é cenário.",
+&"gustavo": "Moço, desculpa. Eu encostei no senhor achando que era pedra.",
+&"serginho": "Eu já empilhei coisa mais pesada. Mas nenhuma me encarou.",
+&"rael": "Tem um passarinho morando nele. Quem cuida de ninho não é ruim.",
+&"mauricio": "Construção irregular em área de preservação. O senhor está notificado.",
+&"anderson": "Mil anos sem manutenção e ainda funciona. Não fazem mais assim.",
+&"pedro": "Olha esse trapézio! Isso é treino de pedreira ou é genética?"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("pedregulho")
+text = "Eu trabalhei mil anos segurando uma ponte. Agora eu descanso. Quem me acorda, apanha."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele cochila para se curar. Guarde uma ação para o Desmoronamento e volte aqui depois do nível 7. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

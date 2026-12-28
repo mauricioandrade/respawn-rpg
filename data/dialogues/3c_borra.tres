@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/borra.tres" id="borra"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O fundo do tanque passou cem anos sem limpeza. Ele criou olhos. Depois, opinião."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Eu avisei. Quem anda sempre na reserva acaba puxando a borra do tanque.",
+&"dodo": "Três bocas falando juntas. Já dei aula para turma pior.",
+&"daniel": "Muitos olhos, muitas bocas. O ponto fraco é o brilhante. Todos brilham.",
+&"gustavo": "Moça, a senhora engoliu a bomba? Quem vai me dar o troco?",
+&"serginho": "Vazou uma vez no corredor sete. Ninguém queria limpar. Virou isso.",
+&"rael": "Três bocas e ninguém para conversar. Isso é muito triste.",
+&"mauricio": "Descarte irregular de resíduo com agravante de mastigação.",
+&"anderson": "Resíduo de tinta velha faz isso, se você deixar no cartucho.",
+&"pedro": "Isso é o que sai quando a pessoa não troca o óleo da fritura!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("borra")
+text = "COMUM! ADITIVADA! TEM CAFÉ?"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ela derrama óleo e depois acende. Mas a própria borra queima bem. Volte por volta do nível 12. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

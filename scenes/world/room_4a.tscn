@@ -19,6 +19,10 @@
 [ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
 [ext_resource type="Resource" path="res://data/examine/maquina_de_senha.tres" id="maquina_de_senha_tres"]
 [ext_resource type="Resource" path="res://data/examine/cadeiras_de_espera.tres" id="cadeiras_de_espera_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/despachante_do_alem.tres" id="despachante_do_alem_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/4a_despachante.tres" id="4a_despachante_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4a_png")
@@ -372,6 +376,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6.8, 0, -3.9)
 script = ExtResource("examine_point_gd")
 data = ExtResource("cadeiras_de_espera_tres")
 radius = 2
+
+[node name="Broker" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, -2.0)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Broker" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.0, 0, -3.7)
+id = &"4a_despachante"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("despachante_do_alem_tres")])
+patrol_range = 0.0
+challenge = ExtResource("4a_despachante_tres")
+wake_point = NodePath("../../ExaminePoints/Broker")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.7)

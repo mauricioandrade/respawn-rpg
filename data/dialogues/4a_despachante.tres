@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/despachante.tres" id="despachante"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("despachante")
+text = "Fila? Que fila? Comigo o senhor sobe hoje. É só uma taxinha."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Já me ofereceram gasolina batizada com esse mesmo sorriso.",
+&"dodo": "Eu preencho diário de classe à mão. Não tenho medo de formulário.",
+&"daniel": "Pagar para pular fila. Até morto inventaram o passe de temporada.",
+&"gustavo": "Taxa? Olha, eu ia justamente pedir um dinheiro para o senhor.",
+&"serginho": "Você entende de fila. Eu fui a fila. Sai da frente.",
+&"rael": "Você vende atalho porque nunca teve para onde ir, não é?",
+&"mauricio": "Exercício ilegal da profissão. E a sua procuração está vencida.",
+&"anderson": "Essas três vias são carbono. Carbono! O senhor é um dinossauro.",
+&"pedro": "Atalho não dá resultado, meu querido. Nem na academia, nem aqui."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("despachante")
+text = "Então vai ser pela via difícil. Em três vias."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele leva moedas e se cura com elas. Vencendo, tudo volta. Volte no nível 15. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

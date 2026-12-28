@@ -284,6 +284,33 @@ A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador
 | Devorador de Currículos | 620 | 60 | 18 |
 | Superintendente do Abismo | 630 | 62 | 20 |
 
+## Criaturas opcionais das regiões 1 a 4
+Sete criaturas que só lutam com quem desafia, sem fuga. Vitórias em %, no modo Aventura, com vida cheia e três poções. Entre parênteses, os dois níveis medidos: quem arrisca cedo e quem volta mais tarde.
+
+| Herói | Pedregulho (6, 8) | Apostila (8, 10) | Fiscal (8, 10) | Borra (11, 13) | Calango (11, 13) | Despachante (14, 16) | Ladrão (14, 16) |
+|---|---|---|---|---|---|---|---|
+| Dodo | 35, 80 | 56, 90 | 46, 85 | 57, 92 | 45, 80 | 42, 74 | 70, 83 |
+| Binga | 89, 96 | 96, 99 | 59, 74 | 92, 99 | 95, 100 | 95, 96 | 89, 97 |
+| Daniel | 45, 80 | 42, 94 | 37, 60 | 74, 92 | 59, 95 | 75, 94 | 16, 63 |
+| Gustavo | 75, 89 | 82, 95 | 63, 72 | 60, 79 | 63, 82 | 66, 89 | 65, 93 |
+| Serginho | 77, 92 | 71, 97 | 66, 89 | 60, 89 | 71, 80 | 68, 95 | 68, 95 |
+| Rael | 81, 93 | 85, 97 | 74, 84 | 77, 94 | 83, 93 | 81, 97 | 85, 98 |
+| Mauricio Joker | 86, 90 | 80, 90 | 66, 69 | 54, 90 | 67, 86 | 70, 94 | 78, 94 |
+| Anderson Cagnin | 53, 89 | 43, 81 | 60, 82 | 19, 77 | 17, 69 | 19, 88 | 44, 85 |
+| Pedro Polises | 77, 96 | 75, 94 | 64, 85 | 73, 82 | 76, 92 | 62, 88 | 74, 96 |
+
+Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures.gd`).
+
+| Criatura | Vida | Ataque | Defesa | Experiência | Moedas |
+|---|---|---|---|---|---|
+| Pedregulho Aposentado | 355 | 38 | 17 | 45 | 60 |
+| Apostila Faminta | 390 | 41 | 17 | 80 | 70 |
+| Fiscal de Prova | 430 | 42 | 16 | 80 | 70 |
+| Borra do Tanque | 560 | 48 | 18 | 110 | 90 |
+| Calango Turbinado | 500 | 48 | 18 | 110 | 90 |
+| Despachante do Além | 530 | 53 | 19 | 130 | 110 |
+| Ladrão de Lembranças | 600 | 54 | 19 | 130 | 110 |
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

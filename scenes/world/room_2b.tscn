@@ -25,6 +25,8 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/inspetor_de_osso.tres" id="inspetor_de_osso_tres"]
+[ext_resource type="Resource" path="res://data/enemies/fiscal_de_prova.tres" id="fiscal_de_prova_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/2b_fiscal.tres" id="2b_fiscal_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2b_png")
@@ -383,6 +385,20 @@ radius = 2.2
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.6, 0, 2)
 id = &"2b_inspetor"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("inspetor_de_osso_tres")])
+
+[node name="Proctor" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, -1.7)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Proctor" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, -3.4)
+id = &"2b_fiscal"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("fiscal_de_prova_tres")])
+patrol_range = 0.0
+challenge = ExtResource("2b_fiscal_tres")
+wake_point = NodePath("../../ExaminePoints/Proctor")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.4)

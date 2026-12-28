@@ -62,7 +62,7 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
 | 1A Início | 24 x 12 | Uma versão por herói, sem inimigo, todas saem na 1B. Binga: margem do lago. Dodo: pátio de uma escola em ruínas. Daniel: cemitério. Gustavo: celeiro sem telhado. Serginho: feira abandonada. Rael: acampamento de lenhador. Mauricio: posto da guarda. Anderson: ao lado de uma árvore partida por um raio. Pedro: campo de treino |
-| 1B Trilha | 32 x 12 | Uma gosma, primeira batalha guiada |
+| 1B Trilha | 32 x 12 | Uma gosma, primeira batalha guiada. O Pedregulho Aposentado dorme atrás do lampião: opcional, para voltar no nível 7 |
 | 1C Clareira | 28 x 16 | Lobo e corvo, baú com moedas atrás de uma volta opcional, três passagens: ponte levantada (Gustavo), tronco caído (Rael) e portão lacrado atrás do muro baixo (Mauricio). Entre duas colunas quebradas, no fundo, um caminho aberto a todos leva à 1I |
 | 1D Posto antigo | 32 x 14 | A bomba de gasolina, corvo com gosma, encruzilhada de quatro rotas: a do Serginho é a janela alta atrás da bomba. O Dragão da Reserva dorme ao lado da bomba e só luta se o herói cutucar: desafio opcional para voltar entre os níveis 8 e 9 |
 | 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida. Binga: cisterna, duas gosmas, Poça. Dodo: sala de aula sem teto, duas gosmas, Silêncio na Sala. Daniel: jardim da cripta, dois corvos, um fantasma com atraso que ensina Lag. Gustavo: esconderijo, dois corvos, Trem Desgovernado. Serginho: depósito, duas gosmas, Pilha de Refri. Rael: serraria, dois corvos, Corte Final. Mauricio: tribunal em ruínas, duas gosmas, Prisão Preventiva. Anderson: laboratório do alquimista, duas gosmas, Fórmula Verde. Pedro: taverna, dois corvos, Mais Uma Repetição |
@@ -77,8 +77,8 @@ O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a D
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
 | 2A Portão da vila | 32 x 12 | Sem luta. Casas fechadas, balanço, amarelinha e a escola ao longe com a luz acesa |
-| 2B Pátio | 28 x 16 | Um Inspetor sozinho ensina a interromper magia |
-| 2C Corredor | 36 x 12 | Dois Repetentes; Inspetor com Repetente. Armários e o retrato oficial |
+| 2B Pátio | 28 x 16 | Um Inspetor sozinho ensina a interromper magia. Na frente das janelas, o Fiscal de Prova, opcional |
+| 2C Corredor | 36 x 12 | Dois Repetentes; Inspetor com Repetente. Armários e o retrato oficial. Antes da porta do fundo, a Apostila Faminta, opcional |
 | 2D Encruzilhada | 26 x 14 | Sem luta. Baú com 20 moedas, mapa e as três portas acorrentadas das rotas |
 | 2E Sala dos professores | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
 | 2F Refeitório | 32 x 14 | Múmia com Repetente; Carniçal da Cantina, a Prova da região |
@@ -92,9 +92,9 @@ O portão dos fundos da 2G abre depois da Diretora. O herói chega no nível 10 
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 3A Entrada do deserto | 32 x 12 | Sem luta. Placa, ossada e aviso de fogo proibido, com a escola ao longe |
+| 3A Entrada do deserto | 32 x 12 | Sem luta obrigatória: o Calango Turbinado só corre com quem desafia. Placa, ossada e aviso de fogo proibido, com a escola ao longe |
 | 3B Dunas | 28 x 16 | Uma Minhoca sozinha ensina o óleo e o fogo |
-| 3C Oleoduto | 36 x 12 | Besouro com Minhoca; Diabrete com Minhoca. Válvula emperrada e manômetro no vermelho |
+| 3C Oleoduto | 36 x 12 | Besouro com Minhoca; Diabrete com Minhoca. Válvula emperrada e manômetro no vermelho. Na frente do cano, a Borra do Tanque, opcional |
 | 3D Encruzilhada | 26 x 14 | Sem luta. Baú com 25 moedas, planta dos oleodutos e as entradas das três rotas |
 | 3E Tanque virado | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
 | 3F Pátio da refinaria | 32 x 14 | Boi com Diabrete; Escaravelho Blindado, a Prova da região |
@@ -108,8 +108,8 @@ A passagem no fundo do tanque (3G) abre depois do Verme. O herói chega no níve
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 4A Pé da torre | 32 x 12 | Sem luta. Máquina de senha, quem ficou esperando e o portão, com o deserto atrás |
-| 4B Atendimento | 28 x 16 | Uma Vela Penada sozinha ensina que a magia também se perde. Guichês fechados e o painel parado no 0003 |
+| 4A Pé da torre | 32 x 12 | Sem luta obrigatória: o Despachante do Além vende atalho na chegada. Máquina de senha, quem ficou esperando e o portão, com o deserto atrás |
+| 4B Atendimento | 28 x 16 | Uma Vela Penada sozinha ensina que a magia também se perde. Guichês fechados e o painel parado no 0003. No canto direito, o Ladrão de Lembranças, opcional |
 | 4C Corredor da fila | 36 x 12 | Guarda com Alma; Escrivão com Vela. O único guichê aceso está vazio |
 | 4D Encruzilhada | 26 x 14 | Sem luta. Baú com 35 moedas e as três portas das rotas: Arquivo Morto, Elevador e Portaria |
 | 4E Fogueira | 16 x 12 | Fogueira, filial do Cogu e o placar de quem subiu, com o nome de outro herói |

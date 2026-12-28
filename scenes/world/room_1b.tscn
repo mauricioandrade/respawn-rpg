@@ -16,6 +16,8 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo_tres"]
+[ext_resource type="Resource" path="res://data/enemies/pedregulho_aposentado.tres" id="pedregulho_aposentado_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/1b_pedregulho.tres" id="1b_pedregulho_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1b_png")
@@ -186,6 +188,20 @@ radius = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 3, 0, 2.2)
 id = &"1b_gosma"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("gosma_de_musgo_tres")])
+
+[node name="Boulder" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -1.8)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Boulder" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -3.5)
+id = &"1b_pedregulho"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("pedregulho_aposentado_tres")])
+patrol_range = 0.0
+challenge = ExtResource("1b_pedregulho_tres")
+wake_point = NodePath("../../ExaminePoints/Boulder")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, -0.6)

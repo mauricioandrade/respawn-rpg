@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/calango.tres" id="calango"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("calango")
+text = "Vrum. Vrum-vrum. Tá olhando o quê? Bora um racha?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Escapamento aberto, pneu careca... e o senhor quer gasolina aditivada?",
+&"dodo": "Correr no corredor é proibido. No deserto também, a partir de agora.",
+&"daniel": "Boss de velocidade. O segredo é não correr atrás dele.",
+&"gustavo": "Moço, eu aposto. Mas eu aposto fiado.",
+&"serginho": "Eu já fechei loja em sete minutos. Pode dar a largada.",
+&"rael": "Você corre assim para chegar ou para fugir de alguém?",
+&"mauricio": "Escapamento irregular, excesso de velocidade e sem placa. Encoste.",
+&"anderson": "Esse motor está fora do ponto. Dá para ouvir daqui.",
+&"pedro": "Perna de respeito! Mas cadê o braço? Pulou o treino de braço!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("calango")
+text = "Quem perde lava o meu escapamento!"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A Arrancada cresce a cada vez que ele usa. Não deixe a luta esticar. Volte por volta do nível 12. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

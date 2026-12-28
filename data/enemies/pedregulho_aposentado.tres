@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/pedregulho_aposentado.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/martelada.tres" id="fx_martelada"]
+[ext_resource type="Resource" path="res://data/effects/patada.tres" id="fx_patada"]
+[ext_resource type="Resource" path="res://data/effects/cochilo.tres" id="fx_cochilo"]
+[ext_resource type="Resource" path="res://data/effects/dois_punhos.tres" id="fx_dois_punhos"]
+[ext_resource type="Resource" path="res://data/effects/achatar.tres" id="fx_achatar"]
+
+[sub_resource type="Resource" id="troncada"]
+script = ExtResource("2")
+id = &"troncada"
+display_name = "Troncada"
+power = 40.0
+effect = ExtResource("fx_martelada")
+
+[sub_resource type="Resource" id="pisao"]
+script = ExtResource("2")
+id = &"pisao"
+display_name = "Pisão"
+power = 30.0
+effect = ExtResource("fx_patada")
+
+[sub_resource type="Resource" id="soneca_de_pedra"]
+script = ExtResource("2")
+id = &"soneca_de_pedra"
+display_name = "Soneca de Pedra"
+power = 0.0
+effect = ExtResource("fx_cochilo")
+heal_ratio = 0.05
+taunt = "Cinco minutinhos... cinco séculos..."
+
+[sub_resource type="Resource" id="desmoronamento"]
+script = ExtResource("2")
+id = &"desmoronamento"
+display_name = "Desmoronamento"
+power = 54.0
+effect = ExtResource("fx_dois_punhos")
+is_heavy = true
+
+[sub_resource type="Resource" id="pedrisco"]
+script = ExtResource("2")
+id = &"pedrisco"
+display_name = "Pedrisco"
+power = 4.0
+effect = ExtResource("fx_achatar")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("troncada"), SubResource("soneca_de_pedra"), SubResource("desmoronamento")])
+announcement = "A pedra levantou. Não era uma pedra."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("pisao"), SubResource("troncada"), SubResource("desmoronamento")])
+announcement = "O passarinho assustou! Agora ele acordou de verdade!"
+
+[resource]
+script = ExtResource("1")
+id = &"pedregulho_aposentado"
+display_name = "Pedregulho Aposentado"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 355.0
+attack = 38.0
+defense = 17.0
+level = 7
+experience = 45
+coins = 60
+extra_move = SubResource("pedrisco")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

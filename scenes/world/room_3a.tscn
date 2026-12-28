@@ -18,6 +18,10 @@
 [ext_resource type="Resource" path="res://data/examine/placa_deserto.tres" id="placa_deserto_tres"]
 [ext_resource type="Resource" path="res://data/examine/ossada.tres" id="ossada_tres"]
 [ext_resource type="Resource" path="res://data/examine/aviso_fogo.tres" id="aviso_fogo_tres"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/calango_turbinado.tres" id="calango_turbinado_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/3a_calango.tres" id="3a_calango_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3a_png")
@@ -831,6 +835,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 0, -3.2)
 script = ExtResource("examine_point_gd")
 data = ExtResource("aviso_fogo_tres")
 radius = 2
+
+[node name="Lizard" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0, -1.6)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Lizard" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0, 0, -3.3)
+id = &"3a_calango"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("calango_turbinado_tres")])
+patrol_range = 0.0
+challenge = ExtResource("3a_calango_tres")
+wake_point = NodePath("../../ExaminePoints/Lizard")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.4)

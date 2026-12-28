@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/ladrao.tres" id="ladrao"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Os tentáculos seguram fotos. Uma casa. Um rosto. Um churrasco de domingo. São suas."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Essa foto é do posto, num domingo sem movimento. Devolve.",
+&"dodo": "Essa é a minha turma de formatura. Eu lembro o nome de todos. Todos.",
+&"daniel": "Esse é o meu quarto. O computador ainda estava ligado.",
+&"gustavo": "Essa foto eu devo para a minha mãe. Eu prometi levar.",
+&"serginho": "Esse aí sou eu indo embora no horário. Aconteceu uma vez. Me dá.",
+&"rael": "Pode ficar com as fotos dela. Não. Espera. Devolve.",
+&"mauricio": "Furto de bem imaterial com valor afetivo. Pena máxima.",
+&"anderson": "Foto impressa em papel bom. Fui eu que imprimi. Devolve.",
+&"pedro": "Essa é a turma da academia, todo mundo junto. Aí você mexeu comigo."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("ladrao")
+text = "Você nem usava. Eu guardo melhor."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele faz você esquecer a última habilidade, mas dá para interromper. Volte por volta do nível 15. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

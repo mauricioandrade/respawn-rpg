@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/fiscal.tres" id="fiscal"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("fiscal")
+text = "Documento com foto. Caneta transparente. Silêncio. Eu vejo tudo, menos piscar."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Doutor, com um olho desse o senhor lê a bomba lá da esquina.",
+&"dodo": "Colega, eu aplico prova há vinte anos. O senhor assusta até o professor.",
+&"daniel": "Anticheat com raio laser. Finalmente levaram a sério.",
+&"gustavo": "Moço, eu só vim entregar o lápis que eu peguei emprestado.",
+&"serginho": "Meu chefe também vigiava assim. E ele tinha dois olhos.",
+&"rael": "Que olho lindo. Alguém já te disse isso? Imaginei que não.",
+&"mauricio": "Exijo ver o edital. Sem edital, essa fiscalização é nula.",
+&"anderson": "Isso aí é uma lente de scanner. Deve estar precisando de limpeza.",
+&"pedro": "Fica me olhando não, que eu perco a contagem da série!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("fiscal")
+text = "Conversando durante a prova. Zero."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele confisca magia, mas dá para interromper. No final, proíbe itens. Volte por volta do nível 9. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

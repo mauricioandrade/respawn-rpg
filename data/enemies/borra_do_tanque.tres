@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/borra_do_tanque.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/tres_de_uma_vez.tres" id="fx_tres_de_uma_vez"]
+[ext_resource type="Resource" path="res://data/effects/golfada.tres" id="fx_golfada"]
+[ext_resource type="Resource" path="res://data/effects/baforada.tres" id="fx_baforada"]
+[ext_resource type="Resource" path="res://data/effects/reabastecer.tres" id="fx_reabastecer"]
+[ext_resource type="Resource" path="res://data/effects/respingo.tres" id="fx_respingo"]
+
+[sub_resource type="Resource" id="tres_bocas"]
+script = ExtResource("2")
+id = &"tres_bocas"
+display_name = "Três Bocas"
+power = 42.0
+effect = ExtResource("fx_tres_de_uma_vez")
+
+[sub_resource type="Resource" id="mangueirada"]
+script = ExtResource("2")
+id = &"mangueirada"
+display_name = "Mangueirada"
+power = 30.0
+effect = ExtResource("fx_golfada")
+floor_effect = 1
+
+[sub_resource type="Resource" id="arroto_aceso"]
+script = ExtResource("2")
+id = &"arroto_aceso"
+display_name = "Arroto Aceso"
+power = 51.0
+effect = ExtResource("fx_baforada")
+is_heavy = true
+floor_effect = 2
+
+[sub_resource type="Resource" id="completa_o_nivel"]
+script = ExtResource("2")
+id = &"completa_o_nivel"
+display_name = "Completa o Nível"
+power = 0.0
+effect = ExtResource("fx_reabastecer")
+heal_ratio = 0.05
+concentration = 0.05
+
+[sub_resource type="Resource" id="gosminha"]
+script = ExtResource("2")
+id = &"gosminha"
+display_name = "Gosminha"
+power = 4.0
+effect = ExtResource("fx_respingo")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("tres_bocas"), SubResource("mangueirada"), SubResource("arroto_aceso")])
+announcement = "As três bocas falam ao mesmo tempo."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("completa_o_nivel"), SubResource("tres_bocas"), SubResource("mangueirada"), SubResource("arroto_aceso")])
+announcement = "A bomba engolida voltou a girar!"
+
+[resource]
+script = ExtResource("1")
+id = &"borra_do_tanque"
+display_name = "Borra do Tanque"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 560.0
+attack = 48.0
+defense = 18.0
+level = 12
+experience = 110
+coins = 90
+fire_multiplier = 1.5
+extra_move = SubResource("gosminha")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

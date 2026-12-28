@@ -16,6 +16,7 @@ python3 inimigos_escola.py
 python3 inimigos_deserto.py
 python3 inimigos_torre.py
 python3 inimigos_castelo.py
+python3 criaturas.py
 python3 generais.py
 python3 rival.py
 python3 diretora.py

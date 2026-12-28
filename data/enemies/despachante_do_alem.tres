@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/despachante_do_alem.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/macada.tres" id="fx_macada"]
+[ext_resource type="Resource" path="res://data/effects/corte_salarial.tres" id="fx_corte_salarial"]
+[ext_resource type="Resource" path="res://data/effects/papelada.tres" id="fx_papelada"]
+[ext_resource type="Resource" path="res://data/effects/carimbo_gigante.tres" id="fx_carimbo_gigante"]
+[ext_resource type="Resource" path="res://data/effects/carimbada.tres" id="fx_carimbada"]
+
+[sub_resource type="Resource" id="pastada"]
+script = ExtResource("2")
+id = &"pastada"
+display_name = "Pastada"
+power = 42.0
+effect = ExtResource("fx_macada")
+
+[sub_resource type="Resource" id="taxa_de_urgencia"]
+script = ExtResource("2")
+id = &"taxa_de_urgencia"
+display_name = "Taxa de Urgência"
+power = 30.0
+effect = ExtResource("fx_corte_salarial")
+coin_ratio = 0.1
+heal_per_theft = 0.02
+
+[sub_resource type="Resource" id="tres_vias"]
+script = ExtResource("2")
+id = &"tres_vias"
+display_name = "Três Vias"
+power = 32.0
+effect = ExtResource("fx_papelada")
+power_per_use = 4.0
+
+[sub_resource type="Resource" id="firma_reconhecida"]
+script = ExtResource("2")
+id = &"firma_reconhecida"
+display_name = "Firma Reconhecida"
+power = 50.0
+effect = ExtResource("fx_carimbo_gigante")
+is_heavy = true
+breaks_barrier = true
+
+[sub_resource type="Resource" id="clipada"]
+script = ExtResource("2")
+id = &"clipada"
+display_name = "Clipada"
+power = 4.0
+effect = ExtResource("fx_carimbada")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("pastada"), SubResource("taxa_de_urgencia"), SubResource("firma_reconhecida")])
+announcement = "Ele abriu a pasta. Tem o seu nome lá."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("tres_vias"), SubResource("taxa_de_urgencia"), SubResource("firma_reconhecida")])
+announcement = "Faltou um documento! Volta para o começo!"
+
+[resource]
+script = ExtResource("1")
+id = &"despachante_do_alem"
+display_name = "Despachante do Além"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 530.0
+attack = 53.0
+defense = 19.0
+level = 15
+experience = 130
+coins = 110
+extra_move = SubResource("clipada")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

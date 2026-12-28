@@ -21,6 +21,8 @@
 [ext_resource type="Resource" path="res://data/enemies/besouro_de_betume.tres" id="besouro_de_betume_tres"]
 [ext_resource type="Resource" path="res://data/enemies/minhoca_de_graxa.tres" id="minhoca_de_graxa_tres"]
 [ext_resource type="Resource" path="res://data/enemies/diabrete_da_brasa.tres" id="diabrete_da_brasa_tres"]
+[ext_resource type="Resource" path="res://data/enemies/borra_do_tanque.tres" id="borra_do_tanque_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/3c_borra.tres" id="3c_borra_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3c_png")
@@ -573,6 +575,20 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("besouro_de_betume_tr
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.6, 0, 1.6)
 id = &"3c_diabrete"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("diabrete_da_brasa_tres"), ExtResource("minhoca_de_graxa_tres")])
+
+[node name="Sludge" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -1.9)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Sludge" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, -3.6)
+id = &"3c_borra"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("borra_do_tanque_tres")])
+patrol_range = 0.0
+challenge = ExtResource("3c_borra_tres")
+wake_point = NodePath("../../ExaminePoints/Sludge")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.6)

@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/fiscal_de_prova.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/jato_de_tinta.tres" id="fx_jato_de_tinta"]
+[ext_resource type="Resource" path="res://data/effects/banco_de_horas.tres" id="fx_banco_de_horas"]
+[ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
+[ext_resource type="Resource" path="res://data/effects/chamada.tres" id="fx_chamada"]
+
+[sub_resource type="Resource" id="olhar_severo"]
+script = ExtResource("2")
+id = &"olhar_severo"
+display_name = "Olhar Severo"
+power = 38.0
+effect = ExtResource("fx_jato_de_tinta")
+
+[sub_resource type="Resource" id="confisca_a_cola"]
+script = ExtResource("2")
+id = &"confisca_a_cola"
+display_name = "Confisca a Cola"
+power = 24.0
+effect = ExtResource("fx_banco_de_horas")
+concentration = 0.06
+magic_drain = 6
+dry_multiplier = 1.3
+
+[sub_resource type="Resource" id="questao_anulada"]
+script = ExtResource("2")
+id = &"questao_anulada"
+display_name = "Questão Anulada"
+power = 52.0
+effect = ExtResource("fx_indeferimento")
+is_heavy = true
+breaks_barrier = true
+
+[sub_resource type="Resource" id="faltam_cinco_minutos"]
+script = ExtResource("2")
+id = &"faltam_cinco_minutos"
+display_name = "Faltam 5 Minutos"
+power = 30.0
+effect = ExtResource("fx_chamada")
+power_per_use = 3.0
+
+[sub_resource type="Resource" id="pigarro"]
+script = ExtResource("2")
+id = &"pigarro"
+display_name = "Pigarro"
+power = 4.0
+effect = ExtResource("fx_chamada")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("olhar_severo"), SubResource("confisca_a_cola"), SubResource("questao_anulada")])
+announcement = "Caneta azul ou preta. Podem começar."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("faltam_cinco_minutos"), SubResource("confisca_a_cola"), SubResource("questao_anulada")])
+ban = 2
+announcement = "Todo o material embaixo da carteira! Agora!"
+
+[resource]
+script = ExtResource("1")
+id = &"fiscal_de_prova"
+display_name = "Fiscal de Prova"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 430.0
+attack = 42.0
+defense = 16.0
+level = 9
+experience = 80
+coins = 70
+extra_move = SubResource("pigarro")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

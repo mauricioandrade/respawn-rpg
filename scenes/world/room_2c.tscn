@@ -23,6 +23,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/repetente.tres" id="repetente_tres"]
 [ext_resource type="Resource" path="res://data/enemies/inspetor_de_osso.tres" id="inspetor_de_osso_tres"]
+[ext_resource type="Resource" path="res://data/enemies/apostila_faminta.tres" id="apostila_faminta_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/2c_apostila.tres" id="2c_apostila_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2c_png")
@@ -528,6 +530,20 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("repetente_tres"), Ex
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.4, 0, 1.6)
 id = &"2c_inspetor"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("inspetor_de_osso_tres"), ExtResource("repetente_tres")])
+
+[node name="Textbook" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -2.0)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Textbook" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -3.7)
+id = &"2c_apostila"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("apostila_faminta_tres")])
+patrol_range = 0.0
+challenge = ExtResource("2c_apostila_tres")
+wake_point = NodePath("../../ExaminePoints/Textbook")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.6)

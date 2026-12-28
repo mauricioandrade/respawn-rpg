@@ -1,6 +1,17 @@
 extends GutTest
 ## Encontros do mapa: somem depois de vencidos, e fugir devolve o herói afastado.
 
+## Sala, nome da criatura nela, luta e inimigo.
+const CREATURES: Array[Array] = [
+	["room_1b", "Boulder", &"1b_pedregulho", &"pedregulho_aposentado"],
+	["room_2b", "Proctor", &"2b_fiscal", &"fiscal_de_prova"],
+	["room_2c", "Textbook", &"2c_apostila", &"apostila_faminta"],
+	["room_3a", "Lizard", &"3a_calango", &"calango_turbinado"],
+	["room_3c", "Sludge", &"3c_borra", &"borra_do_tanque"],
+	["room_4a", "Broker", &"4a_despachante", &"despachante_do_alem"],
+	["room_4b", "MemoryThief", &"4b_ladrao", &"ladrao_de_lembrancas"],
+]
+
 
 func after_each() -> void:
 	GameState.reset()
@@ -80,6 +91,22 @@ func test_dragon_sleeps_until_the_hero_pokes_it() -> void:
 	assert_false((quiet_room.get_node("ExaminePoints/Dragon") as ExaminePoint).is_active)
 
 
+func test_creatures_fight_only_when_challenged(creature: Array = use_parameters(CREATURES)) -> void:
+	var room := _open(creature[0])
+	var point: ExaminePoint = room.get_node("ExaminePoints/%s" % creature[1])
+	var encounter: Encounter = room.get_node("Encounters/%s" % creature[1])
+	assert_eq(encounter.id, creature[2])
+	assert_eq(encounter.enemies[0].id, creature[3])
+	assert_eq(encounter.wake_point, point, "não basta passar perto")
+	assert_eq(encounter.patrol_range, 0.0)
+	for hero: StringName in WorldRooms.HEROES:
+		for line: DialogueLine in encounter.challenge.lines_for(hero):
+			assert_ne(line.text_for(hero), "", "%s sem fala" % hero)
+	_hero_with([creature[2]])
+	var quiet := _open(creature[0])
+	assert_false((quiet.get_node("ExaminePoints/%s" % creature[1]) as ExaminePoint).is_active, "vencida, não chama mais")
+
+
 func test_hydra_guards_the_chest() -> void:
 	var guarded := _open("room_1i")
 	assert_not_null((guarded.get_node("ExaminePoints/Chest") as ExaminePoint).data, "só comenta")
@@ -89,7 +116,7 @@ func test_hydra_guards_the_chest() -> void:
 
 
 func test_every_sheet_stands_on_the_ground() -> void:
-	for id: String in ["gosma_de_musgo", "dragao_da_reserva", "minotauro_perdido", "hidra_do_lago", "fornalheiro", "devorador_de_curriculos", "superintendente_do_abismo"]:
+	for id: String in ["gosma_de_musgo", "dragao_da_reserva", "minotauro_perdido", "hidra_do_lago", "fornalheiro", "devorador_de_curriculos", "superintendente_do_abismo", "pedregulho_aposentado", "apostila_faminta", "fiscal_de_prova", "borra_do_tanque", "calango_turbinado", "despachante_do_alem", "ladrao_de_lembrancas"]:
 		var sheet: Texture2D = (load("res://data/enemies/%s.tres" % id) as EnemyData).battle_sheet
 		var frame := Rect2i(0, 0, sheet.get_width() / FrameSet.of_enemy(sheet).count, sheet.get_height())
 		var used: Rect2i = sheet.get_image().get_region(frame).get_used_rect()

@@ -550,8 +550,11 @@ func test_every_enemy_sheet_matches_its_frame_set() -> void:
 		var sheets: Array = enemy.phases.map(func(phase: EnemyPhaseData) -> Texture2D: return phase.sheet)
 		sheets.append_array([enemy.battle_sheet, enemy.broken_sheet])
 		for sheet: Texture2D in sheets.filter(func(it: Texture2D) -> bool: return it != null):
-			var frame_width: float = float(sheet.get_width()) / FrameSet.of_enemy(sheet).count
-			assert_between(frame_width / sheet.get_height(), 1.2, 1.6, file)
+			var count: int = FrameSet.of_enemy(sheet).count
+			var frame_width: float = float(sheet.get_width()) / count
+			# As criaturas largas só existem na folha longa.
+			var widest: float = 2.0 if count == 12 else 1.6
+			assert_between(frame_width / sheet.get_height(), 1.2, widest, file)
 
 
 ## Só o gigante, que luta sozinho, leva a placa para o canto. Em grupo elas ficariam uma sobre a outra.
