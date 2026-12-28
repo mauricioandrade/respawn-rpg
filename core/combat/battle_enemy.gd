@@ -26,6 +26,7 @@ var _move_index: int = 0
 var _uses: Dictionary[StringName, int] = {}
 # Quem acabou de perder a vez não perde a seguinte, senão nunca mais agiria.
 var _just_skipped: bool = false
+var _has_talked: bool = false
 
 
 func _init(enemy_data: EnemyData, life_multiplier: float) -> void:
@@ -161,6 +162,14 @@ func advance_phase() -> bool:
 		return false
 	phase = wanted
 	_move_index = 0
+	return true
+
+
+## Chegou à hora da conversa? Só devolve true uma vez por luta, e nunca do fundo do óleo.
+func starts_talk() -> bool:
+	if _has_talked or data.talk == null or is_submerged or life > max_life * data.talk_life:
+		return false
+	_has_talked = true
 	return true
 
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rei_inventario_surpresa.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_proposta_serginho.tres" id="answer"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,4 @@ life_ratio = 0.15
 taunt = "Um estoque onde nada sai do lugar. Nunca."
 is_heavy = true
 gauge_change = -100
+answer = ExtResource("answer")

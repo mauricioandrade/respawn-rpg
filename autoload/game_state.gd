@@ -26,6 +26,8 @@ var mode: ModeData
 var progress: HeroProgress
 ## Batalha que a cena de batalha deve abrir.
 var battle: BattleRequest
+## O momento em que o herói falou na última luta, para a próxima não repetir. Não vai para o save.
+var last_battle_moment: int = BattleChatter.NOTHING
 var saves := SaveRepository.new(SAVE_DIRECTORY)
 ## Final que a cena de final deve mostrar.
 var ending: EndingData
@@ -45,6 +47,7 @@ func begin(chosen_hero: HeroData, chosen_mode: ModeData, saved: ProgressSnapshot
 	hero = chosen_hero
 	mode = chosen_mode
 	battle = null
+	last_battle_moment = BattleChatter.NOTHING
 	progress = HeroProgress.new(chosen_hero.battle, CONFIG)
 	if saved != null:
 		progress.restore(saved)

@@ -64,6 +64,7 @@ enum Type {
 	SUMMON_ATTACK, ## amount: qual deles, a partir de 0
 	SUMMON_HEAL, ## amount: qual deles, a partir de 0; a cura vem no HEAL seguinte
 	SUMMON_ENDED, ## amount: qual deles saiu, a partir de 0
+	TALK, ## target: inimigo que chegou à vida em que conversa com o herói
 	REVIVED, ## o herói caiu e levantou; key: a peça que o levantou; a cura vem no HEAL seguinte
 	DEATH,
 	FINISHED, ## amount: Battle.Outcome

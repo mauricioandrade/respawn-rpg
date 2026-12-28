@@ -34,6 +34,7 @@ extends Resource
 
 @export_group("Batalha")
 @export var battle: HeroBattleData
+@export var battle_lines: BattleLines
 
 
 func sheet_for(in_earth_clothes: bool) -> Texture2D:

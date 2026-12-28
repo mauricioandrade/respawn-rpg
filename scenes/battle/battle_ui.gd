@@ -27,6 +27,7 @@ const PLATE_GAP: float = 2.0
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
 var _is_waiting: bool = false
+var _balloon := SpeechBalloon.new()
 
 @onready var menu: BattleMenu = $Screen/Menu
 @onready var status: BattleStatus = $Screen/Status
@@ -46,6 +47,9 @@ var _is_waiting: bool = false
 func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorData) -> void:
 	_camera = camera
 	_hero_name.text = hero_data.display_name
+	_screen.add_child(_balloon)
+	# Atrás do quadro de fim de luta.
+	_screen.move_child(_balloon, _ending.get_index())
 	status.setup(battle.hero, hero_data.accent)
 	menu.setup(battle, ground)
 	menu.description_changed.connect(func(text: String) -> void: _description.text = text)
@@ -92,6 +96,11 @@ func say(text: String) -> void:
 	_message_box.visible = text != ""
 	_message_box.size.y = MESSAGE_HEIGHT + (_message.get_line_count() - 1) * LINE_STEP
 	_message_box.queue_redraw()
+
+
+## O herói fala sem parar a luta. Devolve quanto tempo a frase fica.
+func speak(text: String, head: Vector3) -> float:
+	return _balloon.say(text, _to_screen(head))
 
 
 ## turns: quantos o fogo ainda dura.

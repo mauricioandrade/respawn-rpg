@@ -7,6 +7,10 @@ const DEFAULT_MODE: ModeData = preload("res://data/modes/aventura.tres")
 const DEFAULT_ENEMY: EnemyData = preload("res://data/enemies/gosma_de_musgo.tres")
 const DEFAULT_ROOM: String = "res://scenes/world/room_1a.tscn"
 const CONFIG: CombatConfig = preload("res://data/combat_config.tres")
+const CHATTER: ChatterConfig = preload("res://data/chatter_config.tres")
+const DIALOGUE_UI: PackedScene = preload("res://scenes/ui/dialogue_ui.tscn")
+## Marca no progresso as conversas que já aconteceram, para a revanche não repetir.
+const TALKED: String = "fala_%s"
 const SCOLDS: ScoldData = preload("res://data/god/broncas.tres")
 
 const AREA_PACE: float = 0.3
@@ -15,6 +19,8 @@ const READING_PACE: float = 0.02
 
 ## Folga a partir da qual o inimigo ocupa a tela toda. Se luta sozinho, a placa dele vai para o canto.
 const GIANT_BULK: float = 1.9
+## O balão fica acima do cabelo e do boné.
+const BALLOON_LIFT := Vector3(0.0, 0.55, 0.0)
 const HERO_PLACE := Vector3(4.6, 0.0, -1.0)
 const ENEMY_PLACES: Array[Array] = [
 	[Vector3(-4.2, 0, -1.0)],
@@ -76,6 +82,8 @@ var _enemy_units: Array[BattleUnit] = []
 var _enemy_life: Array[float] = []
 var _skill: SkillData
 var _item: ItemData
+var _dialogue: DialogueUI = DIALOGUE_UI.instantiate()
+var _chatter: BattleChatter
 # Efeito do golpe em andamento: diz o peso do próximo dano.
 var _effect: EffectData
 # Doses de cada tipo no herói: o desenho em volta dele é um só.
@@ -111,10 +119,13 @@ func _ready() -> void:
 	battle.purse = progress.coins
 	_stage.add_child(_floor)
 	_place_units()
+	add_child(_dialogue)
+	_chatter = BattleChatter.new(_hero_data.battle_lines, CHATTER, has_boss, GameState.last_battle_moment, rng)
 	_ui.setup(_hero_data, battle, _camera, CONFIG.ground)
 	_ui.menu.action_chosen.connect(_on_action_chosen)
 	_ui.say("")
 	await get_tree().process_frame
+	_speak(BattleLines.Moment.START)
 	_run(battle.start())
 
 
@@ -164,8 +175,11 @@ func _run(events: Array[BattleEvent]) -> void:
 		Battle.Outcome.ONGOING:
 			_ui.say("")
 			_ui.status.set_actions(battle.actions_left)
+			if _chatter.is_low(battle.hero.life, battle.hero.max_life):
+				_speak(BattleLines.Moment.LOW_LIFE)
 			_ui.menu.open()
 		Battle.Outcome.VICTORY:
+			await _pause(_speak(BattleLines.Moment.VICTORY))
 			await _show_victory()
 			leave.call(battle.outcome)
 		Battle.Outcome.FLED:
@@ -177,6 +191,24 @@ func _run(events: Array[BattleEvent]) -> void:
 			leave.call(battle.outcome)
 		Battle.Outcome.DEFEAT:
 			await _show_defeat()
+
+
+# Devolve quanto tempo a frase fica na tela. Zero: ele não disse nada.
+func _speak(moment: BattleLines.Moment) -> float:
+	var text: String = _chatter.line_for(moment)
+	GameState.last_battle_moment = _chatter.last_moment
+	return _ui.speak(text, _head(BattleEvent.HERO) + BALLOON_LIFT) if text != "" else 0.0
+
+
+# Uma vez na campanha. Já fica salvo, porque perder a luta volta ao último save.
+func _talk_once(id: StringName, dialogue: DialogueData) -> void:
+	var mark := StringName(TALKED % id)
+	if dialogue == null or GameState.progress.is_cleared(mark):
+		return
+	GameState.progress.clear(mark)
+	GameState.save()
+	_ui.say("")
+	await _dialogue.play(dialogue)
 
 
 func _show_victory() -> void:
@@ -354,6 +386,7 @@ func _play(event: BattleEvent) -> void:
 			_ui.plate(event.target).block_intent()
 			_ui.say("%s perdeu a concentração!" % battle.enemies[event.target].data.display_name)
 			_ui.pop_number(_head(event.target) + Vector3.UP * 0.6, "Interrompeu!", EnemyPlate.SPELL)
+			_speak(BattleLines.Moment.SPELL_BROKEN)
 			await _effects.play(BREAK_EFFECT, _hero_unit, [_enemy_units[event.target]])
 			await _pause(0.4)
 		BattleEvent.Type.ENEMY_HEALED:
@@ -462,6 +495,9 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.SUMMON_ENDED:
 			_spirits.remove(int(event.amount))
 			await _pause(0.4)
+		BattleEvent.Type.TALK:
+			var talker: EnemyData = battle.enemies[event.target].data
+			await _talk_once(talker.id, talker.talk)
 		BattleEvent.Type.REVIVED:
 			_ui.say("%s acende e segura a queda!" % battle.spent_gear.display_name)
 			_effect = battle.spent_gear.effect
@@ -484,6 +520,7 @@ func _play_action(event: BattleEvent) -> void:
 		if not move.taunt.is_empty():
 			_ui.say(move.taunt)
 			await _pause(1.0 + move.taunt.length() * READING_PACE)
+			await _talk_once(move.id, move.answer)
 		_ui.say("%s usa %s!" % [enemy.data.display_name, move.display_name.trim_suffix("!")])
 		_ui.plate(event.source).clear_intent()
 		await _pause(0.2)

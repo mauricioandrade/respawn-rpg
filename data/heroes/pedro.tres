@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/herois/pedro_batalha.png" id="5"]
 [ext_resource type="Texture2D" path="res://assets/herois/pedro_terra.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/retratos/pedro_terra.png" id="7"]
+[ext_resource type="Resource" path="res://data/battle_lines/pedro.tres" id="battle_lines"]
 
 [resource]
 script = ExtResource("1")
@@ -30,3 +31,4 @@ life_bars = 5
 magic_bars = 5
 defense_bars = 3
 battle = ExtResource("4")
+battle_lines = ExtResource("battle_lines")

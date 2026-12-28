@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/effects/chamada.tres" id="fx_chamada"]
 [ext_resource type="Resource" path="res://data/effects/reguada.tres" id="fx_reguada"]
 [ext_resource type="Resource" path="res://data/effects/suspensao.tres" id="fx_suspensao"]
+[ext_resource type="Resource" path="res://data/dialogues/2g_meio.tres" id="talk"]
 
 [sub_resource type="Resource" id="regua"]
 script = ExtResource("2")
@@ -96,3 +97,4 @@ phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2"), 
 level = 9
 experience = 180
 coins = 60
+talk = ExtResource("talk")

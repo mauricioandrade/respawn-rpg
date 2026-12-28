@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
 [ext_resource type="Resource" path="res://data/effects/serrada.tres" id="fx_serrada"]
 [ext_resource type="Resource" path="res://data/effects/sofrencia.tres" id="fx_sofrencia"]
+[ext_resource type="Resource" path="res://data/dialogues/4g_meio_rael.tres" id="talk"]
 
 [sub_resource type="Resource" id="rival_serrada"]
 script = ExtResource("2")
@@ -87,3 +88,4 @@ experience = 400
 coins = 100
 extra_move = SubResource("reflexo")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+talk = ExtResource("talk")

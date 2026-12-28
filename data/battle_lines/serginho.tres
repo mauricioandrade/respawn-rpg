@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleLines" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/battle_lines.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+texts = Dictionary[int, String]({
+0: "Vou organizar isso aqui.",
+1: "Minha coluna, não.",
+2: "Fora do prazo!",
+3: "Tudo no lugar."
+})

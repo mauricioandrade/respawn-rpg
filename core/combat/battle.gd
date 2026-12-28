@@ -354,6 +354,8 @@ func _finish_turn() -> void:
 		# Só entre um turno e outro: a proibição nunca muda no meio da vez do herói.
 		if enemies[i].advance_phase():
 			_emit(BattleEvent.Type.PHASE_STARTED, i, BattleEvent.HERO, enemies[i].phase)
+		if enemies[i].starts_talk():
+			_emit(BattleEvent.Type.TALK, BattleEvent.HERO, i)
 	_ailments_hurt()
 	_drinks_work()
 	var barrier: ActiveBarrier = hero.age_barrier()

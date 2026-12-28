@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rei_indulto.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_proposta_mauricio.tres" id="answer"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,4 @@ life_ratio = 0.15
 taunt = "Cargo vitalício. Sem prova, sem edital."
 is_heavy = true
 mark_loss = 0.5
+answer = ExtResource("answer")

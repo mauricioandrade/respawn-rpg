@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rei_conselho_de_classe.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_proposta_dodo.tres" id="answer"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,4 @@ life_ratio = 0.15
 taunt = "Uma turma que presta atenção. Trinta alunos, em silêncio."
 is_heavy = true
 gauge_change = -100
+answer = ExtResource("answer")

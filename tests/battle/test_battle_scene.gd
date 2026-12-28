@@ -61,6 +61,8 @@ func _play(scene: BattleScene, option: int) -> void:
 			return
 		if (interface.get_node("Screen/Ending") as Control).visible:
 			_press(interface, &"ui_accept")
+		elif scene._dialogue.is_playing:
+			_press(scene._dialogue, &"ui_accept")
 		elif interface.menu.visible:
 			for step: int in option:
 				_press(interface.menu, &"move_down")
@@ -315,6 +317,68 @@ func test_every_item_and_the_candle_play_to_the_end() -> void:
 	await _menu(scene._ui.menu)
 	assert_eq(battle.spent_gear, candle)
 	assert_true(battle.hero.is_alive())
+
+
+## A conversa para a luta, toca uma vez e não volta na revanche.
+func test_boss_talks_with_every_hero_only_once(hero: StringName = use_parameters(HEROES)) -> void:
+	for id: String in ["javali_de_musgo", "diretora_espectral", "verme_da_refinaria", "rival_%s" % hero, "rei_%s" % hero]:
+		var boss := _enemy(id, 9999.0)
+		boss.attack = 0.1
+		for rematch: bool in [false, true]:
+			if not rematch:
+				GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/aventura.tres"))
+			GameState.battle = BattleRequest.new([boss] as Array[EnemyData], "res://scenes/world/room_1a.tscn", Vector3.ZERO)
+			var scene: BattleScene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+			add_child(scene)
+			var enemy: EnemyData = scene.battle.enemies[0].data
+			var line_count: int = 0
+			if enemy.talk != null:
+				assert_eq(enemy.talk.lines_for(hero).size(), 2, id)
+				scene._talk_once(enemy.id, enemy.talk)
+				line_count = 2
+			else:
+				var offer: EnemyMoveData = enemy.phases[2].moves.filter(func(move: EnemyMoveData) -> bool: return move.answer != null)[0]
+				assert_eq(offer.answer.lines_for(hero).size(), 1, id)
+				scene._talk_once(offer.id, offer.answer)
+				line_count = 1
+			assert_eq(scene._dialogue.is_playing, not rematch, id)
+			for i: int in line_count * 2:
+				if scene._dialogue.is_playing:
+					var text: Label = scene._dialogue.get_node("Box/Text")
+					assert_lte(text.get_line_count(), 3, text.text)
+					_press(scene._dialogue, &"ui_accept")
+			assert_false(scene._dialogue.is_playing)
+			scene.free()
+
+
+func test_the_fight_waits_for_the_conversation() -> void:
+	var boss := _enemy("javali_de_musgo", 5000.0)
+	boss.attack = 0.1
+	var scene := _open(&"rael", [boss])
+	await _menu(scene._ui.menu)
+	scene.battle.enemies[0].life = 2000.0
+	scene._ui.menu._choose(BattleAction.defend())
+	await _menu(scene._ui.menu)
+	scene._ui.menu._choose(BattleAction.defend())
+	while not scene._dialogue.is_playing:
+		await get_tree().process_frame
+	await wait_process_frames(5)
+	assert_false(scene._ui.menu.visible)
+	while scene._dialogue.is_playing:
+		_press(scene._dialogue, &"ui_accept")
+	await _menu(scene._ui.menu)
+	assert_eq(scene.battle.actions_left, 2)
+
+
+func test_every_short_line_fits_over_the_hero(hero: StringName = use_parameters(HEROES)) -> void:
+	var lines: BattleLines = (load("res://data/heroes/%s.tres" % hero) as HeroData).battle_lines
+	assert_eq(lines.texts.size(), BattleLines.Moment.size())
+	var scene := _open(hero, [_enemy("lobo_cinzento")])
+	for text: String in lines.texts.values():
+		scene._ui.speak(text, scene._head(BattleEvent.HERO) + BattleScene.BALLOON_LIFT)
+		var balloon: SpeechBalloon = scene._ui._balloon
+		assert_lte(balloon._label.get_line_count(), 3, text)
+		assert_true(Rect2(0, 0, 480, 190).encloses(balloon.get_rect()), "%s %s" % [text, balloon.get_rect()])
 
 
 func test_defeat_does_not_spend_the_bag() -> void:

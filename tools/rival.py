@@ -1,5 +1,6 @@
 """O Rival, chefe da regiao 4: a sombra do heroi escolhido, feita da folha de batalha dele e virada para a direita.
-Uso: python3 tools/rival.py [pasta de saida]"""
+Os retratos dele, para a conversa no meio da luta, saem do retrato do heroi do mesmo jeito.
+Uso: python3 tools/rival.py [pasta de assets]"""
 import os, sys
 import numpy as np
 from PIL import Image
@@ -22,5 +23,7 @@ def folha(heroi):
     for i in range(6): b.paste(sombra(f.crop((i*128,0,i*128+128,96)).transpose(Image.FLIP_LEFT_RIGHT)),(i*128,0))
     return b
 if __name__=='__main__':
-    saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(RAIZ,'assets','inimigos')
-    for h in HEROIS: folha(h).save(f'{saida}/rival_{h}.png')
+    saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(RAIZ,'assets')
+    for h in HEROIS:
+        folha(h).save(f'{saida}/inimigos/rival_{h}.png')
+        sombra(Image.open(f'{RAIZ}/assets/retratos/{h}.png').transpose(Image.FLIP_LEFT_RIGHT)).save(f'{saida}/retratos/rival_{h}.png')

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rei_derrota_automatica.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_proposta_daniel.tres" id="answer"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,4 @@ life_ratio = 0.15
 taunt = "Um time que nunca erra. Você nem precisa jogar."
 is_heavy = true
 gauge_change = 40
+answer = ExtResource("answer")

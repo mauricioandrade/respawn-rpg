@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://data/effects/reflexo.tres" id="fx_reflexo"]
 [ext_resource type="Resource" path="res://data/effects/reprovado.tres" id="fx_reprovado"]
 [ext_resource type="Resource" path="res://data/effects/silencio_na_sala.tres" id="fx_silencio_na_sala"]
+[ext_resource type="Resource" path="res://data/dialogues/4g_meio_dodo.tres" id="talk"]
 
 [sub_resource type="Resource" id="rival_espadada"]
 script = ExtResource("2")
@@ -85,3 +86,4 @@ experience = 400
 coins = 100
 extra_move = SubResource("reflexo")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+talk = ExtResource("talk")

@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/effects/investida.tres" id="fx_investida"]
 [ext_resource type="Resource" path="res://data/effects/coice.tres" id="fx_coice"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/javali_seco.png" id="seco"]
+[ext_resource type="Resource" path="res://data/dialogues/1h_meio.tres" id="talk"]
 
 [sub_resource type="Resource" id="presada"]
 script = ExtResource("2")
@@ -52,3 +53,4 @@ broken_sheet = ExtResource("seco")
 level = 5
 experience = 60
 coins = 40
+talk = ExtResource("talk")

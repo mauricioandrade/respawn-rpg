@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/diretora.tres" id="diretora"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("diretora")
+text = "Cem anos nesta sala e ninguém nunca me interrompeu. Quem o senhor pensa que é?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Alguém que também ficou depois do horário. Só que eu vou para casa.",
+&"dodo": "Um professor. A senhora também era, antes de trancar a porta.",
+&"daniel": "O aluno que ninguém queria no grupo. Hoje eu vim fazer sozinho.",
+&"gustavo": "Depende, moça. A senhora está cobrando alguma coisa?",
+&"serginho": "O cara que apaga a luz no fim. Já passou da hora.",
+&"rael": "Alguém que ficaria mais cem anos, se a senhora pedisse direito.",
+&"mauricio": "A defesa. E a defesa pede a palavra.",
+&"anderson": "A manutenção. Me chamaram há cem anos. Desculpa a demora.",
+&"pedro": "Seu novo personal! E a primeira lição é descansar!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

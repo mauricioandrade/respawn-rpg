@@ -10,6 +10,8 @@ extends Resource
 @export var effect: EffectData
 ## O que ele diz antes de bater. Vazio: não diz nada.
 @export var taunt: String
+## O que o herói responde ao taunt, na primeira vez da campanha.
+@export var answer: DialogueData
 
 @export_group("Magia")
 ## Falha se ele perder esta parte da vida máxima antes de lançar. 0: é golpe comum.

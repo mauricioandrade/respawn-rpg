@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Javali bufa, risca o chão com a pata e olha para você de outro jeito."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Calma, parceiro. Eu também acordo assim no turno da noite.",
+&"dodo": "Bufou para o professor? Isso vai para a agenda.",
+&"daniel": "Segunda fase. Eu sabia. Sempre tem segunda fase.",
+&"gustavo": "Uai, ficou bravo? Moço, eu nem cheguei a pedir emprestado.",
+&"serginho": "Está riscando o piso. Alguém vai ter que encerar isso.",
+&"rael": "Esse olhar eu conheço. É de quem vai embora sem explicar.",
+&"mauricio": "Conste nos autos: o réu bufou.",
+&"anderson": "Barulho novo. Barulho novo nunca é coisa boa.",
+&"pedro": "Isso! Respira! Agora solta tudo na próxima!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

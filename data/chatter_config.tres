@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ChatterConfig" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/chatter_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+common_limit = 1
+boss_limit = 2
+chances = Dictionary[int, float]({
+0: 0.35,
+1: 1.0,
+2: 1.0,
+3: 0.6
+})
+low_life = 0.3

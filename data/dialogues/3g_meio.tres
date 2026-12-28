@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Verme se enrola na válvula, tenta girar e não consegue. Depois se vira para você."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Ele quer fechar o tanque. Eu já tentei fechar um posto assim, na raça.",
+&"dodo": "Ele não está atacando a válvula. Presta atenção, turma. Presta atenção.",
+&"daniel": "Espera. O chefe está fazendo uma missão. Eu sou o chefe dele?",
+&"gustavo": "O bicho está trabalhando, e eu aqui atrapalhando. Que vergonha.",
+&"serginho": "Ele está tentando arrumar. Eu conheço esse desespero.",
+&"rael": "Ele abraça e ela não abraça de volta. Eu sei, amigo. Eu sei.",
+&"mauricio": "Surge um fato novo. Pena que o réu não para de me morder.",
+&"anderson": "Rosca espanada. Não vai girar assim. Deixa eu chegar perto!",
+&"pedro": "Pegada errada! Eu te ajudo na próxima, mas para de me morder!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

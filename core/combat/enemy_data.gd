@@ -19,6 +19,11 @@ extends Resource
 ## Etapas em ordem, para chefe. Com elas, os golpes vêm da etapa, não de moves.
 @export var phases: Array[EnemyPhaseData] = []
 
+@export_group("Conversa")
+## Uma vez na campanha, entre dois turnos, quando a vida dele cai até talk_life. null: não conversa.
+@export var talk: DialogueData
+@export var talk_life: float = 0.5
+
 @export_group("Couraça")
 ## Quando um golpe consome este estado, a couraça quebra. Vazio: não tem couraça.
 @export var shell_breaker: StringName

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rei_suprimento_em_falta.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_proposta_anderson.tres" id="answer"]
 
 [resource]
 script = ExtResource("1")
@@ -12,3 +13,4 @@ life_ratio = 0.15
 taunt = "Uma impressora que nunca trava."
 is_heavy = true
 empties_ink = true
+answer = ExtResource("answer")

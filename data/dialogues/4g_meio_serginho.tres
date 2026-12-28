@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/rival_serginho.tres" id="rival_serginho"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("rival_serginho")
+text = "Está tudo torto lá fora. Aqui dentro, não."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Eu sei. Eu vou aprender a deixar uma lata torta. Uma."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

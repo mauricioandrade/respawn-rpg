@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rei_racionamento.tres" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_proposta_binga.tres" id="answer"]
 
 [resource]
 script = ExtResource("1")
@@ -13,3 +14,4 @@ taunt = "Gerente do posto. Sala com ar-condicionado."
 is_heavy = true
 magic_drain = 12
 dry_multiplier = 1.4
+answer = ExtResource("answer")
