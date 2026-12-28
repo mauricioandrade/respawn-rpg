@@ -42,6 +42,25 @@ def salao(seed,meia,ate=99,brasao=None):
         for k in range(12): t=an-k*math.pi/6; b[(np.abs(np.sin(t)*r)<.06)&(np.cos(t)>0)&(r<a-.55)&(r>a-(1.3 if k%3==0 else .95))]=A[3]
         b[(np.abs(X-x)<.07)&(Z<z)&(Z>z-a*.6)]=A[3]; b[(np.abs(Z-z)<.07)&(X>x)&(X<x+a*.42)]=A[3]
     return imagem(passadeira(b,X,Z,n,g,xx,yy,1.7,meia,-99,ate)*(1+np.round(g)*.04)[...,None])
+def recepcao():
+    """5B: marmore escuro encerado, com a passadeira ate a catraca"""
+    rng,yy,xx,X,Z,g,n,f=base(106); C=np.array(R['carp'],float); B=np.array(R['bas'],float); k=((yy//32+xx//32)%2)[...,None]; v=np.clip(np.round(1.5+g*.35+f*.14+(np.abs(n)<.05)*1.2),0,4).astype(int); b=np.where(k==1,B[v],C[np.clip(v,0,4)]*.92)
+    b=np.where(((yy%32<1)|(xx%32<1))[...,None],B[0],b); return imagem(passadeira(b,X,Z,n,g,xx,yy,1.7,1.3)*(1+np.round(g)*.03)[...,None])
+def fornalhas():
+    """5C: chapa de ferro rebitada, com canaletas de lava e cinza"""
+    rng,yy,xx,X,Z,g,n,f=base(107); A=np.array(R['aco'],float); V=np.array(R['lava'],float); v=np.round(1.25+g*.3+f*.16+np.where((xx+yy)%8==0,.45,0)+np.where((xx-yy)%8==0,.45,0)); v=np.where((yy%40<1)|(xx%56<1),0,v); v=np.where((yy%40==1)|(xx%56==1),v+.8,v)
+    v=np.where(((yy%40-5)**2<3)&((xx%56-5)**2<3),3,v); b=A[np.clip(v,0,4).astype(int)]; b=b*np.where(g>.9,.72,1)[...,None]
+    for z in(-3.4,4.9):
+        d=np.abs(Z-z); b=np.where((d<.52)[...,None],A[0],b); m=d<.36; b[m]=V[np.clip(np.round(2.2+n*.7-d*3),0,5).astype(int)][m]; b=np.where(((d<1.3)&~m)[...,None],b+np.array([44,14,2])*np.clip(1.3-d,0,1)[...,None],b)
+    return imagem(b)
+def cripta():
+    """5D: lajes geladas com lapides no chao, uma para cada demitido"""
+    rng,yy,xx,X,Z,g,n,f=base(108); b=lajes(yy,xx,g,n,f,108,20,34)*np.array([.82,.95,1.12]); P=np.array(R['ped'],float)
+    for x in range(-26,28,4):
+        for z in(-1.6,4.6):
+            u=X-x; w=Z-z; m=(np.abs(u)<1.0)&(np.abs(w)<.6); q=np.clip(np.round(2.2+f*.22+g*.2),0,3).astype(int); b[m]=P[q][m]; e=m&~nd.binary_erosion(m,iterations=1); b[e]=P[0]
+            for k,l in((-.25,.6),(.02,.42),(.26,.52)): b[(np.abs(w-k)<.035)&(np.abs(u)<l)]=P[0]
+    nev=np.clip(ruido(rng,18),0,2)[...,None]*.12; return imagem(b*(1-nev)+np.array([150,190,214])*nev)
 def basalto():
     """parede do castelo, 32x32, repete"""
     rng=np.random.default_rng(105); yy,xx=np.mgrid[:32,:32]; l=yy//16; k=rng.random((2,2))[l%2,((xx+(l%2)*8)//16)%2]; f=rng.random((32,32)); v=np.round(1.2+k*1.1+(f>.94)*1-(f<.06)*1); v=np.where(yy%16==1,v+1,v); v=np.where((yy%16<1)|((xx+(l%2)*8)%16<1),0,v); return Image.fromarray(np.array(R['bas'],np.uint8)[np.clip(v,0,5).astype(int)])
@@ -164,6 +183,15 @@ PECAS={'chao_5a':lambda:ponte(),
  'chao_5f':lambda:salao(103,1.6),
  'chao_5g':lambda:salao(104,1.7,15.4,(11,.8,3.6)),
  'chao_5h':lambda:salao(105,1.7,14.6,(7,.8,4.2)),
+ 'chao_5b':lambda:recepcao(),
+ 'chao_5c':lambda:fornalhas(),
+ 'chao_5d':lambda:cripta(),
+ 'quadro_seculo':lambda:quadro_seculo(),
+ 'crachas':lambda:crachas(),
+ 'caldeira':lambda:fila([caldeira(i) for i in(0,1)]),
+ 'esteira':lambda:esteira(),
+ 'gavetas':lambda:fila([gavetas(i) for i in(0,1)]),
+ 'lapide':lambda:lapide(),
  'basalto':lambda:basalto(),
  'castelo_longe':lambda:castelo_longe(),
  'janela_castelo':lambda:janela_castelo(),
@@ -185,6 +213,46 @@ PECAS={'chao_5a':lambda:ponte(),
  'placa_fornalhas':lambda:placa('Fornalhas','mad','lat2'),
  'placa_cripta':lambda:placa('Cripta','mad','lat2'),
  'placa_castelo':lambda:placa('Matriz do Rei Demônio','esc','au')}
+# ---------- as tres entradas ----------
+def quadro_seculo():
+    """funcionario do seculo: o mesmo retrato nove vezes, 112x72"""
+    a=fundo(112,72,'carp',1); d=moldura(a,'lat2',3); txt(d,9,5,'Do século',esc('lat2',4))
+    for k in range(9):
+        x=8+(k%5)*20+(k//5)*10; y=17+(k//5)*26; d.rectangle([x,y,x+15,y+21],fill=esc('ama',3),outline=esc('mad',1)); d.rectangle([x+3,y+14,x+12,y+20],fill=esc('bras',2)); d.ellipse([x+4,y+5,x+11,y+14],fill=esc('pap',3)); d.polygon([(x+4,y+5),(x+4,y+2),(x+6,y+4),(x+8,y+1),(x+9,y+4),(x+11,y+2),(x+11,y+5)],fill=esc('lat2',4)); [d.point((x+j,y+9),fill=esc('coal',0)) for j in(6,9)]
+    return a
+def crachas():
+    """painel de crachas que ninguem veio buscar, 80x64"""
+    a=fundo(80,64,'mad',2); d=moldura(a,'st',2); r=np.random.default_rng(111)
+    for k in range(12):
+        x=7+(k%6)*12; y=8+(k//6)*27; d.line([(x+4,y-2),(x+4,y+5)],fill=esc(('bras','carp','lat2')[k%3],3),width=2)
+        if r.random()<.8: d.rectangle([x,y+5,x+8,y+18],fill=esc('pap',4),outline=esc('coal',1)); d.rectangle([x+2,y+7,x+6,y+11],fill=esc('carp',3)); d.line([(x+2,y+14),(x+6,y+14)],fill=esc('coal',1)); d.line([(x+2,y+16),(x+5,y+16)],fill=esc('coal',1))
+    return a
+def caldeira(i):
+    """caldeira alimentada a relatorio, 96x96: 0 acesa, 1 rugindo"""
+    c=S(96,96); c.f([(8,96),(8,86),(88,86),(88,96)],'bas',1,3,False); c.f([(62,30),(62,0),(78,0),(78,30)],'aco',.4,6); c.f([(58,14),(82,14),(82,19),(58,19)],'lat2',.6,2,False)
+    c.f([(10,88),(10,34),(18,24),(48,18),(78,24),(86,34),(86,88)],'aco',.3,14)
+    for y in(38,82): c.f([(9,y),(87,y),(87,y+4),(9,y+4)],'crm',.4,2,False); [c.px(x,y+2,'lat2',4) for x in range(14,86,8)]
+    c.e(48,62,20,17,'coal',.4,3); m=c.ell(48,62,16,13); c.flat(m,'lava',1); c.flat(c.ell(48,70,14,(10,14)[i])&m,'lava',2); c.flat(c.ell(48,74,10,(8,14)[i])&m,'lava',3); c.flat(c.ell(48,77,6,(6,11)[i])&m,'lava',4)
+    [c.l([(48+k*7,50),(48+k*7,75)],2,'coal',1) for k in(-1,0,1)]; c.e(24,30,6,6,'lat2',.6,3); c.e(24,30,4,4,'pap',1,2); c.l([(24,30),(27,28)],1,'crm',3); c.f([(38,80),(58,78),(60,90),(40,92)],'pap',.8,1,False); c.f([(28,84),(44,82),(45,92),(30,94)],'pap',.4,1,False); [c.l([(43,y),(55,y-1)],1,'coal',2) for y in(83,86)]; return c.out()
+def esteira():
+    """esteira que leva carvao e relatorio para a caldeira, 112x48"""
+    c=S(112,48); [c.l([(x,24),(x,48)],4,'aco',2) for x in(12,56,100)]; c.f([(2,20),(110,20),(110,31),(2,31)],'coal',.6,4,False); [c.e(x,25.5,4.4,4.4,'aco',.8,3) for x in range(8,110,16)]; r=np.random.default_rng(112)
+    for k in range(9):
+        x=10+k*11.4
+        if k%3==1: c.f([(x-6,20),(x-5,9),(x+6,10),(x+6,20)],'pap',.8,1,False); [c.l([(x-3,y),(x+4,y)],1,'coal',2) for y in(13,16)]
+        else: c.e(x,16,6+r.random()*1.6,5.4,'coal',.9,3)
+    return c.out()
+def gavetas(i):
+    """parede de gavetas que sao tumulos, 96x96: 0 fechadas, 1 com uma aberta"""
+    c=S(96,96); c.f([(0,96),(0,3),(96,3),(96,96)],'ped',-.7,3,False)
+    for k in range(9):
+        x=4+(k%3)*30.5; y=7+(k//3)*30; aberta=i and k==4; c.f([(x,y),(x+27,y),(x+27,y+26),(x,y+26)],'ped' if not aberta else 'coal',.7 if not aberta else -1,3,False)
+        if aberta: c.e(x+13,y+12,7,7,'pap',.7,4); [c.px(x+a+j,y+12,'coal',0) for a in(9,15) for j in(0,1)]; c.l([(x+10,y+16),(x+16,y+16)],1,'coal',1); c.f([(x-2,y+19),(x+29,y+19),(x+29,y+28),(x-2,y+28)],'ped',1.4,2,False); c.l([(x+10,y+23),(x+17,y+23)],2,'lat2',3); continue
+        c.f([(x+7,y+5),(x+20,y+5),(x+20,y+11),(x+7,y+11)],'pap',.4,1,False); c.l([(x+9,y+8),(x+18,y+8)],1,'coal',1); c.l([(x+9,y+18),(x+18,y+18)],2.4,'lat2',2); c.px(x+10,y+17,'lat2',4)
+    return c.out()
+def lapide():
+    """lapide com cracha pendurado, 40x48"""
+    c=S(40,48); c.f([(2,48),(3,42),(37,42),(38,48)],'bas',1,2,False); c.f([(5,44),(5,14),(11,5),(20,2),(29,5),(35,14),(35,44)],'ped',1,6,False); [c.l([(20-w,y),(20+w,y)],1.4,'ped',0) for y,w in((12,8),(17,10))]; c.l([(14,22),(20,28),(26,22)],1.4,'bras',3); c.f([(14,27),(26,27),(26,40),(14,40)],'pap',.8,1,False); c.f([(17,29),(23,29),(23,34),(17,34)],'carp',.8,1,False); c.l([(17,37),(23,37)],1,'coal',1); return c.out()
 def grava(a): A,n=a; PECAS[n]().save(f'{A}/texturas/{n}.png')
 if __name__=='__main__':
     from multiprocessing import Pool
