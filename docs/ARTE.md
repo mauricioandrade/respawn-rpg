@@ -78,7 +78,7 @@ Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. Os i
 
 As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa aceitam quadro de qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
 
-**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a de todos os inimigos comuns, dos gigantes e da Diretora: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve aos rivais, aos generais e ao Rei Demônio; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
+**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a de todos os inimigos comuns, dos gigantes, da Diretora e do Rei Demônio: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve aos rivais e aos generais; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
 Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
 
@@ -100,7 +100,7 @@ As sete criaturas opcionais das regiões 1 a 4 (Pedregulho Aposentado, Apostila 
 
 Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. Os efeitos das últimas habilidades dos heróis saem de `tools/efeitos_castelo.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
 
-O Rei Demônio, em três folhas, uma por etapa, e o Expedito também saem de `tools/generais.py`, com os retratos. A antessala e o trono saem de `tools/castelo.py`, e a luta usa `scenes/battle/battle_trono.tscn`.
+O Rei Demônio sai de `tools/rei_demonio.py`, em três folhas de 12 quadros de 370x192, uma por etapa: Entrevista, de terno e capa; Hora Extra, em brasa; Contraproposta, já de uniforme. O Expedito e os retratos dos dois saem de `tools/generais.py`. Quando a cabeça passa da altura da placa, ela vai para o lado do inimigo. A antessala e o trono saem de `tools/castelo.py`, e a luta usa `scenes/battle/battle_trono.tscn`.
 
 ## Finais
 O dragão, as placas, a lata torta, a muda, a mesa do posto e o relógio das 18:01 saem de `tools/finais.py`. Cada final é um `.tres` em `data/endings/`: ele pega emprestado o cenário de um prólogo ou de uma sala, sem inimigos nem interface, e põe as figuras dele por cima. O Expedito é inventado, sem referência em ninguém.

@@ -15,6 +15,10 @@ const LINE_STEP: float = 13.0
 ## Canto da placa dos inimigos enormes, logo abaixo da mensagem.
 const PLATE_TOP: float = 30.0
 const PLATE_SIDE: float = 4.0
+## Ao lado do inimigo ela desce, para não encostar no aviso do chão.
+const PLATE_BESIDE_TOP: float = 48.0
+## Nome de golpe que cabe ao lado do inimigo sem empurrar a placa.
+const PLATE_ROOM: float = 150.0
 ## Duas placas com essa diferença de altura não se tocam.
 const PLATE_HEIGHT: float = 20.0
 ## Espaço entre os nomes de duas placas vizinhas.
@@ -58,14 +62,22 @@ func plate(index: int) -> EnemyPlate:
 
 
 ## is_big: a placa vai para o canto esquerdo, para não cobrir a cabeça de quem ocupa a tela toda.
-func place_plate(index: int, head: Vector3, is_big: bool = false) -> void:
+## side: ponta direita do desenho, para quem é tão alto que nem o canto serve.
+func place_plate(index: int, head: Vector3, is_big: bool = false, side: Vector3 = Vector3.ZERO) -> void:
 	var place: Vector2 = (_to_screen(head) - Vector2(60, 24)).round()
 	if is_big:
-		place = Vector2(PLATE_SIDE, PLATE_TOP)
+		place = big_place(_to_screen(head).y, _to_screen(side).x, _plates[index].text_width())
 	for i: int in index:
 		var other: EnemyPlate = _plates[i]
 		place = clear_of(place, _plates[index].text_width(), other.position, other.text_width())
 	_plates[index].position = place
+
+
+## No canto, ou ao lado de quem tem a cabeça acima da placa.
+static func big_place(top: float, side: float, width: float) -> Vector2:
+	if top >= PLATE_TOP - PLATE_HEIGHT * 0.5:
+		return Vector2(PLATE_SIDE, PLATE_TOP)
+	return Vector2(side + maxf(width, PLATE_ROOM) * 0.5 - 60.0 + PLATE_GAP, PLATE_BESIDE_TOP).round()
 
 
 ## Afasta a placa para a esquerda quando o nome do golpe encostaria no da vizinha da direita.

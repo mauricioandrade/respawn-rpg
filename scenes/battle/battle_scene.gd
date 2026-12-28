@@ -120,7 +120,11 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	for i: int in _enemy_units.size():
-		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height, _goes_to_corner(_enemy_units[i].bulk, _enemy_units.size()))
+		var unit: BattleUnit = _enemy_units[i]
+		_ui.place_plate(
+			i, unit.position + Vector3.UP * unit.height,
+			_goes_to_corner(unit.bulk, _enemy_units.size()), unit.position + Vector3.RIGHT * unit.reach
+		)
 
 
 # Qualquer que seja a saída, a música da luta não vai para o mapa.

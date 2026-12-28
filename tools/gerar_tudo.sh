@@ -18,6 +18,7 @@ python3 inimigos_torre.py
 python3 inimigos_castelo.py
 python3 criaturas.py
 python3 generais.py
+python3 rei_demonio.py
 python3 rival.py
 python3 diretora.py
 python3 regiao1.py

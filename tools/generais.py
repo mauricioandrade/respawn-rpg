@@ -409,10 +409,12 @@ def expedito(i):
     return c.out()
 
 GENERAIS={'tarkrysio':tarkrysio,'seu_completa':completa,'rito_jogos':rito,'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho,'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
-# As tres aparencias do Rei e ele depois da luta. O frentista tem so tres quadros e mora com os personagens do mapa.
-GENERAIS|={'rei_demonio':lambda i:rei(i,1),'rei_demonio_2':lambda i:rei(i,2),'rei_demonio_3':lambda i:rei(i,3),'expedito':expedito}
+# O Expedito, depois da luta, tem so tres quadros e mora com os personagens do mapa.
+GENERAIS['expedito']=expedito
+# O Rei daqui so serve aos retratos; a folha de batalha sai de rei_demonio.py.
+BUSTOS={'rei_demonio':lambda i:rei(i,1),'rei_demonio_3':lambda i:rei(i,3)}
 def quadros(nome): return 3 if nome=='expedito' else 6
-def quadro(p): return GENERAIS[p[0]](p[1])
+def quadro(p): return (GENERAIS|BUSTOS)[p[0]](p[1])
 def retrato(im,x,y):
     """busto do quadro parado, ampliado duas vezes; a ponta do cetro fica de fora"""
     b=im.crop((x,y,x+48,y+48)); b.paste((0,0,0,0),(45,24,48,48)); return b.resize((96,96),0)
