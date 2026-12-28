@@ -54,7 +54,7 @@ def rosto(g,sk,k=1.0,olho='brs',sobr='pret',orelha=True):
     for a,w in((x+2*k,3),(x+8.4*k,2.6)):
         if g.dor: xis(c,a,y-1,2.2)
         else: c.flat(c.ell(a,y-1,w,2.7),olho,4 if olho=='lin' else 3); c.flat(c.ell(a+.7,y-.7,1.1,1.6),'coal',0)
-        if not g.dor and sobr: 
+        if not g.dor and sobr:
             z=1.8 if g.bravo else .7; e=a<x+5*k; c.l([(a-3.2,y-4.8-(z if e else -z*.6)),(a+3.2,y-4.8+(z*.6 if e else -z))],1.7,sobr,1)
     return m
 def boca(g,k=1.0,sorriso=0,r='coal'):
@@ -76,7 +76,7 @@ def tarkrysio(i):
     for a in(-1,5): c.px(x+a,y-2,'coal',0); c.px(x+a,y-3,'coal',0)
     for a in(-5,-1,3): c.l([(x+a,y-8),(x+a+.6,y-5)],1.2,'coal',0)
     for d in(6,10): c.l([(x-7,y+d-1),(x-3,y+d)],1.2,'coal',0)
-    pernas(g,'marinho'); braco(g,(g.o[0]-12,g.o[1]-2),g.n,'marinho',5,'claro',-.4,2,'lin'); 
+    pernas(g,'marinho'); braco(g,(g.o[0]-12,g.o[1]-2),g.n,'marinho',5,'claro',-.4,2,'lin');
     for k in range(3): moeda(c,g.n[0]-2+k*2.6,g.n[1]+5-k%2*2,2.2)
     paleto(g,'marinho','lin','cob',q=-.5); gravata(g,'cob','esc')
     rosto(g,'claro',1.04,'lin','gris'); boca(g,sorriso=-1.6); hx,hy=g.h
@@ -110,7 +110,7 @@ def completa(i):
     c.f([(hx-13,hy-4),(hx-13,hy-12),(hx-5,hy-18),(hx+5,hy-17),(hx+11,hy-10),(hx+2,hy-9),(hx-7,hy-6)],'verm',.7,6); c.f([(hx+4,hy-11),(hx+13,hy-11),(hx+21,hy-7),(hx+13,hy-7),(hx+4,hy-8)],'verm',1.2,2); c.e(hx-2,hy-12.6,3.6,3,'lin',.6,2); c.px(hx-2,hy-13,'verm',2)
     # nota de vinte
     X=g.m; braco(g,(o[0]+11,o[1]-2),X,'tq',5,'claro',.6,5); p=pol(*X,g.a,6)
-    barra(c,*p,g.a+90,-9,9,4.6,4.6,'ama',.9); c.e(*p,2.6,2.6,'mol',1,2); 
+    barra(c,*p,g.a+90,-9,9,4.6,4.6,'ama',.9); c.e(*p,2.6,2.6,'mol',1,2);
     for z in(-6,6): c.px(*pol(*p,g.a+90,z),'mol',2)
     if i==3:
         for k in range(3): c.l([(hx+17+k*4,hy+3-k*2),(hx+17+k*4,hy+10+k*2)],1.4,'lin',4)
@@ -133,7 +133,7 @@ def rito(i):
     c.f([(o[0]-3,o[1]-10),(o[0]+9,o[1]-10),(q[0]+4,q[1]+2),(q[0]-1,q[1]+2)],'cosmo',-1.6,3,False)
     for a,b in((-12,-2),(-9,7),(11,3),(8,13),(-13,13),(-5,16),(13,-4),(1,0),(3,9)): c.px(o[0]+a,o[1]+b,'lin',4)
     c.px(o[0]-9,o[1]+6,'azul',4); c.px(o[0]-9,o[1]+8,'azul',4)
-    c.f([(o[0]-3,o[1]-8),(o[0]-13,o[1]-9),(o[0]-14,o[1]-20),(o[0]-7,o[1]-14)],'cosmo',1.4,3,False); 
+    c.f([(o[0]-3,o[1]-8),(o[0]-13,o[1]-9),(o[0]-14,o[1]-20),(o[0]-7,o[1]-14)],'cosmo',1.4,3,False);
     rosto(g,'cosmo',1.02,'azul',None); hx,hy=g.h
     if not g.dor:
         for a in(hx+2,hx+8.4): c.flat(c.ell(a,hy-1,3.2,2),'lin',4); c.px(a-3,hy-2,'azul',4)
@@ -152,7 +152,7 @@ def rito(i):
 # ---------- Gustavo: Tonho Strala, o agiota ----------
 def tonho(i):
     g=G(i,1.0,{0:dict(m=(19,9),a=2),1:dict(m=(19,10),a=4),2:dict(m=(-13,-8),a=-150),5:dict(m=(17,8),a=40)}); c=g.c; o,q=g.o,g.q
-    pernas(g,'marinho'); 
+    pernas(g,'marinho');
     # mala de dinheiro atras
     b=g.n; c.f([(b[0]-13,b[1]+3),(b[0]+7,b[1]+3),(b[0]+8,b[1]+17),(b[0]-13,b[1]+17)],'pelo',.4,4,False); c.l([(b[0]-13,b[1]+9),(b[0]+8,b[1]+9)],1.2,'pelo',0); c.f([(b[0]-10,b[1]+5),(b[0]-3,b[1]+2),(b[0]+1,b[1]+4),(b[0]-6,b[1]+7)],'slm',.8,2,False); c.px(b[0]-3,b[1]+9,'au',4); c.px(b[0]-2,b[1]+9,'au',4)
     braco(g,(o[0]-11,o[1]-2),b,'marinho',4.8,'claro',-.5,2,'lin')
@@ -168,7 +168,7 @@ def tonho(i):
     cabelo(g,[(-12,2),(-14,-6),(-11,-14),(-6,-18),(-2,-16),(3,-21),(6,-17),(12,-17),(12,-10),(7,-11),(1,-9),(-5,-10),(-8,-4),(-9,2)],'hrD',.9,5)
     # caderneta de cobranca e taco
     X=g.m; barra(c,*X,g.a-62,-10,26,1.8,3.4,'tora',.7); e=pol(*X,g.a-62,20); c.l([pol(*e,g.a+28,-3),pol(*e,g.a+28,3)],1.2,'tora',1)
-    braco(g,(o[0]+(9 if not g.atras else -10),o[1]-3),X,'marinho',5,'claro',.4,5 if not g.atras else 1,'lin'); 
+    braco(g,(o[0]+(9 if not g.atras else -10),o[1]-3),X,'marinho',5,'claro',.4,5 if not g.atras else 1,'lin');
     for t in(-1,1.5): c.px(X[0]+t,X[1]+1,'au',4)
     if i==3:
         for k in range(3): c.f([(X[0]+13+k*5,X[1]-15+k*9),(X[0]+20+k*5,X[1]-17+k*9),(X[0]+21+k*5,X[1]-12+k*9),(X[0]+14+k*5,X[1]-10+k*9)],'pap',.8,1,False); c.l([(X[0]+15+k*5,X[1]-13+k*9),(X[0]+19+k*5,X[1]-14+k*9)],1,'crm',2)
@@ -183,7 +183,7 @@ def vraunelas(i):
     # camisa listrada
     k=.95; m=c.f([(o[0]-13,o[1]-6),(o[0]-2,o[1]-10),(o[0]+12,o[1]-6),(o[0]+12,o[1]+6),(q[0]+10,q[1]+3),(q[0]-10,q[1]+3),(o[0]-13,o[1]+7)],'ave',.2,11)
     for a in range(-11,13,3): c.l([(o[0]+a,o[1]-8),(q[0]+a*.85,q[1]+3)],1,'noite',4,m)
-    c.l([(o[0]+4,o[1]-6),(q[0]+3,q[1]+2)],1.2,'ave',1,m); 
+    c.l([(o[0]+4,o[1]-6),(q[0]+3,q[1]+2)],1.2,'ave',1,m);
     for d in(0,6,12): c.px(o[0]+5,o[1]+d,'lin',1)
     c.f([(o[0]-3,o[1]-11),(o[0]-6,o[1]-5),(o[0]+3,o[1]-4)],'ave',1.2,2,False); c.f([(o[0]+8,o[1]-11),(o[0]+11,o[1]-5),(o[0]+4,o[1]-4)],'ave',.9,2,False)
     c.l([(q[0]-10,q[1]+2),(q[0]+10,q[1]+2)],2.6,'lea',2); c.px(q[0]+3,q[1]+2,'au',4)
@@ -195,7 +195,7 @@ def vraunelas(i):
     c.l([(hx,hy+3),(hx+1.6,hy+6)],1,'velho',1); c.l([(hx,hy+1.6),(hx+3.6,hy+2)],1,'velho',2)
     cabelo(g,[(-8,6),(-13,4),(-14,-4),(-11,-9),(-8,-7),(-9,-2),(-7,1)],'gris',1,3)
     X=g.m; braco(g,(o[0]+9,o[1]-2),X,'ave',4.8,'velho',.6,7 if i in(0,1,2) else 4)
-    if i!=5: 
+    if i!=5:
         a=-85 if i<3 else (-8 if i==3 else 25); c.limb(X,pol(*X,a,8),1.5,1.3,'velho',1)
     if i in(3,4):   # carteira de trabalho
         z=(X[0]+(20 if i==3 else 17),X[1]+(-1 if i==3 else 10)); barra(c,*z,-18 if i==3 else 30,-7,7,9,9,'cob',.5); barra(c,*z,-18 if i==3 else 30,-1,3,4,4,'au',.8)
@@ -208,7 +208,7 @@ def tora(c,a,b,w,q=0):
 def tokinho(i):
     g=G(i,1.0,{0:dict(m=(20,-3),n=(-17,-2),p=(14,-16)),1:dict(m=(20,-2),n=(-17,-1),p=(14,-16)),2:dict(m=(-13,-7),n=(-17,2),p=(15,-16)),3:dict(m=(29,-3),n=(-17,-1),p=(20,-20)),4:dict(m=(23,10),n=(-17,-3),p=(19,-19)),5:dict(m=(17,-9),n=(-17,-6),p=(9,-16))}); c=g.c; o,q,s=g.o,g.q,g.s
     def punho(p,k,de):
-        e=(p[0]-2,p[1]+3); elos(c,[e,(e[0]-3-s*.4,e[1]+8),(e[0]-1-s*.8,e[1]+15),(e[0]-5-s,e[1]+21)],2,'st'); z=c.e(*p,k,k,'st',.2,k); 
+        e=(p[0]-2,p[1]+3); elos(c,[e,(e[0]-3-s*.4,e[1]+8),(e[0]-1-s*.8,e[1]+15),(e[0]-5-s,e[1]+21)],2,'st'); z=c.e(*p,k,k,'st',.2,k);
         for a,b in((-2,1),(2,-3),(3,2),(-3,-3)): c.px(p[0]+a,p[1]+b,'tq',2)
     n=g.n; tora(c,(o[0]-9,o[1]-3),((o[0]-9+n[0])/2-5,(o[1]+n[1])/2+7),4,-.8); tora(c,((o[0]-9+n[0])/2-5,(o[1]+n[1])/2+7),n,3.8,-.6); punho(n,6.4,0)
     for d,k in((g.P['p'][0],-.9),(g.P['p'][1],0)):
@@ -259,8 +259,8 @@ def impr(c,x,y,w,h,q=.3,luz=True):
 def hepson(i):
     g=G(i,1.1,{0:dict(m=(23,11),n=(-22,12),p=(12,-13)),1:dict(m=(23,12),n=(-22,13),p=(12,-13)),2:dict(m=(29,-4),n=(-22,3),p=(14,-14)),3:dict(m=(27,-1),n=(-23,5),p=(18,-18)),4:dict(m=(23,8),n=(-22,8),p=(17,-17)),5:dict(m=(18,4),n=(-21,2),p=(9,-15))}); c=g.c; o,q,s=g.o,g.q,g.s
     # cabos
-    c.l(curva4([(o[0]-12,o[1]-6),(o[0]-27,o[1]-9),(o[0]-25-s,o[1]+8),(g.n[0],g.n[1])]),2,'coal',2); 
-    n=g.n; c.limb((o[0]-14,o[1]-3),lerp((o[0]-14,o[1]-3),n,.6),4,3.6,'st',-.8); impr(c,n[0]-1,n[1]+1,7.4,8,-.3); 
+    c.l(curva4([(o[0]-12,o[1]-6),(o[0]-27,o[1]-9),(o[0]-25-s,o[1]+8),(g.n[0],g.n[1])]),2,'coal',2);
+    n=g.n; c.limb((o[0]-14,o[1]-3),lerp((o[0]-14,o[1]-3),n,.6),4,3.6,'st',-.8); impr(c,n[0]-1,n[1]+1,7.4,8,-.3);
     for k,r in enumerate(('cob','crm','ama')): c.f([(n[0]-7+k*4.4,n[1]+9),(n[0]-4+k*4.4,n[1]+9),(n[0]-5.4+k*4.4,n[1]+15)],r,.8,1,False)
     for d,k in((g.P['p'][0],-.9),(g.P['p'][1],0)):
         u=(q[0]+(7 if k else -7),q[1]+3); j=((u[0]+q[0]+d)/2+3,(u[1]+80)/2); c.limb(u,j,4,4,'st',k); c.limb(j,(q[0]+d,81),3.4,3.4,'st',k); c.e(*j,4.8,4.8,'coal',k+1,3); impr(c,q[0]+d+2,86,8.4,5,k+.2,k==0)
@@ -322,17 +322,107 @@ def cariri(i):
     X=g.m; cot=bico((o[0]+16,o[1]-4),X,.5); p=lerp(cot,X,.78); c.l([(p[0]-4,p[1]-1),(p[0]+4,p[1]+1)],2.6,'coal',2)
     if i in(3,4):
         for k in range(5): z=(X[0]+8+k*4.6,X[1]+(k*k*.5 if i==4 else math.sin(k*2)*2)); c.f([(z[0]-3,z[1]),(z[0],z[1]-5+k*.4),(z[0]+4,z[1]),(z[0],z[1]+5-k*.4)],'azul',1.2,2,False)
-    if i==2: 
+    if i==2:
         for t in range(6): c.l([pol(X[0]+1,X[1]-2,t*60,7),pol(X[0]+1,X[1]-2,t*60,10.6)],1.5,'azul',4)
     return c.out()
 
 # ---------- Rei Demonio ----------
+def rei(i,fase=2):
+    g=G(i,1.25,{0:dict(x=54,m=(21,10),n=(-20,10),p=(13,-14),a=-82),1:dict(x=54,m=(21,11),n=(-20,11),p=(13,-14),a=-80),2:dict(x=48,m=(25,-3),n=(-22,2),p=(14,-15),a=-82),3:dict(x=59,m=(24,0),n=(-22,6),p=(20,-19),a=-8),4:dict(x=58,m=(21,9),n=(-21,8),p=(19,-18),a=24),5:dict(x=48,m=(18,5),n=(-20,2),p=(9,-17),a=-70)}); c=g.c; g.h=(g.h[0]+3,g.h[1]+4); g.o=(g.o[0],g.o[1]+2); g.m=(g.m[0],g.m[1]+2); o,q,s=g.o,g.q,g.s
+    # capa enorme
+    if fase<3:
+     m=c.f([(o[0]-14,o[1]-13),(o[0]+8,o[1]-12),(q[0]+8,q[1]+10),(q[0]+3-s,91),(q[0]-9-s,86),(q[0]-17-s,92),(q[0]-26-s*1.2,87),(q[0]-37-s*1.3,91),(q[0]-33-s,q[1]-2),(o[0]-27,o[1]+2)],'capa',.2,12)
+     for a in(-10,-19,-27): c.l([(o[0]+a*.7,o[1]-3),(q[0]+a-s*.8,q[1]+20)],1.4,'capa',1,m)
+    # mangueira da bomba que sai das costas
+    X=g.m; c.l(curva4([(o[0]-10,o[1]-2),(o[0]-24,o[1]+14),(q[0]-13,q[1]+19),(q[0]+12,q[1]+20),(X[0]-3,X[1]+16),pol(*X,g.a,-9)]),3,'coal',1); c.l(curva4([(o[0]-10,o[1]-3),(o[0]-24,o[1]+13),(q[0]-13,q[1]+18),(q[0]+12,q[1]+19),(X[0]-3,X[1]+15),pol(*X,g.a,-9)]),1,'coal',4)
+    # pernas com placas
+    for d,k in((g.P['p'][0],-.9),(g.P['p'][1],0)):
+        u=(q[0]+(6 if k else -6),q[1]+3); j=((u[0]+q[0]+d)/2+4,(u[1]+84)/2); c.limb(u,j,7,5.8,('terno','noite','cob')[fase-1],k+(.3 if fase<3 else -.5)); c.limb(j,(q[0]+d,84),5.6,4.8,('terno','pret','cob')[fase-1],k+(.8 if fase==2 else 0)); fase==2 and c.f([(j[0]-4,j[1]-5),(j[0]+5,j[1]-5),(j[0]+6,j[1]+2),(j[0],j[1]+5),(j[0]-5,j[1]+1)],'au',k*.6+.3,3); c.f([(q[0]+d-6,91),(q[0]+d-5,84),(q[0]+d+4,83),(q[0]+d+12,89),(q[0]+d+12,91)],'pret',k*.6+1,3)
+    # macacao de frentista gasto por baixo da armadura
+    n=g.n; c.limb((o[0]-15,o[1]-4),((o[0]-15+n[0])/2-3,(o[1]+n[1])/2+3),7,6,'cob' if fase>1 else 'terno',-.7); c.limb(((o[0]-15+n[0])/2-3,(o[1]+n[1])/2+3),n,5.8,5,('terno','pret','dem')[fase-1],.4 if fase>1 else -.4)
+    for t in(40,75,110,150): c.limb(n,pol(*n,t,8),1.8,.9,'bone',.4)
+    c.e(*n,5,4.8,'dem',.1,3)
+    m=c.f([(o[0]-19,o[1]-9),(o[0]-4,o[1]-13),(o[0]+14,o[1]-11),(o[0]+19,o[1]-2),(o[0]+15,o[1]+9),(q[0]+13,q[1]+5),(q[0]-13,q[1]+5),(o[0]-17,o[1]+8)],'cob',-.4,14)
+    c.l([(o[0]+3,o[1]-10),(q[0]+2,q[1]+4)],1.4,'cob',0,m); c.l([(o[0]-18,o[1]+9),(o[0]+17,o[1]+9)],2.6,'ama',2,m)
+    c.f([(o[0]+7,o[1]-3),(o[0]+15,o[1]-4),(o[0]+15,o[1]+3),(o[0]+7,o[1]+4)],'lin',.2,2,False); c.l([(o[0]+9,o[1]+.4),(o[0]+13,o[1])],1.2,'crm',2)
+    if fase==2:
+     # meia couraca rachada
+     z=c.f([(o[0]-18,o[1]-10),(o[0]-2,o[1]-13),(o[0]+3,o[1]-8),(o[0],o[1]-1),(o[0]+4,o[1]+4),(o[0]-2,o[1]+13),(o[0]-15,o[1]+11)],'pret',1,7); c.l([(o[0]-17,o[1]-8),(o[0]-2,o[1]-11)],1.5,'au',3,z); c.l([(o[0]-6,o[1]-9),(o[0]-9,o[1]),(o[0]-5,o[1]+5)],1.1,'brs',2,z)
+    if fase==1:
+     P=paleto(g,'terno','lin','capa',True,.2); c.f([(o[0]+9,o[1]+2),(o[0]+17,o[1]+1),(o[0]+17,o[1]+9),(o[0]+9,o[1]+10)],'lin',.8,1,False); c.l([(o[0]+11,o[1]+4),(o[0]+15,o[1]+4)],1.4,'cob',2); c.l([(o[0]+11,o[1]+7),(o[0]+15,o[1]+7)],1,'coal',1)
+    if fase<3:
+     c.f([(q[0]-14,q[1]),(q[0]+13,q[1]),(q[0]+14,q[1]+6),(q[0]-14,q[1]+7)],'au',.1,3,False); c.e(q[0]+3,q[1]+3,4.6,4.4,'dem',.8,3); c.px(q[0]+1.6,q[1]+2.4,'brs',4); c.px(q[0]+4.6,q[1]+2.4,'brs',4)
+     c.f([(q[0]-2,q[1]+7),(q[0]+8,q[1]+7),(q[0]+7-s*.4,q[1]+18),(q[0]+2-s*.4,q[1]+15)],'capa',.6,3)
+    else:
+     c.l([(q[0]-13,q[1]+2),(q[0]+13,q[1]+2)],3,'hrD',2); c.e(q[0]+3,q[1]+2,2.4,2.2,'st',.8,2); c.f([(q[0]-14,q[1]+4),(q[0]-7,q[1]+4),(q[0]-8,q[1]+15),(q[0]-13,q[1]+13)],'verm',.5,3)
+    # gola de pele
+    for t in range(8 if fase<3 else 0): c.e(o[0]-16+t*4.4,o[1]-10+(abs(t-3.5)-3)*.8,4,3.6,'pap',.3-(t%2)*.5,3)
+    # cabeca
+    x,y=g.h
+    c.f([(x+6,y-9),(x+12,y-8),(x+22,y-10),(x+27,y-20),(x+24,y-25),(x+17,y-16)] if fase<3 else [(x+6,y-9),(x+12,y-8),(x+18,y-9),(x+20,y-14),(x+17,y-12),(x+16,y-15)],'pret',1.4,3)
+    c.f([(x-9,y-1),(x-22,y-6-s*.3),(x-11,y+6)],'dem',-.2,3)
+    c.f([(x-13,y-3),(x-8,y-13),(x+3,y-14),(x+12,y-8),(x+13,y+1),(x+11,y+9),(x+5,y+14),(x-3,y+12),(x-10,y+6)],'dem',.4,11)
+    c.f([(x+10.6,y-1),(x+16,y+4),(x+10.6,y+5)],'dem',.9,3)
+    for a,w in((x+2.6,3.4),(x+9.4,2.8)):
+        if g.dor: xis(c,a,y-1,2.4)
+        else: c.flat(c.ell(a,y-1,w,2.8),'coal',0); c.flat(c.ell(a+.3,y-.8,w-.9,1.8),'brs',3 if i<2 else 4); c.px(a+.8,y-1,'brs',5)
+    c.l([(x-2,y-7),(x+6,y-3.6)],2.2,'pret',0); c.l([(x+7,y-3.6),(x+14,y-6.4)],2.2,'pret',0)
+    j=g.j;
+    c.f([(x-8,y+5),(x-2,y+7),(x+5,y+9.4),(x+12,y+7),(x+11,y+13),(x+7,y+20),(x+4,y+17),(x+1,y+21),(x-3,y+15)],'pret',1.2,5); c.flat(c.ell(x+6.6,y+8,4.4,1+j*.45),'coal',0)
+    for a in(3.4,10): c.f([(x+a-1.2,y+8.6),(x+a+1.2,y+8.6),(x+a,y+4.6)],'bone',1.2,1,False)
+    c.f([(x-6,y-9),(x-12,y-9),(x-21,y-13),(x-25,y-22),(x-21,y-28),(x-16,y-18),(x-5,y-14)],'pret',1.9,4)
+    # coroa torta de ouro
+    x0,y0=x,y; x,y=(x-3,y+3) if fase==3 else (x,y); tr=lambda P:[(x+(p-x)*.94-(d-y)*-.34,y-2+(d-y)*.94+(p-x)*-.34) for p,d in P] if fase==3 else P
+    c.f(tr([(x-9,y-8),(x-11,y-19),(x-6,y-14),(x-2,y-22),(x+2,y-15),(x+8,y-21),(x+9,y-14),(x+14,y-16),(x+12,y-7),(x+2,y-10)]),'au',.7,4,False); [c.px(*tr([(x+u,y+v)])[0],k,w) for u,v,k,w in((2,-12,'crm',4),(3,-12,'crm',3),(2,-11,'crm',2),(-5,-12,'azul',4),(9,-11,'azul',4))]; x,y=x0,y0
+    # cetro: bico de bomba de gasolina com lamina de fogo
+    a=g.a; n=a+90; e=lambda d,k:pol(*pol(*X,a,d),n,k)
+    barra(c,*X,a,-12,14,2.6,2.6,'coal',1); c.f([e(-6,3),e(-5,8),e(6,8),e(7,3)],'coal',.6,1,False); c.flat(c.poly([e(-3.6,3.4),e(-3.2,6.2),e(4,6.2),e(4.6,3.4)],False)&~c.ell(*X,0.1),'coal',4)
+    c.f([e(11,-4.6),e(20,-4.6),e(20,4),e(11,4.6)],'verm',.7,3,False); c.f([e(19,-2.4),e(29,-2),e(33,2),e(31,4),e(27,1.6),e(19,2)],'st',.8,3,False)
+    t=e(33,3);
+    if i in(0,1,5): fogo(c,t[0],t[1]+1,.42,1,'brs')
+    if i==2: fogo(c,t[0],t[1]+5,.85,-3,'brs')
+    if i in(3,4):
+        for k in range(5): w=4+k*1.5; z=pol(*t,a+(4 if i==3 else -3)*k,2+k*4.2); c.flat(c.ell(min(122,z[0]),z[1],w*.62,w*.62),'brs',1)
+        for k in range(5): z=pol(*t,a+(4 if i==3 else -3)*k,1+k*3.8); c.flat(c.ell(min(121,z[0]),z[1],2+k*.6,2+k*.6),'brs',3)
+        c.flat(c.ell(*pol(*t,a,3),1.8,1.8),'brs',5)
+    om=(o[0]+16,o[1]-4); cot=((om[0]+X[0])/2,(om[1]+X[1])/2+5); c.limb(om,cot,7,6,'cob' if fase>1 else 'terno',.2); c.limb(cot,X,6,5,('terno','pret','dem')[fase-1],(.4,1.2,.4)[fase-1]); c.e(*X,5,4.8,'dem',.8,3)
+    for k in(-2,1): c.f([(X[0]+k+2,X[1]-3+k),(X[0]+k+6,X[1]-1+k),(X[0]+k+2,X[1]+k)],'bone',.8,1,False)
+    if fase!=2: return c.out()
+    z=c.e(o[0]-16,o[1]-7,9.4,7.4,'pret',1.4,7)
+    for t in(-6,0,6): c.f([(o[0]-16+t-2,o[1]-12),(o[0]-16+t+2,o[1]-12),(o[0]-17+t*1.3,o[1]-20+abs(t)*.4)],'bone',.6,2,False)
+    c.l([(o[0]-24,o[1]-3),(o[0]-8,o[1]-3)],1.4,'au',3,z)
+    return c.out()
+
+def expedito(i):
+    """o frentista, sem chifre e sem coroa; 0 e 1 parado, 2 olhando o relogio"""
+    g=G(0,1.0,{0:dict(y=i%2,m=((14,14),(14,14),(12,3))[i],n=(-14,14))}); g.dor=False; g.bravo=False; g.i=i; c=g.c; o,q=g.o,g.q
+    pernas(g,'cob','coal'); braco(g,(o[0]-12,o[1]-2),g.n,'cob',5,'bron',-.4,3)
+    m=c.f([(o[0]-15,o[1]-7),(o[0]-2,o[1]-11),(o[0]+13,o[1]-7),(o[0]+14,o[1]+5),(q[0]+12,q[1]+5),(q[0]-13,q[1]+5),(o[0]-15,o[1]+6)],'cob',.3,11)
+    c.f([(o[0]-4,o[1]-10),(o[0]+9,o[1]-10),(o[0]+4,o[1]-2)],'lin',.6,2,False); c.l([(o[0]+4,o[1]-2),(q[0]+3,q[1]+4)],1.2,'cob',0,m); c.l([(o[0]-15,o[1]+9),(o[0]+14,o[1]+9)],2.4,'ama',2,m)
+    c.f([(o[0]+7,o[1]),(o[0]+13,o[1]),(o[0]+13,o[1]+6),(o[0]+7,o[1]+6)],'lin',.8,1,False); c.l([(o[0]+8.6,o[1]+3),(o[0]+11.6,o[1]+3)],1,'crm',2)
+    c.l([(q[0]-12,q[1]+4),(q[0]+12,q[1]+4)],2.6,'hrD',2); c.f([(q[0]-13,q[1]+5),(q[0]-7,q[1]+5),(q[0]-8,q[1]+15),(q[0]-12,q[1]+13)],'verm',.5,3)
+    hx,hy=g.h; cabelo(g,[(-11,6),(-13,-4),(-9,-10),(-5,-6),(-7,4)],'gris',.4); rosto(g,'bron',1.0,'lin','gris');
+    c.f([(hx,hy+4.4),(hx+6,hy+2.8),(hx+13,hy+4.4),(hx+12,hy+7),(hx+6,hy+6),(hx+1,hy+7.4)],'gris',1,2); c.l([(hx+3,hy+8.6),(hx+6,hy+9.4),(hx+9,hy+8.2)],1.2,'coal',0)
+    c.f([(hx-12,hy-5),(hx-12,hy-12),(hx-5,hy-17),(hx+5,hy-16),(hx+11,hy-10),(hx+11,hy-6),(hx,hy-5)],'verm',.7,6); c.f([(hx+5,hy-9),(hx+13,hy-9),(hx+20,hy-5.4),(hx+12,hy-4.6),(hx+4,hy-5)],'verm',1.3,2); c.f([(hx+1,hy-14),(hx+7,hy-13),(hx+7,hy-9),(hx+1,hy-9)],'lin',.8,1,False)
+    X=g.m; braco(g,(o[0]+11,o[1]-3),X,'cob',5,'bron',.6,5 if i<2 else 9)
+    if i==2: c.e(X[0]-3,X[1]+4,2.8,2.6,'au',1,2)
+    return c.out()
 
 GENERAIS={'tarkrysio':tarkrysio,'seu_completa':completa,'rito_jogos':rito,'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho,'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
+# As tres aparencias do Rei e ele depois da luta. O frentista tem so tres quadros e mora com os personagens do mapa.
+GENERAIS|={'rei_demonio':lambda i:rei(i,1),'rei_demonio_2':lambda i:rei(i,2),'rei_demonio_3':lambda i:rei(i,3),'expedito':expedito}
+def quadros(nome): return 3 if nome=='expedito' else 6
 def quadro(p): return GENERAIS[p[0]](p[1])
+def retrato(im,x,y):
+    """busto do quadro parado, ampliado duas vezes; a ponta do cetro fica de fora"""
+    b=im.crop((x,y,x+48,y+48)); b.paste((0,0,0,0),(45,24,48,48)); return b.resize((96,96),0)
+RETRATOS={'rei_demonio':('rei_demonio',30,0),'rei_cansado':('rei_demonio_3',30,0),'expedito':('expedito',30,5)}
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','inimigos')
     os.makedirs(saida,exist_ok=True); nomes=sys.argv[2:] or list(GENERAIS)
-    with Pool(min(6,os.cpu_count() or 1)) as p: prontos=iter(p.map(quadro,[(n,i) for n in nomes for i in range(6)],2))
+    with Pool(min(6,os.cpu_count() or 1)) as p: prontos=iter(p.map(quadro,[(n,i) for n in nomes for i in range(quadros(n))],2))
     for nome in nomes:
-        b=Image.new('RGBA',(W*6,H)); [b.paste(next(prontos),(i*W,0)) for i in range(6)]; b.save(f'{saida}/{nome}.png')
+        q=quadros(nome); b=Image.new('RGBA',(W*q,H)); [b.paste(next(prontos),(i*W,0)) for i in range(q)]
+        b.save(f'{saida}/../npcs/{nome}.png' if nome=='expedito' and len(sys.argv)<2 else f'{saida}/{nome}.png')
+    if len(sys.argv)<2:
+        for nome,(folha,x,y) in RETRATOS.items(): retrato(quadro((folha,0)),x,y).save(f'{saida}/../retratos/{nome}.png')

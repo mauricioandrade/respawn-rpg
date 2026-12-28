@@ -30,6 +30,7 @@ python3 escola.py
 python3 deserto.py
 python3 torre.py
 python3 castelo.py
+python3 finais.py
 python3 titulo.py
 python3 scenes.py
 python3 texturas_3d.py

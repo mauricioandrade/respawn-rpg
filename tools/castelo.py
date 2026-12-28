@@ -253,7 +253,50 @@ def gavetas(i):
 def lapide():
     """lapide com cracha pendurado, 40x48"""
     c=S(40,48); c.f([(2,48),(3,42),(37,42),(38,48)],'bas',1,2,False); c.f([(5,44),(5,14),(11,5),(20,2),(29,5),(35,14),(35,44)],'ped',1,6,False); [c.l([(20-w,y),(20+w,y)],1.4,'ped',0) for y,w in((12,8),(17,10))]; c.l([(14,22),(20,28),(26,22)],1.4,'bras',3); c.f([(14,27),(26,27),(26,40),(14,40)],'pap',.8,1,False); c.f([(17,29),(23,29),(23,34),(17,34)],'carp',.8,1,False); c.l([(17,37),(23,37)],1,'coal',1); return c.out()
+# ---------- a antessala e o trono ----------
+R.update(noi=hexs('0c0a18 1c1830 322a50 4c4274 6c62a0'),cobr=hexs('12204a 1e3a7c 2f5fc0 5a94ec 9cc8ff e0f0ff'),verb=hexs('4a0c18 8c1a24 c83030 f05c40 ff9870'))
+def posto():
+    """5I: o ladrilho gasto do posto do turno da noite, com a faixa amarela da bomba"""
+    rng,yy,xx,X,Z,g,n,f=base(107); C=np.array(hexs('20242c 3a424c 58626c 7c868c aaa8a4'),float); A=np.array(R['ama'],float); k=np.random.default_rng(12).random((60,60))[yy//20%60,xx//20%60]; v=1.9+((yy//20+xx//20)%2)*.8+k*.5+g*.25+f*.14
+    v=np.where((yy%20<1)|(xx%20<1),.5,v); v=np.where((np.abs(n)<.028)&(g>.2),.4,v); b=C[np.clip(np.round(v),0,4).astype(int)]; fx=(np.abs(Z+2.4)<.12)&(n*.4+g*.5<.6); b[fx]=A[2]
+    b=cafe(b,X,Z,n,[(-3.2,3.2,1.2,.5),(5.6,.4,1.5,.6)]); return imagem(b*(1+np.round(g)*.03)[...,None])
+def radio():
+    """o radio de pilha em cima de um tambor de oleo, 48x72"""
+    c=S(48,72); c.f([(5,34),(43,34),(43,71),(5,71)],'cobr',.1,8,False); [c.l([(5,y),(43,y)],2,'cobr',1) for y in(45,59)]; c.e(24,34,19,4,'cobr',1,2); c.f([(14,49),(34,49),(34,56),(14,56)],'ama',.4,2,False)
+    c.f([(5,13),(43,13),(43,33),(5,33)],'mad',.7,4,False); c.f([(8,16),(25,16),(25,30),(8,30)],'coal',.6,2,False); [c.l([(10,y),(23,y)],1,'st',3) for y in(18,21,24,27)]; c.f([(28,16),(40,16),(40,22),(28,22)],'ama',1.6,1,False); c.l([(35,16),(35,21)],1,'crm',2); c.e(31,27,2.6,2.6,'lat2',.8,2); c.e(38,27,2.6,2.6,'lat2',.8,2)
+    c.l([(38,13),(45,1)],1.2,'st',4); c.l([(12,13),(14,8),(30,8),(32,13)],2,'coal',2); return c.out()
+def uniforme():
+    """o macacao de frentista passado, no cabide, com o bone, 56x88"""
+    c=S(56,88); c.l([(28,12),(28,7)],1.4,'st',3); c.l([(12,20),(28,12),(44,20)],2,'mad',3)
+    c.f([(13,20),(23,17),(33,17),(43,20),(52,42),(45,45),(40,34),(40,82),(30,82),(28,58),(26,82),(16,82),(16,34),(11,45),(4,42)],'cobr',.5,9,False); c.f([(23,17),(33,17),(28,27)],'lin',.6,2,False); c.l([(28,27),(28,56)],1.2,'cobr',0); c.l([(16,42),(40,42)],2.6,'ama',2); c.l([(17,74),(26,74)],2.2,'ama',2); c.l([(30,74),(39,74)],2.2,'ama',2); c.f([(32,30),(39,30),(39,37),(32,37)],'lin',1,1,False); c.l([(33.5,33.5),(37.5,33.5)],1,'crm',2)
+    c.f([(18,8),(20,2),(28,0),(36,2),(38,8)],'verb',.5,4); c.f([(34,6),(46,8),(46,10),(34,10)],'verb',1,2); c.f([(25,2),(31,2),(31,7),(25,7)],'lin',.8,1,False); return c.out()
+def mesa_fichas():
+    """nove fichas abertas numa mesa comprida, um abajur e uma decima pasta vazia, 144x72"""
+    c=S(144,72); c.f([(4,40),(140,40),(140,48),(4,48)],'mad',1.6,3,False); c.f([(8,48),(136,48),(136,71),(8,71)],'mad',.1,6,False); [c.f([(x,52),(x+36,52),(x+36,67),(x,67)],'mad',.8,3,False) for x in(13,54,95)]; [c.l([(x+14,59),(x+22,59)],2,'lat2',3) for x in(13,54,95)]
+    T=('bras','ama','alm','slm','lin','lat2','carp','crm','ama')
+    for k in range(9): x=9+k*12.4; y=30-(k%2)*2; c.f([(x,y),(x+11,y),(x+11,y+12),(x,y+12)],T[k],.5,2,False); c.f([(x+1.6,y+2),(x+9.4,y+2),(x+9.4,y+12),(x+1.6,y+12)],'pap',1.2,2,False); c.e(x+5.4,y+5,1.9,1.9,'pap',-1,1); c.l([(x+3,y+9),(x+8,y+9)],1,'coal',2)
+    c.f([(121,34),(135,34),(136,41),(120,41)],'pap',-.6,2,False); c.l([(128,34),(128,20)],1.6,'lat2',2); c.f([(120,21),(124,12),(132,12),(136,21)],'verd' if 'verd' in R else 'alm',.6,3,False); c.l([(121,21),(135,21)],1.6,'lava',4); return c.out()
+def porta_trono(i):
+    """as portas do trono: madeira preta, a coroa e o relogio em cima, 112x128; 1 aberta"""
+    c=S(112,128); c.f([(0,128),(0,26),(14,10),(56,0),(98,10),(112,26),(112,128)],'bas',1.5,7,False); m=c.f([(12,128),(12,32),(24,20),(56,14),(88,20),(100,32),(100,128)],'coal',-1,3,False); c.flat(m,'lava',0)
+    for s in(-1,1):
+        if i: c.f([(56+s*44,128),(56+s*44,32),(56+s*36,24),(56+s*36,128)],'noi',.4,3,False); c.l([(56+s*37,30),(56+s*37,128)],1.4,'lat2',2); continue
+        c.f([(56+s,128),(56+s,15),(56+s*32,20),(56+s*44,32),(56+s*44,128)],'noi',.2,6,False)
+        for a,b in((30,66),(72,108)): c.f([(56+s*7,b),(56+s*7,a),(56+s*37,a+4 if a<40 else a),(56+s*37,b)],'noi',-.6,3,False); c.l([(56+s*7,b),(56+s*7,a),(56+s*37,a+4 if a<40 else a),(56+s*37,b),(56+s*7,b)],1.2,'lat2',2)
+        c.l([(56+s*5,62),(56+s*5,80)],2.6,'lat2',3); c.l([(56+s*2,18),(56+s*2,128)],1.2,'lat2',1)
+    c.f([(38,14),(36,1),(46,7),(56,-2),(66,7),(76,1),(74,14)],'lat2',.8,4,False); [c.e(x,9,1.8,1.8,'lava',1,1) for x in(47,56,65)]; return c.out()
+def trono():
+    """o trono e uma bomba de gasolina antiga, com uma cadeira de escritorio no lugar do bico, 128x144"""
+    c=S(128,144)
+    for s in(-1,1): c.f([(64+s*30,140),(64+s*30,44),(64+s*42,20),(64+s*52,44),(64+s*52,140)],'bas',.9,6,False); c.l([(64+s*41,40),(64+s*41,132)],2,'lava',2); c.f([(64+s*37,20),(64+s*42,2),(64+s*47,20)],'lat2',.7,3,False)
+    c.f([(30,140),(30,30),(40,16),(64,10),(88,16),(98,30),(98,140)],'verb',-.2,10,False); c.f([(37,136),(37,36),(46,24),(64,19),(82,24),(91,36),(91,136)],'verb',.5,5,False)
+    c.e(64,12,14,12,'lin',.9,7); c.f([(54,16),(53,6),(58,10),(64,3),(70,10),(75,6),(74,16)],'lat2',.5,3,False)
+    c.f([(44,32),(84,32),(84,60),(44,60)],'coal',.4,3,False); [c.f([(47+k*9,y),(54+k*9,y),(54+k*9,y+9),(47+k*9,y+9)],'lin',.7,1,False) for y in(35,47) for k in range(4)]; [c.l([(49+k*9,y+4.5),(52+k*9,y+4.5)],1.4,'coal',1) for y in(35,47) for k in range(4)]
+    c.f([(44,66),(84,66),(88,108),(40,108)],'coal',.6,8); [c.e(x,y,1.3,1.3,'lat2',.8,1) for x in(53,64,75) for y in(76,90)]; c.f([(36,106),(92,106),(96,118),(32,118)],'coal',1.2,5)
+    for s in(-1,1): c.l([(64+s*27,108),(64+s*30,92),(64+s*22,92)],4,'st',2)
+    c.l([(64,118),(64,130)],5,'st',2); c.l([(44,136),(64,129),(84,136)],3.4,'st',1); c.l([(98,50),(108,58),(110,96),(100,116),(94,112)],3,'coal',1); c.f([(88,108),(99,106),(101,114),(90,116)],'st',.8,3,False); return c.out()
 def grava(a): A,n=a; PECAS[n]().save(f'{A}/texturas/{n}.png')
+PECAS|={'chao_5i':lambda:posto(),'chao_5j':lambda:salao(108,2.2,8.6,(5.2,.8,4.6)),'radio':lambda:radio(),'uniforme':lambda:uniforme(),'mesa_fichas':lambda:mesa_fichas(),'porta_trono':lambda:fila([porta_trono(i) for i in(0,1)]),'trono':lambda:trono()}
 if __name__=='__main__':
     from multiprocessing import Pool
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
