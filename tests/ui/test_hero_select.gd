@@ -16,6 +16,7 @@ func before_all() -> void:
 
 func before_each() -> void:
 	GameState.saves = SaveRepository.new(DIRECTORY)
+	GameState.achievements = AchievementRepository.new(DIRECTORY + "/conquistas.json")
 	GameState.endings = EndingRepository.new(DIRECTORY.path_join("finais.json"))
 	_clear()
 	_chosen = []

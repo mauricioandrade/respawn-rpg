@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BattleAchievementData" format=3]
+
+[ext_resource type="Script" path="res://core/achievements/battle_achievement_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/conquistas/por_um_fio.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+life_below = 0.05
+id = &"por_um_fio"
+display_name = "Por um Fio"
+description = "Termine uma vitória com menos de 5% da vida."
+icon = ExtResource("2")

@@ -17,6 +17,9 @@ var outcome: Outcome = Outcome.ONGOING
 ## Moedas que o herói leva no bolso, e as que já perdeu nesta luta.
 var purse: int = 0
 var stolen_coins: int = 0
+var items_used: int = 0
+## Inimigos derrubados pelo fogo do chão.
+var burned_down: int = 0
 
 var _mode: ModeData
 var _config: CombatConfig
@@ -730,6 +733,7 @@ func _shake_concentration(target: int, damage: float) -> void:
 
 func _use_item(item: ItemData) -> void:
 	items[item] -= 1
+	items_used += 1
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, BattleEvent.HERO, 0.0, item.id)
 	_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * item.life_ratio))
 
@@ -1156,6 +1160,8 @@ func _floor_burns() -> void:
 			_heal_enemy(i, enemies[i].max_life * data.fire_heal_ratio)
 		if data.fire_multiplier > 0.0:
 			_hurt_enemy(i, _config.ground.enemy_damage * data.fire_multiplier, BattleEvent.Type.BURNED)
+			if not enemies[i].is_alive():
+				burned_down += 1
 			if outcome != Outcome.ONGOING:
 				return
 	var burn: float = hero.max_life * _config.ground.hero_life_ratio

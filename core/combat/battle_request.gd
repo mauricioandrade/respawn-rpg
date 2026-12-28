@@ -15,6 +15,8 @@ var hero_position: Vector3
 ## Cena de batalha: a sala escolhe o cenário.
 var stage: String = DEFAULT_STAGE
 var is_retry: bool = false
+## Preenchido quando a luta acaba.
+var report: BattleReport
 
 
 func _init(enemy_list: Array[EnemyData], room: String, hero_place: Vector3) -> void:

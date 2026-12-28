@@ -192,5 +192,33 @@ A primeira de cada herói já está no jogo. Na região 1 só o Binga consegue c
 - Os finais vistos ficam em `user://finais.json`, separados das campanhas. Quem já chegou ao fim aparece como "Zerado" na escolha de herói.
 - Zerar com os nove libera o **final verdadeiro**: ele toca sozinho depois do nono, e fica no menu da tela de início para rever.
 
+## Conquistas
+Vinte, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
+
+| Grupo | Conquista | Como ganhar |
+|---|---|---|
+| História | Bem-vindo ao Isekai | Vencer a primeira luta |
+| História | Diploma Póstumo | Vencer a Diretora Espectral |
+| História | Refinaria Fechada | Vencer o Verme da Refinaria |
+| História | Espelho, Espelho Meu | Vencer o próprio rival |
+| História | Problema Pessoal | Vencer o próprio general |
+| História | Pode Ir, Expedito | Vencer o Rei Demônio |
+| Finais | Última Condução | Voltar para a Terra |
+| Finais | Fico Mais um Pouco | Escolher ficar |
+| Finais | Escala Completa | Zerar com os nove |
+| Finais | Hora Extra Não Remunerada | Zerar no Isekai Raiz |
+| Opcionais | Não Cutuque | Vencer o dragão |
+| Opcionais | Três Contra Um | Vencer a hidra |
+| Opcionais | Fora do Expediente | Vencer as sete criaturas opcionais com o mesmo herói |
+| Opcionais | Peso Pesado | Vencer os três gigantes do castelo com o mesmo herói |
+| Desafio | Sem Farmácia | Vencer um chefe sem usar item |
+| Desafio | Por um Fio | Vencer com menos de 5% da vida |
+| Desafio | Nem Encostou | Vencer sem perder vida, nem pela barra ou por veneno |
+| Desafio | Piromaníaco | Derrubar um inimigo com o fogo do chão e vencer |
+| Secretas | Fujão Profissional | Fugir dez vezes, somando as campanhas |
+| Secretas | Demitido | Perder para o Rei Demônio |
+
+Conquista nova é um `.tres` em `data/achievements/`, posto na `lista.tres`, com um desenho de `tools/conquistas.py`.
+
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.

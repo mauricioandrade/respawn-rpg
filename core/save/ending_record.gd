@@ -38,6 +38,11 @@ func has_finished(hero_id: StringName) -> bool:
 	return not _seen.get(hero_id, []).is_empty()
 
 
+## Algum herói já viu este final?
+func has_seen(ending_id: StringName) -> bool:
+	return _seen.values().any(func(seen: Array) -> bool: return ending_id in seen)
+
+
 func finished_among(hero_ids: Array[StringName]) -> int:
 	return hero_ids.filter(has_finished).size()
 

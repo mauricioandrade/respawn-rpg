@@ -51,6 +51,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Mundo e menus:** passos por tipo de piso, passagens, baús, fogueira, lições, fusões, começo de luta, falas e todas as listas.
     - [x] **Música:** título, uma por região, luta e chefe.
   - [x] **Opções:** volume da música e dos efeitos, tela cheia (F11) e sair para o início. Esc abre em qualquer lugar.
+  - [x] **Conquistas:** vinte, com aviso durante o jogo e tela própria no título (ver `GDD.md`).
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

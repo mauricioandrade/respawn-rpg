@@ -4,6 +4,8 @@ extends RefCounted
 
 var life: float
 var max_life: float
+## Tudo o que já perdeu, mesmo que tenha curado depois.
+var damage_taken: float = 0.0
 var statuses: Array[StringName] = []
 
 
@@ -21,6 +23,7 @@ func missing_life_ratio() -> float:
 
 
 func take_damage(amount: float) -> void:
+	damage_taken += minf(life, amount)
 	life = maxf(0.0, life - amount)
 
 

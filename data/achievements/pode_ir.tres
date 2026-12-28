@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClearedAchievementData" format=3]
+
+[ext_resource type="Script" path="res://core/achievements/cleared_achievement_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/conquistas/pode_ir.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+encounters = Array[StringName]([&"5j_rei"])
+id = &"pode_ir"
+display_name = "Pode Ir, Expedito"
+description = "Vença o Rei Demônio."
+icon = ExtResource("2")

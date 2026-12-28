@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="BattleAchievementData" format=3]
+
+[ext_resource type="Script" path="res://core/achievements/battle_achievement_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/conquistas/sem_farmacia.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+needs_boss = true
+without_items = true
+id = &"sem_farmacia"
+display_name = "Sem Farmácia"
+description = "Vença um chefe sem usar nenhum item."
+icon = ExtResource("2")

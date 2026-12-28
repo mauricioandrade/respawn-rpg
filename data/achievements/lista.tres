@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="AchievementList" format=3]
+
+[ext_resource type="Script" path="res://core/achievements/achievement_list.gd" id="1"]
+[ext_resource type="Script" path="res://core/achievements/achievement_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/achievements/bem_vindo.tres" id="bem_vindo"]
+[ext_resource type="Resource" path="res://data/achievements/diploma.tres" id="diploma"]
+[ext_resource type="Resource" path="res://data/achievements/refinaria.tres" id="refinaria"]
+[ext_resource type="Resource" path="res://data/achievements/espelho.tres" id="espelho"]
+[ext_resource type="Resource" path="res://data/achievements/problema_pessoal.tres" id="problema_pessoal"]
+[ext_resource type="Resource" path="res://data/achievements/pode_ir.tres" id="pode_ir"]
+[ext_resource type="Resource" path="res://data/achievements/ultima_conducao.tres" id="ultima_conducao"]
+[ext_resource type="Resource" path="res://data/achievements/fico_mais.tres" id="fico_mais"]
+[ext_resource type="Resource" path="res://data/achievements/escala_completa.tres" id="escala_completa"]
+[ext_resource type="Resource" path="res://data/achievements/hora_extra.tres" id="hora_extra"]
+[ext_resource type="Resource" path="res://data/achievements/nao_cutuque.tres" id="nao_cutuque"]
+[ext_resource type="Resource" path="res://data/achievements/tres_contra_um.tres" id="tres_contra_um"]
+[ext_resource type="Resource" path="res://data/achievements/fora_do_expediente.tres" id="fora_do_expediente"]
+[ext_resource type="Resource" path="res://data/achievements/peso_pesado.tres" id="peso_pesado"]
+[ext_resource type="Resource" path="res://data/achievements/sem_farmacia.tres" id="sem_farmacia"]
+[ext_resource type="Resource" path="res://data/achievements/por_um_fio.tres" id="por_um_fio"]
+[ext_resource type="Resource" path="res://data/achievements/nem_encostou.tres" id="nem_encostou"]
+[ext_resource type="Resource" path="res://data/achievements/piromaniaco.tres" id="piromaniaco"]
+[ext_resource type="Resource" path="res://data/achievements/fujao.tres" id="fujao"]
+[ext_resource type="Resource" path="res://data/achievements/demitido.tres" id="demitido"]
+
+[resource]
+script = ExtResource("1")
+items = Array[ExtResource("2")]([ExtResource("bem_vindo"), ExtResource("diploma"), ExtResource("refinaria"), ExtResource("espelho"), ExtResource("problema_pessoal"), ExtResource("pode_ir"), ExtResource("ultima_conducao"), ExtResource("fico_mais"), ExtResource("escala_completa"), ExtResource("hora_extra"), ExtResource("nao_cutuque"), ExtResource("tres_contra_um"), ExtResource("fora_do_expediente"), ExtResource("peso_pesado"), ExtResource("sem_farmacia"), ExtResource("por_um_fio"), ExtResource("nem_encostou"), ExtResource("piromaniaco"), ExtResource("fujao"), ExtResource("demitido")])

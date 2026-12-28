@@ -27,6 +27,7 @@ func _open() -> TitleScreen:
 		_chosen = [hero.id, mode.id, save.room_id]
 	screen.choose_hero = func() -> void: _chosen = ["escolher"]
 	screen.open_options = func() -> void: _chosen = ["opções"]
+	screen.open_achievements = func() -> void: _chosen = ["conquistas"]
 	screen.show_true_ending = func() -> void: _chosen = ["final verdadeiro"]
 	screen.quit = func() -> void: _chosen = ["sair"]
 	add_child_autofree(screen)
@@ -53,10 +54,12 @@ func _press(screen: TitleScreen, actions: Array[StringName]) -> void:
 
 func test_without_saves_only_a_new_game_or_quit() -> void:
 	var screen := _open()
-	assert_eq(_rows(screen), ["Novo jogo", "Opções", "Sair"])
+	assert_eq(_rows(screen), ["Novo jogo", "Conquistas", "Opções", "Sair"])
 	_press(screen, [&"ui_accept"])
 	assert_eq(_chosen, ["escolher"])
 	screen = _open()
+	_press(screen, [&"move_down", &"ui_accept"])
+	assert_eq(_chosen, ["conquistas"])
 	_press(screen, [&"move_down", &"ui_accept"])
 	assert_eq(_chosen, ["opções"])
 	_press(screen, [&"move_down", &"ui_accept"])
@@ -68,7 +71,7 @@ func test_continue_opens_the_latest_campaign() -> void:
 	await wait_seconds(1.1)
 	_save(&"dodo", 4, &"historia")
 	var screen := _open()
-	assert_eq(_rows(screen), ["Continuar: Dodo, nível 4", "Novo jogo", "Opções", "Sair"])
+	assert_eq(_rows(screen), ["Continuar: Dodo, nível 4", "Novo jogo", "Conquistas", "Opções", "Sair"])
 	_press(screen, [&"ui_accept", &"ui_accept"])
 	assert_eq(_chosen, [&"dodo", &"historia", &"room_1d"])
 
@@ -78,7 +81,7 @@ func test_broken_saves_are_not_offered() -> void:
 	var file: FileAccess = FileAccess.open(GameState.saves.path_for(&"dodo"), FileAccess.WRITE)
 	file.store_string("{")
 	file.close()
-	assert_eq(_rows(_open()), ["Novo jogo", "Opções", "Sair"])
+	assert_eq(_rows(_open()), ["Novo jogo", "Conquistas", "Opções", "Sair"])
 
 
 func test_the_longest_name_fits_the_panel() -> void:
@@ -101,8 +104,8 @@ func test_true_ending_is_offered_after_the_nine() -> void:
 	GameState.endings.write(record)
 	_save(&"binga", 2)
 	var screen := _open()
-	assert_eq(_rows(screen), ["Continuar: Binga, nível 2", "Final verdadeiro", "Novo jogo", "Opções", "Sair"])
+	assert_eq(_rows(screen), ["Continuar: Binga, nível 2", "Final verdadeiro", "Novo jogo", "Conquistas", "Opções", "Sair"])
 	var list: RowList = screen.get_node("Screen/Menu/List")
-	assert_lte(list.position.y + RowList.ROW * 5, (screen.get_node("Screen/Menu") as Control).size.y, "as cinco linhas cabem no painel")
+	assert_lte(list.position.y + RowList.ROW * 6, (screen.get_node("Screen/Menu") as Control).size.y, "as seis linhas cabem no painel")
 	_press(screen, [&"move_down", &"ui_accept"])
 	assert_eq(_chosen, ["final verdadeiro"])

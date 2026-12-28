@@ -24,6 +24,7 @@ SceneRouter="*res://autoload/scene_router.gd"
 AudioBus="*res://autoload/audio_bus.gd"
 Settings="*res://autoload/settings.gd"
 Options="*res://scenes/ui/options_ui.tscn"
+AchievementNotice="*res://scenes/ui/achievement_notice.tscn"
 
 [display]
 

@@ -157,6 +157,8 @@ func _on_action_chosen(action: BattleAction) -> void:
 func _run(events: Array[BattleEvent]) -> void:
 	for event: BattleEvent in events:
 		await _play(event)
+	if battle.outcome != Battle.Outcome.ONGOING:
+		_request.report = BattleReport.of(battle)
 	match battle.outcome:
 		Battle.Outcome.ONGOING:
 			_ui.say("")

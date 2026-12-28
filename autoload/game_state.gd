@@ -1,14 +1,20 @@
 extends Node
 ## Campanha em andamento. Sem herói escolhido (sala aberta direto no editor), nada é salvo.
 
+signal achievement_unlocked(achievement: AchievementData)
+
 const SAVE_DIRECTORY: String = "user://saves"
 const ENDINGS_FILE: String = "user://finais.json"
+const ACHIEVEMENTS_FILE: String = "user://conquistas.json"
+## Contagem de fugas, usada pelas conquistas.
+const FLEES: StringName = &"fugas"
 const ENDING_PATH: String = "res://data/endings/%s.tres"
 const TRUE_ENDING: StringName = &"verdadeiro"
 const ROOM_PATH: String = "res://scenes/world/%s.tscn"
 const GOD_HALL: String = "res://scenes/prologue/god_hall.tscn"
 const FIRST_SPAWN: StringName = &"Start"
 const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")
+const ACHIEVEMENTS: AchievementList = preload("res://data/achievements/lista.tres")
 const DEFAULT_HERO: HeroData = preload("res://data/heroes/binga.tres")
 
 var hero: HeroData
@@ -21,6 +27,7 @@ var saves := SaveRepository.new(SAVE_DIRECTORY)
 ## Final que a cena de final deve mostrar.
 var ending: EndingData
 var endings := EndingRepository.new(ENDINGS_FILE)
+var achievements := AchievementRepository.new(ACHIEVEMENTS_FILE)
 
 # Última chegada a uma sala. É para onde se volta ao carregar ou ao perder.
 var _room_id: StringName
@@ -69,7 +76,44 @@ func record_ending() -> EndingRecord:
 	var error: Error = endings.write(record)
 	if error != OK:
 		push_error("Não consegui salvar os finais: %s" % error_string(error))
+	var facts := achievement_facts()
+	facts.finished_mode = mode.id if mode != null and ending.id != TRUE_ENDING else &""
+	_unlock_achievements(facts)
 	return record
+
+
+func achievement_facts() -> AchievementFacts:
+	var facts := AchievementFacts.new(endings.read(), achievements.read(), CONFIG.heroes_to_finish)
+	if hero != null:
+		facts.cleared = progress.snapshot().cleared
+	return facts
+
+
+## Confere o que já dá para saber sem luta: o que o herói venceu e os finais vistos.
+func refresh_achievements() -> void:
+	_unlock_achievements(achievement_facts())
+
+
+## Confere as conquistas depois de uma luta.
+func judge_battle(report: BattleReport) -> void:
+	if hero == null:
+		return
+	var facts := achievement_facts()
+	facts.battle = report
+	if report.outcome == Battle.Outcome.FLED:
+		facts.record.add_to(FLEES)
+	_unlock_achievements(facts)
+
+
+func _unlock_achievements(facts: AchievementFacts) -> void:
+	var earned: Array[AchievementData] = ACHIEVEMENTS.unlock_met(facts)
+	if earned.is_empty() and facts.battle == null:
+		return
+	var error: Error = achievements.write(facts.record)
+	if error != OK:
+		push_error("Não consegui salvar as conquistas: %s" % error_string(error))
+	for achievement: AchievementData in earned:
+		achievement_unlocked.emit(achievement)
 
 
 func camp_heal_ratio() -> float:
@@ -104,6 +148,9 @@ func record_arrival(path: String, spawn: StringName) -> void:
 	_room_id = path.get_file().get_basename()
 	_spawn = spawn
 	save()
+	# Quem já tinha avançado antes de existirem conquistas ganha ao entrar em uma sala.
+	if hero != null:
+		refresh_achievements()
 
 
 ## Grava o progresso atual com a última chegada como lugar.

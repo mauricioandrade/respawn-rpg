@@ -14,6 +14,7 @@ var _left: Array[String] = []
 
 func before_each() -> void:
 	GameState.endings = EndingRepository.new(FILE)
+	GameState.achievements = AchievementRepository.new(FILE.get_base_dir() + "/conquistas.json")
 	_left = []
 
 
@@ -22,6 +23,7 @@ func after_each() -> void:
 	GameState.reset()
 	GameState.ending = null
 	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
+	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
 	if not DirAccess.dir_exists_absolute(FILE.get_base_dir()):
 		return
 	for file: String in DirAccess.get_files_at(FILE.get_base_dir()):

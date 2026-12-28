@@ -37,6 +37,8 @@ func go_to_scene(path: String) -> void:
 func go_to_battle(request: BattleRequest) -> void:
 	if _is_changing:
 		return
+	# Nova tentativa: a derrota de antes também conta.
+	_judge(request)
 	GameState.battle = request
 	AudioBus.stop_music(FADE_SECONDS)
 	_change_scene(request.stage, Callable())
@@ -48,6 +50,7 @@ func return_from_battle(outcome: Battle.Outcome) -> void:
 	if outcome == Battle.Outcome.VICTORY:
 		GameState.progress.clear(request.encounter_id)
 		GameState.save()
+	_judge(request)
 	var arrive: Callable = func() -> void:
 		(get_tree().current_scene as Room).resume_after_battle(request, outcome)
 	_change_scene(request.room_path, arrive)
@@ -57,6 +60,7 @@ func return_from_battle(outcome: Battle.Outcome) -> void:
 ## com a bolsa de antes da luta e a vida recuperada.
 ## Sem campanha, o começo da sala.
 func return_after_defeat() -> void:
+	_judge(GameState.battle)
 	GameState.progress.recover(GameState.camp_heal_ratio())
 	var camp: StringName = GameState.progress.camp
 	if GameState.hero == null:
@@ -65,6 +69,13 @@ func return_after_defeat() -> void:
 		go_to_room(GameState.room_path(camp), CAMP_SPAWN, Facing.Direction.DOWN)
 	else:
 		go_to_room(GameState.last_room_path(), GameState.last_spawn(), Facing.Direction.DOWN)
+
+
+# Cada luta é conferida uma vez só.
+func _judge(request: BattleRequest) -> void:
+	if request.report != null:
+		GameState.judge_battle(request.report)
+		request.report = null
 
 
 func _change_scene(path: String, arrive: Callable) -> void:

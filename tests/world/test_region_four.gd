@@ -24,6 +24,7 @@ const LINE: Array[String] = ["room_4a", "room_4b", "room_4c", "room_4d", "room_4
 func before_each() -> void:
 	# Nada aqui grava no save de verdade.
 	GameState.saves = SaveRepository.new(SAVES)
+	GameState.achievements = AchievementRepository.new(SAVES + "/conquistas.json")
 	DirAccess.make_dir_recursive_absolute(SAVES)
 	_begin(&"binga")
 
@@ -32,6 +33,7 @@ func after_each() -> void:
 	Engine.time_scale = 1.0
 	GameState.reset()
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
+	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
 	for file: String in DirAccess.get_files_at(SAVES):
 		DirAccess.remove_absolute(SAVES.path_join(file))
 	DirAccess.remove_absolute(SAVES)
