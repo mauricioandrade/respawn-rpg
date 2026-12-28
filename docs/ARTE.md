@@ -80,7 +80,7 @@ As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva
 
 **Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a das regiões 1 e 2 e dos gigantes do castelo: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve às outras regiões; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
-Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, com uma folha de 6 quadros no mesmo formato.
+Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
 
 Os chãos, as placas, os armários, as portas, os quadros e o retrato da Diretora saem de `tools/escola.py`. As lutas dentro da escola usam `scenes/battle/battle_escola.tscn`: cada sala escolhe o cenário no campo `battle_stage`.
 

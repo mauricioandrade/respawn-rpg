@@ -3,7 +3,7 @@ Uso: python3 tools/escola.py [pasta de saida, padrao assets/]"""
 import sys
 from impressora_e_academia import *
 from regiao1 import chao, H as CH, W as CW
-import diretora as dr
+import diretora_retrato as dr
 CHAOS={
  '2a':dict(seed=41,trilha=lambda x:1.6+.8*np.sin(x*.22),pedra=[(9,-1,6,3.6)],amarelinha=(-11,3.4)),
  '2b':dict(seed=42,trilha=lambda x:1.4+.3*np.sin(x*.3),pedra=[(0,.4,12.4,6)],amarelinha=(-9,3.2),margem=-9)}
