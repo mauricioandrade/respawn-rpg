@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/gerente_de_garras.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/gerente_quente.png" id="quente"]
+[ext_resource type="Resource" path="res://data/effects/cafezinho.tres" id="fx_cafezinho"]
+[ext_resource type="Resource" path="res://data/effects/garrada.tres" id="fx_garrada"]
+[ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
+[ext_resource type="Resource" path="res://data/effects/justa_causa.tres" id="fx_justa_causa"]
+
+[sub_resource type="Resource" id="cafezinho"]
+script = ExtResource("2")
+id = &"cafezinho"
+display_name = "Cafezinho"
+power = 14.0
+effect = ExtResource("fx_cafezinho")
+floor_effect = 1
+
+[sub_resource type="Resource" id="garrada"]
+script = ExtResource("2")
+id = &"garrada"
+display_name = "Garrada"
+power = 21.0
+effect = ExtResource("fx_garrada")
+
+[sub_resource type="Resource" id="advertencia"]
+script = ExtResource("2")
+id = &"advertencia"
+display_name = "Advertência"
+power = 12.0
+effect = ExtResource("fx_indeferimento")
+concentration = 0.14
+lock_turns = 2
+
+[sub_resource type="Resource" id="justa_causa"]
+script = ExtResource("2")
+id = &"justa_causa"
+display_name = "Justa Causa"
+power = 36.0
+effect = ExtResource("fx_justa_causa")
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"gerente_de_garras"
+display_name = "Gerente de Garras"
+battle_sheet = ExtResource("3")
+life = 245.0
+attack = 68.0
+defense = 64.0
+level = 18
+experience = 360
+coins = 45
+shell_breaker = &"fogo"
+broken_defense = 20.0
+broken_turns = 2
+broken_label = "Paletó em chamas!"
+restored_label = "O paletó apagou"
+broken_sheet = ExtResource("quente")
+moves = Array[ExtResource("2")]([SubResource("cafezinho"), SubResource("garrada"), SubResource("advertencia"), SubResource("justa_causa")])

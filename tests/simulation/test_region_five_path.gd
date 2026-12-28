@@ -1,0 +1,107 @@
+extends GutTest
+## O caminho comum do castelo nos três modos, com cada herói chegando como sai da torre.
+## As duas lutas da Ala do Óleo, a fogueira, e as três da Ala da Guarda sem descanso no meio.
+## A tabela está em docs/DIFICULDADE.md.
+
+const COMMON_LOSS: float = 25.0
+const ELITE_LOSS: float = 35.0
+const BLOW_LIMIT: float = 0.6
+const FIGHTS: int = 400
+const ARRIVAL_LEVEL: int = 17
+const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
+const MODES: Array[StringName] = [&"historia", &"aventura", &"isekai_raiz"]
+const PATH: Array[Array] = [
+	["estagiario_do_inferno", "caveira_de_plantao"],
+	["cobrador_de_metas", "estagiario_do_inferno"],
+	["minotauro_da_seguranca", "caveira_de_plantao"],
+	["minotauro_da_seguranca", "cobrador_de_metas"],
+	["gerente_de_garras"],
+]
+## Entre as duas alas.
+const CAMPS: Array[int] = [2]
+## Quem chega e vence, por modo. No Isekai Raiz a Ala da Guarda já cobra caro.
+const LEAST_WINS: Dictionary[StringName, float] = {&"historia": 97.0, &"aventura": 93.0, &"isekai_raiz": 45.0}
+## O que ele leva, com as quatro lições e as duas fusões aprendidas.
+const BUILDS: Dictionary[StringName, Array] = {
+	&"dodo": [&"reprovado", &"livro_aberto", &"prova_surpresa", &"recreio"],
+	&"binga": [&"bituca_acesa", &"tanque_cheio", &"reabastecer", &"ducha_gratis"],
+	&"daniel": [&"invocar", &"respira_fundo", &"incorporar", &"carry"],
+	&"gustavo": [&"pega_emprestado", &"fiado", &"fiador", &"nome_limpo"],
+	&"serginho": [&"etiqueta", &"pega_no_fundo", &"vencido", &"preco_congelado"],
+	&"rael": [&"serra_quente", &"ferida_aberta", &"corte_final", &"sofrencia"],
+	&"mauricio": [&"arremesso_de_processo", &"juros_de_mora", &"habeas_corpus", &"pena_maxima"],
+	&"anderson": [&"limpar_cabecote", &"trocar_cartucho", &"modo_rascunho", &"frente_e_verso"],
+	&"pedro": [&"superset", &"carta_na_manga", &"carga_maxima", &"baralho_viciado"],
+}
+
+
+func test_path_matches_the_document() -> void:
+	var simulator := BattleSimulator.new()
+	var heroes: Array[HeroData] = []
+	var starts: Array[ProgressSnapshot] = []
+	var modes: Array[ModeData] = []
+	var path: Array[Array] = []
+	for id: StringName in HEROES:
+		heroes.append(load("res://data/heroes/%s.tres" % id) as HeroData)
+		starts.append(_arrival(heroes[-1], id))
+	for id: StringName in MODES:
+		modes.append(load("res://data/modes/%s.tres" % id) as ModeData)
+	for ids: Array in PATH:
+		path.append(ids.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe)))
+	var results: Array[Array] = []
+	results.resize(HEROES.size() * MODES.size())
+	var simulate: Callable = func(i: int) -> void:
+		results[i] = simulator.run_path(
+			heroes[i / 3], modes[i % 3], path, FIGHTS, 150 + i, starts[i / 3], [] as Array[SkillData], -1, [] as Array[StringName], CAMPS
+		)
+	var group: int = WorkerThreadPool.add_group_task(simulate, results.size())
+	WorkerThreadPool.wait_for_group_task_completion(group)
+	for i: int in results.size():
+		var steps: Array = results[i]
+		var name_in_log: String = "%s / %s" % [HEROES[i / 3], MODES[i % 3]]
+		for step: int in steps.size():
+			var at: Vector4 = steps[step]
+			var label: String = "%s / luta %d" % [name_in_log, step + 1]
+			gut.p("%s: chegou e venceu %.0f%%, %.1f turnos, -%.0f%%, nível %.1f" % [label, at.x, at.y, at.z, at.w])
+			if MODES[i % 3] == &"aventura":
+				assert_lte(at.z, ELITE_LOSS if step == steps.size() - 1 else COMMON_LOSS, label)
+		assert_gt((steps[-1] as Vector4).x, LEAST_WINS[MODES[i % 3]], name_in_log)
+		# Subir de nível cura tudo: no meio da Ala da Guarda, isso estragaria a sequência.
+		assert_eq((steps[2] as Vector4).w, (steps[-1] as Vector4).w, "mesmo nível na Ala da Guarda: " + name_in_log)
+
+
+# Fim da região 4: descansado, com as quatro lições, as duas fusões e três poções.
+func _arrival(hero: HeroData, id: StringName) -> ProgressSnapshot:
+	var start := ProgressSnapshot.new()
+	start.level = ARRIVAL_LEVEL
+	start.life = 999.0
+	start.magic = 999.0
+	start.coins = 120
+	start.items = {&"pocao": 3}
+	for skill: SkillData in hero.battle.later_skills.slice(0, 4):
+		start.skills.append(skill.id)
+	for fusion: FusionData in hero.battle.fusions:
+		start.skills.append(fusion.result.id)
+	start.equipped.assign(BUILDS[id])
+	return start
+
+
+## Regra de justiça do documento: nenhum golpe tira mais de 60% da vida em Aventura, nem reforçado.
+func test_no_blow_takes_more_than_the_limit() -> void:
+	var config: CombatConfig = load("res://data/combat_config.tres")
+	for id: StringName in HEROES:
+		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
+		var progress := HeroProgress.new(hero.battle, load("res://data/campaign_config.tres"))
+		progress.restore(_arrival(hero, id))
+		for foes: Array in PATH:
+			var enemies: Array = foes.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe))
+			var rally: float = 1.0
+			for enemy: EnemyData in enemies:
+				for move: EnemyMoveData in enemy.moves:
+					rally = maxf(rally, move.rally_multiplier)
+			for enemy: EnemyData in enemies:
+				for move: EnemyMoveData in enemy.moves:
+					# Três usos do mesmo golpe já é luta mais longa que a meta.
+					var blow: float = (move.power + 2.0 * move.power_per_use) * move.dry_multiplier * rally * config.max_variation
+					blow *= enemy.attack / (enemy.attack + progress.stats.defense)
+					assert_lte(blow / progress.stats.life, BLOW_LIMIT, "%s / %s" % [id, move.display_name])

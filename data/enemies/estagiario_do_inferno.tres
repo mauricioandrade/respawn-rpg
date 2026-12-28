@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/estagiario_do_inferno.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/bora_time.tres" id="fx_bora_time"]
+[ext_resource type="Resource" path="res://data/effects/cafe_derramado.tres" id="fx_cafe_derramado"]
+[ext_resource type="Resource" path="res://data/effects/papelada.tres" id="fx_papelada"]
+
+[sub_resource type="Resource" id="cafe_derramado"]
+script = ExtResource("2")
+id = &"cafe_derramado"
+display_name = "Café no Chão"
+power = 10.0
+effect = ExtResource("fx_cafe_derramado")
+floor_effect = 1
+
+[sub_resource type="Resource" id="papelada"]
+script = ExtResource("2")
+id = &"papelada"
+display_name = "Papelada"
+power = 14.0
+effect = ExtResource("fx_papelada")
+
+[sub_resource type="Resource" id="bora_time"]
+script = ExtResource("2")
+id = &"bora_time"
+display_name = "Bora, Time!"
+power = 0.0
+effect = ExtResource("fx_bora_time")
+rally_multiplier = 1.3
+rally_turns = 2
+
+[resource]
+script = ExtResource("1")
+id = &"estagiario_do_inferno"
+display_name = "Estagiário do Inferno"
+battle_sheet = ExtResource("3")
+life = 66.0
+attack = 35.0
+defense = 16.0
+level = 16
+experience = 70
+coins = 14
+moves = Array[ExtResource("2")]([SubResource("cafe_derramado"), SubResource("papelada"), SubResource("bora_time")])

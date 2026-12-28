@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/caveira_de_plantao.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/banco_de_horas.tres" id="fx_banco_de_horas"]
+[ext_resource type="Resource" path="res://data/effects/fogo_do_plantao.tres" id="fx_fogo_do_plantao"]
+
+[sub_resource type="Resource" id="banco_de_horas"]
+script = ExtResource("2")
+id = &"banco_de_horas"
+display_name = "Banco de Horas"
+power = 9.0
+effect = ExtResource("fx_banco_de_horas")
+magic_drain = 9
+dry_multiplier = 1.6
+
+[sub_resource type="Resource" id="fogo_do_plantao"]
+script = ExtResource("2")
+id = &"fogo_do_plantao"
+display_name = "Fogo do Plantão"
+power = 19.0
+effect = ExtResource("fx_fogo_do_plantao")
+concentration = 0.3
+floor_effect = 2
+
+[resource]
+script = ExtResource("1")
+id = &"caveira_de_plantao"
+display_name = "Caveira de Plantão"
+battle_sheet = ExtResource("3")
+life = 64.0
+attack = 35.0
+defense = 16.0
+level = 16
+experience = 85
+coins = 15
+moves = Array[ExtResource("2")]([SubResource("banco_de_horas"), SubResource("fogo_do_plantao")])

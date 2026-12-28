@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/minotauro_da_seguranca.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/cassetetada.tres" id="fx_cassetetada"]
+[ext_resource type="Resource" path="res://data/effects/escudada.tres" id="fx_escudada"]
+
+[sub_resource type="Resource" id="cassetetada"]
+script = ExtResource("2")
+id = &"cassetetada"
+display_name = "Cassetetada"
+power = 15.0
+effect = ExtResource("fx_cassetetada")
+
+[sub_resource type="Resource" id="escudada"]
+script = ExtResource("2")
+id = &"escudada"
+display_name = "Escudada"
+power = 25.0
+effect = ExtResource("fx_escudada")
+is_heavy = true
+
+[resource]
+script = ExtResource("1")
+id = &"minotauro_da_seguranca"
+display_name = "Minotauro da Segurança"
+battle_sheet = ExtResource("3")
+life = 62.0
+attack = 36.0
+defense = 20.0
+level = 17
+experience = 90
+coins = 16
+cover_multiplier = 0.5
+moves = Array[ExtResource("2")]([SubResource("cassetetada"), SubResource("escudada")])
