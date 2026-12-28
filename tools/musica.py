@@ -527,7 +527,62 @@ def tower():
     return song.master({"lead": 0.46, "flute": 0.24, "choir": 0.34, "bass": 0.27, "harp": 0.17, "clock": 0.45, "bell": 0.3}, 0.07)
 
 
-SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower}
+CASTLE = [
+    (
+        "Cm Cm Ab G Cm Fm G G7",
+        "C5 1 C5 .5 D5 .5 Eb5 1 G5 1 | F5 .5 Eb5 .5 D5 1 C5 2 | C5 1 C5 .5 Eb5 .5 Ab5 1 G5 1 | F5 .5 Eb5 .5 D5 1 B4 2 | C5 1 C5 .5 D5 .5 Eb5 1 G5 1 | Ab5 1 G5 .5 F5 .5 C6 2 | B5 1 Ab5 .5 G5 .5 F5 1 D5 1 | G5 2 - 2",
+    ),
+    (
+        "Ab Eb Bb Cm Ab Fm Dm G",
+        "Eb5 1.5 C5 .5 Ab5 2 | G5 1.5 Eb5 .5 Bb5 2 | D5 1 F5 1 Bb5 1 D6 1 | C6 1.5 G5 .5 Eb5 2 | C6 1 Bb5 .5 Ab5 .5 Eb5 2 | Ab5 1 G5 .5 F5 .5 C5 2 | D5 1 F5 1 A5 1 C6 1 | B5 2 G5 2",
+    ),
+    (
+        "Cm Bdim Cm Fm Cm Ddim G G",
+        "G4 1 - 1 Eb5 1 - 1 | D5 1 - 1 F5 1 - 1 | Eb5 1 - 1 G5 1 - 1 | Ab5 2 F5 2 | G5 1 - 1 C6 1 - 1 | Ab5 1 - 1 F5 1 - 1 | G5 .5 G5 .5 G5 .5 G5 .5 F5 1 D5 1 | B4 2 - 2",
+    ),
+    (
+        "Cm Cm Ab G Cm Fm G Cm",
+        "C6 1 C6 .5 D6 .5 Eb6 1 C6 1 | Bb5 .5 Ab5 .5 G5 1 Eb5 2 | Ab5 1 Ab5 .5 Bb5 .5 C6 1 Eb6 1 | D6 1.5 C6 .5 B5 2 | C6 1 C6 .5 D6 .5 Eb6 1 G5 1 | F5 1 Ab5 1 C6 2 | B5 1 D6 1 F6 .5 Eb6 .5 D6 1 | C6 2 - 2",
+    ),
+]
+
+
+def castle():
+    """Região 5: a marcha de quem bate ponto. Metais, máquina de escrever e o sino do fim da linha."""
+    song = Song(112, 128)
+    sing(song, CASTLE, 4, brass, (0, 1, 3))
+    sing(song, CASTLE, 4, celesta, (2,), "bell")
+    sing(song, CASTLE, 4, reed, (3,), "low", -12)
+    for part, bar, at, low, tones in bars(song, CASTLE, 4):
+        is_calm = part == 2
+        for i, tone in enumerate(tones):
+            song.add("choir", at, strings(tone + (12 if part == 3 else 0), song.seconds(3.98)), 1.0, (i - 1) * 0.6)
+        # Passo de marcha: baixo e contratempo, sem pressa e sem parar.
+        for beat, step in ((0, 0), (1, 7), (2, 0), (3, 7)) if not is_calm else ((0, 0), (2, 0)):
+            song.add("bass", at + beat, bass(low + step - (12 if low + step > 50 else 0), song.seconds(0.5)))
+        if not is_calm:
+            for beat in range(4):
+                for i, tone in enumerate(tones):
+                    song.add("pizz", at + beat + 0.5, strum(tone + 12, song.seconds(0.2)), 1.0, (i - 1) * 0.5)
+            for beat in (0, 2):
+                song.add("drum", at + beat, tom(78))
+            for beat in (1, 3, 3.5) if bar % 2 else (1, 3):
+                song.add("snare", at + beat, snare(bar * 10 + int(beat * 2)), 1.0 if beat != 3.5 else 0.5)
+        # Alguém nunca larga a máquina de escrever.
+        keys = np.random.default_rng(part * 8 + bar)
+        for i in range(16):
+            if bar % 4 != 3 or i < 12:
+                if keys.random() < 0.62:
+                    song.add("keys", at + i / 4, hat(part * 1000 + bar * 20 + i, 0.008), 0.5 + 0.5 * keys.random(), 0.5)
+        if bar % 4 == 3:
+            song.add("ding", at + 3, celesta(pitch("G6"), song.seconds(0.4)), 1.0, 0.5)
+            song.add("keys", at + 3.5, snare(900 + bar), 0.5, 0.3)
+    song.echo("lead", 0.5, 0.2)
+    song.echo("bell", 1, 0.35)
+    return song.master({"lead": 0.46, "low": 0.16, "bell": 0.44, "choir": 0.3, "bass": 0.3, "pizz": 0.16, "drum": 0.36, "snare": 0.2, "keys": 0.55, "ding": 0.2}, 0.07)
+
+
+SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower, "regiao_5": castle}
 
 if __name__ == "__main__":
     import soundfile
