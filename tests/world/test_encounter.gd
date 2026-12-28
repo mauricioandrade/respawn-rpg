@@ -91,7 +91,7 @@ func test_hydra_guards_the_chest() -> void:
 func test_every_sheet_stands_on_the_ground() -> void:
 	for id: String in ["gosma_de_musgo", "dragao_da_reserva", "minotauro_perdido", "hidra_do_lago"]:
 		var sheet: Texture2D = (load("res://data/enemies/%s.tres" % id) as EnemyData).battle_sheet
-		var frame := Rect2i(0, 0, sheet.get_width() / BattleUnit.ENEMY_FRAMES, sheet.get_height())
+		var frame := Rect2i(0, 0, sheet.get_width() / FrameSet.of_enemy(sheet).count, sheet.get_height())
 		var used: Rect2i = sheet.get_image().get_region(frame).get_used_rect()
 		var foot: float = sheet.get_height() * 0.5 + BattleUnit.foot_offset(sheet).y - used.end.y
 		# A poça da Hidra desce um pouco além do pé, mas cabe na margem do quadro.

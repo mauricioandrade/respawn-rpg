@@ -505,3 +505,50 @@ func _description_of(scene: BattleScene, skill: String) -> String:
 	var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
 	menu._show_skills()
 	return menu._options[menu._options.find_custom(func(option: BattleMenu.Option) -> bool: return option.label == skill)].description
+
+
+func test_long_sheets_have_their_own_defeat() -> void:
+	var boar: EnemyData = load("res://data/enemies/javali_de_musgo.tres")
+	var frames := FrameSet.of_enemy(boar.battle_sheet)
+	assert_eq(frames.count, 12)
+	assert_eq(boar.battle_sheet.get_width() % frames.count, 0)
+	var unit := BattleUnit.new()
+	add_child_autofree(unit)
+	unit.setup(boar.battle_sheet, true)
+	var sprite: Sprite3D = unit.get_child(0)
+	await unit.fall(true)
+	assert_eq(sprite.frame, frames.defeat.back(), "termina no chão")
+	assert_eq(sprite.rotation.z, 0.0, "a queda é desenhada, não girada")
+	assert_false(unit.visible)
+
+
+func test_attack_frames_share_the_time() -> void:
+	var boar: EnemyData = load("res://data/enemies/javali_de_musgo.tres")
+	var unit := BattleUnit.new()
+	add_child_autofree(unit)
+	unit.setup(boar.battle_sheet, true)
+	unit.set_process(false)
+	var sprite: Sprite3D = unit.get_child(0)
+	unit._play(FrameSet.of_enemy(boar.battle_sheet).windup, 0.4)
+	unit._process(0.1)
+	assert_eq(sprite.frame, 4)
+	unit._process(0.15)
+	assert_eq(sprite.frame, 5)
+	unit._process(1.0)
+	assert_eq(sprite.frame, 5, "espera o golpe no último quadro")
+	# Inimigo não canaliza como herói: usa o preparo do ataque.
+	unit.cast(0.4)
+	unit._process(0.1)
+	assert_eq(sprite.frame, 4)
+
+
+func test_every_enemy_sheet_matches_its_frame_set() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/enemies"):
+		if file.ends_with("/"):
+			continue
+		var enemy: EnemyData = load("res://data/enemies/%s" % file)
+		var sheets: Array = enemy.phases.map(func(phase: EnemyPhaseData) -> Texture2D: return phase.sheet)
+		sheets.append_array([enemy.battle_sheet, enemy.broken_sheet])
+		for sheet: Texture2D in sheets.filter(func(it: Texture2D) -> bool: return it != null):
+			var frame_width: float = float(sheet.get_width()) / FrameSet.of_enemy(sheet).count
+			assert_between(frame_width / sheet.get_height(), 1.2, 1.6, file)

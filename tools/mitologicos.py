@@ -1,9 +1,10 @@
 """Criaturas mitologicas da regiao 1, maiores que os outros inimigos: 224x160 por quadro, pe em y=155, viradas para a direita.
-Folha de batalha 1344x160: 2 quadros de guarda, 3 de ataque, 1 de dano. O dragao tem tambem uma folha dormindo, de 2 quadros de 176x88.
+Folha de batalha 2688x160: 4 quadros de guarda, 5 de ataque, 1 de dano, 2 de derrota (ver quadros.py). O dragao tem tambem uma folha dormindo, de 2 quadros de 176x88.
 Uso: python3 tools/mitologicos.py [pasta de saida]"""
 import os, sys
 from concurrent.futures import ProcessPoolExecutor
 from inimigos_regiao5 import *
+from quadros import *
 R.update({
  'drv':hexs('1e0714 4a0f22 862030 bc3a34 e66a44 ffae74'),
  'mem':hexs('2a0a1e 551632 8c2c3a c25a40 ea9654 ffcc84'),
@@ -110,7 +111,8 @@ def cabeca(c,x,y,a,j,r,cl,k=1.0,b=0,tipo='chifre',olho='brs',humor='bravo',brasa
 def dragao(i):
     P=[dict(x=74,y=0,h=(132,42),a=8,j=10,w=0,r=0,br=.4,f=0),dict(x=74,y=2,h=(132,45),a=9,j=10,w=5,r=4,br=.7,f=0),
        dict(x=68,y=1,h=(106,26),a=-22,j=26,w=-4,r=-9,br=1.6,f=4),dict(x=82,y=3,h=(136,58),a=12,j=40,w=26,r=9,br=2.6,f=8),
-       dict(x=80,y=3,h=(142,56),a=16,j=20,w=16,r=5,br=.8,f=6),dict(x=66,y=1,h=(106,36),a=-30,j=30,w=-2,r=12,br=.2,f=-2)][i]
+       dict(x=80,y=3,h=(142,56),a=16,j=20,w=16,r=5,br=.8,f=6),dict(x=66,y=1,h=(106,36),a=-30,j=30,w=-2,r=12,br=.2,f=-2),
+       dict(x=66,y=9,h=(112,66),a=-8,j=26,w=16,r=8,br=.2,f=4),dict(x=70,y=19,h=(142,122),a=5,j=8,w=36,r=-1,br=-.4,f=16)]; P=pose(P,i)
     c=Quadro(); x,y=P['x'],90+P['y']; hx,hy=P['h']; w,r=P['w'],P['r']; om=(x+16,y-24)
     asa(c,(om[0]+7,om[1]),(om[0]+15,om[1]-22+w),(om[0]+3,om[1]-52+w*1.5),[(om[0]+50,om[1]-54+w*2.2),(om[0]+48,om[1]-28+w*1.6),(om[0]+36,om[1]-8+w)],'mem','drv',-1.6)
     # cauda
@@ -144,7 +146,8 @@ def dragao(i):
         f=giro(*u(20,8),P['a']+P['j']*.5,1)
         for a_,l_,n in((1,42,1),(.7,36,3),(.38,28,5)): c.flat(c.poly([f(-4,-2*a_),f(l_*.3,-7*a_),f(l_*.62,-15*a_),f(l_*.84,-9*a_),f(l_*1.02,-13*a_),f(l_*.94,0),f(l_*1.06,9*a_),f(l_*.8,8*a_),f(l_*.6,15*a_),f(l_*.3,7*a_),f(-4,3*a_)]),'brs',n)
     elif i in(0,1,2):       # fumaca do nariz
-        f=u(36,-8); c.l(curva4([f,(f[0]+4,f[1]-4),(f[0]+2+i,f[1]-9),(f[0]+6,f[1]-13-i)]),1.8,'st',3)
+        fl=getattr(i,'lag',0)
+        f=u(36,-8); c.l(curva4([f,(f[0]+4,f[1]-4),(f[0]+2+i+fl*2,f[1]-9),(f[0]+6-fl,f[1]-13-i-fl*3)]),1.8,'st',3)
     return c.out()
 
 # ---------- minotauro do labirinto ----------
@@ -161,8 +164,11 @@ def corrente(c,p):
 def minotauro(i):
     P=[dict(x=80,y=0,l=0,m=(54,31),a=-47,n=(-30,24),p=(17,-19),j=0),dict(x=80,y=2,l=0,m=(54,33),a=-46,n=(-30,26),p=(17,-19),j=0),
        dict(x=74,y=6,l=-6,m=(-4,-28),a=-157,n=(10,-26),p=(20,-22),j=1),dict(x=90,y=9,l=15,m=(38,20),a=32,n=(18,30),p=(28,-27),j=2),
-       dict(x=88,y=11,l=13,m=(34,22),a=30,n=(12,34),p=(27,-26),j=1),dict(x=70,y=3,l=-11,m=(46,32),a=-36,n=(-34,8),p=(12,-20),j=2)][i]
-    c=Quadro(); x,y,l=P['x'],P['y'],P['l']; q=(x,88+y); o=(x+l*.5,56+y); hx,hy=x+25+l*.8,34+y+(2 if l>9 else 0); s=(0,1,-3,8,5,-7)[i]
+       dict(x=88,y=11,l=13,m=(34,22),a=30,n=(12,34),p=(27,-26),j=1),dict(x=70,y=3,l=-11,m=(46,32),a=-36,n=(-34,8),p=(12,-20),j=2),
+       dict(x=72,y=6,l=-12,m=(44,28),a=-40,n=(-32,6),p=(18,-14),j=2),dict(x=78,y=0,l=0,m=(40,34),a=-40,n=(-26,28),p=(13,-13),j=1),
+       dict(x=77,y=4,l=-4,m=(57,17),a=-40,n=(-32,18),p=(18,-20),j=1)]; P=pose(P,i); qd=queda(i)
+    c=Quadro(); x,y,l=P['x'],P['y'],P['l']; q=(x,88+y); o=(x+l*.5,56+y); hx,hy=x+25+l*.8,34+y+(2 if l>9 else 0); s=pose((0,2,-3,8,5,-7,-5,0),i,True)
+    if qd: c.af=tomba(x-20,G,-24,4,0) if qd==1 else tomba(x,G,-88,66,-26)
     mao=(o[0]+P['m'][0],o[1]+P['m'][1]); b=(o[0]+P['n'][0],o[1]+P['n'][1]); duas=i in(2,3,4); u=giro(*mao,P['a'])
     if duas: b=u(-19,0)
     # cauda
@@ -224,7 +230,8 @@ def minotauro(i):
         c.l([(hx-5,hy-9),(hx+9,hy-3.6)],2.6,'pelo',1); c.l([(hx+12,hy-4),(hx+20,hy-6)],2.4,'pelo',1)
     if i in(2,3): c.l(curva4([(hx+29,hy+12),(hx+36,hy+9),(hx+40,hy+13),(hx+45,hy+10)]),2.2,'lin',3)
     # braco da frente
-    if i!=2: machado(c,*mao,P['a'])
+    if qd==2: g,c.af=c.af,None; machado(c,173,G-54,84); c.af=g
+    elif i!=2: machado(c,*mao,P['a'])
     om=(o[0]+(15 if not duas else 10),o[1]-4)
     if duas and i!=2: mao_f(b,-.4)
     if i==2: om=(o[0]-16,o[1]-8); cot,d=braco(om,mao,.35,True); mao_f(mao,.4)
@@ -240,8 +247,9 @@ def hidra(i):
     # (x,y,inclinacao,boca) de cada cabeca: alta, do meio, baixa
     P=[((78,13,-2,0),(138,40,8,14),(128,84,6,12)),((78,16,0,0),(138,37,6,14),(128,87,8,8)),
        ((60,14,-10,18),(104,24,-20,24),(104,72,-10,22)),((112,18,18,36),(152,58,16,40),(146,94,4,40)),
-       ((104,20,14,14),(148,60,18,16),(142,96,8,16)),((54,16,-22,16),(98,28,-36,26),(102,70,-26,28))][i]
-    c=Quadro(); s=(0,2,-3,6,4,-6)[i]; x,y=66+(-3,8)[i==3]*(i in(2,3,5))+(5 if i==4 else 0),104+(i==1)
+       ((104,20,14,14),(148,60,18,16),(142,96,8,16)),((54,16,-22,16),(98,28,-36,26),(102,70,-26,28)),
+       ((64,48,-14,18),(112,66,-18,24),(118,100,-12,22)),((124,98,16,10),(158,121,8,14),(116,130,4,16))]; P=pose(P,i); qd=queda(i)
+    c=Quadro(); s=pose((0,2,-3,6,4,-6,-4,15),i,True); x,y=66+(-3,8)[i==3]*(i in(2,3,5))+(5 if i==4 else 0),104+pose((0,1,0,0,0,0,6,15),i)
     dor=i==5; ru='hid'
     # agua do lago em volta
     c.f([(x-58,G+1),(x-50,G-5),(x-20,G-9),(x+30,G-9),(x+58,G-5),(x+68,G+1)],'cob',.6,4)
@@ -284,11 +292,13 @@ def dormindo(i):
     return c.out()
 
 NOVOS={'dragao_da_reserva':dragao,'minotauro_perdido':minotauro,'hidra_do_lago':hidra}
-FOLHAS={**{n:(f,6,W2,H2) for n,f in NOVOS.items()},'dragao_dormindo':(dormindo,2,176,88)}
-def quadro(a): return FOLHAS[a[0]][0](a[1])
+TEMPOS={'dragao_da_reserva':tempos(1.4),'minotauro_perdido':tempos(1.5,(0,8,8,0)),'hidra_do_lago':tempos(1.4)}
+TEMPOS['dragao_dormindo']=[0,1]
+FOLHAS={**{n:(f,W2,H2) for n,f in NOVOS.items()},'dragao_dormindo':(dormindo,176,88)}
+def quadro(a): n,k=a; f,w,h=FOLHAS[n]; t=TEMPOS[n][k]; im=f(t); return corta_chao(im,h-4) if queda(t) else im
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','inimigos')
-    os.makedirs(saida,exist_ok=True); tarefas=[(n,i) for n,(f,q,w,h) in FOLHAS.items() for i in range(q)]
+    os.makedirs(saida,exist_ok=True); tarefas=[(n,k) for n in FOLHAS for k in range(len(TEMPOS[n]))]
     with ProcessPoolExecutor(6) as e: prontos=dict(zip(tarefas,e.map(quadro,tarefas)))
-    for n,(f,q,w,h) in FOLHAS.items():
-        b=Image.new('RGBA',(w*q,h)); [b.paste(prontos[n,i],(i*w,0)) for i in range(q)]; b.save(f'{saida}/{n}.png')
+    for n,(f,w,h) in FOLHAS.items():
+        b=Image.new('RGBA',(w*len(TEMPOS[n]),h)); [b.paste(prontos[n,k],(k*w,0)) for k in range(len(TEMPOS[n]))]; b.save(f'{saida}/{n}.png')

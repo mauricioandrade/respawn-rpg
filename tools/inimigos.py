@@ -1,8 +1,16 @@
 """Inimigos da regiao 1 em 128x96 (pe em y=91), virados para a direita.
-Folha de batalha 768x96: 2 quadros de guarda, 3 de ataque, 1 de dano.
+Folha de batalha 1536x96: 4 quadros de guarda, 5 de ataque, 1 de dano, 2 de derrota (ver quadros.py).
 Uso: python3 tools/inimigos.py [pasta de saida]"""
 import os, sys
 from herois import *
+from quadros import *
+class S(S):
+    af=None
+    def _t(s,p):
+        p=Cv._t(s,p); p=s.af(p) if s.af else p; gx,gy,k=s.g; return [(x*k+gx,y*k+gy) for x,y in p]
+    def px(s,x,y,r,l):
+        if s.af: (x,y),=s.af([(x,y)])
+        super().px(x,y,r,l)
 R.update({
  'slm':hexs('0f2e2b 17513f 2a8250 55b565 9be07f e2ffc0'),
  'mus':hexs('14281a 22452a 38692f 5c913a 8dbb4e c6e07a'),
@@ -23,8 +31,8 @@ def cogumelo(c,x,y,k=1.0,r='crm'):
 
 # ---------- gosma de musgo: transparente, com o que ela ja engoliu ----------
 def gosma(i):
-    w,h,dx,mood=[(30,40,0,'n'),(32,37,0,'n'),(35,31,-5,'z'),(26,50,17,'z'),(36,30,14,'z'),(27,42,-6,'x')][i]
-    lift=8 if i==3 else 0; c=S(W,H); x=58+dx; b=91-lift; t=b-h; s=[0,1,-2,4,3,-4][i]
+    w=[(30,40,0,'n'),(32,37,0,'n'),(35,31,-5,'z'),(26,50,17,'z'),(36,30,14,'z'),(27,42,-6,'x'),(38,25,1,'x'),(43,14,3,'x')]; w,h,dx,mood=pose(w,i)
+    lift=8 if i==3 else 0; c=S(W,H); x=58+dx; b=91-lift; t=b-h; s=pose([0,1.6,-2,4,3,-4,-3,0],i,True)
     u=lambda a,q:(x+a*w,b-q*h)
     # poca em volta do pe
     if not lift: c.f([(x-w-9,91),(x-w-5,87.5),(x-w+4,86),(x+w-4,86),(x+w+6,87.5),(x+w+10,91)],'slm',-.6,3)
@@ -95,7 +103,8 @@ def garra(c,px,py,r,q,k):
 def lobo(i):
     P=[dict(b=(54,63),h=(0,0),j=0,f=(0,0),t=(0,0),r=0),dict(b=(54,64),h=(0,1),j=0,f=(0,0),t=(0,0),r=3),
        dict(b=(50,67),h=(-3,6),j=2,f=(6,0),t=(-1,0),r=-7),dict(b=(64,56),h=(3,1),j=6,f=(15,-14),t=(-16,-5),r=6),
-       dict(b=(66,64),h=(4,5),j=2,f=(6,0),t=(-6,0),r=-4),dict(b=(48,65),h=(-6,-5),j=4,f=(-3,0),t=(-3,0),r=9)][i]
+       dict(b=(66,64),h=(4,5),j=2,f=(6,0),t=(-6,0),r=-4),dict(b=(48,65),h=(-6,-5),j=4,f=(-3,0),t=(-3,0),r=9),
+       dict(b=(51,72),h=(-3,8),j=4,f=(8,0),t=(-6,0),r=2),dict(b=(50,78),h=(5,17),j=2,f=(17,0),t=(-13,0),r=-1)]; P=pose(P,i); cai=9*(queda(i)==2)
     c=S(W,H); x,y=P['b']; hx,hy=x+29+P['h'][0],y-15+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']; r=P['r']
     # rabo peludo
     c.f([(x-21,y-7),(x-29,y-7+r*.5),(x-38,y-1+r),(x-46,y+3+r*1.5),(x-41,y+7+r*1.3),(x-43,y+12+r*1.3),(x-34,y+10+r),(x-33,y+14+r),(x-26,y+6+r*.4),(x-19,y+1)],'wf',-.1,6)
@@ -110,7 +119,7 @@ def lobo(i):
     perna_tras(c,x-18,y+1,x-21+tx,g+ty,'wf',.1,1); 
     # juba em camadas
     tufos(c,[(x+8,y-9),(x+10,y-3),(x+13,y+4)],'wf',-.2,10,-1,.35,5)
-    c.f([(x+8,y-12),(x+16,y-19),(hx-3,hy-8),(hx+4,hy+6),(x+27,y+4),(x+23,y+11),(x+14,y+7),(x+9,y-1)],'wf',.5,9)
+    c.f([(x+8,y-12+cai*.3),(x+16,y-19+cai),(hx-3,hy-8),(hx+4,hy+6),(x+27,y+4),(x+23,y+11),(x+14,y+7),(x+9,y-1)],'wf',.5,9)
     tufos(c,[(x+15,y-13),(x+17,y-6),(x+20,y+1)],'wf',1.0,8,-1,.5,4)
     perna_frente(c,x+14,y+5,x+11+fx*1.1,g+fy*.8,'wf',.15,1)
     c.f([(hx-3,hy+4),(hx+5,hy+7),(x+28,y+5),(x+27,y+13),(x+23,y+9),(x+20,y+14),(x+18,y+6),(x+21,y-1)],'wfb',-.3,5)
@@ -156,8 +165,9 @@ def cabeca_lobo(c,hx,hy,j,i,r,cl,k,alfa=False):
 def alfa(i):
     P=[dict(b=(52,54),h=(0,0),j=2,f=(0,0),t=(0,0),r=0),dict(b=(52,55),h=(0,1.5),j=2,f=(0,0),t=(0,0),r=3),
        dict(b=(51,59),h=(-3,4),j=3,f=(5,0),t=(0,0),r=-8),dict(b=(59,50),h=(4,-4),j=9,f=(15,-16),t=(-13,-4),r=6),
-       dict(b=(61,56),h=(3,7),j=3,f=(6,0),t=(-7,0),r=-4),dict(b=(51,55),h=(-6,-7),j=6,f=(-3,0),t=(-1,0),r=9)][i]
-    c=S(W,H); x,y=P['b']; hx,hy=x+34+P['h'][0],y-5+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']; r=P['r']; e=[0,1,3,5,2,4][i]
+       dict(b=(61,56),h=(3,7),j=3,f=(6,0),t=(-7,0),r=-4),dict(b=(51,55),h=(-6,-7),j=6,f=(-3,0),t=(-1,0),r=9),
+       dict(b=(49,64),h=(-4,3),j=5,f=(8,0),t=(-5,0),r=2),dict(b=(50,73),h=(3,10),j=3,f=(15,0),t=(-9,0),r=-7)]; P=pose(P,i)
+    c=S(W,H); x,y=P['b']; hx,hy=x+34+P['h'][0],y-5+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']; r=P['r']; e=pose([0,1,3,5,2,4,1,-3],i)
     c.f([(x-22,y-2),(x-32,y+1+r*.4),(x-39,y+9+r),(x-46,y+13+r*1.4),(x-41,y+16+r*1.3),(x-44,y+22+r*1.3),(x-36,y+19+r),(x-35,y+25+r),(x-29,y+15+r*.7),(x-25,y+17+r*.3),(x-19,y+7)],'alf',.1,6)
     c.f([(x-40,y+11+r*1.1),(x-46,y+13+r*1.4),(x-41,y+16+r*1.3),(x-44,y+22+r*1.3),(x-36,y+18+r)],'alj',.2,3)
     perna_tras(c,x-10,y+8,x-7+tx,g+ty,'alf',-1.2,1.1); perna_frente(c,x+20,y+13,x+27+fx,g+fy,'alf',-1.2,1.25)
@@ -188,8 +198,9 @@ def saco(c,x,y,k=1.0):
     for a,b in((-2,-12.5),(2,-13)): c.e(x+a*k,y+b*k,2.3,2.1,'au',1.2,2)
 def moeda(c,x,y): c.e(x,y,3.6,3.6,'au',1,3); c.l([(x,y-1.4),(x,y+1.4)],1.2,'au',1); c.px(x-1,y-2,'au',5)
 def corvo(i):
-    x,y,a,ar,l=[(54,62,0,0,0),(54,63,0,0,0),(47,52,1,1,-3),(68,58,1,1,9),(60,48,2,1,0),(46,56,1,1,-7)][i]
-    c=S(W,H); hx,hy=x+15+l*.6,y-19+max(0,l*.8); w=[0,1,0,0,0,0][i]
+    x,y,a,ar,l=pose([(54,62,0,0,0),(54,63,0,0,0),(47,52,1,1,-3),(68,58,1,1,9),(60,48,2,1,0),(46,56,1,1,-7),(46,58,1,1,-7),(54,62,0,0,0)],i); a,ar=(0,0) if i==0 else ((2 if i==4 else 1),1); qd=queda(i)
+    if qd==2: a=ar=0
+    c=S(W,H); c.af={0:None,1:tomba(x,y,-38,6,1),2:tomba(x,y,-97,4,14)}[qd]; hx,hy=x+15+l*.6,y-19+max(0,l*.8); w=pose([0,1,0,0,0,0,0,0],i,True)
     if a:
         s=-1 if a==1 else 1; pt=[(x+3,y-9)]
         for k in range(5): pt+=[(x+13+k*4,y+s*(31-k*5)-6),(x+11+k*3,y+s*(20-k*4)-5)]
@@ -206,9 +217,9 @@ def corvo(i):
             for z in(80,84): 
                 if z>y+18: c.px(x+k,z,'au',0)
             for d in(-4,4,8): c.l([(x+k+1,88),(x+k+1+d,90.6)],1.8,'au',3 if q>0 else 1); c.px(x+k+1+d,90,'coal',1)
-    if ar: saco(c,x+4+l*.6,min(y+32,81),.8)
+    if ar and not qd: saco(c,x+4+l*.6,min(y+32,81),.8)
     # saco nas costas
-    if not a: saco(c,x-17,y-9+w,1.0)
+    if not a and not qd: saco(c,x-17,y-9+w,1.0)
     m=c.f([(x-15,y+2),(x-9,y-10),(x+3,y-16),(x+14,y-12),(x+17,y),(x+12,y+11),(x,y+15),(x-11,y+11)],'cw',.15,11)
     # penas do peito
     for r0 in range(3):
@@ -229,7 +240,9 @@ def corvo(i):
     else: c.flat(c.ell(hx+2.6,hy-.6,3.3,3),'au',5); c.flat(c.ell(hx+3.8,hy-.4,1.4,1.6),'coal',0); c.l([(hx-1.5,hy-3.6),(hx+6.5,hy-2)],1.8,'cw',0)
     # colar de coisas roubadas: chave e anel
     c.l([(hx-6,hy+17),(hx+1,hy+22),(hx+7,hy+15)],1.1,'st',4); c.e(hx+1,hy+23,2.2,2.2,'au',1,2); c.l([(hx+1,hy+25),(hx+1,hy+30)],1.4,'au',3); c.px(hx+2,hy+29,'au',3)
-    if i==5: moeda(c,hx+28,hy-6); moeda(c,hx+24,hy+17)
+    if qd==2:
+        c.af,g=None,c.af; saco(c,100,81,1.0); [moeda(c,*p) for p in((86,87.5),(113,87.5),(120,87.5))]; c.af=g
+    elif i==5: moeda(c,hx+28,hy-6); moeda(c,hx+24,hy+17)
     elif i!=3: moeda(c,hx+22,hy+8)
     # asa da frente
     if not a:
@@ -249,9 +262,10 @@ def corvo(i):
 # ---------- javali de musgo ----------
 def javali(i):
     P=[dict(x=56,y=58,h=(0,0),f=(0,0),t=(0,0)),dict(x=56,y=59,h=(0,1),f=(0,0),t=(0,0)),
-       dict(x=48,y=61,h=(-3,9),f=(5,-6),t=(-2,0)),dict(x=70,y=57,h=(5,7),f=(13,-9),t=(-13,-5)),
-       dict(x=68,y=58,h=(6,-8),f=(6,0),t=(-6,0)),dict(x=50,y=59,h=(-3,-7),f=(-3,0),t=(-3,0))][i]
-    c=S(W,H); x,y=P['x'],P['y']; hx,hy=x+28+P['h'][0],y+3+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']
+       dict(x=48,y=61,h=(-3,9),f=(5,-6),t=(-2,0)),dict(x=62,y=57,h=(5,7),f=(13,-9),t=(-13,-5)),
+       dict(x=62,y=58,h=(6,-8),f=(6,0),t=(-6,0)),dict(x=50,y=59,h=(-3,-7),f=(-3,0),t=(-3,0)),
+       dict(x=50,y=60,h=(-3,-5),f=(9,-9),t=(3,0)),dict(x=60,y=58,h=(-2,-2),f=(7,-7),t=(-3,-9))]; P=pose(P,i); qd=queda(i)
+    c=S(W,H); c.af={0:None,1:tomba(26,91,-24,13,0),2:lambda p:[(a,120-b) for a,b in p]}[qd]; x,y=P['x'],P['y']; hx,hy=x+28+P['h'][0],y+3+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']
     def pata(ax,ay,px,py,q,wd=7):
         c.limb((ax,ay),((ax+px)/2,(ay+py)/2),wd,5,'bo',q); c.limb(((ax+px)/2,(ay+py)/2),(px,py-4),4.8,3.6,'bo',q)
         c.f([(px-4.5,py),(px-4,py-5),(px+4,py-5),(px+5.5,py)],'coal',.3+q*.4,3,False)
@@ -296,8 +310,15 @@ def com(cores,f):
     return g
 INIMIGOS['javali_seco']=com({'mus':hexs('2a1c12 4a3320 73552f 9c7b42 c4a25c e6cd8c')},javali)   # musgo seco, depois do vapor
 
+TEMPOS={'gosma_de_musgo':tempos(1.0),'lobo_cinzento':tempos(1.8),'lobo_alfa':tempos(1.8),'corvo_ladrao':tempos(1.6,(0,0,2,-.35),(4,4,2,.35)),'javali_de_musgo':tempos(1.8)}
+TEMPOS['javali_seco']=TEMPOS['javali_de_musgo']
+
+def folha(f,tempos_,w,h):
+    """todos os quadros lado a lado; na derrota, nada passa do chao"""
+    b=Image.new('RGBA',(w*len(tempos_),h))
+    for k,im in enumerate(map(f,tempos_)): b.paste(corta_chao(im,h-4) if queda(tempos_[k]) else im,(k*w,0))
+    return b
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','inimigos')
     os.makedirs(saida,exist_ok=True)
-    for nome,f in INIMIGOS.items():
-        b=Image.new('RGBA',(W*6,H)); [b.paste(f(i),(i*W,0)) for i in range(6)]; b.save(f'{saida}/{nome}.png')
+    for nome,f in INIMIGOS.items(): folha(f,TEMPOS[nome],W,H).save(f'{saida}/{nome}.png')

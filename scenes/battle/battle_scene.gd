@@ -458,8 +458,9 @@ func _play(event: BattleEvent) -> void:
 				await _hero_unit.fall(false)
 			else:
 				_ui.plate(event.target).hide()
-				_effects.play(DEATH_EFFECT, _hero_unit, [_enemy_units[event.target]])
-				await _enemy_units[event.target].fall(true)
+				var unit: BattleUnit = _enemy_units[event.target]
+				unit.vanishing.connect(func() -> void: _effects.play(DEATH_EFFECT, _hero_unit, [unit]), CONNECT_ONE_SHOT)
+				await unit.fall(true)
 
 
 func _play_action(event: BattleEvent) -> void:

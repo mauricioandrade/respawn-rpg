@@ -76,7 +76,9 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. Os inimigos saem de `tools/inimigos.py`; o Javali com o musgo seco é uma troca de cor, e o Lobo Alfa tem desenho próprio.
 
-As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa medem a folha sozinhos: 6 quadros por inimigo, qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
+As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa aceitam quadro de qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
+
+**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a da região 1: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve às outras regiões; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
 Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_regiao2.py`. A Diretora Espectral sai de `tools/diretora.py`, com uma folha de 6 quadros no mesmo formato.
 

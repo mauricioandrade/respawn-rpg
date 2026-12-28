@@ -3,9 +3,12 @@ extends Area3D
 ## Grupo de inimigos visível no mapa. Encostou, começa a luta.
 
 const START_SOUND: AudioStream = preload("res://assets/sons/mundo/encontro.wav")
-const IDLE_FRAMES: int = 2
-const IDLE_SECONDS: float = 0.45
+## Folha de quem dorme.
+const RESTING_FRAMES: int = 2
+const RESTING_SECONDS: float = 0.45
 const COOLDOWN_SECONDS: float = 2.5
+## Quem anda junto não respira junto.
+const IDLE_DELAY: float = 0.45
 const BLINKS_PER_SECOND: float = 6.0
 ## Quem dorme ocupa lugar. Largura, altura e profundidade.
 const BODY_SIZE := Vector3(5.0, 3.0, 1.4)
@@ -25,7 +28,7 @@ const BODY_SIZE := Vector3(5.0, 3.0, 1.4)
 @export_group("Dormindo")
 ## Só luta quando o herói usa este ponto. Vazio: basta encostar.
 @export var wake_point: ExaminePoint
-## Folha de IDLE_FRAMES quadros, no lugar da de batalha.
+## Folha de RESTING_FRAMES quadros, no lugar da de batalha.
 @export var resting_sheet: Texture2D
 
 var _origin: Vector3
@@ -33,6 +36,7 @@ var _time: float = 0.0
 var _cooldown: float = 0.0
 var _is_starting: bool = false
 var _sprites: Array[Sprite3D] = []
+var _frames: Array[FrameSet] = []
 
 
 func _ready() -> void:
@@ -53,7 +57,8 @@ func _ready() -> void:
 	if wake_point != null:
 		_add_body()
 	for i: int in enemies.size():
-		_sprites.append(_make_sprite(enemies[i], Vector3(-1.5 * i, 0.0, -0.8 * i)))
+		_frames.append(FrameSet.of_enemy(enemies[i].battle_sheet))
+		_sprites.append(_make_sprite(enemies[i], _frames[i], Vector3(-1.5 * i, 0.0, -0.8 * i)))
 
 
 ## Um tempo sem lutar, para o herói se afastar depois de fugir.
@@ -90,7 +95,10 @@ func _physics_process(delta: float) -> void:
 	# Quem espera olha para a entrada da sala, à esquerda.
 	var looks_left: bool = patrol_range <= 0.0 or cos(angle) < 0.0
 	for i: int in _sprites.size():
-		_sprites[i].frame = int(_time / IDLE_SECONDS + i) % IDLE_FRAMES
+		if resting_sheet != null:
+			_sprites[i].frame = int(_time / RESTING_SECONDS) % RESTING_FRAMES
+		else:
+			_sprites[i].frame = _frames[i].idle_frame(_time + i * IDLE_DELAY)
 		# A arte olha para a direita.
 		_sprites[i].flip_h = looks_left
 		_sprites[i].visible = _cooldown == 0.0 or int(_cooldown * BLINKS_PER_SECOND) % 2 == 0
@@ -113,10 +121,10 @@ func _add_body() -> void:
 	add_child(body)
 
 
-func _make_sprite(enemy: EnemyData, place: Vector3) -> Sprite3D:
+func _make_sprite(enemy: EnemyData, frames: FrameSet, place: Vector3) -> Sprite3D:
 	var sprite := Sprite3D.new()
 	sprite.texture = resting_sheet if resting_sheet != null else enemy.battle_sheet
-	sprite.hframes = IDLE_FRAMES if resting_sheet != null else BattleUnit.ENEMY_FRAMES
+	sprite.hframes = RESTING_FRAMES if resting_sheet != null else frames.count
 	sprite.offset = BattleUnit.foot_offset(sprite.texture)
 	sprite.pixel_size = BattleUnit.PIXEL_SIZE
 	sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y

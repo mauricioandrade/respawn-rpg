@@ -2,28 +2,27 @@ class_name BattleUnit
 extends Node3D
 ## Sprite de quem está na luta. Só anima; não sabe regra nenhuma.
 
+## Hora da fumaça: quem tem queda desenhada só some depois de ficar um instante no chão.
+signal vanishing
+
 const PIXEL_SIZE: float = 1.0 / 24.0
-const HERO_FRAMES: int = 9
-const ENEMY_FRAMES: int = 6
 ## Largura do quadro comum. Quem é maior mantém mais distância no golpe.
 const COMMON_WIDTH: int = 128
 ## Do pé do desenho até a borda de baixo do quadro.
 const FOOT_MARGIN: int = 4
-const IDLE_FRAMES: Array[int] = [0, 1]
-const WINDUP_FRAME: int = 2
-const STRIKE_FRAME: int = 3
-const RECOVER_FRAME: int = 4
-const HURT_FRAME: int = 5
-## Só os heróis têm estes; os inimigos usam os quadros de ataque no lugar.
-const CHANNEL_FRAMES: Array[int] = [6, 7]
-const RELEASE_FRAME: int = 8
-const IDLE_SECONDS: float = 0.5
 const CHANNEL_SECONDS: float = 0.09
 const DASH_SECONDS: float = 0.14
 const LUNGE: float = 1.1
 ## Distância entre os dois no golpe, para um não cobrir o outro.
 const CONTACT_GAP: float = 2.3
+const RECOVER_SECONDS: float = 0.22
 const HURT_SECONDS: float = 0.32
+## Queda desenhada: cada quadro, o tempo no chão e o sumiço.
+const DEFEAT_FRAME_SECONDS: float = 0.16
+const DEFEAT_REST_SECONDS: float = 0.55
+## Tempo para a fumaça cobrir o corpo.
+const SMOKE_SECONDS: float = 0.15
+const VANISH_SECONDS: float = 0.25
 const DIVE_SECONDS: float = 0.35
 
 ## Altura do desenho em unidades do mundo, para pôr os avisos acima da cabeça.
@@ -36,9 +35,12 @@ var bulk: float = 0.0
 
 var _sprite := Sprite3D.new()
 var _time: float = 0.0
-var _loop: Array[int] = IDLE_FRAMES
-var _loop_seconds: float = IDLE_SECONDS
-var _has_cast_frames: bool = false
+var _frames: FrameSet
+var _loop: Array[int] = []
+var _loop_seconds: float = 1.0
+var _loop_start: float = 0.0
+## A sequência toca uma vez e para no último quadro.
+var _is_single: bool = false
 var _tint: Color = Color.WHITE
 var _statuses: Dictionary[StatusData, EffectSprite] = {}
 var _motion: Tween
@@ -48,8 +50,8 @@ var _motion: Tween
 func setup(sheet: Texture2D, faces_right: bool) -> void:
 	forward = 1.0 if faces_right else -1.0
 	_sprite.texture = sheet
-	_sprite.hframes = ENEMY_FRAMES if faces_right else HERO_FRAMES
-	_has_cast_frames = _sprite.hframes > RELEASE_FRAME
+	_frames = FrameSet.of_enemy(sheet) if faces_right else FrameSet.of_hero()
+	_sprite.hframes = _frames.count
 	_sprite.offset = foot_offset(sheet)
 	_sprite.pixel_size = PIXEL_SIZE
 	_sprite.shaded = true
@@ -60,7 +62,8 @@ func setup(sheet: Texture2D, faces_right: bool) -> void:
 	bulk = maxf(0.0, (frame_size.x - COMMON_WIDTH) * 0.5 * PIXEL_SIZE)
 	var used: Rect2i = sheet.get_image().get_region(Rect2i(Vector2i.ZERO, frame_size)).get_used_rect()
 	height = (frame_size.y - FOOT_MARGIN - used.position.y) * PIXEL_SIZE
-	_time = position.x
+	_time = absf(position.x)
+	_rest()
 
 
 ## Põe o pé do desenho no chão, seja qual for a altura da folha.
@@ -68,15 +71,23 @@ static func foot_offset(sheet: Texture2D) -> Vector2:
 	return Vector2(0.0, sheet.get_height() * 0.5 - FOOT_MARGIN)
 
 
-## Mesmos quadros com outro desenho.
+## Outro desenho para o mesmo inimigo, como o casco quebrado ou a etapa seguinte do chefe.
 func change_sheet(sheet: Texture2D) -> void:
 	_sprite.texture = sheet
+	var frames := FrameSet.of_enemy(sheet)
+	if frames.count != _frames.count:
+		_frames = frames
+		_sprite.frame = 0
+		_sprite.hframes = frames.count
+		_rest()
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	if not _loop.is_empty():
-		_sprite.frame = _loop[int(absf(_time) / _loop_seconds) % _loop.size()]
+	if _loop.is_empty():
+		return
+	var step: int = int((_time - _loop_start) / _loop_seconds)
+	_sprite.frame = _loop[mini(step, _loop.size() - 1) if _is_single else step % _loop.size()]
 
 
 ## Ponto do corpo onde ele está agora: 0 = pés, 1 = topo da cabeça.
@@ -94,25 +105,24 @@ func strike(effect: EffectData, target: BattleUnit) -> void:
 	# No pulo, o avanço ocupa mais tempo, para dar para ver a curva.
 	var dash: float = DASH_SECONDS if effect.leap <= 0.0 else maxf(DASH_SECONDS, effect.hit_time * 0.5)
 	_start_motion()
-	_pose(WINDUP_FRAME)
+	_play(_frames.windup, effect.hit_time - dash)
 	_motion.tween_property(_sprite, "position:x", -0.45 * forward, effect.hit_time - dash)
-	_motion.tween_callback(_pose.bind(STRIKE_FRAME))
+	_motion.tween_callback(_pose.bind(_frames.strike))
 	_motion.tween_method(_dash.bind(_sprite.position, step, effect.leap), 0.0, 1.0, dash)
 	_motion.tween_interval(0.2)
-	_motion.tween_callback(_pose.bind(RECOVER_FRAME))
-	_motion.tween_property(_sprite, "position", Vector3.ZERO, 0.22)
+	_motion.tween_callback(_play.bind(_frames.recover, RECOVER_SECONDS))
+	_motion.tween_property(_sprite, "position", Vector3.ZERO, RECOVER_SECONDS)
 	_motion.tween_callback(_rest)
 
 
 func cast(release_time: float) -> void:
 	_start_motion()
-	if _has_cast_frames:
-		_loop = CHANNEL_FRAMES
-		_loop_seconds = CHANNEL_SECONDS
+	if _frames.channel.is_empty():
+		_play(_frames.windup, release_time)
 	else:
-		_pose(WINDUP_FRAME)
+		_repeat(_frames.channel, CHANNEL_SECONDS)
 	_motion.tween_interval(release_time)
-	_motion.tween_callback(_pose.bind(RELEASE_FRAME if _has_cast_frames else STRIKE_FRAME))
+	_motion.tween_callback(_pose.bind(_frames.release))
 	_motion.tween_property(_sprite, "position:x", 0.35 * forward, 0.07)
 	_motion.tween_interval(0.35)
 	_motion.tween_property(_sprite, "position:x", 0.0, 0.15)
@@ -121,7 +131,7 @@ func cast(release_time: float) -> void:
 
 func hurt(is_big: bool = false) -> void:
 	_start_motion()
-	_pose(HURT_FRAME)
+	_pose(_frames.hurt)
 	_sprite.modulate = Color(2.6, 2.4, 2.4)
 	_motion.tween_property(_sprite, "position:x", (-0.9 if is_big else -0.4) * forward, 0.07)
 	_motion.tween_property(_sprite, "modulate", _tint, 0.12)
@@ -132,7 +142,7 @@ func hurt(is_big: bool = false) -> void:
 ## Some no chão. Os avisos continuam no lugar da cabeça.
 func sink() -> void:
 	_start_motion()
-	_pose(WINDUP_FRAME)
+	_pose(_frames.windup.back())
 	_motion.tween_property(_sprite, "scale", Vector3(1.0, 0.02, 1.0), DIVE_SECONDS).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
 	_motion.tween_callback(_sprite.hide)
 	await _motion.finished
@@ -143,7 +153,7 @@ func rise() -> void:
 	_sprite.position = Vector3.ZERO
 	_sprite.modulate = _tint
 	_sprite.show()
-	_pose(STRIKE_FRAME)
+	_pose(_frames.strike)
 	_motion.tween_property(_sprite, "scale", Vector3.ONE, DIVE_SECONDS).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK)
 	_motion.tween_callback(_rest)
 	await _motion.finished
@@ -187,11 +197,28 @@ func _refresh_tint() -> void:
 func fall(vanishes: bool) -> void:
 	_clear_statuses()
 	_start_motion()
-	_pose(HURT_FRAME)
+	if not _frames.defeat.is_empty():
+		await _collapse()
+		return
+	vanishing.emit()
+	_pose(_frames.hurt)
 	_motion.tween_property(_sprite, "rotation:z", PI / 2.0 * forward, 0.35)
 	if vanishes:
 		_motion.tween_property(_sprite, "scale", Vector3.ONE * 0.01, 0.25)
 		_motion.tween_callback(hide)
+	await _motion.finished
+
+
+# Queda desenhada: fica um instante no chão e some rente a ele.
+func _collapse() -> void:
+	var seconds: float = DEFEAT_FRAME_SECONDS * _frames.defeat.size()
+	_play(_frames.defeat, seconds)
+	_motion.tween_property(_sprite, "position", Vector3.ZERO, seconds)
+	_motion.tween_interval(DEFEAT_REST_SECONDS)
+	_motion.tween_callback(vanishing.emit)
+	_motion.tween_interval(SMOKE_SECONDS)
+	_motion.tween_property(_sprite, "scale", Vector3(1.0, 0.02, 1.0), VANISH_SECONDS)
+	_motion.tween_callback(hide)
 	await _motion.finished
 
 
@@ -207,9 +234,24 @@ func _pose(frame: int) -> void:
 	_sprite.frame = frame
 
 
+# Toca uma vez, dividindo o tempo entre os quadros, e para no último.
+func _play(frames: Array[int], seconds: float) -> void:
+	_loop = frames
+	_loop_seconds = maxf(seconds / frames.size(), 0.01)
+	_loop_start = _time
+	_is_single = true
+	_sprite.frame = frames[0]
+
+
+func _repeat(frames: Array[int], frame_seconds: float) -> void:
+	_loop = frames
+	_loop_seconds = frame_seconds
+	_loop_start = 0.0
+	_is_single = false
+
+
 func _rest() -> void:
-	_loop = IDLE_FRAMES
-	_loop_seconds = IDLE_SECONDS
+	_repeat(_frames.idle, _frames.idle_seconds)
 
 
 func _dash(progress: float, from: Vector3, step: Vector3, leap: float) -> void:
