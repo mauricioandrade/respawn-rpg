@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/pontinhos.png" id="pontinhos"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("pontinhos")
+frames = 4
+fps = 5.0
+duration = 0.8
+loop_from = 0
+is_mirrored = false
+offset = Vector3(0, 3.4, 0.45)
+glow = 1.2
+
+[resource]
+script = ExtResource("status")
+id = &"abalado"
+display_name = "Abalado"
+color = Color(1, 0.78, 0.5, 1)
+hint = "Abalado: o próximo golpe sai 25% mais fraco."
+tint = Color(1.05, 0.92, 0.85, 1)
+loop = SubResource("step_1")

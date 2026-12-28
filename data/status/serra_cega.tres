@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/serragem.png" id="serragem"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("serragem")
+frames = 11
+fps = 11.0
+duration = 1.0
+loop_from = 0
+is_mirrored = false
+offset = Vector3(0.5, 1.7, 0.5)
+glow = 1.0
+
+[resource]
+script = ExtResource("status")
+id = &"serra_cega"
+display_name = "Serra Cega"
+color = Color(0.8, 0.82, 0.9, 1)
+hint = "Serra cega: o ataque básico não corta nada."
+tint = Color(0.86, 0.86, 0.9, 1)
+loop = SubResource("step_1")

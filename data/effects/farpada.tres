@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/serragem.png" id="serragem"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sound = ExtResource("som_corte")
+volume = -6.0
+sheet = ExtResource("serragem")
+frames = 11
+fps = 18.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.6)
+sparks = 10
+spark_color = Color(0.85, 0.6, 0.35, 1)
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1")])

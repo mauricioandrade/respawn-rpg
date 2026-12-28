@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/tokinho.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/cega_a_serra.tres" id="fx_cega_a_serra"]
+[ext_resource type="Resource" path="res://data/effects/floresta_de_farpas.tres" id="fx_floresta_de_farpas"]
+[ext_resource type="Resource" path="res://data/effects/galhada.tres" id="fx_galhada"]
+[ext_resource type="Resource" path="res://data/effects/mil_tapas.tres" id="fx_mil_tapas"]
+[ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+
+[sub_resource type="Resource" id="mal_farpas"]
+script = ExtResource("5")
+status = &"farpas"
+turns = 4
+life_ratio_per_turn = 0.05
+
+[sub_resource type="Resource" id="mal_serra"]
+script = ExtResource("5")
+status = &"serra_cega"
+turns = 3
+basic_multiplier = 0.0
+skill_multiplier = 0.8
+
+[sub_resource type="Resource" id="galhada"]
+script = ExtResource("2")
+id = &"galhada"
+display_name = "Galhada"
+effect = ExtResource("fx_galhada")
+life_ratio = 0.18
+
+[sub_resource type="Resource" id="cega_a_serra"]
+script = ExtResource("2")
+id = &"cega_a_serra"
+display_name = "Serra Cega"
+effect = ExtResource("fx_cega_a_serra")
+life_ratio = 0.08
+ailment = SubResource("mal_serra")
+
+[sub_resource type="Resource" id="floresta_de_farpas"]
+script = ExtResource("2")
+id = &"floresta_de_farpas"
+display_name = "Mokutoco: Floresta de Farpas"
+effect = ExtResource("fx_floresta_de_farpas")
+life_ratio = 0.05
+ailment = SubResource("mal_farpas")
+
+[sub_resource type="Resource" id="mil_tapas"]
+script = ExtResource("2")
+id = &"mil_tapas"
+display_name = "Mil Tapas de Tora"
+effect = ExtResource("fx_mil_tapas")
+life_ratio = 0.45
+is_heavy = true
+
+[sub_resource type="Resource" id="galhada_extra"]
+script = ExtResource("2")
+id = &"galhada_extra"
+display_name = "Galhada"
+effect = ExtResource("fx_galhada")
+life_ratio = 0.004
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("galhada"), SubResource("cega_a_serra"), SubResource("galhada"), SubResource("floresta_de_farpas"), SubResource("galhada"), SubResource("mil_tapas")])
+announcement = "Você cortou muitos dos meus descendentes, agora você vai pagar!"
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.5
+moves = Array[ExtResource("2")]([SubResource("galhada"), SubResource("floresta_de_farpas"), SubResource("galhada"), SubResource("mil_tapas"), SubResource("cega_a_serra")])
+announcement = "A floresta inteira está de pé atrás de mim!"
+
+[resource]
+script = ExtResource("1")
+id = &"tokinho"
+display_name = "Tokinho"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 505.0
+attack = 50.0
+defense = 20.0
+level = 18
+experience = 2500
+coins = 150
+extra_move = SubResource("galhada_extra")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

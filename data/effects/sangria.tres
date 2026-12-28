@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/gotas.wav" id="som_gotas"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/gotas.png" id="gotas"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sound = ExtResource("som_gotas")
+sheet = ExtResource("gotas")
+frames = 8
+fps = 16.0
+anchor = 0.6
+offset = Vector3(0, 0, 0.6)
+sparks = 10
+spark_color = Color(0.89, 0.31, 0.25, 1)
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1")])

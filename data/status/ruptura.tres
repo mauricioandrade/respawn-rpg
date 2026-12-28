@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/gotas.png" id="gotas"]
+[ext_resource type="Resource" path="res://data/effects/sangria.tres" id="dor"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("gotas")
+frames = 8
+fps = 8.0
+duration = 1.0
+loop_from = 0
+is_mirrored = false
+offset = Vector3(0, 1.6, 0.45)
+glow = 1.2
+
+[resource]
+script = ExtResource("status")
+id = &"ruptura"
+display_name = "Ruptura"
+color = Color(1, 0.45, 0.4, 1)
+hint = "Ruptura: perde vida no fim do turno."
+tint = Color(1.15, 0.82, 0.8, 1)
+loop = SubResource("step_1")
+hurt_effect = ExtResource("dor")

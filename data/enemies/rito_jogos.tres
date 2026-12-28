@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rito_jogos.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/chora_noob.tres" id="fx_chora_noob"]
+[ext_resource type="Resource" path="res://data/effects/juizo_final.tres" id="fx_juizo_final"]
+[ext_resource type="Resource" path="res://data/effects/propaganda_de_skin.tres" id="fx_propaganda_de_skin"]
+[ext_resource type="Resource" path="res://data/effects/restricao.tres" id="fx_restricao"]
+[ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+
+[sub_resource type="Resource" id="mal_stun"]
+script = ExtResource("5")
+status = &"atordoado"
+turns = 2
+skips_turn = true
+
+[sub_resource type="Resource" id="propaganda_de_skin"]
+script = ExtResource("2")
+id = &"propaganda_de_skin"
+display_name = "Propaganda de Skin"
+effect = ExtResource("fx_propaganda_de_skin")
+life_ratio = 0.18
+
+[sub_resource type="Resource" id="restricao"]
+script = ExtResource("2")
+id = &"restricao"
+display_name = "Restrição"
+effect = ExtResource("fx_restricao")
+life_ratio = 0.15
+ailment = SubResource("mal_stun")
+
+[sub_resource type="Resource" id="chora_noob"]
+script = ExtResource("2")
+id = &"chora_noob"
+display_name = "Chora Noob"
+effect = ExtResource("fx_chora_noob")
+life_ratio = 0.2
+rally_multiplier = 1.25
+rally_turns = 2
+
+[sub_resource type="Resource" id="juizo_final"]
+script = ExtResource("2")
+id = &"juizo_final"
+display_name = "Juízo Final"
+effect = ExtResource("fx_juizo_final")
+life_ratio = 0.3
+is_heavy = true
+punished_skill = &"carry"
+punished_life_ratio = 0.5
+
+[sub_resource type="Resource" id="propaganda_de_skin_extra"]
+script = ExtResource("2")
+id = &"propaganda_de_skin_extra"
+display_name = "Propaganda de Skin"
+effect = ExtResource("fx_propaganda_de_skin")
+life_ratio = 0.004
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("propaganda_de_skin"), SubResource("restricao"), SubResource("propaganda_de_skin"), SubResource("chora_noob"), SubResource("propaganda_de_skin"), SubResource("juizo_final")])
+announcement = "Tá tiltadinho? Solado, maluco!"
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.5
+moves = Array[ExtResource("2")]([SubResource("propaganda_de_skin"), SubResource("chora_noob"), SubResource("propaganda_de_skin"), SubResource("juizo_final"), SubResource("propaganda_de_skin"), SubResource("restricao")])
+announcement = "Seu ping está ótimo. O problema é você."
+
+[resource]
+script = ExtResource("1")
+id = &"rito_jogos"
+display_name = "Rito Jogos"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 450.0
+attack = 50.0
+defense = 20.0
+level = 18
+experience = 2500
+coins = 150
+extra_move = SubResource("propaganda_de_skin_extra")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

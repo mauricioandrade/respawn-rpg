@@ -1,0 +1,84 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/vraunelas.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/carimbo_da_pericia.tres" id="fx_carimbo_da_pericia"]
+[ext_resource type="Resource" path="res://data/effects/deve_para_o_inss.tres" id="fx_deve_para_o_inss"]
+[ext_resource type="Resource" path="res://data/effects/pericia_negada.tres" id="fx_pericia_negada"]
+[ext_resource type="Resource" path="res://data/effects/preguicoso.tres" id="fx_preguicoso"]
+[ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+
+[sub_resource type="Resource" id="mal_lento"]
+script = ExtResource("5")
+status = &"lento"
+turns = 2
+actions_lost = 1
+
+[sub_resource type="Resource" id="carimbo_da_pericia"]
+script = ExtResource("2")
+id = &"carimbo_da_pericia"
+display_name = "Carimbada"
+effect = ExtResource("fx_carimbo_da_pericia")
+life_ratio = 0.18
+
+[sub_resource type="Resource" id="preguicoso"]
+script = ExtResource("2")
+id = &"preguicoso"
+display_name = "Você é Preguiçoso"
+effect = ExtResource("fx_preguicoso")
+life_ratio = 0.2
+ailment = SubResource("mal_lento")
+
+[sub_resource type="Resource" id="pericia_negada"]
+script = ExtResource("2")
+id = &"pericia_negada"
+display_name = "Perícia Negada"
+effect = ExtResource("fx_pericia_negada")
+life_ratio = 0.35
+is_heavy = true
+
+[sub_resource type="Resource" id="deve_para_o_inss"]
+script = ExtResource("2")
+id = &"deve_para_o_inss"
+display_name = "Você Deve para o INSS"
+effect = ExtResource("fx_deve_para_o_inss")
+life_ratio = 0.4
+is_heavy = true
+coin_ratio = 0.2
+heal_per_theft = 0.02
+
+[sub_resource type="Resource" id="carimbo_da_pericia_extra"]
+script = ExtResource("2")
+id = &"carimbo_da_pericia_extra"
+display_name = "Carimbada"
+effect = ExtResource("fx_carimbo_da_pericia")
+life_ratio = 0.004
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("carimbo_da_pericia"), SubResource("preguicoso"), SubResource("carimbo_da_pericia"), SubResource("pericia_negada"), SubResource("carimbo_da_pericia"), SubResource("deve_para_o_inss")])
+announcement = "Você está bem apto para trabalhar, pode voltar para o seu trabalho!"
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.5
+moves = Array[ExtResource("2")]([SubResource("carimbo_da_pericia"), SubResource("pericia_negada"), SubResource("preguicoso"), SubResource("carimbo_da_pericia"), SubResource("deve_para_o_inss")])
+announcement = "Dor nas costas? Eu também tenho. E olha eu aqui."
+
+[resource]
+script = ExtResource("1")
+id = &"vraunelas"
+display_name = "Vraunelas"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 400.0
+attack = 50.0
+defense = 20.0
+level = 18
+experience = 2500
+coins = 150
+extra_move = SubResource("carimbo_da_pericia_extra")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

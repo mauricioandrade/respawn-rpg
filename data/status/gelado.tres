@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho_agua.png" id="brilho_agua"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("brilho_agua")
+frames = 10
+fps = 10.0
+duration = 1.0
+loop_from = 0
+is_mirrored = false
+offset = Vector3(0, 1.6, 0.45)
+glow = 1.2
+
+[resource]
+script = ExtResource("status")
+id = &"gelado"
+display_name = "Frost"
+color = Color(0.55, 0.85, 1, 1)
+hint = "Frost: os golpes doem 10% a mais."
+tint = Color(0.72, 0.95, 1.25, 1)
+loop = SubResource("step_1")
