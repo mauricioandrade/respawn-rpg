@@ -557,9 +557,10 @@ func test_every_enemy_sheet_matches_its_frame_set() -> void:
 ## Só o gigante, que luta sozinho, leva a placa para o canto. Em grupo elas ficariam uma sobre a outra.
 func test_only_lone_giants_move_their_plate_to_the_corner() -> void:
 	for id: String in ["repetente", "inspetor_de_osso", "mumia_da_enfermaria", "carnical_da_cantina"]:
-		assert_between(_bulk(id), 0.1, BattleScene.GIANT_BULK - 0.1, id)
-	for id: String in ["diretora_espectral", "minotauro_perdido", "fornalheiro", "superintendente_do_abismo"]:
-		assert_gte(_bulk(id), BattleScene.GIANT_BULK, id)
+		assert_false(BattleScene._goes_to_corner(_bulk(id), 1), id)
+	for id: String in ["diretora_espectral", "minotauro_perdido", "fornalheiro", "verme_da_refinaria", "boi_de_carga"]:
+		assert_true(BattleScene._goes_to_corner(_bulk(id), 1), id)
+		assert_false(BattleScene._goes_to_corner(_bulk(id), 2), id)
 
 
 func _bulk(id: String) -> float:

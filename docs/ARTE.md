@@ -78,13 +78,13 @@ Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. Os i
 
 As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa aceitam quadro de qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
 
-**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a das regiões 1 e 2 e dos gigantes do castelo: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve às outras regiões; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
+**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a das regiões 1 a 3 e dos gigantes do castelo: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve às outras regiões; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
 Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
 
 Os chãos, as placas, os armários, as portas, os quadros e o retrato da Diretora saem de `tools/escola.py`. As lutas dentro da escola usam `scenes/battle/battle_escola.tscn`: cada sala escolhe o cenário no campo `battle_stage`.
 
-Os inimigos da região 3 (Minhoca de Graxa, Besouro de Betume, Boi de Carga, Diabrete da Brasa e Escaravelho Blindado) e o Verme da Refinaria saem de `tools/inimigos_regiao3.py`. O Besouro e o Escaravelho têm uma segunda folha, `besouro_quente.png` e `escaravelho_quente.png`, usada enquanto o fogo amolece o casco.
+Os inimigos da região 3 (Minhoca de Graxa, Besouro de Betume, Boi de Carga, Diabrete da Brasa e Escaravelho Blindado) e o Verme da Refinaria saem de `tools/inimigos_deserto.py`, em 12 quadros; cada um tem o seu tamanho. `tools/inimigos_regiao3.py` guarda só as peças que os outros geradores reaproveitam. O Besouro e o Escaravelho têm uma segunda folha, `besouro_quente.png` e `escaravelho_quente.png`, usada enquanto o fogo amolece o casco.
 
 A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o manômetro, as placas, a planta dos oleodutos e as peças das três rotas (portas, painel, bigorna, carroça e mala) saem de `tools/deserto.py`. As lutas do deserto usam `scenes/battle/battle_deserto.tscn`. O óleo e o fogo no chão da batalha são montados em `scenes/battle/floor_view.gd`, e os efeitos deles saem de `tools/efeitos.py`.
 

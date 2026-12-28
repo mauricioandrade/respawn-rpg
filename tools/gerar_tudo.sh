@@ -10,12 +10,12 @@ python3 mauricio.py
 python3 anderson.py
 python3 pedro.py
 python3 inimigos.py
-python3 inimigos_regiao3.py
 python3 inimigos_regiao4.py
 python3 inimigos_regiao5.py
 python3 mitologicos.py
 python3 gigantes.py
 python3 inimigos_escola.py
+python3 inimigos_deserto.py
 python3 generais.py
 python3 rival.py
 python3 diretora.py
