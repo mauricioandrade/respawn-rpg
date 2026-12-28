@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EnemyPhaseData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/rei/cafezinho.tres" id="cafezinho"]
+[ext_resource type="Resource" path="res://data/enemies/rei/queima_de_arquivo.tres" id="queima_de_arquivo"]
+[ext_resource type="Resource" path="res://data/enemies/rei/banco_de_horas.tres" id="banco_de_horas"]
+[ext_resource type="Resource" path="res://data/enemies/rei/virar_a_noite.tres" id="virar_a_noite"]
+[ext_resource type="Resource" path="res://data/enemies/rei/confere_o_relogio.tres" id="confere_o_relogio"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rei_demonio_2.png" id="folha"]
+
+[resource]
+script = ExtResource("2")
+life_ratio = 0.65
+moves = Array[ExtResource("1")]([ExtResource("cafezinho"), ExtResource("queima_de_arquivo"), ExtResource("banco_de_horas"), ExtResource("virar_a_noite"), ExtResource("confere_o_relogio"), ExtResource("banco_de_horas")])
+announcement = "Ninguém sai antes de mim."
+sheet = ExtResource("folha")
+ban = 2

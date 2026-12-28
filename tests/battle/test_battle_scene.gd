@@ -221,6 +221,9 @@ func test_every_effect_is_complete() -> void:
 func test_every_skill_and_enemy_is_ready_for_the_screen() -> void:
 	for folder: String in ["skills", "enemies"]:
 		for file: String in ResourceLoader.list_directory("res://data/%s" % folder):
+			# Etapas e golpes do Rei: quem os usa é conferido abaixo.
+			if file.ends_with("/"):
+				continue
 			var resource: Resource = load("res://data/%s/%s" % [folder, file])
 			if resource is SkillData:
 				assert_ne((resource as SkillData).display_name, "", file)

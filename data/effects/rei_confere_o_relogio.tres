@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/carregando.png" id="carregando"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.2
+sound = ExtResource("som_silencio")
+sheet = ExtResource("carregando")
+frames = 8
+fps = 10.0
+duration = 0.9
+loop_from = 0
+anchor = 1.0
+offset = Vector3(0, 0.5, 0.6)
+glow = 1.4
+light_color = Color(1, 0.85, 0.35, 1)
+light_energy = 1.6
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.6
+steps = Array[ExtResource("step")]([SubResource("step_1")])

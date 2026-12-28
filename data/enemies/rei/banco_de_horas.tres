@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EnemyMoveData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rei_banco_de_horas.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"banco_de_horas"
+display_name = "Banco de Horas"
+effect = ExtResource("2")
+life_ratio = 0.12
+life_ratio_per_use = 0.04

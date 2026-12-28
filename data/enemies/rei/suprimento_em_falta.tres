@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyMoveData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rei_suprimento_em_falta.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"suprimento_em_falta"
+display_name = "Suprimento em Falta"
+effect = ExtResource("2")
+life_ratio = 0.15
+taunt = "Uma impressora que nunca trava."
+is_heavy = true
+empties_ink = true

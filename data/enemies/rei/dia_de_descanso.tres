@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyMoveData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rei_dia_de_descanso.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dia_de_descanso"
+display_name = "Dia de Descanso"
+effect = ExtResource("2")
+life_ratio = 0.15
+taunt = "Resultado sem treino. Assina e o shape aparece."
+is_heavy = true
+discards_best_card = true

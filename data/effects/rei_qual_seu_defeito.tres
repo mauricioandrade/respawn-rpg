@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/ameaca.wav" id="som_ameaca"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo.png" id="carimbo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/indeferido.png" id="indeferido"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 2
+start = 0.32
+sound = ExtResource("som_ameaca")
+sheet = ExtResource("carimbo")
+frames = 1
+fps = 16.0
+duration = 0.3
+loop_from = 0
+anchor = 0.6
+offset = Vector3(0.9, 0, 0.5)
+arc = 1.8
+copies = 1
+interval = 0.05
+glow = 1.0
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_ameaca")
+sheet = ExtResource("aura")
+frames = 10
+fps = 16.0
+stands = true
+glow = 1.5
+light_color = Color(0.89, 0.31, 0.25, 1)
+light_energy = 3.0
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.66
+sheet = ExtResource("explosao")
+frames = 10
+fps = 18.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.8)
+glow = 1.3
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.66
+sheet = ExtResource("indeferido")
+frames = 7
+sound = ExtResource("som_golpe_forte")
+fps = 12.0
+anchor = 0.9
+offset = Vector3(0, 0.3, 0.95)
+is_mirrored = false
+glow = 1.2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.62
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("estrela")
+frames = 5
+fps = 20.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.6)
+glow = 1.3
+sparks = 16
+spark_color = Color(0.89, 0.31, 0.25, 1)
+spark_speed = 7.0
+shake = 0.45
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.62
+hit_stop = 0.11
+dim = 0.3
+zoom = 0.22
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

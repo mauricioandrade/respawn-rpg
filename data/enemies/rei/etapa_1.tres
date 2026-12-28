@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EnemyPhaseData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/rei/fale_sobre_voce.tres" id="fale_sobre_voce"]
+[ext_resource type="Resource" path="res://data/enemies/rei/pretensao_salarial.tres" id="pretensao_salarial"]
+[ext_resource type="Resource" path="res://data/enemies/rei/dinamica_de_grupo.tres" id="dinamica_de_grupo"]
+[ext_resource type="Resource" path="res://data/enemies/rei/confere_o_relogio.tres" id="confere_o_relogio"]
+[ext_resource type="Resource" path="res://data/enemies/rei/qual_seu_defeito.tres" id="qual_seu_defeito"]
+
+[resource]
+script = ExtResource("2")
+life_ratio = 1.0
+moves = Array[ExtResource("1")]([ExtResource("fale_sobre_voce"), ExtResource("pretensao_salarial"), ExtResource("fale_sobre_voce"), ExtResource("dinamica_de_grupo"), ExtResource("confere_o_relogio"), ExtResource("fale_sobre_voce"), ExtResource("qual_seu_defeito")])
+announcement = "Sente-se. Me fale um pouco sobre você."

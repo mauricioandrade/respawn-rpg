@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyMoveData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rei_indulto.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"indulto"
+display_name = "Indulto"
+effect = ExtResource("2")
+life_ratio = 0.15
+taunt = "Cargo vitalício. Sem prova, sem edital."
+is_heavy = true
+mark_loss = 0.5

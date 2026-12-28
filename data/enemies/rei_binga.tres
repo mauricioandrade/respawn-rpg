@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rei_demonio.png" id="folha"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/rei_demonio_3.png" id="folha_3"]
+[ext_resource type="Resource" path="res://data/enemies/rei/aperto_de_mao.tres" id="aperto_de_mao"]
+[ext_resource type="Resource" path="res://data/enemies/rei/racionamento.tres" id="racionamento"]
+[ext_resource type="Resource" path="res://data/enemies/rei/confere_o_relogio.tres" id="confere_o_relogio"]
+[ext_resource type="Resource" path="res://data/enemies/rei/assina_aqui.tres" id="assina_aqui"]
+[ext_resource type="Resource" path="res://data/enemies/rei/fale_sobre_voce_extra.tres" id="fale_sobre_voce_extra"]
+[ext_resource type="Resource" path="res://data/enemies/rei/etapa_1.tres" id="etapa_1"]
+[ext_resource type="Resource" path="res://data/enemies/rei/etapa_2.tres" id="etapa_2"]
+
+[sub_resource type="Resource" id="etapa_3"]
+script = ExtResource("2")
+life_ratio = 0.3
+moves = Array[ExtResource("1")]([ExtResource("aperto_de_mao"), ExtResource("racionamento"), ExtResource("confere_o_relogio"), ExtResource("aperto_de_mao"), ExtResource("assina_aqui")])
+announcement = "Então me diz. O que falta para você ficar?"
+sheet = ExtResource("folha_3")
+
+[resource]
+script = ExtResource("3")
+id = &"rei_demonio"
+display_name = "Rei Demônio"
+is_boss = true
+battle_sheet = ExtResource("folha")
+life = 950.0
+attack = 50.0
+defense = 20.0
+level = 20
+coins = 300
+extra_move = ExtResource("fale_sobre_voce_extra")
+phases = Array[ExtResource("2")]([ExtResource("etapa_1"), ExtResource("etapa_2"), SubResource("etapa_3")])
