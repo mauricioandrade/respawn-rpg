@@ -377,10 +377,12 @@ func _play(event: BattleEvent) -> void:
 			_hero_unit.remove_status(_status(event.key))
 		BattleEvent.Type.PHASE_STARTED:
 			AudioBus.play(THREAT_SOUND)
-			var boss: EnemyData = battle.enemies[event.source].data
-			_ui.say(boss.phases[int(event.amount)].announcement)
+			var phase: EnemyPhaseData = battle.enemies[event.source].data.phases[int(event.amount)]
+			_ui.say(phase.announcement)
 			_enemy_units[event.source].hurt()
-			await _pause(1.0 + boss.phases[int(event.amount)].announcement.length() * READING_PACE)
+			if phase.sheet != null:
+				_enemy_units[event.source].change_sheet(phase.sheet)
+			await _pause(1.0 + phase.announcement.length() * READING_PACE)
 		BattleEvent.Type.TURN_SKIPPED:
 			_ui.say("%s perdeu a vez!" % battle.enemies[event.source].data.display_name)
 			_ui.plate(event.source).clear_intent()
@@ -465,6 +467,9 @@ func _play_action(event: BattleEvent) -> void:
 	if event.source != BattleEvent.HERO:
 		var enemy: BattleEnemy = battle.enemies[event.source]
 		var move: EnemyMoveData = enemy.move_by_id(event.key)
+		if not move.taunt.is_empty():
+			_ui.say(move.taunt)
+			await _pause(1.0 + move.taunt.length() * READING_PACE)
 		_ui.say("%s usa %s!" % [enemy.data.display_name, move.display_name.trim_suffix("!")])
 		_ui.plate(event.source).clear_intent()
 		await _pause(0.2)

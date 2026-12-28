@@ -8,6 +8,8 @@ extends Resource
 ## Golpe forte: a tela destaca o aviso.
 @export var is_heavy: bool
 @export var effect: EffectData
+## O que ele diz antes de bater. Vazio: não diz nada.
+@export var taunt: String
 
 @export_group("Magia")
 ## Falha se ele perder esta parte da vida máxima antes de lançar. 0: é golpe comum.
@@ -47,6 +49,8 @@ extends Resource
 @export_group("Vida do herói")
 ## Parte da vida máxima do herói que o golpe tira, no lugar de power (0.15 = 15%).
 @export var life_ratio: float
+## Parte somada a cada vez que ele já usou este golpe na luta.
+@export var life_ratio_per_use: float
 ## Habilidade que, usada neste turno, deixa o golpe com punished_life_ratio.
 @export var punished_skill: StringName
 ## O mesmo, com a barra do herói cheia até esta parte. 0: não olha a barra.
@@ -60,6 +64,12 @@ extends Resource
 @export var heal_per_theft: float
 ## Esvazia a tinta mais cheia do herói que não estiver defendendo.
 @export var empties_ink: bool
+## Quanto muda a barra do herói que não estiver defendendo.
+@export var gauge_change: int
+## Parte das marcas do próprio inimigo que somem, se o herói não estiver defendendo (1.0 = todas).
+@export var mark_loss: float
+## Descarta a carta mais forte da mão do herói que não estiver defendendo.
+@export var discards_best_card: bool
 
 @export_group("Chão")
 ## O que ele faz com o óleo e o fogo do chão, depois de acertar.

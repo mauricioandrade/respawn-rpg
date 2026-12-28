@@ -868,14 +868,16 @@ func _enemy_attacks(index: int) -> bool:
 		return false
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
-	var power: float = enemy.spend_power(move)
+	var used: int = enemy.count_use(move)
+	var power: float = move.power + move.power_per_use * used
+	var growth: float = 1.0
 	if move.mirror_ratio > 0.0:
 		power = clampf(hero.last_skill_damage * move.mirror_ratio, power, move.mirror_limit)
 	var drained: int = 0 if hero.is_defending else mini(hero.magic, move.magic_drain)
 	if drained < move.magic_drain and not hero.is_defending:
-		power *= move.dry_multiplier
+		growth *= move.dry_multiplier
 	if ground.is_burning():
-		power *= move.burning_multiplier
+		growth *= move.burning_multiplier
 	if enemy.is_submerged:
 		enemy.is_submerged = false
 		_emit(BattleEvent.Type.SURFACED, BattleEvent.HERO, index)
@@ -890,7 +892,8 @@ func _enemy_attacks(index: int) -> bool:
 		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, broken)
 	var strikes: bool = power > 0.0 or move.life_ratio > 0.0
 	if strikes:
-		var blow: float = _hit_hero(index, move, power)
+		var share: float = _share_of_life(move, used) * growth
+		var blow: float = _hit_hero(index, move, power * growth, share)
 		_burn_on_barrier(index, blow)
 	if not enemy.is_alive():
 		return true
@@ -898,13 +901,14 @@ func _enemy_attacks(index: int) -> bool:
 		_take_magic(index, move, drained)
 		_lock_skill(index, move)
 		_rob(index, move)
+		_spoil(index, move)
 	_finish_move(index, move)
 	if hero.is_alive() and strikes:
 		_charge_gauge_when_hit()
 	for i: int in extra_hits(enemy):
 		if hero.is_alive() and enemy.is_alive():
 			_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, enemy.data.extra_move.id)
-			_hit_hero(index, enemy.data.extra_move, enemy.data.extra_move.power)
+			_hit_hero(index, enemy.data.extra_move, enemy.data.extra_move.power, _share_of_life(enemy.data.extra_move))
 	return strikes
 
 
@@ -932,6 +936,17 @@ func _rob(index: int, move: EnemyMoveData) -> void:
 	_emit(BattleEvent.Type.COINS_STOLEN, index, BattleEvent.HERO, taken)
 	if move.heal_per_theft > 0.0:
 		_heal_enemy(index, enemies[index].max_life * move.heal_per_theft)
+
+
+# Mexe no que é próprio do herói. Defender evita.
+func _spoil(index: int, move: EnemyMoveData) -> void:
+	if hero.is_defending:
+		return
+	_change_gauge(move.gauge_change)
+	_change_marks(index, -ceili(enemies[index].marks * move.mark_loss))
+	if move.discards_best_card and hero.hand != null:
+		hero.hand.discard_best()
+		_emit(BattleEvent.Type.HAND_CHANGED)
 
 
 func _take_magic(index: int, move: EnemyMoveData, amount: int) -> void:
@@ -1004,13 +1019,13 @@ func extra_hits(enemy: BattleEnemy) -> int:
 
 
 ## Devolve o tamanho do golpe antes de o herói se proteger.
-func _hit_hero(index: int, move: EnemyMoveData, power: float) -> float:
+func _hit_hero(index: int, move: EnemyMoveData, power: float, life_share: float) -> float:
 	var shelter: float = hero.shelter(_config.defend_multiplier)
 	var protection: float = hero.summon_protection()
 	protection *= shelter * (1.0 + hero.exposure) * hero.taken_multiplier() * enemies[index].hit_multiplier()
 	var damage: float = 0.0
 	if move.life_ratio > 0.0:
-		damage = _share_of_life(move) * _mode.enemy_damage_multiplier * protection
+		damage = life_share * _mode.enemy_damage_multiplier * protection
 	else:
 		damage = _calculator.calculate(
 			power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
@@ -1030,11 +1045,11 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float) -> float:
 
 # Conta sobre a vida da ficha, para a vida a mais da nova tentativa ajudar de verdade.
 # Defesa bebida também vale aqui.
-func _share_of_life(move: EnemyMoveData) -> float:
+func _share_of_life(move: EnemyMoveData, used: int = 0) -> float:
 	var is_punished: bool = move.punished_skill != &"" and move.punished_skill in hero.used_this_turn
 	if move.watches_gauge() and hero.gauge_ratio() >= move.punished_gauge:
 		is_punished = true
-	var ratio: float = move.punished_life_ratio if is_punished else move.life_ratio
+	var ratio: float = move.punished_life_ratio if is_punished else move.life_ratio + move.life_ratio_per_use * used
 	return hero.data.life * ratio * hero.data.defense / hero.defense()
 
 

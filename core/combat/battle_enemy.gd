@@ -176,11 +176,11 @@ func focus() -> void:
 	concentration = max_life * intent().concentration if can_be_blocked() else 0.0
 
 
-## Poder do golpe agora, contando as repetições, e registra mais um uso.
-func spend_power(move: EnemyMoveData) -> float:
+## Quantas vezes ele já usou este golpe, e registra mais uma.
+func count_use(move: EnemyMoveData) -> int:
 	var used: int = _uses.get(move.id, 0)
 	_uses[move.id] = used + 1
-	return move.power + move.power_per_use * used
+	return used
 
 
 func rally(multiplier: float, turns: int) -> void:

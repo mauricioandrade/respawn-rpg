@@ -70,6 +70,15 @@ func take(index: int) -> CardData:
 	return card
 
 
+## Perde a carta mais forte da mão e compra outra. A da manga está a salvo.
+func discard_best() -> void:
+	var best: CardData = cards[0]
+	for card: CardData in cards:
+		if card.skill.power > best.skill.power:
+			best = card
+	take(cards.find(best))
+
+
 ## Tira a que está no topo do baralho, sem passar pela mão.
 func take_next() -> CardData:
 	var card: CardData = _pile.pop_back()

@@ -11,3 +11,5 @@ enum Ban { NONE, SKILLS, ITEM, DEFEND }
 @export var ban: Ban = Ban.NONE
 ## O que o chefe grita quando a etapa começa.
 @export var announcement: String
+## Aparência a partir desta etapa. null: continua a mesma.
+@export var sheet: Texture2D
