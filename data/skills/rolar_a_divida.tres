@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/rolar_a_divida.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"rolar_a_divida"
+display_name = "Rolar a Dívida"
+description = "Joga a Dívida nele, e só paga metade."
+scope = 1
+magic_cost = 5
+power = 12.0
+power_per_gauge = 0.42
+empties_gauge = true
+gauge_returned = 0.5
+effect = ExtResource("fx")

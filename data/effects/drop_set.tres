@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_pedro.png" id="circulo_pedro"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/halter.png" id="halter"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/barra.wav" id="som_barra"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/aura.wav" id="som_aura"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_pedro")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(1, 0.88, 0.45, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.05
+sound = ExtResource("som_barra")
+sheet = ExtResource("halter")
+frames = 6
+fps = 12.0
+duration = 0.4
+anchor = 1.0
+offset = Vector3(-0.5, 0.15, 0.6)
+glow = 1.2
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.25
+sound = ExtResource("som_barra")
+sheet = ExtResource("halter")
+frames = 6
+fps = 14.0
+duration = 0.35
+anchor = 0.9
+offset = Vector3(0.3, 0.1, 0.7)
+glow = 1.15
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.42
+sound = ExtResource("som_barra")
+sheet = ExtResource("halter")
+frames = 6
+fps = 16.0
+duration = 0.3
+anchor = 0.8
+offset = Vector3(0.9, 0, 0.8)
+glow = 1.1
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sound = ExtResource("som_aura")
+sheet = ExtResource("aura")
+frames = 10
+fps = 16.0
+stands = true
+anchor = 0.0
+glow = 1.3
+light_energy = 2.6
+shake = 0.08
+light_color = Color(1, 0.88, 0.45, 1)
+
+[resource]
+script = ExtResource("effect")
+hit_time = 0.65
+dim = 0.3
+zoom = 0.25
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

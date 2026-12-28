@@ -20,6 +20,7 @@ enum CardUse {
 	REDRAW, ## troca a mão inteira
 	PLAY_NEXT, ## joga a escolhida e a próxima do baralho
 	PLAY_UNTIL_REPEAT, ## joga as do topo do baralho até sair uma cor repetida, com ela junto
+	PLAY_WITH_SLEEVE, ## joga a escolhida e a da manga
 }
 
 @export var id: StringName
@@ -106,11 +107,16 @@ enum CardUse {
 @export var extra_drinks: Array[DrinkData] = []
 ## Tira tudo o que ele bebeu e devolve estas doses de cada tinta por efeito tirado. 0: não tira nada.
 @export var inks_per_drink: int
+## O mesmo, mas cada efeito tirado vira esta parte da vida máxima.
+@export var heal_per_drink: float
 
 @export_group("Cartas")
 @export var card_use: CardUse = CardUse.NONE
 ## Força das cartas jogadas por ela (0.8 = 80%).
 @export var card_strength: float = 1.0
+## Quantas vezes a última carta é repetida, e quanto de força cada vez perde (0.2 = 20%).
+@export var card_repeats: int = 1
+@export var card_falloff: float
 ## Cor que a mão inteira passa a ter, até onde o baralho deixar.
 @export var gathered_card: CardData
 ## Carta que passa a ser a próxima do baralho.
@@ -136,6 +142,8 @@ enum CardUse {
 @export var exposure: float
 @export var gauge_gain: int
 @export var empties_gauge: bool
+## Parte da barra gasta que volta depois do golpe (0.5 = metade).
+@export var gauge_returned: float
 @export var magic_restored: int
 ## Parte do dano que volta como vida (0.3 = 30%).
 @export var life_steal: float
@@ -154,12 +162,19 @@ enum CardUse {
 ## Aparece no herói enquanto a vantagem acima, ou a da próxima carta, não é gasta.
 @export var hero_status: StringName
 @export var summon: SummonData
+## Chama quantos couberem em campo, e não só um.
+@export var fills_summons: bool
 @export var barrier: BarrierData
 
 
 ## Se o jogador precisa escolher uma carta da mão.
 func needs_card() -> bool:
-	return card_use in [CardUse.PLAY, CardUse.KEEP, CardUse.PLAY_NEXT]
+	return card_use in [CardUse.PLAY, CardUse.KEEP, CardUse.PLAY_NEXT, CardUse.PLAY_WITH_SLEEVE]
+
+
+## Se ela tira do herói o que ele bebeu.
+func flushes_drinks() -> bool:
+	return inks_per_drink > 0 or heal_per_drink > 0.0
 
 
 func needs_target() -> bool:

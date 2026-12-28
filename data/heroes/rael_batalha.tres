@@ -19,6 +19,10 @@
 [ext_resource type="Resource" path="res://data/skills/serra_quente.tres" id="serra_quente"]
 [ext_resource type="Resource" path="res://data/skills/ferida_aberta.tres" id="ferida_aberta"]
 [ext_resource type="Resource" path="res://data/skills/deu_match.tres" id="deu_match"]
+[ext_resource type="Resource" path="res://data/skills/churrasco_de_domingo.tres" id="churrasco_de_domingo"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_churrasco_de_domingo.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/textao.tres" id="textao"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_textao.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="marcas"]
 script = ExtResource("marks")
@@ -51,6 +55,20 @@ second = ExtResource("cantada")
 result = ExtResource("sofrencia")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("serra_quente")
+second = ExtResource("corte_serrado")
+result = ExtResource("churrasco_de_domingo")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("ferida_aberta")
+second = ExtResource("cantada")
+result = ExtResource("textao")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 102.0
@@ -61,5 +79,5 @@ basic_attack = ExtResource("serrada")
 skills = Array[ExtResource("2")]([ExtResource("corte_serrado"), ExtResource("puxar_a_corda"), ExtResource("cantada")])
 later_skills = Array[ExtResource("2")]([ExtResource("corte_final"), ExtResource("coracao_partido"), ExtResource("serra_quente"), ExtResource("ferida_aberta"), ExtResource("deu_match")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 marks = SubResource("marcas")

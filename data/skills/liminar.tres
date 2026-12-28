@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/liminar.tres" id="fx"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_data"]
+
+[sub_resource type="Resource" id="curse"]
+script = ExtResource("curse_data")
+status = &"intimado"
+punish_power = 20.0
+punish_marks = 3
+
+[resource]
+script = ExtResource("1")
+id = &"liminar"
+display_name = "Liminar"
+description = "Tira os males, cura 10% e intima todos."
+scope = 2
+magic_cost = 10
+clears_ailments = true
+heal_ratio = 0.1
+curse = SubResource("curse")
+effect = ExtResource("fx")

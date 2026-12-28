@@ -18,6 +18,10 @@
 [ext_resource type="Resource" path="res://data/skills/habeas_corpus.tres" id="habeas_corpus"]
 [ext_resource type="Resource" path="res://data/skills/juros_de_mora.tres" id="juros_de_mora"]
 [ext_resource type="Resource" path="res://data/skills/pena_perpetua.tres" id="pena_perpetua"]
+[ext_resource type="Resource" path="res://data/skills/liminar.tres" id="liminar"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_liminar.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/divida_ativa.tres" id="divida_ativa"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_divida_ativa.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="marcas"]
 script = ExtResource("marks")
@@ -40,6 +44,20 @@ second = ExtResource("sentenca")
 result = ExtResource("pena_maxima")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("habeas_corpus")
+second = ExtResource("intimacao")
+result = ExtResource("liminar")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("juros_de_mora")
+second = ExtResource("agravante")
+result = ExtResource("divida_ativa")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 100.0
@@ -49,5 +67,5 @@ defense = 17.0
 basic_attack = ExtResource("martelada")
 skills = Array[ExtResource("2")]([ExtResource("intimacao"), ExtResource("arremesso_de_processo"), ExtResource("agravante"), ExtResource("sentenca")])
 later_skills = Array[ExtResource("2")]([ExtResource("prisao_preventiva"), ExtResource("recurso_negado"), ExtResource("habeas_corpus"), ExtResource("juros_de_mora"), ExtResource("pena_perpetua")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 marks = SubResource("marcas")

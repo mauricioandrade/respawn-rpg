@@ -169,11 +169,11 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 		scene.battle.hero.life = scene.battle.hero.max_life
 		scene.battle.hero.credit = null
 		scene.battle.hero.charge = null
-		if skill.summon_strength > 0.0 and scene.battle.hero.summons.is_empty():
+		if skill.summon_strength > 0.0 and skill.summon == null and scene.battle.hero.summons.is_empty():
 			scene.battle.hero.summons.append(ActiveSummon.new((load("res://data/skills/invocar.tres") as SkillData).summon))
 		# Estas gastam o que outra deixou antes: a dose bebida ou o espírito em campo.
 		var before: int = -1
-		if skill.inks_per_drink > 0:
+		if skill.flushes_drinks():
 			before = playable.find_custom(func(other: SkillData) -> bool: return other.drink != null)
 		elif skill.takes_summon and scene.battle.hero.summons.is_empty():
 			before = playable.find_custom(func(other: SkillData) -> bool: return other.summon != null)
@@ -185,7 +185,8 @@ func test_every_skill_plays_to_the_end(hero: StringName = use_parameters(HEROES)
 		if skill.required_status != &"":
 			scene.battle.enemies[0].statuses.append(skill.required_status)
 		if data.battle.deck != null:
-			scene.battle.hero.hand.sleeve = null
+			var needs_sleeve: bool = skill.card_use == SkillData.CardUse.PLAY_WITH_SLEEVE
+			scene.battle.hero.hand.sleeve = data.battle.deck.cards[0] if needs_sleeve else null
 			if skill.gathered_card != null and not scene.battle.hero.hand.can_gather(skill.gathered_card):
 				continue
 			if skill.next_card != null and not scene.battle.hero.hand.can_mark(skill.next_card):

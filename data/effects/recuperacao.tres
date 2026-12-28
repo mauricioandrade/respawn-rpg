@@ -1,0 +1,119 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_dodo.png" id="circulo_dodo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/sino.png" id="sino"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/livro.png" id="livro"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/nota_10.png" id="nota_10"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho_agua.png" id="brilho_agua"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/confirma.wav" id="som_confirma"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_dodo")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(0.725, 0.847, 1, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.05
+sound = ExtResource("som_confirma")
+sheet = ExtResource("sino")
+frames = 8
+fps = 10.0
+duration = 0.7
+loop_from = 0
+anchor = 1.0
+offset = Vector3(0, 1, 0.6)
+grow_in = 0.1
+glow = 1.15
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.4
+sound = ExtResource("som_arremesso")
+sheet = ExtResource("livro")
+frames = 6
+fps = 14.0
+duration = 0.4
+offset = Vector3(0, 6.5, 0.6)
+drift = Vector3(0, -6, 0)
+falls = true
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.8
+sound = ExtResource("som_golpe_forte")
+sheet = ExtResource("poeira")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.9)
+sparks = 26
+spark_color = Color(0.72, 0.85, 1, 1)
+spark_speed = 8.0
+light_energy = 4.0
+shake = 0.4
+light_color = Color(0.725, 0.847, 1, 1)
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 1.0
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("nota_10")
+frames = 7
+fps = 9.0
+anchor = 0.75
+offset = Vector3(0, 0, 0.9)
+glow = 1.4
+shake = 0.16
+light_energy = 2.2
+is_mirrored = false
+light_color = Color(0.725, 0.847, 1, 1)
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("step")
+place = 0
+start = 1.0
+sound = ExtResource("som_brilho")
+sheet = ExtResource("brilho_agua")
+frames = 10
+fps = 15.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+glow = 1.5
+light_energy = 2.4
+light_color = Color(0.725, 0.847, 1, 1)
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.82
+dim = 0.5
+zoom = 0.5
+hit_stop = 0.12
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

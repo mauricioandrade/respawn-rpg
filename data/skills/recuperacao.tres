@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/recuperacao.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"recuperacao"
+display_name = "Recuperação"
+description = "Dói mais por ponto, e vira vida."
+scope = 1
+gauge_cost = 2
+empties_gauge = true
+power = 14.0
+power_per_gauge = 9.5
+life_steal = 0.3
+effect = ExtResource("fx")

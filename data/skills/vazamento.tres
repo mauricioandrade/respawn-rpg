@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/vazamento.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"vazamento"
+display_name = "Vazamento"
+description = "Encharca todos."
+scope = 2
+magic_cost = 12
+power = 16.0
+applied_status = &"encharcado"
+floor_effect = 1
+effect = ExtResource("fx")

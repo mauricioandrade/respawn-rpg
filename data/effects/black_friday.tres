@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_serginho.png" id="circulo_serginho"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/etiqueta.png" id="etiqueta"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/lata_azul.png" id="lata_azul"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/black_friday.png" id="black_friday"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/lata.wav" id="som_lata"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/caixas.wav" id="som_caixas"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_serginho")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(1, 0.88, 0.45, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.36
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("etiqueta")
+frames = 6
+fps = 16.0
+duration = 0.4
+loop_from = 0
+offset = Vector3(0, 6.4, 0.5)
+drift = Vector3(0, -6.0, 0)
+falls = true
+copies = 6
+interval = 0.05
+spread = Vector3(1.4, 0.7, 0.3)
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.42
+sound = ExtResource("som_lata")
+sheet = ExtResource("lata_azul")
+frames = 6
+fps = 16.0
+duration = 0.34
+loop_from = 0
+offset = Vector3(0, 6.4, 0.4)
+drift = Vector3(0, -6.2, 0)
+falls = true
+copies = 6
+interval = 0.06
+spread = Vector3(1.4, 0.7, 0.4)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.78
+sound = ExtResource("som_caixas")
+sheet = ExtResource("poeira")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.9)
+sparks = 24
+spark_color = Color(0.8, 0.6, 1, 1)
+spark_speed = 8.0
+light_energy = 3.0
+shake = 0.4
+light_color = Color(1, 0.88, 0.45, 1)
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.95
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("black_friday")
+frames = 7
+fps = 9.0
+anchor = 0.75
+offset = Vector3(0, 0.3, 0.9)
+glow = 1.4
+shake = 0.16
+light_energy = 2.2
+is_mirrored = false
+light_color = Color(1, 0.88, 0.45, 1)
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.4
+hit_time = 0.8
+dim = 0.5
+zoom = 0.3
+hit_stop = 0.1
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

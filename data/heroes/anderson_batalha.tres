@@ -18,6 +18,10 @@
 [ext_resource type="Resource" path="res://data/skills/modo_rascunho.tres" id="modo_rascunho"]
 [ext_resource type="Resource" path="res://data/skills/limpar_cabecote.tres" id="limpar_cabecote"]
 [ext_resource type="Resource" path="res://data/skills/coquetel_cmyk.tres" id="coquetel_cmyk"]
+[ext_resource type="Resource" path="res://data/skills/impressao_em_lote.tres" id="impressao_em_lote"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_impressao_em_lote.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/recarga_pirata.tres" id="recarga_pirata"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_recarga_pirata.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="tintas"]
 script = ExtResource("lab")
@@ -42,6 +46,20 @@ second = ExtResource("formula_azul")
 result = ExtResource("frente_e_verso")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("modo_rascunho")
+second = ExtResource("formula_vermelha")
+result = ExtResource("impressao_em_lote")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("limpar_cabecote")
+second = ExtResource("formula_verde")
+result = ExtResource("recarga_pirata")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 96.0
@@ -51,5 +69,5 @@ defense = 16.0
 basic_attack = ExtResource("jato_de_tinta")
 skills = Array[ExtResource("2")]([ExtResource("formula_vermelha"), ExtResource("formula_azul"), ExtResource("trocar_cartucho")])
 later_skills = Array[ExtResource("2")]([ExtResource("formula_verde"), ExtResource("atolamento"), ExtResource("modo_rascunho"), ExtResource("limpar_cabecote"), ExtResource("coquetel_cmyk")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 lab = SubResource("tintas")

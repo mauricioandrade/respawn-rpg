@@ -208,11 +208,12 @@ func _would_help(skill: SkillData) -> bool:
 		return false
 	if skill.next_card_multiplier > 1.0 and hero.charge != null:
 		return false
-	if skill.inks_per_drink > 0 and hero.drinks.is_empty():
+	if skill.flushes_drinks() and hero.drinks.is_empty():
 		return false
 	if skill.heal_per_gauge > 0.0 and hero.gauge == 0:
 		return false
-	return not (skill.summon_strength > 0.0 or skill.takes_summon) or not hero.summons.is_empty()
+	var needs_summon: bool = skill.takes_summon or skill.summon_strength > 0.0 and skill.summon == null
+	return not needs_summon or not hero.summons.is_empty()
 
 
 # O ataque básico e as que ele leva. Quem tem jeitos de usar entra com eles no lugar.
@@ -234,6 +235,8 @@ func _is_card_valid(skill: SkillData, index: int) -> bool:
 	match skill.card_use:
 		SkillData.CardUse.PLAY, SkillData.CardUse.PLAY_NEXT:
 			return hero.hand.has(index)
+		SkillData.CardUse.PLAY_WITH_SLEEVE:
+			return hero.hand.sleeve != null and index != CardHand.SLEEVE and hero.hand.has(index)
 		SkillData.CardUse.KEEP:
 			return hero.hand.sleeve == null and index != CardHand.SLEEVE and hero.hand.has(index)
 		SkillData.CardUse.REPEAT:
@@ -258,14 +261,19 @@ func _has_required_status(skill: SkillData, index: int) -> bool:
 	return skill.required_status == &"" or skill.required_status in enemies[index].statuses
 
 
+# A que explode não troca a que já está queimando.
+func _accepts_curse(skill: SkillData, index: int) -> bool:
+	return skill.curse == null or skill.curse.burst_power <= 0.0 or not enemies[index].has_curse(skill.curse.status)
+
+
 func _is_target_valid(skill: SkillData, index: int) -> bool:
 	if skill.scope == SkillData.Scope.ALL_ENEMIES:
-		return range(enemies.size()).any(func(i: int) -> bool: return _will_reach(skill, i) and _has_required_status(skill, i))
+		return range(enemies.size()).any(func(i: int) -> bool: return _will_reach(skill, i) and _has_required_status(skill, i) and _accepts_curse(skill, i))
 	if not skill.needs_target():
 		return true
 	if not _will_reach(skill, index) or enemies[index].marks < skill.marks_needed:
 		return false
-	if skill.curse != null and skill.curse.burst_power > 0.0 and enemies[index].has_curse(skill.curse.status):
+	if not _accepts_curse(skill, index):
 		return false
 	if skill.intent_effect == SkillData.IntentEffect.NONE:
 		return true
@@ -348,7 +356,7 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		hero.spent_skills.append(skill.id)
 	# Com o gasto da barra perdoado, o golpe sai com a mesma força de sempre.
 	var gauge_spent: int = hero.gauge if skill.empties_gauge else skill.gauge_cost
-	var gauge_kept: int = gauge_spent if hero.spares_gauge() else 0
+	var gauge_kept: int = gauge_spent if hero.spares_gauge() else floori(gauge_spent * skill.gauge_returned)
 	var extra_power: float = skill.power_per_gauge * gauge_spent + skill.power_per_magic * hero.magic_cost(skill)
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), float(is_crooked), skill.id)
 	_pay_magic(skill)
@@ -357,8 +365,8 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	# Antes de escolher os alvos: o fogo pode trazer alguém do fundo.
 	_change_floor(skill.floor_effect)
 	var targets: Array[int] = _targets_of(skill, target)
-	if skill.inks_per_drink > 0:
-		_flush_drinks(skill.inks_per_drink)
+	if skill.flushes_drinks():
+		_flush_drinks(skill)
 	if skill.takes_summon:
 		_dismiss_summon(0)
 	if skill.drink != null:
@@ -380,12 +388,11 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		if is_new:
 			_emit(BattleEvent.Type.BARRIER_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, skill.barrier.status)
 	_help_hero(skill, gauge_spent)
+	if skill.summon != null:
+		_call_summons(skill)
 	if skill.summon_strength > 0.0:
 		_summons_act(skill.summon_strength)
 		return
-	if skill.summon != null:
-		hero.summons.append(ActiveSummon.new(skill.summon))
-		_emit(BattleEvent.Type.SUMMONED)
 	if skill.evasion > 0.0:
 		hero.evasion = skill.evasion + skill.evasion_per_gauge * hero.gauge
 	hero.exposure = maxf(hero.exposure, skill.exposure)
@@ -413,6 +420,14 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	_charge_full_gauge()
 
 
+func _call_summons(skill: SkillData) -> void:
+	var calls: int = skill.summon.limit if skill.fills_summons else 1
+	for i: int in calls:
+		if hero.has_room_for(skill.summon):
+			hero.summons.append(ActiveSummon.new(skill.summon))
+			_emit(BattleEvent.Type.SUMMONED)
+
+
 # Cada pulo procura o próximo de pé. Sozinho, o mesmo inimigo leva todos.
 func _bounce(skill: SkillData, target: int, extra_power: float) -> void:
 	for jump: int in skill.bounces:
@@ -433,7 +448,9 @@ func _remember(skill: SkillData) -> void:
 		hero.last_taught_skill = taught
 	if skill.is_free:
 		return
-	var is_card: bool = skill.card_use in [SkillData.CardUse.PLAY, SkillData.CardUse.REPEAT, SkillData.CardUse.PLAY_NEXT]
+	var is_card: bool = skill.card_use in [
+		SkillData.CardUse.PLAY, SkillData.CardUse.REPEAT, SkillData.CardUse.PLAY_NEXT, SkillData.CardUse.PLAY_WITH_SLEEVE
+	]
 	hero.last_skill = hero.hand.last_played.skill if is_card else skill
 	hero.last_skill_damage = _dealt
 
@@ -519,9 +536,12 @@ func _clear_drinks() -> void:
 	hero.drinks.clear()
 
 
-func _flush_drinks(doses: int) -> void:
-	var gain: int = doses * hero.drinks.size()
+func _flush_drinks(skill: SkillData) -> void:
+	var gain: int = skill.inks_per_drink * hero.drinks.size()
+	var healed: float = hero.max_life * skill.heal_per_drink * hero.drinks.size()
 	_clear_drinks()
+	if healed > 0.0 and hero.life < hero.max_life:
+		_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(healed))
 	for i: int in hero.inks.size():
 		_change_ink(i, gain)
 
@@ -557,7 +577,10 @@ func _use_cards(skill: SkillData, target: int, index: int) -> void:
 		SkillData.CardUse.PLAY:
 			played = [hero.hand.take(index)]
 		SkillData.CardUse.REPEAT:
-			played = [hero.hand.last_played]
+			played.resize(skill.card_repeats)
+			played.fill(hero.hand.last_played)
+		SkillData.CardUse.PLAY_WITH_SLEEVE:
+			played = [hero.hand.take(index), hero.hand.take(CardHand.SLEEVE)]
 		SkillData.CardUse.PLAY_NEXT:
 			# A do topo sai antes de a escolhida puxar outra para a mão.
 			var next: CardData = hero.hand.take_next()
@@ -575,9 +598,10 @@ func _use_cards(skill: SkillData, target: int, index: int) -> void:
 		SkillData.CardUse.KEEP:
 			hero.hand.keep(index)
 	_emit(BattleEvent.Type.HAND_CHANGED)
-	for card: CardData in played:
+	for i: int in played.size():
+		var strength: float = skill.card_strength - skill.card_falloff * i
 		# Quem caiu no meio da chuva passa a vez de alvo para o próximo.
-		_play_card(card, target if can_reach(target) else _first_reachable(), skill.card_strength)
+		_play_card(played[i], target if can_reach(target) else _first_reachable(), strength)
 		if outcome != Outcome.ONGOING:
 			return
 
@@ -624,7 +648,7 @@ func _targets_of(skill: SkillData, target: int) -> Array[int]:
 			targets.append(target)
 		SkillData.Scope.ALL_ENEMIES:
 			for i: int in enemies.size():
-				if can_reach(i) and _has_required_status(skill, i):
+				if can_reach(i) and _has_required_status(skill, i) and _accepts_curse(skill, i):
 					targets.append(i)
 	return targets
 
@@ -1071,6 +1095,7 @@ func _burn_on_barrier(index: int, blow: float) -> void:
 	if hero.barrier == null or not hero.is_alive():
 		return
 	var barrier: BarrierData = hero.barrier.data
+	_change_gauge(barrier.gauge_per_hit)
 	var burn: float = blow * barrier.returned_damage
 	if barrier.burn_power > 0.0:
 		burn += _calculator.calculate(barrier.burn_power, hero.attack(), enemies[index].defense())

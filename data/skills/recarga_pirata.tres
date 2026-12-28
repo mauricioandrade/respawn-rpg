@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/recarga_pirata.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"recarga_pirata"
+display_name = "Recarga Pirata"
+description = "Troca cada efeito bebido por 16% da vida."
+magic_cost = 5
+heal_per_drink = 0.16
+effect = ExtResource("fx")

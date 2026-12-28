@@ -119,14 +119,14 @@ func _show_skills() -> void:
 			details = "Já usou nesta luta."
 		elif not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
-		elif (skill.summon_strength > 0.0 or skill.takes_summon) and _battle.hero.summons.is_empty():
+		elif (skill.summon_strength > 0.0 and skill.summon == null or skill.takes_summon) and _battle.hero.summons.is_empty():
 			details = "Chame um espírito antes."
 		elif skill.makes_next_free and _battle.hero.credit != null or skill.next_card_multiplier > 1.0 and _battle.hero.charge != null:
 			details = "Já está valendo."
-		elif skill.inks_per_drink > 0 and _battle.hero.drinks.is_empty():
+		elif skill.flushes_drinks() and _battle.hero.drinks.is_empty():
 			details = "Não há nada para limpar: beba uma fórmula antes."
 		elif skill.curse != null and skill.curse.burst_power > 0.0 and _battle.hero.can_pay(skill) and not is_ready and not _targets().is_empty():
-			details = "Já está no alvo."
+			details = "Já está no alvo." if skill.needs_target() else "Já está em todos."
 		elif skill.required_status != &"" and _battle.hero.can_pay(skill) and not is_ready:
 			details = "Ninguém está %s." % (load(BattleScene.STATUS_PATH % skill.required_status) as StatusData).display_name
 		elif skill.scope != SkillData.Scope.HERO and _targets().is_empty() and not is_ready:
@@ -135,6 +135,8 @@ func _show_skills() -> void:
 			details = "Não pega duas vezes seguidas." if not skill.spares_spells else "Não pega em magia, nem duas vezes seguidas."
 		elif skill.card_use == SkillData.CardUse.KEEP and _battle.hero.hand.sleeve != null:
 			details = "A manga já tem uma carta."
+		elif skill.card_use == SkillData.CardUse.PLAY_WITH_SLEEVE and _battle.hero.hand.sleeve == null:
+			details = "Guarde uma carta na manga antes."
 		elif skill.card_use == SkillData.CardUse.REPEAT and _battle.hero.hand.last_played == null:
 			details = "Jogue uma carta antes."
 		elif skill.marks_needed > 0 and _battle.hero.can_pay(skill) and not is_ready:
@@ -158,8 +160,9 @@ func _show_variants(skill: SkillData) -> void:
 func _show_cards(skill: SkillData) -> void:
 	var hand: CardHand = _battle.hero.hand
 	var places: Array = range(hand.cards.size())
-	var plays: bool = skill.card_use in [SkillData.CardUse.PLAY, SkillData.CardUse.PLAY_NEXT]
-	if plays and hand.sleeve != null:
+	var plays: bool = skill.card_use != SkillData.CardUse.KEEP
+	var plays_sleeve: bool = skill.card_use == SkillData.CardUse.PLAY_WITH_SLEEVE
+	if plays and not plays_sleeve and hand.sleeve != null:
 		places.append(CardHand.SLEEVE)
 	var options: Array[Option] = []
 	for place: int in places:
@@ -172,6 +175,8 @@ func _show_cards(skill: SkillData) -> void:
 			details += COMBO_TEXTS.get(combo, "")
 			if skill.card_use == SkillData.CardUse.PLAY_NEXT:
 				details += "\nDepois sai a %s." % hand.next().display_name
+			elif plays_sleeve:
+				details += "\nDepois sai a %s da manga." % hand.sleeve.display_name
 			# Quem acerta todos não precisa escolher um, a não ser que venha outra carta atrás.
 			var hits_all: bool = combo == CardHand.Combo.ALL_DIFFERENT and skill.card_use == SkillData.CardUse.PLAY
 			pick = _pick_target.bind(skill, place, not hits_all)

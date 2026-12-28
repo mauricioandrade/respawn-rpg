@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_daniel.png" id="circulo_daniel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/coluna.png" id="coluna"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/raid.png" id="raid"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_daniel")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(0.647, 1, 0.886, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.2
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_daniel")
+frames = 8
+fps = 16.0
+duration = 1.0
+loop_from = 6
+is_flat = true
+offset = Vector3(2.05, 0, 0)
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.45
+sound = ExtResource("som_invoca")
+sheet = ExtResource("coluna")
+frames = 9
+fps = 14.0
+stands = true
+offset = Vector3(1.6, 0, 0.1)
+glow = 1.2
+sparks = 18
+spark_color = Color(0.647, 1, 0.886, 1)
+spark_speed = 6.0
+light_energy = 3.4
+shake = 0.12
+light_color = Color(0.647, 1, 0.886, 1)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.6
+sheet = ExtResource("coluna")
+frames = 9
+fps = 14.0
+stands = true
+offset = Vector3(2.7, 0, 0.2)
+glow = 1.2
+is_mirrored = false
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 0
+start = 0.7
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("raid")
+frames = 7
+fps = 9.0
+anchor = 1.0
+offset = Vector3(1.4, 0.9, 0.9)
+glow = 1.4
+shake = 0.16
+light_energy = 2.2
+is_mirrored = false
+light_color = Color(0.647, 1, 0.886, 1)
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.55
+hit_time = 0.85
+dim = 0.5
+zoom = 0.25
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

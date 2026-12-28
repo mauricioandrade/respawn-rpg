@@ -16,6 +16,10 @@
 [ext_resource type="Resource" path="res://data/skills/duo.tres" id="duo"]
 [ext_resource type="Resource" path="res://data/skills/incorporar.tres" id="incorporar"]
 [ext_resource type="Resource" path="res://data/skills/conta_smurf.tres" id="conta_smurf"]
+[ext_resource type="Resource" path="res://data/skills/raid.tres" id="raid"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_raid.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/speedrun.tres" id="speedrun"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_speedrun.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -39,6 +43,20 @@ second = ExtResource("respira_fundo")
 result = ExtResource("carry")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("duo")
+second = ExtResource("invocar")
+result = ExtResource("raid")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("incorporar")
+second = ExtResource("lag")
+result = ExtResource("speedrun")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 109.0
@@ -49,4 +67,4 @@ basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_fundo")])
 later_skills = Array[ExtResource("2")]([ExtResource("lag"), ExtResource("suporte"), ExtResource("duo"), ExtResource("incorporar"), ExtResource("conta_smurf")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])

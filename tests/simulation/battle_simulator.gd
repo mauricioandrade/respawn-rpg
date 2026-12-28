@@ -218,7 +218,8 @@ func _best_card(battle: Battle, skill: SkillData) -> int:
 	var hand: CardHand = battle.hero.hand
 	var best: int = 0
 	var best_score: float = -1.0
-	for place: int in range(CardHand.SLEEVE, hand.cards.size()):
+	var first: int = 0 if skill.card_use == SkillData.CardUse.PLAY_WITH_SLEEVE else CardHand.SLEEVE
+	for place: int in range(first, hand.cards.size()):
 		if not hand.has(place):
 			continue
 		var score: float = _card_score(battle, hand.at(place))
@@ -291,9 +292,13 @@ func _play_dodo(battle: Battle) -> SkillData:
 	if _is_tough(battle) and battle.actions_left > 1 and battle.enemies[_target(battle)].missing_life_ratio() > 0.35:
 		if battle.hero.gauge < 3 and _usable(battle, &"professor_titular") != null:
 			return _usable(battle, &"professor_titular")
+	if battle.hero.gauge >= 4 and battle.hero.missing_life_ratio() > 0.2 and _usable(battle, &"recuperacao") != null:
+		return _usable(battle, &"recuperacao")
 	# Só compensa com a barra cheia e quando a cura toda cabe.
 	if battle.hero.gauge >= 4 and battle.hero.missing_life_ratio() > 0.35 and _usable(battle, &"recreio") != null:
 		return _usable(battle, &"recreio")
+	if battle.hero.barrier == null and (_is_tough(battle) or _alive(battle) > 1) and _usable(battle, &"dever_de_casa") != null:
+		return _usable(battle, &"dever_de_casa")
 	# Defender rende Autoridade, então o livro fica para quando ela já está alta ou o golpe vem forte.
 	if _expects_heavy_hit(battle) and battle.hero.barrier == null and _usable(battle, &"livro_aberto") != null:
 		return _usable(battle, &"livro_aberto")
@@ -320,13 +325,15 @@ func _play_binga(battle: Battle) -> SkillData:
 	var is_group: bool = alive.size() > 1
 	var is_soaked: bool = SOAKED in battle.enemies[_target(battle)].statuses
 	var bolts: Array[StringName] = [&"faisca", &"curto_circuito"]
-	var water: Array[StringName] = [&"jato", &"poca"]
+	var water: Array[StringName] = [&"jato", &"poca", &"vazamento"]
 	var is_long: bool = is_group or battle.enemies[_target(battle)].life > 100.0
 	var is_washed: bool = alive.any(func(enemy: BattleEnemy) -> bool: return enemy.intent().breaks_barrier)
 	for barrier: StringName in [&"ducha_gratis", &"barreira_de_calor"]:
 		# Golpe que derruba barreira vindo aí: melhor guardar a magia.
 		if is_long and battle.hero.barrier == null and not is_washed and _usable(battle, barrier) != null:
 			return _usable(battle, barrier)
+	if is_group and _usable(battle, &"maco_inteiro") != null:
+		return _usable(battle, &"maco_inteiro")
 	# A bituca queima sozinha enquanto ele molha o alvo de novo.
 	if battle.enemies[_target(battle)].life > 80.0 and _usable(battle, &"bituca_acesa") != null:
 		return _usable(battle, &"bituca_acesa")
@@ -357,6 +364,8 @@ func _play_gustavo(battle: Battle) -> SkillData:
 		return hero.data.basic_attack
 	if (_alive(battle) > 1 or _is_tough(battle)) and _usable(battle, &"flecha_perdida") != null:
 		return _usable(battle, &"flecha_perdida")
+	if hero.barrier == null and hero.gauge <= 45 and battle.enemies[_target(battle)].life > 60.0 and _usable(battle, &"o_fiador_fugiu") != null:
+		return _usable(battle, &"o_fiador_fugiu")
 	# O fiador entra enquanto a conta aguenta mais uns golpes.
 	if hero.barrier == null and hero.gauge <= 50 and battle.enemies[_target(battle)].life > 60.0 and _usable(battle, &"fiador") != null:
 		return _usable(battle, &"fiador")
@@ -364,7 +373,7 @@ func _play_gustavo(battle: Battle) -> SkillData:
 	var is_broke: bool = hero.data.skills.any(func(skill: SkillData) -> bool: return skill.magic_cost > hero.magic)
 	if is_broke and hero.gauge + 30 < hero.data.gauge.maximum and _usable(battle, &"fiado") != null:
 		return _usable(battle, &"fiado")
-	for pix: StringName in [&"nome_limpo", &"passa_o_pix"]:
+	for pix: StringName in [&"rolar_a_divida", &"nome_limpo", &"passa_o_pix"]:
 		if hero.gauge >= 60 and _usable(battle, pix) != null:
 			return _usable(battle, pix)
 	# Só pega emprestado enquanto a conta não estoura.
@@ -385,8 +394,12 @@ func _play_serginho(battle: Battle) -> SkillData:
 		return _usable(battle, &"vencido")
 	if hero.gauge <= 1 and battle.enemies[_target(battle)].life > 60.0 and _usable(battle, &"reposicao") != null:
 		return _usable(battle, &"reposicao")
-	# No começo do turno, para pegar os três golpes que vêm em seguida.
 	var enemy: BattleEnemy = battle.enemies[_target(battle)]
+	if hero.gauge >= hero.data.gauge.maximum - 2 and not enemy.has_curse(&"congelado") and _usable(battle, &"black_friday") != null:
+		return _usable(battle, &"black_friday")
+	if hero.gauge >= 2 and enemy.life > 40.0 and not enemy.has_curse(&"envenenado") and _usable(battle, &"lote_vencido") != null:
+		return _usable(battle, &"lote_vencido")
+	# No começo do turno, para pegar os três golpes que vêm em seguida.
 	if battle.actions_left > 1 and enemy.life > 60.0 and not enemy.has_curse(&"congelado") and _usable(battle, &"preco_congelado") != null:
 		return _usable(battle, &"preco_congelado")
 	# Os três cortes rendem mais com o alvo marcado, e o primeiro já gasta a marca.
@@ -416,6 +429,10 @@ func _play_rael(battle: Battle) -> SkillData:
 		return _usable(battle, &"cantada")
 	if enemy.marks >= 3 and enemy.life > 60.0 and not enemy.has_curse(&"ferida_aberta") and _usable(battle, &"ferida_aberta") != null:
 		return _usable(battle, &"ferida_aberta")
+	if enemy.marks >= 2 and enemy.life > 60.0 and not enemy.has_curse(&"textao") and _usable(battle, &"textao") != null:
+		return _usable(battle, &"textao")
+	if hero.gauge >= 2 and enemy.marks <= 2 and _usable(battle, &"churrasco_de_domingo") != null:
+		return _usable(battle, &"churrasco_de_domingo")
 	if enemy.marks >= hero.data.marks.maximum - 1:
 		return _first_usable(battle, finishers)
 	var has_flames: bool = battle.ground.is_burning() or battle.ground.has_oil()
@@ -436,6 +453,8 @@ func _play_mauricio(battle: Battle) -> SkillData:
 	var enemy: BattleEnemy = battle.enemies[_target(battle)]
 	if battle.hero.missing_life_ratio() > 0.35 and _usable(battle, &"habeas_corpus") != null:
 		return _usable(battle, &"habeas_corpus")
+	if (battle.hero.missing_life_ratio() > 0.3 or _alive(battle) > 1) and not enemy.has_curse(&"intimado") and _usable(battle, &"liminar") != null:
+		return _usable(battle, &"liminar")
 	if enemy.marks <= 3 and _is_tough(battle) and battle.hero.magic >= 10 and _usable(battle, &"pena_perpetua") != null:
 		return _usable(battle, &"pena_perpetua")
 	if _usable(battle, &"pena_maxima") != null:
@@ -455,6 +474,7 @@ func _play_mauricio(battle: Battle) -> SkillData:
 		wanted.append(&"agravante")
 	if enemy.life > 60.0 and enemy.marks <= 7 and not enemy.has_curse(&"juros_de_mora"):
 		wanted.push_front(&"juros_de_mora")
+		wanted.push_front(&"divida_ativa")
 	if enemy.life > 40.0 and not enemy.has_curse(&"intimado"):
 		wanted.append(&"intimacao")
 	wanted.append(&"arremesso_de_processo")
@@ -473,13 +493,17 @@ func _play_anderson(battle: Battle) -> SkillData:
 	var wanted: Array[StringName] = []
 	if hero.drinks.is_empty() and _is_tough(battle) and _usable(battle, &"coquetel_cmyk") != null:
 		return _usable(battle, &"coquetel_cmyk")
+	# Vira vida quando a cura cabe e o efeito já rendeu.
+	var is_ending: bool = hero.drinks.any(func(active: ActiveDrink) -> bool: return active.turns_left <= 1)
+	if hero.missing_life_ratio() > 0.16 * hero.drinks.size() and (is_ending or hero.missing_life_ratio() > 0.5) and _usable(battle, &"recarga_pirata") != null:
+		return _usable(battle, &"recarga_pirata")
 	# O efeito que já vai acabar vira tinta.
 	var missing: int = hero.inks.size() * hero.data.lab.maximum - hero.inks.reduce(func(sum: int, dose: int) -> int: return sum + dose)
 	if missing >= 3 and hero.drinks.any(func(active: ActiveDrink) -> bool: return active.turns_left <= 1 or missing >= 4):
 		if _usable(battle, &"limpar_cabecote") != null:
 			return _usable(battle, &"limpar_cabecote")
 	if battle.enemies.filter(func(other: BattleEnemy) -> bool: return other.is_alive()).size() > 1:
-		wanted.append(&"tinta_preta")
+		wanted.append_array([&"tinta_preta", &"impressao_em_lote"])
 	if hero.drinks.size() < hero.data.lab.dose_limit and enemy.life > 100.0:
 		if not has_drunk.call(&"formula_vermelha"):
 			wanted.append(&"beber_vermelha")
@@ -510,6 +534,9 @@ func _play_pedro(battle: Battle) -> SkillData:
 	if hand.combo_with(best) != CardHand.Combo.NONE and not battle.enemies[_target(battle)].intent().is_heavy:
 		if _usable(battle, &"carga_maxima") != null:
 			return _usable(battle, &"carga_maxima")
+	# A vermelha repetida três vezes passa de qualquer outra jogada.
+	if hand.last_played != null and hand.last_played.skill.power >= best.skill.power and _usable(battle, &"drop_set") != null:
+		return _usable(battle, &"drop_set")
 	# Sem trinca à vista, junta a mão vermelha.
 	var red_hand: SkillData = _usable(battle, &"viciar_vermelha")
 	if red_hand != null and battle.enemies[_target(battle)].life > 60.0:
@@ -519,6 +546,8 @@ func _play_pedro(battle: Battle) -> SkillData:
 	# A mão que já fecha uma combinação sozinha rende três golpes em uma ação.
 	if _usable(battle, &"chuva_de_cartas") != null:
 		return _usable(battle, &"chuva_de_cartas")
+	if _usable(battle, &"treino_completo") != null:
+		return _usable(battle, &"treino_completo")
 	if _usable(battle, &"superset") != null:
 		return _usable(battle, &"superset")
 	# Falta uma para a trinca e ela não está na mão: marca no baralho.
@@ -544,6 +573,10 @@ func _play_daniel(battle: Battle) -> SkillData:
 		return _usable(battle, &"carry")
 	if hero.gauge >= HIGH_TILT and not hero.keeps_turn():
 		return _first_usable(battle, [&"respira_fundo", &"invocar", &"espirito_bugado"])
+	if hero.summons.is_empty() and _usable(battle, &"raid") != null:
+		return _usable(battle, &"raid")
+	if not hero.summons.is_empty() and hero.summons[0].turns_left <= 1 and _usable(battle, &"speedrun") != null:
+		return _usable(battle, &"speedrun")
 	if hero.summons.size() > 1 and _usable(battle, &"duo") != null:
 		return _usable(battle, &"duo")
 	var has_healer: bool = hero.summons.any(func(summon: ActiveSummon) -> bool: return summon.data.heal_ratio > 0.0)

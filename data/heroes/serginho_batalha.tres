@@ -16,6 +16,10 @@
 [ext_resource type="Resource" path="res://data/skills/reposicao.tres" id="reposicao"]
 [ext_resource type="Resource" path="res://data/skills/preco_congelado.tres" id="preco_congelado"]
 [ext_resource type="Resource" path="res://data/skills/fim_de_expediente.tres" id="fim_de_expediente"]
+[ext_resource type="Resource" path="res://data/skills/lote_vencido.tres" id="lote_vencido"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_lote_vencido.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/black_friday.tres" id="black_friday"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_black_friday.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -37,6 +41,20 @@ second = ExtResource("etiqueta")
 result = ExtResource("leve_3_pague_2")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("reposicao")
+second = ExtResource("vencido")
+result = ExtResource("lote_vencido")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("preco_congelado")
+second = ExtResource("pilha_de_refri")
+result = ExtResource("black_friday")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 106.0
@@ -47,4 +65,4 @@ basic_attack = ExtResource("estiletada")
 skills = Array[ExtResource("2")]([ExtResource("etiqueta"), ExtResource("pega_no_fundo")])
 later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResource("vencido"), ExtResource("reposicao"), ExtResource("preco_congelado"), ExtResource("fim_de_expediente")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])

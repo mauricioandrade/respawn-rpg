@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_binga.png" id="circulo_binga"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/maco.png" id="maco"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/bituca.png" id="bituca"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/caixas.wav" id="som_caixas"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_binga")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(1, 0.6, 0.23, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.05
+sound = ExtResource("som_caixas")
+sheet = ExtResource("maco")
+frames = 6
+fps = 10.0
+duration = 0.75
+anchor = 1.0
+offset = Vector3(0.2, 0.9, 0.6)
+grow_in = 0.1
+glow = 1.15
+light_energy = 2.0
+is_mirrored = false
+light_color = Color(1, 0.6, 0.23, 1)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 2
+start = 0.6
+sound = ExtResource("som_arremesso")
+sheet = ExtResource("bituca")
+frames = 4
+fps = 16.0
+duration = 0.36
+loop_from = 0
+anchor = 0.8
+offset = Vector3(0.7, 0.4, 0.5)
+arc = 1.6
+copies = 3
+interval = 0.07
+glow = 1.4
+light_energy = 1.6
+light_color = Color(1, 0.6, 0.23, 1)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.98
+sound = ExtResource("som_fogo")
+sheet = ExtResource("fumaca")
+frames = 8
+fps = 14.0
+stands = true
+offset = Vector3(0, 0, 0.7)
+shake = 0.08
+sparks = 12
+spark_color = Color(1, 0.6, 0.23, 1)
+spark_speed = 4.0
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.45
+hit_time = 0.98
+dim = 0.4
+zoom = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_dodo.png" id="circulo_dodo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/livro.png" id="livro"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/para_casa.png" id="para_casa"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_dodo")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(0.725, 0.847, 1, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.1
+sound = ExtResource("som_papel")
+sheet = ExtResource("livro")
+frames = 6
+fps = 9.0
+duration = 1.1
+anchor = 0.55
+offset = Vector3(1, 0.1, 0.6)
+grow_in = 0.12
+glow = 1.15
+light_energy = 2.2
+is_mirrored = false
+light_color = Color(0.725, 0.847, 1, 1)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sound = ExtResource("som_papel")
+sheet = ExtResource("papel")
+frames = 4
+fps = 12.0
+duration = 0.7
+loop_from = 0
+anchor = 1.0
+offset = Vector3(1, 0.4, 0.7)
+drift = Vector3(0.6, -1.6, 0)
+copies = 7
+interval = 0.05
+spread = Vector3(0.9, 0.5, 0.2)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.7
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("para_casa")
+frames = 7
+fps = 9.0
+anchor = 1.0
+offset = Vector3(0.5, 0.5, 0.9)
+glow = 1.4
+shake = 0.16
+light_energy = 2.2
+is_mirrored = false
+light_color = Color(0.725, 0.847, 1, 1)
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.8
+dim = 0.35
+zoom = 0.3
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

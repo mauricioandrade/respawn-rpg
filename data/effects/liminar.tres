@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_mauricio.png" id="circulo_mauricio"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/liminar.png" id="liminar"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/intimacao.png" id="intimacao"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_conjura")
+sheet = ExtResource("circulo_mauricio")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_energy = 1.3
+light_color = Color(0.65, 0.48, 0.94, 1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("liminar")
+frames = 7
+fps = 9.0
+anchor = 1.0
+offset = Vector3(0, 0.6, 0.8)
+glow = 1.4
+shake = 0.16
+light_energy = 2.2
+is_mirrored = false
+light_color = Color(0.65, 0.48, 0.94, 1)
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.4
+sound = ExtResource("som_brilho")
+sheet = ExtResource("brilho")
+frames = 10
+fps = 16.0
+stands = true
+offset = Vector3(0, 0, 0.5)
+glow = 1.5
+light_energy = 2.4
+light_color = Color(0.65, 0.48, 0.94, 1)
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 2
+start = 0.5
+sound = ExtResource("som_papel")
+sheet = ExtResource("papel")
+frames = 4
+fps = 12.0
+duration = 0.3
+loop_from = 0
+anchor = 0.6
+offset = Vector3(0.8, 0.2, 0.4)
+arc = 0.6
+glow = 1.2
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("step")
+place = 1
+start = 0.8
+sound = ExtResource("som_carimbo")
+sheet = ExtResource("intimacao")
+frames = 8
+fps = 10.0
+anchor = 0.6
+offset = Vector3(0, 0.2, 0.8)
+grow_in = 0.14
+glow = 1.2
+sparks = 12
+spark_color = Color(0.65, 0.48, 0.94, 1)
+light_energy = 2.0
+shake = 0.1
+is_mirrored = false
+light_color = Color(0.65, 0.48, 0.94, 1)
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.85
+dim = 0.4
+zoom = 0.25
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5")])

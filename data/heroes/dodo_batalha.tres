@@ -15,6 +15,10 @@
 [ext_resource type="Resource" path="res://data/skills/livro_aberto.tres" id="livro_aberto"]
 [ext_resource type="Resource" path="res://data/skills/recreio.tres" id="recreio"]
 [ext_resource type="Resource" path="res://data/skills/professor_titular.tres" id="professor_titular"]
+[ext_resource type="Resource" path="res://data/skills/dever_de_casa.tres" id="dever_de_casa"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_dever_de_casa.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/recuperacao.tres" id="recuperacao"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_recuperacao.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -36,6 +40,20 @@ second = ExtResource("reprovado")
 result = ExtResource("conselho_de_classe")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("livro_aberto")
+second = ExtResource("silencio_na_sala")
+result = ExtResource("dever_de_casa")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("recreio")
+second = ExtResource("reprovado")
+result = ExtResource("recuperacao")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 110.0
@@ -46,4 +64,4 @@ basic_attack = ExtResource("espadada")
 skills = Array[ExtResource("2")]([ExtResource("reprovado")])
 later_skills = Array[ExtResource("2")]([ExtResource("silencio_na_sala"), ExtResource("prova_surpresa"), ExtResource("livro_aberto"), ExtResource("recreio"), ExtResource("professor_titular")])
 gauge = SubResource("gauge")
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])

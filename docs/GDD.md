@@ -185,6 +185,30 @@ A primeira de cada herói já está no jogo. Na região 1 só o Binga consegue c
 | Dodo | Silêncio na Sala + Reprovado | **Expulso de Sala:** cancela o golpe anunciado e bate forte |
 | Daniel | Invocar + Lag | **Espírito Bugado:** espírito fraco, por 2 turnos, que atrasa o inimigo quando ataca |
 
+### Fusões das regiões 3 e 4
+A terceira fusão usa a habilidade da região 3, e a quarta, a da região 4.
+
+| Herói | X + Y | Z |
+|---|---|---|
+| Binga | Tanque Cheio + Poça | **Vazamento:** encharca todos e derrama óleo no chão |
+| Binga | Bituca Acesa + Faísca | **Maço Inteiro:** uma bituca em cada inimigo. Quem já tem uma fica com a antiga, que não recomeça a contar |
+| Dodo | Livro Aberto + Silêncio na Sala | **Dever de Casa:** por 2 turnos passa 20% menos dano, 22% volta em quem bateu, e cada golpe dá 1 de Autoridade |
+| Dodo | Recreio + Reprovado | **Recuperação:** gasta toda a Autoridade num golpe que devolve 30% do dano como vida |
+| Daniel | Duo + Invocar | **Raid:** completa os espíritos em campo, e todos atacam na hora |
+| Daniel | Incorporar + Lag | **Speedrun:** gasta 1 espírito, bate forte e atrasa o golpe do alvo |
+| Gustavo | Fiado + Passa o Pix | **Rolar a Dívida:** bate com a Dívida toda, mas só paga metade |
+| Gustavo | Fiador + Pega Emprestado | **O Fiador Fugiu:** por 2 turnos metade do dano vira Dívida, e a próxima flecha sai certa e forte. Dívida +30 |
+| Serginho | Reposição + Vencido | **Lote Vencido:** gasta as latas e envenena todos por 3 turnos |
+| Serginho | Preço Congelado + Pilha de Refri | **Black Friday:** latas em todos, que sofrem 30% a mais por 2 turnos |
+| Rael | Serra Quente + Corte Serrado | **Churrasco de Domingo:** gasta a Rotação, corta e marca todos, e acende o óleo. No menu, "Churrasco" |
+| Rael | Ferida Aberta + Cantada | **Textão:** por 3 turnos as marcas não somem, e o alvo bate 25% mais fraco |
+| Mauricio Joker | Habeas Corpus + Intimação | **Liminar:** tira os males, cura 10% da vida e intima todos |
+| Mauricio Joker | Juros de Mora + Agravante | **Dívida Ativa:** 2 anos na hora e mais 1 por turno, por 3 turnos, com a defesa 25% menor |
+| Anderson Cagnin | Modo Rascunho + Fórmula Vermelha | **Impressão em Lote:** fogo em todos, com 1 dose de cada tinta |
+| Anderson Cagnin | Limpar Cabeçote + Fórmula Verde | **Recarga Pirata:** troca cada efeito bebido por 16% da vida |
+| Pedro Polises | Carga Máxima + Mais Uma Repetição | **Drop Set:** repete a última carta 3 vezes, com 70%, 50% e 30% da força |
+| Pedro Polises | Superset + Carta na Manga | **Treino Completo:** joga a carta escolhida e a da manga, sem perder força |
+
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
 - Zerar com um libera uma lembrança para os outros.

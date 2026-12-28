@@ -311,6 +311,35 @@ Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures
 | Despachante do Além | 530 | 53 | 19 | 130 | 110 |
 | Ladrão de Lembranças | 600 | 54 | 19 | 130 | 110 |
 
+## Fusões das regiões 3 e 4
+`tests/simulation/test_late_fusions.gd` põe cada uma das 18 fusões numa boa combinação do herói, no nível 18, com três poções, em Aventura, contra o próprio general. As duas do Binga são medidas no Despachante do Além, no nível 14: o Seu Completa quase não perde para combinações de água e óleo. São 400 lutas por casa. Limite: 45 a 97%.
+
+| Fusão | Vitórias | Turnos |
+|---|---|---|
+| Vazamento | 93% | 10 |
+| Maço Inteiro | 92% | 15 |
+| Dever de Casa | 91% | 13 |
+| Recuperação | 84% | 14 |
+| Raid | 86% | 13 |
+| Speedrun | 79% | 16 |
+| Rolar a Dívida | 69% | 15 |
+| O Fiador Fugiu | 89% | 15 |
+| Lote Vencido | 73% | 18 |
+| Black Friday | 52% | 23 |
+| Churrasco | 82% | 16 |
+| Textão | 84% | 16 |
+| Liminar | 63% | 16 |
+| Dívida Ativa | 63% | 15 |
+| Impressão em Lote | 80% | 15 |
+| Recarga Pirata | 66% | 18 |
+| Drop Set | 72% | 15 |
+| Treino Completo | 70% | 15 |
+
+- **Nenhuma virou a única escolha boa.** Foram medidas as combinações de 4 habilidades de cada herói com as fusões novas, e perto de dois terços das que não as usam. As melhores antigas ganham de 58 a 87% dos generais, e as melhores com fusão nova, de 53 a 89%, fora as do Binga, que quase não vencem o Seu Completa.
+- **Daniel e Pedro foram os que mais ganharam.** A melhor combinação do Daniel foi de 59 para 89%, e a do Pedro, de 61 para cerca de 70%.
+- **Black Friday e as duas do Binga são para grupos.** Contra um chefe sozinho há escolhas melhores.
+- Números que baixaram na medição: a força do Speedrun, o preço do Raid, o dano devolvido no Dever de Casa, o veneno do Lote Vencido e a força do Drop Set.
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

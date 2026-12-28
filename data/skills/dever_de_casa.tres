@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/dever_de_casa.tres" id="fx"]
+[ext_resource type="Script" path="res://core/combat/barrier_data.gd" id="barrier_data"]
+
+[sub_resource type="Resource" id="barrier"]
+script = ExtResource("barrier_data")
+status = &"livro_aberto"
+turns = 2
+damage_multiplier = 0.8
+returned_damage = 0.22
+gauge_per_hit = 1
+
+[resource]
+script = ExtResource("1")
+id = &"dever_de_casa"
+display_name = "Dever de Casa"
+description = "2 turnos: devolve golpes e dá Autoridade."
+magic_cost = 14
+barrier = SubResource("barrier")
+effect = ExtResource("fx")

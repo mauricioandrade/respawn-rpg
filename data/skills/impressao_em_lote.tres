@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/impressao_em_lote.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"impressao_em_lote"
+display_name = "Impressão em Lote"
+description = "Fogo em todos."
+scope = 2
+power = 38.0
+ink_cost = Array[int]([1, 1, 1])
+floor_effect = 2
+effect = ExtResource("fx")

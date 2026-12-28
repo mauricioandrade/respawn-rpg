@@ -60,8 +60,8 @@ func _on_pointed(index: int) -> void:
 	elif index < _skills.size() + _fusions.size():
 		var fusion: FusionData = _fusions[index - _skills.size()]
 		if progress.can_fuse(fusion):
-			_details.text = "%s\n%s\nVocê não perde nenhuma das duas." % [
-				_recipe(fusion), SkillText.describe(fusion.result, progress.stats)
+			_details.text = "%s (você mantém as duas)\n%s" % [
+				_recipe(fusion), SkillText.describe(fusion.result, progress.stats).replace("\n", " ")
 			]
 		else:
 			_details.text = "Uma fusão. Ainda falta aprender algo."

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/speedrun.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"speedrun"
+display_name = "Speedrun"
+description = "Usa 1 espírito. Bate e atrasa o golpe dele."
+scope = 1
+magic_cost = 18
+power = 30.0
+takes_summon = true
+intent_effect = 2
+effect = ExtResource("fx")

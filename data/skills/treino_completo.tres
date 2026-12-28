@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/treino_completo.tres" id="fx"]
+
+[resource]
+script = ExtResource("1")
+id = &"treino_completo"
+display_name = "Treino Completo"
+description = "Joga a carta escolhida e a da manga."
+scope = 1
+magic_cost = 11
+card_use = 8
+effect = ExtResource("fx")

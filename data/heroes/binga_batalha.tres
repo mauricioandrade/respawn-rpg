@@ -16,6 +16,10 @@
 [ext_resource type="Resource" path="res://data/skills/tanque_cheio.tres" id="tanque_cheio"]
 [ext_resource type="Resource" path="res://data/skills/bituca_acesa.tres" id="bituca_acesa"]
 [ext_resource type="Resource" path="res://data/skills/completa_ai.tres" id="completa_ai"]
+[ext_resource type="Resource" path="res://data/skills/vazamento.tres" id="vazamento"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_vazamento.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/maco_inteiro.tres" id="maco_inteiro"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_maco_inteiro.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="fusao"]
 script = ExtResource("fusion")
@@ -31,6 +35,20 @@ second = ExtResource("jato")
 result = ExtResource("ducha_gratis")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("tanque_cheio")
+second = ExtResource("poca")
+result = ExtResource("vazamento")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("bituca_acesa")
+second = ExtResource("faisca")
+result = ExtResource("maco_inteiro")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 96.0
@@ -40,4 +58,4 @@ defense = 14.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), ExtResource("reabastecer")])
 later_skills = Array[ExtResource("2")]([ExtResource("poca"), ExtResource("barreira_de_calor"), ExtResource("tanque_cheio"), ExtResource("bituca_acesa"), ExtResource("completa_ai")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])

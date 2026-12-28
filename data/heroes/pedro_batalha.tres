@@ -20,6 +20,10 @@
 [ext_resource type="Resource" path="res://data/skills/carga_maxima.tres" id="carga_maxima"]
 [ext_resource type="Resource" path="res://data/skills/superset.tres" id="superset"]
 [ext_resource type="Resource" path="res://data/skills/ate_a_falha.tres" id="ate_a_falha"]
+[ext_resource type="Resource" path="res://data/skills/drop_set.tres" id="drop_set"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_drop_set.tres" id="lesson_3"]
+[ext_resource type="Resource" path="res://data/skills/treino_completo.tres" id="treino_completo"]
+[ext_resource type="Resource" path="res://data/dialogues/fusao_treino_completo.tres" id="lesson_4"]
 
 [sub_resource type="Resource" id="baralho"]
 script = ExtResource("deck")
@@ -43,6 +47,20 @@ second = ExtResource("embaralhar")
 result = ExtResource("baralho_viciado")
 lesson = ExtResource("lesson_2")
 
+[sub_resource type="Resource" id="fusao_3"]
+script = ExtResource("fusion")
+first = ExtResource("carga_maxima")
+second = ExtResource("mais_uma_repeticao")
+result = ExtResource("drop_set")
+lesson = ExtResource("lesson_3")
+
+[sub_resource type="Resource" id="fusao_4"]
+script = ExtResource("fusion")
+first = ExtResource("superset")
+second = ExtResource("carta_na_manga")
+result = ExtResource("treino_completo")
+lesson = ExtResource("lesson_4")
+
 [resource]
 script = ExtResource("1")
 life = 96.0
@@ -52,5 +70,5 @@ defense = 16.0
 basic_attack = ExtResource("jogar_carta")
 skills = Array[ExtResource("2")]([ExtResource("embaralhar"), ExtResource("carta_na_manga")])
 later_skills = Array[ExtResource("2")]([ExtResource("mais_uma_repeticao"), ExtResource("carta_marcada"), ExtResource("carga_maxima"), ExtResource("superset"), ExtResource("ate_a_falha")])
-fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
+fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 deck = SubResource("baralho")
