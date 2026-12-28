@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
@@ -15,7 +15,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("aura")
 frames = 10
 fps = 16.0

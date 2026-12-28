@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_anderson.png" id="circulo_anderson"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/frasco_verde.png" id="frasco_verde"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/nuvem_verde.png" id="nuvem_verde"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_natureza.wav" id="som_conjura_natureza"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/veneno.wav" id="som_veneno"]
 
@@ -13,7 +13,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_natureza")
 sheet = ExtResource("circulo_anderson")
 frames = 8
 fps = 14.0

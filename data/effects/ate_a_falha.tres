@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/halter.png" id="halter"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/leque.png" id="leque"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.tres" id="som_baque"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/aura.wav" id="som_aura"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
 

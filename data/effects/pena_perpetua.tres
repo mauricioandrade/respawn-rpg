@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/malhete.png" id="malhete"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/grades.png" id="grades"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/pena_10.png" id="pena_10"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.tres" id="som_golpe_forte"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/corrente.wav" id="som_corrente"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 

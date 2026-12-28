@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/nota_10.png" id="nota_10"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho_agua.png" id="brilho_agua"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_luz.wav" id="som_conjura_luz"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/confirma.wav" id="som_confirma"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.tres" id="som_golpe_forte"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
 
@@ -19,7 +19,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_luz")
 sheet = ExtResource("circulo_dodo")
 frames = 8
 fps = 14.0

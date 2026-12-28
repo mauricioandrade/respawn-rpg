@@ -8,10 +8,10 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra.png" id="corte_serra"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_fogo.wav" id="som_conjura_fogo"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.tres" id="som_corte"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/vapor.wav" id="som_vapor"]
 
@@ -19,7 +19,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_fogo")
 sheet = ExtResource("circulo_rael")
 frames = 8
 fps = 14.0

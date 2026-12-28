@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra.png" id="corte_serra"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_serra_volta.png" id="corte_serra_volta"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_metal.wav" id="som_conjura_metal"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
 
@@ -15,7 +15,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_metal")
 sheet = ExtResource("circulo_rael")
 frames = 8
 fps = 14.0

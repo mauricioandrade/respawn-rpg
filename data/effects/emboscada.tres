@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/mordida.png" id="mordida"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/lama.wav" id="som_lama"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.wav" id="som_mordida"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.tres" id="som_mordida"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")

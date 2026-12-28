@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/nota.png" id="nota"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.tres" id="som_golpe_forte"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
 [sub_resource type="Resource" id="step_1"]

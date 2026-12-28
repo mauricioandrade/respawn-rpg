@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_luz.wav" id="som_conjura_luz"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao_alma.png" id="explosao_alma"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.wav" id="som_golpe"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.tres" id="som_golpe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/mao_de_tora.png" id="mao_de_tora"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.tres" id="som_golpe_forte"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_luz")
 sheet = ExtResource("explosao_alma")
 frames = 10
 fps = 12.0

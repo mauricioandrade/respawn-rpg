@@ -6,16 +6,16 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/frasco_vermelho.png" id="frasco_vermelho"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fumaca.png" id="fumaca"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_fogo.wav" id="som_conjura_fogo"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.tres" id="som_baque"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_fogo")
 sheet = ExtResource("circulo_anderson")
 frames = 8
 fps = 14.0

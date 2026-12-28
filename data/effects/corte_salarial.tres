@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.wav" id="som_golpe_forte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.tres" id="som_golpe_forte"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
 [sub_resource type="Resource" id="step_1"]

@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_daniel.png" id="circulo_daniel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/coluna.png" id="coluna"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/raid.png" id="raid"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
@@ -13,7 +13,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_daniel")
 frames = 8
 fps = 14.0
@@ -28,7 +28,7 @@ light_color = Color(0.647, 1, 0.886, 1)
 script = ExtResource("step")
 place = 0
 start = 0.2
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_daniel")
 frames = 8
 fps = 16.0

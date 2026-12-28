@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/coracao.wav" id="som_coracao"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/serra.wav" id="som_serra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
 
@@ -51,7 +51,7 @@ shake = 0.1
 script = ExtResource("step")
 place = 0
 start = 0.45
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_rael")
 frames = 8
 fps = 14.0

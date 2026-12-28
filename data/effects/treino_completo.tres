@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/carta_vermelha.png" id="carta_vermelha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/carta_azul.png" id="carta_azul"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_luz.wav" id="som_conjura_luz"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/nivel.wav" id="som_nivel"]
 
@@ -15,7 +15,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_luz")
 sheet = ExtResource("circulo_pedro")
 frames = 8
 fps = 14.0

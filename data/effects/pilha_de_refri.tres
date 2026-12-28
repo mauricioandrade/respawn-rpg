@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/lata_azul.png" id="lata_azul"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/espirro.png" id="espirro"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_agua.wav" id="som_conjura_agua"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/lata.wav" id="som_lata"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/agua.wav" id="som_agua"]
 
@@ -15,7 +15,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_agua")
 sheet = ExtResource("circulo_serginho")
 frames = 8
 fps = 14.0

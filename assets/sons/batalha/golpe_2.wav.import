@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://dgjbobab5qeoi"
-path="res://.godot/imported/conjura.wav-fb658a21c2adfb58f7c7f7b942ec37d9.sample"
+uid="uid://dvyqg5le3xae5"
+path="res://.godot/imported/golpe_2.wav-4dbdbf375e177801f1acf5b8b31669f7.sample"
 
 [deps]
 
-source_file="res://assets/sons/batalha/conjura.wav"
-dest_files=["res://.godot/imported/conjura.wav-fb658a21c2adfb58f7c7f7b942ec37d9.sample"]
+source_file="res://assets/sons/batalha/golpe_2.wav"
+dest_files=["res://.godot/imported/golpe_2.wav-4dbdbf375e177801f1acf5b8b31669f7.sample"]
 
 [params]
 

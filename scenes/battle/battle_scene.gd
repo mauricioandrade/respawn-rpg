@@ -35,9 +35,9 @@ const MUSIC: AudioStream = preload("res://assets/musica/batalha.ogg")
 const BOSS_MUSIC: AudioStream = preload("res://assets/musica/chefe.ogg")
 ## A música some rápido para a vitória e a derrota aparecerem.
 const MUSIC_FADE: float = 0.4
-const HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.wav")
-const BIG_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_forte.wav")
-const HERO_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_no_heroi.wav")
+const HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.tres")
+const BIG_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_forte.tres")
+const HERO_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_no_heroi.tres")
 const HEAL_SOUND: AudioStream = preload("res://assets/sons/batalha/cura.wav")
 const BOOST_SOUND: AudioStream = preload("res://assets/sons/batalha/reforco.wav")
 const AILMENT_SOUND: AudioStream = preload("res://assets/sons/batalha/estado.wav")

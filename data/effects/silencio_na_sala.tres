@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/circulo_dodo.png" id="circulo_dodo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/silencio.png" id="silencio"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/silencio.wav" id="som_silencio"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
 
@@ -13,7 +13,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_dodo")
 frames = 8
 fps = 14.0

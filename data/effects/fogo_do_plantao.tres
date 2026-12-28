@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_fogo.wav" id="som_conjura_fogo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/orbe_fogo.png" id="orbe_fogo"]
@@ -13,7 +13,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_fogo")
 sheet = ExtResource("brilho")
 frames = 10
 fps = 12.0

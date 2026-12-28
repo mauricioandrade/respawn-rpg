@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/orbe_alma.png" id="orbe_alma"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/falha.png" id="falha"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/carregando.png" id="carregando"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/falha.wav" id="som_falha"]
 
@@ -14,7 +14,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_daniel")
 frames = 8
 fps = 14.0

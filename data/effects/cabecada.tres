@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.tres" id="som_baque"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")

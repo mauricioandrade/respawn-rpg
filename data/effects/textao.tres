@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/pontinhos.png" id="pontinhos"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/textao.png" id="textao"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/gotas.png" id="gotas"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/cursor.wav" id="som_cursor"]
 [ext_resource type="AudioStream" path="res://assets/sons/bipe.wav" id="som_bipe"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/coracao.wav" id="som_coracao"]
@@ -15,7 +15,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_rael")
 frames = 8
 fps = 14.0

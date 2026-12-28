@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/agiotas.png" id="agiotas"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/nota.png" id="nota"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.tres" id="som_baque"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
 
 [sub_resource type="Resource" id="step_1"]

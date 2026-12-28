@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/malhete.png" id="malhete"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/culpado.png" id="culpado"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_metal.wav" id="som_conjura_metal"]
 [ext_resource type="AudioStream" path="res://assets/sons/malhete.wav" id="som_malhete"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 
@@ -14,7 +14,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_metal")
 sheet = ExtResource("circulo_mauricio")
 frames = 8
 fps = 14.0

@@ -1,7 +1,8 @@
 extends GutTest
 
-const SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.wav")
-const OTHER: AudioStream = preload("res://assets/sons/batalha/corte.wav")
+const SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.tres")
+const OTHER: AudioStream = preload("res://assets/sons/batalha/corte.tres")
+const FOLDER: String = "res://assets/sons/batalha/"
 
 
 func before_each() -> void:
@@ -64,3 +65,39 @@ func test_the_map_song_continues_after_a_fight() -> void:
 	await wait_seconds(0.2)
 	assert_gt(AudioBus._music_player.get_playback_position(), place)
 	AudioBus.stop_music(0.0)
+
+
+func test_common_hits_have_three_versions() -> void:
+	for hit: String in ["golpe", "golpe_forte", "golpe_no_heroi", "baque", "corte", "garras", "mordida"]:
+		var versions: AudioStreamRandomizer = load(FOLDER + hit + ".tres")
+		assert_eq(versions.streams_count, 3, hit)
+		for i: int in versions.streams_count:
+			assert_true(versions.get_stream(i) is AudioStreamWAV, "%s %d" % [hit, i])
+		AudioBus._last_played.clear()
+		AudioBus.play(versions)
+	await wait_process_frames(3)
+	assert_signal_emit_count(AudioBus, "played", 7)
+
+
+func test_battle_sounds_are_sharp_and_stereo() -> void:
+	for file: String in ResourceLoader.list_directory(FOLDER):
+		var sound := load(FOLDER + file) as AudioStreamWAV
+		if sound != null:
+			assert_true(sound.stereo, file)
+			assert_eq(sound.mix_rate, 44100, file)
+			assert_eq(sound.loop_mode, AudioStreamWAV.LOOP_DISABLED, file)
+
+
+## Um som só para muitas magias foi o que cansou da outra vez.
+func test_no_sound_opens_a_third_of_the_spells() -> void:
+	var uses: Dictionary[AudioStream, int] = {}
+	var total: int = 0
+	for file: String in ResourceLoader.list_directory("res://data/effects"):
+		var effect: EffectData = load("res://data/effects/" + file)
+		if effect.motion != EffectData.Motion.CAST or effect.steps.is_empty() or effect.steps[0].sound == null:
+			continue
+		total += 1
+		uses[effect.steps[0].sound] = uses.get(effect.steps[0].sound, 0) + 1
+	assert_gt(total, 50)
+	for sound: AudioStream in uses:
+		assert_lt(uses[sound] / float(total), 0.34, sound.resource_path)

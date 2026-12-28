@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/cartucho_pirata.png" id="cartucho_pirata"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/bolhas_verdes.png" id="bolhas_verdes"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_agua.wav" id="som_conjura_agua"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/abastece.wav" id="som_abastece"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/bolhas.wav" id="som_bolhas"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
@@ -15,7 +15,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_agua")
 sheet = ExtResource("circulo_anderson")
 frames = 8
 fps = 14.0

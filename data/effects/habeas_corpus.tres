@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/liberado.png" id="liberado"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_luz.wav" id="som_conjura_luz"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/corrente.wav" id="som_corrente"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/brilho.wav" id="som_brilho"]
@@ -16,7 +16,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_luz")
 sheet = ExtResource("circulo_mauricio")
 frames = 8
 fps = 14.0

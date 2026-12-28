@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/corrente.wav" id="som_corrente"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/vento.png" id="vento"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.wav" id="som_golpe"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.tres" id="som_golpe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
 [sub_resource type="Resource" id="step_1"]

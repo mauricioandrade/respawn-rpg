@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_curto.png" id="corte_curto"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/corte_volta.png" id="corte_volta"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.wav" id="som_corte"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/corte.tres" id="som_corte"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")

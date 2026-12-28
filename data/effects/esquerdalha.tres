@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/tontura.png" id="tontura"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/tonto.wav" id="som_tonto"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.wav" id="som_golpe"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.tres" id="som_golpe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
 [sub_resource type="Resource" id="step_1"]

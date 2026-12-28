@@ -17,9 +17,11 @@ PEAK = 0.92
 class Bank:
     """Conjunto de sons de um arquivo: decore cada função com @bank.sound e grave com bank.save()."""
 
-    def __init__(self, folder, softer):
+    def __init__(self, folder, softer, rooms=None):
+        """rooms: eco de cada som, em (segundos, quanto). None: tudo em mono e sem eco."""
         self.folder = folder
         self.softer = softer
+        self.rooms = rooms
         self.sounds = {}
 
     def sound(self, function):
@@ -31,9 +33,12 @@ class Bank:
         folder = sys.argv[1] if len(sys.argv) > 1 else self.folder
         os.makedirs(folder, exist_ok=True)
         for name, make in self.sounds.items():
-            data = finish(make(), self.softer.get(name, 0), name in loops)
+            data = make()
+            if self.rooms is not None:
+                data = place(brighten(data), *self.rooms.get(name, self.rooms["padrao"]))
+            data = finish(data, self.softer.get(name, 0), name in loops)
             with wave.open(f"{folder}/{name}.wav", "wb") as out:
-                out.setnchannels(1)
+                out.setnchannels(data.ndim)
                 out.setsampwidth(2)
                 out.setframerate(RATE)
                 out.writeframes((data * 32767).astype("<i2").tobytes())
@@ -109,17 +114,41 @@ def tune(notes, duty=0.5, speed=7.0):
     ])
 
 
+def brighten(x):
+    """Agudos tirados do próprio som, para ele não soar abafado."""
+    edge = np.abs(band(x, 1500, 8000))
+    return x + band(edge, 5000, None) * 0.8
+
+
+def place(x, seconds, wet):
+    """Estéreo: um eco curto do lugar, diferente em cada ouvido. Sem eco, os dois lados ficam iguais."""
+    if wet == 0:
+        return np.stack((x, x), 1)
+    sides = []
+    for seed in (901, 902):
+        echo = band(noise(seconds, seed), 200, 5500) * np.exp(-time(seconds) * 6.5 / seconds)
+        echo /= np.sqrt(np.sum(echo ** 2))
+        tail = signal.fftconvolve(x, echo)
+        sides.append(np.pad(x, (0, tail.size - x.size)) + tail * wet)
+    out = np.stack(sides, 1)
+    # Corta o fim que ninguém mais ouve.
+    heard = np.flatnonzero(np.abs(out).max(1) > np.abs(out).max() * 0.004)
+    return out[:heard[-1] + 1]
+
+
 def loudest(x):
+    if x.ndim == 2:
+        x = x.mean(1)
     size = int(RATE * 0.06)
     power = np.convolve(x ** 2, np.ones(size) / size, "same") if x.size > size else np.array([np.mean(x ** 2)])
     return np.sqrt(power.max())
 
 
 def finish(x, softer, is_loop=False):
-    x = band(x, 40, None)
-    edge = min(x.size // 4, int(RATE * 0.012))
+    x = band(x.T, 40, None).T
+    edge = min(len(x) // 4, int(RATE * 0.012))
     if not is_loop:
-        x[-edge:] *= np.linspace(1, 0, edge)
+        x[-edge:] = (x[-edge:].T * np.linspace(1, 0, edge)).T
     x *= LOUDNESS * 10 ** (-softer / 20) / loudest(x)
     # Só arredonda os picos que passariam do limite.
     over = np.abs(x) > 0.6

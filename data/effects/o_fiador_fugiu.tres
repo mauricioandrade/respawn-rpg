@@ -7,8 +7,8 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/poeira.png" id="poeira"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/nota.png" id="nota"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/fugiu.png" id="fugiu"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_metal.wav" id="som_conjura_metal"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.tres" id="som_baque"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/fuga.wav" id="som_fuga"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/moeda.wav" id="som_moeda"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
@@ -17,7 +17,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_metal")
 sheet = ExtResource("circulo_gustavo")
 frames = 8
 fps = 14.0

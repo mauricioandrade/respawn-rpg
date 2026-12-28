@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/arco_eletrico.png" id="arco_eletrico"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/choque.wav" id="som_choque"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.wav" id="som_golpe"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.tres" id="som_golpe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
 [sub_resource type="Resource" id="step_1"]

@@ -57,6 +57,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Falas do caminho:** pensamentos na fogueira, recados dos outros heróis, a história do Cogu e a entrega da poção (ver `FALAS.md`).
   - [x] **Loja do Cogu:** visual de mercador, saudações por herói, itens de luta, marmitas, peças únicas e costura das lembranças (ver `LOJA.md`).
   - [x] **Falas na luta:** conversa com os cinco chefes no meio da luta e frases curtas dos heróis (ver `FALAS_CHEFES.md`).
+  - [x] **Sons de batalha:** refeitos em estéreo e em camadas, três versões dos golpes comuns e um som para cada tipo de magia (ver `SONS.md`).
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

@@ -8,7 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/explosao_alma.png" id="explosao_alma"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/carregando.png" id="carregando"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/speedrun.png" id="speedrun"]
-[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura.wav" id="som_conjura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_sombra.wav" id="som_conjura_sombra"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/invoca.wav" id="som_invoca"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/vento.wav" id="som_vento"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao_magica.wav" id="som_explosao_magica"]
@@ -19,7 +19,7 @@
 script = ExtResource("step")
 place = 0
 start = 0.0
-sound = ExtResource("som_conjura")
+sound = ExtResource("som_conjura_sombra")
 sheet = ExtResource("circulo_daniel")
 frames = 8
 fps = 14.0

@@ -2,7 +2,7 @@ class_name CratesGate
 extends RouteGate
 ## Caixas jogadas embaixo de uma janela alta. Arrumadas, viram uma escada.
 
-const LAND_SOUND: AudioStream = preload("res://assets/sons/batalha/baque.wav")
+const LAND_SOUND: AudioStream = preload("res://assets/sons/batalha/baque.tres")
 const HOP: float = 0.7
 const HOP_SECONDS: float = 0.17
 

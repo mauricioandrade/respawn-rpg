@@ -1,60 +1,118 @@
 """Gera os sons de batalha e de menu: python tools/sons_batalha.py (na raiz do projeto).
 
+Cada som junta camadas: o estalo, o corpo e o resto. Os golpes comuns têm três versões
+(golpe, golpe_2, golpe_3); o jogo toca o .tres de mesmo nome, que sorteia uma delas.
+
 A diferença de peso entre eles fica em SOFTER, em decibéis.
 """
 import numpy as np
 from scipy import signal
 
+import sintese
+
+# Os da batalha têm o dobro da nitidez dos do mapa. Vem antes de importar o resto.
+sintese.RATE = 44100
+
 from sintese import RATE, Bank, band, bell, fall, mix, moving_band, noise, square, sweep, swell, time, tune
 
 SOFTER = {
-    "cursor": 9, "confirma": 6, "volta": 7, "negado": 6, "conjura": 9, "papel": 4, "baque": 5,
+    "cursor": 9, "confirma": 6, "volta": 7, "negado": 6, "papel": 4, "baque": 5,
     "vento": 4, "tonto": 6, "estado": 4, "aura": 4, "gotas": 3, "golpe_forte": -3, "explosao": -2,
+    "conjura_fogo": 7, "conjura_agua": 7, "conjura_sombra": 7, "conjura_luz": 9, "conjura_papel": 7, "conjura_metal": 8,
+    "conjura_raio": 8, "conjura_natureza": 7,
 }
-bank = Bank("assets/sons/batalha", SOFTER)
+# As versões de um golpe pesam o mesmo.
+SOFTER.update({f"{name}_{i}": SOFTER[name] for name in ("golpe_forte", "baque") for i in (2, 3)})
+DRY = (0.1, 0)
+ROOMS = {
+    "padrao": (0.6, 0.3), "golpe_forte": (0.9, 0.4), "golpe_forte_2": (0.9, 0.4), "golpe_forte_3": (0.9, 0.4), "explosao": (1.4, 0.55),
+    "explosao_magica": (1.2, 0.5), "casco": (0.9, 0.4), "porta": (1.1, 0.5), "mergulho": (1.1, 0.4), "ameaca": (1.5, 0.5),
+    "invoca": (1.4, 0.5), "brilho": (1.2, 0.45), "silencio": (1.4, 0.5), "cura": (1.1, 0.4), "queda": (1.0, 0.4),
+    "conjura_sombra": (1.4, 0.55), "conjura_luz": (1.3, 0.5), "conjura_agua": (1.0, 0.4), "conjura_metal": (1.0, 0.4),
+    "vitoria": (0.9, 0.25), "nivel": (0.9, 0.25), "derrota_batalha": (1.2, 0.35),
+    "cursor": DRY, "confirma": DRY, "volta": DRY, "negado": DRY,
+}
+bank = Bank("assets/sons/batalha", SOFTER, ROOMS)
 sound = bank.sound
 
 
+def versions(function):
+    """Três versões do mesmo golpe: a função recebe o quanto o tom muda e um número para o ruído."""
+    for i, tone in enumerate((1.0, 0.92, 1.09), 1):
+        name = function.__name__ if i == 1 else f"{function.__name__}_{i}"
+        bank.sounds[name] = lambda tone=tone, i=i: function(tone, i * 100)
+    return function
+
+
+def snap(seed, seconds=0.05):
+    """O estalo agudo do primeiro instante."""
+    return fall(band(noise(seconds, seed), 2500, 14000), 90)
+
+
+def steps(seed, count, seconds):
+    """Sorteio que muda a cada centésimo, para chiado que falha."""
+    size = int(RATE * seconds)
+    return np.repeat(np.random.default_rng(seed).random(count), RATE // 100)[:size]
+
+
+def crackle(seed, seconds, density, low, high):
+    """Estalinhos soltos, como brasa e entulho."""
+    hits = np.random.default_rng(seed).random(int(RATE * seconds)) > 1 - density
+    return band(signal.lfilter([1], [1, -0.96], noise(seconds, seed + 1) * hits), low, high)
+
+
 # ---- pancadas ----
-@sound
-def golpe():
-    return mix((0, fall(sweep(210, 70, 0.16, 0.5), 22)), (0, fall(band(noise(0.1, 1), 500, 3800), 45) * 0.7))
-
-
-@sound
-def golpe_forte():
+@versions
+def golpe(tone, seed):
     return mix(
-        (0, np.tanh(2.2 * fall(sweep(170, 38, 0.42, 0.45), 9))), (0, fall(band(noise(0.25, 2), 200, 3000), 18) * 0.9),
-        (0.03, fall(band(noise(0.3, 3), None, 500), 12)),
+        (0, np.tanh(1.8 * fall(sweep(230 * tone, 62 * tone, 0.2, 0.5), 19))), (0, snap(1 + seed) * 0.9),
+        (0.004, fall(band(noise(0.14, 2 + seed), 350, 4500), 34) * 0.8),
+    )
+
+
+@versions
+def golpe_forte(tone, seed):
+    return mix(
+        (0, np.tanh(2.6 * fall(sweep(190 * tone, 40 * tone, 0.5, 0.45), 8))), (0, snap(2 + seed) * 1.3),
+        (0.005, np.tanh(2 * fall(band(noise(0.3, 3 + seed), 180, 1600), 17)) * 0.8),
+        (0.04, fall(band(noise(0.4, 4 + seed), 90, 420), 10) * 0.9),
+    )
+
+
+@versions
+def golpe_no_heroi(tone, seed):
+    return mix(
+        (0, np.tanh(2.2 * fall(sweep(330 * tone, 95 * tone, 0.24, 0.6), 15))), (0, snap(4 + seed) * 0.7),
+        (0.004, fall(band(noise(0.16, 5 + seed), 260, 2600), 28) * 0.9),
+    )
+
+
+@versions
+def baque(tone, seed):
+    return mix(
+        (0, fall(sweep(125 * tone, 42 * tone, 0.3, 0.5), 13)), (0, fall(band(noise(0.25, 5 + seed), 100, 1400), 16) * 0.6),
+        (0.03, crackle(6 + seed, 0.25, 0.004, 400, 5000) * 0.25),
     )
 
 
 @sound
-def golpe_no_heroi():
-    return mix((0, np.tanh(2 * fall(sweep(330, 110, 0.2, 0.6), 16))), (0, fall(band(noise(0.12, 4), 300, 2200), 32) * 0.8))
-
-
-@sound
-def baque():
-    return mix((0, fall(sweep(120, 45, 0.25, 0.5), 15)), (0, fall(band(noise(0.25, 5), 100, 1200), 16) * 0.6))
-
-
-@sound
 def escudo():
-    return mix((0, bell(620, 0.5, 9)), (0, fall(band(noise(0.08, 6), 1500, 6000), 50) * 0.6), (0, fall(sweep(180, 90, 0.15), 22) * 0.6))
+    return mix(
+        (0, bell(620, 0.7, 7)), (0, bell(933, 0.5, 9) * 0.4), (0, snap(6) * 1.1), (0, fall(sweep(180, 80, 0.2), 18) * 0.8),
+    )
 
 
 @sound
 def casco():
-    parts = [(0, golpe_forte() * 0.7)]
+    parts = [(0, golpe_forte(1.0, 0) * 0.7), (0.06, crackle(15, 0.6, 0.004, 700, 9000) * 0.5)]
     for i in range(6):
-        parts.append((0.05 + i * 0.045, fall(band(noise(0.07, 10 + i), 900 + i * 250, 4500), 50) * (0.9 - i * 0.1)))
+        parts.append((0.05 + i * 0.045, fall(band(noise(0.07, 10 + i), 900 + i * 250, 9000), 50) * (0.9 - i * 0.1)))
     return mix(*parts)
 
 
 @sound
 def caixas():
-    return mix(*[(at, baque() * v) for at, v in ((0, 0.8), (0.13, 1), (0.24, 0.7))], (0.02, fall(band(noise(0.35, 7), 300, 1800), 9) * 0.3))
+    return mix(*[(at, baque(1.0, 0) * v) for at, v in ((0, 0.8), (0.13, 1), (0.24, 0.7))], (0.02, fall(band(noise(0.35, 7), 300, 1800), 9) * 0.3))
 
 
 @sound
@@ -64,30 +122,40 @@ def lata():
 
 @sound
 def porta():
-    return mix((0, np.tanh(2 * fall(sweep(140, 50, 0.3, 0.5), 12))), (0.0, fall(band(noise(0.3, 9), 150, 2500), 20)), (0.07, bell(420, 0.2, 25) * 0.25))
+    return mix(
+        (0, np.tanh(2.4 * fall(sweep(150, 44, 0.45, 0.5), 9))), (0, snap(9) * 0.8), (0, fall(band(noise(0.3, 9), 150, 2800), 18)),
+        (0.05, bell(210, 0.5, 9) * 0.3), (0.12, fall(band(noise(0.06, 12), 900, 6000), 50) * 0.35),
+    )
 
 
 # ---- lâminas e projéteis ----
-@sound
-def corte():
-    return mix((0, swell(moving_band(noise(0.18, 20), 1800, 6500, 0.6), 0.35)), (0.05, bell(3100, 0.14, 34) * 0.05))
+@versions
+def corte(tone, seed):
+    return mix(
+        (0, swell(moving_band(noise(0.2, 20 + seed), 1700 * tone, 8500 * tone, 0.6), 0.35)), (0.06, bell(3100 * tone, 0.3, 18) * 0.08),
+        (0.07, fall(band(noise(0.09, 21 + seed), 500, 5000), 45) * 0.45),
+    )
 
 
 @sound
 def serra():
     t = time(0.36)
     motor = signal.sawtooth(2 * np.pi * np.cumsum(170 + 120 * np.minimum(1, t / 0.12)) / RATE)
-    return swell(band(motor, 300, 4500) * (0.75 + 0.25 * np.sin(2 * np.pi * 46 * t)) + band(noise(0.36, 21), 2500, 7500) * 0.35, 0.3)
+    return swell(band(motor, 300, 4500) * (0.75 + 0.25 * np.sin(2 * np.pi * 46 * t)) + band(noise(0.36, 21), 2500, 12000) * 0.35, 0.3)
 
 
-@sound
-def garras():
-    return mix(*[(i * 0.055, swell(moving_band(noise(0.13, 22 + i), 3200, 1100, 0.5), 0.3)) for i in range(3)])
+@versions
+def garras(tone, seed):
+    return mix(*[(i * 0.055, swell(moving_band(noise(0.13, 22 + i + seed), 4200 * tone, 1000 * tone, 0.55), 0.3)) for i in range(3)],
+        (0.12, fall(band(noise(0.12, 25 + seed), 300, 2200), 30) * 0.4))
 
 
-@sound
-def mordida():
-    return mix((0, swell(moving_band(noise(0.1, 26), 500, 1500, 0.6), 0.7) * 0.6), (0.09, fall(sweep(260, 90, 0.09), 34)), (0.09, fall(band(noise(0.08, 27), 700, 4200), 48)))
+@versions
+def mordida(tone, seed):
+    return mix(
+        (0, swell(moving_band(noise(0.1, 26 + seed), 500, 1700, 0.6), 0.7) * 0.5), (0.08, np.tanh(2 * fall(sweep(270 * tone, 80 * tone, 0.13), 26))),
+        (0.08, snap(27 + seed) * 0.9), (0.1, crackle(28 + seed, 0.16, 0.012, 500, 6000) * 0.5),
+    )
 
 
 @sound
@@ -108,34 +176,44 @@ def vento():
 # ---- elementos ----
 @sound
 def fogo():
-    crackle = band(noise(0.6, 31), 1200, 6000) * (np.random.default_rng(32).random(int(RATE * 0.6)) > 0.985)
-    return mix((0, swell(moving_band(noise(0.6, 33), 380, 900, 0.9), 0.25)), (0, band(crackle, 900, None) * 0.7))
+    t = time(0.75)
+    flutter = 0.65 + 0.35 * np.sin(2 * np.pi * (13 * t + 0.6 * np.sin(2 * np.pi * 5 * t)))
+    return mix(
+        (0, swell(moving_band(noise(0.75, 33), 260, 1100, 1.1) * flutter, 0.25)), (0, swell(sweep(60, 120, 0.6), 0.3) * 0.12),
+        (0.05, crackle(31, 0.7, 0.003, 900, 11000) * 0.45),
+    )
 
 
 @sound
 def explosao():
     return mix(
-        (0, np.tanh(3 * fall(sweep(130, 30, 0.7, 0.4), 6))), (0, np.tanh(2 * fall(band(noise(0.8, 34), None, 1800), 6))),
-        (0, fall(band(noise(0.12, 35), 1500, 7000), 30) * 0.6),
+        (0, np.tanh(3 * fall(sweep(125, 27, 1.2, 0.4), 4))), (0, np.tanh(2.4 * fall(band(noise(1.3, 34), 60, 1200), 4))),
+        (0, fall(band(noise(0.12, 35), 1500, 15000), 40) * 1.3), (0.02, fall(band(noise(0.9, 36), 900, 6500), 7) * 0.45),
+        (0.2, fall(crackle(37, 0.9, 0.0015, 300, 5000), 2) * 0.7),
     )
 
 
 @sound
 def explosao_magica():
-    return mix((0, fall(moving_band(noise(0.5, 36), 3200, 400, 0.8), 7) * 1.3), (0, fall(sweep(900, 140, 0.45, 0.5), 8) * 0.6), (0.04, bell(1320, 0.4, 11) * 0.2))
+    return mix(
+        (0, fall(moving_band(noise(0.6, 36), 5200, 350, 0.9), 6) * 1.3), (0, np.tanh(2 * fall(sweep(900, 90, 0.5, 0.45), 7)) * 0.7), (0, snap(38) * 0.6),
+        (0.04, bell(1320, 0.6, 8) * 0.2), (0.1, bell(1980, 0.5, 9) * 0.12),
+    )
 
 
 @sound
 def choque():
-    t = time(0.34)
-    buzz = signal.sawtooth(2 * np.pi * 110 * t) * (np.repeat(np.random.default_rng(37).random(int(t.size / 220) + 1), 220)[:t.size] > 0.35)
-    return fall(np.tanh(3 * band(buzz + noise(0.34, 38) * 0.5, 900, 6500)), 8)
+    t = time(0.42)
+    buzz = signal.sawtooth(2 * np.pi * 110 * t) + 0.6 * signal.sawtooth(2 * np.pi * 167 * t)
+    arcs = np.tanh(3 * band((buzz + noise(0.42, 38) * 0.7) * (steps(37, 43, 0.42) > 0.35), 900, 12000))
+    return mix((0, fall(arcs, 7)), (0, snap(39) * 1.2), (0, fall(sweep(160, 60, 0.15), 24) * 0.7))
 
 
 @sound
 def agua():
-    drops = [(0.04 + i * 0.05, fall(sweep(500 + i * 160, 1100 + i * 190, 0.06), 40) * 0.3) for i in range(5)]
-    return mix((0, fall(moving_band(noise(0.45, 39), 2600, 700, 0.9), 8)), *drops)
+    rng = np.random.default_rng(39)
+    drops = [(0.05 + i * 0.03, fall(sweep(450 + rng.random() * 900, 1000 + rng.random() * 1600, 0.07), 38, 0.004) * 0.3) for i in range(12)]
+    return mix((0, fall(moving_band(noise(0.5, 39), 4200, 600, 1.0), 7)), (0, fall(sweep(210, 80, 0.15), 22) * 0.6), *drops)
 
 
 @sound
@@ -162,7 +240,7 @@ def abastece():
 
 @sound
 def vapor():
-    return fall(band(noise(0.55, 43), 2200, 8000), 6, 0.03)
+    return fall(band(noise(0.55, 43), 1900, 13000), 6, 0.03)
 
 
 @sound
@@ -178,8 +256,8 @@ def gotas():
 # ---- objetos ----
 @sound
 def papel():
-    x = noise(0.26, 45) * (0.4 + 0.6 * np.repeat(np.random.default_rng(46).random(27), 220)[:int(RATE * 0.26)])
-    return swell(band(x, 2200, 8000), 0.3)
+    x = noise(0.28, 45) * (0.3 + 0.7 * steps(46, 29, 0.28))
+    return mix((0, swell(band(x, 1800, 12000), 0.3)), (0.03, crackle(47, 0.22, 0.008, 1500, 11000) * 0.35))
 
 
 @sound
@@ -209,8 +287,60 @@ def mira():
 
 # ---- magia ----
 @sound
-def conjura():
-    return mix(*[(i * 0.07, fall(np.sin(2 * np.pi * f * time(0.4)), 6, 0.05)) for i, f in enumerate((392, 494, 587, 784))])
+def conjura_fogo():
+    t = time(0.85)
+    roar = moving_band(noise(0.85, 111), 180, 1300, 1.1) * (0.7 + 0.3 * np.sin(2 * np.pi * 15 * t))
+    return mix((0, swell(roar, 0.75)), (0, swell(sweep(70, 190, 0.85), 0.75) * 0.12), (0.2, crackle(112, 0.6, 0.002, 1000, 11000) * 0.3))
+
+
+@sound
+def conjura_agua():
+    rng = np.random.default_rng(121)
+    drops = [(i * 0.033, fall(sweep(500 + rng.random() * 900, 1100 + rng.random() * 1500, 0.09, 1.6), 32, 0.004) * 0.6) for i in range(22)]
+    return mix(*drops, (0, swell(band(noise(0.85, 122), 500, 4200), 0.6) * 0.45))
+
+
+@sound
+def conjura_sombra():
+    t = time(0.95)
+    choir = sum(signal.sawtooth(2 * np.pi * f * t * (1 - 0.1 * t)) for f in (73.4, 74.3, 110, 155.6))
+    breath = moving_band(noise(0.95, 131), 300, 1500, 0.7) * np.sin(2 * np.pi * 5.5 * t) ** 2
+    return mix((0, swell(band(choir, 60, 1000), 0.6) * 0.4), (0, swell(breath, 0.7)))
+
+
+@sound
+def conjura_luz():
+    notes = [(i * 0.075, bell(f, 0.6, 6, ((1, 1), (2, 0.3), (3, 0.12)))) for i, f in enumerate((523, 659, 784, 1047, 1319))]
+    return mix(*notes, (0, swell(band(noise(0.8, 141), 5000, 13000), 0.7) * 0.12))
+
+
+@sound
+def conjura_papel():
+    pages = [(i * 0.085, swell(band(noise(0.13, 151 + i), 1500 + i * 350, 11000), 0.35) * (0.5 + i * 0.07)) for i in range(7)]
+    return mix(*pages, (0, swell(moving_band(noise(0.75, 158), 350, 1300, 0.7), 0.7) * 0.5))
+
+
+@sound
+def conjura_metal():
+    t = time(0.8)
+    hum = sum(np.sin(2 * np.pi * f * t) * v for f, v in ((196, 1), (293, 0.6), (541, 0.35), (883, 0.2)))
+    links = [(0.05 + i * 0.09, bell(f, 0.2, 24, ((1, 1), (1.47, 0.7), (2.09, 0.5))) * 0.35) for i, f in enumerate((820, 1130, 940, 1290, 1050, 1480))]
+    return mix((0, swell(hum * (0.8 + 0.2 * np.sin(2 * np.pi * 7 * t)), 0.7) * 0.5), *links)
+
+
+@sound
+def conjura_raio():
+    t = time(0.75)
+    buzz = signal.sawtooth(2 * np.pi * np.cumsum(90 + 150 * t / 0.75) / RATE) + noise(0.75, 161) * 0.6
+    arcs = band(buzz * (steps(162, 76, 0.75) > 0.75 - 0.5 * t / 0.75), 700, 11000)
+    return mix((0, swell(arcs, 0.85)), (0, swell(sweep(120, 420, 0.75), 0.85) * 0.35))
+
+
+@sound
+def conjura_natureza():
+    leaves = band(noise(0.85, 171) * (0.35 + 0.65 * steps(172, 86, 0.85)), 1200, 9000)
+    wood = [(0.06 + i * 0.13, fall(sweep(f, f * 0.8, 0.12), 34) * 0.7) for i, f in enumerate((330, 440, 370, 523, 415))]
+    return mix((0, swell(leaves, 0.6) * 0.5), *wood, (0, swell(sweep(110, 175, 0.85), 0.6) * 0.4))
 
 
 @sound
@@ -255,7 +385,7 @@ def falha():
 @sound
 def quebra():
     glass = [(i * 0.03, bell(f, 0.22, 20, ((1, 1), (1.7, 0.6))) * 0.6) for i, f in enumerate((2350, 3100, 2700, 3700, 2100))]
-    return mix((0, fall(band(noise(0.18, 54), 2500, 9000), 24)), *glass)
+    return mix((0, fall(band(noise(0.18, 54), 2500, 14000), 24)), *glass)
 
 
 @sound
@@ -282,9 +412,10 @@ def reforco():
 
 @sound
 def ameaca():
-    t = time(1.1)
-    growl = np.tanh(3 * signal.sawtooth(2 * np.pi * np.cumsum(70 - 18 * t + 4 * np.sin(2 * np.pi * 23 * t)) / RATE))
-    return swell(band(growl, 50, 900) + band(noise(1.1, 55), 80, 500) * 0.6, 0.2)
+    t = time(1.2)
+    pitch = np.cumsum(66 - 16 * t + 4 * np.sin(2 * np.pi * 23 * t)) / RATE
+    growl = np.tanh(3 * (signal.sawtooth(2 * np.pi * pitch) + 0.6 * signal.sawtooth(np.pi * pitch)))
+    return swell(band(growl, 50, 1100) + band(noise(1.2, 55), 80, 700) * 0.7 + band(growl, 2000, 3400) * 0.25, 0.2)
 
 
 @sound
