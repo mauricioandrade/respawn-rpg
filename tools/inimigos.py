@@ -9,6 +9,9 @@ R.update({
  'wf': hexs('161a2b 2b3248 48536b 6d7a92 9ba8ba d2dbe4'),
  'cw': hexs('0c0b18 191930 2a2e50 435080 6d82b0 a9bcdc'),
  'bo': hexs('1e1014 3c2220 613729 8a543a b27c55 d8a97e'),
+ 'alf':hexs('0c0812 1c1424 34243c 523a50 7c5a68 b08c90'),
+ 'alj':hexs('1a0e18 3a1e2c 683444 9c5a5c d09a8c f4dcc8'),   # juba do alfa, com ponta clara
+ 'wfb':hexs('343c54 5c6884 8c9ab0 b8c4d0 dde6ec f8fcff'),   # peito e focinho claros
  'bone':hexs('4c3a3a 8a7462 c4ae8c ece0bd fffbe6'),
 })
 W,H=128,96
@@ -18,117 +21,229 @@ def cogumelo(c,x,y,k=1.0,r='crm'):
     c.f([(x-4*k,y-3.5*k),(x-3*k,y-6.5*k),(x,y-8*k),(x+3*k,y-6.5*k),(x+4*k,y-3.5*k),(x,y-2.8*k)],r,.4,3)
     c.px(x-1,y-6*k,'bone',4)
 
-# ---------- gosma de musgo ----------
+# ---------- gosma de musgo: transparente, com o que ela ja engoliu ----------
 def gosma(i):
-    # largura, altura, avanco, olhos
-    w,h,dx,mood=[(28,35,0,'n'),(30,32,0,'n'),(33,26,-6,'z'),(23,45,20,'z'),(35,25,24,'z'),(25,36,-7,'x')][i]
-    lift=9 if i==3 else 0
-    c=S(W,H); x=58+dx; b=91-lift; t=b-h
-    corpo=[(x-w,b-1),(x-w-1,b-6),(x-w+3,b-h*.55),(x-w*.55,t+3),(x,t),(x+w*.55,t+3),(x+w-3,b-h*.55),(x+w+1,b-6),(x+w,b-1),(x,b)]
-    m=c.f(corpo,'slm',.1,11)
-    c.shift(c.ell(x+2,b-h*.32,w*.62,h*.24),-1,m)                      # miolo mais escuro
-    c.f([(x-w*.5,b-7),(x-w*.35,b-11),(x-w*.12,b-9),(x-w*.2,b-5)],'st',-1.2,3)   # pedra engolida
-    c.l([(x-w*.62,b-3),(x-w*.2,b-2)],1.3,'lea',2)
-    # manto de musgo escorrendo do topo
-    y0=t+h*.27; pts=[(x-w*.78,y0+3)]
-    for k in range(7): pts+= [(x-w*.72+k*w*.24,y0+(5 if k%2 else -1))]
-    pts+=[(x+w*.78,y0+1),(x+w*.5,t+2),(x,t-2),(x-w*.5,t+2)]
-    c.fill(c.poly(pts)&(m|c.ell(x,t+1,w*.5,3)),'mus',6,bias=.2,dith=.9,noise=.35,seed=4)
-    cogumelo(c,x-w*.32,t+2,1.0); cogumelo(c,x-w*.02,t,.7,'au')
-    c.l([(x+w*.3,t+2),(x+w*.38,t-5)],1,'mus',3); c.e(x+w*.42,t-6,2.6,1.5,'mus',.8,2,-.5)
-    c.shift(c.ell(x-w*.62,b-h*.38,2.2,h*.13,.3),2,m)                  # brilho
-    ex,ey=x+w*.34,b-h*.46; by=ey+min(7,h*.27)
+    w,h,dx,mood=[(30,40,0,'n'),(32,37,0,'n'),(35,31,-5,'z'),(26,50,17,'z'),(36,30,14,'z'),(27,42,-6,'x')][i]
+    lift=8 if i==3 else 0; c=S(W,H); x=58+dx; b=91-lift; t=b-h; s=[0,1,-2,4,3,-4][i]
+    u=lambda a,q:(x+a*w,b-q*h)
+    # poca em volta do pe
+    if not lift: c.f([(x-w-9,91),(x-w-5,87.5),(x-w+4,86),(x+w-4,86),(x+w+6,87.5),(x+w+10,91)],'slm',-.6,3)
+    m=c.f([u(-1,.02),u(-1.05,.2),u(-.9,.52),u(-.62,.86),u(-.1,1),u(.45,.93),u(.82,.66),u(1.0,.3),u(1.03,.04),u(.5,0),u(-.5,0)],'slm',.2,13)
+    c.sh([u(-.72,.1),u(-.7,.45),u(-.3,.66),u(.4,.62),u(.78,.4),u(.74,.1),u(0,.05)],-1,m)      # nucleo escuro
+    # dentro dela: caveira, espada e garrafa, meio apagadas pela gosma
+    kx,ky=u(-.4,.3); c.flat(c.ell(kx,ky,6.4,5.6),'slm',4); c.flat(c.ell(kx+1,ky+5,3.8,2.6),'slm',4); c.l([(kx-4,ky+3.4),(kx-2,ky+5)],1,'slm',2)
+    for d in(-2,3): c.flat(c.ell(kx+d,ky+.4,1.7,1.9),'slm',0)
+    c.px(kx+.6,ky+3.4,'slm',1)
+    for d in(-1,1,3): c.px(kx+d,ky+6.6,'slm',1)
+    c.flat(c.ell(kx,ky,6.4,5.6)&c.poly([u(-.6,.6),u(-.1,.3),u(-.1,.12),u(-.7,.45)]),'slm',4)
+    a,q=u(.12,.13),u(.42,.08); c.l([a,q],1.8,'slm',4,m)
+    for z in(a,q):
+        for d in(-1.2,1.2): c.flat(c.ell(z[0],z[1]+d,1.4,1.3)&m,'slm',4)
+    for d in(-2,3): c.flat(c.ell(kx+d,ky+.4,1.7,1.9),'slm',0)
+    for a,q,r0 in((.72,.2,2),(.8,.36,1.2),(-.78,.18,1.5)):       # bolhas
+        p=u(a,q); c.flat(c.ell(*p,r0+.6,r0+.6)&m,'slm',4); c.flat(c.ell(p[0]+.4,p[1]+.4,r0-.3,r0-.3)&m,'slm',2)
+    c.l([u(-.93,.3),u(-.8,.55)],2,'slm',5,m); c.px(*u(-.94,.2),'slm',5)
+    # manto de musgo com pingos
+    pts=[u(-.93,.5)]
+    for k in range(8): pts.append((x-w*.8+k*w*.23,t+h*(.28+(.17 if k%2 else 0)+(k*5%3)*.035)))
+    pts+=[u(.86,.6),u(.6,.93),u(0,1.07),u(-.5,.97),u(-.8,.76)]
+    mu=c.f(pts,'mus',.35,8)
+    rng=np.random.default_rng(6)
+    for k in range(16): p=u(rng.uniform(-.7,.7),rng.uniform(.74,1)); c.l([(p[0]-2,p[1]),(p[0],p[1]-1.6),(p[0]+2,p[1])],1.1,'mus',5 if k%3==0 else (3 if k%2 else 1),mu)
+    c.l([pts[2],(pts[2][0],pts[2][1]+4+s*.4)],2.2,'mus',2); c.l([pts[6],(pts[6][0],pts[6][1]+3)],2,'mus',2)
+    # jardim em cima
+    for d in(-5,0,5): c.l([u(.5,.92),(x+w*.5+d+s*.6,t-6+abs(d)*.6)],1.5,'mus',4 if d<=0 else 3)
+    cogumelo(c,x-w*.45,t+h*.1,1.2); cogumelo(c,x-w*.12,t+1,1.75); cogumelo(c,x+w*.14,t+2,.95,'au')
+    fx,fy=x+w*.34+s*.5,t-7; c.l([(x+w*.34,t+2),(fx,fy)],1.4,'mus',2)
+    for k in range(5): c.flat(c.ell(fx+math.cos(k*1.257-1.57)*2.8,fy+math.sin(k*1.257-1.57)*2.8,1.8,1.8),'lin',4 if k<3 else 3)
+    c.flat(c.ell(fx,fy,1.4,1.4),'au',4)
+    # rosto
+    ex,ey=u(.42,.47); by=ey+h*.19
     if mood=='x':
-        for e in(ex-7,ex+5): c.l([(e-2,ey-2),(e+2,ey+2)],1.2,'coal',0); c.l([(e+2,ey-2),(e-2,ey+2)],1.2,'coal',0)
-        c.l([(ex-4,by+1),(ex-1,by-1),(ex+2,by+1)],1.2,'coal',0)
+        for e in(ex-8,ex+6): c.l([(e-3,ey-3),(e+3,ey+3)],1.5,'coal',0); c.l([(e+3,ey-3),(e-3,ey+3)],1.5,'coal',0)
+        c.l([(ex-5,by+2),(ex-2.5,by),(ex,by+2),(ex+2.5,by)],1.4,'coal',0)
     else:
-        for e in(ex-7,ex+5):
-            c.flat(c.ell(e,ey,2.7,3.4),'coal',0); c.px(e-1,ey-2,'lin',4); c.px(e,ey-2,'lin',4)
-            if mood=='z': c.flat(c.poly([(e-4,ey-5),(e+4,ey-5),(e+(4 if e<ex else -4),ey-1.5)],False)&m,'slm',2)
-        if mood=='n': c.l([(ex-4,by-1),(ex-1,by+.5),(ex+2,by-1)],1.2,'coal',0)
-        else: c.flat(c.ell(ex-1,by,5,min(3.4,h*.11))&m,'crm',0); c.px(ex-4,by-1,'bone',4); c.px(ex+2,by-1,'bone',4)
+        for e in(ex-8,ex+6):
+            c.flat(c.ell(e,ey,3.8,4.6),'coal',0); c.flat(c.ell(e+.4,ey+2.4,2.2,1.5),'slm',2); c.flat(c.ell(e-1.2,ey-1.9,1.5,1.6),'lin',4); c.px(e+1.6,ey+1,'lin',4)
+            if mood=='z': z=1 if e<ex else -1; c.flat(c.poly([(e-5,ey-6.5),(e+5,ey-6.5),(e+5*z,ey-1),(e-5*z,ey-4)],False)&m,'slm',2); c.l([(e-4.6*z,ey-4),(e+4.6*z,ey-1)],1.3,'slm',0)
+        if mood=='n': c.l([(ex-4,by),(ex-1,by+1.6),(ex+2,by)],1.4,'coal',0); c.px(ex+1,by+2,'bone',4)
+        else:
+            k=min(5.4,h*.15); c.flat(c.ell(ex-1,by+2,7.5,k)&m,'crm',0); c.flat(c.ell(ex-1,by+2+k*.5,4,k*.4)&m,'crm',3)
+            for d in(-6,-2,2): c.f([(ex+d-.4,by+2.4-k*.9),(ex+d+2.4,by+2.4-k*.9),(ex+d+1,by+5-k*.9)],'bone',2,2,False)
+    if lift:       # gotas que caem no pulo
+        for a,q in((-.7,4),(0,7),(.6,5)): c.e(x+a*w,b+q-2,1.8,2.6,'slm',.8,2)
     return c.out()
+
+def tufos(c,pts,r,b,tam,dx,dy,w=5):
+    """fila de mechas pontudas ao longo de um caminho"""
+    for k,(a,q) in enumerate(pts):
+        t=tam*(1 if k%2 else .75); c.f([(a-w,q-1),(a+w,q+1),(a+dx*t,q+dy*t)],r,b,3,False)
+
+def perna_tras(c,ax,ay,px,py,r,q,k=1.0):
+    joe=(ax+6*k+(px-ax)*.3,ay+(py-ay)*.38); jar=(px-6*k,py-(py-ay)*.3)
+    c.limb((ax,ay),joe,8.5*k,5*k,r,q); c.limb(joe,jar,4.4*k,2.9*k,r,q); c.limb(jar,(px,py-3),2.7*k,2.5*k,r,q); garra(c,px,py,r,q,k)
+def perna_frente(c,ax,ay,px,py,r,q,k=1.0):
+    cot=((ax+px)/2-2*k,(ay+py)/2-1); pul=(px-1.5*k,py-8*k)
+    c.limb((ax,ay),cot,6*k,3.8*k,r,q); c.limb(cot,pul,3.4*k,2.7*k,r,q); c.limb(pul,(px,py-3),2.6*k,2.7*k,r,q); garra(c,px,py,r,q,k)
+def garra(c,px,py,r,q,k):
+    c.f([(px-3.5*k,py),(px-3*k,py-4*k),(px+2*k,py-5*k),(px+6*k,py-2.5*k),(px+6.5*k,py)],r,q+.5,3)
+    for d in(1.5,4): c.l([(px+d*k,py-2),(px+d*k,py)],1,r,0)
+    if q>=0:
+        for d in(2.6,5.6): c.px(px+d*k+1,py-1.6,'bone',4)
 
 # ---------- lobo cinzento ----------
 def lobo(i):
-    # corpo (x,y), cabeca (dx,dy), boca, patas da frente/tras (dx,dy)
-    P=[dict(b=(56,64),h=(0,0),j=0,f=(0,0),t=(0,0)),dict(b=(56,65),h=(0,1),j=0,f=(0,0),t=(0,0)),
-       dict(b=(48,69),h=(-3,3),j=1,f=(6,0),t=(-2,0)),dict(b=(68,57),h=(4,-1),j=4,f=(17,-15),t=(-13,-4)),
-       dict(b=(72,65),h=(5,5),j=2,f=(5,0),t=(-5,0)),dict(b=(50,65),h=(-5,-4),j=2,f=(-3,0),t=(-4,0))][i]
-    c=S(W,H); x,y=P['b']; hx,hy=x+27+P['h'][0],y-13+P['h'][1]; g=91
-    fx,fy=P['f']; tx,ty=P['t']
-    def pata(ax,ay,px,py,dark,tras=False):
-        q=-1.3 if dark else 0; mx=(ax+px)/2+(-4 if tras else 1); my=(ay+py)/2+(0 if tras else 1)
-        c.limb((ax,ay),(mx,my),5.2 if tras else 4.2,3,'wf',q); c.limb((mx,my),(px,py-2.5),2.8,2.2,'wf',q)
-        c.f([(px-2.5,py),(px-2.5,py-3),(px+1.5,py-4),(px+5,py-2),(px+5,py)],'wf',q+.4,3)
-    # rabo
-    r=[-3,-1,4,-9,0,7][i]
-    c.f([(x-20,y-5),(x-29,y-9+r),(x-38,y-7+r*1.4),(x-42,y+1+r),(x-34,y+1+r),(x-24,y+3)],'wf',-.2,5)
-    c.f([(x-36,y-6+r*1.3),(x-42,y+1+r),(x-36,y+1+r)],'wf',1.6,3)
-    pata(x-15,y+4,x-11+tx,g+ty,True,True); pata(x+15,y+6,x+19+fx,g+fy,True)
-    # tronco
-    m=c.f([(x-24,y-4),(x-14,y-11),(x+2,y-10),(x+16,y-14),(x+25,y-8),(x+24,y+5),(x+14,y+11),(x-2,y+7),(x-14,y+8),(x-23,y+6)],'wf',.1,9)
-    c.shift(c.poly([(x-20,y-9),(x+20,y-14),(x+18,y-7),(x-18,y-4)])&m,-1,m)      # lombo escuro
-    c.shift(c.poly([(x-10,y+4),(x+14,y+6),(x+12,y+12),(x-8,y+9)])&m,1,m)
-    pata(x-19,y+3,x-22+tx,g+ty,False,True); pata(x+12,y+6,x+11+fx,g+fy,False)
-    # juba
-    c.f([(x+8,y-13),(x+4,y-6),(x+9,y-4),(x+6,y+2),(x+13,y+3),(x+13,y+10),(x+20,y+7),(x+26,y+9),(hx+3,hy+8),(hx+2,hy-7),(hx-7,hy-9)],'wf',.7,7)
-    for a in((x+9,y-5),(x+12,y+2),(x+18,y+6)): c.fold([a,(a[0]+6,a[1]-3)],-1,c.a)
-    # cabeca
-    j=P['j']
-    c.f([(hx-6,hy-6),(hx-7,hy-16),(hx-1,hy-9)],'wf',-1.2,3,False)
-    if j: c.f([(hx+2,hy+4),(hx+13,hy+3+j),(hx+15,hy+5+j),(hx+8,hy+7+j),(hx,hy+7)],'wf',-.2,3); c.flat(c.poly([(hx+4,hy+3),(hx+15,hy+2),(hx+13,hy+3+j),(hx+4,hy+5)],False),'crm',1)
-    c.f([(hx-8,hy-4),(hx-3,hy-9),(hx+4,hy-8),(hx+9,hy-3),(hx+18,hy-1),(hx+18,hy+3),(hx+8,hy+5),(hx,hy+7),(hx-7,hy+4)],'wf',.5,6)
-    c.f([(hx-1,hy-7),(hx+1,hy-17),(hx+5,hy-7)],'wf',.2,3,False); c.l([(hx+1.6,hy-13),(hx+2.4,hy-8)],1.2,'crm',1)
-    c.shift(c.poly([(hx+4,hy+1),(hx+18,hy+1),(hx+16,hy+4),(hx+3,hy+6)]),1,c.a)
-    c.flat(c.poly([(hx+16,hy-2),(hx+19.5,hy-1.5),(hx+19,hy+1),(hx+16.5,hy+1)],False),'coal',0)
-    if i==5: c.l([(hx+3,hy-4),(hx+7,hy-2)],1.3,'coal',0)
-    else:
-        c.flat(c.poly([(hx+3,hy-4),(hx+8,hy-2.5),(hx+4,hy-1)],False),'au',4); c.px(hx+5,hy-3,'coal',0); c.l([(hx+1,hy-6),(hx+8,hy-3.5)],1.1,'wf',0)
-    if j:
-        for k in range(3): c.px(hx+8+k*3,hy+4,'bone',4)
-        c.px(hx+14,hy+5,'bone',4)
-        if j>2: c.px(hx+11,hy+3+j,'bone',4); c.px(hx+13,hy+2+j,'bone',4)
+    P=[dict(b=(54,63),h=(0,0),j=0,f=(0,0),t=(0,0),r=0),dict(b=(54,64),h=(0,1),j=0,f=(0,0),t=(0,0),r=3),
+       dict(b=(50,67),h=(-3,6),j=2,f=(6,0),t=(-1,0),r=-7),dict(b=(64,56),h=(3,1),j=6,f=(15,-14),t=(-16,-5),r=6),
+       dict(b=(66,64),h=(4,5),j=2,f=(6,0),t=(-6,0),r=-4),dict(b=(48,65),h=(-6,-5),j=4,f=(-3,0),t=(-3,0),r=9)][i]
+    c=S(W,H); x,y=P['b']; hx,hy=x+29+P['h'][0],y-15+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']; r=P['r']
+    # rabo peludo
+    c.f([(x-21,y-7),(x-29,y-7+r*.5),(x-38,y-1+r),(x-46,y+3+r*1.5),(x-41,y+7+r*1.3),(x-43,y+12+r*1.3),(x-34,y+10+r),(x-33,y+14+r),(x-26,y+6+r*.4),(x-19,y+1)],'wf',-.1,6)
+    c.f([(x-40,y+1+r*1.2),(x-46,y+3+r*1.5),(x-41,y+7+r*1.3),(x-43,y+12+r*1.3),(x-35,y+8+r)],'wfb',-.4,3)
+    perna_tras(c,x-12,y+3,x-9+tx,g+ty,'wf',-1.4,.9); perna_frente(c,x+17,y+6,x+22+fx,g+fy,'wf',-1.4,.95)
+    # tronco: peito fundo, barriga recolhida
+    m=c.f([(x-25,y-5),(x-15,y-12),(x,y-11),(x+13,y-15),(x+25,y-9),(x+26,y+5),(x+17,y+13),(x+6,y+11),(x-6,y+5),(x-15,y+6),(x-24,y+5)],'wf',.1,10)
+    c.sh([(x-24,y-8),(x-14,y-13),(x+14,y-16),(x+18,y-9),(x-2,y-6),(x-18,y-4)],-1,m)
+    c.f([(x+4,y+8),(x+12,y+8),(x+18,y+9),(x+15,y+15),(x+11,y+12),(x+8,y+15),(x+5,y+11),(x-2,y+10),(x-6,y+5)],'wfb',-1,3)
+    tufos(c,[(x-16,y-10),(x-8,y-10),(x,y-10)],'wf',-.8,6,-1.2,-.55,4)
+    for a,b in((-8,-3),(-2,0),(3,-4),(-13,1)): c.l([(x+a,y+b),(x+a-4,y+b+2)],1.1,'wf',2,m)
+    perna_tras(c,x-18,y+1,x-21+tx,g+ty,'wf',.1,1); 
+    # juba em camadas
+    tufos(c,[(x+8,y-9),(x+10,y-3),(x+13,y+4)],'wf',-.2,10,-1,.35,5)
+    c.f([(x+8,y-12),(x+16,y-19),(hx-3,hy-8),(hx+4,hy+6),(x+27,y+4),(x+23,y+11),(x+14,y+7),(x+9,y-1)],'wf',.5,9)
+    tufos(c,[(x+15,y-13),(x+17,y-6),(x+20,y+1)],'wf',1.0,8,-1,.5,4)
+    perna_frente(c,x+14,y+5,x+11+fx*1.1,g+fy*.8,'wf',.15,1)
+    c.f([(hx-3,hy+4),(hx+5,hy+7),(x+28,y+5),(x+27,y+13),(x+23,y+9),(x+20,y+14),(x+18,y+6),(x+21,y-1)],'wfb',-.3,5)
+    cabeca_lobo(c,hx,hy,P['j'],i,'wf','wfb',1.0)
     return c.out()
 
-# ---------- corvo ladrao ----------
+def cabeca_lobo(c,hx,hy,j,i,r,cl,k,alfa=False):
+    u=lambda a,b:(hx+a*k,hy+b*k)
+    baixa=i in(2,3,5)      # orelhas para tras
+    o1=[u(-6,-5),u(-15,-13),u(0,-9)] if baixa else [u(-6,-6),u(-6,-18),u(1,-9)]
+    c.f(o1,r,-1.4,3,False)
+    # mandibula e boca
+    if j:
+        c.flat(c.poly([u(4,2),u(18,1),u(16,4+j),u(5,6+j*.6)],False),'crm',0)
+        c.f([u(0,4),u(6,5+j*.5),u(15,3+j),u(17,5+j),u(10,8+j),u(1,9+j*.3)],cl,-.7,3)
+        c.f([u(6,4+j*.5),u(14,2+j),u(10,2+j*.6)],'crm',1.4,2)
+    # cranio e focinho
+    m=c.f([u(-10,-2),u(-6,-9),u(2,-10),u(7,-6),u(11,-3.5),u(19,-2.5),u(21,0),u(19,3),u(10,4),u(4,8),u(-5,8)],r,.45,7)
+    c.f([u(-9,2),u(-2,3),u(5,1),u(12,.5),u(20,.5),u(19,3),u(10,4),u(5,8),u(0,12),u(-3,8),u(-8,11)],cl,-.1,4)
+    c.sh([u(-3,-9),u(3,-10),u(8,-5),u(18,-3),u(17,-1),u(7,-2.5)],-1,m)
+    for a in(9,12): c.l([u(a,-3.5),u(a+1.5,-1.6)],1,r,1,m)          # focinho franzido
+    c.f([u(17.5,-3.5),u(22,-3),u(22,.3),u(18.5,.5)],'coal',.4,2)
+    if j:
+        for a,t in((9,2.4),(12,2),(17,4.5)): c.f([u(a-1.2,2.6),u(a+1.2,2.6),u(a,2.6+t)],'bone',2,2,False)
+        if j>1:
+            c.f([u(14,3+j),u(16.4,3+j),u(15.6,-.4+j)],'bone',2,2,False)
+    else:
+        c.l([u(6,4.4),u(12,3),u(19,3)],1.1,r,0); c.f([u(15,2.6),u(17.4,2.6),u(16.4,5.6)],'bone',2,2,False)
+    # orelha da frente
+    o2=[u(-2,-7),u(-12,-17),u(4,-9)] if baixa else [u(-2,-8),u(1,-21),u(6,-7)]
+    c.f(o2,r,.5,3,False); a=o2[1]; b=u(1.8,-9.5) ; c.l([((a[0]*2+b[0])/3,(a[1]*2+b[1])/3),b],1.7*k,'crm',1)
+    if alfa and not baixa: c.erase(c.poly([u(4,-16),u(7,-15),u(3.6,-12.5)],False))      # orelha rasgada
+    # olho
+    if i==5: c.l([u(3,-5),u(7,-2.6)],1.5,'coal',0); c.l([u(3,-2),u(7,-3)],1.1,'coal',0)
+    else:
+        c.flat(c.poly([u(2,-5.6),u(9,-2.6),u(4.5,-1)],False),'coal',0)
+        c.flat(c.poly([u(3.4,-4.4),u(7.6,-2.6),u(5,-1.8)],False),'au',5 if alfa else 4); c.px(*u(5.6,-3),'crm' if alfa else 'coal',2 if alfa else 0)
+    c.l([u(0,-7.4),u(8,-4)],1.3,r,0)
+    if alfa:       # cicatriz que atravessa o olho
+        c.l([u(1,-10),u(3,-7)],1.4,'alj',5); c.l([u(5.4,-.6),u(6.6,3)],1.4,'alj',5)
+
+# ---------- lobo alfa: corcunda, cabeca baixa, juba espetada ----------
+def alfa(i):
+    P=[dict(b=(52,54),h=(0,0),j=2,f=(0,0),t=(0,0),r=0),dict(b=(52,55),h=(0,1.5),j=2,f=(0,0),t=(0,0),r=3),
+       dict(b=(51,59),h=(-3,4),j=3,f=(5,0),t=(0,0),r=-8),dict(b=(59,50),h=(4,-4),j=9,f=(15,-16),t=(-13,-4),r=6),
+       dict(b=(61,56),h=(3,7),j=3,f=(6,0),t=(-7,0),r=-4),dict(b=(51,55),h=(-6,-7),j=6,f=(-3,0),t=(-1,0),r=9)][i]
+    c=S(W,H); x,y=P['b']; hx,hy=x+34+P['h'][0],y-5+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']; r=P['r']; e=[0,1,3,5,2,4][i]
+    c.f([(x-22,y-2),(x-32,y+1+r*.4),(x-39,y+9+r),(x-46,y+13+r*1.4),(x-41,y+16+r*1.3),(x-44,y+22+r*1.3),(x-36,y+19+r),(x-35,y+25+r),(x-29,y+15+r*.7),(x-25,y+17+r*.3),(x-19,y+7)],'alf',.1,6)
+    c.f([(x-40,y+11+r*1.1),(x-46,y+13+r*1.4),(x-41,y+16+r*1.3),(x-44,y+22+r*1.3),(x-36,y+18+r)],'alj',.2,3)
+    perna_tras(c,x-10,y+8,x-7+tx,g+ty,'alf',-1.2,1.1); perna_frente(c,x+20,y+13,x+27+fx,g+fy,'alf',-1.2,1.25)
+    m=c.f([(x-26,y),(x-17,y-8),(x-4,y-12),(x+10,y-20),(x+24,y-16),(x+31,y-3),(x+28,y+12),(x+18,y+19),(x+5,y+15),(x-7,y+9),(x-16,y+11),(x-25,y+10)],'alf',.3,14)
+    c.sh([(x-24,y-2),(x-14,y-9),(x+10,y-21),(x+16,y-12),(x-4,y-5),(x-19,y+3)],-1,m)
+    for k in range(3): c.l([(x-9+k*5,y-2+k),(x-12+k*5,y+4+k),(x-10+k*5,y+8+k)],1.2,'alf',1,m)     # costelas
+    for k in(0,1,2): c.l([(x-22+k*4,y+1-k),(x-18+k*4,y+8-k)],1.3,'alj',3,m)                         # marcas de garra antigas
+    perna_tras(c,x-17,y+7,x-21+tx,g+ty,'alf',.3,1.2)
+    # crista eriçada, das costas ate a nuca
+    for k in range(7):
+        a=x-16+k*6; q=y-7-k*1.9+(k>4)*(k-4)*2.4; t=9+k*1.5+e
+        c.f([(a-6,q+5),(a+8,q+5),(a+2-t*.35,q-t*.3),(a-4-t*.75,q-t*.62)],'alj',-1+k%2*.8,4,False)
+    # juba grande
+    tufos(c,[(x+7,y-8),(x+8,y),(x+11,y+8),(x+16,y+14)],'alj',-1.1,13+e*.4,-1,.42,6)
+    c.f([(x+7,y-14),(x+18,y-21),(x+30,y-17),(hx+1,hy-9),(hx+3,hy+9),(x+31,y+14),(x+22,y+20),(x+13,y+13),(x+8,y+2)],'alj',-1.2,11)
+    tufos(c,[(x+16,y-13),(x+16,y-5),(x+19,y+3),(x+23,y+10)],'alj',-.1,11+e*.4,-1,.45,5)
+    tufos(c,[(x+25,y-13),(x+25,y-5),(x+28,y+3)],'alj',.7,9,-1,.4,4)
+    perna_frente(c,x+15,y+14,x+13+fx*1.1,g+fy*.8,'alf',.4,1.35)
+    tufos(c,[(x+20,y+13),(x+27,y+13),(x+32,y+10)],'alj',.2,9,-.2,1,4)
+    cabeca_lobo(c,hx,hy,P['j'],i,'alf','alj',1.12,True)
+    return c.out()
+
+# ---------- corvo ladrao: capuz, saco de moedas, penas soltas ----------
+def saco(c,x,y,k=1.0):
+    c.f([(x-7*k,y-4*k),(x-3*k,y-9*k),(x+3*k,y-9*k),(x+8*k,y-3*k),(x+9*k,y+6*k),(x+3*k,y+10*k),(x-6*k,y+9*k),(x-9*k,y+3*k)],'lea',.8,6)
+    c.f([(x-4*k,y-8*k),(x-6*k,y-13*k),(x,y-11*k),(x+5*k,y-13*k),(x+4*k,y-8*k)],'lea',.3,3); c.l([(x-4*k,y-8.4*k),(x+4*k,y-8.4*k)],1.6,'crm',2)
+    c.f([(x-1*k,y),(x+5*k,y),(x+5*k,y+5*k),(x-1*k,y+5*k)],'mus',.6,2,False); c.l([(x-1*k,y),(x+5*k,y)],1,'lin',2)
+    for a,b in((-2,-12.5),(2,-13)): c.e(x+a*k,y+b*k,2.3,2.1,'au',1.2,2)
+def moeda(c,x,y): c.e(x,y,3.6,3.6,'au',1,3); c.l([(x,y-1.4),(x,y+1.4)],1.2,'au',1); c.px(x-1,y-2,'au',5)
 def corvo(i):
-    # corpo, asa (0 fechada, 1 aberta para cima, 2 aberta para baixo), no ar
-    x,y,a,ar,lean=[(58,72,0,0,0),(58,73,0,0,0),(50,56,1,1,-2),(74,60,2,1,6),(64,54,1,1,0),(48,66,1,1,-6)][i]
-    c=S(W,H)
-    if a:   # asa de tras
-        s=-1 if a==1 else 1
-        c.f([(x+2,y-6),(x+12,y+s*18-4),(x+22,y+s*27-4),(x+20,y+s*17),(x+15,y+s*8)],'cw',-1.2,5)
-    # cauda
-    for k in(0,1,2): c.f([(x-12,y+1),(x-28,y+5+k*4-lean*.6),(x-27,y+8+k*4-lean*.6),(x-10,y+7)],'cw',-.5+k*.2,3)
-    # pernas
-    if ar:
-        for k in(-3,3): c.l([(x+k,y+10),(x+k-5,y+15)],1.4,'au',1); c.l([(x+k-5,y+15),(x+k-8,y+14)],1.2,'au',2)
-    else:
-        for k in(-3,4): c.l([(x+k,y+10),(x+k,91)],1.6,'au',1); c.l([(x+k-2,90.5),(x+k+4,90.5)],1.4,'au',2)
-    m=c.f([(x-15,y+1),(x-8,y-8),(x+3,y-12),(x+12,y-8),(x+13,y+2),(x+6,y+10),(x-4,y+11),(x-12,y+7)],'cw',.2,8)
-    c.shift(c.ell(x+7,y+2,5,6),1,m)
-    hx,hy=x+13+lean*.5,y-16+max(0,lean*.7)
-    c.f([(hx-9,hy+11),(hx-8,hy),(hx-2,hy-7),(hx+5,hy-5),(hx+8,hy+2),(hx+4,hy+9),(hx,hy+13)],'cw',.4,6)
-    for k in range(3): c.f([(hx-6+k*2,hy-3-k),(hx-12+k*2,hy-9-k*2),(hx-2+k*2,hy-6)],'cw',.2,2,False)     # topete
-    # bico com moeda
-    c.f([(hx+6,hy-3),(hx+17,hy+1),(hx+18,hy+4),(hx+7,hy+3)],'au',-.6,3); c.f([(hx+6,hy+3),(hx+15,hy+4),(hx+7,hy+7)],'au',-1.6,2)
-    if i!=5: c.e(hx+17,hy+6,3.4,3.4,'au',1.2,3); c.px(hx+17,hy+6,'au',2); c.px(hx+16,hy+4,'au',5)
-    else: c.e(hx+27,hy-6,3.4,3.4,'au',1.2,3); c.px(hx+26,hy-8,'au',5)
-    # venda de ladrao
-    c.f([(hx-9,hy-3),(hx+8,hy-4),(hx+8,hy+1),(hx-9,hy+2)],'crm',.2,3,False); c.f([(hx-9,hy-1),(hx-18,hy-5),(hx-16,hy),(hx-19,hy+5),(hx-8,hy+2)],'crm',-.3,2)
-    if i==5: c.l([(hx+1,hy-2),(hx+5,hy)],1.2,'lin',4)
-    else: c.flat(c.ell(hx+3.5,hy-1,2.3,2),'lin',4); c.px(hx+4,hy-1,'coal',0); c.px(hx+4,hy-2,'coal',0)
-    # bolsa a tiracolo
-    c.l([(x-6,y-7),(x+9,y+4)],1.5,'lea',1); c.f([(x+3,y+2),(x+11,y+1),(x+13,y+9),(x+7,y+12),(x+2,y+9)],'lea',.6,4); c.px(x+7,y+5,'au',4); c.px(x+8,y+5,'au',3)
+    x,y,a,ar,l=[(54,62,0,0,0),(54,63,0,0,0),(47,52,1,1,-3),(68,58,1,1,9),(60,48,2,1,0),(46,56,1,1,-7)][i]
+    c=S(W,H); hx,hy=x+15+l*.6,y-19+max(0,l*.8); w=[0,1,0,0,0,0][i]
+    if a:
+        s=-1 if a==1 else 1; pt=[(x+3,y-9)]
+        for k in range(5): pt+=[(x+13+k*4,y+s*(31-k*5)-6),(x+11+k*3,y+s*(20-k*4)-5)]
+        c.f(pt+[(x+12,y+2)],'cw',-1.1,5,False)
+    # cauda em leque
+    for k in range(4): c.f([(x-10,y+4),(x-27-k%2*3,y+10+k*4-l*.7),(x-30-k%2*3,y+14+k*4-l*.7),(x-23,y+15+k*4-l*.7),(x-7,y+12)],'cw',-.9+k*.35,3)
+    # pernas com escama e garras
+    for k,q in((7,-.8),(-2,.3)):
+        if ar:
+            p=(x+k-3+l*.6,y+22); c.f([(x+k-5,y+8),(x+k+5,y+8),(x+k,y+17)],'cw',q,3); c.l([(x+k,y+15),p],2.2,'au',2)
+            for d in(-4,0,4): c.l([p,(p[0]+d+1,p[1]+5),(p[0]+d-1,p[1]+7)],1.5,'au',2+(q>0))
+        else:
+            c.f([(x+k-6,y+6),(x+k+6,y+6),(x+k+1,y+19),(x+k-3,y+18)],'cw',q+.2,4); c.l([(x+k,y+17),(x+k+1,89)],2.4,'au',2 if q>0 else 1)
+            for z in(80,84): 
+                if z>y+18: c.px(x+k,z,'au',0)
+            for d in(-4,4,8): c.l([(x+k+1,88),(x+k+1+d,90.6)],1.8,'au',3 if q>0 else 1); c.px(x+k+1+d,90,'coal',1)
+    if ar: saco(c,x+4+l*.6,min(y+32,81),.8)
+    # saco nas costas
+    if not a: saco(c,x-17,y-9+w,1.0)
+    m=c.f([(x-15,y+2),(x-9,y-10),(x+3,y-16),(x+14,y-12),(x+17,y),(x+12,y+11),(x,y+15),(x-11,y+11)],'cw',.15,11)
+    # penas do peito
+    for r0 in range(3):
+        for k in range(3): p=(x+6+k*4-r0*1.5,y-5+r0*5+k%2); c.l([(p[0]-2,p[1]),(p[0],p[1]+2.4),(p[0]+2,p[1])],1.1,'cw',4 if k else 3,m)
+    # cabeca
+    c.f([(hx-11,hy+12),(hx-9,hy-1),(hx-3,hy-8),(hx+5,hy-7),(hx+9,hy),(hx+6,hy+9),(hx+2,hy+15)],'cw',.5,7)
+    # bico grande e torto
+    ab=3 if i in(3,5) else 0
+    c.f([(hx+5,hy+4),(hx+14,hy+5+ab),(hx+18,hy+7+ab),(hx+12,hy+9+ab),(hx+4,hy+8)],'au',-1.5,3)
+    if ab: c.f([(hx+7,hy+4),(hx+14,hy+4),(hx+14,hy+5+ab),(hx+8,hy+6)],'crm',.4,2)
+    c.f([(hx+4,hy-4),(hx+12,hy-4),(hx+20,hy),(hx+23,hy+7),(hx+19,hy+5),(hx+12,hy+5),(hx+5,hy+5)],'au',-.2,5); c.px(hx+11,hy-1,'au',0); c.px(hx+12,hy-1,'au',0)
+    # capuz vermelho com ponta e lenco no pescoco
+    c.f([(hx+8,hy-5),(hx+4,hy-11),(hx-5,hy-13),(hx-16,hy-17-w*2-l*.3),(hx-13,hy-7),(hx-13,hy+4),(hx-11,hy+13),(hx-2,hy+12),(hx-5,hy+4),(hx-3,hy-3)],'crm',.2,6)
+    c.l([(hx+7,hy-5),(hx-2,hy-3),(hx-4,hy+4),(hx-2,hy+11)],1.3,'crm',4)
+    c.f([(hx-14,hy+9),(hx-2,hy+10),(hx+8,hy+11),(hx+4,hy+17),(hx-6,hy+17),(hx-14,hy+14)],'crm',-.1,4); c.f([(hx-11,hy+12),(hx-22-abs(l),hy+13-w*2),(hx-17,hy+16),(hx-23-abs(l),hy+20-w),(hx-10,hy+17)],'crm',-.6,3)
+    # olho
+    if i==5: c.l([(hx,hy-3),(hx+5,hy+1)],1.4,'lin',4); c.l([(hx+5,hy-3),(hx,hy+1)],1.4,'lin',4)
+    else: c.flat(c.ell(hx+2.6,hy-.6,3.3,3),'au',5); c.flat(c.ell(hx+3.8,hy-.4,1.4,1.6),'coal',0); c.l([(hx-1.5,hy-3.6),(hx+6.5,hy-2)],1.8,'cw',0)
+    # colar de coisas roubadas: chave e anel
+    c.l([(hx-6,hy+17),(hx+1,hy+22),(hx+7,hy+15)],1.1,'st',4); c.e(hx+1,hy+23,2.2,2.2,'au',1,2); c.l([(hx+1,hy+25),(hx+1,hy+30)],1.4,'au',3); c.px(hx+2,hy+29,'au',3)
+    if i==5: moeda(c,hx+28,hy-6); moeda(c,hx+24,hy+17)
+    elif i!=3: moeda(c,hx+22,hy+8)
     # asa da frente
-    if a==0:
-        w=c.f([(x-13,y-2),(x-4,y-8),(x+4,y-4),(x+2,y+4),(x-8,y+8),(x-22,y+9)],'cw',.7,5)
-        for k in(0,1): c.fold([(x-17+k*3,y+7-k*3),(x-3+k*2,y+2-k*3)],-1,w)
+    if not a:
+        for k in range(4): c.f([(x-9+k,y-5+k*2),(x+2,y+1+k*2.4),(x-14+k*3,y+14+k*1.2),(x-26+k*5,y+15+k*2)],'cw',-.3+k*.3,3)
+        v=c.f([(x-13,y-6),(x-3,y-12),(x+6,y-7),(x+5,y+3),(x-4,y+9),(x-14,y+8)],'cw',.8,6)
+        for a0 in range(2):
+            for k in range(3): c.l([(x-11+k*5+a0*2,y-1+a0*4),(x-9+k*5+a0*2,y+1.6+a0*4),(x-7+k*5+a0*2,y-1+a0*4)],1.1,'cw',2,v)
     else:
-        s=-1 if a==1 else 1; q=[(x+3,y-5),(x-1,y+s*16-3),(x-7,y+s*29-3),(x-12,y+s*23-3),(x-16,y+s*25-2),(x-18,y+s*17-2),(x-22,y+s*16),(x-19,y+s*7),(x-10,y+3)]
-        w=c.f(q,'cw',.7,7)
-        for k in range(3): c.fold([(x-8-k*5,y+s*(24-k*5)-3),(x-4-k*2,y+s*6-2)],-1,w)
+        s=-1 if a==1 else 1
+        for k in range(6):      # remiges separadas
+            p=(x-4-k*4.4,y+s*(34-k*4.6)-6); b=(x-1-k*2.2,y+s*6-3); d=(p[0]-b[0],p[1]-b[1])
+            c.f([(b[0]+3.4,b[1]),(b[0]+d[0]*.6+4,b[1]+d[1]*.6),p,(b[0]+d[0]*.6-3,b[1]+d[1]*.6),(b[0]-3,b[1])],'cw',.2+k%2*.6,3)
+        v=c.f([(x+6,y-8),(x+2,y+s*14-6),(x-8,y+s*15-5),(x-17,y+s*9-3),(x-12,y+3),(x-2,y+3)],'cw',1,6); c.l([(x+4,y-6),(x+1,y+s*12-6)],1.4,'cw',5,v)
+        for k in range(3): c.l([(x-4-k*4,y+s*11-5),(x-4-k*3,y+s*6-3)],1.1,'cw',2,v)
     return c.out()
 
 # ---------- javali de musgo ----------
@@ -171,7 +286,7 @@ def javali(i):
     if i in(2,3): c.l([(hx+28,hy+4),(hx+32,hy+3)],1.3,'lin',4); c.l([(hx+28,hy+7),(hx+31,hy+9)],1.3,'lin',3)
     return c.out()
 
-INIMIGOS={'gosma_de_musgo':gosma,'lobo_cinzento':lobo,'corvo_ladrao':corvo,'javali_de_musgo':javali}
+INIMIGOS={'gosma_de_musgo':gosma,'lobo_cinzento':lobo,'lobo_alfa':alfa,'corvo_ladrao':corvo,'javali_de_musgo':javali}
 # ---------- variacoes por troca de cor ----------
 def com(cores,f):
     def g(i):
@@ -180,7 +295,6 @@ def com(cores,f):
         finally: R.update(antes)
     return g
 INIMIGOS['javali_seco']=com({'mus':hexs('2a1c12 4a3320 73552f 9c7b42 c4a25c e6cd8c')},javali)   # musgo seco, depois do vapor
-INIMIGOS['lobo_alfa']=com({'wf':hexs('0e0a14 1e1626 352538 543a4c 7d5a66 b8949a')},lobo)
 
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','inimigos')
