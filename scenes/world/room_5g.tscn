@@ -24,6 +24,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/cobrador_de_metas.tres" id="cobrador_de_metas_tres"]
 [ext_resource type="Resource" path="res://data/enemies/gerente_de_garras.tres" id="gerente_de_garras_tres"]
+[ext_resource type="Resource" path="res://data/enemies/superintendente_do_abismo.tres" id="superintendente_do_abismo_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/5g_superintendente.tres" id="5g_superintendente_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5g_png")
@@ -505,6 +507,20 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("minotauro_da_seguran
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 0, 1.6)
 id = &"5g_gerente"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("gerente_de_garras_tres")])
+
+[node name="Superintendent" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -1.9)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Superintendent" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -3.6)
+id = &"5g_superintendente"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("superintendente_do_abismo_tres")])
+patrol_range = 0.0
+challenge = ExtResource("5g_superintendente_tres")
+wake_point = NodePath("../../ExaminePoints/Superintendent")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.7)

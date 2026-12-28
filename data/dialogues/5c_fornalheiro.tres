@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/fornalheiro.tres" id="fornalheiro"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("fornalheiro")
+text = "Trezentos anos queimando relatório. Ninguém nunca leu um. Nem eu."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Fogo no peito e chaminé nas costas. Amigo, você precisa é de uma revisão.",
+&"rael": "Um peito que queima há séculos. Finalmente alguém me entende.",
+&"anderson": "Superaquecimento crônico. Desliga, espera dez segundos e liga de novo."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("fornalheiro")
+text = "Acabou o relatório. Hoje eu queimo é visita."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele derrama óleo e depois acende com os dois punhos. Fogo não machuca o Fornalheiro: cura. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

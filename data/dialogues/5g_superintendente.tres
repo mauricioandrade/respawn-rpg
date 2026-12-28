@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/superintendente.tres" id="superintendente"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("superintendente")
+text = "Pare. Tudo que passa por aqui leva o meu carimbo. Papel, porta e gente."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Doutor, eu só vim completar o tanque. Carimba a notinha e a gente encerra.",
+&"dodo": "Eu carimbo caderno há vinte anos. O meu tem estrelinha.",
+&"daniel": "Chefe opcional do lado do chefe obrigatório. Isso é conteúdo de fim de jogo.",
+&"gustavo": "Moço, carimbo em mim só se for de quitado.",
+&"serginho": "Com um carimbo desses, eu etiquetava o estoque inteiro num dia.",
+&"rael": "Tão grande, tão sozinho, tão burocrático. Quem te machucou?",
+&"mauricio": "Sem reconhecimento de firma, esse carimbo não vale nada. Eu recorro.",
+&"anderson": "Almofada verde? Essa tinta saiu de linha há duzentos anos.",
+&"pedro": "Olha o tamanho dessa marreta! Isso é treino de ombro ou é maldade?"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("superintendente")
+text = "Indeferido. Próximo."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A Vistoria dele suga magia, mas dá para interromper. Quando ele se irrita, proíbe itens."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Guarde uma ação para o Carimbo Final. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

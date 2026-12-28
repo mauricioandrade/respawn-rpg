@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/fornalheiro.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/murro.tres" id="fx_murro"]
+[ext_resource type="Resource" path="res://data/effects/golfada.tres" id="fx_golfada"]
+[ext_resource type="Resource" path="res://data/effects/dois_punhos.tres" id="fx_dois_punhos"]
+[ext_resource type="Resource" path="res://data/effects/fole.tres" id="fx_fole"]
+[ext_resource type="Resource" path="res://data/effects/fosforada.tres" id="fx_fosforada"]
+
+[sub_resource type="Resource" id="murro_de_bigorna"]
+script = ExtResource("2")
+id = &"murro_de_bigorna"
+display_name = "Murro de Bigorna"
+power = 38.0
+effect = ExtResource("fx_murro")
+
+[sub_resource type="Resource" id="oleo_na_caldeira"]
+script = ExtResource("2")
+id = &"oleo_na_caldeira"
+display_name = "Óleo na Caldeira"
+power = 28.0
+effect = ExtResource("fx_golfada")
+floor_effect = 1
+
+[sub_resource type="Resource" id="dois_punhos"]
+script = ExtResource("2")
+id = &"dois_punhos"
+display_name = "Dois Punhos"
+power = 49.0
+effect = ExtResource("fx_dois_punhos")
+is_heavy = true
+floor_effect = 2
+
+[sub_resource type="Resource" id="sopro_do_fole"]
+script = ExtResource("2")
+id = &"sopro_do_fole"
+display_name = "Sopro do Fole"
+power = 0.0
+effect = ExtResource("fx_fole")
+heal_ratio = 0.05
+taunt = "Mais relatório! MAIS!"
+
+[sub_resource type="Resource" id="fagulha"]
+script = ExtResource("2")
+id = &"fagulha"
+display_name = "Fagulha"
+power = 4.0
+effect = ExtResource("fx_fosforada")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("murro_de_bigorna"), SubResource("oleo_na_caldeira"), SubResource("dois_punhos")])
+announcement = "A fornalha acende."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("sopro_do_fole"), SubResource("murro_de_bigorna"), SubResource("oleo_na_caldeira"), SubResource("dois_punhos")])
+announcement = "A pressão da caldeira passou do limite!"
+
+[resource]
+script = ExtResource("1")
+id = &"fornalheiro"
+display_name = "Fornalheiro"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 590.0
+attack = 60.0
+defense = 19.0
+level = 18
+experience = 150
+coins = 120
+fire_multiplier = 0.0
+fire_heal_ratio = 0.01
+extra_move = SubResource("fagulha")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

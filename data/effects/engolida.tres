@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.wav" id="som_mordida"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/presas.png" id="presas"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 2
+start = 0.3
+sound = ExtResource("som_papel")
+sheet = ExtResource("papel")
+frames = 4
+fps = 14.0
+duration = 0.3
+loop_from = 0
+anchor = 0.5
+offset = Vector3(2.0, 0, 0.5)
+copies = 8
+interval = 0.04
+spread = Vector3(0.3, 0.5, 0.1)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.62
+sound = ExtResource("som_mordida")
+sheet = ExtResource("presas")
+frames = 6
+fps = 18.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.7)
+glow = 1.4
+sparks = 14
+spark_color = Color(0.89, 0.31, 0.25, 1)
+shake = 0.22
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.66
+hit_stop = 0.07
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

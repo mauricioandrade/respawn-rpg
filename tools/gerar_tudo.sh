@@ -15,6 +15,7 @@ python3 inimigos_regiao3.py
 python3 inimigos_regiao4.py
 python3 inimigos_regiao5.py
 python3 mitologicos.py
+python3 gigantes.py
 python3 generais.py
 python3 rival.py
 python3 diretora.py

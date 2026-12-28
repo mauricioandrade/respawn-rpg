@@ -94,6 +94,8 @@ Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar, o es
 
 Os inimigos comuns da região 5 (Estagiário do Inferno, Minotauro da Segurança, Caveira de Plantão, Cobrador de Metas e Gerente de Garras, com a versão do paletó em chamas) saem de `tools/inimigos_regiao5.py`. O piso, o basalto, as entradas, as baias, a cafeteira, os cartazes, o mural, as armaduras, o castelo ao longe e as peças das três entradas saem de `tools/castelo.py`. As lutas do castelo usam `scenes/battle/battle_castelo.tscn`.
 
+Os três gigantes do castelo (Fornalheiro, Superintendente do Abismo e Devorador de Currículos) saem de `tools/gigantes.py`, em 12 quadros de 224x160, com as mesmas regras das criaturas mitológicas.
+
 Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. Os efeitos das últimas habilidades dos heróis saem de `tools/efeitos_castelo.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
 
 O Rei Demônio, em três folhas, uma por etapa, e o Expedito também saem de `tools/generais.py`, com os retratos. A antessala e o trono saem de `tools/castelo.py`, e a luta usa `scenes/battle/battle_trono.tscn`.

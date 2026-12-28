@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/devorador.tres" id="devorador"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("devorador")
+text = "Currículo... Experiência... Pretensão salarial... NHAC!"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Come papel, come gravata... Só não come o que presta. Igual ao RH do posto.",
+&"dodo": "Comeu o trabalho do colega. Essa desculpa eu já ouvi, mas com cachorro.",
+&"daniel": "Mandei currículo para oitenta lugares. Agora eu sei onde foi parar.",
+&"gustavo": "Uai, então é por isso que nunca me ligaram de volta!",
+&"serginho": "Boca aberta desse tamanho e ninguém pôs plaquinha de cuidado.",
+&"rael": "Cinco olhos e nenhum leu a minha carta de apresentação.",
+&"mauricio": "Destruição de documento alheio. Artigo 305. E com a boca cheia.",
+&"anderson": "É uma fragmentadora. Orgânica, sem manutenção e fora da garantia.",
+&"pedro": "Só papel? Cadê a proteína, monstro? Assim não cresce!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("devorador")
+text = "O senhor... tem... PERFIL! Vai para o banco de talentos!"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele engole a última habilidade que você usou, e ela fica trancada. Defender evita a trava."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "As mordidas curam o Devorador. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

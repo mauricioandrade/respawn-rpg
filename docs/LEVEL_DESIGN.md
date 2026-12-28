@@ -126,11 +126,11 @@ O espelho da 4G vira passagem depois do Rival. O herói chega por volta do níve
 |---|---|---|
 | 5A Ponte | 36 x 12 | Sem luta. Fosso de lava, o castelo aceso ao longe e as três entradas. Cada herói abre só a sua, com a habilidade de mapa. A porta de serviço leva à Ala do Óleo |
 | 5B Portão da Frente | 24 x 14 | Entrada opcional. Minotauro com Estagiário. Recepção com catracas, crachás que ninguém buscou e o quadro do funcionário do século. O balcão ensina Professor Titular (Dodo), Fim de Expediente (Serginho) ou Até a Falha (Pedro) |
-| 5C Fornalhas | 24 x 14 | Entrada opcional. Cobrador com Estagiário. Caldeiras alimentadas a relatório, esteira e canos. A caldeira ensina Completa Aí (Binga), Deu Match (Rael) ou Coquetel CMYK (Anderson) |
+| 5C Fornalhas | 24 x 14 | Entrada opcional. Cobrador com Estagiário. Caldeiras alimentadas a relatório, esteira e canos. A caldeira ensina Completa Aí (Binga), Deu Match (Rael) ou Coquetel CMYK (Anderson). No fundo, o Fornalheiro, gigante opcional |
 | 5D Cripta | 24 x 14 | Entrada opcional. Duas Caveiras. Arquivo de quem nunca se aposentou, em gavetas que são túmulos. A gaveta aberta ensina Conta Smurf (Daniel), Flecha Perdida (Gustavo) ou Pena Perpétua (Mauricio) |
-| 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Estagiário com Caveira; Cobrador com Estagiário |
+| 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Estagiário com Caveira; Cobrador com Estagiário. Entre as baias, o Devorador de Currículos, gigante opcional |
 | 5F Fogueira | 16 x 12 | Fogueira, última filial do Cogu e o mural com recados dos outros oito heróis |
-| 5G Ala da Guarda | 36 x 14 | Minotauro com Caveira, Minotauro com Cobrador e o Gerente de Garras, a Prova da região. No fim, a porta de nove fechaduras do General, que abre depois do Gerente |
+| 5G Ala da Guarda | 36 x 14 | Minotauro com Caveira, Minotauro com Cobrador e o Gerente de Garras, a Prova da região. No fim, a porta de nove fechaduras do General, que abre depois do Gerente. Na frente das armaduras, o Superintendente do Abismo, gigante opcional |
 | 5H Sala do General | 28 x 14 | Fogueira na entrada e o general de quem está jogando. A decoração muda com o herói: posto (Binga), sala de aula (Dodo), arena de jogo (Daniel), mural de cobrança (Gustavo), estoque e fila do INSS (Serginho), serraria (Rael), tribunal (Mauricio), assistência técnica (Anderson) ou academia (Pedro). No fundo, a porta da antessala, que abre depois do general |
 | 5I Antessala | 24 x 14 | A última fogueira. Rádio de pilha tocando uma estação da Terra, uniforme de frentista passado e nove fichas na mesa. Ler o crachá revela quem é o Rei e abre a porta do trono |
 | 5J Trono | 28 x 14 | O Rei Demônio, num trono feito de bomba de gasolina. Depois da luta, o Expedito aparece de uniforme, e o Deus oferece a escolha do final. Quem ficar pensando pode falar com ele de novo |

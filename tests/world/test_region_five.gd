@@ -19,6 +19,12 @@ const ROUTES: Array[Array] = [
 	["mauricio", "Crypt", "Intimar", "room_5d", "Drawer", &"pena_perpetua"],
 ]
 const WAYS: Array[String] = ["Gate", "Furnace", "Crypt"]
+## Sala, nome do gigante nela, luta e inimigo.
+const GIANTS: Array[Array] = [
+	["room_5c", "Furnace", &"5c_fornalheiro", &"fornalheiro"],
+	["room_5e", "Devourer", &"5e_devorador", &"devorador_de_curriculos"],
+	["room_5g", "Superintendent", &"5g_superintendente", &"superintendente_do_abismo"],
+]
 const FAST: float = 20.0
 const TALK_TIMEOUT: float = 30.0
 
@@ -93,7 +99,26 @@ func test_camp_is_between_the_two_wings() -> void:
 	assert_not_null(_open("room_5h").get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN), "outra na porta do general")
 	for id: String in ["room_5e", "room_5g"]:
 		assert_null(_open(id).get_node_or_null("Props/Campfire"), id)
-	assert_eq(_open("room_5g").get_node("Encounters").get_child_count(), 3)
+	# As três do caminho e o Superintendente, que é opcional.
+	assert_eq(_open("room_5g").get_node("Encounters").get_child_count(), 4)
+
+
+func test_giants_fight_only_when_challenged(giant: Array = use_parameters(GIANTS)) -> void:
+	var room := _open(giant[0])
+	var point: ExaminePoint = room.get_node("ExaminePoints/%s" % giant[1])
+	var encounter: Encounter = room.get_node("Encounters/%s" % giant[1])
+	assert_eq(encounter.id, giant[2])
+	assert_eq(encounter.enemies[0].id, giant[3])
+	assert_eq(encounter.wake_point, point, "não basta passar perto")
+	assert_eq(encounter.patrol_range, 0.0)
+	assert_true(point.used.has_connections())
+	for hero: StringName in WorldRooms.HEROES:
+		var can_enter: bool = giant[0] != "room_5c" or hero in [&"binga", &"rael", &"anderson"]
+		for line: DialogueLine in encounter.challenge.lines_for(hero):
+			assert_true(not can_enter or line.text_for(hero) != "", "%s sem fala" % hero)
+	GameState.progress.clear(giant[2])
+	var quiet := _open(giant[0])
+	assert_false((quiet.get_node("ExaminePoints/%s" % giant[1]) as ExaminePoint).is_active, "vencido, não chama mais")
 
 
 func test_board_talks_every_time() -> void:

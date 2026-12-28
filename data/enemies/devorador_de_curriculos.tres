@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/devorador_de_curriculos.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/garrada.tres" id="fx_garrada"]
+[ext_resource type="Resource" path="res://data/effects/engolida.tres" id="fx_engolida"]
+[ext_resource type="Resource" path="res://data/effects/boca_inteira.tres" id="fx_boca_inteira"]
+[ext_resource type="Resource" path="res://data/effects/bocada.tres" id="fx_bocada"]
+[ext_resource type="Resource" path="res://data/effects/mordida.tres" id="fx_mordida"]
+
+[sub_resource type="Resource" id="garra_de_selecao"]
+script = ExtResource("2")
+id = &"garra_de_selecao"
+display_name = "Garra de Seleção"
+power = 40.0
+effect = ExtResource("fx_garrada")
+
+[sub_resource type="Resource" id="engole_curriculo"]
+script = ExtResource("2")
+id = &"engole_curriculo"
+display_name = "Engole Currículo"
+power = 30.0
+effect = ExtResource("fx_engolida")
+lock_turns = 2
+
+[sub_resource type="Resource" id="boca_inteira"]
+script = ExtResource("2")
+id = &"boca_inteira"
+display_name = "Boca Inteira"
+power = 49.0
+effect = ExtResource("fx_boca_inteira")
+is_heavy = true
+drain = 0.4
+
+[sub_resource type="Resource" id="mastigar"]
+script = ExtResource("2")
+id = &"mastigar"
+display_name = "Mastigar"
+power = 36.0
+effect = ExtResource("fx_bocada")
+drain = 0.6
+
+[sub_resource type="Resource" id="lambida"]
+script = ExtResource("2")
+id = &"lambida"
+display_name = "Lambida"
+power = 4.0
+effect = ExtResource("fx_mordida")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("garra_de_selecao"), SubResource("engole_curriculo"), SubResource("boca_inteira")])
+announcement = "A boca se abre de um lado ao outro."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("mastigar"), SubResource("engole_curriculo"), SubResource("boca_inteira")])
+announcement = "A fome apertou!"
+
+[resource]
+script = ExtResource("1")
+id = &"devorador_de_curriculos"
+display_name = "Devorador de Currículos"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 620.0
+attack = 60.0
+defense = 18.0
+level = 18
+experience = 150
+coins = 120
+extra_move = SubResource("lambida")
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])

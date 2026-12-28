@@ -24,6 +24,8 @@
 [ext_resource type="Resource" path="res://data/enemies/estagiario_do_inferno.tres" id="estagiario_do_inferno_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/cobrador_de_metas.tres" id="cobrador_de_metas_tres"]
+[ext_resource type="Resource" path="res://data/enemies/devorador_de_curriculos.tres" id="devorador_de_curriculos_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/5e_devorador.tres" id="5e_devorador_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5e_png")
@@ -509,6 +511,20 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("caveira_de_plantao_t
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8, 0, 1.6)
 id = &"5e_cobrador"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("cobrador_de_metas_tres"), ExtResource("estagiario_do_inferno_tres")])
+
+[node name="Devourer" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -1.7)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Devourer" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, -3.4)
+id = &"5e_devorador"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("devorador_de_curriculos_tres")])
+patrol_range = 0.0
+challenge = ExtResource("5e_devorador_tres")
+wake_point = NodePath("../../ExaminePoints/Devourer")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.7)

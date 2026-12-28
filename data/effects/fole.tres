@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/vento.wav" id="som_vento"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_vento")
+sheet = ExtResource("aura")
+frames = 10
+fps = 16.0
+stands = true
+glow = 1.5
+light_color = Color(1, 0.6, 0.25, 1)
+light_energy = 2.8
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sound = ExtResource("som_fogo")
+sheet = ExtResource("fogo")
+frames = 6
+fps = 14.0
+duration = 0.8
+loop_from = 0
+stands = true
+offset = Vector3(0.6, 0, 0.8)
+copies = 5
+interval = 0.06
+spread = Vector3(2.4, 0, 0.3)
+glow = 1.5
+shake = 0.12
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.3
+hit_time = 0.8
+dim = 0.3
+zoom = 0.2
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

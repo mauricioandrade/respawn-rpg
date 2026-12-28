@@ -229,6 +229,28 @@ Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% e
 | Hepson (Anderson) | 520 |
 | Cariri (Pedro) | 520 |
 
+### Gigantes opcionais
+Três lutas fora do caminho, que só começam quando o herói desafia. Não dá para fugir delas. Medição à parte, em Aventura, com 150 lutas por casa, vida cheia, três poções e a última habilidade. Vitórias nos níveis 18 e 20:
+
+| Herói | Fornalheiro | Devorador de Currículos | Superintendente do Abismo |
+|---|---|---|---|
+| Dodo | não entra | 53% e 74% | 70% e 79% |
+| Binga | 97% e 99% | 97% e 99% | 48% e 76% |
+| Daniel | não entra | 51% e 65% | 25% e 33% |
+| Gustavo | não entra | 93% e 99% | 69% e 77% |
+| Serginho | não entra | 80% e 87% | 71% e 81% |
+| Rael | 99% e 98% | 95% e 98% | 93% e 97% |
+| Mauricio Joker | não entra | 75% e 96% | 74% e 87% |
+| Anderson Cagnin | 38% e 71% | 53% e 79% | 67% e 67% |
+| Pedro Polises | não entra | 85% e 96% | 79% e 93% |
+
+O Fornalheiro fica nas Fornalhas, onde só entram Binga, Rael e Anderson.
+
+- **Fornalheiro:** derrama óleo e acende com o golpe forte. O fogo cura 1% da vida dele por turno.
+- **Devorador de Currículos:** tranca a última habilidade usada e se cura com parte do dano que causa.
+- **Superintendente do Abismo:** suga magia, derruba barreira e, com 40% da vida, proíbe itens.
+- **Nenhum golpe deles passa de 60% da vida**, nem no Binga, o mais frágil. O teste confere isso no nível 17.
+
 ### Rei Demônio
 `tests/simulation/test_king_fight.gd` joga a luta com cada herói no nível 20, descansado na fogueira da 5I, com três poções e a última habilidade. Vitórias do jogador simulado:
 
@@ -258,6 +280,9 @@ A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador
 | Caveira de Plantão | 64 | 35 | 16 |
 | Cobrador de Metas | 76 | 34 | 18 |
 | Gerente de Garras | 245 | 68 | 64 (20 com o paletó em chamas) |
+| Fornalheiro | 590 | 60 | 19 |
+| Devorador de Currículos | 620 | 60 | 18 |
+| Superintendente do Abismo | 630 | 62 | 20 |
 
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |

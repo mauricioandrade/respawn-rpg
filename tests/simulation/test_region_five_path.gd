@@ -41,6 +41,8 @@ const GENERALS: Dictionary[StringName, String] = {
 	&"anderson": "hepson",
 	&"pedro": "cariri",
 }
+## Lutas opcionais, fora do caminho.
+const GIANTS: Array[String] = ["fornalheiro", "devorador_de_curriculos", "superintendente_do_abismo"]
 const TOLERANCE: float = 7.0
 ## Vitória contra o general. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
@@ -168,6 +170,22 @@ func test_no_blow_takes_more_than_the_limit() -> void:
 				for move: EnemyMoveData in enemy.moves:
 					# Três usos do mesmo golpe já é luta mais longa que a meta.
 					var blow: float = (move.power + 2.0 * move.power_per_use) * move.dry_multiplier * rally * config.max_variation
+					blow *= enemy.attack / (enemy.attack + progress.stats.defense)
+					assert_lte(blow / progress.stats.life, BLOW_LIMIT, "%s / %s" % [id, move.display_name])
+
+
+## O mesmo para os três gigantes opcionais. Eles não sobem a força, mas têm golpe que cresce.
+func test_no_giant_blow_takes_more_than_the_limit() -> void:
+	var config: CombatConfig = load("res://data/combat_config.tres")
+	for id: StringName in HEROES:
+		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
+		var progress := HeroProgress.new(hero.battle, load("res://data/campaign_config.tres"))
+		progress.restore(_arrival(hero, id))
+		for foe: String in GIANTS:
+			var enemy: EnemyData = load("res://data/enemies/%s.tres" % foe)
+			for phase: EnemyPhaseData in enemy.phases:
+				for move: EnemyMoveData in phase.moves:
+					var blow: float = (move.power + 2.0 * move.power_per_use) * move.dry_multiplier * config.max_variation
 					blow *= enemy.attack / (enemy.attack + progress.stats.defense)
 					assert_lte(blow / progress.stats.life, BLOW_LIMIT, "%s / %s" % [id, move.display_name])
 

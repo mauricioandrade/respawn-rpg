@@ -89,7 +89,7 @@ func test_hydra_guards_the_chest() -> void:
 
 
 func test_every_sheet_stands_on_the_ground() -> void:
-	for id: String in ["gosma_de_musgo", "dragao_da_reserva", "minotauro_perdido", "hidra_do_lago"]:
+	for id: String in ["gosma_de_musgo", "dragao_da_reserva", "minotauro_perdido", "hidra_do_lago", "fornalheiro", "devorador_de_curriculos", "superintendente_do_abismo"]:
 		var sheet: Texture2D = (load("res://data/enemies/%s.tres" % id) as EnemyData).battle_sheet
 		var frame := Rect2i(0, 0, sheet.get_width() / FrameSet.of_enemy(sheet).count, sheet.get_height())
 		var used: Rect2i = sheet.get_image().get_region(frame).get_used_rect()
