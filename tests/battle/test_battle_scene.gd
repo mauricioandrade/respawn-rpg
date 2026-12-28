@@ -568,3 +568,11 @@ func _bulk(id: String) -> float:
 	add_child_autofree(unit)
 	unit.setup(_enemy(id).battle_sheet, true)
 	return unit.bulk
+
+
+func test_long_move_names_spread_instead_of_overlapping() -> void:
+	var other := Vector2(180, 60)
+	assert_eq(BattleUI.clear_of(Vector2(100, 58), 98.0, other, 98.0), Vector2(180.0 - 98.0 - BattleUI.PLATE_GAP, 58), "nomes compridos: abre")
+	assert_eq(BattleUI.clear_of(Vector2(100, 58), 70.0, other, 70.0), Vector2(100, 58), "nomes curtos: fica")
+	assert_eq(BattleUI.clear_of(Vector2(170, 20), 98.0, other, 98.0), Vector2(170, 20), "já está bem acima: fica")
+	assert_eq(BattleUI.clear_of(Vector2(170, 58), 0.0, other, 98.0), Vector2(170, 58), "sem golpe anunciado: fica")

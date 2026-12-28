@@ -78,7 +78,7 @@ Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. Os i
 
 As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa aceitam quadro de qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
 
-**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a das regiões 1 a 3 e dos gigantes do castelo: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve às outras regiões; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
+**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a das regiões 1 a 4 e dos gigantes do castelo: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve às outras regiões; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
 Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
 
@@ -88,7 +88,7 @@ Os inimigos da região 3 (Minhoca de Graxa, Besouro de Betume, Boi de Carga, Dia
 
 A areia das salas, a poça de óleo, a chapa enferrujada, o cacto, a ossada, o manômetro, as placas, a planta dos oleodutos e as peças das três rotas (portas, painel, bigorna, carroça e mala) saem de `tools/deserto.py`. As lutas do deserto usam `scenes/battle/battle_deserto.tscn`. O óleo e o fogo no chão da batalha são montados em `scenes/battle/floor_view.gd`, e os efeitos deles saem de `tools/efeitos.py`.
 
-Os inimigos da região 4 (Alma na Fila, Vela Penada, Guarda da Cripta, Escrivão de Chifre e Carcereiro das Almas) saem de `tools/inimigos_regiao4.py`. O Rival sai de `tools/rival.py`, que escurece a folha de cada herói e põe um contorno azul: quem mudar um herói deve gerar o Rival de novo.
+Os inimigos da região 4 (Alma na Fila, Vela Penada, Guarda da Cripta, Escrivão de Chifre e Carcereiro das Almas) saem de `tools/inimigos_torre.py`, em 12 quadros. `tools/inimigos_regiao4.py` guarda só as peças que os outros geradores reaproveitam. O Rival sai de `tools/rival.py`, que escurece a folha de cada herói e põe um contorno azul: quem mudar um herói deve gerar o Rival de novo.
 
 Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar, o espelho e as peças das três rotas (estantes, mesa, polias, painel, balcão e catracas) saem de `tools/torre.py`, junto com a lápide que marca quem o Guarda protege. As lutas da torre usam `scenes/battle/battle_torre.tscn`. As velas de chama azul são a cena `scenes/world/props/soul_candles.tscn`.
 

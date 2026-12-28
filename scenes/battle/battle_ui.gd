@@ -15,6 +15,10 @@ const LINE_STEP: float = 13.0
 ## Canto da placa dos inimigos enormes, logo abaixo da mensagem.
 const PLATE_TOP: float = 30.0
 const PLATE_SIDE: float = 4.0
+## Duas placas com essa diferença de altura não se tocam.
+const PLATE_HEIGHT: float = 20.0
+## Espaço entre os nomes de duas placas vizinhas.
+const PLATE_GAP: float = 2.0
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
@@ -58,7 +62,17 @@ func place_plate(index: int, head: Vector3, is_big: bool = false) -> void:
 	var place: Vector2 = (_to_screen(head) - Vector2(60, 24)).round()
 	if is_big:
 		place = Vector2(PLATE_SIDE, PLATE_TOP)
+	for i: int in index:
+		var other: EnemyPlate = _plates[i]
+		place = clear_of(place, _plates[index].text_width(), other.position, other.text_width())
 	_plates[index].position = place
+
+
+## Afasta a placa para a esquerda quando o nome do golpe encostaria no da vizinha da direita.
+static func clear_of(place: Vector2, width: float, other: Vector2, other_width: float) -> Vector2:
+	if width <= 0.0 or other_width <= 0.0 or place.x > other.x or absf(place.y - other.y) >= PLATE_HEIGHT:
+		return place
+	return Vector2(minf(place.x, other.x - (width + other_width) * 0.5 - PLATE_GAP), place.y)
 
 
 func say(text: String) -> void:

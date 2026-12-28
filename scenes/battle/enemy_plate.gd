@@ -77,10 +77,19 @@ func set_life(ratio: float) -> void:
 	queue_redraw()
 
 
+## Largura do nome do golpe na tela. Zero: nenhum anunciado.
+func text_width() -> float:
+	return _width_of(_label) if _label.text != "" else 0.0
+
+
+func _width_of(label: Label) -> float:
+	return label.text.length() * 8.0 + 6.0
+
+
 func _draw() -> void:
 	for label: Label in [_label, _marks]:
 		if label.text != "":
-			var width: float = label.text.length() * 8.0 + 6.0
+			var width: float = _width_of(label)
 			draw_rect(Rect2((size.x - width) / 2.0, label.position.y - 2.0, width, 11.0), BACKDROP)
 	var box := Rect2((size.x - WIDTH) / 2.0, 11.0, WIDTH, 5.0)
 	draw_rect(box, INK)
