@@ -88,9 +88,9 @@ Os inimigos da região 4 (Alma na Fila, Vela Penada, Guarda da Cripta, Escrivão
 
 Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar, o espelho e as peças das três rotas (estantes, mesa, polias, painel, balcão e catracas) saem de `tools/torre.py`, junto com a lápide que marca quem o Guarda protege. As lutas da torre usam `scenes/battle/battle_torre.tscn`. As velas de chama azul são a cena `scenes/world/props/soul_candles.tscn`.
 
-Os inimigos comuns da região 5 (Estagiário do Inferno, Minotauro da Segurança, Caveira de Plantão, Cobrador de Metas e Gerente de Garras, com a versão do paletó em chamas) saem de `tools/inimigos_regiao5.py`. O piso, o basalto, as entradas, as baias, a cafeteira, os cartazes, o mural, as armaduras e o castelo ao longe saem de `tools/castelo.py`. As lutas do castelo usam `scenes/battle/battle_castelo.tscn`.
+Os inimigos comuns da região 5 (Estagiário do Inferno, Minotauro da Segurança, Caveira de Plantão, Cobrador de Metas e Gerente de Garras, com a versão do paletó em chamas) saem de `tools/inimigos_regiao5.py`. O piso, o basalto, as entradas, as baias, a cafeteira, os cartazes, o mural, as armaduras, o castelo ao longe e as peças das três entradas saem de `tools/castelo.py`. As lutas do castelo usam `scenes/battle/battle_castelo.tscn`.
 
-Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
+Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. Os efeitos das últimas habilidades dos heróis saem de `tools/efeitos_castelo.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
 
 ## Regerar
 ```

@@ -28,19 +28,19 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - **Espadada:** dano, +1 Autoridade.
 - **Escudo:** reduz o dano do turno, +1 Autoridade se for atingido.
 - **Reprovado** (3 Autoridade): dano alto, maior quanto menos vida o alvo tiver.
-- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Conselho de Classe** (fusão da região 2: Prova Surpresa + Reprovado. 4 Autoridade, acerta todos e dói mais nos feridos. No menu, "Conselho Classe"), **Livro Aberto** (região 3: no turno, metade do golpe não passa e volta em quem bateu), **Recreio** (região 4: gasta toda a Autoridade e cura 6% da vida por ponto).
+- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Conselho de Classe** (fusão da região 2: Prova Surpresa + Reprovado. 4 Autoridade, acerta todos e dói mais nos feridos. No menu, "Conselho Classe"), **Livro Aberto** (região 3: no turno, metade do golpe não passa e volta em quem bateu), **Recreio** (região 4: gasta toda a Autoridade e cura 6% da vida por ponto), **Professor Titular** (castelo: por 2 turnos, nenhuma habilidade gasta Autoridade).
 
 ### Binga: prepara e explode
 - **Jato:** dano baixo, deixa o alvo Encharcado.
 - **Faísca** (magia): causa o dobro em alvo Encharcado e consome o estado.
 - **Reabastecer:** recupera magia.
-- Mais tarde: **Poça** (magia, dano baixo e encharca todos), **Barreira de Calor** (região 2: 2 turnos com 40% menos dano, e queima quem bate), **Ducha Grátis** (fusão da região 2: Barreira de Calor + Jato. Quem bate se queima e sai Encharcado), **Tanque Cheio** (região 3: explode só os Encharcados, todos de uma vez, e acende o óleo), **Bituca Acesa** (região 4: gruda no alvo e explode no fim do próximo turno, com o dobro em quem estiver Encharcado).
+- Mais tarde: **Poça** (magia, dano baixo e encharca todos), **Barreira de Calor** (região 2: 2 turnos com 40% menos dano, e queima quem bate), **Ducha Grátis** (fusão da região 2: Barreira de Calor + Jato. Quem bate se queima e sai Encharcado), **Tanque Cheio** (região 3: explode só os Encharcados, todos de uma vez, e acende o óleo), **Bituca Acesa** (região 4: gruda no alvo e explode no fim do próximo turno, com o dobro em quem estiver Encharcado), **Completa Aí** (castelo: gasta toda a magia num golpe só, mais forte por ponto, com o dobro em quem estiver Encharcado).
 
 ### Daniel: controla o caos
 - **Invocar** (magia): até 2 espíritos por 3 turnos. Eles atacam sozinhos e absorvem parte do dano.
 - **Respira Fundo:** zera o Tilt e recupera magia.
 - **Tilt:** sobe a cada golpe recebido e fortalece os espíritos. Em 100, ele perde o próximo turno.
-- Mais tarde: **Lag** (magia, o golpe anunciado fica para o turno seguinte), **Suporte** (região 2: espírito que não ataca e cura 4% da vida por turno), **Carry** (fusão da região 2: Suporte + Respira Fundo. Gasta todo o Tilt num golpe só), **Duo** (região 3: os espíritos em campo agem na hora, 20% mais fortes), **Incorporar** (região 4: não gasta ação. Recolhe um espírito, e os golpes do Daniel saem 50% mais fortes por 3 turnos).
+- Mais tarde: **Lag** (magia, o golpe anunciado fica para o turno seguinte), **Suporte** (região 2: espírito que não ataca e cura 4% da vida por turno), **Carry** (fusão da região 2: Suporte + Respira Fundo. Gasta todo o Tilt num golpe só), **Duo** (região 3: os espíritos em campo agem na hora, 20% mais fortes), **Incorporar** (região 4: não gasta ação. Recolhe um espírito, e os golpes do Daniel saem 50% mais fortes por 3 turnos), **Conta Smurf** (castelo: o Tilt vai ao máximo e, por 2 turnos, não tira a vez do Daniel).
 
 ### Gustavo Grobau: erra com estilo (fase 6)
 Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e nunca os tira.
@@ -53,7 +53,7 @@ Arqueiro ruim de mira. Na Terra, vivia fugindo de agiota. Usa óculos aviador e 
 - **Trem Desgovernado** (magia, aprende na rota dele): chuva de flechas tortas que acerta todos.
 - **Fusão, Calote Geral** (Pega Emprestado + Trem Desgovernado): chuva de flechas certeiras em todos, com muita força. Dívida +50.
 - **No mapa:** atira na corda presa no alto e baixa a ponte. **Rota:** o esconderijo de um antigo devedor.
-- Mais tarde: **Passa o Pix** (região 2: joga a Dívida no inimigo, mais dano quanto maior ela for, e zera a conta), **Fiado** (região 3: não gasta ação. A próxima habilidade sai sem gastar magia, e a Dívida sobe 30), **Fiador** (região 4: por 3 turnos, metade do dano recebido vira Dívida. Defender não aumenta a conta).
+- Mais tarde: **Passa o Pix** (região 2: joga a Dívida no inimigo, mais dano quanto maior ela for, e zera a conta), **Fiado** (região 3: não gasta ação. A próxima habilidade sai sem gastar magia, e a Dívida sobe 30), **Fiador** (região 4: por 3 turnos, metade do dano recebido vira Dívida. Defender não aumenta a conta), **Flecha Perdida** (castelo: ricocheteia 6 vezes entre os inimigos. Com um alvo só, ele leva todas).
 - **Fusão da região 2, Nome Limpo** (Passa o Pix + Agora Vai): joga a Dívida no inimigo e garante as 2 próximas flechas certas.
 
 ### Serginho: tudo no lugar certo (fase 6)
@@ -66,7 +66,7 @@ Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir cai
 - **Pilha de Refri** (aprende na rota dele): derruba todas as latas em cima de todo mundo, mais forte quanto mais cheia.
 - **Fusão, Queima de Estoque** (Etiqueta + Pilha de Refri): derruba as latas em todos e deixa todos marcados. No menu aparece como "Queima Estoque", por causa do espaço.
 - **No mapa:** arruma as caixas jogadas, que viram uma escada até a janela alta. **Rota:** o depósito abandonado atrás do posto.
-- Mais tarde: **Leve 3 Pague 2** (fusão da região 2: Vencido + Etiqueta. 2 latas, três cortes, e o próximo golpe do alvo sai 20% mais fraco), **Vencido** (região 2: 3 latas, cancela o golpe anunciado, menos magia), **Reposição** (região 3: não gasta ação. Enche o Estoque por bastante magia), **Preço Congelado** (região 4: golpe fraco, e por 2 turnos tudo que acerta o alvo dói 50% a mais).
+- Mais tarde: **Leve 3 Pague 2** (fusão da região 2: Vencido + Etiqueta. 2 latas, três cortes, e o próximo golpe do alvo sai 20% mais fraco), **Vencido** (região 2: 3 latas, cancela o golpe anunciado, menos magia), **Reposição** (região 3: não gasta ação. Enche o Estoque por bastante magia), **Preço Congelado** (região 4: golpe fraco, e por 2 turnos tudo que acerta o alvo dói 50% a mais), **Fim de Expediente** (castelo: escapa de todos os golpes do turno, com o que vem junto, e enche o Estoque).
 
 ### Rael: amor e serra circular (fase 6)
 Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**.
@@ -80,7 +80,7 @@ Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circ
 - **Corte Final** (aprende na rota dele): gasta as marcas do alvo num golpe só, mais forte por marca.
 - **Fusão, Pé na Bunda** (Cantada + Corte Final): gasta as marcas de todos os inimigos.
 - **No mapa:** serra o tronco caído na clareira. **Rota:** a serraria abandonada.
-- Mais tarde: **Coração Partido** (região 2: quanto menos vida ele tem, mais forte), **Serra Quente** (região 3: acende o óleo e deixa 1 marca, ou 2 com o chão em chamas), **Ferida Aberta** (região 4: golpe fraco, e por 3 turnos as marcas do alvo não somem).
+- Mais tarde: **Coração Partido** (região 2: quanto menos vida ele tem, mais forte), **Serra Quente** (região 3: acende o óleo e deixa 1 marca, ou 2 com o chão em chamas), **Ferida Aberta** (região 4: golpe fraco, e por 3 turnos as marcas do alvo não somem), **Deu Match** (castelo: o alvo perde a vez e fica com 5 marcas).
 - **Fusão da região 2, Sofrência** (Coração Partido + Cantada): mais forte quanto mais ferido, e devolve 25% do dano como vida.
 - Diferença para o Dodo: o Dodo aguenta e devolve; o Rael ganha no desgaste e precisa continuar batendo.
 
@@ -97,7 +97,7 @@ Na Terra, é ex-militar e trabalha no tribunal. Condena os inimigos, lança mald
 - **Fusão, Trânsito em Julgado** (Intimação + Prisão Preventiva): o alvo perde a vez e ganha +5 anos. No menu aparece como "Trânsito Julgado".
 - **No mapa:** lê um mandado, bate o malhete e o portão lacrado se abre. **Rota:** o tribunal em ruínas.
 - Ele começa com quatro habilidades, então precisa trocar uma na fogueira para usar a que aprende.
-- Mais tarde: **Recurso Negado** (região 2: por 3 turnos o inimigo não se cura, não é reforçado nem refaz a couraça, e ganha 2 anos), **Pena Máxima** (fusão da região 2: Recurso Negado + Sentença. Gasta 10 anos, executa inimigo comum com metade da vida ou menos; em chefe, é dano alto), **Habeas Corpus** (região 3: tira os males e recupera 18% da vida), **Juros de Mora** (região 4: por 4 turnos a Pena cresce sozinha, e cada ano novo machuca).
+- Mais tarde: **Recurso Negado** (região 2: por 3 turnos o inimigo não se cura, não é reforçado nem refaz a couraça, e ganha 2 anos), **Pena Máxima** (fusão da região 2: Recurso Negado + Sentença. Gasta 10 anos, executa inimigo comum com metade da vida ou menos; em chefe, é dano alto), **Habeas Corpus** (região 3: tira os males e recupera 18% da vida), **Juros de Mora** (região 4: por 4 turnos a Pena cresce sozinha, e cada ano novo machuca), **Pena Perpétua** (castelo: não gasta ação. A Pena vai a 10 anos, e a próxima condenação não a gasta).
 
 ### Anderson Cagnin: o químico das tintas (fase 6)
 Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortalecer e cria fórmulas para acabar com os monstros.
@@ -116,7 +116,7 @@ Na Terra, fazia manutenção em impressoras. Mistura substâncias para se fortal
 - **Fusão, Tinta Preta** (Vermelha + Verde): gasta 2 doses de cada tinta e explode em todos.
 - **No mapa:** pinga solvente na engrenagem enferrujada e a porta desce. **Rota:** o laboratório do alquimista.
 - Ele fica com quatro habilidades ao aprender a Verde, então precisa trocar uma na fogueira para usar a fusão.
-- Mais tarde: **Atolamento** (região 2: 1 dose de cada tinta, 40% do golpe não passa e volta no inimigo), **Frente e Verso** (fusão da região 2: Atolamento + Fórmula Azul. 2 doses de cada tinta, o golpe sai pela metade e volta em dobro; não soma com o Atolamento, vale o último), **Modo Rascunho** (região 3: arremessos mais fracos, por 1 tinta só), **Limpar Cabeçote** (região 4: não gasta ação. Tira os efeitos bebidos e devolve 1 dose de cada tinta por efeito).
+- Mais tarde: **Atolamento** (região 2: 1 dose de cada tinta, 40% do golpe não passa e volta no inimigo), **Frente e Verso** (fusão da região 2: Atolamento + Fórmula Azul. 2 doses de cada tinta, o golpe sai pela metade e volta em dobro; não soma com o Atolamento, vale o último), **Modo Rascunho** (região 3: arremessos mais fracos, por 1 tinta só), **Limpar Cabeçote** (região 4: não gasta ação. Tira os efeitos bebidos e devolve 1 dose de cada tinta por efeito), **Coquetel CMYK** (castelo: bebe Vermelha, Azul e Verde numa ação, sem gastar tinta e sem contar na Toxicidade).
 
 ### Pedro Polises: a carta certa (fase 6)
 Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele tira: vermelha, amarela ou azul.
@@ -139,6 +139,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - Região 2: **Carta Marcada** (3 de magia, escolhe a próxima carta do baralho, sem gastar ação).
 - **Fusão da região 2, Baralho Viciado** (Carta Marcada + Embaralhar): 10 de magia, a mão inteira vira da cor que ele escolher, sem gastar ação.
 - Região 4: **Superset** (joga a carta escolhida e a próxima do baralho na mesma ação, as duas a 80% da força).
+- Castelo: **Até a Falha** (joga cartas do baralho, uma atrás da outra, até repetir uma cor. A mão não muda).
 
 ## Combate solo por turnos
 - 1 herói contra 1 a 3 inimigos.
@@ -155,6 +156,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Generais (região 5):** os golpes tiram uma parte da vida do herói, e não um valor fixo. Defender corta pela metade e evita o estado e o roubo que vêm junto.
 - **Roubo de moedas (região 5):** o general leva parte das moedas e se cura um pouco. Elas voltam com a vitória; na derrota, somem.
 - **Estados dos generais (região 5):** Frost (10% a mais de dano recebido), Lentidão (uma ação a menos), Abalado (o próximo golpe 25% mais fraco), Tonto (golpes 25% mais fracos), Serra Cega (o ataque básico não corta e as habilidades caem 20%), Ruptura e Farpas (perda de vida no fim do turno). O jogo explica cada um quando ele cai.
+- **Uma vez por luta (região 5):** a última habilidade de cada herói só pode ser usada uma vez em cada luta. O menu avisa.
 - **Proibições:** um chefe pode mudar de golpes por etapa de vida e proibir itens, habilidades ou Defender. O ataque básico nunca é proibido, e a etapa só muda no fim do turno.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.
 - Dano: `max(1, poder * ataque / (ataque + defesa) * elemento * modo * variação)`, com variação de 0,95 a 1,05.

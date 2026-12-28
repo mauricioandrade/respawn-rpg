@@ -119,11 +119,14 @@ A passagem no fundo do tanque (3G) abre depois do Verme. O herói chega no níve
 | 4J Portaria | 24 x 14 | Rota opcional. Duas Velas com Alma. Catracas, quadro de chaves e quem veio visitar. O balcão ensina Incorporar (Daniel), Juros de Mora (Mauricio) ou Superset (Pedro) |
 
 ## Quinta região, sala a sala
-O espelho da 4G vira passagem depois do Rival. O herói chega por volta do nível 17 e passa para o 18 ao vencer o Gerente. O castelo é a matriz de uma firma com três séculos de hora extra. Prontas até aqui: as quatro salas comuns e a Sala do General. Vencer o general leva do nível 18 ao 20, o máximo.
+O espelho da 4G vira passagem depois do Rival. O herói chega por volta do nível 17 e passa para o 18 ao vencer o Gerente. O castelo é a matriz de uma firma com três séculos de hora extra. Prontas até aqui: as quatro salas comuns, as três entradas e a Sala do General. Vencer o general leva do nível 18 ao 20, o máximo.
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 5A Ponte | 36 x 12 | Sem luta. Fosso de lava, o castelo aceso ao longe e as três entradas, ainda trancadas. A porta de serviço leva à Ala do Óleo |
+| 5A Ponte | 36 x 12 | Sem luta. Fosso de lava, o castelo aceso ao longe e as três entradas. Cada herói abre só a sua, com a habilidade de mapa. A porta de serviço leva à Ala do Óleo |
+| 5B Portão da Frente | 24 x 14 | Entrada opcional. Minotauro com Estagiário. Recepção com catracas, crachás que ninguém buscou e o quadro do funcionário do século. O balcão ensina Professor Titular (Dodo), Fim de Expediente (Serginho) ou Até a Falha (Pedro) |
+| 5C Fornalhas | 24 x 14 | Entrada opcional. Cobrador com Estagiário. Caldeiras alimentadas a relatório, esteira e canos. A caldeira ensina Completa Aí (Binga), Deu Match (Rael) ou Coquetel CMYK (Anderson) |
+| 5D Cripta | 24 x 14 | Entrada opcional. Duas Caveiras. Arquivo de quem nunca se aposentou, em gavetas que são túmulos. A gaveta aberta ensina Conta Smurf (Daniel), Flecha Perdida (Gustavo) ou Pena Perpétua (Mauricio) |
 | 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Estagiário com Caveira; Cobrador com Estagiário |
 | 5F Fogueira | 16 x 12 | Fogueira, última filial do Cogu e o mural com recados dos outros oito heróis |
 | 5G Ala da Guarda | 36 x 14 | Minotauro com Caveira, Minotauro com Cobrador e o Gerente de Garras, a Prova da região. No fim, a porta de nove fechaduras do General, que abre depois do Gerente |

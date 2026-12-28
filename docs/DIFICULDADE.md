@@ -185,26 +185,28 @@ Em Aventura as vitórias levam de 12 a 17 turnos, e 18 com o Daniel. As lutas co
 | O Rival | 392 a 540 | 40 a 100 | 20 |
 
 ## Região 5
-`tests/simulation/test_region_five_path.gd` joga as duas alas nos três modos, 400 campanhas por casa, com o mesmo jogador simulado. Cada herói chega no nível 17 com 120 moedas e descansa na fogueira da 5F antes da Ala da Guarda. Ninguém sobe de nível entre a fogueira e o Gerente; o nível 18 vem com a vitória sobre ele.
+`tests/simulation/test_region_five_path.gd` joga a entrada de cada um, onde ele aprende a última habilidade, as duas alas e o general nos três modos, 400 campanhas por casa, com o mesmo jogador simulado. Cada herói chega no nível 17 com 120 moedas e descansa na fogueira da 5F antes da Ala da Guarda. Ninguém sobe de nível entre a fogueira e o Gerente; o nível 18 vem com a vitória sobre ele.
 
-Em Aventura, as lutas comuns custam até 19% da vida e o Gerente, de 18 a 28%. 
+Em Aventura, as lutas comuns custam até 18% da vida e o Gerente, de 17 a 28%.
 
 ### Generais
 Cada herói enfrenta só o próprio general, descansado, na fogueira da 5H. Vitórias do jogador simulado:
 
 | Herói | História | Aventura | Isekai Raiz |
 |---|---|---|---|
-| Dodo | 99% | 60% | 22% |
-| Binga | 100% | 58% | 30% |
-| Daniel | 100% | 55% | 22% |
-| Gustavo | 98% | 59% | 28% |
-| Serginho | 99% | 54% | 32% |
-| Rael | 99% | 57% | 22% |
-| Mauricio Joker | 100% | 63% | 21% |
-| Anderson Cagnin | 99% | 63% | 15% |
-| Pedro Polises | 99% | 53% | 21% |
+| Dodo | 100% | 60% | 22% |
+| Binga | 100% | 60% | 32% |
+| Daniel | 100% | 58% | 22% |
+| Gustavo | 98% | 59% | 30% |
+| Serginho | 99% | 63% | 34% |
+| Rael | 98% | 59% | 25% |
+| Mauricio Joker | 100% | 58% | 14% |
+| Anderson Cagnin | 98% | 56% | 14% |
+| Pedro Polises | 100% | 57% | 23% |
 
-A meta em Aventura é de 50 a 65%, e as lutas levam de 13 a 18 turnos.
+A meta em Aventura é de 50 a 65%, e as lutas levam de 14 a 17 turnos. Os números já contam com a última habilidade, usada uma vez. Com a vida antiga dos generais, ela somava de 12 a 24 pontos, então a vida deles subiu.
+
+Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% em Aventura. A fala de chegada na 5A avisa que uma das três cede ao jeito dele.
 
 - **Os golpes tiram uma parte da vida do herói**, e não um valor fixo. Por isso a vida do general é o que regula a luta: ataque 50 e defesa 20 para todos.
 - O golpe comum tira 18%. Os avisados tiram de 30 a 50%.
@@ -212,15 +214,15 @@ A meta em Aventura é de 50 a 65%, e as lutas levam de 13 a 18 turnos.
 
 | General | Vida |
 |---|---|
-| Tarkrysio (Dodo) | 380 |
-| Seu Completa (Binga) | 720 |
-| Rito Jogos (Daniel) | 450 |
-| Tonho Strala (Gustavo) | 575 |
-| Vraunelas (Serginho) | 400 |
-| Tokinho (Rael) | 505 |
-| Bolsolauro (Mauricio) | 510 |
-| Hepson (Anderson) | 465 |
-| Cariri (Pedro) | 475 |
+| Tarkrysio (Dodo) | 395 |
+| Seu Completa (Binga) | 775 |
+| Rito Jogos (Daniel) | 460 |
+| Tonho Strala (Gustavo) | 595 |
+| Vraunelas (Serginho) | 415 |
+| Tokinho (Rael) | 530 |
+| Bolsolauro (Mauricio) | 550 |
+| Hepson (Anderson) | 520 |
+| Cariri (Pedro) | 520 |
 
 O Rei Demônio ainda não existe.
 
