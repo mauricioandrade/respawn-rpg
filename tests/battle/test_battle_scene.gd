@@ -552,3 +552,18 @@ func test_every_enemy_sheet_matches_its_frame_set() -> void:
 		for sheet: Texture2D in sheets.filter(func(it: Texture2D) -> bool: return it != null):
 			var frame_width: float = float(sheet.get_width()) / FrameSet.of_enemy(sheet).count
 			assert_between(frame_width / sheet.get_height(), 1.2, 1.6, file)
+
+
+## Só o gigante, que luta sozinho, leva a placa para o canto. Em grupo elas ficariam uma sobre a outra.
+func test_only_lone_giants_move_their_plate_to_the_corner() -> void:
+	for id: String in ["repetente", "inspetor_de_osso", "mumia_da_enfermaria", "carnical_da_cantina"]:
+		assert_between(_bulk(id), 0.1, BattleScene.GIANT_BULK - 0.1, id)
+	for id: String in ["minotauro_perdido", "fornalheiro", "superintendente_do_abismo"]:
+		assert_gte(_bulk(id), BattleScene.GIANT_BULK, id)
+
+
+func _bulk(id: String) -> float:
+	var unit := BattleUnit.new()
+	add_child_autofree(unit)
+	unit.setup(_enemy(id).battle_sheet, true)
+	return unit.bulk

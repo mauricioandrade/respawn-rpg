@@ -14,11 +14,13 @@ const AREA_PACE: float = 0.3
 ## Tempo a mais para ler cada letra do que o chefe grita.
 const READING_PACE: float = 0.02
 
+## Folga a partir da qual o inimigo ocupa a tela toda e a placa dele vai para o canto.
+const GIANT_BULK: float = 1.9
 const HERO_PLACE := Vector3(4.6, 0.0, -1.0)
 const ENEMY_PLACES: Array[Array] = [
 	[Vector3(-4.2, 0, -1.0)],
 	[Vector3(-2.6, 0, -0.7), Vector3(-6.6, 0, -2.2)],
-	[Vector3(-1.8, 0, -2.4), Vector3(-4.6, 0, -0.7), Vector3(-7.6, 0, -2.4)],
+	[Vector3(-0.8, 0, -2.4), Vector3(-4.2, 0, -0.7), Vector3(-7.8, 0, -2.4)],
 ]
 const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
 const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
@@ -118,7 +120,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	for i: int in _enemy_units.size():
-		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height, _enemy_units[i].bulk > 0.0)
+		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height, _enemy_units[i].bulk >= GIANT_BULK)
 
 
 # Qualquer que seja a saída, a música da luta não vai para o mapa.
