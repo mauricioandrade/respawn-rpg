@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "O uniforme do meu posto. Modelo antigo. Eu só vi igual em foto, na parede do vestiário.",
+&"dodo": "Passado a ferro, com vinco. Quem guarda a roupa assim pensa em usar amanhã.",
+&"daniel": "A skin inicial dele. Ele guardou a skin inicial.",
+&"gustavo": "Uniforme limpo no cabide. Quem quer fugir não passa a roupa. Esse aí quer voltar.",
+&"serginho": "Gola alinhada, botão com botão. Eu não mexeria em nada. É a primeira vez que digo isso.",
+&"rael": "Roupa de trabalho. Tem um remendo no cotovelo, feito com carinho. Ele se virou sozinho.",
+&"mauricio": "Uniforme de frentista. Prova material. Alguém aqui já teve outro cargo.",
+&"anderson": "A roupa está velha e está inteira. Dá para manter uma coisa por trezentos anos. Anotei.",
+&"pedro": "Uniforme no tamanho de gente. O Rei já foi do nosso tamanho."
+})

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Trancada. E tem um lugar do lado para passar o crachá. Eu não tenho crachá daqui.",
+&"dodo": "Trancada. O aviso diz: \"somente funcionários\". Sempre tem um aviso.",
+&"daniel": "Porta de chefe final, trancada. Falta um item desta sala. Falta sempre.",
+&"gustavo": "Trancada, e desta vez eu quero entrar. Quem diria.",
+&"serginho": "A porta pede crachá. Deve ter algum guardado nesta sala, no lugar certo.",
+&"rael": "Trancada. Dá para ouvir alguém bocejando do outro lado.",
+&"mauricio": "Acesso restrito a quem tiver crachá. Procurar nos autos. Digo, na mesa.",
+&"anderson": "Leitor de crachá funcionando. Só falta o crachá.",
+&"pedro": "Não abre no ombro, eu tentei com carinho. Tem que ter um crachá por aqui."
+})

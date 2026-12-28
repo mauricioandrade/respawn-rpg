@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/rei_demonio.tres" id="rei_demonio"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("rei_demonio")
+text = "Próximo."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Boa noite. O senhor é o Expedito, do turno da noite?",
+&"dodo": "Expedito. Presente ou ausente?",
+&"daniel": "Então é você. O primeiro jogador do servidor.",
+&"gustavo": "Seu Expedito, eu não vim cobrar. Eu vim ver o senhor.",
+&"serginho": "Seu Expedito, eu vim render o senhor no turno.",
+&"rael": "Oi, Expedito. Eu vim te fazer companhia. E a gente vai brigar, mas é rápido.",
+&"mauricio": "Expedito, qualificado nos autos. O seu processo ainda não acabou.",
+&"anderson": "Expedito. Eu vim ver o chamado que você abriu há três séculos.",
+&"pedro": "Expedito! Chega de segurar isso sozinho!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("rei_demonio")
+text = "Esse nome não consta mais. Consta Rei Demônio. E a sua ficha consta aqui, em cima das outras."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("rei_demonio")
+text = "Eu venci tudo. Eu entreguei tudo. E esperei. Então você também vai esperar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

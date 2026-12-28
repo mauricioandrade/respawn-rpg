@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Nove fichas abertas, uma para cada herói. A sua está em cima. Embaixo de todas, um crachá gasto."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Crachá número 1. Nome: Expedito. Cargo: frentista. Data de saída: em branco."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Ah. Você achou. Eu ia te contar. Eu ia contar para ele também."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Turno da noite, posto da rodovia. Eu fiquei com o armário dele. Nunca abriram a parte de cima.",
+&"dodo": "Trezentos anos esperando alguém responder à chamada. E ninguém disse o nome dele.",
+&"daniel": "Ele zerou o jogo e não apareceu a tela final. Eu também ia virar o chefe.",
+&"gustavo": "Moço, esse aí é o único aqui que não deve. Ficaram devendo para ele.",
+&"serginho": "Ninguém rendeu ele no turno. Trezentos anos. Eu reclamei de dez minutos.",
+&"rael": "Ele deixou o rádio ligado para ter alguém falando. Eu também faço isso.",
+&"mauricio": "Prisão sem sentença e sem prazo. O réu desta sala não é ele.",
+&"anderson": "Pedido na fila de impressão há três séculos. Ninguém foi ver por que não saiu.",
+&"pedro": "Ele está segurando essa barra sozinho desde o começo. Ninguém fica sozinho no supino!"
+})
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Você guarda o crachá. A porta do trono destranca."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

@@ -2,6 +2,8 @@ extends GutTest
 ## Todos os pontos têm fala de quem passa por eles, e a caixa abre, completa e fecha.
 
 const TEXT_LINES: int = 3
+## Pontos que só acordam depois de uma vitória.
+const AFTER: Dictionary[String, StringName] = {"room_5j": &"5j_rei"}
 
 
 func after_each() -> void:
@@ -9,6 +11,8 @@ func after_each() -> void:
 
 
 func _open(id: String) -> Room:
+	if AFTER.has(id):
+		GameState.progress.clear(AFTER[id])
 	var room: Room = WorldRooms.quiet(id)
 	add_child_autofree(room)
 	return room

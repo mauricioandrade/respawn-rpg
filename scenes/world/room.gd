@@ -2,6 +2,9 @@ class_name Room
 extends Node3D
 ## Sala do mapa. Os pontos de chegada são os Marker3D dentro de Spawns.
 
+## Depois da conversa que segue a vitória sobre o encontro closing_encounter.
+signal closing_ended
+
 const STEP_BACK: float = 2.5
 const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 
@@ -75,7 +78,8 @@ func resume_after_battle(request: BattleRequest, outcome: Battle.Outcome) -> voi
 	hero.reset_physics_interpolation()
 	camera.snap_to_target()
 	if outcome == Battle.Outcome.VICTORY and closing != null and request.encounter_id == closing_encounter:
-		talk(closing)
+		await talk(closing)
+		closing_ended.emit()
 
 
 # Atalho de desenvolvimento: enfrenta o Javali com o herói e o modo atuais.

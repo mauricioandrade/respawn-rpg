@@ -42,7 +42,7 @@ text = "Um general por herói. O Rei Demônio leu a sua ficha inteira antes de v
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "A porta da antessala continua trancada por dentro."
+text = "Do outro lado, alguém destranca a porta da antessala."
 
 [resource]
 script = ExtResource("1")

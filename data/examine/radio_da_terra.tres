@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "\"Boa noite para quem está no turno.\" É a rádio que eu ouvia no posto. A mesma voz.",
+&"dodo": "Programa de rádio da Terra. O locutor dá boa noite aos professores que corrigem prova.",
+&"daniel": "Uma rádio da Terra. Sinal perfeito. E eu aqui caindo por lag esse tempo todo.",
+&"gustavo": "Notícia da Terra. Ninguém me procurando. Aumenta aí, moço.",
+&"serginho": "Rádio da Terra. A pilha é nova. Alguém troca essa pilha todo mês, sem falhar.",
+&"rael": "\"Esta vai para quem está sozinho hoje.\" Obrigado, moço do rádio. Eu ouvi.",
+&"mauricio": "A Voz do Brasil. Então são sete da noite em algum lugar. Aqui é sempre cinco e cinquenta e nove.",
+&"anderson": "Funciona. Três séculos ligado e funciona. Quem fez este rádio devia fazer impressora.",
+&"pedro": "Está tocando música lenta. Para treinar não serve. Para esperar, serve."
+})

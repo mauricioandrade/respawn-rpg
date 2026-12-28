@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "A Antessala. Eu não costumo entrar aqui. O dono da sala guarda umas coisas pessoais."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Esse piso eu conheço. Esse piso eu lavei. Isto aqui é um posto.",
+&"dodo": "Um rádio ligado e ninguém na sala. Quem saiu achava que voltava logo.",
+&"daniel": "Fogueira, música calma e uma porta enorme. É o save antes do chefe final.",
+&"gustavo": "Que lugar quieto. Quieto demais. Nem cobrança tem.",
+&"serginho": "Tudo dobrado, tudo no lugar. Quem cuida disto aqui cuida sozinho.",
+&"rael": "Tem um rádio falando baixinho. Alguém deixou ligado para ter companhia.",
+&"mauricio": "Uma sala de espera sem cadeira para visita. Já diz bastante coisa.",
+&"anderson": "Nada aqui está quebrado. Nada. Isso, neste castelo, é suspeito.",
+&"pedro": "Última parada antes do trono. Água, respira, e vamos."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

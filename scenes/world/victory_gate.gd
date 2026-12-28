@@ -8,6 +8,11 @@ extends Node3D
 
 
 func _ready() -> void:
+	refresh()
+
+
+## Também depois de uma conversa que abre a passagem.
+func refresh() -> void:
 	var is_open: bool = GameState.progress.is_cleared(encounter_id)
 	exit.monitoring = is_open
 	point.is_active = not is_open

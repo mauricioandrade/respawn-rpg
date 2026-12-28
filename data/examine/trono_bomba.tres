@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Uma bomba igual à minha, com uma cadeira na frente. Ele fez o trono do que tinha saudade.",
+&"dodo": "Cadeira de rodinha em cima de um pedestal. Quem mandou fazer isto nunca deu aula em pé.",
+&"daniel": "Cadeira de escritório. Trezentos anos sem encosto de cabeça. Isso explica a raiva.",
+&"gustavo": "A gasolina aqui ainda está a preço antigo. Se eu soubesse, vinha encher o galão.",
+&"serginho": "A cadeira está gasta de um lado só. Ele sentava virado para a porta.",
+&"rael": "O trono é uma bomba de posto. Ele construiu a própria casa em volta de uma lembrança.",
+&"mauricio": "Trono sem mandato e sem prazo. Agora vago, por trânsito em julgado.",
+&"anderson": "Os números da bomba estão parados. Não é defeito. Alguém desligou de propósito.",
+&"pedro": "Cadeira sem apoio nenhum. Ninguém aguenta trezentos anos nisso. Ele aguentou."
+})

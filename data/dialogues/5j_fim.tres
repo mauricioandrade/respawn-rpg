@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+[ext_resource type="Resource" path="res://data/speakers/expedito.tres" id="expedito"]
+[ext_resource type="Resource" path="res://data/speakers/rei_cansado.tres" id="rei_cansado"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("rei_cansado")
+text = "Que horas são?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Dezoito horas. Pode ir, Expedito."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("rei_cansado")
+text = "Alguém apaga a luz?"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O relógio de ponto do castelo volta a andar."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Achei. A ficha dele. Estava embaixo do pires do café. Trezentos anos embaixo do pires."
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("expedito")
+text = "Eu só queria bater o ponto e ir para casa."
+
+[sub_resource type="Resource" id="fala_7"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Hoje você vai. E você aí também pode ir. Ou ficar. O carimbo é seu."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6"), SubResource("fala_7")])

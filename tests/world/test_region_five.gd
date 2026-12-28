@@ -3,7 +3,8 @@ extends GutTest
 
 const SAVES: String = "user://test_region_five_saves"
 const CASTLE_STAGE: String = "res://scenes/battle/battle_castelo.tscn"
-const LINE: Array[String] = ["room_5a", "room_5e", "room_5f", "room_5g", "room_5h"]
+const THRONE_STAGE: String = "res://scenes/battle/battle_trono.tscn"
+const LINE: Array[String] = ["room_5a", "room_5e", "room_5f", "room_5g", "room_5h", "room_5i", "room_5j"]
 const NOTES: int = 8
 ## Herói, ponto da entrada na 5A, verbo, sala, objeto da lição e habilidade.
 const ROUTES: Array[Array] = [
@@ -70,15 +71,18 @@ func test_rooms_are_connected_both_ways() -> void:
 		var before: String = LINE[i - 1] if i > 0 else "room_4g"
 		assert_eq(left.destination(), WorldRooms.path(before), LINE[i])
 		assert_not_null(_open(before).get_node_or_null("Spawns/%s" % left.target_spawn), LINE[i])
-		# A última porta fica na parede do fundo.
-		if i < LINE.size() - 2:
-			assert_eq((room.get_node("Exits/Right") as RoomExit).destination(), WorldRooms.path(LINE[i + 1]), LINE[i])
+		# Da Ala da Guarda em diante, a porta fica na parede do fundo.
+		if i < LINE.size() - 1:
+			var ways: Array[String] = ["Right", "General", "Inner", "Throne"]
+			var place: int = ways.find_custom(func(way: String) -> bool: return room.has_node("Exits/" + way))
+			assert_eq((room.get_node("Exits/" + ways[place]) as RoomExit).destination(), WorldRooms.path(LINE[i + 1]), LINE[i])
 
 
 func test_battles_in_the_castle_use_its_scenery() -> void:
 	assert_true(ResourceLoader.exists(CASTLE_STAGE))
 	for id: String in LINE + (["room_5b", "room_5c", "room_5d"] as Array[String]):
-		assert_eq(_open(id).battle_stage, CASTLE_STAGE, id)
+		assert_eq(_open(id).battle_stage, THRONE_STAGE if id == "room_5j" else CASTLE_STAGE, id)
+	assert_true(ResourceLoader.exists(THRONE_STAGE))
 
 
 func test_camp_is_between_the_two_wings() -> void:
@@ -152,7 +156,8 @@ func _point(room: Room, id: String) -> ExaminePoint:
 	return room.get_node("ExaminePoints/" + id)
 
 
-func _finish_talk(room: Room) -> void:
+## Com a pergunta do final na tela, ou já a caminho dele, o herói continua parado.
+func _finish_talk(room: Room, is_free: bool = true) -> void:
 	var interface: DialogueUI = room.get_node("DialogueUI")
 	Engine.time_scale = FAST
 	await wait_until(func() -> bool: return interface.is_playing, TALK_TIMEOUT)
@@ -163,7 +168,7 @@ func _finish_talk(room: Room) -> void:
 	while interface.is_playing:
 		interface.call("_unhandled_input", event)
 	await wait_process_frames(2)
-	assert_false(room.hero.is_busy())
+	assert_eq(room.hero.is_busy(), not is_free)
 
 
 func test_each_hero_opens_one_way_and_learns_there(params: Array = use_parameters(ROUTES)) -> void:
@@ -193,3 +198,85 @@ func test_each_hero_opens_one_way_and_learns_there(params: Array = use_parameter
 	var back: Room = WorldRooms.quiet(params[3])
 	add_child_autofree(back)
 	assert_false(_point(back, params[4]).is_active, "a lição é uma só")
+
+
+func _is_open(room: Room, exit: String) -> bool:
+	return (room.get_node("Exits/" + exit) as RoomExit).monitoring
+
+
+func test_antechamber_opens_after_the_general() -> void:
+	assert_false(_is_open(_open("room_5h"), "Inner"))
+	GameState.progress.clear(&"5h_general")
+	var room := _open("room_5h")
+	assert_true(_is_open(room, "Inner"))
+	assert_false((room.get_node("Props/InnerGate/BarDoor") as Node3D).visible)
+	assert_not_null(_open("room_5i").get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN), "última fogueira")
+
+
+func test_throne_opens_after_the_badge_without_leaving_the_room() -> void:
+	var room: Room = WorldRooms.quiet("room_5i")
+	add_child_autofree(room)
+	assert_false(_is_open(room, "Throne"))
+	assert_true(_point(room, "Throne").is_active)
+	_point(room, "Files").used.emit()
+	await _finish_talk(room)
+	assert_true(GameState.progress.is_cleared(&"5i_cracha"))
+	assert_true(_is_open(room, "Throne"))
+	assert_false(_point(room, "Throne").is_active)
+	assert_true(_is_open(_open("room_5i"), "Throne"), "continua aberta na volta")
+
+
+func test_each_hero_meets_the_king_with_the_own_offer(hero: StringName = use_parameters(WorldRooms.HEROES)) -> void:
+	_begin(hero)
+	var king: Encounter = _open("room_5j").get_node("Encounters/King")
+	assert_eq(king.enemies, [load("res://data/enemies/rei_%s.tres" % hero)] as Array[EnemyData])
+
+
+func test_the_throne_is_his_until_he_loses() -> void:
+	var before := _open("room_5j")
+	assert_false(_point(before, "God").is_active)
+	await wait_process_frames(2)
+	assert_eq(before.get_node("Props/Finale").get_child_count(), 0)
+	GameState.progress.clear(&"5j_rei")
+	var after := _open("room_5j")
+	assert_true(_point(after, "God").is_active)
+	await wait_process_frames(2)
+	assert_eq(after.get_node("Props/Finale").get_child_count(), 2, "o Expedito e o Deus")
+	assert_eq(after.get_node("Encounters").get_child_count(), 0)
+
+
+## Aperta para baixo e confirma até a resposta pedida.
+func _choose(room: Room, index: int, is_free: bool = false) -> void:
+	var interface: ChoiceUI = room.get_node("ChoiceUI")
+	await wait_until(func() -> bool: return interface.visible, TALK_TIMEOUT)
+	(interface.get_node("Panel/List") as RowList).chosen.emit(index)
+	await _finish_talk(room, is_free)
+
+
+func test_the_choice_leads_to_the_ending(params: Array = use_parameters([["dodo", 0, &"voltar"], ["rael", 1, &"ficar"]])) -> void:
+	_begin(params[0])
+	GameState.progress.clear(&"5j_rei")
+	var room := _open("room_5j")
+	var left: Array[EndingData] = []
+	(room.get_node("Props/Finale") as Finale).leave = func() -> void: left.append(GameState.ending)
+	# Como logo depois da última fala da luta.
+	room.closing_ended.emit()
+	await _choose(room, params[1])
+	assert_eq(left, [load("res://data/endings/%s_%s.tres" % [params[0], params[2]])] as Array[EndingData])
+	assert_eq(left[0].id, params[2])
+
+
+func test_whoever_is_still_thinking_can_ask_again() -> void:
+	GameState.progress.clear(&"5j_rei")
+	var room := _open("room_5j")
+	var left: Array[bool] = []
+	(room.get_node("Props/Finale") as Finale).leave = func() -> void: left.append(true)
+	_point(room, "God").used.emit()
+	await _finish_talk(room, false)
+	await _choose(room, 2, true)
+	assert_eq(left, [] as Array[bool])
+	assert_false(room.hero.is_busy())
+	_point(room, "God").used.emit()
+	await _finish_talk(room, false)
+	await _choose(room, 0)
+	assert_eq(left, [true] as Array[bool])
