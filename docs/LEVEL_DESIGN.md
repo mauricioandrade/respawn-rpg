@@ -80,7 +80,7 @@ O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a D
 | 2B Pátio | 28 x 16 | Um Inspetor sozinho ensina a interromper magia. Na frente das janelas, o Fiscal de Prova, opcional |
 | 2C Corredor | 36 x 12 | Dois Repetentes; Inspetor com Repetente. Armários e o retrato oficial. Antes da porta do fundo, a Apostila Faminta, opcional |
 | 2D Encruzilhada | 26 x 14 | Sem luta. Baú com 20 moedas, mapa e as três portas acorrentadas das rotas |
-| 2E Sala dos professores | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
+| 2E Sala dos professores | 16 x 12 | Fogueira e filial do Cogu. A caixa de achados e perdidos guarda a lembrança do herói. Quem perde volta para cá |
 | 2F Refeitório | 32 x 14 | Múmia com Repetente; Carniçal da Cantina, a Prova da região |
 | 2G Diretoria | 24 x 14 | Diretora Espectral |
 | 2H Biblioteca | 24 x 14 | Rota opcional. Múmia com Inspetor. Livros que voam. O livro do pedestal ensina Prova Surpresa (Dodo), Recurso Negado (Mauricio) ou Suporte (Daniel) |

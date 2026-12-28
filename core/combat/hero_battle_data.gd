@@ -21,3 +21,5 @@ extends Resource
 @export var lab: LabData
 ## Só para quem luta com cartas.
 @export var deck: DeckData
+## A lembrança que ele leva. Quem põe é o progresso, não a ficha. null: nenhuma.
+@export var keepsake: KeepsakeData

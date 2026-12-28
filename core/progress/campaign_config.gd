@@ -8,6 +8,9 @@ extends Resource
 ## Todos os itens do jogo, para o save achar cada um pelo id.
 @export var items: Array[ItemData] = []
 
+## Todas as lembranças da Terra, na ordem da lista da fogueira.
+@export var keepsakes: Array[KeepsakeData] = []
+
 ## Quem precisa zerar o jogo para o final verdadeiro abrir.
 @export var heroes_to_finish: Array[StringName] = []
 
@@ -50,4 +53,11 @@ func item_by_id(id: StringName) -> ItemData:
 	for item: ItemData in items:
 		if item.id == id:
 			return item
+	return null
+
+
+func keepsake_by_id(id: StringName) -> KeepsakeData:
+	for keepsake: KeepsakeData in keepsakes:
+		if keepsake.id == id:
+			return keepsake
 	return null

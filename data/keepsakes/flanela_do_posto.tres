@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="KeepsakeData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/flanela_do_posto.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"flanela_do_posto"
+owner = &"binga"
+display_name = "Flanela do Posto"
+description = "A primeira magia de cada luta sai de graça."
+icon = ExtResource("icon")
+frees_first_magic = true
+first_magic_status = &"por_conta"

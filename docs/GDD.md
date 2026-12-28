@@ -209,9 +209,29 @@ A terceira fusão usa a habilidade da região 3, e a quarta, a da região 4.
 | Pedro Polises | Carga Máxima + Mais Uma Repetição | **Drop Set:** repete a última carta 3 vezes, com 70%, 50% e 30% da força |
 | Pedro Polises | Superset + Carta na Manga | **Treino Completo:** joga a carta escolhida e a da manga, sem perder força |
 
+## Lembranças da Terra
+Cada herói tem uma. Só dá para levar uma por vez, e a troca é em qualquer fogueira, em "Lembranças".
+- A própria está na caixa de achados e perdidos da sala dos professores (2E).
+- A de outro herói abre quando o jogador zera com ele, e vale desde a primeira fogueira.
+- Os bônus de dano valem também para os espíritos do Daniel e para o que explode depois.
+
+| Herói | Lembrança | Efeito |
+|---|---|---|
+| Binga | **Flanela do Posto** | A primeira magia de cada luta sai de graça. |
+| Dodo | **Caneta Vermelha** | 10% mais dano em inimigo com metade da vida ou menos. |
+| Daniel | **Headset** | Recupera 2 de magia no começo de cada turno. |
+| Gustavo | **Boleto Vencido** | Causa 12% mais dano, mas recebe 10% a mais. |
+| Serginho | **Crachá do Mercado** | As poções curam 15% a mais. |
+| Rael | **Foto da Ex** | Quanto menos vida, mais dano. Até 15% a mais. |
+| Mauricio Joker | **Carimbo** | Defendendo, os golpes tiram 20% menos. |
+| Anderson Cagnin | **Cartucho Reserva** | Os males duram um turno a menos. |
+| Pedro Polises | **Garrafa de Whey** | 6% mais vida máxima. |
+
+A Flanela não paga a habilidade que gasta a magia toda, e o Cartucho sempre deixa pelo menos um turno.
+
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
-- Zerar com um libera uma lembrança para os outros.
+- Zerar com um libera a lembrança dele para os outros.
 - Depois do Rei, o Deus oferece **voltar** ou **ficar**: dois finais por herói. O save continua antes da escolha, então dá para ver o outro.
 - Os finais vistos ficam em `user://finais.json`, separados das campanhas. Quem já chegou ao fim aparece como "Zerado" na escolha de herói.
 - Zerar com os nove libera o **final verdadeiro**: ele toca sozinho depois do nono, e fica no menu da tela de início para rever.

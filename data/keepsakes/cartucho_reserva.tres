@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="KeepsakeData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/cartucho_reserva.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"cartucho_reserva"
+owner = &"anderson"
+display_name = "Cartucho Reserva"
+description = "Os males duram um turno a menos."
+icon = ExtResource("icon")
+ailment_turns_cut = 1

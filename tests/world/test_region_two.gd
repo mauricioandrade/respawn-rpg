@@ -96,6 +96,25 @@ func _finish_talk(room: Room) -> void:
 	assert_false(room.hero.is_busy())
 
 
+## A caixa entrega a lembrança de quem procura, e uma vez só. Quem já leva outra não a perde.
+func test_lost_and_found_holds_the_keepsake_of_each_hero() -> void:
+	for keepsake: KeepsakeData in GameState.CONFIG.keepsakes:
+		_begin(keepsake.owner)
+		var room := _open("room_2e")
+		_point(room, "LostAndFound").used.emit()
+		await _finish_talk(room)
+		assert_eq(GameState.progress.keepsake, keepsake)
+		assert_true(GameState.progress.is_cleared(GameState.KEEPSAKE_FOUND))
+		assert_false(_point(_open("room_2e"), "LostAndFound").is_active)
+	var other: KeepsakeData = GameState.CONFIG.keepsakes[0]
+	_begin("dodo")
+	GameState.progress.carry(other)
+	var again := _open("room_2e")
+	_point(again, "LostAndFound").used.emit()
+	await _finish_talk(again)
+	assert_eq(GameState.progress.keepsake, other)
+
+
 func test_each_hero_opens_one_door_and_learns_there(params: Array = use_parameters(ROUTES)) -> void:
 	_begin(params[0])
 	var crossroads := _open("room_2d")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="KeepsakeData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/cracha_do_mercado.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"cracha_do_mercado"
+owner = &"serginho"
+display_name = "Crachá do Mercado"
+description = "As poções curam 15% a mais."
+icon = ExtResource("icon")
+item_multiplier = 1.15

@@ -53,6 +53,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Opções:** volume da música e dos efeitos, tela cheia (F11) e sair para o início. Esc abre em qualquer lugar.
   - [x] **Conquistas:** vinte, com aviso durante o jogo e tela própria no título (ver `GDD.md`).
   - [x] **Mais fusões:** duas novas por herói, com as habilidades das regiões 3 e 4 (ver `GDD.md`).
+  - [x] **Lembranças da Terra:** nove, uma por herói, achadas na 2E ou liberadas ao zerar, e trocadas na fogueira.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

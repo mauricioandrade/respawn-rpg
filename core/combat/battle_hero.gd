@@ -35,6 +35,10 @@ var hand: CardHand
 var ailments: Array[ActiveAilment] = []
 ## null: sem barreira.
 var barrier: ActiveBarrier
+## Nunca é null: sem lembrança, é uma que não muda nada.
+var keepsake: KeepsakeData
+## A lembrança ainda deve a ele uma magia de graça.
+var has_free_magic: bool = false
 ## Ações que ele deixa de ter no próximo turno.
 var actions_owed: int = 0
 ## Quem deixou a próxima habilidade de graça. null: ele paga normalmente.
@@ -63,6 +67,8 @@ func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
 	super(hero_data.life * life_multiplier)
 	data = hero_data
 	magic = hero_data.magic
+	keepsake = hero_data.keepsake if hero_data.keepsake != null else KeepsakeData.new()
+	has_free_magic = keepsake.frees_first_magic
 	if hero_data.lab != null:
 		inks.resize(hero_data.lab.ink_names.size())
 		inks.fill(hero_data.lab.maximum)
@@ -86,9 +92,14 @@ func can_pay(skill: SkillData) -> bool:
 
 
 func magic_cost(skill: SkillData) -> int:
-	if credit != null:
+	if credit != null or uses_free_magic(skill):
 		return 0
 	return maxi(skill.magic_cost, magic) if skill.empties_magic else skill.magic_cost
+
+
+## Esta habilidade gastaria a magia de graça da lembrança? O crédito dele sai antes.
+func uses_free_magic(skill: SkillData) -> bool:
+	return has_free_magic and credit == null and skill.magic_cost > 0 and not skill.empties_magic
 
 
 func gauge_cost(skill: SkillData) -> int:
@@ -135,6 +146,12 @@ func defense() -> float:
 	for active: ActiveDrink in drinks:
 		value *= active.data.defense_multiplier
 	return value
+
+
+## Quanto a lembrança aumenta qualquer golpe do lado dele, espíritos também.
+func keepsake_multiplier(enemy: BattleEnemy) -> float:
+	var value: float = keepsake.hit_multiplier * (1.0 + keepsake.missing_life_bonus * missing_life_ratio())
+	return value * (keepsake.wounded_multiplier if enemy.life <= enemy.max_life * keepsake.wounded_below else 1.0)
 
 
 ## A habilidade que ele leva: a própria, ou a que abre este jeito de usar. null: é o ataque básico.
@@ -218,7 +235,7 @@ func shelter(defend_multiplier: float) -> float:
 
 ## O mesmo, sem contar a barreira: só a defesa e o esconderijo.
 func own_shelter(defend_multiplier: float) -> float:
-	return minf(defend_multiplier if is_defending else 1.0, 1.0 - evasion)
+	return minf(defend_multiplier * keepsake.defend_multiplier if is_defending else 1.0, 1.0 - evasion)
 
 
 ## Fim do turno: tira e devolve a barreira se ela acabou agora.
@@ -269,9 +286,9 @@ func strength_of(skill: SkillData) -> float:
 	return value
 
 
-## Quanto os golpes doem a mais por causa dos males.
+## Quanto os golpes doem a mais por causa dos males e da lembrança.
 func taken_multiplier() -> float:
-	var value: float = 1.0
+	var value: float = keepsake.taken_multiplier
 	for active: ActiveAilment in ailments:
 		value *= active.data.taken_multiplier
 	return value
@@ -301,11 +318,14 @@ func take_hit_ailments() -> Array[ActiveAilment]:
 
 ## Devolve true se o mal é novo. O que ele já tem só recomeça a contar.
 func add_ailment(ailment: AilmentData) -> bool:
+	var turns: int = maxi(1, ailment.turns - keepsake.ailment_turns_cut)
 	for active: ActiveAilment in ailments:
 		if active.data.status == ailment.status:
-			active.turns_left = ailment.turns
+			active.turns_left = turns
 			return false
-	ailments.append(ActiveAilment.new(ailment))
+	var added := ActiveAilment.new(ailment)
+	added.turns_left = turns
+	ailments.append(added)
 	return true
 
 

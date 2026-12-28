@@ -10,8 +10,11 @@ const ACHIEVEMENTS_FILE: String = "user://conquistas.json"
 const FLEES: StringName = &"fugas"
 const ENDING_PATH: String = "res://data/endings/%s.tres"
 const TRUE_ENDING: StringName = &"verdadeiro"
+const HERO_PATH: String = "res://data/heroes/%s.tres"
 const ROOM_PATH: String = "res://scenes/world/%s.tscn"
 const GOD_HALL: String = "res://scenes/prologue/god_hall.tscn"
+## Marca de que o herói já achou a lembrança dele.
+const KEEPSAKE_FOUND: StringName = &"2e_lembranca"
 const FIRST_SPAWN: StringName = &"Start"
 const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")
 const ACHIEVEMENTS: AchievementList = preload("res://data/achievements/lista.tres")
@@ -55,6 +58,10 @@ func reset() -> void:
 
 func hero_or_default() -> HeroData:
 	return hero if hero != null else DEFAULT_HERO
+
+
+func hero_name(hero_id: StringName) -> String:
+	return (load(HERO_PATH % hero_id) as HeroData).display_name
 
 
 ## O final deste herói. Chamado antes de abrir a cena de final.
@@ -118,6 +125,22 @@ func _unlock_achievements(facts: AchievementFacts) -> void:
 
 func camp_heal_ratio() -> float:
 	return mode.camp_heal_ratio if mode != null else 1.0
+
+
+## As lembranças que ele pode levar: a própria, depois de achada, e a de cada herói que já zerou.
+func open_keepsakes() -> Array[KeepsakeData]:
+	var record: EndingRecord = endings.read()
+	var is_found: bool = progress.is_cleared(KEEPSAKE_FOUND)
+	return CONFIG.keepsakes.filter(func(keepsake: KeepsakeData) -> bool:
+		return is_found if keepsake.owner == hero_or_default().id else record.has_finished(keepsake.owner)
+	)
+
+
+func own_keepsake() -> KeepsakeData:
+	for keepsake: KeepsakeData in CONFIG.keepsakes:
+		if keepsake.owner == hero_or_default().id:
+			return keepsake
+	return null
 
 
 ## Lê o save e confere também se a sala dele ainda existe.

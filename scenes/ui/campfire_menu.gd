@@ -4,11 +4,14 @@ extends PixelCanvas
 
 signal _closed(choice: Choice)
 
-enum Choice { REST, SKILLS, LEAVE }
+enum Choice { REST, SKILLS, KEEPSAKES, LEAVE }
 
-const ROWS: Array[String] = ["Descansar", "Habilidades", "Sair"]
-const DETAILS: Array[String] = ["Recupera e salva.", "Troca o que leva para a luta.", "Segue viagem."]
+const ROWS: Array[String] = ["Descansar", "Habilidades", "Lembranças", "Sair"]
+const DETAILS: Array[String] = [
+	"Recupera e salva.", "Troca o que leva para a luta.", "Troca a lembrança da Terra.", "Segue viagem."
+]
 const FUSION_READY: String = "Dá para criar uma nova!"
+const KEEPSAKE_READY: String = "Dá para levar uma lembrança!"
 
 @onready var _list: RowList = $Panel/List
 @onready var _details: Label = $Panel/Details
@@ -24,7 +27,7 @@ func _ready() -> void:
 
 ## Use com await: devolve o que o jogador escolheu.
 func open(first: Choice = Choice.REST) -> Choice:
-	_list.show_rows(ROWS, [true, true, true], first)
+	_list.show_rows(ROWS, [true, true, true, true], first)
 	show()
 	return await _closed
 
@@ -32,7 +35,11 @@ func open(first: Choice = Choice.REST) -> Choice:
 func _on_pointed(index: int) -> void:
 	var progress: HeroProgress = GameState.progress
 	var has_fusion: bool = progress.open_fusions().any(progress.can_fuse)
-	_details.text = FUSION_READY if index == Choice.SKILLS and has_fusion else DETAILS[index]
+	_details.text = DETAILS[index]
+	if index == Choice.SKILLS and has_fusion:
+		_details.text = FUSION_READY
+	elif index == Choice.KEEPSAKES and progress.keepsake == null and not GameState.open_keepsakes().is_empty():
+		_details.text = KEEPSAKE_READY
 
 
 func _close(choice: Choice) -> void:

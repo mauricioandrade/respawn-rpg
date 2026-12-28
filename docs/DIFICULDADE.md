@@ -340,6 +340,24 @@ Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures
 - **Black Friday e as duas do Binga são para grupos.** Contra um chefe sozinho há escolhas melhores.
 - Números que baixaram na medição: a força do Speedrun, o preço do Raid, o dano devolvido no Dever de Casa, o veneno do Lote Vencido e a força do Drop Set.
 
+## Lembranças da Terra
+As metas das regiões foram medidas **sem** lembrança. Quem leva uma joga mais fácil a partir da região 2. Porcentagem de vitórias em Aventura com a própria lembrança, sem ela e com ela: contra o próprio general no nível 18 (`tests/simulation/test_keepsakes_balance.gd`, 400 lutas) e contra o Despachante do Além no nível 14 (250 lutas).
+
+| Herói | Lembrança | General | Despachante |
+|---|---|---|---|
+| Binga | Flanela do Posto | 58 para 71 | 99 para 98 |
+| Dodo | Caneta Vermelha | 84 para 91 | 46 para 60 |
+| Daniel | Headset | 59 para 68 | 82 para 90 |
+| Gustavo | Boleto Vencido | 73 para 82 | 86 para 94 |
+| Serginho | Crachá do Mercado | 64 para 75 | 88 para 90 |
+| Rael | Foto da Ex | 63 para 71 | 94 para 96 |
+| Mauricio Joker | Carimbo | 60 para 70 | 86 para 93 |
+| Anderson Cagnin | Cartucho Reserva | 58 para 84 | 70 para 70 |
+| Pedro Polises | Garrafa de Whey | 58 para 76 | 95 para 97 |
+
+- Com todos os heróis, a média sobe de 4 a 14 pontos contra os generais, e 20 com o Cartucho Reserva: os generais usam muitos estados ruins. Contra o Despachante, ele não muda nada.
+- A primeira versão era mais forte, e seis baixaram: Caneta, Boleto, Crachá, Foto, Carimbo e Garrafa.
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

@@ -11,7 +11,7 @@ script = ExtResource("main")
 [node name="Panel" type="Control" parent="."]
 texture_filter = 1
 offset_left = 104.0
-offset_top = 180.0
+offset_top = 168.0
 offset_right = 376.0
 offset_bottom = 264.0
 theme = ExtResource("theme")
@@ -29,12 +29,12 @@ text = "Fogueira"
 offset_left = 14.0
 offset_top = 28.0
 offset_right = 260.0
-offset_bottom = 64.0
+offset_bottom = 76.0
 mouse_filter = 2
 script = ExtResource("list")
 
 [node name="Details" type="Label" parent="Panel"]
 offset_left = 14.0
-offset_top = 68.0
+offset_top = 80.0
 offset_right = 262.0
-offset_bottom = 76.0
+offset_bottom = 88.0

@@ -13,6 +13,8 @@ var camp: StringName
 var items: Dictionary[ItemData, int]
 ## Atributos no nível atual, com as habilidades que ele está levando.
 var stats: HeroBattleData
+## A lembrança que ele leva. null: nenhuma. Muda só por carry.
+var keepsake: KeepsakeData
 
 var _base: HeroBattleData
 var _config: CampaignConfig
@@ -93,6 +95,13 @@ func fuse(fusion: FusionData) -> void:
 		learn(fusion.result)
 
 
+## Leva esta lembrança no lugar da que tinha. null: não leva nenhuma. A vida a mais só enche com descanso.
+func carry(chosen: KeepsakeData) -> void:
+	keepsake = chosen
+	_refresh_stats()
+	life = minf(life, stats.life)
+
+
 func is_full(item: ItemData) -> bool:
 	return items.get(item, 0) >= item.max_carried
 
@@ -159,6 +168,7 @@ func snapshot() -> ProgressSnapshot:
 		saved.skills.append(skill.id)
 	for skill: SkillData in _equipped:
 		saved.equipped.append(skill.id)
+	saved.keepsake = keepsake.id if keepsake != null else &""
 	saved.cleared = _cleared.duplicate()
 	return saved
 
@@ -181,6 +191,7 @@ func restore(saved: ProgressSnapshot) -> void:
 		_equipped = known_skills()
 	_equipped = _equipped.slice(0, _config.equipped_limit)
 	_cleared = saved.cleared.duplicate()
+	keepsake = _config.keepsake_by_id(saved.keepsake)
 	_refresh_stats()
 	life = clampf(saved.life, 1.0, stats.life)
 	magic = clampi(saved.magic, 0, stats.magic)
@@ -211,7 +222,8 @@ func _learnable() -> Array[SkillData]:
 func _refresh_stats() -> void:
 	var ratio: float = _config.stat_ratio(level)
 	stats = _base.duplicate()
-	stats.life = roundf(_base.life * ratio)
+	stats.keepsake = keepsake
+	stats.life = roundf(_base.life * ratio * (keepsake.life_multiplier if keepsake != null else 1.0))
 	stats.magic = roundi(_base.magic * ratio)
 	stats.attack = roundf(_base.attack * ratio)
 	stats.defense = roundf(_base.defense * ratio)

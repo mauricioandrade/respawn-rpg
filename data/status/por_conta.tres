@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/flanela.png" id="flanela"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("flanela")
+frames = 4
+fps = 7.0
+duration = 1.0
+loop_from = 0
+offset = Vector3(-0.7, 3.6, 0.4)
+glow = 1.1
+
+[resource]
+script = ExtResource("status")
+id = &"por_conta"
+display_name = "Por conta da casa"
+color = Color(1, 0.68, 0.32, 1)
+tint = Color(1.08, 1.02, 0.94, 1)
+loop = SubResource("step_1")

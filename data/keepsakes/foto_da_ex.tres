@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="KeepsakeData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/foto_da_ex.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"foto_da_ex"
+owner = &"rael"
+display_name = "Foto da Ex"
+description = "Quanto menos vida, mais dano. Até 15% a mais."
+icon = ExtResource("icon")
+missing_life_bonus = 0.15

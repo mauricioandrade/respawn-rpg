@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="KeepsakeData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/boleto_vencido.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"boleto_vencido"
+owner = &"gustavo"
+display_name = "Boleto Vencido"
+description = "Causa 12% mais dano, mas recebe 10% a mais."
+icon = ExtResource("icon")
+hit_multiplier = 1.12
+taken_multiplier = 1.1

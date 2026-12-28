@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Uma flanela do posto. Com o cheiro da bomba e tudo. Quem foi que trouxe isto para cá?",
+&"dodo": "A minha caneta vermelha. Eu procurei por ela o bimestre inteiro.",
+&"daniel": "Meu headset! Está até com a espuma mordida. Fui eu, não julga.",
+&"gustavo": "Uai. O boleto. Eu morri e o boleto veio atrás, moço.",
+&"serginho": "Meu crachá. A foto é do primeiro dia. Eu ainda sorria.",
+&"rael": "A foto dela. Eu tinha jogado fora. Três vezes.",
+&"mauricio": "O meu carimbo. \"Indeferido\". Ainda tem tinta.",
+&"anderson": "Um cartucho reserva, lacrado. Alguém aqui pensava no futuro.",
+&"pedro": "A minha garrafa de whey! E alguém lavou! Que lugar maravilhoso!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Primeiro atendimento do dia é por conta da casa. Sempre foi.",
+&"dodo": "A partir da metade da prova, é ela quem fala.",
+&"daniel": "Colocou, o mundo some. Dá para respirar de novo.",
+&"gustavo": "Vou levar. Quem deve corre mais e bate mais forte.",
+&"serginho": "Com ele, a poção sai com desconto de funcionário. Vem mais no frasco.",
+&"rael": "Quando eu estiver caindo, olho para ela. Dói tanto que o resto passa.",
+&"mauricio": "Todo golpe que chegar vai ter que passar pelo protocolo.",
+&"anderson": "Se eu entupir, troco e volto antes. É o básico.",
+&"pedro": "Um gole e o peito já cresce. É psicológico, mas funciona!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga achou: Flanela do Posto! A primeira magia de cada luta sai de graça.",
+&"dodo": "Dodo achou: Caneta Vermelha! 10% mais dano em inimigo com metade da vida ou menos.",
+&"daniel": "Daniel achou: Headset! Recupera 2 de magia no começo de cada turno.",
+&"gustavo": "Gustavo achou: Boleto Vencido! Causa 12% mais dano, mas recebe 10% a mais.",
+&"serginho": "Serginho achou: Crachá do Mercado! As poções curam 15% a mais.",
+&"rael": "Rael achou: Foto da Ex! Quanto menos vida, mais dano. Até 15% a mais.",
+&"mauricio": "Mauricio achou: Carimbo! Defendendo, os golpes tiram 20% menos.",
+&"anderson": "Anderson achou: Cartucho Reserva! Os males duram um turno a menos.",
+&"pedro": "Pedro achou: Garrafa de Whey! 6% mais vida máxima."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Só dá para levar uma lembrança por vez. Troque em qualquer fogueira."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

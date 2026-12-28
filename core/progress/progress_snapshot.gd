@@ -12,6 +12,8 @@ var items: Dictionary[StringName, int] = {}
 var skills: Array[StringName] = []
 ## Vazio nos saves de antes das builds.
 var equipped: Array[StringName] = []
+## Vazia: não leva nenhuma, ou o save é de antes das lembranças.
+var keepsake: StringName
 var cleared: Array[StringName] = []
 
 
@@ -26,6 +28,7 @@ func to_dictionary() -> Dictionary:
 		"items": items,
 		"skills": skills,
 		"equipped": equipped,
+		"keepsake": String(keepsake),
 		"cleared": cleared,
 	}
 
@@ -42,12 +45,14 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 			return null
 	if not _is_id_list(source.get("equipped", [])):
 		return null
-	# Os primeiros saves da versão 2 ainda não tinham acampamento.
-	var saved_camp: Variant = source.get("camp", "")
-	if not saved_camp is String or (saved_camp != "" and not (saved_camp as String).is_valid_ascii_identifier()):
-		return null
+	# Os primeiros saves da versão 2 ainda não tinham acampamento nem lembrança.
+	for key: String in ["camp", "keepsake"]:
+		var id: Variant = source.get(key, "")
+		if not id is String or (id != "" and not (id as String).is_valid_ascii_identifier()):
+			return null
 	var snapshot := ProgressSnapshot.new()
-	snapshot.camp = StringName(saved_camp)
+	snapshot.camp = StringName(source.get("camp", ""))
+	snapshot.keepsake = StringName(source.get("keepsake", ""))
 	snapshot.level = int(source["level"])
 	snapshot.experience = int(source["experience"])
 	snapshot.life = source["life"]

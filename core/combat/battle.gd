@@ -62,6 +62,8 @@ func _init(
 
 func start() -> Array[BattleEvent]:
 	assert(turn == 0, "A batalha já começou.")
+	if hero.has_free_magic:
+		_emit(BattleEvent.Type.BOOST_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.keepsake.first_magic_status)
 	if hero.data.aim != null:
 		hero.roll_aim(_rng)
 		_announce_aim()
@@ -289,6 +291,8 @@ func _begin_turn() -> void:
 	hero.exposure = 0.0
 	_emit(BattleEvent.Type.TURN_STARTED, BattleEvent.HERO, BattleEvent.HERO, turn)
 	hero.used_this_turn.clear()
+	if turn > 1:
+		_change_magic(hero.keepsake.magic_per_turn)
 	_is_charge_held = enemies.any(
 		func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.intent().watches_gauge()
 	)
@@ -460,9 +464,12 @@ func _announce_unlock(skill: SkillData) -> void:
 		_emit(BattleEvent.Type.SKILL_UNLOCKED, BattleEvent.HERO, BattleEvent.HERO, 0.0, skill.id)
 
 
-# A habilidade que sai fiado gasta a vantagem, não a magia.
+# A habilidade que sai fiado, ou por conta da lembrança, gasta a vantagem, não a magia.
 func _pay_magic(skill: SkillData) -> void:
 	_change_magic(skill.magic_restored - hero.magic_cost(skill))
+	if hero.uses_free_magic(skill):
+		hero.has_free_magic = false
+		_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.keepsake.first_magic_status)
 	if skill.magic_cost > 0 and hero.credit != null:
 		_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.credit.hero_status)
 		hero.credit = null
@@ -717,7 +724,8 @@ func _add_status(target: int, status: StringName) -> void:
 func _damage_enemy(
 	target: int, power: float, element: float = 1.0, concentration_multiplier: float = 1.0, is_summon: bool = false
 ) -> void:
-	element *= enemies[target].taken_multiplier() * (1.0 if is_summon else hero.hit_multiplier() * _strength)
+	element *= enemies[target].taken_multiplier() * hero.keepsake_multiplier(enemies[target])
+	element *= 1.0 if is_summon else hero.hit_multiplier() * _strength
 	var damage: float = _calculator.calculate(power, hero.attack(), enemies[target].defense(), element) * cover_of(target)
 	_hurt_enemy(target, damage, BattleEvent.Type.DAMAGE, &"", concentration_multiplier)
 
@@ -759,7 +767,7 @@ func _use_item(item: ItemData) -> void:
 	items[item] -= 1
 	items_used += 1
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, BattleEvent.HERO, 0.0, item.id)
-	_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * item.life_ratio))
+	_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * item.life_ratio * hero.keepsake.item_multiplier))
 
 
 # Os inimigos ainda agem antes de o herói escapar.
@@ -847,7 +855,7 @@ func _burst(target: int, curse: CurseData) -> void:
 		element = curse.burst_multiplier
 		enemy.statuses.erase(curse.burst_status)
 		_emit(BattleEvent.Type.CURSE_ENDED, BattleEvent.HERO, target, 0.0, curse.burst_status)
-	element *= enemy.taken_multiplier()
+	element *= enemy.taken_multiplier() * hero.keepsake_multiplier(enemy)
 	var damage: float = _calculator.calculate(curse.burst_power, hero.attack(), enemy.defense(), element)
 	_hurt_enemy(target, damage * cover_of(target), BattleEvent.Type.CURSE_HURT, curse.status)
 
@@ -1078,7 +1086,8 @@ func _share_of_life(move: EnemyMoveData, used: int = 0) -> float:
 	if move.watches_gauge() and hero.gauge_ratio() >= move.punished_gauge:
 		is_punished = true
 	var ratio: float = move.punished_life_ratio if is_punished else move.life_ratio + move.life_ratio_per_use * used
-	return hero.data.life * ratio * hero.data.defense / hero.defense()
+	# Nem a vida a mais da lembrança aumenta o golpe.
+	return hero.data.life / hero.keepsake.life_multiplier * ratio * hero.data.defense / hero.defense()
 
 
 # Só o que a barreira segurou vira barra. O que a defesa já seguraria sozinha não deixa dívida.

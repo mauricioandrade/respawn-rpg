@@ -3,6 +3,16 @@
 [ext_resource type="Script" path="res://core/progress/campaign_config.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/item_data.gd" id="2"]
 [ext_resource type="Resource" path="res://data/items/pocao.tres" id="pocao"]
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="keepsake"]
+[ext_resource type="Resource" path="res://data/keepsakes/flanela_do_posto.tres" id="flanela_do_posto"]
+[ext_resource type="Resource" path="res://data/keepsakes/caneta_vermelha.tres" id="caneta_vermelha"]
+[ext_resource type="Resource" path="res://data/keepsakes/headset.tres" id="headset"]
+[ext_resource type="Resource" path="res://data/keepsakes/boleto_vencido.tres" id="boleto_vencido"]
+[ext_resource type="Resource" path="res://data/keepsakes/cracha_do_mercado.tres" id="cracha_do_mercado"]
+[ext_resource type="Resource" path="res://data/keepsakes/foto_da_ex.tres" id="foto_da_ex"]
+[ext_resource type="Resource" path="res://data/keepsakes/carimbo.tres" id="carimbo"]
+[ext_resource type="Resource" path="res://data/keepsakes/cartucho_reserva.tres" id="cartucho_reserva"]
+[ext_resource type="Resource" path="res://data/keepsakes/garrafa_de_whey.tres" id="garrafa_de_whey"]
 
 [resource]
 script = ExtResource("1")
@@ -11,6 +21,7 @@ starting_items = Dictionary[ExtResource("2"), int]({
 ExtResource("pocao"): 3
 })
 items = Array[ExtResource("2")]([ExtResource("pocao")])
+keepsakes = Array[ExtResource("keepsake")]([ExtResource("flanela_do_posto"), ExtResource("caneta_vermelha"), ExtResource("headset"), ExtResource("boleto_vencido"), ExtResource("cracha_do_mercado"), ExtResource("foto_da_ex"), ExtResource("carimbo"), ExtResource("cartucho_reserva"), ExtResource("garrafa_de_whey")])
 heroes_to_finish = Array[StringName]([&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"])
 equipped_limit = 4
 experience_needed = Array[int]([20, 30, 40, 50, 60, 100, 120, 155, 180, 200, 230, 260, 290, 300, 410, 500, 1000, 1200, 1300])

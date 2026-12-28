@@ -25,6 +25,9 @@
 [ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu_tres"]
 [ext_resource type="Texture2D" path="res://assets/npcs/cogu.png" id="cogu_png"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
+[ext_resource type="Script" path="res://scenes/world/keepsake_box.gd" id="keepsake_box_gd"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/achados.png" id="achados_png"]
+[ext_resource type="Resource" path="res://data/dialogues/2e_lembranca.tres" id="2e_lembranca_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2e_png")
@@ -37,6 +40,9 @@ size = Vector3(2, 4, 18)
 
 [sub_resource type="BoxShape3D" id="front_shape"]
 size = Vector3(26, 4, 2)
+
+[sub_resource type="BoxShape3D" id="lost_shape"]
+size = Vector3(1.9, 2, 0.8)
 
 [sub_resource type="BoxShape3D" id="exit_shape"]
 size = Vector3(1, 4, 12)
@@ -305,6 +311,30 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0.8, 0, -4.2)
 script = ExtResource("examine_point_gd")
 data = ExtResource("cafe_tres")
 radius = 1.5
+
+[node name="LostAndFound" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.1, 0, -3.6)
+script = ExtResource("examine_point_gd")
+action = "Procurar"
+radius = 1.8
+
+[node name="LostAndFound" type="StaticBody3D" parent="Props" node_paths=PackedStringArray("point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -2.1, 0, -4.8)
+script = ExtResource("keepsake_box_gd")
+point = NodePath("../../ExaminePoints/LostAndFound")
+after = ExtResource("2e_lembranca_tres")
+
+[node name="Shape" type="CollisionShape3D" parent="Props/LostAndFound"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0)
+shape = SubResource("lost_shape")
+
+[node name="Box" type="Sprite3D" parent="Props/LostAndFound"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.88, 0.3)
+pixel_size = 0.03
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("achados_png")
 
 [node name="Campfire" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("campfire_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -0.4)

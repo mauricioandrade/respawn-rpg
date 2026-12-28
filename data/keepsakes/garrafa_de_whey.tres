@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="KeepsakeData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/lembrancas/garrafa_de_whey.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"garrafa_de_whey"
+owner = &"pedro"
+display_name = "Garrafa de Whey"
+description = "6% mais vida máxima."
+icon = ExtResource("icon")
+life_multiplier = 1.06
