@@ -41,7 +41,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Parte 2:** três rotas compartilhadas (Arquivo Morto, Elevador e Portaria), uma habilidade nova por herói e o balanceamento final da região.
   - [ ] **7d. Região 5, Castelo do Rei Demônio.** Em quatro partes.
     - [x] **Parte 1:** cinco inimigos, a ponte, a Ala do Óleo, a fogueira com o mural e a Ala da Guarda, com falas dos nove e a música do castelo.
-    - [ ] **Parte 2:** os nove generais, um por herói.
+    - [x] **Parte 2:** os nove generais, um por herói, com golpes que tiram parte da vida, roubo de moedas e estados novos, e a sala deles, decorada para cada um.
     - [ ] **Parte 3:** as três entradas e a última habilidade de cada herói.
     - [ ] **Parte 4:** o Rei Demônio e os finais.
 - [ ] **8. Acabamento.** Em três partes.

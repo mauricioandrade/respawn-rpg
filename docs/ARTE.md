@@ -90,6 +90,8 @@ Os pisos, o tijolo, os guichês, a senha, as cadeiras, as portas, o placar, o es
 
 Os inimigos comuns da região 5 (Estagiário do Inferno, Minotauro da Segurança, Caveira de Plantão, Cobrador de Metas e Gerente de Garras, com a versão do paletó em chamas) saem de `tools/inimigos_regiao5.py`. O piso, o basalto, as entradas, as baias, a cafeteira, os cartazes, o mural, as armaduras e o castelo ao longe saem de `tools/castelo.py`. As lutas do castelo usam `scenes/battle/battle_castelo.tscn`.
 
+Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
@@ -99,7 +101,7 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, generais, Rei Demônio, demais NPCs, ícones.
+Animação de queda, ataque com roupa da Terra, Rei Demônio, demais NPCs, ícones.
 
 ## Som
 Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/batalha/`, e os do mapa, de `tools/sons_mundo.py` para `assets/sons/mundo/`. As peças de síntese ficam em `tools/sintese.py`. São sintetizados do zero, sem gravação de terceiros, e todos têm o mesmo volume percebido; a tabela `SOFTER` de cada arquivo diz quais ficam mais baixos.

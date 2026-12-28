@@ -152,13 +152,16 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Recurso em risco (região 4):** alguns golpes apagam a magia do herói, e doem mais se não houver magia para apagar. Outros trancam por alguns turnos a última habilidade usada. Defender evita os dois.
 - **Escudo (região 4):** enquanto o Guarda está de pé, os golpes do herói nos outros inimigos caem pela metade.
 - **Espelho (região 4):** o Rival devolve o último golpe do herói, mais forte, dentro de um máximo. O dano da Bituca Acesa e dos Juros de Mora não volta.
+- **Generais (região 5):** os golpes tiram uma parte da vida do herói, e não um valor fixo. Defender corta pela metade e evita o estado e o roubo que vêm junto.
+- **Roubo de moedas (região 5):** o general leva parte das moedas e se cura um pouco. Elas voltam com a vitória; na derrota, somem.
+- **Estados dos generais (região 5):** Frost (10% a mais de dano recebido), Lentidão (uma ação a menos), Abalado (o próximo golpe 25% mais fraco), Tonto (golpes 25% mais fracos), Serra Cega (o ataque básico não corta e as habilidades caem 20%), Ruptura e Farpas (perda de vida no fim do turno). O jogo explica cada um quando ele cai.
 - **Proibições:** um chefe pode mudar de golpes por etapa de vida e proibir itens, habilidades ou Defender. O ataque básico nunca é proibido, e a etapa só muda no fim do turno.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.
 - Dano: `max(1, poder * ataque / (ataque + defesa) * elemento * modo * variação)`, com variação de 0,95 a 1,05.
 - Derrota: volta ao último acampamento com uma bronca do Deus. Não perde itens: o que gastou na luta perdida volta para a bolsa.
 
 ## Progressão
-- Níveis 1 a 25, cerca de 5 por região. Nível controlado: inimigo muito abaixo dá pouco XP. Os números ficam em `data/campaign_config.tres`.
+- Níveis 1 a 20, cerca de 4 por região. Nível controlado: inimigo muito abaixo dá pouco XP. Os números ficam em `data/campaign_config.tres`.
 - A bolsa leva até 3 poções. Cada uma custa 8 moedas no acampamento.
 - Vida, magia e bolsa passam de uma luta para a outra. Vencer devolve um pouco; subir de nível recupera tudo.
 - Habilidade nova ao fim de cada região e uma escondida na rota exclusiva.

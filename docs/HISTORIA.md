@@ -63,7 +63,13 @@ Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e par
 ### Provocações e golpes já definidos
 Porcentagem de dano é sobre a vida máxima do herói. Os generais entram com o combate da fase em que aparecerem.
 
-Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender corta o dano pela metade. As moedas roubadas voltam se o herói vencer.
+Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender corta o dano pela metade. As moedas roubadas voltam se o herói vencer, e cada roubo cura um pouco o general.
+
+O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo espera quando o Tonho usa o Venceu Hoje.
+
+**[sugestão]** Todos têm um golpe comum de 18%: Peitada (Cariri), Canetada (Tarkrysio), Carimbada (Vraunelas), Galhada (Tokinho), Propaganda de Skin (Rito Jogos), Bate-Boca (Bolsolauro), Buzinada (Seu Completa), Tapinha nas Costas (Tonho Strala) e Folha Solta (Hepson).
+
+**[sugestão]** Na metade da vida, cada um fala de novo: "Isso aí é aquecimento! Eu quero, eu posso!" (Cariri), "Tem corte para todo mundo. Para você, tem dois!" (Tarkrysio), "Dor nas costas? Eu também tenho. E olha eu aqui." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte reais e não encheu? Chama o gerente!" (Seu Completa), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "ERRO 0xE8. DESLIGUE E LIGUE O MUNDO DE NOVO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
 
 **Cariri** (Pedro): "Você tem elo, mas e shape? Tá tendo?"
 - **Creize, Creize!:** atordoa por 1 turno.

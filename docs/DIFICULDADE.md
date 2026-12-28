@@ -187,7 +187,42 @@ Em Aventura as vitórias levam de 12 a 17 turnos, e 18 com o Daniel. As lutas co
 ## Região 5
 `tests/simulation/test_region_five_path.gd` joga as duas alas nos três modos, 400 campanhas por casa, com o mesmo jogador simulado. Cada herói chega no nível 17 com 120 moedas e descansa na fogueira da 5F antes da Ala da Guarda. Ninguém sobe de nível entre a fogueira e o Gerente; o nível 18 vem com a vitória sobre ele.
 
-Em Aventura, as lutas comuns custam até 19% da vida e o Gerente, de 18 a 28%. Os generais e o Rei Demônio ainda não existem.
+Em Aventura, as lutas comuns custam até 19% da vida e o Gerente, de 18 a 28%. 
+
+### Generais
+Cada herói enfrenta só o próprio general, descansado, na fogueira da 5H. Vitórias do jogador simulado:
+
+| Herói | História | Aventura | Isekai Raiz |
+|---|---|---|---|
+| Dodo | 99% | 60% | 22% |
+| Binga | 100% | 58% | 30% |
+| Daniel | 100% | 55% | 22% |
+| Gustavo | 98% | 59% | 28% |
+| Serginho | 99% | 54% | 32% |
+| Rael | 99% | 57% | 22% |
+| Mauricio Joker | 100% | 63% | 21% |
+| Anderson Cagnin | 99% | 63% | 15% |
+| Pedro Polises | 99% | 53% | 21% |
+
+A meta em Aventura é de 50 a 65%, e as lutas levam de 13 a 18 turnos.
+
+- **Os golpes tiram uma parte da vida do herói**, e não um valor fixo. Por isso a vida do general é o que regula a luta: ataque 50 e defesa 20 para todos.
+- O golpe comum tira 18%. Os avisados tiram de 30 a 50%.
+- **Uma porcentagem deixa a chance de vencer muito sensível:** 3% a mais de dano custam uns 20 pontos. Por isso o golpe extra do Isekai Raiz tira só 0,4% da vida.
+
+| General | Vida |
+|---|---|
+| Tarkrysio (Dodo) | 380 |
+| Seu Completa (Binga) | 720 |
+| Rito Jogos (Daniel) | 450 |
+| Tonho Strala (Gustavo) | 575 |
+| Vraunelas (Serginho) | 400 |
+| Tokinho (Rael) | 505 |
+| Bolsolauro (Mauricio) | 510 |
+| Hepson (Anderson) | 465 |
+| Cariri (Pedro) | 475 |
+
+O Rei Demônio ainda não existe.
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
