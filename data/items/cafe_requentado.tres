@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/item_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/cafe_requentado.tres" id="fx"]
+[ext_resource type="Texture2D" path="res://assets/loja/cafe_requentado.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"cafe_requentado"
+display_name = "Café"
+description = "Requentado. Devolve 40% da magia."
+icon = ExtResource("icon")
+magic_ratio = 0.4
+price = 14
+effect = ExtResource("fx")
+max_carried = 2

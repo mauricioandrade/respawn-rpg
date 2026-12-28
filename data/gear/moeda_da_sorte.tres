@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/gear_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/loja/moeda_da_sorte.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"moeda_da_sorte"
+display_name = "Moeda da Sorte"
+description = "As lutas rendem 10% mais moedas."
+icon = ExtResource("icon")
+price = 80
+coin_multiplier = 1.1

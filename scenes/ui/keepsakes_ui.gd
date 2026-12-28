@@ -60,7 +60,7 @@ func _on_pointed(index: int) -> void:
 	if is_open:
 		var is_carried: bool = keepsake == GameState.progress.keepsake
 		_details.text = "%s\n%s" % [
-			keepsake.description, "Escolha de novo para deixar aqui." if is_carried else "Só dá para levar uma."
+			GameState.progress.worn(keepsake).description, "Escolha de novo para deixar aqui." if is_carried else "Só dá para levar uma."
 		]
 	elif keepsake.owner == GameState.hero_or_default().id:
 		_details.text = OWN_HINT

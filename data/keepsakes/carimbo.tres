@@ -3,6 +3,24 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/carimbo.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"carimbo"
+owner = &"mauricio"
+display_name = "Carimbo"
+description = "Defendendo, os golpes tiram 27% menos."
+icon = ExtResource("icon")
+defend_multiplier = 0.73
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"carimbo"
+owner = &"mauricio"
+display_name = "Carimbo"
+description = "Defendendo, os golpes tiram 33% menos."
+icon = ExtResource("icon")
+defend_multiplier = 0.67
+
 [resource]
 script = ExtResource("1")
 id = &"carimbo"
@@ -11,3 +29,4 @@ display_name = "Carimbo"
 description = "Defendendo, os golpes tiram 20% menos."
 icon = ExtResource("icon")
 defend_multiplier = 0.8
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

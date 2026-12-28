@@ -3,6 +3,26 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/boleto_vencido.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"boleto_vencido"
+owner = &"gustavo"
+display_name = "Boleto Vencido"
+description = "Causa 14% mais dano, mas recebe 8% a mais."
+icon = ExtResource("icon")
+hit_multiplier = 1.14
+taken_multiplier = 1.08
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"boleto_vencido"
+owner = &"gustavo"
+display_name = "Boleto Vencido"
+description = "Causa 16% mais dano, mas recebe 6% a mais."
+icon = ExtResource("icon")
+hit_multiplier = 1.16
+taken_multiplier = 1.06
+
 [resource]
 script = ExtResource("1")
 id = &"boleto_vencido"
@@ -12,3 +32,4 @@ description = "Causa 12% mais dano, mas recebe 10% a mais."
 icon = ExtResource("icon")
 hit_multiplier = 1.12
 taken_multiplier = 1.1
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

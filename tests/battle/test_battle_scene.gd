@@ -288,6 +288,35 @@ func test_life_carries_over_to_the_next_battle() -> void:
 	assert_eq(scene.battle.hero.magic, 10)
 
 
+func test_every_item_and_the_candle_play_to_the_end() -> void:
+	var scene: BattleScene = await _open(&"binga", [_enemy("lobo_cinzento", 5000.0), _enemy("lobo_cinzento", 5000.0)])
+	var battle: Battle = scene.battle
+	var candle: GearData = load("res://data/gear/vela_reserva.tres")
+	battle.hero.gear = [candle] as Array[GearData]
+	var tonic := AilmentData.new()
+	tonic.status = &"tonto"
+	tonic.turns = 9
+	for item: ItemData in GameState.CONFIG.items:
+		await _menu(scene._ui.menu)
+		battle.items[item] = 1
+		battle.hero.magic = 0
+		battle.hero.add_ailment(tonic)
+		var action := BattleAction.use_item(item, 1 if item.needs_target() else 0)
+		assert_true(battle.is_valid(action), item.id)
+		scene._ui.menu._choose(action)
+		await _menu(scene._ui.menu)
+		assert_eq(battle.items[item], 0, item.id)
+	battle.hero.life = 1.0
+	for i: int in 4:
+		if battle.spent_gear == null:
+			await _menu(scene._ui.menu)
+			battle.hero.life = 1.0
+			scene._ui.menu._choose(BattleAction.use_skill(battle.hero.data.basic_attack))
+	await _menu(scene._ui.menu)
+	assert_eq(battle.spent_gear, candle)
+	assert_true(battle.hero.is_alive())
+
+
 func test_defeat_does_not_spend_the_bag() -> void:
 	var enemy := _enemy("lobo_cinzento", 9999.0)
 	# O primeiro golpe já derruba, depois de duas poções gastas.

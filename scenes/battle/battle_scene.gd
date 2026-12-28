@@ -7,7 +7,6 @@ const DEFAULT_MODE: ModeData = preload("res://data/modes/aventura.tres")
 const DEFAULT_ENEMY: EnemyData = preload("res://data/enemies/gosma_de_musgo.tres")
 const DEFAULT_ROOM: String = "res://scenes/world/room_1a.tscn"
 const CONFIG: CombatConfig = preload("res://data/combat_config.tres")
-const POTION: ItemData = preload("res://data/items/pocao.tres")
 const SCOLDS: ScoldData = preload("res://data/god/broncas.tres")
 
 const AREA_PACE: float = 0.3
@@ -76,6 +75,7 @@ var _floor := FloorView.new()
 var _enemy_units: Array[BattleUnit] = []
 var _enemy_life: Array[float] = []
 var _skill: SkillData
+var _item: ItemData
 # Efeito do golpe em andamento: diz o peso do próximo dano.
 var _effect: EffectData
 # Doses de cada tipo no herói: o desenho em volta dele é um só.
@@ -148,6 +148,7 @@ func _place_units() -> void:
 
 func _on_action_chosen(action: BattleAction) -> void:
 	_skill = action.skill
+	_item = action.item
 	var flees: bool = action.kind == BattleAction.Kind.FLEE
 	var spent: int = 0 if _skill != null and _skill.is_free else 1
 	_ui.status.set_actions(0 if flees else battle.actions_left - spent)
@@ -461,6 +462,10 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.SUMMON_ENDED:
 			_spirits.remove(int(event.amount))
 			await _pause(0.4)
+		BattleEvent.Type.REVIVED:
+			_ui.say("%s acende e segura a queda!" % battle.spent_gear.display_name)
+			_effect = battle.spent_gear.effect
+			await _effects.play(_effect, _hero_unit, [])
 		BattleEvent.Type.DEATH:
 			if event.target == BattleEvent.HERO:
 				await _hero_unit.fall(false)
@@ -489,10 +494,11 @@ func _play_action(event: BattleEvent) -> void:
 			_ui.say("%s devolve %s!" % [enemy.data.display_name, returned.display_name])
 			_effect = returned.effect
 		await _effects.play(_effect, _enemy_units[event.source], [_hero_unit])
-	elif event.key == POTION.id:
-		_ui.say("%s usa %s." % [_hero_data.display_name, POTION.display_name])
-		_effect = POTION.effect
-		await _effects.play(_effect, _hero_unit, [])
+	elif _item != null:
+		_ui.say("%s usa %s." % [_hero_data.display_name, _item.display_name])
+		_effect = _item.effect
+		# Sem alvo, o efeito fica só no herói.
+		await _effects.play(_effect, _hero_unit, _units_hit(event.target))
 	else:
 		_ui.say("%s usa %s!" % [_hero_data.display_name, _spoken_name(_skill)])
 		var is_crooked: bool = event.amount > 0.0

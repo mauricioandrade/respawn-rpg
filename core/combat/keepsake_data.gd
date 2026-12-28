@@ -9,6 +9,8 @@ extends Resource
 @export var display_name: String
 @export var description: String
 @export var icon: Texture2D
+## Como ela fica depois de cada costura do vendedor, em ordem. Só muda a descrição e os efeitos.
+@export var stitched: Array[KeepsakeData] = []
 
 @export_group("Atributos")
 @export var life_multiplier: float = 1.0
@@ -35,3 +37,8 @@ extends Resource
 @export var frees_first_magic: bool = false
 ## O que aparece no herói enquanto a vantagem não foi usada.
 @export var first_magic_status: StringName
+
+
+## Ela mesma depois de tantas costuras.
+func after_stitches(count: int) -> KeepsakeData:
+	return self if count <= 0 or stitched.is_empty() else stitched[mini(count, stitched.size()) - 1]

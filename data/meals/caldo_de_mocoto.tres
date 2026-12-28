@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/meal_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/loja/caldo_de_mocoto.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"caldo_de_mocoto"
+display_name = "Caldo de Mocotó"
+description = "Você recebe 6% menos dano."
+icon = ExtResource("icon")
+price = 45
+fights = 4
+taken_multiplier = 0.94

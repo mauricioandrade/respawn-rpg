@@ -3,6 +3,24 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/headset.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"headset"
+owner = &"daniel"
+display_name = "Headset"
+description = "Recupera 3 de magia no começo de cada turno."
+icon = ExtResource("icon")
+magic_per_turn = 3
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"headset"
+owner = &"daniel"
+display_name = "Headset"
+description = "Recupera 4 de magia no começo de cada turno."
+icon = ExtResource("icon")
+magic_per_turn = 4
+
 [resource]
 script = ExtResource("1")
 id = &"headset"
@@ -11,3 +29,4 @@ display_name = "Headset"
 description = "Recupera 2 de magia no começo de cada turno."
 icon = ExtResource("icon")
 magic_per_turn = 2
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

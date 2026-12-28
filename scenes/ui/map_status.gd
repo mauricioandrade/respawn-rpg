@@ -7,12 +7,15 @@ const BAR_WIDTH: float = 124.0
 const LIFE := Color("e2503f")
 const MAGIC := Color("3a8cec")
 const EXPERIENCE := Color("ebb83f")
+const PANEL_HEIGHT: float = 58.0
+const MEAL_HEIGHT: float = 11.0
 const EMPTY := Color("0c0a16")
 
 @onready var _panel: Control = $Panel
 @onready var _name: Label = $Panel/HeroName
 @onready var _level: Label = $Panel/Level
 @onready var _coins: Label = $Panel/Coins
+@onready var _meal: Label = $Panel/Meal
 @onready var _bars: Control = $Panel/Bars
 
 
@@ -26,6 +29,11 @@ func refresh() -> void:
 	_name.text = GameState.hero_or_default().display_name
 	_level.text = "Nv %d" % GameState.progress.level
 	_coins.text = "%d moedas" % GameState.progress.coins
+	var meal: MealData = GameState.progress.meal
+	_meal.visible = meal != null
+	if meal != null:
+		_meal.text = "%s: %d" % [meal.display_name, GameState.progress.meal_fights]
+	_panel.size.y = PANEL_HEIGHT + (MEAL_HEIGHT if meal != null else 0.0)
 	_bars.queue_redraw()
 
 

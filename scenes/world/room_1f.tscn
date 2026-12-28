@@ -14,8 +14,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/1f_descanso.tres" id="1f_descanso_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
 [ext_resource type="Script" path="res://scenes/world/vendor.gd" id="vendor_gd"]
-[ext_resource type="Script" path="res://core/combat/item_data.gd" id="item_data_gd"]
-[ext_resource type="Resource" path="res://data/items/pocao.tres" id="pocao_tres"]
+[ext_resource type="Resource" path="res://data/shops/loja_1.tres" id="stock"]
 [ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu_tres"]
 [ext_resource type="Texture2D" path="res://assets/npcs/cogu.png" id="cogu_png"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
@@ -245,13 +244,13 @@ after = ExtResource("1f_descanso_tres")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, -3.2)
 script = ExtResource("vendor_gd")
 point = NodePath("../../ExaminePoints/Vendor")
-stock = Array[ExtResource("item_data_gd")]([ExtResource("pocao_tres")])
+stock = ExtResource("stock")
 speaker = ExtResource("cogu_tres")
 talk = ExtResource("cogu_loja")
 story = ExtResource("cogu_story")
 story_id = &"1f_cogu"
 sheet = ExtResource("cogu_png")
-seconds_per_frame = 0.7
+frame_count = 6
 
 [node name="ShopUI" parent="." instance=ExtResource("shop_ui_tscn")]
 

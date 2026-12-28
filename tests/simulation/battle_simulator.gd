@@ -28,16 +28,20 @@ var _strategies: Dictionary[StringName, Callable] = {
 
 ## Devolve x = vitórias em porcentagem, y = média de turnos das vitórias
 ## e z = porcentagem média da vida perdida nas vitórias.
+## extras: o que mais ele leva na bolsa além das poções.
 func run(
-	hero: HeroData, mode: ModeData, enemies: Array[EnemyData], potions: int, fights: int, random_seed: int
+	hero: HeroData, mode: ModeData, enemies: Array[EnemyData], potions: int, fights: int, random_seed: int,
+	extras: Dictionary[ItemData, int] = {}
 ) -> Vector3:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = random_seed
 	var wins: int = 0
 	var turns: int = 0
 	var lost: float = 0.0
+	var bag: Dictionary[ItemData, int] = {_potion: potions}
+	bag.merge(extras)
 	for i: int in fights:
-		var battle := Battle.new(hero.battle, {_potion: potions}, enemies, mode, _config, rng)
+		var battle := Battle.new(hero.battle, bag, enemies, mode, _config, rng)
 		_fight(battle, _strategies[hero.id], rng)
 		if battle.outcome == Battle.Outcome.VICTORY:
 			wins += 1
@@ -116,6 +120,8 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 			and battle.is_valid(BattleAction.use_item(_potion))
 		):
 			action = BattleAction.use_item(_potion)
+		elif _handy_item(battle) != null:
+			action = _handy_item(battle)
 		elif _should_light(battle):
 			action = _lighter(battle)
 		elif _expects_heavy_hit(battle) and _blocker(battle) != null:
@@ -134,6 +140,22 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 		if not battle.is_valid(action):
 			action = BattleAction.defend()
 		battle.act(action)
+
+
+# O que a loja vende além da poção, cada um na hora dele. null: não é hora de nenhum.
+func _handy_item(battle: Battle) -> BattleAction:
+	for item: ItemData in battle.items:
+		var action := BattleAction.use_item(item, _target(battle))
+		if item == _potion or not battle.is_valid(action):
+			continue
+		# No último turno do mal, não vale a ação.
+		if item.clears_ailments and battle.hero.ailments.any(func(active: ActiveAilment) -> bool: return active.turns_left > 1):
+			return action
+		if item.magic_ratio > 0.0 and battle.hero.magic < battle.hero.data.magic * (1.0 - item.magic_ratio):
+			return action
+		if item.breaks_spell and battle.enemies[_target(battle)].concentration > 0.0:
+			return action
+	return null
 
 
 # Com alguém no fundo ou de casco duro, o óleo é a chance. Quem vai mergulhar ou gosta de fogo faz esperar.

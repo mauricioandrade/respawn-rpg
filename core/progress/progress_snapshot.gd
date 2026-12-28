@@ -17,6 +17,13 @@ var keepsake: StringName
 var cleared: Array[StringName] = []
 ## Zero nos saves de antes das frases do Cogu.
 var shop_visits: int = 0
+## O que veio da loja. Tudo vazio nos saves de antes dela.
+var meal: StringName
+var meal_fights: int = 0
+var gear: Array[StringName] = []
+var spent_gear: Array[StringName] = []
+## Costuras de cada lembrança, pelo id dela.
+var stitches: Dictionary[StringName, int] = {}
 
 
 func to_dictionary() -> Dictionary:
@@ -33,6 +40,11 @@ func to_dictionary() -> Dictionary:
 		"keepsake": String(keepsake),
 		"cleared": cleared,
 		"shop_visits": shop_visits,
+		"meal": String(meal),
+		"meal_fights": meal_fights,
+		"gear": gear,
+		"spent_gear": spent_gear,
+		"stitches": stitches,
 	}
 
 
@@ -41,17 +53,21 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	for key: String in ["level", "experience", "life", "magic", "coins"]:
 		if not _is_amount(source.get(key)):
 			return null
-	if not _is_amount(source.get("shop_visits", 0.0)):
+	for key: String in ["shop_visits", "meal_fights"]:
+		if not _is_amount(source.get(key, 0.0)):
+			return null
+	if not source.get("stitches", {}) is Dictionary:
 		return null
 	if source["level"] < 1.0 or not source.get("items") is Dictionary:
 		return null
 	for key: String in ["skills", "cleared"]:
 		if not _is_id_list(source.get(key)):
 			return null
-	if not _is_id_list(source.get("equipped", [])):
-		return null
+	for key: String in ["equipped", "gear", "spent_gear"]:
+		if not _is_id_list(source.get(key, [])):
+			return null
 	# Os primeiros saves da versão 2 ainda não tinham acampamento nem lembrança.
-	for key: String in ["camp", "keepsake"]:
+	for key: String in ["camp", "keepsake", "meal"]:
 		var id: Variant = source.get(key, "")
 		if not id is String or (id != "" and not (id as String).is_valid_ascii_identifier()):
 			return null
@@ -64,6 +80,17 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	snapshot.magic = int(source["magic"])
 	snapshot.coins = int(source["coins"])
 	snapshot.shop_visits = int(source.get("shop_visits", 0.0))
+	snapshot.meal = StringName(source.get("meal", ""))
+	snapshot.meal_fights = int(source.get("meal_fights", 0.0))
+	for id: String in source.get("gear", []):
+		snapshot.gear.append(StringName(id))
+	for id: String in source.get("spent_gear", []):
+		snapshot.spent_gear.append(StringName(id))
+	var stitched: Dictionary = source.get("stitches", {})
+	for id: String in stitched:
+		if not _is_amount(stitched[id]):
+			return null
+		snapshot.stitches[StringName(id)] = int(stitched[id])
 	for id: String in source["items"]:
 		if not _is_amount(source["items"][id]):
 			return null

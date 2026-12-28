@@ -248,7 +248,7 @@ func test_shop_sells_until_the_coins_end() -> void:
 		_press(shop, &"interact")
 	assert_eq(GameState.progress.items[potion], 2)
 	assert_eq(GameState.progress.coins, 1)
-	_press(shop, &"move_down")
+	_press(shop, &"move_up")
 	_press(shop, &"interact")
 	await wait_process_frames(2)
 	assert_false(shop.visible)

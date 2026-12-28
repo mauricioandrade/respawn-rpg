@@ -3,6 +3,24 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/cracha_do_mercado.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"cracha_do_mercado"
+owner = &"serginho"
+display_name = "Crachá do Mercado"
+description = "As poções curam 20% a mais."
+icon = ExtResource("icon")
+item_multiplier = 1.2
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"cracha_do_mercado"
+owner = &"serginho"
+display_name = "Crachá do Mercado"
+description = "As poções curam 25% a mais."
+icon = ExtResource("icon")
+item_multiplier = 1.25
+
 [resource]
 script = ExtResource("1")
 id = &"cracha_do_mercado"
@@ -11,3 +29,4 @@ display_name = "Crachá do Mercado"
 description = "As poções curam 15% a mais."
 icon = ExtResource("icon")
 item_multiplier = 1.15
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

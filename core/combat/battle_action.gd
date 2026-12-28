@@ -25,8 +25,8 @@ static func use_skill(chosen: SkillData, target_index: int = 0, card_index: int 
 	return action
 
 
-static func use_item(chosen: ItemData) -> BattleAction:
-	var action := BattleAction.new(Kind.ITEM)
+static func use_item(chosen: ItemData, target_index: int = 0) -> BattleAction:
+	var action := BattleAction.new(Kind.ITEM, target_index)
 	action.item = chosen
 	return action
 

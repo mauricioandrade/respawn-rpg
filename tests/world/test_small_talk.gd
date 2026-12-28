@@ -93,8 +93,7 @@ func test_messages_can_be_read_again() -> void:
 			await _talk_until(room, func() -> bool: return not interface.is_playing and not room.hero.is_busy())
 
 
-func test_cogu_tells_each_part_once_and_never_repeats_himself() -> void:
-	var said: Array[String] = []
+func test_cogu_tells_each_part_once() -> void:
 	for id: String in SHOPS:
 		var room := _open(id)
 		var shop: ShopUI = room.get_node("ShopUI")
@@ -103,17 +102,25 @@ func test_cogu_tells_each_part_once_and_never_repeats_himself() -> void:
 		assert_false(shop.visible, "primeiro a história")
 		await _talk_until(room, func() -> bool: return shop.visible)
 		assert_true(GameState.progress.is_cleared(StringName(id + "_cogu")))
-		said.append((shop.get_node("Panel/Speech") as Label).text)
 		shop._close()
 		await wait_process_frames(2)
 		point.used.emit()
 		assert_true(shop.visible, "agora direto na loja")
-		said.append((shop.get_node("Panel/Speech") as Label).text)
 		shop._close()
 		await wait_process_frames(2)
+
+
+func test_cogu_greets_the_hero_and_never_repeats_himself() -> void:
 	var talk: ShopTalk = load("res://data/shops/cogu.tres")
-	assert_eq(said, talk.lines)
-	assert_eq(talk.line_for_visit(talk.lines.size()), talk.lines[0])
+	for hero: StringName in WorldRooms.HEROES:
+		assert_string_contains(talk.line_for_visit(0, hero, "Fulano"), "quero dizer")
+	var said: Array[String] = []
+	for visit: int in range(1, talk.greetings.size() * 2 + 1):
+		var line: String = talk.line_for_visit(visit, &"binga", "Binga")
+		assert_false("{" in line, line)
+		assert_does_not_have(said, line)
+		said.append(line)
+	assert_string_contains(said[0], "Binga")
 
 
 func test_cogu_explains_why_he_does_not_sell() -> void:
@@ -127,6 +134,7 @@ func test_cogu_explains_why_he_does_not_sell() -> void:
 	assert_eq(speech.text, talk.full_bag)
 	GameState.progress.items.clear()
 	GameState.progress.coins = 0
+	shop._offers = shop._current_offers()
 	_press(shop)
 	assert_eq(speech.text, talk.no_coins)
 
@@ -138,8 +146,10 @@ func test_every_shop_line_fits() -> void:
 	(room.get_node("ExaminePoints/Vendor") as ExaminePoint).used.emit()
 	var speech: Label = shop.get_node("Panel/Speech")
 	var talk: ShopTalk = load("res://data/shops/cogu.tres")
-	for line: String in talk.lines + ([talk.no_coins, talk.full_bag] as Array[String]):
-		speech.text = line
+	var lines: Array[String] = talk.lines + talk.greetings + talk.thanks + ([talk.no_coins, talk.full_bag, talk.stitch_thanks] as Array[String])
+	lines.append_array(talk.first_greetings.values())
+	for line: String in lines:
+		speech.text = line.format({"nome": "Mauricio Joker"})
 		await wait_process_frames(1)
 		assert_lte(speech.get_line_count(), 3, line)
 
@@ -150,3 +160,13 @@ func test_shop_visits_go_to_the_save() -> void:
 	assert_eq(ProgressSnapshot.from_dictionary(saved).shop_visits, 7)
 	saved.erase("shop_visits")
 	assert_eq(ProgressSnapshot.from_dictionary(saved).shop_visits, 0)
+
+
+func test_cogu_opens_the_coat_only_for_whoever_is_near() -> void:
+	var room := _open("2e")
+	var vendor: Vendor = room.get_node("Props/Vendor")
+	for is_near: bool in [false, true]:
+		room.hero.global_position = vendor.global_position + Vector3.LEFT * (1.5 if is_near else 9.0)
+		vendor._process(0.0)
+		vendor._process(1.0)
+		assert_eq(vendor._sprite.frame in Vendor.SHOWING, is_near)

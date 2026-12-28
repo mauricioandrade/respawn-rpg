@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/item_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/bituca_explode.tres" id="fx"]
+[ext_resource type="Texture2D" path="res://assets/loja/rojao.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"rojao"
+display_name = "Rojão"
+description = "Dano pequeno. Derruba a magia que o alvo prepara."
+icon = ExtResource("icon")
+power = 12.0
+breaks_spell = true
+price = 30
+effect = ExtResource("fx")
+max_carried = 1

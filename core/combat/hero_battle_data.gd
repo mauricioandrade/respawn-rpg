@@ -23,3 +23,12 @@ extends Resource
 @export var deck: DeckData
 ## A lembrança que ele leva. Quem põe é o progresso, não a ficha. null: nenhuma.
 @export var keepsake: KeepsakeData
+## A marmita que ainda está valendo. null: nenhuma.
+@export var meal: MealData
+## As peças do vendedor que ele tem.
+@export var gear: Array[GearData] = []
+
+
+## O que as peças somam na cura dos itens.
+func item_life_bonus() -> float:
+	return gear.reduce(func(total: float, piece: GearData) -> float: return total + piece.item_life_bonus, 0.0)

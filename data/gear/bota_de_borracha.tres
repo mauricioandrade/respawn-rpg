@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/gear_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/loja/bota_de_borracha.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"bota_de_borracha"
+display_name = "Bota de Borracha"
+description = "O chão em chamas machuca 30% menos."
+icon = ExtResource("icon")
+price = 180
+fire_multiplier = 0.7

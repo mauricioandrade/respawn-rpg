@@ -3,6 +3,24 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/foto_da_ex.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"foto_da_ex"
+owner = &"rael"
+display_name = "Foto da Ex"
+description = "Quanto menos vida, mais dano. Até 20% a mais."
+icon = ExtResource("icon")
+missing_life_bonus = 0.2
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"foto_da_ex"
+owner = &"rael"
+display_name = "Foto da Ex"
+description = "Quanto menos vida, mais dano. Até 25% a mais."
+icon = ExtResource("icon")
+missing_life_bonus = 0.25
+
 [resource]
 script = ExtResource("1")
 id = &"foto_da_ex"
@@ -11,3 +29,4 @@ display_name = "Foto da Ex"
 description = "Quanto menos vida, mais dano. Até 15% a mais."
 icon = ExtResource("icon")
 missing_life_bonus = 0.15
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

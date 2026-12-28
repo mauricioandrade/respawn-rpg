@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MealData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/meal_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/loja/pastel_de_pimenta.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"pastel_de_pimenta"
+display_name = "Pastel de Pimenta"
+description = "Seus golpes batem 6% mais forte."
+icon = ExtResource("icon")
+price = 45
+fights = 4
+hit_multiplier = 1.06

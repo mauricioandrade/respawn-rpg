@@ -4,6 +4,20 @@
 
 [resource]
 script = ExtResource("1")
+first_greetings = Dictionary[StringName, String]({
+&"binga": "Olá, estranh... quero dizer, Binga! Apaga isso aí. Metade do estoque pega fogo.",
+&"dodo": "Olá, estranh... quero dizer, professor Dodo! Eu fiz a lição. Um lobo comeu.",
+&"daniel": "Olá, estranh... quero dizer, Daniel! Não, não dá para pular esta conversa.",
+&"gustavo": "Olá, estranh... quero dizer, Gustavo! Fiado, não. Não é pessoal. É um pouco pessoal.",
+&"serginho": "Olá, estranh... quero dizer, Serginho! Não arruma o casaco. A bagunça tem método.",
+&"rael": "Olá, estranh... quero dizer, Rael! Não estou te olhando assim. É o capuz.",
+&"mauricio": "Olá, estranh... quero dizer, doutor Mauricio! Tenho nota de tudo. De quase tudo.",
+&"anderson": "Olá, estranh... quero dizer, Anderson! O caixa travou. Não, não era a tomada.",
+&"pedro": "Olá, estranh... quero dizer, Pedro! A mochila? Quarenta quilos. Faço série com ela, sim."
+})
+greetings = Array[String](["Olá, estranh... quero dizer, {nome}! Chega mais. Hoje o casaco está cheio.", "Saudações, forast... opa, {nome}! É o capuz. Não enxergo nada daqui de dentro.", "É perigoso ir sozinho! Leva isto. Leva, mas paga, {nome}.", "Pssst. Ei, você. É, você, {nome}. Tem mais alguém aqui?", "Alto lá, viajan... ah, é {nome}. Pode passar. Pode comprar, também.", "O que vai levar, estr... {nome}! Desculpa. Está escrito assim no manual da franquia.", "Quanto tempo, estranh... {nome}! Cinco minutos? Para o caixa, foi uma eternidade.", "Bom dia, aventur... {nome}. A matriz manda chamar de aventureiro. Eu acho frio."])
 lines = Array[String](["Freguês! Pode olhar. Olhar é de graça. Cheirar, eu cobro.", "A poção vermelha é a boa. As outras também são vermelhas.", "Aceito moeda. Osso eu parei de aceitar, dava briga.", "Está com uma cara de quem apanhou. Tenho uma coisa para isso. É a mesma de sempre.", "O sabor? Morango. Não tem morango neste mundo. Eu não faço perguntas.", "Teve promoção ontem. O senhor perdeu. Hoje é o preço de ontem.", "Um lobo entrou aqui e pediu desconto. Eu dei. Ele tinha bons argumentos.", "Se a poção vier borbulhando, é normal. Se vier cantando, devolve.", "Vendi uma para um esqueleto. Escorreu tudo. Não aceitei a devolução.", "O segredo do comércio é estar onde o freguês está. E o senhor está sempre em perigo."])
+thanks = Array[String](["He, he, he... Obrigado, {nome}.", "Boa escolha. Eu diria isso de qualquer uma.", "Sem troca, sem devolução, sem testemunha.", "Esse aí era o meu preferido. Todos são, até vender."])
+stitch_thanks = "Pronto. Ficou melhor do que era. Se não ficou, também era melhor."
 no_coins = "Está sem trocado? Senta aí. A fogueira ainda é de graça."
 full_bag = "Mais que isso não cabe. Eu queria vender, mas tenho princípios."

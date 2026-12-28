@@ -3,6 +3,26 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/cartucho_reserva.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"cartucho_reserva"
+owner = &"anderson"
+display_name = "Cartucho Reserva"
+description = "Os males duram um turno a menos. Recebe 2% menos dano."
+icon = ExtResource("icon")
+ailment_turns_cut = 1
+taken_multiplier = 0.98
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"cartucho_reserva"
+owner = &"anderson"
+display_name = "Cartucho Reserva"
+description = "Os males duram um turno a menos. Recebe 5% menos dano."
+icon = ExtResource("icon")
+ailment_turns_cut = 1
+taken_multiplier = 0.95
+
 [resource]
 script = ExtResource("1")
 id = &"cartucho_reserva"
@@ -11,3 +31,4 @@ display_name = "Cartucho Reserva"
 description = "Os males duram um turno a menos."
 icon = ExtResource("icon")
 ailment_turns_cut = 1
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ShopStock" format=3]
+
+[ext_resource type="Script" path="res://core/progress/shop_stock.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/item_data.gd" id="item"]
+[ext_resource type="Script" path="res://core/combat/meal_data.gd" id="meal"]
+[ext_resource type="Script" path="res://core/combat/gear_data.gd" id="gear"]
+[ext_resource type="Resource" path="res://data/items/pocao.tres" id="pocao"]
+[ext_resource type="Resource" path="res://data/items/cha_de_boldo.tres" id="cha_de_boldo"]
+[ext_resource type="Resource" path="res://data/items/cafe_requentado.tres" id="cafe_requentado"]
+[ext_resource type="Resource" path="res://data/meals/marmitex.tres" id="marmitex"]
+[ext_resource type="Resource" path="res://data/meals/pastel_de_pimenta.tres" id="pastel_de_pimenta"]
+[ext_resource type="Resource" path="res://data/meals/caldo_de_mocoto.tres" id="caldo_de_mocoto"]
+[ext_resource type="Resource" path="res://data/meals/rapadura.tres" id="rapadura"]
+[ext_resource type="Resource" path="res://data/gear/bolso_costurado.tres" id="bolso_costurado"]
+
+[resource]
+script = ExtResource("1")
+items = Array[ExtResource("item")]([ExtResource("pocao"), ExtResource("cha_de_boldo"), ExtResource("cafe_requentado")])
+meals = Array[ExtResource("meal")]([ExtResource("marmitex"), ExtResource("pastel_de_pimenta"), ExtResource("caldo_de_mocoto"), ExtResource("rapadura")])
+gear = Array[ExtResource("gear")]([ExtResource("bolso_costurado")])
+stitches = true

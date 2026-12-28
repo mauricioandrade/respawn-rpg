@@ -7,6 +7,12 @@ extends Resource
 @export var starting_items: Dictionary[ItemData, int] = {}
 ## Todos os itens do jogo, para o save achar cada um pelo id.
 @export var items: Array[ItemData] = []
+@export var meals: Array[MealData] = []
+@export var gear: Array[GearData] = []
+## Quantos itens cabem na bolsa, somando todos.
+@export var bag_slots: int
+## Preço de cada costura na lembrança, em ordem.
+@export var stitch_prices: Array[int] = []
 
 ## Todas as lembranças da Terra, na ordem da lista da fogueira.
 @export var keepsakes: Array[KeepsakeData] = []
@@ -53,6 +59,13 @@ func item_by_id(id: StringName) -> ItemData:
 	for item: ItemData in items:
 		if item.id == id:
 			return item
+	return null
+
+
+func meal_by_id(id: StringName) -> MealData:
+	for meal: MealData in meals:
+		if meal.id == id:
+			return meal
 	return null
 
 

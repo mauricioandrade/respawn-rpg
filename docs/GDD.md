@@ -165,7 +165,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 
 ## Progressão
 - Níveis 1 a 20, cerca de 4 por região. Nível controlado: inimigo muito abaixo dá pouco XP. Os números ficam em `data/campaign_config.tres`.
-- A bolsa leva até 3 poções. Cada uma custa 8 moedas no acampamento.
+- A bolsa tem 4 espaços, com até 3 poções. O Cogu vende itens de luta, marmitas, peças únicas e costura para a lembrança (ver `LOJA.md`).
 - Vida, magia e bolsa passam de uma luta para a outra. Vencer devolve um pouco; subir de nível recupera tudo.
 - Habilidade nova ao fim de cada região e uma escondida na rota exclusiva.
 - Equipamento: arma, roupa e uma *lembrança da Terra* (efeito único).

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/gear_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/loja/receita_do_avo.png" id="icon"]
+
+[resource]
+script = ExtResource("1")
+id = &"receita_do_avo"
+display_name = "Receita do Avô"
+description = "As poções curam mais 10% da vida."
+icon = ExtResource("icon")
+price = 300
+item_life_bonus = 0.1

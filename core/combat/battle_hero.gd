@@ -37,6 +37,10 @@ var ailments: Array[ActiveAilment] = []
 var barrier: ActiveBarrier
 ## Nunca é null: sem lembrança, é uma que não muda nada.
 var keepsake: KeepsakeData
+## Nunca é null: sem marmita, é uma que não muda nada.
+var meal: MealData
+## Peças que valem nesta luta.
+var gear: Array[GearData] = []
 ## A lembrança ainda deve a ele uma magia de graça.
 var has_free_magic: bool = false
 ## Ações que ele deixa de ter no próximo turno.
@@ -68,6 +72,8 @@ func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
 	data = hero_data
 	magic = hero_data.magic
 	keepsake = hero_data.keepsake if hero_data.keepsake != null else KeepsakeData.new()
+	meal = hero_data.meal if hero_data.meal != null else MealData.new()
+	gear = hero_data.gear.duplicate()
 	has_free_magic = keepsake.frees_first_magic
 	if hero_data.lab != null:
 		inks.resize(hero_data.lab.ink_names.size())
@@ -148,9 +154,27 @@ func defense() -> float:
 	return value
 
 
-## Quanto a lembrança aumenta qualquer golpe do lado dele, espíritos também.
-func keepsake_multiplier(enemy: BattleEnemy) -> float:
-	var value: float = keepsake.hit_multiplier * (1.0 + keepsake.missing_life_bonus * missing_life_ratio())
+## Quanto da vida máxima vem do que ele leva ou comeu.
+func life_multiplier() -> float:
+	return keepsake.life_multiplier * meal.life_multiplier
+
+
+## Quanto do fogo do chão ainda machuca.
+func fire_multiplier() -> float:
+	return gear.reduce(func(total: float, piece: GearData) -> float: return total * piece.fire_multiplier, 1.0)
+
+
+## A peça que o levantaria se ele caísse agora, ou null.
+func reviver() -> GearData:
+	for piece: GearData in gear:
+		if piece.revive_ratio > 0.0:
+			return piece
+	return null
+
+
+## Quanto a lembrança e a marmita aumentam qualquer golpe do lado dele, espíritos também.
+func bonus_multiplier(enemy: BattleEnemy) -> float:
+	var value: float = meal.hit_multiplier * keepsake.hit_multiplier * (1.0 + keepsake.missing_life_bonus * missing_life_ratio())
 	return value * (keepsake.wounded_multiplier if enemy.life <= enemy.max_life * keepsake.wounded_below else 1.0)
 
 
@@ -286,9 +310,9 @@ func strength_of(skill: SkillData) -> float:
 	return value
 
 
-## Quanto os golpes doem a mais por causa dos males e da lembrança.
+## Quanto os golpes doem a mais por causa dos males, da lembrança e da marmita.
 func taken_multiplier() -> float:
-	var value: float = keepsake.taken_multiplier
+	var value: float = keepsake.taken_multiplier * meal.taken_multiplier
 	for active: ActiveAilment in ailments:
 		value *= active.data.taken_multiplier
 	return value

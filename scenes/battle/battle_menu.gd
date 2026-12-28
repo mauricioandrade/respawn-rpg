@@ -189,11 +189,27 @@ func _show_cards(skill: SkillData) -> void:
 func _show_items() -> void:
 	var options: Array[Option] = []
 	for item: ItemData in _battle.items:
-		var action := BattleAction.use_item(item)
-		var details: String = "Cura %d%% da vida." % roundi(item.life_ratio * 100.0)
+		var targets: Array[int] = _targets()
+		var target: int = targets[0] if item.needs_target() and not targets.is_empty() else 0
 		var text: String = "%s x%d" % [item.display_name, _battle.items[item]]
-		options.append(Option.new(text, details, _choose.bind(action), _battle.is_valid(action)))
+		var details: String = item.describe(_battle.hero.data.item_life_bonus())
+		var can_use: bool = _battle.is_valid(BattleAction.use_item(item, target))
+		options.append(Option.new(text, details, _pick_item.bind(item), can_use))
 	_show_options(options, _show_root)
+
+
+func _pick_item(item: ItemData) -> void:
+	var targets: Array[int] = _targets()
+	if not item.needs_target() or targets.size() == 1:
+		_choose(BattleAction.use_item(item, targets[0] if item.needs_target() else 0))
+		return
+	var options: Array[Option] = []
+	for target: int in targets:
+		var short_name: String = _battle.enemies[target].data.display_name.get_slice(" ", 0)
+		var option := Option.new(short_name, "Quem recebe o %s?" % item.display_name, _choose.bind(BattleAction.use_item(item, target)))
+		option.target = target
+		options.append(option)
+	_show_options(options, _show_items)
 
 
 func _pick_skill(skill: SkillData) -> void:

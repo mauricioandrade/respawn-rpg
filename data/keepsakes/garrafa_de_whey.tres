@@ -3,6 +3,24 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/garrafa_de_whey.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"garrafa_de_whey"
+owner = &"pedro"
+display_name = "Garrafa de Whey"
+description = "8% mais vida máxima."
+icon = ExtResource("icon")
+life_multiplier = 1.08
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"garrafa_de_whey"
+owner = &"pedro"
+display_name = "Garrafa de Whey"
+description = "10% mais vida máxima."
+icon = ExtResource("icon")
+life_multiplier = 1.1
+
 [resource]
 script = ExtResource("1")
 id = &"garrafa_de_whey"
@@ -11,3 +29,4 @@ display_name = "Garrafa de Whey"
 description = "6% mais vida máxima."
 icon = ExtResource("icon")
 life_multiplier = 1.06
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

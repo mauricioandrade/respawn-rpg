@@ -29,6 +29,7 @@ python3 efeitos_castelo.py
 python3 efeitos_fusoes.py
 python3 lembrancas.py
 python3 recados.py
+python3 loja.py
 python3 abertura.py
 python3 prologos.py
 python3 beco_e_estoque.py

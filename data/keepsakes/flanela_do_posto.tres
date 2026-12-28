@@ -3,6 +3,28 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/flanela_do_posto.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"flanela_do_posto"
+owner = &"binga"
+display_name = "Flanela do Posto"
+description = "A primeira magia de cada luta sai de graça. Recupera 1 de magia por turno."
+icon = ExtResource("icon")
+frees_first_magic = true
+first_magic_status = &"por_conta"
+magic_per_turn = 1
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"flanela_do_posto"
+owner = &"binga"
+display_name = "Flanela do Posto"
+description = "A primeira magia de cada luta sai de graça. Recupera 2 de magia por turno."
+icon = ExtResource("icon")
+frees_first_magic = true
+first_magic_status = &"por_conta"
+magic_per_turn = 2
+
 [resource]
 script = ExtResource("1")
 id = &"flanela_do_posto"
@@ -12,3 +34,4 @@ description = "A primeira magia de cada luta sai de graça."
 icon = ExtResource("icon")
 frees_first_magic = true
 first_magic_status = &"por_conta"
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])

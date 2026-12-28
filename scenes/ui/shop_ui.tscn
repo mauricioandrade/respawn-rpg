@@ -10,7 +10,7 @@ script = ExtResource("main")
 [node name="Panel" type="Control" parent="."]
 texture_filter = 1
 offset_left = 6.0
-offset_top = 126.0
+offset_top = 22.0
 offset_right = 474.0
 offset_bottom = 264.0
 theme = ExtResource("theme")
@@ -18,9 +18,16 @@ script = ExtResource("panel")
 
 [node name="Portrait" type="TextureRect" parent="Panel"]
 offset_left = 6.0
-offset_top = 39.0
+offset_top = 143.0
 offset_right = 102.0
-offset_bottom = 135.0
+offset_bottom = 239.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Panel"]
+offset_left = 34.0
+offset_top = 64.0
+offset_right = 74.0
+offset_bottom = 104.0
 mouse_filter = 2
 
 [node name="SpeakerName" type="Label" parent="Panel"]
@@ -40,22 +47,23 @@ horizontal_alignment = 2
 
 [node name="Speech" type="Label" parent="Panel"]
 offset_left = 112.0
-offset_top = 28.0
+offset_top = 26.0
 offset_right = 456.0
-offset_bottom = 64.0
+offset_bottom = 62.0
 theme_override_constants/line_spacing = 4
 autowrap_mode = 2
 
 [node name="Details" type="Label" parent="Panel"]
 offset_left = 112.0
-offset_top = 110.0
+offset_top = 201.0
 offset_right = 460.0
-offset_bottom = 130.0
+offset_bottom = 235.0
 theme_override_constants/line_spacing = 4
+autowrap_mode = 2
 
 [node name="List" type="Control" parent="Panel"]
 offset_left = 112.0
-offset_top = 74.0
+offset_top = 66.0
 offset_right = 456.0
-offset_bottom = 104.0
+offset_bottom = 198.0
 mouse_filter = 2

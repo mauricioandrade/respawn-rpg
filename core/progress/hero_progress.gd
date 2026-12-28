@@ -17,12 +17,19 @@ var items: Dictionary[ItemData, int]
 var stats: HeroBattleData
 ## A lembrança que ele leva. null: nenhuma. Muda só por carry.
 var keepsake: KeepsakeData
+## A marmita que ainda vale, e por quantas lutas. null: nenhuma.
+var meal: MealData
+var meal_fights: int = 0
 
 var _base: HeroBattleData
 var _config: CampaignConfig
 var _learned: Array[SkillData] = []
 var _equipped: Array[SkillData] = []
 var _cleared: Array[StringName] = []
+var _gear: Array[GearData] = []
+# As que já acabaram: não valem mais, e não voltam para a loja.
+var _spent_gear: Array[GearData] = []
+var _stitches: Dictionary[StringName, int] = {}
 
 
 func _init(base: HeroBattleData, config: CampaignConfig) -> void:
@@ -105,7 +112,15 @@ func carry(chosen: KeepsakeData) -> void:
 
 
 func is_full(item: ItemData) -> bool:
-	return items.get(item, 0) >= item.max_carried
+	return items.get(item, 0) >= item.max_carried or carried_items() >= bag_slots()
+
+
+func carried_items() -> int:
+	return items.values().reduce(func(total: int, amount: int) -> int: return total + amount, 0)
+
+
+func bag_slots() -> int:
+	return _gear.reduce(func(total: int, piece: GearData) -> int: return total + piece.bag_slots, _config.bag_slots)
 
 
 func can_buy(item: ItemData) -> bool:
@@ -116,6 +131,69 @@ func buy(item: ItemData) -> void:
 	if can_buy(item):
 		coins -= item.price
 		items[item] = items.get(item, 0) + 1
+
+
+func can_eat(chosen: MealData) -> bool:
+	return coins >= chosen.price and not (chosen == meal and meal_fights >= chosen.fights)
+
+
+## Troca a marmita anterior. O que ela dá de vida e magia já vem cheio.
+func eat(chosen: MealData) -> void:
+	if not can_eat(chosen):
+		return
+	coins -= chosen.price
+	var before: HeroBattleData = stats
+	meal = chosen
+	meal_fights = chosen.fights
+	_refresh_stats()
+	life = clampf(life + stats.life - before.life, 1.0, stats.life)
+	magic = clampi(magic + stats.magic - before.magic, 0, stats.magic)
+
+
+## Conta também a que já acabou.
+func has_owned(piece: GearData) -> bool:
+	return piece in _gear or piece in _spent_gear
+
+
+func can_acquire(piece: GearData) -> bool:
+	return coins >= piece.price and not has_owned(piece)
+
+
+func acquire(piece: GearData) -> void:
+	if can_acquire(piece):
+		coins -= piece.price
+		_gear.append(piece)
+		_refresh_stats()
+
+
+## Como a lembrança está hoje, com as costuras que já ganhou.
+func worn(chosen: KeepsakeData) -> KeepsakeData:
+	return chosen.after_stitches(stitches_on(chosen))
+
+
+func stitches_on(chosen: KeepsakeData) -> int:
+	return _stitches.get(chosen.id, 0)
+
+
+## Cabe mais uma costura na que ele está levando?
+func has_stitch_left() -> bool:
+	return keepsake != null and stitches_on(keepsake) < mini(_config.stitch_prices.size(), keepsake.stitched.size())
+
+
+## Só vale enquanto has_stitch_left.
+func stitch_price() -> int:
+	return _config.stitch_prices[stitches_on(keepsake)]
+
+
+func can_stitch() -> bool:
+	return has_stitch_left() and coins >= stitch_price()
+
+
+func stitch() -> void:
+	if can_stitch():
+		coins -= stitch_price()
+		_stitches[keepsake.id] = stitches_on(keepsake) + 1
+		_refresh_stats()
 
 
 ## Garante pelo menos esta parte da vida e da magia. Nunca tira nada.
@@ -133,6 +211,16 @@ func keep_from(battle: Battle) -> void:
 	life = clampf(battle.hero.life, 1.0, stats.life)
 	magic = battle.hero.magic
 	items = battle.items.duplicate()
+	if battle.spent_gear != null:
+		_gear.erase(battle.spent_gear)
+		_spent_gear.append(battle.spent_gear)
+	if meal != null:
+		meal_fights -= 1
+		if meal_fights <= 0:
+			meal = null
+	_refresh_stats()
+	life = minf(life, stats.life)
+	magic = mini(magic, stats.magic)
 
 
 ## Perdeu a luta: o que levaram do bolso não volta.
@@ -148,6 +236,7 @@ func win(battle: Battle) -> BattleReward:
 		reward.coins += enemy.data.coins
 		if level < _config.max_level():
 			reward.experience += _config.experience_from(enemy.data, level)
+	reward.coins = roundi(reward.coins * _coin_multiplier())
 	coins += reward.coins
 	life = minf(stats.life, life + stats.life * _config.victory_life_ratio)
 	magic = mini(stats.magic, magic + roundi(stats.magic * _config.victory_magic_ratio))
@@ -172,6 +261,11 @@ func snapshot() -> ProgressSnapshot:
 	for skill: SkillData in _equipped:
 		saved.equipped.append(skill.id)
 	saved.keepsake = keepsake.id if keepsake != null else &""
+	saved.meal = meal.id if meal != null else &""
+	saved.meal_fights = meal_fights if meal != null else 0
+	saved.gear.assign(_gear.map(func(piece: GearData) -> StringName: return piece.id))
+	saved.spent_gear.assign(_spent_gear.map(func(piece: GearData) -> StringName: return piece.id))
+	saved.stitches = _stitches.duplicate()
 	saved.cleared = _cleared.duplicate()
 	return saved
 
@@ -196,6 +290,11 @@ func restore(saved: ProgressSnapshot) -> void:
 	_equipped = _equipped.slice(0, _config.equipped_limit)
 	_cleared = saved.cleared.duplicate()
 	keepsake = _config.keepsake_by_id(saved.keepsake)
+	meal = _config.meal_by_id(saved.meal) if saved.meal_fights > 0 else null
+	meal_fights = mini(saved.meal_fights, meal.fights) if meal != null else 0
+	_gear = _config.gear.filter(func(piece: GearData) -> bool: return piece.id in saved.gear)
+	_spent_gear = _config.gear.filter(func(piece: GearData) -> bool: return piece.id in saved.spent_gear)
+	_stitches = saved.stitches.duplicate()
 	_refresh_stats()
 	life = clampf(saved.life, 1.0, stats.life)
 	magic = clampi(saved.magic, 0, stats.magic)
@@ -216,6 +315,10 @@ func _gain_experience(amount: int) -> bool:
 	return true
 
 
+func _coin_multiplier() -> float:
+	return _gear.reduce(func(total: float, piece: GearData) -> float: return total * piece.coin_multiplier, 1.0)
+
+
 func _learnable() -> Array[SkillData]:
 	var skills: Array[SkillData] = _base.later_skills.duplicate()
 	for fusion: FusionData in _base.fusions:
@@ -226,9 +329,12 @@ func _learnable() -> Array[SkillData]:
 func _refresh_stats() -> void:
 	var ratio: float = _config.stat_ratio(level)
 	stats = _base.duplicate()
-	stats.keepsake = keepsake
-	stats.life = roundf(_base.life * ratio * (keepsake.life_multiplier if keepsake != null else 1.0))
-	stats.magic = roundi(_base.magic * ratio)
+	var carried: KeepsakeData = worn(keepsake) if keepsake != null else null
+	stats.keepsake = carried
+	stats.meal = meal
+	stats.gear = _gear.duplicate()
+	stats.life = roundf(_base.life * ratio * (carried.life_multiplier if carried != null else 1.0) * (meal.life_multiplier if meal != null else 1.0))
+	stats.magic = roundi(_base.magic * ratio * (meal.magic_multiplier if meal != null else 1.0))
 	stats.attack = roundf(_base.attack * ratio)
 	stats.defense = roundf(_base.defense * ratio)
 	# Sempre na ordem em que aprendeu, para o menu da batalha não mudar de lugar.

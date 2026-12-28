@@ -131,3 +131,5 @@ Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/b
 As nove lembranças da Terra (64x64), a caixa de achados e perdidos e a flanela que aparece na luta saem de `tools/lembrancas.py`.
 
 Os quatro recados dos outros heróis e a poção embrulhada saem de `tools/recados.py`.
+
+O Cogu tem 6 quadros de 112x96 em `tools/regiao1.py`: respira, pisca, abre o casaco e mostra a mercadoria. Os ícones da loja, de 40x40, saem de `tools/loja.py`.

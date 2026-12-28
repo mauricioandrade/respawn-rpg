@@ -3,6 +3,24 @@
 [ext_resource type="Script" path="res://core/combat/keepsake_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/lembrancas/caneta_vermelha.png" id="icon"]
 
+[sub_resource type="Resource" id="costura_1"]
+script = ExtResource("1")
+id = &"caneta_vermelha"
+owner = &"dodo"
+display_name = "Caneta Vermelha"
+description = "13% mais dano em inimigo com metade da vida ou menos."
+icon = ExtResource("icon")
+wounded_multiplier = 1.13
+
+[sub_resource type="Resource" id="costura_2"]
+script = ExtResource("1")
+id = &"caneta_vermelha"
+owner = &"dodo"
+display_name = "Caneta Vermelha"
+description = "17% mais dano em inimigo com metade da vida ou menos."
+icon = ExtResource("icon")
+wounded_multiplier = 1.17
+
 [resource]
 script = ExtResource("1")
 id = &"caneta_vermelha"
@@ -11,3 +29,4 @@ display_name = "Caneta Vermelha"
 description = "10% mais dano em inimigo com metade da vida ou menos."
 icon = ExtResource("icon")
 wounded_multiplier = 1.1
+stitched = Array[ExtResource("1")]([SubResource("costura_1"), SubResource("costura_2")])
