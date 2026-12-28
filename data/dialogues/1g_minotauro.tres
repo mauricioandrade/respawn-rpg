@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/minotauro.tres" id="minotauro"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("minotauro")
+text = "Finalmente! Alguém! Moço, a saída do labirinto é por onde?"
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Aqui não é labirinto, chefia. É linha reta. Vira ali e segue toda vida.",
+&"dodo": "Meu filho, o mapa está de cabeça para baixo.",
+&"daniel": "Cara, tu tá fora do labirinto. Tu bugou o mapa e saiu.",
+&"gustavo": "Uai, moço, labirinto? O senhor já saiu dele faz é tempo.",
+&"serginho": "Amigo, isso é corredor único. Nem mercado de bairro é tão simples.",
+&"rael": "Perdido, forte e carente. Eu entendo você mais do que imagina.",
+&"mauricio": "O senhor se encontra em via pública. E armado. Documento, por favor.",
+&"anderson": "Seu mapa está impresso espelhado. Clássico erro de configuração.",
+&"pedro": "Com essa perna, você dá a volta no mundo e acha, campeão!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("minotauro")
+text = "Mentira! Faz trezentos anos que TODO MUNDO diz isso!"
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Minotauro fecha a passagem. Depois de ler o mapa, ele sempre vem de chifre: guarde uma ação para Defender."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

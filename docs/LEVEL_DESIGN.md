@@ -63,12 +63,13 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 |---|---|---|
 | 1A Início | 24 x 12 | Uma versão por herói, sem inimigo, todas saem na 1B. Binga: margem do lago. Dodo: pátio de uma escola em ruínas. Daniel: cemitério. Gustavo: celeiro sem telhado. Serginho: feira abandonada. Rael: acampamento de lenhador. Mauricio: posto da guarda. Anderson: ao lado de uma árvore partida por um raio. Pedro: campo de treino |
 | 1B Trilha | 32 x 12 | Uma gosma, primeira batalha guiada |
-| 1C Clareira | 28 x 16 | Lobo e corvo, baú com moedas atrás de uma volta opcional, três passagens: ponte levantada (Gustavo), tronco caído (Rael) e portão lacrado atrás do muro baixo (Mauricio) |
-| 1D Posto antigo | 32 x 14 | A bomba de gasolina, corvo com gosma, encruzilhada de quatro rotas: a do Serginho é a janela alta atrás da bomba |
+| 1C Clareira | 28 x 16 | Lobo e corvo, baú com moedas atrás de uma volta opcional, três passagens: ponte levantada (Gustavo), tronco caído (Rael) e portão lacrado atrás do muro baixo (Mauricio). Entre duas colunas quebradas, no fundo, um caminho aberto a todos leva à 1I |
+| 1D Posto antigo | 32 x 14 | A bomba de gasolina, corvo com gosma, encruzilhada de quatro rotas: a do Serginho é a janela alta atrás da bomba. O Dragão da Reserva dorme ao lado da bomba e só luta se o herói cutucar: desafio opcional para voltar entre os níveis 8 e 9 |
 | 1E Rota exclusiva | 24 x 12 | Uma versão por herói, com a habilidade escondida. Binga: cisterna, duas gosmas, Poça. Dodo: sala de aula sem teto, duas gosmas, Silêncio na Sala. Daniel: jardim da cripta, dois corvos, um fantasma com atraso que ensina Lag. Gustavo: esconderijo, dois corvos, Trem Desgovernado. Serginho: depósito, duas gosmas, Pilha de Refri. Rael: serraria, dois corvos, Corte Final. Mauricio: tribunal em ruínas, duas gosmas, Prisão Preventiva. Anderson: laboratório do alquimista, duas gosmas, Fórmula Verde. Pedro: taverna, dois corvos, Mais Uma Repetição |
 | 1F Acampamento | 16 x 12 | Fogueira que cura e salva, Cogu vendendo poção. Quem perde volta para cá |
-| 1G Ruínas | 36 x 16 | Duas batalhas, uma com o Lobo Alfa, e duas passagens: porta presa por engrenagem (Anderson) e grade caída (Pedro). Os dois voltam uma sala, até a fogueira da 1F, para criar a fusão |
+| 1G Ruínas | 36 x 16 | Três batalhas: lobo, Lobo Alfa e o Minotauro Perdido, que guarda a saída (tentar passar começa a luta). Duas passagens: porta presa por engrenagem (Anderson) e grade caída (Pedro). Os dois voltam uma sala, até a fogueira da 1F, para criar a fusão |
 | 1H Arena | 24 x 14 | Javali de Musgo |
+| 1I Margem do lago | 24 x 12 | Opcional, ligada à 1C. A Hidra do Lago e um baú com 40 moedas que só abre depois dela |
 
 ## Segunda região, sala a sala
 O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a Diretora no 9.

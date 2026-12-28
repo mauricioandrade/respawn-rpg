@@ -64,10 +64,11 @@ func place_hero(spawn: StringName, facing: Facing.Direction) -> void:
 	camera.snap_to_target()
 
 
-## Depois da luta. Quem fugiu volta um pouco afastado do inimigo.
+## Depois da luta. Quem fugiu volta um pouco afastado do inimigo,
+## e quem lutou na saída volta para antes dela, para poder atravessar.
 func resume_after_battle(request: BattleRequest, outcome: Battle.Outcome) -> void:
 	hero.global_position = request.hero_position
-	if outcome == Battle.Outcome.FLED:
+	if outcome == Battle.Outcome.FLED or request.is_at_exit:
 		var away: Vector3 = request.hero_position - request.encounter_position
 		away.y = 0.0
 		away = away.normalized() if away.length() > 0.1 else Vector3.LEFT

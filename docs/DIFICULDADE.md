@@ -74,21 +74,26 @@ As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só co
 Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não entra na conta. Para fechar a faixa, a Poça passou a custar 8 (era 10) e a ter poder 14 (era 8).
 
 ## O caminho até o chefe
-`tests/simulation/test_region_path.gd` joga a região 1 inteira em Aventura, do nível 1 ao chefe, levando de uma luta para a outra o que sobrou. São 600 campanhas por herói. Supõe que o jogador vence todas as lutas, descansa no acampamento antes das ruínas e antes do chefe e compra poção até ter 3, com as moedas que ganhou.
+`tests/simulation/test_region_path.gd` joga a região 1 inteira em Aventura, do nível 1 ao chefe, levando de uma luta para a outra o que sobrou. São 600 campanhas por herói. Supõe que o jogador vence todas as lutas, descansa no acampamento antes das ruínas, antes do Minotauro e antes do chefe e compra poção até ter 3, com as moedas que ganhou.
 
-| | Pior luta comum | Prova (Lobo Alfa) | Vence o chefe |
-|---|---|---|---|
-| Dodo | -19% de vida | -19% | 88% |
-| Binga | -21% | -23% | 88% |
-| Daniel | -21% | -20% | 77% |
-| Gustavo | -24% | -16% | 88% |
-| Serginho | -19% | -22% | 90% |
-| Rael | -21% | -22% | 94% |
-| Mauricio Joker | -19% | -22% | 89% |
-| Anderson Cagnin | -19% | -21% | 80% |
-| Pedro Polises | -19% | -21% | 82% |
+| | Pior luta comum | Lobo Alfa | Minotauro | Vence o chefe |
+|---|---|---|---|---|
+| Dodo | -19% de vida | -19% | -18% | 88% |
+| Binga | -21% | -23% | -22% | 90% |
+| Daniel | -21% | -21% | -20% | 79% |
+| Gustavo | -24% | -16% | -20% | 85% |
+| Serginho | -19% | -21% | -19% | 89% |
+| Rael | -21% | -21% | -20% | 94% |
+| Mauricio Joker | -19% | -20% | -20% | 88% |
+| Anderson Cagnin | -16% | -22% | -19% | 81% |
+| Pedro Polises | -19% | -22% | -19% | 85% |
 
-Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% na Prova e chegar ao chefe no nível 5.
+Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% nas duas lutas de elite (Lobo Alfa e Minotauro) e chegar ao chefe no nível 5. O Lobo Alfa passou a dar 24 de experiência (era 42), porque o Minotauro dá 20.
+
+As duas criaturas opcionais ficam fora do teste. Medição à parte, 150 lutas por herói, em Aventura:
+
+- **Hidra do Lago:** no nível 3 todos vencem e perdem de 17 a 27% da vida.
+- **Dragão da Reserva:** no nível 5 vence de 0 a 11% das vezes; no 6, de 0 a 31%; no 8, de 35% (Anderson) a 93% (Binga); no 9, de 54 a 99%. Não dá para fugir dele.
 
 ## Região 2
 `tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e na fogueira seguinte cria a segunda fusão, que passa a levar. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.

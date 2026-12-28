@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Achou 40 moedas."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Quarenta moedas molhadas. Dinheiro é dinheiro.",
+&"dodo": "Guardavam isso debaixo de três narizes. E uma dormia.",
+&"daniel": "Baú de miniboss. A regra nunca falha.",
+&"gustavo": "Quarenta! Com isso eu pago... não. Com isso eu fico.",
+&"serginho": "Mercadoria molhada, mas dentro da validade.",
+&"rael": "Quarenta moedas e nenhum bilhete. Eu procurei.",
+&"mauricio": "Quarenta moedas. Apreendidas e devidamente guardadas.",
+&"anderson": "Moeda oxidada. Um banho de solvente e fica nova.",
+&"pedro": "Quarenta moedas! E ainda serviu de cardio."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

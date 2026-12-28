@@ -16,6 +16,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/lobo_cinzento.tres" id="lobo_cinzento_tres"]
 [ext_resource type="Resource" path="res://data/enemies/lobo_alfa.tres" id="lobo_alfa_tres"]
+[ext_resource type="Resource" path="res://data/enemies/minotauro_perdido.tres" id="minotauro_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/1g_minotauro.tres" id="1g_minotauro_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/gate_gear.tscn" id="gate_gear_tscn_n"]
 [ext_resource type="Script" path="res://scenes/world/gear_gate.gd" id="gear_gate_gd_n"]
 [ext_resource type="Resource" path="res://data/dialogues/1g_engrenagem.tres" id="1g_engrenagem_tres_n"]
@@ -206,11 +208,12 @@ target_spawn = &"FromRight"
 [node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
 shape = SubResource("exit_shape")
 
-[node name="Right" type="Area3D" parent="Exits"]
+[node name="Right" type="Area3D" parent="Exits" node_paths=PackedStringArray("guard")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 19.2, 2, 0)
 script = ExtResource("room_exit_gd")
 target_room = "res://scenes/world/room_1h.tscn"
 target_spawn = &"FromLeft"
+guard = NodePath("../../Encounters/Minotaur")
 
 [node name="Shape" type="CollisionShape3D" parent="Exits/Right"]
 shape = SubResource("exit_shape")
@@ -237,6 +240,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 7, 0, 1.4)
 id = &"1g_lobo_alfa"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("lobo_alfa_tres")])
 patrol_range = 1.8
+
+[node name="Minotaur" parent="Encounters" instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 2.4)
+id = &"1g_minotauro"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("minotauro_tres")])
+patrol_range = 0.0
+touch_radius = 1.7
+challenge = ExtResource("1g_minotauro_tres")
 
 [node name="GateGear" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_gear_tscn_n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.4, 0, -6.9)

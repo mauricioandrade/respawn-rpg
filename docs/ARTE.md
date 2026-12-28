@@ -76,6 +76,8 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. Os inimigos saem de `tools/inimigos.py`; o Javali com o musgo seco é uma troca de cor, e o Lobo Alfa tem desenho próprio.
 
+As criaturas mitológicas (Minotauro Perdido, Hidra do Lago e Dragão da Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa medem a folha sozinhos: 6 quadros por inimigo, qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
+
 Os inimigos da região 2 (Repetente, Inspetor de Osso, Múmia da Enfermaria e Carniçal da Cantina) saem de `tools/inimigos_regiao2.py`. A Diretora Espectral sai de `tools/diretora.py`, com uma folha de 6 quadros no mesmo formato.
 
 Os chãos, as placas, os armários, as portas, os quadros e o retrato da Diretora saem de `tools/escola.py`. As lutas dentro da escola usam `scenes/battle/battle_escola.tscn`: cada sala escolhe o cenário no campo `battle_stage`.

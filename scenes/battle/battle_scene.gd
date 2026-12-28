@@ -118,7 +118,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	for i: int in _enemy_units.size():
-		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height)
+		_ui.place_plate(i, _enemy_units[i].position + Vector3.UP * _enemy_units[i].height, _enemy_units[i].bulk > 0.0)
 
 
 # Qualquer que seja a saída, a música da luta não vai para o mapa.

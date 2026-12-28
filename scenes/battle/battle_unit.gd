@@ -3,7 +3,12 @@ extends Node3D
 ## Sprite de quem está na luta. Só anima; não sabe regra nenhuma.
 
 const PIXEL_SIZE: float = 1.0 / 24.0
-const FRAME_WIDTH: int = 128
+const HERO_FRAMES: int = 9
+const ENEMY_FRAMES: int = 6
+## Largura do quadro comum. Quem é maior mantém mais distância no golpe.
+const COMMON_WIDTH: int = 128
+## Do pé do desenho até a borda de baixo do quadro.
+const FOOT_MARGIN: int = 4
 const IDLE_FRAMES: Array[int] = [0, 1]
 const WINDUP_FRAME: int = 2
 const STRIKE_FRAME: int = 3
@@ -26,6 +31,9 @@ var height: float = 4.0
 ## Para que lado ele ataca: 1 é direita, -1 é esquerda.
 var forward: float = 1.0
 
+## Quanto o corpo passa do tamanho comum para cada lado, em unidades do mundo.
+var bulk: float = 0.0
+
 var _sprite := Sprite3D.new()
 var _time: float = 0.0
 var _loop: Array[int] = IDLE_FRAMES
@@ -40,18 +48,24 @@ var _motion: Tween
 func setup(sheet: Texture2D, faces_right: bool) -> void:
 	forward = 1.0 if faces_right else -1.0
 	_sprite.texture = sheet
-	_sprite.hframes = sheet.get_width() / FRAME_WIDTH
+	_sprite.hframes = ENEMY_FRAMES if faces_right else HERO_FRAMES
 	_has_cast_frames = _sprite.hframes > RELEASE_FRAME
-	_sprite.offset = Vector2(0, 44)
+	_sprite.offset = foot_offset(sheet)
 	_sprite.pixel_size = PIXEL_SIZE
 	_sprite.shaded = true
 	_sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	_sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	add_child(_sprite)
-	var frame_size := Vector2i(FRAME_WIDTH, sheet.get_height())
+	var frame_size := Vector2i(sheet.get_width() / _sprite.hframes, sheet.get_height())
+	bulk = maxf(0.0, (frame_size.x - COMMON_WIDTH) * 0.5 * PIXEL_SIZE)
 	var used: Rect2i = sheet.get_image().get_region(Rect2i(Vector2i.ZERO, frame_size)).get_used_rect()
-	height = (92 - used.position.y) * PIXEL_SIZE
+	height = (frame_size.y - FOOT_MARGIN - used.position.y) * PIXEL_SIZE
 	_time = position.x
+
+
+## Põe o pé do desenho no chão, seja qual for a altura da folha.
+static func foot_offset(sheet: Texture2D) -> Vector2:
+	return Vector2(0.0, sheet.get_height() * 0.5 - FOOT_MARGIN)
 
 
 ## Mesmos quadros com outro desenho.
@@ -75,7 +89,7 @@ func strike(effect: EffectData, target: BattleUnit) -> void:
 	var step := Vector3(LUNGE * forward, 0.0, 0.0)
 	if effect.reach > 0.0:
 		step = target.position - position
-		step.x -= CONTACT_GAP * forward
+		step.x -= (CONTACT_GAP + bulk + target.bulk) * forward
 		step = step * effect.reach + Vector3(0.0, 0.0, 0.25)
 	# No pulo, o avanço ocupa mais tempo, para dar para ver a curva.
 	var dash: float = DASH_SECONDS if effect.leap <= 0.0 else maxf(DASH_SECONDS, effect.hit_time * 0.5)

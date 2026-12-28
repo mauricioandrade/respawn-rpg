@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/hidra_do_lago.png" id="3"]
+[ext_resource type="Resource" path="res://data/effects/cochilo.tres" id="fx_cochilo"]
+[ext_resource type="Resource" path="res://data/effects/esguicho.tres" id="fx_esguicho"]
+[ext_resource type="Resource" path="res://data/effects/mordida.tres" id="fx_mordida"]
+[ext_resource type="Resource" path="res://data/effects/tres_de_uma_vez.tres" id="fx_tres_de_uma_vez"]
+
+[sub_resource type="Resource" id="dentada_dupla"]
+script = ExtResource("2")
+id = &"dentada_dupla"
+display_name = "Dentada Dupla"
+power = 17.0
+is_heavy = false
+effect = ExtResource("fx_mordida")
+
+[sub_resource type="Resource" id="esguicho"]
+script = ExtResource("2")
+id = &"esguicho"
+display_name = "Esguicho"
+power = 14.0
+is_heavy = false
+effect = ExtResource("fx_esguicho")
+
+[sub_resource type="Resource" id="cochilo"]
+script = ExtResource("2")
+id = &"cochilo"
+display_name = "Cochilo"
+power = 0.0
+is_heavy = false
+effect = ExtResource("fx_cochilo")
+heal_ratio = 0.06
+
+[sub_resource type="Resource" id="tres_de_uma_vez"]
+script = ExtResource("2")
+id = &"tres_de_uma_vez"
+display_name = "As Três"
+power = 30.0
+is_heavy = true
+effect = ExtResource("fx_tres_de_uma_vez")
+
+[resource]
+script = ExtResource("1")
+id = &"hidra_do_lago"
+display_name = "Hidra do Lago"
+battle_sheet = ExtResource("3")
+life = 170.0
+attack = 28.0
+defense = 13.0
+moves = Array[ExtResource("2")]([SubResource("dentada_dupla"), SubResource("esguicho"), SubResource("cochilo"), SubResource("tres_de_uma_vez")])
+level = 4
+experience = 12
+coins = 20

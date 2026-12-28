@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O dragão bebeu a gasolina da bomba inteira e pegou no sono. Você cutucou."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Ô, amigo! Aqui não é autoatendimento! Vai pagar esses quarenta litros?",
+&"dodo": "Dormindo em horário de aula. Vou ter que chamar os responsáveis.",
+&"daniel": "Chefe opcional na área inicial. Eu sei que não devia. Eu vou.",
+&"gustavo": "Moço, desculpa acordar. É que o senhor tá deitado no caminho.",
+&"serginho": "Cochilo no estoque, ainda por cima com a mangueira aberta. Isso é incêndio.",
+&"rael": "Bom dia, flor do dia. Dormiu bem? Nossa, que dentes.",
+&"mauricio": "Furto de combustível e vadiagem. Está preso, na medida do possível.",
+&"anderson": "Vazamento, faísca e fonte de calor. Tudo no mesmo equipamento. Sensacional.",
+&"pedro": "Acorda, monstro! Descanso entre séries é de um minuto, não de um século!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele derrama gasolina e, no turno seguinte, cospe fogo nela. Guarde uma ação para Defender. Não dá para fugir."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

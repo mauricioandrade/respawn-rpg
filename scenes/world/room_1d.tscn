@@ -22,6 +22,9 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data"]
 [ext_resource type="Resource" path="res://data/enemies/corvo_ladrao.tres" id="corvo_ladrao"]
 [ext_resource type="Resource" path="res://data/enemies/gosma_de_musgo.tres" id="gosma_de_musgo"]
+[ext_resource type="Resource" path="res://data/enemies/dragao_da_reserva.tres" id="dragao"]
+[ext_resource type="Resource" path="res://data/dialogues/1d_dragao.tres" id="dragao_acorda"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/dragao_dormindo.png" id="dragao_dormindo"]
 [ext_resource type="Script" path="res://scenes/world/thorn_gate.gd" id="thorn_gate"]
 [ext_resource type="Resource" path="res://data/dialogues/1d_queima.tres" id="burned"]
 [ext_resource type="Script" path="res://scenes/world/boulder_gate.gd" id="boulder_gate"]
@@ -104,19 +107,13 @@ after = ExtResource("pulled")
 spirit = SubResource("spirit")
 
 [node name="Lantern1" parent="Props" instance=ExtResource("lantern_pac")]
-transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -3.2, 0, -5)
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -15.4, 0, -2.6)
 
 [node name="Lantern2" parent="Props" instance=ExtResource("lantern_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 3.75, 0, -5.2)
 
 [node name="Lantern3" parent="Props" instance=ExtResource("lantern_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 10.25, 0, -5.2)
-
-[node name="Wall1" type="CSGBox3D" parent="Props"]
-transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -3.4, 0.55, -7)
-use_collision = true
-size = Vector3(2.6, 1.1, 0.6)
-material = ExtResource("brick_mat")
 
 [node name="Wall2" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, 3.75, 0.55, -7)
@@ -280,7 +277,7 @@ data = ExtResource("examine_bomba")
 radius = 2.6
 
 [node name="Lantern" type="Marker3D" parent="ExaminePoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0, -5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.4, 0, -2.6)
 script = ExtResource("examine_point")
 data = ExtResource("examine_lanterna")
 radius = 2.0
@@ -307,3 +304,18 @@ radius = 2.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 0.6)
 id = &"1d_corvo_gosma"
 enemies = Array[ExtResource("enemy_data")]([ExtResource("corvo_ladrao"), ExtResource("gosma_de_musgo")])
+
+[node name="Dragon" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -1.9)
+script = ExtResource("examine_point")
+action = "Cutucar"
+radius = 2.0
+
+[node name="Dragon" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 0, -3.6)
+id = &"1d_dragao"
+enemies = Array[ExtResource("enemy_data")]([ExtResource("dragao")])
+patrol_range = 0.0
+challenge = ExtResource("dragao_acorda")
+wake_point = NodePath("../../ExaminePoints/Dragon")
+resting_sheet = ExtResource("dragao_dormindo")

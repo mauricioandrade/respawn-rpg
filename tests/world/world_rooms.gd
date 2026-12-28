@@ -29,6 +29,7 @@ const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_1f": Vector2(8, 6),
 	"room_1g": Vector2(18, 8),
 	"room_1h": Vector2(12, 7),
+	"room_1i": Vector2(12, 6),
 	"room_2a": Vector2(16, 6),
 	"room_2b": Vector2(14, 8),
 	"room_2c": Vector2(18, 6),

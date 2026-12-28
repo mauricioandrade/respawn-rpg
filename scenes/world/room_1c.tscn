@@ -36,6 +36,9 @@
 [sub_resource type="BoxShape3D" id="route_shape"]
 size = Vector3(2.4, 4, 0.5)
 
+[sub_resource type="BoxShape3D" id="lake_shape"]
+size = Vector3(1.8, 4, 0.5)
+
 [sub_resource type="AtlasTexture" id="arrow"]
 atlas = ExtResource("flecha_png_n")
 region = Rect2(0, 0, 56, 18)
@@ -130,7 +133,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14, 0, -5.4)
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -5, 0, -6.9)
 
 [node name="Bush3" parent="Props" instance=ExtResource("bush_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2, 0, -6.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.6, 0, -7.6)
 
 [node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.4, 0, 6.4)
@@ -262,6 +265,24 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("corvo_ladrao_tres")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, 3.4)
 id = &"1c_lobo"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("lobo_cinzento_tres")])
+
+[node name="LakePillar1" parent="Props" instance=ExtResource("pillar_broken_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0, -7.3)
+
+[node name="LakePillar2" parent="Props" instance=ExtResource("pillar_broken_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -7.3)
+
+[node name="Lake" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 2, -7.6)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_1i.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/Lake"]
+shape = SubResource("lake_shape")
+
+[node name="FromLake" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.55, 0, -4.8)
 
 [node name="GateBridge" parent="Props" node_paths=PackedStringArray("point", "exit") instance=ExtResource("gate_bridge_tscn_n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 0, -7.4)

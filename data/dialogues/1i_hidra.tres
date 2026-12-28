@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/hidra.tres" id="hidra"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("hidra")
+text = "Visita! — Almoço! — ...zzz..."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Três bocas e nenhuma pediu por favor. Parece sexta-feira no posto.",
+&"dodo": "Uma conversa, uma dorme e uma quer me morder. Já dei aula para essa turma.",
+&"daniel": "Três cabeças. E se cortar uma nascem duas, eu conheço a regra.",
+&"gustavo": "Três cabeça pra dar opinião... e eu que achava ruim uma sogra.",
+&"serginho": "Três bocas num corpo só. O prejuízo que isso dá na seção de frios.",
+&"rael": "Três rostos lindos e eu com um coração só. Assim fica difícil.",
+&"mauricio": "Três réus, um corpo. Vai ser concurso de pessoas, com agravante.",
+&"anderson": "Três cabeças de impressão e só uma alinhada. Já vi esse modelo.",
+&"pedro": "Três pescoços! Imagina o treino de trapézio dessa criatura."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Quando a cabeça de cima cochila, a Hidra se recupera. Logo depois, as três atacam juntas."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

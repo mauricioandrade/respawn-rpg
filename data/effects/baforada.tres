@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/aura.wav" id="som_aura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/orbe_fogo.png" id="orbe_fogo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/fogo.wav" id="som_fogo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/explosao.png" id="explosao"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/fogo.png" id="fogo"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao.wav" id="som_explosao"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sound = ExtResource("som_aura")
+light_color = Color(1, 0.55, 0.2, 1)
+light_energy = 2.5
+anchor = 0.7
+offset = Vector3(2.4, 0, 0.6)
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.5
+sound = ExtResource("som_fogo")
+sheet = ExtResource("orbe_fogo")
+frames = 4
+fps = 18.0
+duration = 0.3
+loop_from = 0
+anchor = 0.6
+offset = Vector3(3, 0, 0.6)
+copies = 26
+interval = 0.022
+spread = Vector3(0.2, 0.35, 0.1)
+glow = 1.9
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.76
+sound = ExtResource("som_explosao")
+sheet = ExtResource("explosao")
+frames = 10
+fps = 16.0
+anchor = 0.45
+offset = Vector3(0, 0, 0.7)
+glow = 1.7
+sparks = 40
+spark_color = Color(1, 0.7, 0.3, 1)
+spark_speed = 8.0
+light_color = Color(1, 0.5, 0.18, 1)
+light_energy = 5.0
+shake = 0.5
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 1
+start = 0.92
+sheet = ExtResource("fogo")
+frames = 6
+fps = 12.0
+duration = 0.9
+loop_from = 0
+stands = true
+offset = Vector3(0, 0, 0.5)
+copies = 5
+interval = 0.05
+spread = Vector3(0.9, 0, 0.3)
+glow = 1.5
+shake = 0.2
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.8
+dim = 0.45
+zoom = 0.4
+hit_stop = 0.12
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

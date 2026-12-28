@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/mordida.wav" id="som_mordida"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/presas.png" id="presas"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.42
+sound = ExtResource("som_mordida")
+repeats_sound = true
+sheet = ExtResource("presas")
+frames = 6
+fps = 20.0
+anchor = 0.8
+offset = Vector3(-0.5, 0, 0.7)
+glow = 1.4
+sparks = 12
+spark_color = Color(1, 0.62, 0.48, 1)
+shake = 0.2
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 1
+start = 0.54
+sound = ExtResource("som_mordida")
+repeats_sound = true
+sheet = ExtResource("presas")
+frames = 6
+fps = 20.0
+anchor = 0.5
+offset = Vector3(0.4, 0, 0.7)
+glow = 1.4
+sparks = 12
+spark_color = Color(1, 0.62, 0.48, 1)
+shake = 0.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.66
+sound = ExtResource("som_mordida")
+repeats_sound = true
+sheet = ExtResource("presas")
+frames = 6
+fps = 20.0
+anchor = 0.25
+offset = Vector3(-0.1, 0, 0.7)
+glow = 1.4
+sparks = 12
+spark_color = Color(1, 0.62, 0.48, 1)
+shake = 0.2
+light_color = Color(0.9, 0.3, 0.25, 1)
+light_energy = 2.4
+
+[resource]
+script = ExtResource("effect")
+motion = 2
+hit_time = 0.66
+reach = 1.0
+dim = 0.25
+zoom = 0.4
+hit_stop = 0.1
+is_big = true
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

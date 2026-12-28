@@ -9,6 +9,8 @@ var enemies: Array[EnemyData]
 var room_path: String
 var encounter_id: StringName
 var encounter_position: Vector3
+## A luta começou na saída da sala: o herói volta para antes dela, mesmo vencendo.
+var is_at_exit: bool = false
 var hero_position: Vector3
 ## Cena de batalha: a sala escolhe o cenário.
 var stage: String = DEFAULT_STAGE

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Tem seis olhos em cima desse baú. Quatro, que uma tá dormindo.",
+&"dodo": "Abrir isso com a turma toda olhando? Nem pensar.",
+&"daniel": "Baú do lado do miniboss. Primeiro a luta, depois o loot.",
+&"gustavo": "Se eu puser a mão ali, eu perco a mão. Aí não atiro mais.",
+&"serginho": "Produto com segurança particular. Três, na verdade.",
+&"rael": "O tesouro está ali. E três ciumentas do lado.",
+&"mauricio": "Bem sob custódia. Vou ter que falar com as responsáveis.",
+&"anderson": "Tem um sistema de proteção com três cabeças. Melhor desligar antes.",
+&"pedro": "Só depois da série. A hidra é a série."
+})

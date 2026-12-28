@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/dragao_da_reserva.png" id="3"]
+[ext_resource type="Script" path="res://core/combat/enemy_phase_data.gd" id="4"]
+[ext_resource type="Resource" path="res://data/effects/baforada.tres" id="fx_baforada"]
+[ext_resource type="Resource" path="res://data/effects/cabecada.tres" id="fx_cabecada"]
+[ext_resource type="Resource" path="res://data/effects/fosforada.tres" id="fx_fosforada"]
+[ext_resource type="Resource" path="res://data/effects/golfada.tres" id="fx_golfada"]
+[ext_resource type="Resource" path="res://data/effects/patada.tres" id="fx_patada"]
+
+[sub_resource type="Resource" id="patada"]
+script = ExtResource("2")
+id = &"patada"
+display_name = "Patada"
+power = 44.0
+is_heavy = false
+effect = ExtResource("fx_patada")
+
+[sub_resource type="Resource" id="golfada"]
+script = ExtResource("2")
+id = &"golfada"
+display_name = "Golfada"
+power = 26.0
+is_heavy = false
+effect = ExtResource("fx_golfada")
+floor_effect = 1
+
+[sub_resource type="Resource" id="baforada"]
+script = ExtResource("2")
+id = &"baforada"
+display_name = "Baforada"
+power = 66.0
+is_heavy = true
+effect = ExtResource("fx_baforada")
+floor_effect = 2
+
+[sub_resource type="Resource" id="rabada"]
+script = ExtResource("2")
+id = &"rabada"
+display_name = "Rabada"
+power = 49.0
+is_heavy = false
+effect = ExtResource("fx_cabecada")
+
+[sub_resource type="Resource" id="faisca_no_nariz"]
+script = ExtResource("2")
+id = &"faisca_no_nariz"
+display_name = "Faísca no Nariz"
+power = 4.0
+is_heavy = false
+effect = ExtResource("fx_fosforada")
+
+[sub_resource type="Resource" id="fase_1"]
+script = ExtResource("4")
+life_ratio = 1.0
+moves = Array[ExtResource("2")]([SubResource("patada"), SubResource("golfada"), SubResource("baforada")])
+announcement = "Ele acorda de mau humor."
+
+[sub_resource type="Resource" id="fase_2"]
+script = ExtResource("4")
+life_ratio = 0.4
+moves = Array[ExtResource("2")]([SubResource("rabada"), SubResource("golfada"), SubResource("baforada")])
+announcement = "O tanque entrou na reserva!"
+
+[resource]
+script = ExtResource("1")
+id = &"dragao_da_reserva"
+display_name = "Dragão da Reserva"
+is_boss = true
+battle_sheet = ExtResource("3")
+life = 375.0
+attack = 41.0
+defense = 17.0
+phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+extra_move = SubResource("faisca_no_nariz")
+level = 8
+experience = 70
+coins = 90

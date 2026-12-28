@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Água limpa até o fundo. Dava para encher muito radiador.",
+&"dodo": "O castelo fica do outro lado. Longe para ir a pé, perto para dar medo.",
+&"daniel": "Lago bonito demais. Com certeza tem alguma coisa dentro.",
+&"gustavo": "Dava um pesqueiro bom. Pesque e pague depois.",
+&"serginho": "Tanta água e nenhuma garrafinha para vender.",
+&"rael": "Um lago ao pôr do sol. Só faltou a pessoa.",
+&"mauricio": "Área de preservação. Nadar aqui dá multa. E mordida.",
+&"anderson": "Água parada. Se der reflexo, eu calibro as cores por ele.",
+&"pedro": "Ida e volta a nado dá uns dois quilômetros. Depois eu faço."
+})

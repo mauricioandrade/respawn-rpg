@@ -5,6 +5,8 @@ const COMMON_LOSS: float = 25.0
 ## A luta da rota é opcional e ensina uma habilidade: pode custar um pouco mais.
 const ROUTE_LOSS: float = 30.0
 const ELITE_LOSS: float = 35.0
+## As duas de elite: o Lobo Alfa e o Minotauro, que fecha a saída das ruínas.
+const ELITES: int = 2
 const FIGHTS: int = 600
 const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]
 const PATH: Array[Array] = [
@@ -14,6 +16,7 @@ const PATH: Array[Array] = [
 	["corvo_ladrao", "gosma_de_musgo"],
 	["lobo_cinzento"],
 	["lobo_alfa"],
+	["minotauro_perdido"],
 	["javali_de_musgo"],
 ]
 ## Luta da sala exclusiva de cada herói, logo depois da encruzilhada.
@@ -49,7 +52,7 @@ func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([fals
 	var results: Array[Array] = []
 	results.resize(HEROES.size())
 	var simulate: Callable = func(i: int) -> void:
-		results[i] = simulator.run_path(heroes[i], mode, paths[i], FIGHTS, 77 + i)
+		results[i] = simulator.run_path(heroes[i], mode, paths[i], FIGHTS, 77 + i, null, [], -1, [], _camps(paths[i].size()))
 	var group: int = WorkerThreadPool.add_group_task(simulate, HEROES.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
 	for i: int in HEROES.size():
@@ -62,13 +65,17 @@ func test_path_stays_fair_until_the_boss(with_route: bool = use_parameters([fals
 			if step < last:
 				assert_gt(at.x, 95.0, label)
 				var limit: float = COMMON_LOSS
-				if step == last - 1:
-					# A última antes do chefe é a Prova, a luta de elite da região.
+				if step >= last - ELITES:
 					limit = ELITE_LOSS
 				elif with_route and step == _route_step(HEROES[i]):
 					limit = ROUTE_LOSS
 				assert_lte(at.z, limit, label)
 		assert_eq((steps[-1] as Vector4).w, 5.0, "chega ao chefe no nível 5")
+
+
+## Descansa antes das ruínas, do Minotauro e do chefe. A fogueira fica uma sala antes.
+func _camps(size: int) -> Array[int]:
+	return [size - 4, size - 2, size - 1]
 
 
 func _route_step(id: StringName) -> int:

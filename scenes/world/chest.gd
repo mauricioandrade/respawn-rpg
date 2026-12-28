@@ -11,6 +11,12 @@ const OPEN_SECONDS: float = 0.35
 @export var point: ExaminePoint
 @export var after: DialogueData
 
+@export_group("Vigia")
+## Encontro que precisa ser vencido antes de abrir. Vazio: abre sempre.
+@export var guard_id: StringName
+## O que o herói comenta enquanto o baú está vigiado.
+@export var guarded: ExamineData
+
 @onready var _lid: Node3D = $Lid
 
 
@@ -18,6 +24,9 @@ func _ready() -> void:
 	if GameState.progress.is_cleared(id):
 		_lid.rotation.x = OPEN_ANGLE
 		point.is_active = false
+	elif guard_id != &"" and not GameState.progress.is_cleared(guard_id):
+		point.data = guarded
+		point.action = "Examinar"
 	else:
 		point.used.connect(_on_used)
 

@@ -53,3 +53,60 @@ func test_encounter_ids_are_unique() -> void:
 		for encounter: Encounter in _open(id).get_node("Encounters").get_children():
 			assert_false(encounter.id in seen, encounter.id)
 			seen.append(encounter.id)
+
+
+func _hero_with(cleared: Array[StringName]) -> void:
+	GameState.begin(load("res://data/heroes/dodo.tres"), load("res://data/modes/aventura.tres"))
+	for id: StringName in cleared:
+		GameState.progress.clear(id)
+
+
+func test_minotaur_guards_the_way_out() -> void:
+	var room := _open("room_1g")
+	assert_eq((room.get_node("Exits/Right") as RoomExit).guard, room.get_node("Encounters/Minotaur"))
+	_hero_with([&"1g_minotauro"])
+	var free_room := _open("room_1g")
+	await wait_physics_frames(2)
+	assert_false(is_instance_valid((free_room.get_node("Exits/Right") as RoomExit).guard), "vencido, deixa passar")
+
+
+func test_dragon_sleeps_until_the_hero_pokes_it() -> void:
+	var room := _open("room_1d")
+	var dragon: Encounter = room.get_node("Encounters/Dragon")
+	assert_eq(dragon.wake_point, room.get_node("ExaminePoints/Dragon"))
+	assert_true(dragon.wake_point.used.has_connections())
+	_hero_with([&"1d_dragao"])
+	var quiet_room := _open("room_1d")
+	assert_false((quiet_room.get_node("ExaminePoints/Dragon") as ExaminePoint).is_active)
+
+
+func test_hydra_guards_the_chest() -> void:
+	var guarded := _open("room_1i")
+	assert_not_null((guarded.get_node("ExaminePoints/Chest") as ExaminePoint).data, "só comenta")
+	_hero_with([&"1i_hidra"])
+	var open := _open("room_1i")
+	assert_null((open.get_node("ExaminePoints/Chest") as ExaminePoint).data, "agora abre")
+
+
+func test_every_sheet_stands_on_the_ground() -> void:
+	for id: String in ["gosma_de_musgo", "dragao_da_reserva", "minotauro_perdido", "hidra_do_lago"]:
+		var sheet: Texture2D = (load("res://data/enemies/%s.tres" % id) as EnemyData).battle_sheet
+		var frame := Rect2i(0, 0, sheet.get_width() / BattleUnit.ENEMY_FRAMES, sheet.get_height())
+		var used: Rect2i = sheet.get_image().get_region(frame).get_used_rect()
+		var foot: float = sheet.get_height() * 0.5 + BattleUnit.foot_offset(sheet).y - used.end.y
+		# A poça da Hidra desce um pouco além do pé, mas cabe na margem do quadro.
+		assert_almost_eq(foot, 0.0, float(BattleUnit.FOOT_MARGIN), id)
+
+
+## Vencer o vigia com o pé na saída não pode deixar o herói parado dentro dela.
+func test_hero_returns_in_front_of_the_guarded_exit() -> void:
+	_hero_with([&"1g_minotauro"])
+	var room := _open("room_1g")
+	await wait_physics_frames(2)
+	var way_out: RoomExit = room.get_node("Exits/Right")
+	var enemies: Array[EnemyData] = [load("res://data/enemies/minotauro_perdido.tres")]
+	var request := BattleRequest.new(enemies, room.scene_file_path, Vector3(18.3, 0, 0.6))
+	request.encounter_position = way_out.global_position
+	request.is_at_exit = true
+	room.resume_after_battle(request, Battle.Outcome.VICTORY)
+	assert_lt(room.hero.global_position.x, 17.5)

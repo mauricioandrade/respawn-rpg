@@ -12,6 +12,9 @@ const FIRE_TEXT: String = "Fogo no chão: %d"
 const MESSAGE_HEIGHT: float = 20.0
 ## O que cada linha a mais soma.
 const LINE_STEP: float = 13.0
+## Canto da placa dos inimigos enormes, logo abaixo da mensagem.
+const PLATE_TOP: float = 30.0
+const PLATE_SIDE: float = 4.0
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
@@ -50,8 +53,12 @@ func plate(index: int) -> EnemyPlate:
 	return _plates[index]
 
 
-func place_plate(index: int, head: Vector3) -> void:
-	_plates[index].position = (_to_screen(head) - Vector2(60, 24)).round()
+## is_big: a placa vai para o canto esquerdo, para não cobrir a cabeça de quem ocupa a tela toda.
+func place_plate(index: int, head: Vector3, is_big: bool = false) -> void:
+	var place: Vector2 = (_to_screen(head) - Vector2(60, 24)).round()
+	if is_big:
+		place = Vector2(PLATE_SIDE, PLATE_TOP)
+	_plates[index].position = place
 
 
 func say(text: String) -> void:

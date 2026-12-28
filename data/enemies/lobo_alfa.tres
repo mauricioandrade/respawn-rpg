@@ -32,5 +32,5 @@ attack = 30.0
 defense = 14.0
 moves = Array[ExtResource("2")]([SubResource("mordida"), SubResource("mordida"), SubResource("bote")])
 level = 4
-experience = 42
+experience = 24
 coins = 14
