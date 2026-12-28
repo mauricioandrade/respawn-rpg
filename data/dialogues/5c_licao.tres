@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "O marcador da caldeira está no máximo. Alguém pediu para completar e foi embora.",
+&"rael": "Dois corações riscados na chapa quente. Um dos nomes é o meu. Eu nunca estive aqui.",
+&"anderson": "Três galões sem rótulo na prateleira: vermelho, azul e verde. E um copo só."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "\"Completa aí.\" Escutei isso a vida inteira. Hoje eu completo. Até a última gota.",
+&"rael": "Alguém me quis de volta, enfim. Não vou estragar isso. Vou só ligar a serra.",
+&"anderson": "O manual diz para nunca misturar. O manual também dizia que a impressora ia funcionar."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Binga aprendeu Completa Aí! Gasta toda a magia num golpe só. Dobra em quem está Encharcado.",
+&"rael": "Rael aprendeu Deu Match! O alvo perde a vez e fica com 5 marcas de sangramento.",
+&"anderson": "Anderson aprendeu Coquetel CMYK! Bebe as três fórmulas de uma vez, sem contar na Toxicidade."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Esta habilidade só pode ser usada uma vez por luta. Guarde para a hora certa."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

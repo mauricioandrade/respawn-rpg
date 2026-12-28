@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Uma pasta de recursos humanos com o meu nome: \"professor substituto, há vinte anos\".",
+&"serginho": "Um cartão de ponto. A saída está impressa: 18:00. Ninguém nunca bateu.",
+&"pedro": "A ficha de treino do Rei! Todo exercício diz \"até a falha\". E nenhum foi feito."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Substituto de quem? Eu dei aquela aula todo dia. Risquei e escrevi \"titular\". À caneta.",
+&"serginho": "Dezoito horas é dezoito horas. Se cair alguma coisa às dezoito e um, eu não estava aqui.",
+&"pedro": "Não é contar até dez. É ir até não dar mais! Aí você descobre que dava."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Dodo aprendeu Professor Titular! Por 2 turnos, nenhuma habilidade gasta Autoridade.",
+&"serginho": "Serginho aprendeu Fim de Expediente! Escapa de todos os golpes do turno e enche o Estoque.",
+&"pedro": "Pedro aprendeu Até a Falha! Joga cartas do baralho, uma atrás da outra, até repetir uma cor."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Esta habilidade só pode ser usada uma vez por luta. Guarde para a hora certa."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

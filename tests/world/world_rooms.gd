@@ -60,6 +60,9 @@ const HALF_SIZES: Dictionary[String, Vector2] = {
 	"room_4i": Vector2(12, 7),
 	"room_4j": Vector2(12, 7),
 	"room_5a": Vector2(18, 6),
+	"room_5b": Vector2(12, 7),
+	"room_5c": Vector2(12, 7),
+	"room_5d": Vector2(12, 7),
 	"room_5e": Vector2(18, 6),
 	"room_5f": Vector2(8, 6),
 	"room_5g": Vector2(18, 7),
@@ -76,6 +79,9 @@ const SHARED: Dictionary[String, Array] = {
 	"room_4h": [&"binga", &"gustavo", &"anderson"],
 	"room_4i": [&"dodo", &"serginho", &"rael"],
 	"room_4j": [&"daniel", &"mauricio", &"pedro"],
+	"room_5b": [&"dodo", &"serginho", &"pedro"],
+	"room_5c": [&"binga", &"rael", &"anderson"],
+	"room_5d": [&"daniel", &"gustavo", &"mauricio"],
 }
 
 const HEROES: Array[StringName] = [&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"]

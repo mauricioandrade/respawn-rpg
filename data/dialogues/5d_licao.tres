@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "O crachá deste aqui diz \"nível 1\". E ele ficou trezentos anos sem perder uma.",
+&"gustavo": "Tem uma flecha minha nesta gaveta. Eu perdi essa flecha na região 1.",
+&"mauricio": "Um processo sem data de saída. A pena aqui não termina. Só muda de gaveta."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Conta nova, cara de iniciante, e o ódio de quem já perdeu mil partidas. Vão achar que é fácil.",
+&"gustavo": "Ela bateu em tudo e chegou antes de mim. Moço, eu não erro. Eu demoro.",
+&"mauricio": "Dez anos, e de novo dez anos. Transitou em julgado. Não cabe recurso nem do além."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "Daniel aprendeu Conta Smurf! O Tilt vai ao máximo e, por 2 turnos, não tira a vez dele.",
+&"gustavo": "Gustavo aprendeu Flecha Perdida! Ela ricocheteia 6 vezes entre os inimigos. Sozinho, o alvo leva todas.",
+&"mauricio": "Mauricio aprendeu Pena Perpétua! A Pena vai a 10 anos, e a próxima condenação não a gasta."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Esta habilidade só pode ser usada uma vez por luta. Guarde para a hora certa."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Se você já leva quatro habilidades, troque na fogueira antes de lutar."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

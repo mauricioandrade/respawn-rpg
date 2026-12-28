@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Escorei o portão no ombro. Atraso de aluno eu não seguro, mas porta eu seguro.",
+&"serginho": "Três caixas embaixo da folha. Ela subiu nivelada. Está mais certa que antes.",
+&"pedro": "Levantei o portão! Cem quilos cada lado, simétrico! Quem disse que não ia voltar?"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])

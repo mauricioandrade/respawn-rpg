@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"daniel": "O espírito entrou e abriu por dentro. Tinha gente lá pedindo para sair. Trezentos anos de fila.",
+&"gustavo": "Mirei na estátua e acertei a trava. Moço, se perguntarem, foi de propósito.",
+&"mauricio": "Exumação deferida. A lápide foi citada e não apresentou defesa."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])

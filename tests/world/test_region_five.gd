@@ -1,10 +1,25 @@
 extends GutTest
-## O que é próprio da região 5: passagem do espelho, cenário de batalha, fogueira, mural e a Ala da Guarda.
+## O que é próprio da região 5: passagem do espelho, cenário de batalha, fogueira, mural, a Ala da Guarda e as três entradas.
 
 const SAVES: String = "user://test_region_five_saves"
 const CASTLE_STAGE: String = "res://scenes/battle/battle_castelo.tscn"
 const LINE: Array[String] = ["room_5a", "room_5e", "room_5f", "room_5g", "room_5h"]
 const NOTES: int = 8
+## Herói, ponto da entrada na 5A, verbo, sala, objeto da lição e habilidade.
+const ROUTES: Array[Array] = [
+	["dodo", "Gate", "Empurrar", "room_5b", "Counter", &"professor_titular"],
+	["serginho", "Gate", "Empilhar", "room_5b", "Counter", &"fim_de_expediente"],
+	["pedro", "Gate", "Levantar", "room_5b", "Counter", &"ate_a_falha"],
+	["binga", "Furnace", "Queimar", "room_5c", "Boiler", &"completa_ai"],
+	["rael", "Furnace", "Serrar", "room_5c", "Boiler", &"deu_match"],
+	["anderson", "Furnace", "Pingar óleo", "room_5c", "Boiler", &"coquetel_cmyk"],
+	["daniel", "Crypt", "Mandar o espírito", "room_5d", "Drawer", &"conta_smurf"],
+	["gustavo", "Crypt", "Atirar", "room_5d", "Drawer", &"flecha_perdida"],
+	["mauricio", "Crypt", "Intimar", "room_5d", "Drawer", &"pena_perpetua"],
+]
+const WAYS: Array[String] = ["Gate", "Furnace", "Crypt"]
+const FAST: float = 20.0
+const TALK_TIMEOUT: float = 30.0
 
 
 func before_each() -> void:
@@ -15,6 +30,7 @@ func before_each() -> void:
 
 
 func after_each() -> void:
+	Engine.time_scale = 1.0
 	GameState.reset()
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
 	for file: String in DirAccess.get_files_at(SAVES):
@@ -61,7 +77,7 @@ func test_rooms_are_connected_both_ways() -> void:
 
 func test_battles_in_the_castle_use_its_scenery() -> void:
 	assert_true(ResourceLoader.exists(CASTLE_STAGE))
-	for id: String in LINE:
+	for id: String in LINE + (["room_5b", "room_5c", "room_5d"] as Array[String]):
 		assert_eq(_open(id).battle_stage, CASTLE_STAGE, id)
 
 
@@ -130,3 +146,50 @@ func test_each_hero_meets_the_own_general_in_the_own_room(hero: StringName = use
 	assert_eq(decor.get_child_count(), 1)
 	assert_eq(decor.get_child(0).name, hero)
 	assert_gt(decor.get_child(0).get_child_count(), 2)
+
+
+func _point(room: Room, id: String) -> ExaminePoint:
+	return room.get_node("ExaminePoints/" + id)
+
+
+func _finish_talk(room: Room) -> void:
+	var interface: DialogueUI = room.get_node("DialogueUI")
+	Engine.time_scale = FAST
+	await wait_until(func() -> bool: return interface.is_playing, TALK_TIMEOUT)
+	assert_true(interface.is_playing, "ninguém falou nada")
+	var event := InputEventAction.new()
+	event.action = &"interact"
+	event.pressed = true
+	while interface.is_playing:
+		interface.call("_unhandled_input", event)
+	await wait_process_frames(2)
+	assert_false(room.hero.is_busy())
+
+
+func test_each_hero_opens_one_way_and_learns_there(params: Array = use_parameters(ROUTES)) -> void:
+	GameState.begin(load("res://data/heroes/%s.tres" % params[0]), load("res://data/modes/aventura.tres"))
+	var yard: Room = WorldRooms.quiet("room_5a")
+	add_child_autofree(yard)
+	for way: String in WAYS:
+		assert_eq(_point(yard, way).data == null, way == params[1], way)
+		assert_false((yard.get_node("Exits/" + way) as RoomExit).monitoring, way)
+	assert_eq(_point(yard, params[1]).action, params[2])
+	_point(yard, params[1]).used.emit()
+	await _finish_talk(yard)
+	var exit: RoomExit = yard.get_node("Exits/" + params[1])
+	assert_true(exit.monitoring)
+	assert_eq(exit.destination(), WorldRooms.path(params[3]))
+	var again: Room = WorldRooms.quiet("room_5a")
+	add_child_autofree(again)
+	assert_true((again.get_node("Exits/" + params[1]) as RoomExit).monitoring, "continua aberta na volta")
+	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, SchoolDoor.OPEN_FRAME)
+	var room: Room = WorldRooms.quiet(params[3])
+	add_child_autofree(room)
+	assert_not_null(yard.get_node_or_null("Spawns/%s" % (room.get_node("Exits/Left") as RoomExit).target_spawn))
+	_point(room, params[4]).used.emit()
+	await _finish_talk(room)
+	var known: Array = GameState.progress.known_skills().map(func(skill: SkillData) -> StringName: return skill.id)
+	assert_true(params[5] in known)
+	var back: Room = WorldRooms.quiet(params[3])
+	add_child_autofree(back)
+	assert_false(_point(back, params[4]).is_active, "a lição é uma só")

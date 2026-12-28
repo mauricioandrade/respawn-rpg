@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"dodo": "Crachás que ninguém buscou. É a pior lista de chamada que eu já li.",
+&"serginho": "Falta um crachá na fileira de baixo. Isso vai me incomodar até o final do jogo.",
+&"pedro": "Doze crachás e um buraco. Quem saiu, saiu correndo. Bom cardio!"
+})

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"daniel": "\"Volto em cinco minutos.\" Trezentos anos ausente. Já joguei com um assim.",
+&"gustavo": "Lápide com crachá. Até aqui tem que se identificar. E eu fugindo disso a vida toda.",
+&"mauricio": "Aposentadoria indeferida por falta de comparecimento. Do falecido."
+})

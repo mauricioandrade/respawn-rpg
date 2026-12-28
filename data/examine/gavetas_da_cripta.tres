@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"daniel": "Nove gavetas, um item em cada. E o item é um funcionário.",
+&"gustavo": "Tem um nome em cada gaveta e nenhum é o meu. Hoje é um dia bom.",
+&"mauricio": "Arquivaram as pessoas junto com os contratos. Do ponto de vista da firma, faz sentido."
+})

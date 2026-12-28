@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Queimei a trava da fornalha. Usar fogo para entrar no fogo. Vinte anos de posto para isso.",
+&"rael": "Serrei o ferrolho. Ele já estava gasto de tanto segurar tudo sozinho.",
+&"anderson": "Duas gotas no registro emperrado e ele girou. Só faltava alguém ler o manual."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1")])
