@@ -8,6 +8,10 @@ const NUMBER_RISE: float = 18.0
 const INK := Color("0c0a16")
 const OIL_TEXT: String = "Óleo no chão"
 const FIRE_TEXT: String = "Fogo no chão: %d"
+## Altura da caixa de aviso com uma linha só.
+const MESSAGE_HEIGHT: float = 20.0
+## O que cada linha a mais soma.
+const LINE_STEP: float = 13.0
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
@@ -53,6 +57,8 @@ func place_plate(index: int, head: Vector3) -> void:
 func say(text: String) -> void:
 	_message.text = text
 	_message_box.visible = text != ""
+	_message_box.size.y = MESSAGE_HEIGHT + (_message.get_line_count() - 1) * LINE_STEP
+	_message_box.queue_redraw()
 
 
 ## turns: quantos o fogo ainda dura.
