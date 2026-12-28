@@ -267,7 +267,8 @@ func test_the_throne_is_his_until_he_loses() -> void:
 	var after := _open("room_5j")
 	assert_true(_point(after, "God").is_active)
 	await wait_process_frames(2)
-	assert_eq(after.get_node("Props/Finale").get_child_count(), 2, "o Expedito e o Deus")
+	assert_eq(after.get_node("Props/Finale").get_child_count(), 3, "o Expedito, o Deus e a encomenda")
+	assert_false((after.get_node("Props/Finale/Gift") as Node3D).visible, "ninguém mandou nada")
 	assert_eq(after.get_node("Encounters").get_child_count(), 0)
 
 
@@ -306,3 +307,18 @@ func test_whoever_is_still_thinking_can_ask_again() -> void:
 	await _finish_talk(room, false)
 	await _choose(room, 0)
 	assert_eq(left, [true] as Array[bool])
+
+
+func test_the_parcel_reaches_its_owner_once() -> void:
+	GameState.progress.clear(&"5f_cogu")
+	GameState.progress.clear(&"5j_rei")
+	var room := _open("room_5j")
+	var left: Array[bool] = []
+	(room.get_node("Props/Finale") as Finale).leave = func() -> void: left.append(true)
+	room.closing_ended.emit()
+	await _finish_talk(room, false)
+	assert_true(GameState.progress.is_cleared(&"5j_pocao"))
+	assert_true((room.get_node("Props/Finale/Gift") as Node3D).visible)
+	await _choose(room, 0)
+	assert_eq(left, [true] as Array[bool])
+	assert_true((_open("room_5j").get_node("Props/Finale/Gift") as Node3D).visible, "continua com ele")

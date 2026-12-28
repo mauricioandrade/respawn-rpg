@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShopTalk" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/shop_talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Array[String](["Freguês! Pode olhar. Olhar é de graça. Cheirar, eu cobro.", "A poção vermelha é a boa. As outras também são vermelhas.", "Aceito moeda. Osso eu parei de aceitar, dava briga.", "Está com uma cara de quem apanhou. Tenho uma coisa para isso. É a mesma de sempre.", "O sabor? Morango. Não tem morango neste mundo. Eu não faço perguntas.", "Teve promoção ontem. O senhor perdeu. Hoje é o preço de ontem.", "Um lobo entrou aqui e pediu desconto. Eu dei. Ele tinha bons argumentos.", "Se a poção vier borbulhando, é normal. Se vier cantando, devolve.", "Vendi uma para um esqueleto. Escorreu tudo. Não aceitei a devolução.", "O segredo do comércio é estar onde o freguês está. E o senhor está sempre em perigo."])
+no_coins = "Está sem trocado? Senta aí. A fogueira ainda é de graça."
+full_bag = "Mais que isso não cabe. Eu queria vender, mas tenho princípios."

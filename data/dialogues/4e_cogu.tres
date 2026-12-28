@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Meu avô abria uma loja mais na frente, sempre. Depois, o meu pai. Agora, eu."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Cada filial é um lugar por onde o freguês passou. Eu só estou seguindo o caminho."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

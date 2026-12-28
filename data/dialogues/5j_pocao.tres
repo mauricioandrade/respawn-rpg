@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+[ext_resource type="Resource" path="res://data/speakers/expedito.tres" id="expedito"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+text = "Espera. Expedito, isto aqui é seu. O Cogu mandou. Já está pago."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("expedito")
+text = "A minha poção... Eu falei para o moço da barraquinha que voltava já."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O barbante ainda tem o nó de trezentos anos atrás. Ele desfaz com cuidado e guarda no bolso."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("expedito")
+text = "Trezentos anos, e ainda está gelada."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Conta aberta há três séculos, e quem fechou foi um cogumelo. Vou precisar de um minuto."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

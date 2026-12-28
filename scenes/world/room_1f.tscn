@@ -19,6 +19,8 @@
 [ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu_tres"]
 [ext_resource type="Texture2D" path="res://assets/npcs/cogu.png" id="cogu_png"]
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
+[ext_resource type="Resource" path="res://data/shops/cogu.tres" id="cogu_loja"]
+[ext_resource type="Resource" path="res://data/dialogues/1f_cogu.tres" id="cogu_story"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1f_png")
@@ -245,6 +247,9 @@ script = ExtResource("vendor_gd")
 point = NodePath("../../ExaminePoints/Vendor")
 stock = Array[ExtResource("item_data_gd")]([ExtResource("pocao_tres")])
 speaker = ExtResource("cogu_tres")
+talk = ExtResource("cogu_loja")
+story = ExtResource("cogu_story")
+story_id = &"1f_cogu"
 sheet = ExtResource("cogu_png")
 seconds_per_frame = 0.7
 

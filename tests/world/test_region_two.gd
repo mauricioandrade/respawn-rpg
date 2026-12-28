@@ -70,6 +70,7 @@ func test_teachers_room_is_a_camp_with_a_shop() -> void:
 	var room := _open("room_2e")
 	assert_eq(GameState.progress.camp, &"room_2e")
 	assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN))
+	GameState.progress.clear(&"2e_cogu")
 	(room.get_node("ExaminePoints/Vendor") as ExaminePoint).used.emit()
 	assert_true((room.get_node("ShopUI") as ShopUI).visible)
 

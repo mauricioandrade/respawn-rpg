@@ -240,6 +240,7 @@ func test_shop_sells_until_the_coins_end() -> void:
 	var potion: ItemData = load("res://data/items/pocao.tres")
 	GameState.progress.items[potion] = 0
 	GameState.progress.coins = potion.price * 2 + 1
+	GameState.progress.clear(&"1f_cogu")
 	_point(room, "Vendor").used.emit()
 	assert_true(shop.visible)
 	assert_true(room.hero.is_busy())

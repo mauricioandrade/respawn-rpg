@@ -15,6 +15,8 @@ var equipped: Array[StringName] = []
 ## Vazia: não leva nenhuma, ou o save é de antes das lembranças.
 var keepsake: StringName
 var cleared: Array[StringName] = []
+## Zero nos saves de antes das frases do Cogu.
+var shop_visits: int = 0
 
 
 func to_dictionary() -> Dictionary:
@@ -30,6 +32,7 @@ func to_dictionary() -> Dictionary:
 		"equipped": equipped,
 		"keepsake": String(keepsake),
 		"cleared": cleared,
+		"shop_visits": shop_visits,
 	}
 
 
@@ -38,6 +41,8 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	for key: String in ["level", "experience", "life", "magic", "coins"]:
 		if not _is_amount(source.get(key)):
 			return null
+	if not _is_amount(source.get("shop_visits", 0.0)):
+		return null
 	if source["level"] < 1.0 or not source.get("items") is Dictionary:
 		return null
 	for key: String in ["skills", "cleared"]:
@@ -58,6 +63,7 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	snapshot.life = source["life"]
 	snapshot.magic = int(source["magic"])
 	snapshot.coins = int(source["coins"])
+	snapshot.shop_visits = int(source.get("shop_visits", 0.0))
 	for id: String in source["items"]:
 		if not _is_amount(source["items"][id]):
 			return null

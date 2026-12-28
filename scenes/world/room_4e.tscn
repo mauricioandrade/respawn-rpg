@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
 [ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
 [ext_resource type="Resource" path="res://data/examine/placar_da_torre.tres" id="placar_da_torre_tres"]
+[ext_resource type="Resource" path="res://data/shops/cogu.tres" id="cogu_loja"]
+[ext_resource type="Resource" path="res://data/dialogues/4e_cogu.tres" id="cogu_story"]
+[ext_resource type="Resource" path="res://data/dialogues/4e_fogueira.tres" id="thought"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4e_png")
@@ -198,6 +201,8 @@ radius = 2.2
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, -0.4)
 point = NodePath("../../ExaminePoints/Fire")
 after = ExtResource("1f_descanso_tres")
+thought = ExtResource("thought")
+thought_id = &"4e_fogueira"
 
 [node name="Camp" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.6)
@@ -214,6 +219,9 @@ script = ExtResource("vendor_gd")
 point = NodePath("../../ExaminePoints/Vendor")
 stock = Array[ExtResource("item_data_gd")]([ExtResource("pocao_tres")])
 speaker = ExtResource("cogu_tres")
+talk = ExtResource("cogu_loja")
+story = ExtResource("cogu_story")
+story_id = &"4e_cogu"
 sheet = ExtResource("cogu_png")
 seconds_per_frame = 0.7
 

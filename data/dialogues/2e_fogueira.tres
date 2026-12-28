@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Vinte anos de sala de aula, e a primeira pergunta veio no dia em que eu caí da cadeira.",
+&"binga": "A essa hora já puseram outro no meu lugar. Frentista a gente troca igual lâmpada.",
+&"daniel": "Só para constar: aquela última partida foi culpa do cara que saiu para jantar.",
+&"gustavo": "Uai. Dormi sem olhar a porta. Faz uns três anos que eu não fazia isso.",
+&"serginho": "Arrumei as carteiras de duas salas antes de sentar aqui. Ninguém pediu.",
+&"rael": "Achei um coração riscado numa carteira. Dois nomes, cem anos atrás.",
+&"mauricio": "Cinco minutos de pausa, das vinte e duas às vinte e duas e cinco. Lavre-se a ata.",
+&"anderson": "Deixei onze chamados abertos quando o raio caiu. Onze.",
+&"pedro": "Descanso de noventa segundos! Alguém cronometra para mim?"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Eu nem cheguei a responder.",
+&"binga": "Tomara que ele saiba do jeitinho da bomba três.",
+&"daniel": "Quatro contra cinco. Ninguém ganha assim. Ninguém.",
+&"gustavo": "Acordei assustado foi com o sossego.",
+&"serginho": "Eu ia arrumar a terceira, mas as pernas não deixaram.",
+&"rael": "Será que deu certo? Me diz que deu certo.",
+&"mauricio": "Já se passaram seis. Isso é grave.",
+&"anderson": "O da padaria era só papel. Eu podia ter ido lá primeiro.",
+&"pedro": "Ah. É. Eu mesmo cronometro. Sem problema!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

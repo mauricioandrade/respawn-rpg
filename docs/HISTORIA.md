@@ -27,7 +27,7 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 Um Deus com pressa e uma prancheta anuncia a classe e a regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio.
 
 ## Por que cada um está sozinho [sugestão]
-O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles deixam rastros um para o outro: recado na lousa, adesivo do posto, nome no placar da torre.
+O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles deixam rastros um para o outro: recado na lousa, adesivo do posto, nome no placar da torre. Também há um recado por região, da 1 à 4, que o herói lê e responde (`docs/FALAS.md`).
 
 ## Arco de cada campanha [sugestão]
 | | Começa achando que | Termina entendendo que |
@@ -41,6 +41,11 @@ O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles de
 | Mauricio | Só mais uma questão e aí ele descansa | Descansar também é dever |
 | Anderson | Tudo tem conserto, menos ele parar | Nem todo defeito é culpa do técnico |
 | Pedro | Ajuda é uma coisa que ele dá | Ele também pode pedir |
+
+Cada herói mostra essa mudança aos poucos, no primeiro descanso em cada fogueira das regiões 2 a 5 (`docs/FALAS.md`).
+
+## A encomenda do Cogu
+Há trezentos anos, o Expedito pagou duas poções ao avô do Cogu, levou uma e disse "volto já". A família abre lojas pelo caminho dele até hoje, para entregar a outra. O herói leva a poção do castelo até o trono.
 
 ## Virada
 O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele. Detalhes em "O Rei Demônio".

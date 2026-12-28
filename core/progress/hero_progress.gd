@@ -8,6 +8,8 @@ var experience: int = 0
 var life: float
 var magic: int
 var coins: int
+## Quantas vezes já abriu uma loja, para o vendedor não se repetir.
+var shop_visits: int = 0
 ## Sala do último acampamento em que esteve. Vazio: ainda não achou nenhum.
 var camp: StringName
 var items: Dictionary[ItemData, int]
@@ -162,6 +164,7 @@ func snapshot() -> ProgressSnapshot:
 	saved.magic = magic
 	saved.coins = coins
 	saved.camp = camp
+	saved.shop_visits = shop_visits
 	for item: ItemData in items:
 		saved.items[item.id] = items[item]
 	for skill: SkillData in _learned:
@@ -179,6 +182,7 @@ func restore(saved: ProgressSnapshot) -> void:
 	experience = clampi(saved.experience, 0, maxi(0, experience_to_next() - 1))
 	coins = saved.coins
 	camp = saved.camp
+	shop_visits = saved.shop_visits
 	items.clear()
 	for id: StringName in saved.items:
 		var item: ItemData = _config.item_by_id(id)

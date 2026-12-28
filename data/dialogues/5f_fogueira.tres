@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Eu contava quantos aprenderam a matéria. Contei errado esse tempo todo.",
+&"binga": "Vinte anos achando que eu só enchia tanque.",
+&"daniel": "Fiz a conta. Mil partidas, quatro mil pessoas ruins. E um cara presente em todas.",
+&"gustavo": "Se eles aparecerem na minha frente, dessa vez eu não corro. Eu acho.",
+&"serginho": "Tem uma lenha fora do lugar nesta fogueira. Estou vendo daqui.",
+&"rael": "Fiz comida para um, sentei e contei uma história para mim mesmo. Eu ri no final.",
+&"mauricio": "Artigo primeiro: todo trabalhador tem direito ao repouso. Eu sei a lei de cor.",
+&"anderson": "Aquela impressora já veio errada de fábrica. Eu troquei tudo, e ela era assim.",
+&"pedro": "Não estava leve. Naquele dia, não estava leve."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Era para contar quantos chegaram bem em casa.",
+&"binga": "Teve gente que chegou em casa porque o posto estava aceso. Fui eu que acendi.",
+&"daniel": "Oi. Sou eu.",
+&"gustavo": "Não. Eu não corro. Pode escrever aí, moço.",
+&"serginho": "Vou deixar. Ela esquenta do mesmo jeito.",
+&"rael": "Sabe que eu até que sou engraçado?",
+&"mauricio": "Nunca me ocorreu que eu fosse parte interessada.",
+&"anderson": "Não era eu. Nossa. Que alívio estranho.",
+&"pedro": "Se alguém estiver ouvindo: eu queria uma ajuda aqui. Pronto. Falei."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

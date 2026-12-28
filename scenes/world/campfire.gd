@@ -7,6 +7,9 @@ const FUSION_SOUND: AudioStream = preload("res://assets/sons/mundo/fusao.wav")
 
 @export var point: ExaminePoint
 @export var after: DialogueData
+## O que o herói pensa no primeiro descanso aqui. Vazio: nada.
+@export var thought: DialogueData
+@export var thought_id: StringName
 
 @onready var _menu: CampfireMenu = $CampfireMenu
 @onready var _skills: SkillsUI = $SkillsUI
@@ -37,8 +40,17 @@ func _on_used() -> void:
 		GameState.save()
 		room.refresh_status()
 		await room.talk(after)
+		await _think(room)
 	else:
 		room.hero.resume()
+
+
+func _think(room: Room) -> void:
+	if thought == null or GameState.progress.is_cleared(thought_id):
+		return
+	await room.talk(thought)
+	GameState.progress.clear(thought_id)
+	GameState.save()
 
 
 func _choose_skills(room: Room) -> void:

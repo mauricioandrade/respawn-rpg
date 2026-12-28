@@ -33,6 +33,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/npc.tscn" id="npc_tscn"]
 [ext_resource type="Texture2D" path="res://assets/npcs/expedito.png" id="expedito_png"]
 [ext_resource type="Texture2D" path="res://assets/npcs/deus.png" id="deus_png"]
+[ext_resource type="Texture2D" path="res://assets/texturas/pocao_embrulhada.png" id="pocao_png"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_pocao.tres" id="5j_pocao_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5j_png")
@@ -364,13 +366,17 @@ patrol_range = 0.0
 
 [node name="ChoiceUI" parent="." instance=ExtResource("choice_ui_tscn")]
 
-[node name="Finale" type="Node3D" parent="Props" node_paths=PackedStringArray("point", "choice_ui")]
+[node name="Finale" type="Node3D" parent="Props" node_paths=PackedStringArray("point", "choice_ui", "gift")]
 script = ExtResource("finale_gd")
 encounter_id = &"5j_rei"
 point = NodePath("../../ExaminePoints/God")
 greeting = ExtResource("5j_deus_tres")
 choice = ExtResource("final_tres")
 choice_ui = NodePath("../../ChoiceUI")
+gift = NodePath("Gift")
+gift_talk = ExtResource("5j_pocao_tres")
+gift_id = &"5j_pocao"
+gift_source = &"5f_cogu"
 
 [node name="Expedito" parent="Props/Finale" instance=ExtResource("npc_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -0.8)
@@ -378,6 +384,14 @@ sheet = ExtResource("expedito_png")
 frame_count = 3
 sequence = Array[int]([0, 1, 0, 1, 0, 1, 2, 2])
 seconds_per_frame = 0.6
+
+[node name="Gift" type="Sprite3D" parent="Props/Finale"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.62, -0.5)
+pixel_size = 0.036
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("pocao_png")
 
 [node name="God" parent="Props/Finale" instance=ExtResource("npc_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 2.8, 0, -1)

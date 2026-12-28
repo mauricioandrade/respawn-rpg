@@ -81,6 +81,7 @@ func test_overturned_tank_is_a_camp_with_a_shop() -> void:
 	var room := _open("room_3e")
 	assert_eq(GameState.progress.camp, &"room_3e")
 	assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN))
+	GameState.progress.clear(&"3e_cogu")
 	(room.get_node("ExaminePoints/Vendor") as ExaminePoint).used.emit()
 	assert_true((room.get_node("ShopUI") as ShopUI).visible)
 

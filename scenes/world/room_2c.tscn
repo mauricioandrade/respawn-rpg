@@ -25,6 +25,9 @@
 [ext_resource type="Resource" path="res://data/enemies/inspetor_de_osso.tres" id="inspetor_de_osso_tres"]
 [ext_resource type="Resource" path="res://data/enemies/apostila_faminta.tres" id="apostila_faminta_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/2c_apostila.tres" id="2c_apostila_tres"]
+[ext_resource type="Script" path="res://scenes/world/talk_spot.gd" id="talk_spot_gd"]
+[ext_resource type="Texture2D" path="res://assets/texturas/recado_giz.png" id="recado_png"]
+[ext_resource type="Resource" path="res://data/dialogues/2c_recado.tres" id="recado_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2c_png")
@@ -547,5 +550,24 @@ wake_point = NodePath("../../ExaminePoints/Textbook")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.6)
+
+[node name="Message" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 0, -4.6)
+script = ExtResource("examine_point_gd")
+action = "Ler"
+radius = 1.7
+
+[node name="Message" type="Node3D" parent="Props" node_paths=PackedStringArray("point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.92, 1.6, -6.0)
+script = ExtResource("talk_spot_gd")
+point = NodePath("../../ExaminePoints/Message")
+dialogue = ExtResource("recado_tres")
+
+[node name="Paper" type="Sprite3D" parent="Props/Message"]
+pixel_size = 0.032
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("recado_png")
 
 [editable path="Ambience"]

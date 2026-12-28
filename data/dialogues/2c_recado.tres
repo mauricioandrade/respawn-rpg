@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A giz, na porta de um armário: \"Quem apagou a minha matéria? Volto na próxima aula. Assinado, professor Douglas.\""
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Um recado de Daniel: \"Professor, eu fiz a lição, mas o fantasma comeu. Dessa vez é verdade.\""
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Desculpa aceita. É a primeira vez que essa faz sentido.",
+&"binga": "Não fui eu. Eu só passei um pano. Ah.",
+&"daniel": "Eu ia zoar, mas o cara voltou para dar aula depois de morto. Respeito.",
+&"gustavo": "O professor está atrás de alguém. Graças a Deus, dessa vez não sou eu.",
+&"serginho": "Não apaguei. Alinhei. São coisas diferentes, professor.",
+&"rael": "\"Volto na próxima aula.\" Ninguém nunca me prometeu isso por escrito.",
+&"mauricio": "Destruição de documento público. Vou instaurar inquérito contra a esponja.",
+&"anderson": "Faltou salvar antes de fechar. Acontece com todo mundo, professor.",
+&"pedro": "Professor com fome de ensinar! Esse aí não falta nem no feriado!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

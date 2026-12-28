@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Um aluno me disse uma vez que só vinha à escola porque lá era quieto. Eu achei que era piada.",
+&"binga": "Aqui em cima está tudo parado porque uma pessoa saiu para almoçar.",
+&"daniel": "O cara que foi jantar às três da manhã... Será que ele estava com fome desde cedo?",
+&"gustavo": "Eu sei de cor quanto eu devo e para quem. Finjo que esqueci, mas eu sei.",
+&"serginho": "Todo dia eu saía do mercado quarenta minutos depois. Para deixar tudo certo.",
+&"rael": "Contei quantas pessoas eu já amei. Depois contei quantas eu conheci de verdade.",
+&"mauricio": "Aqui há gente que morreu esperando uma vaga abrir. Li três nomes na lista.",
+&"anderson": "Todo mundo só me liga quando quebra. Ninguém liga para dizer que está funcionando.",
+&"pedro": "Todo aluno meu sabe a regra: não treina pesado sozinho. Falei mil vezes."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Não era. Ele precisava de um lugar seguro. E era a minha sala.",
+&"binga": "Uma pessoa. Fiquei pensando nisso.",
+&"daniel": "Eu xinguei o cara por comer.",
+&"gustavo": "Número é um trem que não larga a cabeça da gente.",
+&"serginho": "De manhã estava bagunçado de novo. Todo dia. Quarenta minutos.",
+&"rael": "A segunda conta foi bem mais rápida.",
+&"mauricio": "Eu procurei o meu. Só parei de tremer quando não achei.",
+&"anderson": "Fico achando que só existe defeito no mundo.",
+&"pedro": "Sabe quantos me ofereceram ajuda no supino? Três. Eu disse que estava leve."
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

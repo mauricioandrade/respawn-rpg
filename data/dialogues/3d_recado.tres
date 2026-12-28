@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Num adesivo de posto colado no cano: \"Não acenda nada aqui. É sério. Eu acendi. Assinado, Binga.\""
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Um recado de Anderson: \"Placa de aviso impressa em papel comum. Não resistiu ao fogo que ela proíbe.\""
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Aprendeu com o próprio erro e avisou os colegas. Isso é nota máxima.",
+&"binga": "Eu ia rir da placa. Mas olhei em volta e vi quem pôs fogo nela.",
+&"daniel": "O cara morreu, voltou e deixou aviso para o próximo. Isso é jogar de suporte.",
+&"gustavo": "Esse Binga é homem direito, moço. Eu acendia e culpava o vento.",
+&"serginho": "O adesivo está reto. Num cano redondo. Eu quero conhecer essa pessoa.",
+&"rael": "Ele se importou com quem vinha depois. Sem nem saber que era eu.",
+&"mauricio": "Confissão espontânea. Atenua a pena. Fica só a advertência.",
+&"anderson": "Finalmente alguém que escreve o aviso depois do teste.",
+&"pedro": "Avisar o próximo antes da série dele! Isso é parceiro de treino!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

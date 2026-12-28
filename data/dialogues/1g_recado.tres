@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Num papel dobrado em quatro partes iguais: \"Arrumei as pedras por tamanho. Se for passar, não encoste na terceira.\""
+hero_texts = Dictionary[StringName, String]({
+&"serginho": "Um recado de Gustavo: \"Quem mexeu na minha pedra? Eu estava usando ela para mirar.\""
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Letra redonda, margem certinha, ponto final. Quem é você, e por que não estudou comigo?",
+&"binga": "Fui contar as pedras e encostei na terceira. Não vou assinar nada.",
+&"daniel": "Isso é dica de quebra-cabeça? Fiquei dez minutos aqui. Não era.",
+&"gustavo": "Uai. Eu já tinha atirado a terceira. E errei, moço.",
+&"serginho": "Então era por isso que ela estava virada para o lado errado.",
+&"rael": "Alguém passou aqui, pensou em mim e pediu com jeitinho. Eu nem encosto.",
+&"mauricio": "Ordem clara, motivo ausente. Cumpro sob protesto.",
+&"anderson": "Fila de pedra em ordem crescente. Alguém aqui devia ter tirado umas férias.",
+&"pedro": "A terceira é a de doze quilos! Só levantei um pouquinho. Pus de volta!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

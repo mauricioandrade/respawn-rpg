@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Fico revendo a aula. Se eu tivesse explicado melhor, eles teriam levantado a cabeça?",
+&"binga": "A bomba três só funciona com um tapinha do lado. Nunca contei para ninguém.",
+&"daniel": "Meus espíritos nunca reclamam comigo. Eu erro, e eles vão junto do mesmo jeito.",
+&"gustavo": "Deserto é ruim demais para quem foge, moço. Não tem onde esconder.",
+&"serginho": "Areia não tem prateleira. Eu ajeito, o vento desajeita.",
+&"rael": "No deserto não tem ninguém para eu gostar. Conversei com um cacto.",
+&"mauricio": "Resolvi trinta questões de cabeça durante a caminhada. Errei quatro.",
+&"anderson": "Um oleoduto inteiro vazando porque alguém pulou a revisão.",
+&"pedro": "Meu ombro está doendo desde a floresta. Não falei nada porque, né, sou o personal."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Ou eu é que não olhei direito para eles?",
+&"binga": "E o portão, e a luz do banheiro, e o cachorro que come às seis.",
+&"daniel": "Eu nunca joguei assim com ninguém.",
+&"gustavo": "A gente anda, anda, e quem está atrás continua sendo a gente.",
+&"serginho": "Passei a tarde nisso. Aí parei e olhei. Era bonito torto.",
+&"rael": "Ele foi honesto comigo. Disse que não estava pronto.",
+&"mauricio": "Não sei quem ia corrigir. Mas eu sei que errei.",
+&"anderson": "Não fui eu. Conferi a data. Não fui eu, e mesmo assim fui olhar.",
+&"pedro": "Quem é que eu ia chamar?"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

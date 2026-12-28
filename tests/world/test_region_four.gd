@@ -84,6 +84,7 @@ func test_camps_are_before_the_climb_and_before_the_rival() -> void:
 		var room := _open(id)
 		assert_eq(GameState.progress.camp, StringName(id))
 		assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN), id)
+	GameState.progress.clear(&"4e_cogu")
 	(_open("room_4e").get_node("ExaminePoints/Vendor") as ExaminePoint).used.emit()
 
 

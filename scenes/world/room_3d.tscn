@@ -46,6 +46,9 @@
 [ext_resource type="Resource" path="res://data/dialogues/3d_valvulas.tres" id="3d_valvulas_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/3d_poco.tres" id="3d_poco_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/3d_tempestade.tres" id="3d_tempestade_tres"]
+[ext_resource type="Script" path="res://scenes/world/talk_spot.gd" id="talk_spot_gd"]
+[ext_resource type="Texture2D" path="res://assets/texturas/recado_cano.png" id="recado_png"]
+[ext_resource type="Resource" path="res://data/dialogues/3d_recado.tres" id="recado_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3d_png")
@@ -862,5 +865,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.4, 0, -4.6)
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.5, 0, 1.6)
+
+[node name="Message" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 0, -4.2)
+script = ExtResource("examine_point_gd")
+action = "Ler"
+radius = 1.8
+
+[node name="Message" type="Node3D" parent="Props" node_paths=PackedStringArray("point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 1.1, -5.4)
+script = ExtResource("talk_spot_gd")
+point = NodePath("../../ExaminePoints/Message")
+dialogue = ExtResource("recado_tres")
+
+[node name="Paper" type="Sprite3D" parent="Props/Message"]
+pixel_size = 0.042
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("recado_png")
 
 [editable path="Ambience"]

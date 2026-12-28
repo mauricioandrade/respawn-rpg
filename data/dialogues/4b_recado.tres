@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "No verso de uma senha: \"Fila parada? Aproveita! Três séries de agachamento! Eu acredito em você! Pedro.\""
+hero_texts = Dictionary[StringName, String]({
+&"pedro": "Um recado de Rael: \"Sentei nesta cadeira. Se você sentar depois, ela ainda vai estar quentinha.\""
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Fiz a primeira série. Na segunda, a coluna pediu a palavra.",
+&"binga": "Fiquei vinte anos de pé no posto. Considero feito.",
+&"daniel": "Ninguém acredita em mim desde o prata dois. Tá. Uma série.",
+&"gustavo": "Agachar eu treino há anos, moço. Atrás de muro, de carro, de balcão.",
+&"serginho": "Três séries de quantas? Ele não escreveu. Agora eu não consigo parar.",
+&"rael": "\"Eu acredito em você.\" Guardei a senha no bolso. Do lado esquerdo.",
+&"mauricio": "Fiz as três. Com registro em ata e intervalo legal.",
+&"anderson": "Meu joelho faz barulho de engrenagem seca. Vou só ler o recado de novo.",
+&"pedro": "Está mesmo! Obrigado, amigo! Descansar também conta como treino!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

@@ -12,12 +12,14 @@ const MUTED := Color("b8bed8")
 const DISABLED := Color("5a6592")
 
 var _stock: Array[ItemData] = []
+var _talk: ShopTalk
 var _index: int = 0
 var _labels: Array[Label] = []
 
 @onready var _portrait: TextureRect = $Panel/Portrait
 @onready var _name: Label = $Panel/SpeakerName
 @onready var _coins: Label = $Panel/Coins
+@onready var _speech: Label = $Panel/Speech
 @onready var _details: Label = $Panel/Details
 @onready var _list: Control = $Panel/List
 
@@ -28,8 +30,11 @@ func _ready() -> void:
 
 
 ## Use com await: volta quando o jogador sai da loja.
-func open(stock: Array[ItemData], speaker: SpeakerData) -> void:
+func open(stock: Array[ItemData], speaker: SpeakerData, talk: ShopTalk) -> void:
 	_stock = stock
+	_talk = talk
+	_speech.text = talk.line_for_visit(GameState.progress.shop_visits)
+	GameState.progress.shop_visits += 1
 	_portrait.texture = speaker.portrait
 	_name.text = speaker.display_name
 	_build_rows()
@@ -104,6 +109,7 @@ func _confirm() -> void:
 			AudioBus.play(BUY_SOUND)
 		else:
 			MenuSounds.denied()
+			_speech.text = _talk.full_bag if GameState.progress.is_full(_stock[_index]) else _talk.no_coins
 		GameState.progress.buy(_stock[_index])
 		_select(_index)
 

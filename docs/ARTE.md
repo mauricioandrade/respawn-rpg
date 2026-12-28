@@ -129,3 +129,5 @@ Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/b
 - **Quando toca:** cada sala diz a sua em `Room.music`; ela segue de sala em sala e, depois da luta, volta de onde parou. A do chefe toca quando há um inimigo com `is_boss`. A abertura não tem música.
 
 As nove lembranças da Terra (64x64), a caixa de achados e perdidos e a flanela que aparece na luta saem de `tools/lembrancas.py`.
+
+Os quatro recados dos outros heróis e a poção embrulhada saem de `tools/recados.py`.

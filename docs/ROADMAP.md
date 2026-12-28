@@ -54,6 +54,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Conquistas:** vinte, com aviso durante o jogo e tela própria no título (ver `GDD.md`).
   - [x] **Mais fusões:** duas novas por herói, com as habilidades das regiões 3 e 4 (ver `GDD.md`).
   - [x] **Lembranças da Terra:** nove, uma por herói, achadas na 2E ou liberadas ao zerar, e trocadas na fogueira.
+  - [x] **Falas do caminho:** pensamentos na fogueira, recados dos outros heróis, a história do Cogu e a entrega da poção (ver `FALAS.md`).
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

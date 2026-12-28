@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Ele subiu aquela escada há trezentos anos. Ninguém viu descer."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "A poção está aqui, olha. Embrulhada. Se o senhor cruzar com ele, diz que já está paga."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Três gerações por causa de uma dívida de honra. Vou contar isso para a minha turma.",
+&"binga": "Pagou adiantado e foi trabalhar. Conheço o tipo. Pode deixar que eu entrego.",
+&"daniel": "Isso é uma missão secundária de trezentos anos. Claro que eu aceito.",
+&"gustavo": "O senhor atravessou o mundo para pagar o que devia. Eu precisava ouvir isso, moço.",
+&"serginho": "Trezentos anos, e o embrulho continua reto. Estou emocionado, Cogu.",
+&"rael": "Três gerações esperando a mesma pessoa. E eu achando que eu era romântico.",
+&"mauricio": "Obrigação de entregar coisa certa. Não prescreveu. Eu cumpro o mandado.",
+&"anderson": "Garantia de trezentos anos. Nenhum fabricante faz isso, Cogu.",
+&"pedro": "Você carregou isso sozinho até aqui? Deixa comigo, parceiro. Agora somos dois."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Você guardou a poção embrulhada."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])
