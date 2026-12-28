@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Portão da Frente. A placa diz \"visitas das 8h às 8h01\".",
+&"dodo": "\"Entrada de alunos.\" Riscaram e escreveram \"colaboradores\".",
+&"daniel": "Portão principal. Trancado, claro. Deve abrir na próxima atualização.",
+&"gustavo": "Pela frente? Eu nunca entrei pela frente em lugar nenhum.",
+&"serginho": "Folhas alinhadas, dobradiça limpa. Trancado com capricho.",
+&"rael": "Portão fechado e uma luz por baixo. É sempre assim comigo.",
+&"mauricio": "Entrada principal. Exige identificação. Eu exijo mandado. Empate.",
+&"anderson": "A fechadura é eletrônica e o leitor está sem papel. Leitor não usa papel.",
+&"pedro": "Portão de ferro! Uns duzentos quilos cada folha. Depois eu volto. Eu volto!"
+})

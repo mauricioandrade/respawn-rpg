@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Terno de poliéster perto de café quente. Eu tinha avisado.",
+&"dodo": "Está dispensado. Por mim, para sempre.",
+&"daniel": "Elite caiu. O próximo é nomeado. Dá para sentir pela porta.",
+&"gustavo": "Ele queria me dar justa causa. Logo eu, que nunca assinei nada.",
+&"serginho": "Paletó queimado, papel no chão. Alguém dobra isso? Eu dobro.",
+&"rael": "Tinha garras nas duas mãos. Nunca pôde segurar nada com carinho.",
+&"mauricio": "Rescisão indireta. Por culpa exclusiva do empregador.",
+&"anderson": "Superaqueceu. Eu disse para não ligar tudo na mesma tomada.",
+&"pedro": "Fechou a série! Ombro solto, água, e agora vem o peso de verdade!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Atrás da porta de nove fechaduras, alguém fala alto. Parece que fala de você."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

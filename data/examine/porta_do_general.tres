@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Nove fechaduras. Do outro lado, uma voz que eu conheço. Pede sempre a mesma coisa.",
+&"dodo": "Nove fechaduras e uma delas tem a forma de um giz. Isso é pessoal.",
+&"daniel": "Porta de chefe. Nove travas. A minha está piscando. Hoje ainda não abre.",
+&"gustavo": "Tem nove fechaduras, e eu ouvi alguém contando dinheiro lá dentro. Vou ali e já volto.",
+&"serginho": "Nove fechaduras, espaçamento igual. Atrás dela, alguém disse \"apto para o trabalho\".",
+&"rael": "Nove fechaduras. A minha tem um coração riscado. E cheiro de madeira.",
+&"mauricio": "Nove fechaduras, uma para cada processo. A minha traz a etiqueta \"comunistinha\".",
+&"anderson": "Nove fechaduras. A minha está pedindo papel tamanho carta. Aqui ninguém usa carta.",
+&"pedro": "Alguém lá dentro perguntou se eu tenho shape. Abre essa porta. Abre agora!"
+})

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Ele ainda está logado. Alguém devia cobrir o turno dele.",
+&"dodo": "Dormiu em cima da prova. Não vou acordar. Merece.",
+&"daniel": "Offline há duzentos anos e o status ainda diz \"disponível\".",
+&"gustavo": "Gente que morreu trabalhando. Isso nunca vai acontecer comigo. De jeito nenhum.",
+&"serginho": "Mesa cheia de papel, copo sem porta-copo. Vou só alinhar a pilha. Pronto.",
+&"rael": "Tem um bilhete no monitor: \"volto cedo hoje\". Meu Deus.",
+&"mauricio": "Hora extra habitual e não registrada. Os herdeiros vão gostar de me conhecer.",
+&"anderson": "Tela ligada, mesma imagem há séculos. Isso queima o monitor. E a pessoa.",
+&"pedro": "Pescoço caído, ombro fechado. Levantar a cada cinquenta minutos, pessoal!"
+})

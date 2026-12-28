@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/cogu.tres" id="cogu"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Freguês! Última filial. Depois daqui eu não tenho licença para vender."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Fogueira do lado do cafezal. Vocês não aprendem nunca. Me vê uma poção.",
+&"dodo": "Cogu, o senhor chegou até aqui sozinho? Dez com louvor.",
+&"daniel": "Último mercador do jogo. Compro tudo. Cadê o botão de comprar tudo?",
+&"gustavo": "Última filial, é? Então a conta fecha hoje. Ou some de vez. Prefiro que suma.",
+&"serginho": "Cinco lojas e a gôndola continua torta. Deixa. Hoje eu gostei dela assim.",
+&"rael": "Você sempre esteve aqui, Cogu. Era de você que eu devia ter gostado.",
+&"mauricio": "O senhor é o único comerciante honesto deste mundo. Consta nos autos.",
+&"anderson": "Você vende poção num castelo em chamas. Isso é que é operar no limite.",
+&"pedro": "Cogu, meu parceiro de treino! Última água antes da série mais pesada!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("cogu")
+text = "Tem um mural ali. Uns recados chegaram e não são daqui. São de outros castelos iguais a este. Vai entender."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

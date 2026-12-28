@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "A seta saiu do quadro e entrou na parede. Alguém achou isso bom.",
+&"dodo": "O eixo não tem unidade e a escala não tem fim. Zero em gráficos.",
+&"daniel": "Ranking que só sobe. Conheço. Ninguém ali está se divertindo.",
+&"gustavo": "Parece o gráfico da minha dívida. Será que copiaram de mim?",
+&"serginho": "Meta batida todo mês, e todo mês a barra sobe. Bateu saudade do mercado. Pouca.",
+&"rael": "Só sobe. Nunca vi um amor assim.",
+&"mauricio": "Meta crescente, salário constante. É a peça que faltava no processo.",
+&"anderson": "A impressora daqui não sabe imprimir seta para baixo. Eu testaria.",
+&"pedro": "Sobrecarga progressiva! Mas sem descanso ninguém cresce. Está errado, chefe!"
+})

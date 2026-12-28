@@ -1,0 +1,154 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Oito recados, em oito letras diferentes. O papel de alguns ainda está quente."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"dodo": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"daniel": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"gustavo": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"serginho": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"rael": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"mauricio": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"anderson": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\"",
+&"pedro": "Binga: \"Quem ler isto: a bomba lá do começo não é minha. Fui conferir o número. É de alguém daqui.\""
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"daniel": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"gustavo": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"serginho": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"rael": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"mauricio": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"anderson": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\"",
+&"pedro": "Dodo: \"Você chegou até aqui. Eu não sei quem você é, mas já tenho orgulho. Assinado, um professor.\""
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"dodo": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"gustavo": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"serginho": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"rael": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"mauricio": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"anderson": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\"",
+&"pedro": "Daniel: \"O chefe tem três fases. Se eu ganhei, qualquer um ganha. Quer dizer, vocês não. Tá, vocês também.\""
+})
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"dodo": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"daniel": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"serginho": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"rael": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"mauricio": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"anderson": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\"",
+&"pedro": "Gustavo: \"Quem achar uma carteira por aí, é minha. Se tiver dinheiro dentro, é de outro.\""
+})
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"dodo": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"daniel": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"gustavo": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"rael": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"mauricio": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"anderson": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\"",
+&"pedro": "Serginho: \"Arrumei os recados por tamanho. Se tirar um, devolve no lugar, por favor.\""
+})
+
+[sub_resource type="Resource" id="fala_7"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"dodo": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"daniel": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"gustavo": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"serginho": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"mauricio": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"anderson": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\"",
+&"pedro": "Rael: \"Se alguém aí também veio sozinho: eu também vim. Então já somos dois sozinhos. É quase um casal.\""
+})
+
+[sub_resource type="Resource" id="fala_8"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"dodo": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"daniel": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"gustavo": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"serginho": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"rael": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"anderson": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\"",
+&"pedro": "Mauricio: \"Fica o Rei Demônio intimado, em todas as cópias deste mundo. Cumpra-se.\""
+})
+
+[sub_resource type="Resource" id="fala_9"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"dodo": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"daniel": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"gustavo": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"serginho": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"rael": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"mauricio": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\"",
+&"pedro": "Anderson: \"Imprimi nove vias deste recado. Só esta não borrou. Boa sorte, você que ficou com ela.\""
+})
+
+[sub_resource type="Resource" id="fala_10"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"dodo": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"daniel": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"gustavo": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"serginho": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"rael": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"mauricio": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\"",
+&"anderson": "Pedro: \"Falta só a última série! Eu estou contando daqui. Nunca treine sem ajuda: a gente é a sua ajuda!\""
+})
+
+[sub_resource type="Resource" id="fala_11"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Então tem mais oito no turno. Bom saber que alguém rende.",
+&"dodo": "Oito alunos que eu nunca vi. E fizeram a lição de casa.",
+&"daniel": "Eu tinha um time esse tempo todo. E eu reclamando do time.",
+&"gustavo": "Oito pessoas e nenhuma me cobrando. Será que é isso que é ter amigo?",
+&"serginho": "Ficaram retos na parede. Um deles entende das coisas.",
+&"rael": "Oito cartas. E nenhuma é de despedida. Me dá um minuto.",
+&"mauricio": "Litisconsórcio. Nove autores contra um réu. Agora ficou bom.",
+&"anderson": "Nove vias do mesmo mundo. Alguém errou o número de cópias na hora de imprimir.",
+&"pedro": "Oito parceiros de treino! Eu sabia que não estava levantando isso sozinho!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6"), SubResource("fala_7"), SubResource("fala_8"), SubResource("fala_9"), SubResource("fala_10"), SubResource("fala_11")])

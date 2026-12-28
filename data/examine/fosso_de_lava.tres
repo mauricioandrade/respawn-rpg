@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Lava. Sem guarda-corpo, sem extintor, sem ninguém de bota.",
+&"dodo": "Um fosso de lava onde deveria haver um jardim. Prioridades.",
+&"daniel": "Lava no mapa final. Se eu cair, eu desinstalo.",
+&"gustavo": "Se alguém perguntar, a minha dívida caiu ali dentro.",
+&"serginho": "Um tênis boiando. Só um. Isso me incomoda mais que a lava.",
+&"rael": "Quente, perigosa e eu não consigo parar de olhar.",
+&"mauricio": "Perigo de vida sem sinalização. Artigo 132. Anotado.",
+&"anderson": "Temperatura de fusor, só que em rio. Aqui, papel não atola: some.",
+&"pedro": "Calor bom para aquecer articulação! De longe. Bem de longe."
+})

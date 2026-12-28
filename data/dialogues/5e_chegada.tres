@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Café no chão, fio solto e fogo aceso. O bombeiro daqui se demitiu faz tempo.",
+&"dodo": "Todos copiando, ninguém entendendo. Já dei aula para esta turma.",
+&"daniel": "Escritório aberto. O pior mapa que já inventaram.",
+&"gustavo": "Tanta mesa e ninguém me cobrou ainda. Tem alguma coisa errada nesse trem.",
+&"serginho": "Quem derramou isso e não pôs a plaquinha de piso molhado?",
+&"rael": "Todo mundo junto e todo mundo sozinho. Bonito e triste.",
+&"mauricio": "Jornada de três séculos sem intervalo. Só de adicional noturno, eu compro este castelo.",
+&"anderson": "Trinta computadores e uma tomada. Eu nem vou perguntar.",
+&"pedro": "Oito horas sentado? Trezentos anos sentado! Olha essa lombar, gente!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O café daqui tem três séculos e pega fogo igual a óleo. O Estagiário derrama, e a magia da Caveira acende."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Interrompa a magia da Caveira, ou acenda o café antes, na sua hora."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

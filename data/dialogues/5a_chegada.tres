@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Castelo do Rei Demônio. Por dentro é uma firma. A mais antiga do mundo, e ninguém nunca foi embora no horário."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Olha quanta janela acesa. Turno da noite eu conheço de longe.",
+&"dodo": "Tanta gente acordada a esta hora. Isso não é castelo, é véspera de fechamento de notas.",
+&"daniel": "Última dungeon. Eu avisei todo mundo que ia chegar aqui. Ninguém acreditou. Nem eu.",
+&"gustavo": "Moço, castelo desse tamanho e o tapete é novo. Dinheiro tem. O que falta é pagar.",
+&"serginho": "Tapete reto, estandarte alinhado. Estou com medo e com um pouco de respeito.",
+&"rael": "Um castelo em chamas. Já entrei em relacionamento assim.",
+&"mauricio": "Pessoa jurídica com fosso de lava. A responsabilidade continua sendo objetiva.",
+&"anderson": "Quantas impressoras tem um prédio desses? Não responde. Eu consigo ouvir.",
+&"pedro": "Fase final! Aqueceu? Alongou? Então respira e vamos fechar esse treino!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Três entradas no pátio, todas trancadas. A porta de serviço, no fim do tapete, está aberta."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

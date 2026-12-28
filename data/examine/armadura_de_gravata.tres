@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Armadura vazia de gravata. Trabalha mais que muito gerente.",
+&"dodo": "O nó da gravata está perfeito. Quem ensinou, ensinou bem.",
+&"daniel": "Certeza que ela se mexe quando eu viro. Virei. Nada. Virei de novo.",
+&"gustavo": "Dei boa-noite. Vai que é cobrador.",
+&"serginho": "Poeira no ombro esquerdo. Só no esquerdo. Já resolvi.",
+&"rael": "Por fora, ferro. Por dentro, vazio. Prazer, Rael.",
+&"mauricio": "Posse de arma branca em ambiente corporativo. E a gravata é de mau gosto.",
+&"anderson": "Carcaça boa, sem nada dentro. Dá para aproveitar as peças.",
+&"pedro": "Postura impecável! Peito aberto! Ela não faz nada, mas faz direito!"
+})

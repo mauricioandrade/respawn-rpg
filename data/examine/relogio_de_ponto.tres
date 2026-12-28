@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Parado em cinco e cinquenta e nove. Faltava um minuto para o fim do turno. Que maldade.",
+&"dodo": "Cinco e cinquenta e nove. O sinal nunca bate. É o meu pior pesadelo.",
+&"daniel": "Travou um minuto antes de acabar. Igual à minha internet.",
+&"gustavo": "Um minuto para ir embora e o relógio para. Isso sim é agiotagem.",
+&"serginho": "Cartões em ordem de chegada. O primeiro nome é o do Rei. Foi ele que bateu primeiro.",
+&"rael": "Faltou um minuto. Comigo também, sempre falta um minuto.",
+&"mauricio": "Registro de ponto adulterado. O cartão número um não tem nem saída. Só entrada.",
+&"anderson": "O motor está bom. Alguém desligou de propósito. O primeiro cartão diz \"frentista\".",
+&"pedro": "Cinco e cinquenta e nove! Segura! Segura! Trezentos anos de isometria!"
+})

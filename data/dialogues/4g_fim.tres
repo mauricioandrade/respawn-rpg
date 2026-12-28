@@ -34,6 +34,11 @@ script = ExtResource("2")
 speaker = ExtResource("deus")
 text = "Do topo da torre dá para ver o castelo. O Rei Demônio também consegue ver você."
 
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O espelho não mostra mais você. Mostra o castelo. Dá para atravessar."
+
 [resource]
 script = ExtResource("1")
-lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

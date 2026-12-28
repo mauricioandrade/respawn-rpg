@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Fornalha a carvão do lado de um fosso de lava. Quem fez este projeto?",
+&"dodo": "Está quente demais para encostar. E a placa tem um erro de vírgula.",
+&"daniel": "Entrada de fogo. Precisa de resistência a fogo. Eu tenho resistência a nada.",
+&"gustavo": "Quente assim só o dia do vencimento.",
+&"serginho": "Válvula vermelha, medidor no máximo. Isso devia estar interditado.",
+&"rael": "Tem alguém queimando por dentro ali. Eu sei como é.",
+&"mauricio": "Insalubridade em grau máximo. Quarenta por cento, sobre três séculos.",
+&"anderson": "Pressão no talo e o registro emperrado. Trabalho para outra hora.",
+&"pedro": "Sauna! Quer dizer, fornalha. Dá para suar igual!"
+})

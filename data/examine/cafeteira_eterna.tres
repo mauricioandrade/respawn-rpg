@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Café de trezentos anos. No posto, durava dois dias e já era lenda.",
+&"dodo": "Café! Não. Dodo, não. Está borbulhando sozinho. Só um golinho. Não.",
+&"daniel": "Item de recuperar energia com efeito colateral desconhecido. Passo.",
+&"gustavo": "Cafezinho de graça. De graça eu desconfio até de abraço.",
+&"serginho": "Pingando no chão há séculos e ninguém pôs um pano. Um pano!",
+&"rael": "Quente, amargo e não me deixa dormir. Já namorei.",
+&"mauricio": "Inflamável. Serviram isso a funcionários. Mais um item para a inicial.",
+&"anderson": "Preto, grosso, mancha tudo. Isso é toner. Isso é toner líquido.",
+&"pedro": "Pré-treino! Cheira forte! Acho que perdi a sobrancelha."
+})

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "\"Somos família.\" Quando o chefe fala isso, eu escondo a carteira.",
+&"dodo": "\"Somos família.\" Sem vírgula, sem verdade e sem férias.",
+&"daniel": "\"O pior do mês.\" Existe um troféu de pior do mês. E eu quase quis ganhar.",
+&"gustavo": "\"Somos família.\" Família também me cobra, moço. Então pode ser.",
+&"serginho": "Um cartaz está meio dedo mais alto que o outro. Pronto. Agora não está.",
+&"rael": "\"Somos família.\" Ninguém nunca me chamou para uma. Quase assinei.",
+&"mauricio": "\"O pior do mês\": exposição vexatória do empregado. Quinze salários. Fácil.",
+&"anderson": "Saturação no máximo, margem cortada. Quem imprimiu isso estava triste.",
+&"pedro": "\"O pior do mês\"? Ninguém é o pior! Cada um no seu ritmo! Rasguei. Ops."
+})

@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Armadura de gravata. Já vi segurança com menos roupa e mais vontade.",
+&"dodo": "Disciplina, uniforme e silêncio. É tudo que eu pedi, e agora me deu arrepio.",
+&"daniel": "Sala com três grupos de mob antes do general. Coisa clássica. Vou na calma. Mentira.",
+&"gustavo": "Segurança na porta. A gente se conhece de vista. De vista e de carreira.",
+&"serginho": "Armaduras de mesma altura, mesma distância. Quem montou esta sala podia ser meu chefe.",
+&"rael": "Um corredor de braços de ferro e nenhum abraço.",
+&"mauricio": "Guarda armada, porta única, réu do outro lado. Já estive nesta audiência.",
+&"anderson": "Porta com nove fechaduras. A do meio está com a chave quebrada dentro. Dá para ver daqui.",
+&"pedro": "Três séries sem descanso! De novo! Eu amo este castelo!"
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Minotauro cobre os colegas com o escudo. A Escudada é avisada: defenda."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Cobrador bate mais forte a cada turno. Não deixe para o final quem está crescendo."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

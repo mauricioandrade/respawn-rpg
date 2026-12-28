@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Cripta. Então até aqui tem plantão de quem já morreu.",
+&"dodo": "A lápide diz \"demitido por excesso de férias\". Um dia. Ele tirou um dia.",
+&"daniel": "Cripta na área final. É ali que ficam os que desistiram de reclamar.",
+&"gustavo": "Lápide sem nome. Ou é mistério, ou o moço devia muito.",
+&"serginho": "Pedra pesada, bem encaixada, sem reboco sobrando. Bonito serviço.",
+&"rael": "\"Aqui jaz quem se dedicou demais.\" Podia ser a minha.",
+&"mauricio": "Sepultura em local de trabalho. Falta alvará, falta certidão e falta vergonha.",
+&"anderson": "Tem um zumbido vindo de baixo. Ou é fantasma, ou é servidor antigo.",
+&"pedro": "Lápide! Ótima para agachamento. Com respeito. Mas ótima."
+})
