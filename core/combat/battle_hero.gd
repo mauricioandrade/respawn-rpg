@@ -14,6 +14,10 @@ var evasion: float = 0.0
 ## Parte a mais de dano que ele recebe neste turno.
 var exposure: float = 0.0
 var loses_next_turn: bool = false
+## Passou este turno sem agir. Por isso, não perde o seguinte.
+var lost_this_turn: bool = false
+## Habilidades que ele já usou neste turno.
+var used_this_turn: Array[StringName] = []
 ## Espíritos em campo, do mais antigo para o mais novo.
 var summons: Array[ActiveSummon] = []
 
@@ -134,6 +138,11 @@ func age_lock() -> SkillData:
 	return unlock() if locked_turns_left <= 0 else null
 
 
+## A tinta de que ele mais tem. Empate: a primeira.
+func fullest_ink() -> int:
+	return inks.find(inks.max())
+
+
 ## A tinta que mais falta. Empate: a primeira.
 func scarcest_ink() -> int:
 	return inks.find(inks.min())
@@ -221,6 +230,44 @@ func spend_shot(rng: RandomNumberGenerator) -> void:
 func steady(skill: SkillData) -> void:
 	steady_shots = maxi(steady_shots, skill.steady_shots)
 	shot_multiplier = maxf(shot_multiplier, skill.next_shot_multiplier)
+
+
+## Quanto do golpe dele sai com os males que carrega.
+func strength_of(skill: SkillData) -> float:
+	var value: float = 1.0
+	for active: ActiveAilment in ailments:
+		value *= active.data.basic_multiplier if skill == data.basic_attack else active.data.skill_multiplier
+	return value
+
+
+## Quanto os golpes doem a mais por causa dos males.
+func taken_multiplier() -> float:
+	var value: float = 1.0
+	for active: ActiveAilment in ailments:
+		value *= active.data.taken_multiplier
+	return value
+
+
+func actions_lost() -> int:
+	var lost: int = 0
+	for active: ActiveAilment in ailments:
+		lost += active.data.actions_lost
+	return lost
+
+
+## O mal que tira o turno dele. null: ele pode agir.
+func stun() -> AilmentData:
+	for active: ActiveAilment in ailments:
+		if active.data.skips_turn:
+			return active.data
+	return null
+
+
+## Depois de um golpe que tirou vida: tira e devolve os males que só valiam até ele.
+func take_hit_ailments() -> Array[ActiveAilment]:
+	var ended: Array[ActiveAilment] = ailments.filter(func(active: ActiveAilment) -> bool: return active.data.ends_on_hit)
+	ailments = ailments.filter(func(active: ActiveAilment) -> bool: return not active.data.ends_on_hit)
+	return ended
 
 
 ## Devolve true se o mal é novo. O que ele já tem só recomeça a contar.

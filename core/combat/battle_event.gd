@@ -4,7 +4,7 @@ extends RefCounted
 
 enum Type {
 	TURN_STARTED, ## amount: número do turno
-	TURN_LOST,
+	TURN_LOST, ## key: estado que tirou o turno. Vazio: foi a barra cheia
 	INTENT, ## source: inimigo; key: golpe que ele vai usar
 	ACTION, ## source: quem age; key: habilidade, item ou golpe; amount: 1 se o tiro sai torto
 	RICOCHET, ## target: quem a flecha torta acerta de verdade
@@ -49,6 +49,8 @@ enum Type {
 	COVER_STARTED, ## target: inimigo protegido por outro
 	COVER_ENDED, ## target: inimigo que ficou sem proteção
 	MAGIC_DRAINED, ## source: inimigo; amount: magia que tirou do herói
+	COINS_STOLEN, ## source: inimigo; amount: moedas que levou
+	BLUNTED, ## o golpe do herói não tira nada; target: inimigo
 	SKILL_LOCKED, ## key: habilidade do herói; amount: turnos
 	SKILL_UNLOCKED, ## key: habilidade do herói
 	DEFENDED,

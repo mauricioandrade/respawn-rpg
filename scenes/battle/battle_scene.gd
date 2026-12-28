@@ -11,6 +11,8 @@ const POTION: ItemData = preload("res://data/items/pocao.tres")
 const SCOLDS: ScoldData = preload("res://data/god/broncas.tres")
 
 const AREA_PACE: float = 0.3
+## Tempo a mais para ler cada letra do que o chefe grita.
+const READING_PACE: float = 0.02
 
 const HERO_PLACE := Vector3(4.6, 0.0, -1.0)
 const ENEMY_PLACES: Array[Array] = [
@@ -32,6 +34,7 @@ const HERO_HIT_SOUND: AudioStream = preload("res://assets/sons/batalha/golpe_no_
 const HEAL_SOUND: AudioStream = preload("res://assets/sons/batalha/cura.wav")
 const BOOST_SOUND: AudioStream = preload("res://assets/sons/batalha/reforco.wav")
 const AILMENT_SOUND: AudioStream = preload("res://assets/sons/batalha/estado.wav")
+const COIN_SOUND: AudioStream = preload("res://assets/sons/batalha/moeda.wav")
 const SHELL_SOUND: AudioStream = preload("res://assets/sons/batalha/casco.wav")
 const THREAT_SOUND: AudioStream = preload("res://assets/sons/batalha/ameaca.wav")
 const DIVE_SOUND: AudioStream = preload("res://assets/sons/batalha/mergulho.wav")
@@ -102,6 +105,7 @@ func _ready() -> void:
 	# A nova tentativa do modo História já começa com a vida cheia.
 	if not _request.is_retry:
 		battle.hero.enter_with(progress.life, progress.magic)
+	battle.purse = progress.coins
 	_stage.add_child(_floor)
 	_place_units()
 	_ui.setup(_hero_data, battle, _camera, CONFIG.ground)
@@ -185,6 +189,7 @@ func _show_victory() -> void:
 func _show_defeat() -> void:
 	AudioBus.stop_music(MUSIC_FADE)
 	AudioBus.play(DEFEAT_SOUND, 0.0, false)
+	GameState.progress.lose(battle)
 	await _ui.show_ending("DEUS", SCOLDS.lines.pick_random())
 	if _mode.retry_life_bonus > 0.0 and not _request.is_retry:
 		_request.is_retry = true
@@ -202,7 +207,10 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.TURN_LOST:
 			_ui.status.set_actions(0)
 			AudioBus.play(AILMENT_SOUND)
-			_ui.say("%s perdeu a cabeça e o turno!" % _hero_data.display_name)
+			if event.key == &"":
+				_ui.say("%s perdeu a cabeça e o turno!" % _hero_data.display_name)
+			else:
+				_ui.say("%s: %s não consegue agir!" % [_status(event.key).display_name, _hero_data.display_name])
 			await _pause(0.9)
 		BattleEvent.Type.INTENT:
 			_ui.plate(event.source).show_intent(
@@ -355,6 +363,9 @@ func _play(event: BattleEvent) -> void:
 			AudioBus.play(AILMENT_SOUND)
 			_hero_unit.add_status(_status(event.key))
 			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, _status(event.key).display_name, _status(event.key).color)
+			if _status(event.key).hint != "":
+				_ui.say(_status(event.key).hint)
+				await _pause(0.7)
 			await _pause(0.4)
 		BattleEvent.Type.AILMENT_HURT:
 			_effect = _status(event.key).hurt_effect
@@ -368,7 +379,7 @@ func _play(event: BattleEvent) -> void:
 			var boss: EnemyData = battle.enemies[event.source].data
 			_ui.say(boss.phases[int(event.amount)].announcement)
 			_enemy_units[event.source].hurt()
-			await _pause(1.3)
+			await _pause(1.0 + boss.phases[int(event.amount)].announcement.length() * READING_PACE)
 		BattleEvent.Type.TURN_SKIPPED:
 			_ui.say("%s perdeu a vez!" % battle.enemies[event.source].data.display_name)
 			_ui.plate(event.source).clear_intent()
@@ -384,6 +395,14 @@ func _play(event: BattleEvent) -> void:
 			AudioBus.play(AILMENT_SOUND)
 			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, "-%d de magia" % roundi(event.amount), DRAINED_COLOR)
 			await _pause(0.3)
+		BattleEvent.Type.COINS_STOLEN:
+			AudioBus.play(COIN_SOUND)
+			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, "-%d moedas" % roundi(event.amount), DAMAGE)
+			await _pause(0.4)
+		BattleEvent.Type.BLUNTED:
+			AudioBus.play(AILMENT_SOUND)
+			_ui.pop_number(_head(event.target), "Nem arranhou!", HURT)
+			await _pause(0.5)
 		BattleEvent.Type.SKILL_LOCKED:
 			AudioBus.play(AILMENT_SOUND)
 			_hero_unit.add_status(_status(LOCKED_STATUS))
@@ -441,7 +460,7 @@ func _play_action(event: BattleEvent) -> void:
 	if event.source != BattleEvent.HERO:
 		var enemy: BattleEnemy = battle.enemies[event.source]
 		var move: EnemyMoveData = enemy.move_by_id(event.key)
-		_ui.say("%s usa %s!" % [enemy.data.display_name, move.display_name])
+		_ui.say("%s usa %s!" % [enemy.data.display_name, move.display_name.trim_suffix("!")])
 		_ui.plate(event.source).clear_intent()
 		await _pause(0.2)
 		_effect = move.effect

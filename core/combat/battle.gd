@@ -14,6 +14,9 @@ var turn: int = 0
 var actions_left: int = 0
 var ground: BattleFloor
 var outcome: Outcome = Outcome.ONGOING
+## Moedas que o herói leva no bolso, e as que já perdeu nesta luta.
+var purse: int = 0
+var stolen_coins: int = 0
 
 var _mode: ModeData
 var _config: CombatConfig
@@ -24,6 +27,10 @@ var _events: Array[BattleEvent] = []
 var _is_turn_fresh: bool = false
 # Dano que a habilidade em andamento já causou.
 var _dealt: float = 0.0
+# Quanto do golpe em andamento sai, por causa dos males do herói.
+var _strength: float = 1.0
+# Neste turno alguém bate mais forte em quem tem a barra alta: a cobrança dela espera.
+var _is_charge_held: bool = false
 
 
 ## is_retry vale para a nova tentativa depois de uma derrota, que em alguns modos dá mais vida.
@@ -80,6 +87,8 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 			_dealt = 0.0
 			_use_skill(action.skill, action.target, action.card)
 			_remember(action.skill)
+			if _dealt > 0.0:
+				_end_ailments(hero.take_hit_ailments())
 		BattleAction.Kind.ITEM:
 			_use_item(action.item)
 		BattleAction.Kind.DEFEND:
@@ -264,15 +273,23 @@ func _begin_turn() -> void:
 	hero.evasion = 0.0
 	hero.exposure = 0.0
 	_emit(BattleEvent.Type.TURN_STARTED, BattleEvent.HERO, BattleEvent.HERO, turn)
-	if hero.loses_next_turn:
-		hero.loses_next_turn = false
+	hero.used_this_turn.clear()
+	_is_charge_held = enemies.any(
+		func(enemy: BattleEnemy) -> bool: return enemy.is_alive() and enemy.intent().watches_gauge()
+	)
+	var owed: int = hero.actions_owed + hero.actions_lost()
+	hero.actions_owed = 0
+	var stun: AilmentData = hero.stun()
+	hero.lost_this_turn = hero.loses_next_turn or stun != null
+	hero.loses_next_turn = false
+	if hero.lost_this_turn:
 		actions_left = 0
-		_emit(BattleEvent.Type.TURN_LOST)
+		var cause: StringName = stun.status if stun != null else &""
+		_emit(BattleEvent.Type.TURN_LOST, BattleEvent.HERO, BattleEvent.HERO, 0.0, cause)
 		_finish_turn()
 	else:
-		actions_left = maxi(1, _config.actions_per_turn - hero.actions_owed)
+		actions_left = maxi(1, _config.actions_per_turn - owed)
 		_is_turn_fresh = true
-	hero.actions_owed = 0
 
 
 func _finish_turn() -> void:
@@ -318,6 +335,8 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	var is_crooked: bool = skill.follows_aim and hero.aim() == BattleHero.Aim.CROOKED
 	var multiplier: float = hero.shot_multiplier if skill.follows_aim else 1.0
 	var gauge_before: int = hero.gauge
+	_strength = hero.strength_of(skill)
+	hero.used_this_turn.append(skill.id)
 	var gauge_spent: int = hero.gauge if skill.empties_gauge else skill.gauge_cost
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), float(is_crooked), skill.id)
 	_pay_magic(skill)
@@ -484,7 +503,11 @@ func _ailments_hurt() -> void:
 		if damage > 0.0:
 			hero.take_damage(damage)
 			_emit(BattleEvent.Type.AILMENT_HURT, BattleEvent.HERO, BattleEvent.HERO, damage, active.data.status)
-	for active: ActiveAilment in hero.age_ailments():
+	_end_ailments(hero.age_ailments())
+
+
+func _end_ailments(ended: Array[ActiveAilment]) -> void:
+	for active: ActiveAilment in ended:
 		_emit(BattleEvent.Type.AILMENT_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, active.data.status)
 
 
@@ -540,7 +563,7 @@ func _announce_aim() -> void:
 # A barra cheia cobra em vida, mas deixa o herói de pé: morto não paga.
 func _charge_full_gauge() -> void:
 	var gauge: GaugeData = hero.data.gauge
-	if gauge == null or gauge.life_charged_when_full <= 0.0 or hero.gauge < gauge.maximum:
+	if gauge == null or gauge.life_charged_when_full <= 0.0 or hero.gauge < gauge.maximum or _is_charge_held:
 		return
 	var charged: float = minf(hero.max_life * gauge.life_charged_when_full, maxf(0.0, hero.life - 1.0))
 	hero.take_damage(charged)
@@ -589,7 +612,9 @@ func _strike(
 		_hurt_enemy(target, enemy.life, BattleEvent.Type.DAMAGE)
 		return
 	var life_before: float = enemy.life
-	if power > 0.0:
+	if power > 0.0 and _strength <= 0.0:
+		_emit(BattleEvent.Type.BLUNTED, BattleEvent.HERO, target)
+	elif power > 0.0:
 		for hit: int in skill.hits:
 			if enemy.is_alive():
 				_damage_enemy(target, power * multiplier, element, skill.concentration_multiplier)
@@ -614,7 +639,7 @@ func _add_status(target: int, status: StringName) -> void:
 func _damage_enemy(
 	target: int, power: float, element: float = 1.0, concentration_multiplier: float = 1.0, is_summon: bool = false
 ) -> void:
-	element *= enemies[target].taken_multiplier() * (1.0 if is_summon else hero.hit_multiplier())
+	element *= enemies[target].taken_multiplier() * (1.0 if is_summon else hero.hit_multiplier() * _strength)
 	var damage: float = _calculator.calculate(power, hero.attack(), enemies[target].defense(), element) * cover_of(target)
 	_hurt_enemy(target, damage, BattleEvent.Type.DAMAGE, &"", concentration_multiplier)
 
@@ -808,7 +833,8 @@ func _enemy_attacks(index: int) -> bool:
 		var broken: StringName = hero.barrier.data.status
 		hero.barrier = null
 		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, broken)
-	if power > 0.0:
+	var strikes: bool = power > 0.0 or move.life_ratio > 0.0
+	if strikes:
 		var blow: float = _hit_hero(index, move, power)
 		_burn_on_barrier(index, blow)
 	if not enemy.is_alive():
@@ -816,18 +842,36 @@ func _enemy_attacks(index: int) -> bool:
 	if hero.is_alive():
 		_take_magic(index, move, drained)
 		_lock_skill(index, move)
+		_rob(index, move)
 	_help_allies(index, move)
 	_change_floor(move.floor_effect)
 	if move.dives:
 		enemy.is_submerged = true
 		_emit(BattleEvent.Type.SUBMERGED, BattleEvent.HERO, index)
-	if hero.is_alive() and power > 0.0:
+	if hero.is_alive() and strikes:
 		_charge_gauge_when_hit()
 	for i: int in extra_hits(enemy):
 		if hero.is_alive() and enemy.is_alive():
 			_emit(BattleEvent.Type.ACTION, index, BattleEvent.HERO, 0.0, enemy.data.extra_move.id)
 			_hit_hero(index, enemy.data.extra_move, enemy.data.extra_move.power)
-	return power > 0.0
+	return strikes
+
+
+# Defender segura a carteira e os cartuchos.
+func _rob(index: int, move: EnemyMoveData) -> void:
+	if hero.is_defending:
+		return
+	if move.empties_ink and not hero.inks.is_empty():
+		var ink: int = hero.fullest_ink()
+		_change_ink(ink, -hero.inks[ink])
+	var taken: int = ceili(purse * move.coin_ratio)
+	if taken <= 0:
+		return
+	purse -= taken
+	stolen_coins += taken
+	_emit(BattleEvent.Type.COINS_STOLEN, index, BattleEvent.HERO, taken)
+	if move.heal_per_theft > 0.0:
+		_heal_enemy(index, enemies[index].max_life * move.heal_per_theft)
 
 
 func _take_magic(index: int, move: EnemyMoveData, amount: int) -> void:
@@ -903,19 +947,35 @@ func extra_hits(enemy: BattleEnemy) -> int:
 func _hit_hero(index: int, move: EnemyMoveData, power: float) -> float:
 	var shelter: float = hero.shelter(_config.defend_multiplier)
 	var protection: float = hero.summon_protection()
-	protection *= shelter * (1.0 + hero.exposure) * enemies[index].hit_multiplier()
-	var damage: float = _calculator.calculate(
-		power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
-	)
+	protection *= shelter * (1.0 + hero.exposure) * hero.taken_multiplier() * enemies[index].hit_multiplier()
+	var damage: float = 0.0
+	if move.life_ratio > 0.0:
+		damage = _share_of_life(move) * _mode.enemy_damage_multiplier * protection
+	else:
+		damage = _calculator.calculate(
+			power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
+		)
 	hero.take_damage(damage)
 	_emit(BattleEvent.Type.DAMAGE, index, BattleEvent.HERO, damage)
 	_owe_what_was_held(damage, shelter)
 	if move.drain > 0.0:
 		_heal_enemy(index, damage * move.drain)
-	if move.ailment != null and hero.is_alive() and not hero.is_defending:
+	# Quem acabou de perder um turno não perde o seguinte.
+	var is_spared: bool = move.ailment != null and move.ailment.skips_turn and hero.lost_this_turn
+	if move.ailment != null and hero.is_alive() and not hero.is_defending and not is_spared:
 		if hero.add_ailment(move.ailment):
 			_emit(BattleEvent.Type.AILMENT_ADDED, index, BattleEvent.HERO, 0.0, move.ailment.status)
 	return damage / shelter if shelter > 0.0 else 0.0
+
+
+# Conta sobre a vida da ficha, para a vida a mais da nova tentativa ajudar de verdade.
+# Defesa bebida também vale aqui.
+func _share_of_life(move: EnemyMoveData) -> float:
+	var is_punished: bool = move.punished_skill != &"" and move.punished_skill in hero.used_this_turn
+	if move.watches_gauge() and hero.gauge_ratio() >= move.punished_gauge:
+		is_punished = true
+	var ratio: float = move.punished_life_ratio if is_punished else move.life_ratio
+	return hero.data.life * ratio * hero.data.defense / hero.defense()
 
 
 # Só o que a barreira segurou vira barra. O que a defesa já seguraria sozinha não deixa dívida.
@@ -947,7 +1007,7 @@ func _charge_gauge_when_hit() -> void:
 	if gauge == null:
 		return
 	_change_gauge(gauge.gain_when_hit + (gauge.gain_when_hit_defending if hero.is_defending else 0))
-	if gauge.loses_turn_when_full and hero.gauge >= gauge.maximum:
+	if gauge.loses_turn_when_full and hero.gauge >= gauge.maximum and not hero.lost_this_turn:
 		hero.loses_next_turn = true
 		_change_gauge(gauge.value_after_lost_turn - hero.gauge)
 

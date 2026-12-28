@@ -124,6 +124,11 @@ func keep_from(battle: Battle) -> void:
 	items = battle.items.duplicate()
 
 
+## Perdeu a luta: o que levaram do bolso não volta.
+func lose(battle: Battle) -> void:
+	coins = maxi(0, coins - battle.stolen_coins)
+
+
 ## Guarda o estado da luta vencida e soma a recompensa. Subir de nível cura tudo.
 func win(battle: Battle) -> BattleReward:
 	keep_from(battle)

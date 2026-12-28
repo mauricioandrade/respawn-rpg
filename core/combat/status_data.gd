@@ -5,6 +5,8 @@ extends Resource
 @export var id: StringName
 @export var display_name: String
 @export var color: Color = Color.WHITE
+## Para os males do herói: o que muda enquanto dura. Aparece quando pega.
+@export var hint: String
 ## Cor que o corpo ganha enquanto o estado dura.
 @export var tint: Color = Color.WHITE
 ## Desenho que se repete em volta de quem está com o estado.
