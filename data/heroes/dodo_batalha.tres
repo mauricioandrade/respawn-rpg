@@ -14,6 +14,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_conselho_de_classe.tres" id="lesson_2"]
 [ext_resource type="Resource" path="res://data/skills/livro_aberto.tres" id="livro_aberto"]
 [ext_resource type="Resource" path="res://data/skills/recreio.tres" id="recreio"]
+[ext_resource type="Resource" path="res://data/skills/professor_titular.tres" id="professor_titular"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -43,6 +44,6 @@ attack = 24.0
 defense = 24.0
 basic_attack = ExtResource("espadada")
 skills = Array[ExtResource("2")]([ExtResource("reprovado")])
-later_skills = Array[ExtResource("2")]([ExtResource("silencio_na_sala"), ExtResource("prova_surpresa"), ExtResource("livro_aberto"), ExtResource("recreio")])
+later_skills = Array[ExtResource("2")]([ExtResource("silencio_na_sala"), ExtResource("prova_surpresa"), ExtResource("livro_aberto"), ExtResource("recreio"), ExtResource("professor_titular")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])

@@ -18,6 +18,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_nome_limpo.tres" id="lesson_2"]
 [ext_resource type="Resource" path="res://data/skills/fiado.tres" id="fiado"]
 [ext_resource type="Resource" path="res://data/skills/fiador.tres" id="fiador"]
+[ext_resource type="Resource" path="res://data/skills/flecha_perdida.tres" id="flecha_perdida"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -58,7 +59,7 @@ attack = 31.0
 defense = 18.0
 basic_attack = ExtResource("flechada")
 skills = Array[ExtResource("2")]([ExtResource("pega_emprestado"), ExtResource("agora_vai")])
-later_skills = Array[ExtResource("2")]([ExtResource("trem_desgovernado"), ExtResource("passa_o_pix"), ExtResource("fiado"), ExtResource("fiador")])
+later_skills = Array[ExtResource("2")]([ExtResource("trem_desgovernado"), ExtResource("passa_o_pix"), ExtResource("fiado"), ExtResource("fiador"), ExtResource("flecha_perdida")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])
 aim = SubResource("mira")

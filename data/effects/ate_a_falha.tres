@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_pedro.png" id="circulo_pedro"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/halter.png" id="halter"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/leque.png" id="leque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/baque.wav" id="som_baque"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/aura.wav" id="som_aura"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/carta.wav" id="som_carta"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_pedro")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(1, 0.88, 0.45, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.05
+sound = ExtResource("som_baque")
+sheet = ExtResource("halter")
+frames = 6
+fps = 12.0
+duration = 0.6
+anchor = 1.0
+offset = Vector3(0, 0.2, 0.6)
+is_mirrored = false
+glow = 1.2
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.3
+sound = ExtResource("som_aura")
+sheet = ExtResource("aura")
+frames = 10
+fps = 16.0
+stands = true
+glow = 1.6
+light_color = Color(1, 0.88, 0.45, 1)
+light_energy = 3.0
+shake = 0.12
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.5
+sound = ExtResource("som_carta")
+sheet = ExtResource("leque")
+frames = 6
+fps = 14.0
+anchor = 1.0
+offset = Vector3(0.4, 0.6, 0.7)
+is_mirrored = false
+glow = 1.4
+sparks = 20
+spark_color = Color(1, 0.88, 0.45, 1)
+spark_speed = 7.0
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.5
+hit_time = 0.8
+dim = 0.45
+zoom = 0.3
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

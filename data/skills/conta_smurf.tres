@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/conta_smurf.tres" id="fx_conta_smurf"]
+[ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
+
+[sub_resource type="Resource" id="drink"]
+script = ExtResource("drink_script")
+status = &"conta_smurf"
+turns = 2
+keeps_turn = true
+
+[resource]
+script = ExtResource("1")
+id = &"conta_smurf"
+display_name = "Conta Smurf"
+description = "Tilt 100 sem perder a vez."
+is_once_per_battle = true
+magic_cost = 10
+gauge_gain = 100
+drink = SubResource("drink")
+effect = ExtResource("fx_conta_smurf")

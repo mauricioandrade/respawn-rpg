@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_gustavo.png" id="circulo_gustavo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/flecha.wav" id="som_flecha"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_gustavo")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.51, 0.86, 0.36, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 2
+start = 0.35
+sound = ExtResource("som_flecha")
+sheet = ExtResource("flecha")
+frames = 3
+fps = 16.0
+duration = 0.3
+loop_from = 0
+anchor = 0.7
+offset = Vector3(0.9, 0.1, 0.5)
+arc = 1.7
+glow = 1.4
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 1
+start = 0.65
+sheet = ExtResource("estrela")
+frames = 5
+fps = 20.0
+anchor = 0.5
+offset = Vector3(0, 0, 0.5)
+glow = 1.4
+sparks = 20
+spark_color = Color(0.51, 0.86, 0.36, 1)
+spark_speed = 7.0
+light_color = Color(0.51, 0.86, 0.36, 1)
+light_energy = 2.4
+shake = 0.1
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.35
+hit_time = 0.65
+dim = 0.3
+zoom = 0.2
+hit_stop = 0.04
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

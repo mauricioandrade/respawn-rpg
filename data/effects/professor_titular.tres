@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="EffectData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/circulo_dodo.png" id="circulo_dodo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/diploma.png" id="diploma"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/confirma.wav" id="som_confirma"]
+[ext_resource type="AudioStream" path="res://assets/sons/batalha/reforco.wav" id="som_reforco"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 0
+start = 0.0
+sheet = ExtResource("circulo_dodo")
+frames = 8
+fps = 14.0
+duration = 1.1
+loop_from = 6
+is_flat = true
+glow = 1.2
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 1.3
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("step")
+place = 0
+start = 0.1
+sound = ExtResource("som_papel")
+sheet = ExtResource("diploma")
+frames = 8
+fps = 8.0
+anchor = 1.0
+offset = Vector3(0, 1.1, 0.7)
+is_mirrored = false
+glow = 1.15
+light_color = Color(1, 0.85, 0.3, 1)
+light_energy = 2.6
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("step")
+place = 0
+start = 0.45
+sound = ExtResource("som_confirma")
+sheet = ExtResource("aura")
+frames = 10
+fps = 15.0
+stands = true
+glow = 1.5
+light_color = Color(0.72, 0.85, 1, 1)
+light_energy = 2.4
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("step")
+place = 0
+start = 0.7
+sound = ExtResource("som_reforco")
+sheet = ExtResource("brilho")
+frames = 10
+fps = 15.0
+anchor = 0.8
+offset = Vector3(0, 0, 0.6)
+glow = 1.5
+sparks = 22
+spark_color = Color(1, 0.85, 0.3, 1)
+spark_speed = 6.0
+
+[resource]
+script = ExtResource("effect")
+motion = 1
+release_time = 0.45
+hit_time = 0.95
+dim = 0.45
+zoom = 0.35
+steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4")])

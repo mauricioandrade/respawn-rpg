@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/coquetel_cmyk.tres" id="fx_coquetel_cmyk"]
+[ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
+
+[sub_resource type="Resource" id="d1"]
+script = ExtResource("drink_script")
+status = &"formula_vermelha"
+turns = 3
+attack_multiplier = 1.5
+
+[sub_resource type="Resource" id="d2"]
+script = ExtResource("drink_script")
+status = &"formula_azul"
+turns = 3
+defense_multiplier = 1.4
+
+[sub_resource type="Resource" id="d3"]
+script = ExtResource("drink_script")
+status = &"formula_verde"
+turns = 3
+heal_ratio = 0.04
+
+[resource]
+script = ExtResource("1")
+id = &"coquetel_cmyk"
+display_name = "Coquetel CMYK"
+description = "Bebe as três, fora das Doses."
+is_once_per_battle = true
+magic_cost = 8
+extra_drinks = Array[ExtResource("drink_script")]([SubResource("d1"), SubResource("d2"), SubResource("d3")])
+effect = ExtResource("fx_coquetel_cmyk")

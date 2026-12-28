@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_carry.tres" id="lesson_2"]
 [ext_resource type="Resource" path="res://data/skills/duo.tres" id="duo"]
 [ext_resource type="Resource" path="res://data/skills/incorporar.tres" id="incorporar"]
+[ext_resource type="Resource" path="res://data/skills/conta_smurf.tres" id="conta_smurf"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -46,6 +47,6 @@ attack = 27.0
 defense = 17.0
 basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_fundo")])
-later_skills = Array[ExtResource("2")]([ExtResource("lag"), ExtResource("suporte"), ExtResource("duo"), ExtResource("incorporar")])
+later_skills = Array[ExtResource("2")]([ExtResource("lag"), ExtResource("suporte"), ExtResource("duo"), ExtResource("incorporar"), ExtResource("conta_smurf")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2")])

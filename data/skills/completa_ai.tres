@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/completa_ai.tres" id="fx_completa_ai"]
+[ext_resource type="Resource" path="res://data/effects/vapor.tres" id="fx_vapor"]
+
+[resource]
+script = ExtResource("1")
+id = &"completa_ai"
+display_name = "Completa Aí"
+description = "Dobra em quem está Encharcado."
+scope = 1
+is_once_per_battle = true
+magic_cost = 6
+empties_magic = true
+power = 30.0
+power_per_magic = 1.8
+consumed_status = &"encharcado"
+consumed_multiplier = 2.0
+floor_effect = 2
+consumed_effect = ExtResource("fx_vapor")
+effect = ExtResource("fx_completa_ai")

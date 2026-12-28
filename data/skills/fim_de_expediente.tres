@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/fim_de_expediente.tres" id="fx_fim_de_expediente"]
+
+[resource]
+script = ExtResource("1")
+id = &"fim_de_expediente"
+display_name = "Fim de Expediente"
+description = "Escapa de tudo. Enche as latas."
+is_once_per_battle = true
+magic_cost = 8
+gauge_gain = 6
+evasion = 1.0
+effect = ExtResource("fx_fim_de_expediente")

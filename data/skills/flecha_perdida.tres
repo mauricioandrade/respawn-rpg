@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SkillData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/flecha_perdida.tres" id="fx_flecha_perdida"]
+
+[resource]
+script = ExtResource("1")
+id = &"flecha_perdida"
+display_name = "Flecha Perdida"
+description = "Ricocheteia 6 vezes."
+scope = 1
+is_once_per_battle = true
+magic_cost = 8
+power = 19.0
+bounces = 6
+effect = ExtResource("fx_flecha_perdida")

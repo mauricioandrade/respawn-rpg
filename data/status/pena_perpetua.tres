@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="StatusData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
+[ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/intimacao.png" id="intimacao"]
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("step")
+place = 1
+start = 0.0
+sheet = ExtResource("intimacao")
+frames = 8
+fps = 7.0
+duration = 1.14
+loop_from = 0
+is_mirrored = false
+offset = Vector3(-0.9, 2.3, 0.45)
+glow = 1.1
+
+[resource]
+script = ExtResource("status")
+id = &"pena_perpetua"
+display_name = "Perpétua"
+color = Color(0.65, 0.48, 0.94, 1)
+tint = Color(1.05, 0.95, 1.2, 1)
+loop = SubResource("step_1")
