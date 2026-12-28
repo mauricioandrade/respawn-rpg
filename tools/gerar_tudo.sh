@@ -14,10 +14,12 @@ python3 inimigos_regiao2.py
 python3 inimigos_regiao3.py
 python3 inimigos_regiao4.py
 python3 inimigos_regiao5.py
+python3 generais.py
 python3 rival.py
 python3 diretora.py
 python3 regiao1.py
 python3 efeitos.py
+python3 efeitos_generais.py
 python3 abertura.py
 python3 prologos.py
 python3 beco_e_estoque.py
