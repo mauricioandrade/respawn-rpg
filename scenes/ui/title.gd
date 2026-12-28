@@ -54,6 +54,7 @@ func _ready() -> void:
 	enabled.fill(true)
 	_menu.offset_top -= RowList.ROW * maxi(0, texts.size() - MENU_ROWS)
 	_list.show_rows(texts, enabled)
+	_widen_menu()
 	_list.chosen.connect(_on_chosen)
 	_reveal_logo()
 
@@ -98,6 +99,17 @@ func _on_chosen(index: int) -> void:
 func _continue_campaign(hero: HeroData, mode: ModeData, save: SaveData) -> void:
 	GameState.begin(hero, mode, save.progress)
 	SceneRouter.go_to_room(GameState.room_path(save.room_id), save.spawn, Facing.Direction.DOWN)
+
+
+## Nome comprido na linha de continuar: o painel cresce para os dois lados.
+func _widen_menu() -> void:
+	var widest: float = 0.0
+	for row: Label in _list.get_children():
+		if not row.is_queued_for_deletion():
+			widest = maxf(widest, row.get_minimum_size().x)
+	var extra: float = maxf(0.0, ceilf((widest + _list.position.x * 2.0 - _menu.size.x) / 2.0))
+	_menu.offset_left -= extra
+	_menu.offset_right += extra
 
 
 func _show_true_ending() -> void:

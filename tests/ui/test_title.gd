@@ -81,6 +81,16 @@ func test_broken_saves_are_not_offered() -> void:
 	assert_eq(_rows(_open()), ["Novo jogo", "Opções", "Sair"])
 
 
+func test_the_longest_name_fits_the_panel() -> void:
+	_save(&"anderson", 20)
+	var screen := _open()
+	var menu: Control = screen.get_node("Screen/Menu")
+	var list: RowList = menu.get_node("List")
+	for row: Label in list.get_children():
+		assert_lte(list.position.x + row.get_minimum_size().x, menu.size.x, row.text)
+	assert_almost_eq(menu.position.x + menu.size.x / 2.0, 240.0, 1.0, "continua no meio da tela")
+
+
 func test_true_ending_is_offered_after_the_nine() -> void:
 	var record := EndingRecord.new()
 	for hero: StringName in GameState.CONFIG.heroes_to_finish.slice(1):
