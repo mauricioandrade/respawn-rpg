@@ -10,6 +10,8 @@ extends Resource
 ## Folha de 6 quadros: 2 de guarda, 3 de ataque, 1 de dano.
 @export var battle_sheet: Texture2D
 @export var voice: VoiceData
+## Música da luta com ele. null: a comum, ou a de chefe.
+@export var music: AudioStream
 @export var life: float
 @export var attack: float
 @export var defense: float
@@ -49,3 +51,8 @@ extends Resource
 @export var level: int = 1
 @export var experience: int
 @export var coins: int
+
+
+## Quem tem música por etapa já começa com a da primeira.
+func song() -> AudioStream:
+	return phases[0].music if not phases.is_empty() and phases[0].music != null else music

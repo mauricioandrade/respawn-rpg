@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://data/enemies/rei/etapa_1.tres" id="etapa_1"]
 [ext_resource type="Resource" path="res://data/enemies/rei/etapa_2.tres" id="etapa_2"]
 [ext_resource type="Resource" path="res://data/voices/rei.tres" id="voice"]
+[ext_resource type="AudioStream" path="res://assets/musica/rei_3.ogg" id="musica"]
 
 [sub_resource type="Resource" id="etapa_3"]
 script = ExtResource("2")
@@ -20,6 +21,7 @@ life_ratio = 0.3
 moves = Array[ExtResource("1")]([ExtResource("aperto_de_mao"), ExtResource("derrota_automatica"), ExtResource("confere_o_relogio"), ExtResource("aperto_de_mao"), ExtResource("assina_aqui")])
 announcement = "Então me diz. O que falta para você ficar?"
 sheet = ExtResource("folha_3")
+music = ExtResource("musica")
 
 [resource]
 script = ExtResource("3")

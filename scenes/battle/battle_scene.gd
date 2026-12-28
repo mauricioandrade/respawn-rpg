@@ -108,7 +108,7 @@ func _ready() -> void:
 		GameState.battle = BattleRequest.new([DEFAULT_ENEMY], DEFAULT_ROOM, Vector3(-7, 0, 1.5))
 	_request = GameState.battle
 	var has_boss: bool = _request.enemies.any(func(enemy: EnemyData) -> bool: return enemy.is_boss)
-	AudioBus.play_music(BOSS_MUSIC if has_boss else MUSIC)
+	AudioBus.play_music(_song(has_boss))
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	var progress: HeroProgress = GameState.progress
@@ -130,6 +130,14 @@ func _ready() -> void:
 	_greet()
 	_speak(BattleLines.Moment.START)
 	_run(battle.start())
+
+
+# A primeira música própria do grupo, ou a de sempre.
+func _song(has_boss: bool) -> AudioStream:
+	for enemy: EnemyData in _request.enemies:
+		if enemy.song() != null:
+			return enemy.song()
+	return BOSS_MUSIC if has_boss else MUSIC
 
 
 # Cada voz uma vez: três lobos não uivam por cima um do outro.
@@ -438,6 +446,8 @@ func _play(event: BattleEvent) -> void:
 			if voice == null or int(event.amount) > 0:
 				AudioBus.play(voice.rage if voice != null and voice.rage != null else THREAT_SOUND)
 			var phase: EnemyPhaseData = battle.enemies[event.source].data.phases[int(event.amount)]
+			if phase.music != null:
+				AudioBus.change_music(phase.music)
 			_ui.say(phase.announcement)
 			_enemy_units[event.source].hurt()
 			if phase.sheet != null:

@@ -153,6 +153,23 @@ def reed(midi, size):
     return highpass(lowpass(pulse(phase, 0.38) + 0.4 * saw(phase), 2800), 350) * shape(size, 0.02, 0.4, 0.7, 0.05)
 
 
+def organ(midi, size):
+    t = np.arange(size) / RATE
+    pipes = ((0.5, 0.5), (1, 1), (2, 0.6), (3, 0.35), (4, 0.3), (6, 0.15), (8, 0.12))
+    x = sum(np.sin(2 * np.pi * hertz(midi) * k * t * (1 + 0.0008 * i) + i) * volume for i, (k, volume) in enumerate(pipes))
+    return x * (1 + 0.06 * np.sin(2 * np.pi * 6.3 * t)) * shape(size, 0.025, 2, 0.95, 0.07) / 2.4
+
+
+def voice(midi, size):
+    """Coro cantando "a": o som passa só pelas faixas da boca."""
+    t = np.arange(size) / RATE
+    phase = np.cumsum(hertz(midi) * (1 + 0.005 * np.sin(2 * np.pi * 5.1 * t + midi))) / RATE
+    cords = saw(phase) + saw(phase * 1.006) + saw(phase * 0.995)
+    mouth = ((250, 900, 1), (950, 1500, 0.8), (2400, 3200, 0.3))
+    x = sum(signal.sosfilt(signal.butter(2, (low, high), "band", fs=RATE, output="sos"), cords) * volume for low, high, volume in mouth)
+    return x * shape(size, 0.07, 1.5, 0.9, 0.12) / 3
+
+
 # ---- bateria ----
 def kick():
     t = np.arange(int(RATE * 0.26)) / RATE
@@ -179,6 +196,20 @@ def crash(seed):
 def tom(freq):
     t = np.arange(int(RATE * 0.28)) / RATE
     return np.sin(2 * np.pi * (freq * t + 2.5 * (1 - np.exp(-t / 0.05)))) * np.exp(-t / 0.1)
+
+
+def timpani(midi):
+    t = np.arange(int(RATE * 0.9)) / RATE
+    skin = ((1, 1, 0.32), (1.5, 0.5, 0.2), (1.99, 0.3, 0.14))
+    return np.tanh(1.5 * sum(
+        np.sin(2 * np.pi * hertz(midi) * k * t + 0.8 * (1 - np.exp(-t / 0.03))) * volume * np.exp(-t / decay) for k, volume, decay in skin
+    ))
+
+
+def clank():
+    """Metal da bomba de gasolina que virou trono."""
+    t = np.arange(int(RATE * 0.8)) / RATE
+    return sum(np.sin(2 * np.pi * freq * t) * np.exp(-t * decay) for freq, decay in ((523, 6), (1307, 9), (2110, 14), (3340, 22))) / 3
 
 
 def melody(song, track, start, notes, play, volume=1.0, pan=0.0, shift=0):
@@ -295,6 +326,137 @@ def drums(song, at, bar, part, is_calm, is_last):
     if is_last:
         for i, freq in enumerate((190, 190, 140, 105)):
             song.add("tom", at + 3 + i / 4, tom(freq), 1.0, 0.4 - i * 0.27)
+        song.add("snare", at + 3.75, snare(seed + 9))
+
+
+# ---- o Rei Demônio ----
+# Começa no motivo da batalha. A terceira parte é o tema do título: ele também queria voltar para casa.
+KING = [
+    (
+        "Cm Cm Ab G Cm Eb Fm G",
+        "C5 .75 D5 .25 Eb5 .5 C5 .5 G5 1.5 F5 .5 | Eb5 .5 D5 .5 C5 .5 D5 .5 Eb5 1 C5 1 | C5 .75 Eb5 .25 Ab5 1 G5 .5 Ab5 .5 G5 .5 Eb5 .5 | D5 1.5 B4 .5 G4 1 B4 1 | C5 .75 D5 .25 Eb5 .5 C5 .5 G5 1.5 Bb5 .5 | Bb5 1 G5 .5 Eb5 .5 G5 2 | Ab5 .75 G5 .25 F5 .5 Ab5 .5 C6 1.5 Ab5 .5 | B5 1 G5 1 D5 1 G5 1",
+    ),
+    (
+        "Cm Db Cm Db Ab Bb G G7",
+        "C6 1.5 B5 .5 C6 1 G5 1 | Db6 1.5 C6 .5 Ab5 1 F5 1 | Eb6 1.5 D6 .5 C6 1 G5 1 | F6 1 Db6 1 Ab5 1 Db6 1 | C6 .5 Eb6 .5 C6 1 Ab5 2 | D6 .5 F6 .5 D6 1 Bb5 2 | G5 .5 B5 .5 D6 1 F6 1.5 Eb6 .5 | D6 1 B5 1 G5 1 - 1",
+    ),
+    (
+        "Eb Bb Cm Ab Eb Ab Fm G",
+        "Eb5 .75 F5 .25 G5 .5 Eb5 .5 Bb5 2 | Ab5 .5 G5 .5 F5 1 D5 1 Bb4 1 | C5 .75 D5 .25 Eb5 .5 C5 .5 G5 2 | F5 .5 Eb5 .5 C5 1 Ab4 1 C5 1 | Eb5 .75 F5 .25 G5 .5 Eb5 .5 Bb5 1.5 Eb6 .5 | C6 1.5 Bb5 .5 Ab5 1 Eb5 1 | F5 1 Ab5 1 C6 1 Ab5 1 | G5 3 - 1",
+    ),
+    (
+        "Cm Ab Fm Db Cm Ab G G7",
+        "G6 1.5 F6 .5 Eb6 1 C6 1 | Eb6 1.5 D6 .5 C6 1 Ab5 1 | C6 .75 D6 .25 Eb6 .5 C6 .5 F6 2 | F6 1 Db6 1 Ab5 1 F5 1 | C6 .75 D6 .25 Eb6 .5 C6 .5 G6 2 | Eb6 1 C6 1 Ab5 1 C6 1 | B5 .5 D6 .5 F6 1 D6 1 B5 1 | G5 .5 B5 .5 D6 .5 F6 .5 G6 1 - 1",
+    ),
+]
+KING_LEVELS = {
+    1: {"lead": 0.55, "organ": 0.2, "bass": 0.24, "timpani": 0.36, "clock": 0.7, "clank": 0.4},
+    2: {
+        "lead": 0.46, "horn": 0.24, "organ": 0.2, "pad": 0.34, "bass": 0.42, "arp": 0.26, "brass": 0.25, "timpani": 0.35, "clock": 0.2,
+        "clank": 0.25, "kick": 0.5, "snare": 0.85, "hat": 0.5, "crash": 0.55, "tom": 0.55,
+    },
+    3: {
+        "lead": 0.44, "horn": 0.26, "voice": 0.5, "choir": 0.42, "organ": 0.18, "pad": 0.26, "bass": 0.36, "arp": 0.24, "brass": 0.27,
+        "timpani": 0.35, "clock": 0.15, "clank": 0.25, "kick": 0.48, "snare": 0.85, "hat": 0.4, "crash": 0.55, "tom": 0.55,
+    },
+}
+
+
+def king(stage):
+    """Uma versão por etapa da luta, todas do mesmo tamanho: o jogo passa de uma para a outra no mesmo ponto."""
+    song = Song(152, 128)
+    for part, (chords, notes) in enumerate(KING):
+        start = part * 32
+        is_calm = part == 2
+        king_melody(song, stage, part, start, notes, is_calm)
+        for bar, name in enumerate(chords.split()):
+            at = start + bar * 4
+            root, tones = chord(name)
+            low = root - 12 if root - 12 >= 33 else root
+            low -= 12 if low > 45 else 0
+            seed = part * 100 + bar * 10 + stage * 1000
+            for i, tone in enumerate(tones):
+                if stage == 1 or is_calm:
+                    song.add("organ", at, organ(tone + 12 * (i > 0), song.seconds(3.96)), 1, (i - 1) * 0.5)
+                else:
+                    song.add("pad", at, strings(tone + 12, song.seconds(3.96)), 1, (i - 1) * 0.6)
+                if stage == 3:
+                    song.add("choir", at, voice(tone + (12 if part == 3 else 0), song.seconds(3.9)), 1, (i - 1) * 0.7)
+            # O relógio de ponto não para nunca.
+            ticks = 4 if stage == 1 else 8
+            for i in range(ticks):
+                song.add("clock", at + i * 4 / ticks, hat(seed + i, 0.01), 1 if i % 2 == 0 else 0.55, 0.5 if i % 2 else -0.5)
+            if bar % 4 == 3:
+                song.add("clank", at + 3, clank(), 1, 0.4)
+            if stage == 1 or (is_calm and stage == 2):
+                king_interview(song, stage, at, bar, low, seed, is_calm)
+            else:
+                king_fight(song, stage, at, bar, low, tones, seed, is_calm)
+    song.echo("lead", 0.75, 0.26 if stage > 1 else 0.18)
+    if "arp" in song.tracks:
+        song.echo("arp", 0.5, 0.3, 2)
+    song.echo("clank", 0.75, 0.4)
+    return song.master(KING_LEVELS[stage], {1: 0.085, 2: 0.108, 3: 0.118}[stage])
+
+
+def king_melody(song, stage, part, start, notes, is_calm):
+    is_last = part == 3
+    if stage == 1:
+        melody(song, "lead", start, notes, organ, 1, -0.15, -12 if is_last else 0)
+        return
+    melody(song, "lead", start, notes, lambda m, n: lead(m, n, 0.5 if is_calm else 0.25))
+    if not is_calm:
+        melody(song, "horn", start, notes, brass, 1, -0.3, -12)
+    if stage == 3:
+        melody(song, "voice", start, notes, voice, 1, 0.25, -12 if is_last else 0)
+
+
+def king_interview(song, stage, at, bar, low, seed, is_calm):
+    """Baixo solto e tímpano: ele ainda está sentado."""
+    is_last = bar == 7
+    for beat, step in ((0, 0), (2.5, 7), (3, 0)):
+        song.add("bass", at + beat, bass(low + step, song.seconds(1.4 if beat == 0 else 0.45)))
+    for beat in (0,) if bar % 2 == 0 else (0, 3, 3.5):
+        song.add("timpani", at + beat, timpani(low + 12 if low < 36 else low))
+    if stage == 1 and is_last:
+        for i in range(8):
+            song.add("timpani", at + 2 + i / 4, timpani(43), 0.35 + 0.08 * i)
+    if stage == 2 and is_calm and bar >= 4:
+        for beat in (0, 2):
+            song.add("kick", at + beat, kick())
+        song.add("snare", at + 2, snare(seed), 0.7)
+    if stage == 2 and is_last:
+        for i in range(8):
+            song.add("snare", at + 2 + i / 4, snare(seed + i), 0.35 + 0.09 * i)
+
+
+def king_fight(song, stage, at, bar, low, tones, seed, is_calm):
+    is_last = bar == 7
+    is_fast = stage == 3 and not is_calm
+    split = 2 if stage == 2 else 4
+    for i in range(4 * split):
+        step = 12 if i in ((3, 6) if stage == 2 else (3, 6, 11, 14)) else 0
+        song.add("bass", at + i / split, bass(low + step, song.seconds(0.92 / split)))
+    high = [tones[k % 3] + 12 * (1 + k // 3) for k in (0, 1, 2, 3, 2, 1)]
+    for i in range(16):
+        song.add("arp", at + i / 4, pluck(high[i % 6], song.seconds(0.25)), 1, 0.55 if i % 2 else -0.55)
+    for beat in (0, 1.5, 3) if bar % 2 == 0 else (0, 1.5, 2.5, 3.5):
+        for tone in tones:
+            song.add("brass", at + beat, brass(tone + 12, song.seconds(0.4)), 1, 0.25)
+    if bar == 0 or (stage == 3 and bar == 4):
+        song.add("crash", at, crash(seed), 1, 0.2)
+    song.add("timpani", at, timpani(low + 12 if low < 36 else low), 0.8)
+    for beat in (0, 0.5, 1.5, 2, 2.5, 3.5) if is_fast else (0, 0.75, 2, 2.5) if bar % 2 else (0, 1.5, 2):
+        song.add("kick", at + beat, kick())
+    for beat in (1, 3):
+        if not (is_last and beat == 3):
+            song.add("snare", at + beat, snare(seed + beat))
+    hats = 4 if is_fast else 2
+    for i in range(4 * hats):
+        song.add("hat", at + i / hats, hat(seed + i, 0.03), 1 if i % 2 == 0 else 0.55, 0.3)
+    if is_last:
+        for i, freq in enumerate((190, 190, 140, 105)):
+            song.add("tom", at + 3 + i / 4, tom(freq), 1, 0.4 - i * 0.27)
         song.add("snare", at + 3.75, snare(seed + 9))
 
 
@@ -582,7 +744,8 @@ def castle():
     return song.master({"lead": 0.46, "low": 0.16, "bell": 0.44, "choir": 0.3, "bass": 0.3, "pizz": 0.16, "drum": 0.36, "snare": 0.2, "keys": 0.55, "ding": 0.2}, 0.07)
 
 
-SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower, "regiao_5": castle}
+SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower, "regiao_5": castle,
+         "rei_1": lambda: king(1), "rei_2": lambda: king(2), "rei_3": lambda: king(3)}
 
 if __name__ == "__main__":
     import soundfile

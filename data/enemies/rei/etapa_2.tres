@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/enemies/rei/virar_a_noite.tres" id="virar_a_noite"]
 [ext_resource type="Resource" path="res://data/enemies/rei/confere_o_relogio.tres" id="confere_o_relogio"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/rei_demonio_2.png" id="folha"]
+[ext_resource type="AudioStream" path="res://assets/musica/rei_2.ogg" id="musica"]
 
 [resource]
 script = ExtResource("2")
@@ -16,3 +17,4 @@ moves = Array[ExtResource("1")]([ExtResource("cafezinho"), ExtResource("queima_d
 announcement = "Ninguém sai antes de mim."
 sheet = ExtResource("folha")
 ban = 2
+music = ExtResource("musica")

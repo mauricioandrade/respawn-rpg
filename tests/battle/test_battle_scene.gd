@@ -722,6 +722,7 @@ func test_boss_changes_phase_with_its_own_voice() -> void:
 	boss.attack = 0.1
 	var scene := _open(&"dodo", [boss])
 	await _menu(scene._ui.menu)
+	assert_same(AudioBus.music, boss.phases[0].music)
 	scene.battle.enemies[0].life = boss.life * boss.phases[1].life_ratio - 1.0
 	scene._ui.menu._choose(BattleAction.defend())
 	await _menu(scene._ui.menu)
@@ -729,4 +730,5 @@ func test_boss_changes_phase_with_its_own_voice() -> void:
 	await _menu(scene._ui.menu)
 	assert_eq(heard.count(boss.voice.rage), 1)
 	assert_eq(heard.count(BattleScene.THREAT_SOUND), 0)
+	assert_same(AudioBus.music, boss.phases[1].music)
 	AudioBus.played.disconnect(listen)

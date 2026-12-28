@@ -13,3 +13,5 @@ enum Ban { NONE, SKILLS, ITEM, DEFEND }
 @export var announcement: String
 ## Aparência a partir desta etapa. null: continua a mesma.
 @export var sheet: Texture2D
+## Música a partir desta etapa, do mesmo tamanho da anterior: segue do mesmo ponto. null: continua a mesma.
+@export var music: AudioStream

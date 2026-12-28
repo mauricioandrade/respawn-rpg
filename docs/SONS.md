@@ -31,9 +31,9 @@
 - Volume próprio nas opções, ao lado de música e efeitos.
 
 ### 4. Músicas novas
-- Rei Demônio, com o motivo da batalha crescendo a cada etapa.
-- Rival, com o tema da luta do avesso.
-- Finais e a loja do Cogu.
+- Rei Demônio, com o motivo da batalha crescendo a cada etapa (no jogo).
+- Rival, com o tema da luta do avesso (amostra).
+- Finais e a loja do Cogu (amostras).
 
 ### 5. Detalhes
 - Letra das falas com um tom por personagem: grave para o Rei, agudo para o Cogu.

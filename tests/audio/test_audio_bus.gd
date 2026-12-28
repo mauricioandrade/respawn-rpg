@@ -48,6 +48,26 @@ func test_a_song_asked_during_the_fade_plays_at_full_volume() -> void:
 	AudioBus.stop_music(0.0)
 
 
+func test_the_kings_song_grows_from_the_same_point() -> void:
+	var songs: Array[AudioStream] = []
+	for i: int in range(1, 4):
+		songs.append(load("res://assets/musica/rei_%d.ogg" % i))
+		assert_almost_eq(songs[i - 1].get_length(), songs[0].get_length(), 0.01)
+	AudioBus.play_music(songs[0])
+	await wait_seconds(0.6)
+	var old: AudioStreamPlayer = AudioBus._music_player
+	AudioBus.change_music(songs[1])
+	await wait_seconds(0.2)
+	assert_almost_eq(AudioBus._music_player.get_playback_position(), old.get_playback_position(), 0.08)
+	await wait_seconds(AudioBus.CROSSFADE + 0.2)
+	assert_false(is_instance_valid(old))
+	assert_almost_eq(AudioBus._music_player.volume_db, 0.0, 0.01)
+	AudioBus.change_music(songs[2])
+	AudioBus.stop_music(0.1)
+	await wait_seconds(AudioBus.CROSSFADE + 0.3)
+	assert_false(AudioBus._music_player.playing, "parar no meio da passagem cala as duas")
+
+
 func test_every_song_repeats() -> void:
 	for file: String in ResourceLoader.list_directory("res://assets/musica"):
 		assert_true((load("res://assets/musica/" + file) as AudioStreamOggVorbis).loop, file)

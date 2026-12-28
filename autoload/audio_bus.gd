@@ -10,6 +10,8 @@ const SILENCE: float = -50.0
 const VOICES: int = 24
 ## O mesmo som pedido duas vezes neste intervalo soaria só mais alto: toca uma vez.
 const REPEAT_GAP_MSEC: int = 35
+## Passagem entre duas versões da mesma música.
+const CROSSFADE: float = 0.7
 ## O som do lugar entra e sai devagar.
 const AMBIENCE_FADE: float = 0.8
 ## Sorteio do tom, para golpes repetidos não soarem iguais.
@@ -72,9 +74,39 @@ func stop_music(seconds: float) -> void:
 		return
 	_remember_place()
 	music = null
+	if _fade != null:
+		_fade.kill()
 	_fade = create_tween()
 	_fade.tween_property(_music_player, "volume_db", SILENCE, seconds)
 	_fade.tween_callback(_music_player.stop)
+
+
+## Passa para outra versão da mesma música, no mesmo ponto em que ela está.
+func change_music(song: AudioStream) -> void:
+	if song == music:
+		return
+	if music == null or not _music_player.playing:
+		play_music(song)
+		return
+	var old: AudioStreamPlayer = _music_player
+	if _fade != null:
+		_fade.kill()
+	music = song
+	_music_player = AudioStreamPlayer.new()
+	_music_player.bus = MUSIC_BUS
+	_music_player.stream = song
+	_music_player.volume_db = SILENCE
+	add_child(_music_player)
+	_music_player.play(old.get_playback_position() + AudioServer.get_time_since_last_mix())
+	_fade = create_tween()
+	_fade.tween_method(_set_level.bind(_music_player), 0.0, 1.0, CROSSFADE)
+	var leaving: Tween = old.create_tween()
+	leaving.tween_method(_set_level.bind(old), db_to_linear(old.volume_db), 0.0, CROSSFADE)
+	leaving.tween_callback(old.queue_free)
+
+
+func _set_level(level: float, player: AudioStreamPlayer) -> void:
+	player.volume_db = linear_to_db(level)
 
 
 ## O mesmo lugar segue sem recomeçar, mesmo se já estava sumindo na troca de sala.
@@ -102,8 +134,7 @@ func _fade_ambience(volume: float) -> Tween:
 	_ambience_fade = create_tween()
 	# Em volume linear: em decibéis, quase toda a subida ficaria muda.
 	_ambience_fade.tween_method(
-		func(level: float) -> void: _ambience_player.volume_db = linear_to_db(level),
-		db_to_linear(_ambience_player.volume_db), db_to_linear(volume), AMBIENCE_FADE
+		_set_level.bind(_ambience_player), db_to_linear(_ambience_player.volume_db), db_to_linear(volume), AMBIENCE_FADE
 	)
 	return _ambience_fade
 
