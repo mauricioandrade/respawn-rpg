@@ -100,7 +100,7 @@ As sete criaturas opcionais das regiões 1 a 4 (Pedregulho Aposentado, Apostila 
 
 Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. Os efeitos das últimas habilidades dos heróis saem de `tools/efeitos_castelo.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
 
-O Rei Demônio sai de `tools/rei_demonio.py`, em três folhas de 12 quadros de 370x192, uma por etapa: Entrevista, de terno e capa; Hora Extra, em brasa; Contraproposta, já de uniforme. O Expedito e os retratos dos dois saem de `tools/generais.py`. Quando a cabeça passa da altura da placa, ela vai para o lado do inimigo. A antessala e o trono saem de `tools/castelo.py`, e a luta usa `scenes/battle/battle_trono.tscn`.
+O Rei Demônio sai de `tools/rei_demonio.py`, em três folhas de 12 quadros de 370x192, uma por etapa: Entrevista, de terno e capa; Hora Extra, em brasa; Contraproposta, já de uniforme. De lá saem também os dois retratos dele: com a coroa e, depois da derrota, sem ela. O Expedito e o retrato dele saem de `tools/generais.py`. Quando a cabeça passa da altura da placa, ela vai para o lado do inimigo. A antessala e o trono saem de `tools/castelo.py`, e a luta usa `scenes/battle/battle_trono.tscn`.
 
 ## Finais
 O dragão, as placas, a lata torta, a muda, a mesa do posto e o relógio das 18:01 saem de `tools/finais.py`. Cada final é um `.tres` em `data/endings/`: ele pega emprestado o cenário de um prólogo ou de uma sala, sem inimigos nem interface, e põe as figuras dele por cima. O Expedito é inventado, sem referência em ninguém.

@@ -1,5 +1,5 @@
 """Rei Demonio em tres formas, uma por etapa: Entrevista, Hora Extra e Contraproposta. 370x192 por quadro, 12 quadros (ver tools/quadros.py), pe a 4 px da borda.
-Os retratos dele e o Expedito saem de generais.py.
+Salva tambem os dois retratos dele: rei_demonio, antes da luta, e rei_cansado, depois.
 Uso: python3 tools/rei_demonio.py [pasta de saida]"""
 import os,sys
 from inimigos_castelo import *
@@ -30,14 +30,17 @@ def jato(c,t,a,L,s,g=1.0):
     u=giro(*t,a)
     for f,n in((1,1),(.78,2),(.56,3),(.32,5)):
         c.flat(c.poly(curva4([u(0,-3*f*g),u(L*.3*f,-11*f*g),u(L*.55*f,-13*f*g+s),u(L*.8*f,-21*f*g),u(L*f,-9*f*g)])+curva4([u(L*f,-9*f*g),u(L*.84*f,-2*f*g),u(L*1.06*f,5*f*g),u(L*.78*f,8*f*g),u(L*.9*f,20*f*g),u(L*.55*f,14*f*g),u(L*.3*f,11*f*g),u(0,3*f*g)]),False),'fgr',n)
-def rei(i,fase):
+def rei(i,fase,busto=False):
+    """busto: so do peito para cima, em 96x96 e sem a arma, para o retrato; o da terceira forma ja perdeu a coroa"""
     P=[dict(x=104,y=0,l=5,h=(0,0),m=(64,24),a=-83,n=(-42,30),s=0,j=4,p=(26,-26)),dict(x=104,y=2.4,l=5,h=(0,1.6),m=(64,26),a=-82,n=(-42,32),s=4,j=6,p=(26,-26)),
        dict(x=94,y=6,l=-10,h=(-2,1),m=(24,16),a=-16,n=(-46,14),s=-9,j=16,p=(32,-32)),dict(x=108,y=12,l=20,h=(6,5),m=(50,8),a=8,n=(-50,2),s=16,j=26,p=(42,-41)),
        dict(x=106,y=11,l=16,h=(4,5),m=(46,18),a=24,n=(-48,14),s=10,j=12,p=(38,-37)),dict(x=92,y=1,l=-15,h=(-8,-3),m=(58,16),a=-98,n=(-48,-4),s=-14,j=22,p=(18,-32)),
        dict(x=100,y=20,l=12,h=(5,10),m=(50,20),a=-66,n=(-34,36),s=3,j=14,p=(30,-29)),dict(x=100,y=33,l=16,h=(9,16),m=(40,46),a=0,n=(-26,44),s=0,j=8,p=(26,-26))]
     if fase==3:
         for p,m,a in zip(P,((44,12),(44,14),(48,0),(50,-2),(46,6),(44,2),(42,18),(38,42)),(-34,-32,-62,2,14,-60,20,30)): p['m'],p['a']=m,a
-    P=pose(P,i); fim=queda(i); c=T(370,192,60,.88); x,y,l,s=P['x'],P['y'],P['l'],P['s']; q=(x,66+y); o=(x+l*.85,20+y); hx,hy=o[0]+18+P['h'][0]+l*.25,o[1]-40+P['h'][1]; M=(o[0]+P['m'][0],o[1]+P['m'][1]); N=(o[0]+P['n'][0],o[1]+P['n'][1])
+    P=pose(P,i); fim=queda(i); c=T(370,192,60,.88); x,y,l,s=P['x'],P['y'],P['l'],P['s']
+    if busto: c=S(96,96); c.g=(-79,83,1.0)
+    q=(x,66+y); o=(x+l*.85,20+y); hx,hy=o[0]+18+P['h'][0]+l*.25,o[1]-40+P['h'][1]; M=(o[0]+P['m'][0],o[1]+P['m'][1]); N=(o[0]+P['n'][0],o[1]+P['n'][1])
     cal=('rte','rte','run')[fase-1]; man=('rte','cam','run')[fase-1]; f3=fase==3
     # brasas atras na hora extra
     if fase==2 and fim<2:
@@ -133,14 +136,16 @@ def rei(i,fase):
     c.l([u(-11,-2),u(-6,5),u(-9,10)],1.8,'rpl',1,f); f3 and [c.l([u(a,3.4),u(a+7,4)],1.8,'rpl',1) for a in(0,13)]
     for a,z in((4,6.6),(17,5)):
         c.flat(c.ell(*u(a,-3),z+1,z*.8),'coal',0)
-        if fim==2: c.l([u(a-z,-2),u(a+z*.7,-1)],2.6,'rpl',4)
+        if busto and f3: c.flat(c.ell(*u(a,-1.6),z-.4,z*.8-2.4),'fgr',3); c.flat(c.ell(*u(a+1,-1.4),1.9,z*.8-2.4),'coal',0); c.f([u(a-z-1,-8),u(a+z+1,-7),u(a+z+1,-2.4),u(a-z-1,-3)],'rpl',.6,3,False)
+        elif fim==2: c.l([u(a-z,-2),u(a+z*.7,-1)],2.6,'rpl',4)
         elif i==5: xis(c,*u(a,-3),3,'fgr',4)
         else: f3 and c.l([u(a-z,-7.4),u(a+z,-6.4)],2.6,'rpl',2); c.flat(c.ell(*u(a,-2.8),z-.4,z*.8-1.4),'fgr',3 if fase!=2 else 4); c.flat(c.ell(*u(a+1,-2.8),1.7,z*.8-1.4),'coal' if f3 or fase==1 else 'cam',0 if f3 or fase==1 else 5)
     b=(-9,-3) if not f3 else (-12,-8); c.f([u(-7,b[0]-4),u(1,b[0]-3),u(11,b[1]-2),u(10,b[1]+1),u(-6,b[0]+1)],'rba',-.8 if not f3 else .6,3); c.f([u(13,b[1]-1),u(24,b[0]-2),u(24,b[0]+2),u(14,b[1]+2)],'rba',-.8 if not f3 else .6,3)
     if fase==2 and fim<2: [fogo(c,*u(a,-19),h+(s*.4 if s>0 else 0),6,-5-s*.6,'fgr') for a,h in((-13,24),(-2,30),(9,26))]
     chifrao([u(-11,-13),u(-31,-17),u(-46,-34),u(-39,-59)],.7)
     if fim==2: coroa(c,giro(o[0]+72,G-9,-16),1.05)
-    else: coroa(c,giro(*u(0,-25) if not f3 else u(4,-23),l*.4+(-7 if not f3 else 15)),1.05)
+    elif not(busto and f3): coroa(c,giro(*u(0,-25) if not f3 else u(4,-23),l*.4+(-7 if not f3 else 15)),1.05)
+    if busto: return c.out()
     # braco da frente e arma
     at=i==2
     s2=(o[0]+28,o[1]-4) if not at else (o[0]+23,o[1]-5); e=((s2[0]+M[0])/2-(3 if not at or f3 else 6),(s2[1]+M[1])/2+(12 if not at or f3 else 20))
@@ -158,6 +163,7 @@ def rei(i,fase):
     unhas(c,M,P['a']+90 if fim<2 else 60,'rpl',.8,1.15)
     return c.out()
 
+RETRATOS={'rei_demonio':1,'rei_cansado':3}
 NOVOS={'rei_demonio':lambda i:rei(i,1),'rei_demonio_2':lambda i:rei(i,2),'rei_demonio_3':lambda i:rei(i,3)}
 TEMPOS={n:tempos(1.4,(0,0,2,.2)) for n in NOVOS}
 def um(t):
@@ -168,3 +174,5 @@ if __name__=='__main__':
     with ProcessPoolExecutor(6) as e: prontos=dict(zip(tarefas,e.map(um,tarefas)))
     for n in NOVOS:
         w,h=prontos[n,0].size; b=Image.new('RGBA',(w*12,h)); [b.paste(prontos[n,k],(k*w,0)) for k in range(12)]; b.save(f'{saida}/{n}.png')
+    if len(sys.argv)<2:
+        for n,f in RETRATOS.items(): rei(TEMPOS['rei_demonio'][0],f,True).save(f'{saida}/../retratos/{n}.png')

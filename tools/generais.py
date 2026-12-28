@@ -327,72 +327,6 @@ def cariri(i):
     return c.out()
 
 # ---------- Rei Demonio ----------
-def rei(i,fase=2):
-    g=G(i,1.25,{0:dict(x=54,m=(21,10),n=(-20,10),p=(13,-14),a=-82),1:dict(x=54,m=(21,11),n=(-20,11),p=(13,-14),a=-80),2:dict(x=48,m=(25,-3),n=(-22,2),p=(14,-15),a=-82),3:dict(x=59,m=(24,0),n=(-22,6),p=(20,-19),a=-8),4:dict(x=58,m=(21,9),n=(-21,8),p=(19,-18),a=24),5:dict(x=48,m=(18,5),n=(-20,2),p=(9,-17),a=-70)}); c=g.c; g.h=(g.h[0]+3,g.h[1]+4); g.o=(g.o[0],g.o[1]+2); g.m=(g.m[0],g.m[1]+2); o,q,s=g.o,g.q,g.s
-    # capa enorme
-    if fase<3:
-     m=c.f([(o[0]-14,o[1]-13),(o[0]+8,o[1]-12),(q[0]+8,q[1]+10),(q[0]+3-s,91),(q[0]-9-s,86),(q[0]-17-s,92),(q[0]-26-s*1.2,87),(q[0]-37-s*1.3,91),(q[0]-33-s,q[1]-2),(o[0]-27,o[1]+2)],'capa',.2,12)
-     for a in(-10,-19,-27): c.l([(o[0]+a*.7,o[1]-3),(q[0]+a-s*.8,q[1]+20)],1.4,'capa',1,m)
-    # mangueira da bomba que sai das costas
-    X=g.m; c.l(curva4([(o[0]-10,o[1]-2),(o[0]-24,o[1]+14),(q[0]-13,q[1]+19),(q[0]+12,q[1]+20),(X[0]-3,X[1]+16),pol(*X,g.a,-9)]),3,'coal',1); c.l(curva4([(o[0]-10,o[1]-3),(o[0]-24,o[1]+13),(q[0]-13,q[1]+18),(q[0]+12,q[1]+19),(X[0]-3,X[1]+15),pol(*X,g.a,-9)]),1,'coal',4)
-    # pernas com placas
-    for d,k in((g.P['p'][0],-.9),(g.P['p'][1],0)):
-        u=(q[0]+(6 if k else -6),q[1]+3); j=((u[0]+q[0]+d)/2+4,(u[1]+84)/2); c.limb(u,j,7,5.8,('terno','noite','cob')[fase-1],k+(.3 if fase<3 else -.5)); c.limb(j,(q[0]+d,84),5.6,4.8,('terno','pret','cob')[fase-1],k+(.8 if fase==2 else 0)); fase==2 and c.f([(j[0]-4,j[1]-5),(j[0]+5,j[1]-5),(j[0]+6,j[1]+2),(j[0],j[1]+5),(j[0]-5,j[1]+1)],'au',k*.6+.3,3); c.f([(q[0]+d-6,91),(q[0]+d-5,84),(q[0]+d+4,83),(q[0]+d+12,89),(q[0]+d+12,91)],'pret',k*.6+1,3)
-    # macacao de frentista gasto por baixo da armadura
-    n=g.n; c.limb((o[0]-15,o[1]-4),((o[0]-15+n[0])/2-3,(o[1]+n[1])/2+3),7,6,'cob' if fase>1 else 'terno',-.7); c.limb(((o[0]-15+n[0])/2-3,(o[1]+n[1])/2+3),n,5.8,5,('terno','pret','dem')[fase-1],.4 if fase>1 else -.4)
-    for t in(40,75,110,150): c.limb(n,pol(*n,t,8),1.8,.9,'bone',.4)
-    c.e(*n,5,4.8,'dem',.1,3)
-    m=c.f([(o[0]-19,o[1]-9),(o[0]-4,o[1]-13),(o[0]+14,o[1]-11),(o[0]+19,o[1]-2),(o[0]+15,o[1]+9),(q[0]+13,q[1]+5),(q[0]-13,q[1]+5),(o[0]-17,o[1]+8)],'cob',-.4,14)
-    c.l([(o[0]+3,o[1]-10),(q[0]+2,q[1]+4)],1.4,'cob',0,m); c.l([(o[0]-18,o[1]+9),(o[0]+17,o[1]+9)],2.6,'ama',2,m)
-    c.f([(o[0]+7,o[1]-3),(o[0]+15,o[1]-4),(o[0]+15,o[1]+3),(o[0]+7,o[1]+4)],'lin',.2,2,False); c.l([(o[0]+9,o[1]+.4),(o[0]+13,o[1])],1.2,'crm',2)
-    if fase==2:
-     # meia couraca rachada
-     z=c.f([(o[0]-18,o[1]-10),(o[0]-2,o[1]-13),(o[0]+3,o[1]-8),(o[0],o[1]-1),(o[0]+4,o[1]+4),(o[0]-2,o[1]+13),(o[0]-15,o[1]+11)],'pret',1,7); c.l([(o[0]-17,o[1]-8),(o[0]-2,o[1]-11)],1.5,'au',3,z); c.l([(o[0]-6,o[1]-9),(o[0]-9,o[1]),(o[0]-5,o[1]+5)],1.1,'brs',2,z)
-    if fase==1:
-     P=paleto(g,'terno','lin','capa',True,.2); c.f([(o[0]+9,o[1]+2),(o[0]+17,o[1]+1),(o[0]+17,o[1]+9),(o[0]+9,o[1]+10)],'lin',.8,1,False); c.l([(o[0]+11,o[1]+4),(o[0]+15,o[1]+4)],1.4,'cob',2); c.l([(o[0]+11,o[1]+7),(o[0]+15,o[1]+7)],1,'coal',1)
-    if fase<3:
-     c.f([(q[0]-14,q[1]),(q[0]+13,q[1]),(q[0]+14,q[1]+6),(q[0]-14,q[1]+7)],'au',.1,3,False); c.e(q[0]+3,q[1]+3,4.6,4.4,'dem',.8,3); c.px(q[0]+1.6,q[1]+2.4,'brs',4); c.px(q[0]+4.6,q[1]+2.4,'brs',4)
-     c.f([(q[0]-2,q[1]+7),(q[0]+8,q[1]+7),(q[0]+7-s*.4,q[1]+18),(q[0]+2-s*.4,q[1]+15)],'capa',.6,3)
-    else:
-     c.l([(q[0]-13,q[1]+2),(q[0]+13,q[1]+2)],3,'hrD',2); c.e(q[0]+3,q[1]+2,2.4,2.2,'st',.8,2); c.f([(q[0]-14,q[1]+4),(q[0]-7,q[1]+4),(q[0]-8,q[1]+15),(q[0]-13,q[1]+13)],'verm',.5,3)
-    # gola de pele
-    for t in range(8 if fase<3 else 0): c.e(o[0]-16+t*4.4,o[1]-10+(abs(t-3.5)-3)*.8,4,3.6,'pap',.3-(t%2)*.5,3)
-    # cabeca
-    x,y=g.h
-    c.f([(x+6,y-9),(x+12,y-8),(x+22,y-10),(x+27,y-20),(x+24,y-25),(x+17,y-16)] if fase<3 else [(x+6,y-9),(x+12,y-8),(x+18,y-9),(x+20,y-14),(x+17,y-12),(x+16,y-15)],'pret',1.4,3)
-    c.f([(x-9,y-1),(x-22,y-6-s*.3),(x-11,y+6)],'dem',-.2,3)
-    c.f([(x-13,y-3),(x-8,y-13),(x+3,y-14),(x+12,y-8),(x+13,y+1),(x+11,y+9),(x+5,y+14),(x-3,y+12),(x-10,y+6)],'dem',.4,11)
-    c.f([(x+10.6,y-1),(x+16,y+4),(x+10.6,y+5)],'dem',.9,3)
-    for a,w in((x+2.6,3.4),(x+9.4,2.8)):
-        if g.dor: xis(c,a,y-1,2.4)
-        else: c.flat(c.ell(a,y-1,w,2.8),'coal',0); c.flat(c.ell(a+.3,y-.8,w-.9,1.8),'brs',3 if i<2 else 4); c.px(a+.8,y-1,'brs',5)
-    c.l([(x-2,y-7),(x+6,y-3.6)],2.2,'pret',0); c.l([(x+7,y-3.6),(x+14,y-6.4)],2.2,'pret',0)
-    j=g.j;
-    c.f([(x-8,y+5),(x-2,y+7),(x+5,y+9.4),(x+12,y+7),(x+11,y+13),(x+7,y+20),(x+4,y+17),(x+1,y+21),(x-3,y+15)],'pret',1.2,5); c.flat(c.ell(x+6.6,y+8,4.4,1+j*.45),'coal',0)
-    for a in(3.4,10): c.f([(x+a-1.2,y+8.6),(x+a+1.2,y+8.6),(x+a,y+4.6)],'bone',1.2,1,False)
-    c.f([(x-6,y-9),(x-12,y-9),(x-21,y-13),(x-25,y-22),(x-21,y-28),(x-16,y-18),(x-5,y-14)],'pret',1.9,4)
-    # coroa torta de ouro
-    x0,y0=x,y; x,y=(x-3,y+3) if fase==3 else (x,y); tr=lambda P:[(x+(p-x)*.94-(d-y)*-.34,y-2+(d-y)*.94+(p-x)*-.34) for p,d in P] if fase==3 else P
-    c.f(tr([(x-9,y-8),(x-11,y-19),(x-6,y-14),(x-2,y-22),(x+2,y-15),(x+8,y-21),(x+9,y-14),(x+14,y-16),(x+12,y-7),(x+2,y-10)]),'au',.7,4,False); [c.px(*tr([(x+u,y+v)])[0],k,w) for u,v,k,w in((2,-12,'crm',4),(3,-12,'crm',3),(2,-11,'crm',2),(-5,-12,'azul',4),(9,-11,'azul',4))]; x,y=x0,y0
-    # cetro: bico de bomba de gasolina com lamina de fogo
-    a=g.a; n=a+90; e=lambda d,k:pol(*pol(*X,a,d),n,k)
-    barra(c,*X,a,-12,14,2.6,2.6,'coal',1); c.f([e(-6,3),e(-5,8),e(6,8),e(7,3)],'coal',.6,1,False); c.flat(c.poly([e(-3.6,3.4),e(-3.2,6.2),e(4,6.2),e(4.6,3.4)],False)&~c.ell(*X,0.1),'coal',4)
-    c.f([e(11,-4.6),e(20,-4.6),e(20,4),e(11,4.6)],'verm',.7,3,False); c.f([e(19,-2.4),e(29,-2),e(33,2),e(31,4),e(27,1.6),e(19,2)],'st',.8,3,False)
-    t=e(33,3);
-    if i in(0,1,5): fogo(c,t[0],t[1]+1,.42,1,'brs')
-    if i==2: fogo(c,t[0],t[1]+5,.85,-3,'brs')
-    if i in(3,4):
-        for k in range(5): w=4+k*1.5; z=pol(*t,a+(4 if i==3 else -3)*k,2+k*4.2); c.flat(c.ell(min(122,z[0]),z[1],w*.62,w*.62),'brs',1)
-        for k in range(5): z=pol(*t,a+(4 if i==3 else -3)*k,1+k*3.8); c.flat(c.ell(min(121,z[0]),z[1],2+k*.6,2+k*.6),'brs',3)
-        c.flat(c.ell(*pol(*t,a,3),1.8,1.8),'brs',5)
-    om=(o[0]+16,o[1]-4); cot=((om[0]+X[0])/2,(om[1]+X[1])/2+5); c.limb(om,cot,7,6,'cob' if fase>1 else 'terno',.2); c.limb(cot,X,6,5,('terno','pret','dem')[fase-1],(.4,1.2,.4)[fase-1]); c.e(*X,5,4.8,'dem',.8,3)
-    for k in(-2,1): c.f([(X[0]+k+2,X[1]-3+k),(X[0]+k+6,X[1]-1+k),(X[0]+k+2,X[1]+k)],'bone',.8,1,False)
-    if fase!=2: return c.out()
-    z=c.e(o[0]-16,o[1]-7,9.4,7.4,'pret',1.4,7)
-    for t in(-6,0,6): c.f([(o[0]-16+t-2,o[1]-12),(o[0]-16+t+2,o[1]-12),(o[0]-17+t*1.3,o[1]-20+abs(t)*.4)],'bone',.6,2,False)
-    c.l([(o[0]-24,o[1]-3),(o[0]-8,o[1]-3)],1.4,'au',3,z)
-    return c.out()
-
 def expedito(i):
     """o frentista, sem chifre e sem coroa; 0 e 1 parado, 2 olhando o relogio"""
     g=G(0,1.0,{0:dict(y=i%2,m=((14,14),(14,14),(12,3))[i],n=(-14,14))}); g.dor=False; g.bravo=False; g.i=i; c=g.c; o,q=g.o,g.q
@@ -411,14 +345,12 @@ def expedito(i):
 GENERAIS={'tarkrysio':tarkrysio,'seu_completa':completa,'rito_jogos':rito,'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho,'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
 # O Expedito, depois da luta, tem so tres quadros e mora com os personagens do mapa.
 GENERAIS['expedito']=expedito
-# O Rei daqui so serve aos retratos; a folha de batalha sai de rei_demonio.py.
-BUSTOS={'rei_demonio':lambda i:rei(i,1),'rei_demonio_3':lambda i:rei(i,3)}
 def quadros(nome): return 3 if nome=='expedito' else 6
-def quadro(p): return (GENERAIS|BUSTOS)[p[0]](p[1])
+def quadro(p): return GENERAIS[p[0]](p[1])
 def retrato(im,x,y):
-    """busto do quadro parado, ampliado duas vezes; a ponta do cetro fica de fora"""
+    """busto do quadro parado, ampliado duas vezes"""
     b=im.crop((x,y,x+48,y+48)); b.paste((0,0,0,0),(45,24,48,48)); return b.resize((96,96),0)
-RETRATOS={'rei_demonio':('rei_demonio',30,0),'rei_cansado':('rei_demonio_3',30,0),'expedito':('expedito',30,5)}
+RETRATOS={'expedito':('expedito',30,5)}
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','inimigos')
     os.makedirs(saida,exist_ok=True); nomes=sys.argv[2:] or list(GENERAIS)
