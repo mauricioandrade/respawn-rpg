@@ -39,6 +39,11 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **7c. Região 4, Torre dos Espíritos.** Em duas partes.
     - [x] **Parte 1:** escudo, sopro de magia, habilidade trancada e espelho; cinco inimigos, o Rival de cada herói, as sete salas comuns com falas dos nove e a música da torre.
     - [x] **Parte 2:** três rotas compartilhadas (Arquivo Morto, Elevador e Portaria), uma habilidade nova por herói e o balanceamento final da região.
+  - [ ] **7d. Região 5, Castelo do Rei Demônio.** Em quatro partes.
+    - [x] **Parte 1:** cinco inimigos, a ponte, a Ala do Óleo, a fogueira com o mural e a Ala da Guarda, com falas dos nove e a música do castelo.
+    - [ ] **Parte 2:** os nove generais, um por herói.
+    - [ ] **Parte 3:** as três entradas e a última habilidade de cada herói.
+    - [ ] **Parte 4:** o Rei Demônio e os finais.
 - [ ] **8. Acabamento.** Em três partes.
   - [x] **8a. Exportação:** pacotes de Windows e Linux por `tools/exportar.sh`, com ícone, instruções e licenças.
   - [x] **8b. Som.** Em três partes.

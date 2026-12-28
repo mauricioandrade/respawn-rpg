@@ -32,7 +32,7 @@ Nove trabalhadores brasileiros morrem de jeitos ridículos. Um Deus sem paciênc
 ![Exploração](docs/capturas/mapa.png)
 
 ## Estado atual
-Em desenvolvimento. A primeira região está completa e jogável do prólogo ao chefe com os nove heróis. Na segunda, a Vila do Recreio, também dá para ir do portão à Diretora Espectral, com três rotas divididas entre os heróis e uma habilidade nova para cada um. A terceira, o Deserto de Óleo Negro, está completa até o Verme da Refinaria, também com três rotas divididas e uma habilidade nova para cada herói. A quarta, a Torre dos Espíritos, está completa até o Rival, com mais três rotas e outra habilidade nova para cada herói. Veja o [roadmap](docs/ROADMAP.md).
+Em desenvolvimento. A primeira região está completa e jogável do prólogo ao chefe com os nove heróis. Na segunda, a Vila do Recreio, também dá para ir do portão à Diretora Espectral, com três rotas divididas entre os heróis e uma habilidade nova para cada um. A terceira, o Deserto de Óleo Negro, está completa até o Verme da Refinaria, também com três rotas divididas e uma habilidade nova para cada herói. A quarta, a Torre dos Espíritos, está completa até o Rival, com mais três rotas e outra habilidade nova para cada herói. A quinta, o Castelo do Rei Demônio, está em construção: dá para jogar da ponte até o Gerente de Garras. Veja o [roadmap](docs/ROADMAP.md).
 
 ## Como rodar
 Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão, sem .NET) e de uma placa de vídeo com suporte a Vulkan ou Direct3D 12.

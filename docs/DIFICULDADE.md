@@ -184,6 +184,19 @@ Em Aventura as vitórias levam de 12 a 17 turnos, e 18 com o Daniel. As lutas co
 | Carcereiro das Almas | 225 | 54 | 20 |
 | O Rival | 392 a 540 | 40 a 100 | 20 |
 
+## Região 5
+`tests/simulation/test_region_five_path.gd` joga as duas alas nos três modos, 400 campanhas por casa, com o mesmo jogador simulado. Cada herói chega no nível 17 com 120 moedas e descansa na fogueira da 5F antes da Ala da Guarda. Ninguém sobe de nível entre a fogueira e o Gerente; o nível 18 vem com a vitória sobre ele.
+
+Em Aventura, as lutas comuns custam até 19% da vida e o Gerente, de 18 a 28%. Os generais e o Rei Demônio ainda não existem.
+
+| | Vida | Ataque | Defesa |
+|---|---|---|---|
+| Estagiário do Inferno | 66 | 35 | 16 |
+| Minotauro da Segurança | 62 | 36 | 20 |
+| Caveira de Plantão | 64 | 35 | 16 |
+| Cobrador de Metas | 76 | 34 | 18 |
+| Gerente de Garras | 245 | 68 | 64 (20 com o paletó em chamas) |
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

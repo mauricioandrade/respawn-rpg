@@ -51,8 +51,9 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 - **Chefe, O Rival:** copia as habilidades do herói escolhido. É a prova de que você entendeu a sua classe.
 
 ### 5. Castelo do Rei Demônio
-- **Mecânica:** as quatro anteriores combinadas, uma por ala.
-- Cada herói entra por um lado: Dodo pelo portão, Binga pelas fornalhas, Daniel pela cripta.
+- **Mecânica:** as quatro anteriores combinadas, uma por ala. Nenhuma regra nova para o jogador aprender.
+- **Rotas:** três entradas, cada uma de três heróis. Portão: Dodo, Serginho e Pedro. Fornalhas: Binga, Rael e Anderson. Cripta: Daniel, Gustavo e Mauricio.
+- **Generais:** nove, um por herói, antes do Rei.
 - **Chefe, Rei Demônio:** 3 fases. A última muda de acordo com o herói.
 
 ## Primeira região, sala a sala
@@ -116,6 +117,16 @@ A passagem no fundo do tanque (3G) abre depois do Verme. O herói chega no níve
 | 4H Arquivo Morto | 24 x 14 | Rota opcional. Escrivão com Alma. Estantes até o teto e pilhas de processos. A mesa do arquivista ensina Bituca Acesa (Binga), Limpar Cabeçote (Anderson) ou Fiador (Gustavo) |
 | 4I Elevador | 24 x 14 | Rota opcional. Dois Guardas. O poço aberto, com polias e contrapeso. O painel ensina Recreio (Dodo), Preço Congelado (Serginho) ou Ferida Aberta (Rael) |
 | 4J Portaria | 24 x 14 | Rota opcional. Duas Velas com Alma. Catracas, quadro de chaves e quem veio visitar. O balcão ensina Incorporar (Daniel), Juros de Mora (Mauricio) ou Superset (Pedro) |
+
+## Quinta região, sala a sala
+O espelho da 4G vira passagem depois do Rival. O herói chega por volta do nível 17 e passa para o 18 ao vencer o Gerente. O castelo é a matriz de uma firma com três séculos de hora extra. Prontas até aqui: as quatro salas comuns.
+
+| Sala | Tamanho | Conteúdo |
+|---|---|---|
+| 5A Ponte | 36 x 12 | Sem luta. Fosso de lava, o castelo aceso ao longe e as três entradas, ainda trancadas. A porta de serviço leva à Ala do Óleo |
+| 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Estagiário com Caveira; Cobrador com Estagiário |
+| 5F Fogueira | 16 x 12 | Fogueira, última filial do Cogu e o mural com recados dos outros oito heróis |
+| 5G Ala da Guarda | 36 x 14 | Minotauro com Caveira, Minotauro com Cobrador e o Gerente de Garras, a Prova da região. No fim, a porta de nove fechaduras do General, ainda trancada |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco
