@@ -3,7 +3,7 @@ extends GutTest
 
 const SAVES: String = "user://test_region_five_saves"
 const CASTLE_STAGE: String = "res://scenes/battle/battle_castelo.tscn"
-const LINE: Array[String] = ["room_5a", "room_5e", "room_5f", "room_5g"]
+const LINE: Array[String] = ["room_5a", "room_5e", "room_5f", "room_5g", "room_5h"]
 const NOTES: int = 8
 
 
@@ -54,7 +54,8 @@ func test_rooms_are_connected_both_ways() -> void:
 		var before: String = LINE[i - 1] if i > 0 else "room_4g"
 		assert_eq(left.destination(), WorldRooms.path(before), LINE[i])
 		assert_not_null(_open(before).get_node_or_null("Spawns/%s" % left.target_spawn), LINE[i])
-		if i < LINE.size() - 1:
+		# A última porta fica na parede do fundo.
+		if i < LINE.size() - 2:
 			assert_eq((room.get_node("Exits/Right") as RoomExit).destination(), WorldRooms.path(LINE[i + 1]), LINE[i])
 
 
@@ -69,6 +70,7 @@ func test_camp_is_between_the_two_wings() -> void:
 	assert_eq(GameState.progress.camp, &"room_5f")
 	assert_not_null(room.get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN))
 	assert_true((room.get_node("ExaminePoints/Vendor") as ExaminePoint).used.has_connections())
+	assert_not_null(_open("room_5h").get_node_or_null("Spawns/%s" % SceneRouter.CAMP_SPAWN), "outra na porta do general")
 	for id: String in ["room_5e", "room_5g"]:
 		assert_null(_open(id).get_node_or_null("Props/Campfire"), id)
 	assert_eq(_open("room_5g").get_node("Encounters").get_child_count(), 3)
@@ -97,3 +99,34 @@ func test_board_has_the_notes_of_the_other_eight(hero: StringName = use_paramete
 	assert_eq(notes.size(), NOTES)
 	for note: DialogueLine in notes:
 		assert_false(note.text_for(hero).begins_with(own + ":"), note.text_for(hero))
+
+
+func test_general_door_opens_after_the_manager() -> void:
+	var closed := _open("room_5g")
+	assert_false((closed.get_node("Exits/General") as RoomExit).monitoring)
+	assert_true((closed.get_node("Props/GeneralGate/BarDoor") as Node3D).visible)
+	GameState.progress.clear(&"5g_gerente")
+	var open := _open("room_5g")
+	var exit: RoomExit = open.get_node("Exits/General")
+	assert_true(exit.monitoring)
+	assert_eq(exit.destination(), WorldRooms.path("room_5h"))
+	assert_false((open.get_node("Props/GeneralGate/BarDoor") as Node3D).visible)
+
+
+func test_each_hero_meets_the_own_general_in_the_own_room(hero: StringName = use_parameters(WorldRooms.HEROES)) -> void:
+	_begin(hero)
+	var room := _open("room_5h")
+	await wait_process_frames(2)
+	var foes: Array[EnemyData] = (room.get_node("Encounters/General") as Encounter).enemies
+	assert_eq(foes.size(), 1)
+	assert_true(foes[0].is_boss)
+	var used: Array[String] = []
+	for other: StringName in WorldRooms.HEROES:
+		if other != hero:
+			_begin(other)
+			used.append((_open("room_5h").get_node("Encounters/General") as Encounter).enemies[0].display_name)
+	assert_does_not_have(used, foes[0].display_name, "um general por herói")
+	var decor: Node = room.get_node("Props/Decor")
+	assert_eq(decor.get_child_count(), 1)
+	assert_eq(decor.get_child(0).name, hero)
+	assert_gt(decor.get_child(0).get_child_count(), 2)

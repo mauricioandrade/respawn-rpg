@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "Trancada por dentro. Alguém deixou um pano de posto na maçaneta.",
+&"dodo": "Trancada. Tem um bilhete: \"em reunião\". Desde quando?",
+&"daniel": "Porta antes da última sala. Sempre tem um save antes. Está ali a fogueira.",
+&"gustavo": "Trancada por dentro. Esse eu conheço: é quem deve mais do que eu.",
+&"serginho": "Trancada por dentro, e o tapete dobrado na ponta. Arrumei o tapete.",
+&"rael": "Tem luz por baixo. E alguém andando de um lado para o outro. Sozinho.",
+&"mauricio": "Porta trancada por dentro. Então não é prisão. É pior: é escolha.",
+&"anderson": "Do outro lado tem um rádio ligado. Está tocando uma rádio da Terra.",
+&"pedro": "Trancada! Eu até abriria no ombro. Mas isso não se faz com a porta dos outros."
+})

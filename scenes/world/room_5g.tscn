@@ -11,9 +11,10 @@
 [ext_resource type="Texture2D" path="res://assets/texturas/estandarte.png" id="estandarte_png"]
 [ext_resource type="Texture2D" path="res://assets/texturas/armadura.png" id="armadura_png"]
 [ext_resource type="Texture2D" path="res://assets/texturas/porta_general.png" id="porta_general_png"]
+[ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
+[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
 [ext_resource type="Texture2D" path="res://assets/texturas/braseiro.png" id="braseiro_png"]
 [ext_resource type="PackedScene" path="res://scenes/world/flame.tscn" id="flame_tscn"]
-[ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
 [ext_resource type="Script" path="res://scenes/world/examine_point.gd" id="examine_point_gd"]
 [ext_resource type="Resource" path="res://data/examine/armadura_de_gravata.tres" id="armadura_de_gravata_tres"]
 [ext_resource type="Resource" path="res://data/examine/porta_do_general.tres" id="porta_do_general_tres"]
@@ -80,8 +81,8 @@ size = Vector3(1.7, 2, 0.8)
 [sub_resource type="BoxShape3D" id="armorrow_shape"]
 size = Vector3(22, 2, 1.4)
 
-[sub_resource type="BoxShape3D" id="generaldoorbody_shape"]
-size = Vector3(5, 2, 0.6)
+[sub_resource type="BoxShape3D" id="gate_shape"]
+size = Vector3(4, 4, 0.5)
 
 [sub_resource type="BoxShape3D" id="brazier0body_shape"]
 size = Vector3(1.1, 2, 0.8)
@@ -382,7 +383,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4.5, 1, -6.1)
 shape = SubResource("armorrow_shape")
 
 [node name="GeneralDoor" type="Sprite3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 2.86, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 2.86, -7.05)
+pixel_size = 0.052
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+texture = ExtResource("porta_general_png")
+hframes = 2
+frame = 1
+
+[node name="GeneralGate" type="Node3D" parent="Props" node_paths=PackedStringArray("point", "exit")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0, -6.95)
+script = ExtResource("victory_gate_gd")
+encounter_id = &"5g_gerente"
+point = NodePath("../../ExaminePoints/General")
+exit = NodePath("../../Exits/General")
+
+[node name="BarDoor" type="Sprite3D" parent="Props/GeneralGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 2.86, 0)
 pixel_size = 0.052
 shaded = true
 texture_filter = 0
@@ -391,11 +409,23 @@ texture = ExtResource("porta_general_png")
 hframes = 2
 frame = 0
 
-[node name="GeneralDoorBody" type="StaticBody3D" parent="Props"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 1, -7)
+[node name="Closed" type="StaticBody3D" parent="Props/GeneralGate"]
 
-[node name="Shape" type="CollisionShape3D" parent="Props/GeneralDoorBody"]
-shape = SubResource("generaldoorbody_shape")
+[node name="Shape" type="CollisionShape3D" parent="Props/GeneralGate/Closed"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1, 0.3)
+shape = SubResource("gate_shape")
+
+[node name="General" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 2, -6.2)
+script = ExtResource("room_exit_gd")
+target_room = "res://scenes/world/room_5h.tscn"
+target_spawn = &"FromLeft"
+
+[node name="Shape" type="CollisionShape3D" parent="Exits/General"]
+shape = SubResource("gate_shape")
+
+[node name="FromGeneral" type="Marker3D" parent="Spawns"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 0, -3.8)
 
 [node name="GeneralLight" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12, 3, -5)

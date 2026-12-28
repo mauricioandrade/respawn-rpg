@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ExamineData" format=3]
+
+[ext_resource type="Script" path="res://core/world/examine_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+lines = Dictionary[StringName, String]({
+&"binga": "O preço na placa é o meu. Mas a bomba daqui tem número de série igual ao meu extintor. Estranho.",
+&"dodo": "\"Volto já.\" A letra é minha. Eu nunca voltei.",
+&"daniel": "Meus piores jogos, em tela cheia, repetindo. Isso é tortura. E a build estava errada.",
+&"gustavo": "\"Procurado.\" Usaram uma foto boa. Pelo menos isso.",
+&"serginho": "Senha 0003. A mesma de quando eu fui pedir a aposentadoria. Nunca chamaram.",
+&"rael": "A serra é a minha. A árvore não. Ela ainda está viva, e foi por pouco.",
+&"mauricio": "Balança desnivelada, edital com uma vaga. Eu passei em terceiro. Lembro de cada linha.",
+&"anderson": "Todas com o mesmo erro. O erro sou eu, segundo o visor. Mentira de impressora.",
+&"pedro": "\"Peso sem ajuda? Não!\" O cartaz está certo. O dono da sala é que não leu."
+})

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A sala inteira foi montada para uma pessoa só. Para você."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Um posto. Montaram um posto aqui dentro. E o cliente já está reclamando.",
+&"dodo": "Uma lousa, armários e ninguém para ensinar. Quem cortou a verba foi ele.",
+&"daniel": "Cartaz de campeão, tela de derrota. Esse lugar me conhece. Eu odeio esse lugar.",
+&"gustavo": "Meu nome no cartaz, minha foto no quadro. Até no inferno ele me achou.",
+&"serginho": "Prateleira, carrinho e fila do INSS. Só faltou a minha coluna estalar. Estalou.",
+&"rael": "Uma serraria. E uma árvore, viva, no meio. Ela está me olhando feio.",
+&"mauricio": "Uma vara só minha. E o réu está de broche. Isso vai ser uma satisfação.",
+&"anderson": "Impressoras. Uma sala de impressoras. E uma delas acabou de ficar em pé.",
+&"pedro": "Uma academia! No castelo! E o cara lá no fundo está sem camisa e sem humildade!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Seu Completa avisa quando vai chamar o gerente. Defenda. O Confere o Óleo custa uma ação do turno seguinte.",
+&"dodo": "Tarkrysio leva as suas moedas a cada golpe, e se cura com elas. Defender segura a carteira.",
+&"daniel": "Rito Jogos anuncia o Juízo Final. Não use o Carry nesse turno: ela bate muito mais forte.",
+&"gustavo": "Venceu Hoje dói mais se a sua Dívida estiver alta. Pague um pouco antes, ou defenda.",
+&"serginho": "Vraunelas avisa a Perícia Negada e a dívida do INSS. Defenda, e guarde uma ação para o turno depois da bronca.",
+&"rael": "Depois da Serra Cega, a Serrada não tira nada. As habilidades ainda cortam.",
+&"mauricio": "Rachadinha continua doendo no fim do turno. O Habeas Corpus limpa. A Comunistinha é avisada: defenda.",
+&"anderson": "Cartucho Não Original esvazia a sua tinta mais cheia. Imprimir Tudo é avisado: defenda.",
+&"pedro": "O raio do Cariri é canalizado: bata bastante para interromper. O Creize tira um turno. Defender evita."
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "As moedas que um general levar só voltam com a vitória."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])

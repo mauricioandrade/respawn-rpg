@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Seu Completa: \"Tá. Pode completar.\"",
+&"dodo": "Tarkrysio: \"Vou ter que cortar... o meu próprio salário...\"",
+&"daniel": "Rito Jogos: \"Você ganhou. A gente vai lançar uma skin sua. Paga.\"",
+&"gustavo": "Tonho Strala: \"Tá quitado, Gustavo. O abraço eu ainda devo.\"",
+&"serginho": "Vraunelas: \"Ai, minhas costas. Alguém me dá um atestado?\"",
+&"rael": "Tokinho: \"Então planta uma. Só uma. Já serve.\"",
+&"mauricio": "Bolsolauro: \"Vou recorrer.\"",
+&"anderson": "Hepson: \"PRONTO PARA IMPRIMIR. TARDE DEMAIS.\"",
+&"pedro": "Cariri: \"Tá tendo shape, sim. Respeito.\""
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Vinte anos de posto e é a primeira vez que um cliente me ouve.",
+&"dodo": "Nota final: zero. Com direito a recuperação, porque eu não sou você.",
+&"daniel": "Print. Print. Alguém tira print. Não tem ninguém. Eu lembro, então.",
+&"gustavo": "Livre. Sem dever para ninguém. Quer dizer, para quase ninguém.",
+&"serginho": "Apto para o trabalho. Foi você que assinou. Obrigado.",
+&"rael": "Eu planto. Prometo. Eu devia ter plantado antes de cortar.",
+&"mauricio": "Trânsito em julgado. Arquive-se. E alguém recolha esse megafone.",
+&"anderson": "Nenhuma impressora venceu o Anderson. Nenhuma. Está no meu cartão.",
+&"pedro": "Bora! Levanta! Hidrata! Você mandou bem também, irmão!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Um general por herói. O Rei Demônio leu a sua ficha inteira antes de você chegar. E ele não é daqui."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A porta da antessala continua trancada por dentro."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4")])
