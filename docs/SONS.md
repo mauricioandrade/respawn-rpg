@@ -1,6 +1,6 @@
 # Proposta para os sons
 
-**As partes 1 e 2 estão no jogo. As outras são proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
+**As partes 1, 2 e 3 estão no jogo. As outras são proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
 
 ## O que existia antes da parte 1
 88 sons e 8 músicas, todos sintetizados do zero.
@@ -26,8 +26,8 @@
 - Som próprio para os cinco chefes, também na troca de etapa. No Rival, o som do herói ao contrário.
 - O som fica na ficha do inimigo (`.tres`), sem regra por nome.
 
-### 3. Som do lugar
-- Um fundo por região: floresta com pássaros; escola vazia com relógio; vento e bombas de óleo; torre com vento e sininho; castelo com fogo e máquinas de escrever.
+### 3. Som do lugar (feita)
+- Dez fundos: floresta, lago, pátio da escola, escola com relógio, deserto com bombas de óleo, casa das válvulas, tempestade, torre com sininho, ponte de lava e castelo com máquinas de escrever.
 - Volume próprio nas opções, ao lado de música e efeitos.
 
 ### 4. Músicas novas

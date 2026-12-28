@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/fundo/torre.ogg" id="fundo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Texture2D" path="res://assets/texturas/chao_4d.png" id="chao_4d_png"]
 [ext_resource type="AudioStream" path="res://assets/musica/regiao_4.ogg" id="regiao_4_ogg"]
@@ -194,6 +195,7 @@ sound = ExtResource("ricochete_wav")
 size = Vector3(2.4, 4, 0.5)
 
 [node name="Room4D" instance=ExtResource("room_tscn")]
+ambience = ExtResource("fundo")
 battle_stage = "res://scenes/battle/battle_torre.tscn"
 music = ExtResource("regiao_4_ogg")
 step_sound = ExtResource("passo_ladrilho_wav")

@@ -15,7 +15,7 @@ var _window_mode: Window.Mode = Window.MODE_WINDOWED
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	for bus: StringName in [AudioBus.MUSIC_BUS, AudioBus.BUS]:
+	for bus: StringName in [AudioBus.MUSIC_BUS, AudioBus.BUS, AudioBus.AMBIENCE_BUS]:
 		_base_volumes[bus] = AudioServer.get_bus_volume_db(AudioServer.get_bus_index(bus))
 	load_from(path)
 
@@ -33,6 +33,11 @@ func change_music(volume: int) -> void:
 
 func change_effects(volume: int) -> void:
 	data.effects = volume
+	_save()
+
+
+func change_ambience(volume: int) -> void:
+	data.ambience = volume
 	_save()
 
 
@@ -60,6 +65,7 @@ func _save() -> void:
 func _apply() -> void:
 	_set_volume(AudioBus.MUSIC_BUS, data.music)
 	_set_volume(AudioBus.BUS, data.effects)
+	_set_volume(AudioBus.AMBIENCE_BUS, data.ambience)
 	var window: Window = get_window()
 	var is_full: bool = window.mode == Window.MODE_FULLSCREEN
 	if data.is_fullscreen and not is_full:

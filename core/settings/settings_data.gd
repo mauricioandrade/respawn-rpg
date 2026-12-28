@@ -14,9 +14,14 @@ var effects: int = MAX_VOLUME:
 	set(value):
 		effects = clampi(value, 0, MAX_VOLUME)
 
+## Som do lugar: pássaros, vento, relógio.
+var ambience: int = MAX_VOLUME:
+	set(value):
+		ambience = clampi(value, 0, MAX_VOLUME)
+
 
 func to_dictionary() -> Dictionary:
-	return {"version": VERSION, "fullscreen": is_fullscreen, "music": music, "effects": effects}
+	return {"version": VERSION, "fullscreen": is_fullscreen, "music": music, "effects": effects, "ambience": ambience}
 
 
 ## O que faltar ou vier errado fica no padrão: preferência perdida não impede ninguém de jogar.
@@ -28,6 +33,8 @@ static func from_dictionary(content: Dictionary) -> SettingsData:
 		data.music = int(content["music"])
 	if content.get("effects") is float:
 		data.effects = int(content["effects"])
+	if content.get("ambience") is float:
+		data.ambience = int(content["ambience"])
 	return data
 
 

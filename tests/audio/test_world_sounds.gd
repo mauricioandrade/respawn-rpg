@@ -80,6 +80,36 @@ func test_each_region_has_its_own_song() -> void:
 		room.free()
 
 
+func test_each_place_has_its_own_background() -> void:
+	var places: Dictionary[String, String] = {
+		"room_1b": "floresta", "room_1i": "lago", "room_2a": "patio", "room_2c": "escola", "room_3b": "deserto", "room_3h": "refinaria",
+		"room_3j": "tempestade", "room_4c": "torre", "room_5a": "lava", "room_5e": "castelo",
+	}
+	for id: String in WorldRooms.HALF_SIZES:
+		var room := _open(id)
+		assert_same(AudioBus.ambience, room.ambience, id)
+		assert_true((room.ambience as AudioStreamOggVorbis).loop, id)
+		if id.substr(5, 1) != "1":
+			assert_ne(room.ambience.resource_path.get_file(), "floresta.ogg", id)
+		if places.has(id):
+			assert_eq(room.ambience.resource_path.get_file().get_basename(), places[id], id)
+		room.free()
+
+
+func test_the_background_follows_between_rooms_and_stops_in_a_fight() -> void:
+	var room := _open("room_2c")
+	await wait_seconds(0.4)
+	var place: float = AudioBus._ambience_player.get_playback_position()
+	room.free()
+	_open("room_2d")
+	await wait_seconds(0.2)
+	assert_gt(AudioBus._ambience_player.get_playback_position(), place, "segue sem recomeçar")
+	room = _open("room_2c")
+	room.free()
+	await wait_seconds(AudioBus.AMBIENCE_FADE + 0.3)
+	assert_false(AudioBus._ambience_player.playing)
+
+
 func test_a_boss_has_its_own_song() -> void:
 	var enemies: Array[EnemyData] = [load("res://data/enemies/javali_de_musgo.tres")]
 	GameState.battle = BattleRequest.new(enemies, "", Vector3.ZERO)

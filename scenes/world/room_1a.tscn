@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/fundo/lago.ogg" id="fundo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_pac"]
 [ext_resource type="Material" path="res://scenes/world/materials/ground_mirrored.tres" id="ground_mirrored_mat"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/low_wall.tscn" id="low_wall_pac"]
@@ -29,6 +30,7 @@ size = Vector3(1, 4, 12)
 
 
 [node name="Room1A" instance=ExtResource("room_pac")]
+ambience = ExtResource("fundo")
 opening = ExtResource("opening")
 opening_id = &"1a_despertar"
 

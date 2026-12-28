@@ -63,6 +63,18 @@ func test_arrows_change_the_volume_and_it_is_remembered() -> void:
 	assert_false(AudioServer.is_bus_mute(_bus(AudioBus.MUSIC_BUS)))
 
 
+func test_the_place_has_its_own_volume() -> void:
+	var music: float = AudioServer.get_bus_volume_db(_bus(AudioBus.MUSIC_BUS))
+	var place: float = AudioServer.get_bus_volume_db(_bus(AudioBus.AMBIENCE_BUS))
+	Options.open()
+	for action: StringName in [&"move_down", &"move_down", &"move_left", &"move_left"]:
+		_press(action)
+	assert_eq(SettingsData.read(PATH).ambience, 8)
+	assert_eq(SettingsData.read(PATH).effects, 10)
+	assert_almost_eq(AudioServer.get_bus_volume_db(_bus(AudioBus.AMBIENCE_BUS)), place + linear_to_db(0.8), 0.01)
+	assert_eq(AudioServer.get_bus_volume_db(_bus(AudioBus.MUSIC_BUS)), music)
+
+
 func test_leaving_is_only_offered_on_the_map() -> void:
 	Options.open()
 	assert_does_not_have(Options._texts(), "Sair para o início")

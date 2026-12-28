@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/fundo/refinaria.ogg" id="fundo"]
 [ext_resource type="AudioStream" path="res://assets/musica/regiao_3.ogg" id="musica"]
 [ext_resource type="AudioStream" path="res://assets/sons/mundo/passo_metal.wav" id="som_passo"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
@@ -140,6 +141,7 @@ material = SubResource("steam_mat")
 size = Vector3(0.11, 0.11, 0.11)
 
 [node name="Room3H" instance=ExtResource("room_tscn")]
+ambience = ExtResource("fundo")
 music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_deserto.tscn"

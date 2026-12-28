@@ -3,9 +3,10 @@ extends PixelCanvas
 ## Tela de opções, por cima de tudo. Abre no título ou com Esc, quando nada na tela usa o Esc.
 ## O jogo fica pausado enquanto ela está aberta.
 
-enum Row { MUSIC, EFFECTS, FULLSCREEN, CLOSE, LEAVE }
+enum Row { MUSIC, EFFECTS, AMBIENCE, FULLSCREEN, CLOSE, LEAVE }
 
 const DETAILS: Array[String] = [
+	"Setas para os lados mudam.",
 	"Setas para os lados mudam.",
 	"Setas para os lados mudam.",
 	"F11 troca a qualquer hora.",
@@ -56,6 +57,7 @@ func _texts() -> Array[String]:
 	var texts: Array[String] = [
 		"Música         < %d >" % data.music,
 		"Efeitos        < %d >" % data.effects,
+		"Ambiente       < %d >" % data.ambience,
 		"Tela cheia     < %s >" % ("sim" if data.is_fullscreen else "não"),
 		"Voltar",
 	]
@@ -94,7 +96,7 @@ func _on_chosen(row: Row) -> void:
 func _on_adjusted(row: Row, step: int) -> void:
 	if row == Row.FULLSCREEN:
 		Settings.toggle_fullscreen()
-	elif row in [Row.MUSIC, Row.EFFECTS]:
+	elif row in [Row.MUSIC, Row.EFFECTS, Row.AMBIENCE]:
 		_set_volume(row, _volume(row) + step)
 	else:
 		return
@@ -103,14 +105,23 @@ func _on_adjusted(row: Row, step: int) -> void:
 
 
 func _volume(row: Row) -> int:
-	return Settings.data.music if row == Row.MUSIC else Settings.data.effects
+	match row:
+		Row.MUSIC:
+			return Settings.data.music
+		Row.EFFECTS:
+			return Settings.data.effects
+		_:
+			return Settings.data.ambience
 
 
 func _set_volume(row: Row, volume: int) -> void:
-	if row == Row.MUSIC:
-		Settings.change_music(volume)
-	else:
-		Settings.change_effects(volume)
+	match row:
+		Row.MUSIC:
+			Settings.change_music(volume)
+		Row.EFFECTS:
+			Settings.change_effects(volume)
+		_:
+			Settings.change_ambience(volume)
 
 
 func _leave() -> void:

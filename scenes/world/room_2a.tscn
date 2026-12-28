@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/sons/fundo/patio.ogg" id="fundo"]
 [ext_resource type="AudioStream" path="res://assets/musica/regiao_2.ogg" id="musica"]
 [ext_resource type="PackedScene" path="res://scenes/world/room.tscn" id="room_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/2a_chegada.tres" id="2a_chegada_tres"]
@@ -79,6 +80,7 @@ roughness = 0.6
 size = Vector3(4.6, 2, 1.4)
 
 [node name="Room2A" instance=ExtResource("room_tscn")]
+ambience = ExtResource("fundo")
 music = ExtResource("musica")
 opening = ExtResource("2a_chegada_tres")
 opening_id = &"2a_chegada"

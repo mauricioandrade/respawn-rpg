@@ -19,9 +19,9 @@ color = Color(0, 0, 0, 0.55)
 [node name="Panel" type="Control" parent="."]
 texture_filter = 1
 offset_left = 104.0
-offset_top = 82.0
+offset_top = 76.0
 offset_right = 376.0
-offset_bottom = 190.0
+offset_bottom = 196.0
 theme = ExtResource("theme")
 script = ExtResource("panel")
 
@@ -37,12 +37,12 @@ text = "Opções"
 offset_left = 14.0
 offset_top = 28.0
 offset_right = 260.0
-offset_bottom = 88.0
+offset_bottom = 100.0
 mouse_filter = 2
 script = ExtResource("list")
 
 [node name="Details" type="Label" parent="Panel"]
 offset_left = 14.0
-offset_top = 92.0
+offset_top = 104.0
 offset_right = 262.0
-offset_bottom = 100.0
+offset_bottom = 112.0

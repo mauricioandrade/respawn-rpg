@@ -20,6 +20,8 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 @export var step_sound: AudioStream = preload("res://assets/sons/mundo/passo_grama.wav")
 ## Salas com a mesma música: ela segue tocando de uma para a outra.
 @export var music: AudioStream = preload("res://assets/musica/regiao_1.ogg")
+## Som contínuo do lugar. Para nas lutas.
+@export var ambience: AudioStream = preload("res://assets/sons/fundo/floresta.ogg")
 ## Cenário das lutas desta sala.
 @export_file("*.tscn") var battle_stage: String = BattleRequest.DEFAULT_STAGE
 
@@ -27,9 +29,14 @@ const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 func _ready() -> void:
 	hero.step_sound = step_sound
 	AudioBus.play_music(music, true)
+	AudioBus.play_ambience(ambience)
 	var points: Array[ExaminePoint] = []
 	points.assign($ExaminePoints.get_children())
 	($ExamineUI as ExamineUI).setup(hero, camera, points)
+
+
+func _exit_tree() -> void:
+	AudioBus.stop_ambience()
 
 
 ## Chamado quando o herói chega andando ou pelo save, com a sala já montada.
