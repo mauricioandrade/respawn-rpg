@@ -18,23 +18,8 @@ func saved_at(hero_id: StringName) -> int:
 	return FileAccess.get_modified_time(path_for(hero_id)) if FileAccess.file_exists(path_for(hero_id)) else 0
 
 
-## Grava em um temporário e só então troca, para uma queda no meio não estragar o save.
 func write(data: SaveData) -> Error:
-	var error: Error = DirAccess.make_dir_recursive_absolute(_directory)
-	if error != OK:
-		return error
-	var path: String = path_for(data.hero_id)
-	var temporary: String = path + ".tmp"
-	var file: FileAccess = FileAccess.open(temporary, FileAccess.WRITE)
-	if file == null:
-		return FileAccess.get_open_error()
-	file.store_string(JSON.stringify(data.to_dictionary(), "\t"))
-	file.flush()
-	error = file.get_error()
-	file.close()
-	if error != OK:
-		return error
-	return DirAccess.rename_absolute(temporary, path)
+	return AtomicFile.write(path_for(data.hero_id), JSON.stringify(data.to_dictionary(), "\t"))
 
 
 func read(hero_id: StringName) -> SaveResult:

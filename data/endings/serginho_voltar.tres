@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://core/story/ending_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/story/ending_figure.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/fim_serginho_voltar.tres" id="falas"]
+
+[resource]
+script = ExtResource("1")
+id = &"voltar"
+title = "Voltar"
+summary = "Serginho voltou e foi embora no horário."
+stage = "res://scenes/prologue/stockroom.tscn"
+dialogue = ExtResource("falas")
+shows_hero = true
+wears_earth_clothes = true
+hero_position = Vector3(-1.4, 0, 0.9)
+facing = 0

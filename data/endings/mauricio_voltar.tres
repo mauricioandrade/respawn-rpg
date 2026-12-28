@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://core/story/ending_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/story/ending_figure.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/fim_mauricio_voltar.tres" id="falas"]
+
+[resource]
+script = ExtResource("1")
+id = &"voltar"
+title = "Voltar"
+summary = "Mauricio voltou e foi dormir."
+stage = "res://scenes/prologue/study_desk.tscn"
+dialogue = ExtResource("falas")
+shows_hero = true
+wears_earth_clothes = true
+hero_position = Vector3(-1.6, 0, 0.8)
+facing = 0
+prop_frames = Dictionary[String, int]({"Props/Clock": 2})

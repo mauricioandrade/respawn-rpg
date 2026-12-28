@@ -1,0 +1,174 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://core/story/ending_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/story/ending_figure.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/fim_verdadeiro_mesa.tres" id="falas"]
+[ext_resource type="Texture2D" path="res://assets/texturas/mesa_posto.png" id="folha_1"]
+[ext_resource type="Texture2D" path="res://assets/texturas/relogio_1801.png" id="folha_2"]
+[ext_resource type="Texture2D" path="res://assets/npcs/expedito.png" id="folha_3"]
+[ext_resource type="Texture2D" path="res://assets/herois/binga.png" id="folha_4"]
+[ext_resource type="Texture2D" path="res://assets/herois/dodo.png" id="folha_5"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="folha_6"]
+[ext_resource type="Texture2D" path="res://assets/herois/gustavo.png" id="folha_7"]
+[ext_resource type="Texture2D" path="res://assets/herois/serginho.png" id="folha_8"]
+[ext_resource type="Texture2D" path="res://assets/herois/rael.png" id="folha_9"]
+[ext_resource type="Texture2D" path="res://assets/herois/mauricio.png" id="folha_10"]
+[ext_resource type="Texture2D" path="res://assets/herois/anderson.png" id="folha_11"]
+[ext_resource type="Texture2D" path="res://assets/herois/pedro.png" id="folha_12"]
+
+[sub_resource type="Resource" id="figura_1"]
+script = ExtResource("2")
+sheet = ExtResource("folha_1")
+columns = 1
+rows = 1
+sequence = Array[int]([])
+seconds_per_frame = 0.5
+position = Vector3(-1.0, 0, 1.5)
+pixels_per_unit = 24.0
+foot = 0
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_2"]
+script = ExtResource("2")
+sheet = ExtResource("folha_2")
+columns = 1
+rows = 1
+sequence = Array[int]([])
+seconds_per_frame = 0.5
+position = Vector3(4.9, 3.0, -1.0)
+pixels_per_unit = 20.0
+foot = 0
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_3"]
+script = ExtResource("2")
+sheet = ExtResource("folha_3")
+columns = 3
+rows = 1
+sequence = Array[int]([0, 1])
+seconds_per_frame = 0.7
+position = Vector3(-1.0, 0, 0.5)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_4"]
+script = ExtResource("2")
+sheet = ExtResource("folha_4")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(-5.2, 0, 0.7)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_5"]
+script = ExtResource("2")
+sheet = ExtResource("folha_5")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(-4.0, 0, 0.4)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_6"]
+script = ExtResource("2")
+sheet = ExtResource("folha_6")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(-2.9, 0, 0.6)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_7"]
+script = ExtResource("2")
+sheet = ExtResource("folha_7")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(0.9, 0, 0.6)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_8"]
+script = ExtResource("2")
+sheet = ExtResource("folha_8")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(2.0, 0, 0.4)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_9"]
+script = ExtResource("2")
+sheet = ExtResource("folha_9")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(3.2, 0, 0.7)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_10"]
+script = ExtResource("2")
+sheet = ExtResource("folha_10")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(-6.6, 0, 1.7)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_11"]
+script = ExtResource("2")
+sheet = ExtResource("folha_11")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(4.6, 0, 1.8)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_12"]
+script = ExtResource("2")
+sheet = ExtResource("folha_12")
+columns = 4
+rows = 4
+sequence = Array[int]([0])
+seconds_per_frame = 0.5
+position = Vector3(-7.8, 0, 1.0)
+pixels_per_unit = 24.0
+foot = 4
+is_flipped = false
+
+[resource]
+script = ExtResource("1")
+id = &"verdadeiro"
+title = "Verdadeiro"
+summary = ""
+stage = "res://scenes/prologue/gas_station.tscn"
+dialogue = ExtResource("falas")
+shows_hero = false
+wears_earth_clothes = false
+hero_position = Vector3(-1, 0, 1.6)
+facing = 0
+figures = Array[ExtResource("2")]([SubResource("figura_1"), SubResource("figura_2"), SubResource("figura_3"), SubResource("figura_4"), SubResource("figura_5"), SubResource("figura_6"), SubResource("figura_7"), SubResource("figura_8"), SubResource("figura_9"), SubResource("figura_10"), SubResource("figura_11"), SubResource("figura_12")])

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Segundos antes. O mesmo lugar, a mesma hora. Só que agora você lembra de tudo."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Dezessete e cinquenta e nove. Lá embaixo, na última fileira, uma latinha está torta."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Um dedo para a esquerda. Era só um dedo."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele olha. Sofre. Olha de novo. O relógio vira para as dezoito horas."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+text = "...Amanhã eu arrumo."
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Serginho apaga a luz e vai embora. As costas não doeram."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6")])

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/impressora.tres" id="impressora"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Segundos antes. O mesmo lugar, a mesma hora. Só que agora você lembra de tudo."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O raio cai. A luz da loja pisca. A impressora continua muda, porque está fora da tomada."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+text = "Desliguei. Não liguei de novo."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("impressora")
+text = "..."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+text = "Não é defeito seu, não é culpa minha. A gente só precisava de uma pausa."
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ele troca de camisa e vai para casa mais cedo. Atrás dele, sozinha, sai uma página em branco. Perfeita."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6")])

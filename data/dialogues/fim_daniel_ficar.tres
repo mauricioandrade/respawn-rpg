@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/fantasma.tres" id="fantasma"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O time tem quatro fantasmas e um vaga-lume. Perderam as dez primeiras partidas."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Tá tudo bem. A gente viu onde errou. O erro da última foi meu, eu chamei errado."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("fantasma")
+text = "Uuuu."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+text = "Isso. Exatamente isso. Bora de novo."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Na décima primeira, ganham. Ele não xingou ninguém. Nem no print."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

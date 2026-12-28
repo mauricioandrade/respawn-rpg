@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/cliente.tres" id="cliente"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Segundos antes. O mesmo lugar, a mesma hora. Só que agora você lembra de tudo."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("cliente")
+text = "Boa noite. Completa."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Binga vai até a chave geral. A bomba para. Pela primeira vez em trinta anos, o posto fica em silêncio."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+text = "Fechado. Volta amanhã."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("cliente")
+text = "Mas são só dez horas!"
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+text = "Amanhã, meu amigo. Amanhã eu completo até a borda."
+
+[sub_resource type="Resource" id="fala_7"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "No vestiário, na parte de cima do armário, tem um crachá: Expedito. O nome dele agora está na parede."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6"), SubResource("fala_7")])

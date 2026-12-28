@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/endings/ending.gd" id="main"]
+[ext_resource type="Script" path="res://scenes/endings/ending_card.gd" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_ui.tscn" id="dialogue"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+
+[node name="Ending" type="Node3D"]
+script = ExtResource("main")
+
+[node name="DialogueUI" parent="." instance=ExtResource("dialogue")]
+
+[node name="Flash" type="CanvasLayer" parent="."]
+layer = 50
+
+[node name="White" type="ColorRect" parent="Flash"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="EndingCard" type="CanvasLayer" parent="."]
+visible = false
+layer = 60
+script = ExtResource("card")
+
+[node name="Screen" type="Control" parent="EndingCard"]
+texture_filter = 1
+offset_right = 480.0
+offset_bottom = 270.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Back" type="ColorRect" parent="EndingCard/Screen"]
+offset_left = -2000.0
+offset_top = -2000.0
+offset_right = 2480.0
+offset_bottom = 2270.0
+mouse_filter = 2
+color = Color(0.04, 0.045, 0.1, 1)
+
+[node name="Fim" type="Label" parent="EndingCard/Screen"]
+offset_left = 80.0
+offset_top = 62.0
+offset_right = 160.0
+offset_bottom = 74.0
+scale = Vector2(4, 4)
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+text = "Fim"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="EndingCard/Screen"]
+offset_left = 20.0
+offset_top = 124.0
+offset_right = 460.0
+offset_bottom = 136.0
+theme_override_colors/font_color = Color(0.922, 0.722, 0.247, 1)
+horizontal_alignment = 1
+
+[node name="Summary" type="Label" parent="EndingCard/Screen"]
+offset_left = 60.0
+offset_top = 146.0
+offset_right = 420.0
+offset_bottom = 182.0
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Count" type="Label" parent="EndingCard/Screen"]
+offset_left = 20.0
+offset_top = 206.0
+offset_right = 460.0
+offset_bottom = 218.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="EndingCard/Screen"]
+offset_left = 20.0
+offset_top = 240.0
+offset_right = 460.0
+offset_bottom = 252.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+text = "Enter continua"
+horizontal_alignment = 1

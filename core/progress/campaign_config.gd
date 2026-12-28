@@ -8,6 +8,9 @@ extends Resource
 ## Todos os itens do jogo, para o save achar cada um pelo id.
 @export var items: Array[ItemData] = []
 
+## Quem precisa zerar o jogo para o final verdadeiro abrir.
+@export var heroes_to_finish: Array[StringName] = []
+
 ## Quantas habilidades o herói leva para a luta. O ataque simples não conta.
 @export var equipped_limit: int
 

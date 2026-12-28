@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A velha bomba do portão voltou a funcionar. A fila dobra a ruína. A fila tem asas."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+text = "Boa tarde. Comum, aditivada ou óleo de betume?"
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O dragão pensa. O dragão aponta com a unha. O dragão paga em ouro e não pede desconto."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+text = "Trinta anos de balcão e o cliente mais educado que eu já tive cospe fogo."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Ninguém discute o preço. Ninguém diz \"completa\". E o posto fecha às dezoito."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5")])

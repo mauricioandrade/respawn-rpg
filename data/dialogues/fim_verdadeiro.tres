@@ -1,0 +1,95 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/anderson.tres" id="anderson"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+[ext_resource type="Resource" path="res://data/speakers/binga.tres" id="binga"]
+[ext_resource type="Resource" path="res://data/speakers/daniel.tres" id="daniel"]
+[ext_resource type="Resource" path="res://data/speakers/deus.tres" id="deus"]
+[ext_resource type="Resource" path="res://data/speakers/dodo.tres" id="dodo"]
+[ext_resource type="Resource" path="res://data/speakers/expedito.tres" id="expedito"]
+[ext_resource type="Resource" path="res://data/speakers/gustavo.tres" id="gustavo"]
+[ext_resource type="Resource" path="res://data/speakers/mauricio.tres" id="mauricio"]
+[ext_resource type="Resource" path="res://data/speakers/pedro.tres" id="pedro"]
+[ext_resource type="Resource" path="res://data/speakers/rael.tres" id="rael"]
+[ext_resource type="Resource" path="res://data/speakers/serginho.tres" id="serginho"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "As nove cópias do mundo se encostam, e viram uma só. No salão do Deus, nove pessoas chegam ao mesmo tempo."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Senha 1. Ah. Senhas 1 a 9."
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("binga")
+text = "Boa noite. A gente veio falar com o gerente."
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("dodo")
+text = "O senhor perdeu dez fichas. Dez. Quer me explicar?"
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("daniel")
+text = "O matchmaking desse cara é horrível. Eu falei. Eu falei desde o começo."
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("gustavo")
+text = "Moço, dessa vez quem está devendo é o senhor."
+
+[sub_resource type="Resource" id="fala_7"]
+script = ExtResource("2")
+speaker = ExtResource("serginho")
+text = "Eu posso arrumar este arquivo. Em ordem alfabética. Hoje mesmo."
+
+[sub_resource type="Resource" id="fala_8"]
+script = ExtResource("2")
+speaker = ExtResource("rael")
+text = "Nove pessoas e ninguém foi embora ainda. Acho que eu vou chorar."
+
+[sub_resource type="Resource" id="fala_9"]
+script = ExtResource("2")
+speaker = ExtResource("mauricio")
+text = "Litisconsórcio ativo. Nove autores. O senhor está citado."
+
+[sub_resource type="Resource" id="fala_10"]
+script = ExtResource("2")
+speaker = ExtResource("anderson")
+text = "O sistema dele é de 1926. Já tentou desligar e ligar?"
+
+[sub_resource type="Resource" id="fala_11"]
+script = ExtResource("2")
+speaker = ExtResource("pedro")
+text = "Bora, gente! Todo mundo junto! No três!"
+
+[sub_resource type="Resource" id="fala_12"]
+script = ExtResource("2")
+speaker = ExtResource("deus")
+text = "Está bem. O que vocês querem?"
+
+[sub_resource type="Resource" id="fala_13"]
+script = ExtResource("2")
+speaker = ExtResource("expedito")
+text = "Eu quero que ninguém mais fique esperando."
+
+[sub_resource type="Resource" id="fala_14"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "O Deus olha para as pilhas de papel. Olha para o carimbo. E entrega o carimbo para eles."
+
+[sub_resource type="Resource" id="fala_15"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Os nove dividem a mesa. E a fila, pela primeira vez, anda."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6"), SubResource("fala_7"), SubResource("fala_8"), SubResource("fala_9"), SubResource("fala_10"), SubResource("fala_11"), SubResource("fala_12"), SubResource("fala_13"), SubResource("fala_14"), SubResource("fala_15")])

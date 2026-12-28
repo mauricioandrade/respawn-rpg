@@ -11,6 +11,7 @@ starting_items = Dictionary[ExtResource("2"), int]({
 ExtResource("pocao"): 3
 })
 items = Array[ExtResource("2")]([ExtResource("pocao")])
+heroes_to_finish = Array[StringName]([&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"])
 equipped_limit = 4
 experience_needed = Array[int]([20, 30, 40, 50, 60, 100, 120, 155, 180, 200, 230, 260, 290, 300, 410, 500, 1000, 1200, 1300])
 reference_level = 5

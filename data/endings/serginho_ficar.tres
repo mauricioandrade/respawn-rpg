@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://core/story/ending_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/story/ending_figure.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/fim_serginho_ficar.tres" id="falas"]
+[ext_resource type="Texture2D" path="res://assets/texturas/prateleira.png" id="folha_1"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lata_torta.png" id="folha_2"]
+
+[sub_resource type="Resource" id="figura_1"]
+script = ExtResource("2")
+sheet = ExtResource("folha_1")
+columns = 1
+rows = 1
+sequence = Array[int]([])
+seconds_per_frame = 0.5
+position = Vector3(-4.8, 0, -1.4)
+pixels_per_unit = 22.0
+foot = 0
+is_flipped = false
+
+[sub_resource type="Resource" id="figura_2"]
+script = ExtResource("2")
+sheet = ExtResource("folha_2")
+columns = 1
+rows = 1
+sequence = Array[int]([])
+seconds_per_frame = 0.5
+position = Vector3(1.7, 0, 0.2)
+pixels_per_unit = 22.0
+foot = 0
+is_flipped = false
+
+[resource]
+script = ExtResource("1")
+id = &"ficar"
+title = "Ficar"
+summary = "Serginho ficou e virou dono da filial."
+stage = "res://scenes/world/room_1f.tscn"
+dialogue = ExtResource("falas")
+shows_hero = true
+wears_earth_clothes = false
+hero_position = Vector3(-0.4, 0, 1.4)
+facing = 2
+figures = Array[ExtResource("2")]([SubResource("figura_1"), SubResource("figura_2")])

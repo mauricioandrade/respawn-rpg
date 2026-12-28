@@ -2,6 +2,9 @@ extends Node
 ## Campanha em andamento. Sem herói escolhido (sala aberta direto no editor), nada é salvo.
 
 const SAVE_DIRECTORY: String = "user://saves"
+const ENDINGS_FILE: String = "user://finais.json"
+const ENDING_PATH: String = "res://data/endings/%s.tres"
+const TRUE_ENDING: StringName = &"verdadeiro"
 const ROOM_PATH: String = "res://scenes/world/%s.tscn"
 const GOD_HALL: String = "res://scenes/prologue/god_hall.tscn"
 const FIRST_SPAWN: StringName = &"Start"
@@ -15,6 +18,9 @@ var progress: HeroProgress
 ## Batalha que a cena de batalha deve abrir.
 var battle: BattleRequest
 var saves := SaveRepository.new(SAVE_DIRECTORY)
+## Final que a cena de final deve mostrar.
+var ending: EndingData
+var endings := EndingRepository.new(ENDINGS_FILE)
 
 # Última chegada a uma sala. É para onde se volta ao carregar ou ao perder.
 var _room_id: StringName
@@ -42,6 +48,28 @@ func reset() -> void:
 
 func hero_or_default() -> HeroData:
 	return hero if hero != null else DEFAULT_HERO
+
+
+## O final deste herói. Chamado antes de abrir a cena de final.
+func choose_ending(ending_id: StringName) -> void:
+	ending = load(ENDING_PATH % ("%s_%s" % [hero_or_default().id, ending_id]))
+
+
+func choose_true_ending() -> void:
+	ending = load(ENDING_PATH % TRUE_ENDING)
+
+
+## Marca o final escolhido como visto e devolve o registro atualizado.
+func record_ending() -> EndingRecord:
+	var record: EndingRecord = endings.read()
+	if ending.id == TRUE_ENDING:
+		record.saw_true_ending = true
+	else:
+		record.add(hero_or_default().id, ending.id)
+	var error: Error = endings.write(record)
+	if error != OK:
+		push_error("Não consegui salvar os finais: %s" % error_string(error))
+	return record
 
 
 func camp_heal_ratio() -> float:

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EndingData" format=3]
+
+[ext_resource type="Script" path="res://core/story/ending_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/story/ending_figure.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/fim_binga_voltar.tres" id="falas"]
+
+[resource]
+script = ExtResource("1")
+id = &"voltar"
+title = "Voltar"
+summary = "Binga voltou, fechou o posto e abriu no dia seguinte."
+stage = "res://scenes/prologue/gas_station.tscn"
+dialogue = ExtResource("falas")
+shows_hero = true
+wears_earth_clothes = true
+hero_position = Vector3(-1.6, 0, 1.2)
+facing = 2
