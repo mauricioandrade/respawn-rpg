@@ -21,7 +21,7 @@ const ROUTES: Array[Array] = [
 const WAYS: Array[String] = ["Gate", "Furnace", "Crypt"]
 ## Sala, nome do gigante nela, luta e inimigo.
 const GIANTS: Array[Array] = [
-	["room_5c", "Furnace", &"5c_fornalheiro", &"fornalheiro"],
+	["room_5a", "Stoker", &"5a_fornalheiro", &"fornalheiro"],
 	["room_5e", "Devourer", &"5e_devorador", &"devorador_de_curriculos"],
 	["room_5g", "Superintendent", &"5g_superintendente", &"superintendente_do_abismo"],
 ]
@@ -113,9 +113,8 @@ func test_giants_fight_only_when_challenged(giant: Array = use_parameters(GIANTS
 	assert_eq(encounter.patrol_range, 0.0)
 	assert_true(point.used.has_connections())
 	for hero: StringName in WorldRooms.HEROES:
-		var can_enter: bool = giant[0] != "room_5c" or hero in [&"binga", &"rael", &"anderson"]
 		for line: DialogueLine in encounter.challenge.lines_for(hero):
-			assert_true(not can_enter or line.text_for(hero) != "", "%s sem fala" % hero)
+			assert_ne(line.text_for(hero), "", "%s sem fala" % hero)
 	GameState.progress.clear(giant[2])
 	var quiet := _open(giant[0])
 	assert_false((quiet.get_node("ExaminePoints/%s" % giant[1]) as ExaminePoint).is_active, "vencido, não chama mais")

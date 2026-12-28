@@ -124,9 +124,9 @@ O espelho da 4G vira passagem depois do Rival. O herói chega por volta do níve
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 5A Ponte | 36 x 12 | Sem luta. Fosso de lava, o castelo aceso ao longe e as três entradas. Cada herói abre só a sua, com a habilidade de mapa. A porta de serviço leva à Ala do Óleo |
+| 5A Ponte | 36 x 12 | Fosso de lava com o Fornalheiro dentro, gigante opcional que qualquer herói pode desafiar, o castelo aceso ao longe e as três entradas. Cada herói abre só a sua, com a habilidade de mapa. A porta de serviço leva à Ala do Óleo |
 | 5B Portão da Frente | 24 x 14 | Entrada opcional. Minotauro com Estagiário. Recepção com catracas, crachás que ninguém buscou e o quadro do funcionário do século. O balcão ensina Professor Titular (Dodo), Fim de Expediente (Serginho) ou Até a Falha (Pedro) |
-| 5C Fornalhas | 24 x 14 | Entrada opcional. Cobrador com Estagiário. Caldeiras alimentadas a relatório, esteira e canos. A caldeira ensina Completa Aí (Binga), Deu Match (Rael) ou Coquetel CMYK (Anderson). No fundo, o Fornalheiro, gigante opcional |
+| 5C Fornalhas | 24 x 14 | Entrada opcional. Cobrador com Estagiário. Caldeiras alimentadas a relatório, esteira e canos. A caldeira ensina Completa Aí (Binga), Deu Match (Rael) ou Coquetel CMYK (Anderson) |
 | 5D Cripta | 24 x 14 | Entrada opcional. Duas Caveiras. Arquivo de quem nunca se aposentou, em gavetas que são túmulos. A gaveta aberta ensina Conta Smurf (Daniel), Flecha Perdida (Gustavo) ou Pena Perpétua (Mauricio) |
 | 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Estagiário com Caveira; Cobrador com Estagiário. Entre as baias, o Devorador de Currículos, gigante opcional |
 | 5F Fogueira | 16 x 12 | Fogueira, última filial do Cogu e o mural com recados dos outros oito heróis |

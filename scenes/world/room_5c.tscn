@@ -24,8 +24,6 @@
 [ext_resource type="Resource" path="res://data/enemies/cobrador_de_metas.tres" id="cobrador_de_metas_tres"]
 [ext_resource type="Resource" path="res://data/enemies/estagiario_do_inferno.tres" id="estagiario_do_inferno_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
-[ext_resource type="Resource" path="res://data/enemies/fornalheiro.tres" id="fornalheiro_tres"]
-[ext_resource type="Resource" path="res://data/dialogues/5c_fornalheiro.tres" id="5c_fornalheiro_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5c_png")
@@ -409,20 +407,6 @@ lesson = ExtResource("5c_licao_tres")
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.8, 0, 2)
 id = &"5c_fornalhas"
 enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("cobrador_de_metas_tres"), ExtResource("estagiario_do_inferno_tres")])
-
-[node name="Furnace" type="Marker3D" parent="ExaminePoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -1.9)
-script = ExtResource("examine_point_gd")
-action = "Desafiar"
-radius = 2.4
-
-[node name="Furnace" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, -3.6)
-id = &"5c_fornalheiro"
-enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("fornalheiro_tres")])
-patrol_range = 0.0
-challenge = ExtResource("5c_fornalheiro_tres")
-wake_point = NodePath("../../ExaminePoints/Furnace")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 1.7)

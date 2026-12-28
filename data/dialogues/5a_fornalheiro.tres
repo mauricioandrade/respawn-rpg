@@ -14,8 +14,14 @@ text = "Trezentos anos queimando relatório. Ninguém nunca leu um. Nem eu."
 script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
 &"binga": "Fogo no peito e chaminé nas costas. Amigo, você precisa é de uma revisão.",
+&"dodo": "Queimou relatório sem ler? Eu passo o ano lendo. Que inveja.",
+&"daniel": "Chefe de lava na porta do castelo. Isso é cilada para quem não salvou.",
+&"gustavo": "Moço, se for queimar papel, eu tenho uns boletos aqui.",
+&"serginho": "Chama acesa e papel perto. O fiscal ia ter um infarto.",
 &"rael": "Um peito que queima há séculos. Finalmente alguém me entende.",
-&"anderson": "Superaquecimento crônico. Desliga, espera dez segundos e liga de novo."
+&"mauricio": "Queima de arquivo. Literal. Nunca foi tão fácil escrever uma denúncia.",
+&"anderson": "Superaquecimento crônico. Desliga, espera dez segundos e liga de novo.",
+&"pedro": "Isso é que é queimar caloria! Mas alonga antes, que a lombar está torta."
 })
 
 [sub_resource type="Resource" id="fala_3"]

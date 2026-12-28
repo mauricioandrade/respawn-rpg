@@ -234,17 +234,17 @@ Três lutas fora do caminho, que só começam quando o herói desafia. Não dá 
 
 | Herói | Fornalheiro | Devorador de Currículos | Superintendente do Abismo |
 |---|---|---|---|
-| Dodo | não entra | 53% e 74% | 70% e 79% |
+| Dodo | 27% e 58% | 53% e 74% | 70% e 79% |
 | Binga | 97% e 99% | 97% e 99% | 48% e 76% |
-| Daniel | não entra | 51% e 65% | 25% e 33% |
-| Gustavo | não entra | 93% e 99% | 69% e 77% |
-| Serginho | não entra | 80% e 87% | 71% e 81% |
+| Daniel | 13% e 57% | 51% e 65% | 25% e 33% |
+| Gustavo | 84% e 91% | 93% e 99% | 69% e 77% |
+| Serginho | 75% e 87% | 80% e 87% | 71% e 81% |
 | Rael | 99% e 98% | 95% e 98% | 93% e 97% |
-| Mauricio Joker | não entra | 75% e 96% | 74% e 87% |
+| Mauricio Joker | 74% e 86% | 75% e 96% | 74% e 87% |
 | Anderson Cagnin | 38% e 71% | 53% e 79% | 67% e 67% |
-| Pedro Polises | não entra | 85% e 96% | 79% e 93% |
+| Pedro Polises | 89% e 95% | 85% e 96% | 79% e 93% |
 
-O Fornalheiro fica nas Fornalhas, onde só entram Binga, Rael e Anderson.
+O Fornalheiro fica no fosso da Ponte, na chegada. Quem o enfrenta logo ali, no nível 17 e ainda sem a última habilidade, tem bem menos chance: ele é para voltar depois.
 
 - **Fornalheiro:** derrama óleo e acende com o golpe forte. O fogo cura 1% da vida dele por turno.
 - **Devorador de Currículos:** tranca a última habilidade usada e se cura com parte do dano que causa.

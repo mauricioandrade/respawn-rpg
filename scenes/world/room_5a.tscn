@@ -42,6 +42,10 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/furnace_gate.tscn" id="furnace_gate_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/5a_cripta.tres" id="5a_cripta_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/crypt_gate.tscn" id="crypt_gate_tscn"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Resource" path="res://data/enemies/fornalheiro.tres" id="fornalheiro_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/5a_fornalheiro.tres" id="5a_fornalheiro_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5a_png")
@@ -574,7 +578,7 @@ target_spawn = &"FromLeft"
 shape = SubResource("exit_shape")
 
 [node name="Moat" type="Marker3D" parent="ExaminePoints"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11, 0, -2.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -8.2, 0, -2.9)
 script = ExtResource("examine_point_gd")
 data = ExtResource("fosso_de_lava_tres")
 radius = 2
@@ -659,6 +663,20 @@ shape = SubResource("route_shape")
 
 [node name="FromCrypt" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 15.2, 0, -3.8)
+
+[node name="Stoker" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, -2.2)
+script = ExtResource("examine_point_gd")
+action = "Desafiar"
+radius = 2.4
+
+[node name="Stoker" parent="Encounters" node_paths=PackedStringArray("wake_point") instance=ExtResource("encounter_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, -0.5, -6.2)
+id = &"5a_fornalheiro"
+enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("fornalheiro_tres")])
+patrol_range = 0.0
+challenge = ExtResource("5a_fornalheiro_tres")
+wake_point = NodePath("../../ExaminePoints/Stoker")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.7)
