@@ -4,6 +4,9 @@ extends Node3D
 
 const MUSIC: AudioStream = preload("res://assets/musica/titulo.ogg")
 const HERO_SELECT: String = "res://scenes/ui/hero_select.tscn"
+const ENDING: String = "res://scenes/endings/ending.tscn"
+## Quantas linhas cabem no painel do jeito que ele foi desenhado.
+const MENU_ROWS: int = 4
 const SWAY: float = 0.35
 const SWAY_SPEED: float = 0.25
 const LOGO_SECONDS: float = 1.1
@@ -17,6 +20,7 @@ var continue_campaign: Callable = _continue_campaign
 var choose_hero: Callable = SceneRouter.go_to_scene.bind(HERO_SELECT)
 var quit: Callable = _quit
 var open_options: Callable = Options.open
+var show_true_ending: Callable = _show_true_ending
 
 var _hero: HeroData
 var _mode: ModeData
@@ -27,6 +31,7 @@ var _time: float = 0.0
 
 @onready var _camera: Camera3D = $Camera3D
 @onready var _logo: Control = $Screen/Logo
+@onready var _menu: Control = $Screen/Menu
 @onready var _list: RowList = $Screen/Menu/List
 
 
@@ -38,11 +43,16 @@ func _ready() -> void:
 		var level: String = ", nível %d" % _save.progress.level if _save.progress != null else ""
 		texts.append("Continuar: %s%s" % [_hero.display_name, level])
 		_actions.append(func() -> void: continue_campaign.call(_hero, _mode, _save))
+	# Zerou com os nove: o final verdadeiro abre, e dá para rever quando quiser.
+	if GameState.endings.read().has_all(GameState.CONFIG.heroes_to_finish):
+		texts.append("Final verdadeiro")
+		_actions.append(func() -> void: show_true_ending.call())
 	texts.append_array(["Novo jogo", "Opções", "Sair"])
 	_actions.append_array([func() -> void: choose_hero.call(), func() -> void: open_options.call(), func() -> void: quit.call()])
 	var enabled: Array[bool] = []
 	enabled.resize(texts.size())
 	enabled.fill(true)
+	_menu.offset_top -= RowList.ROW * maxi(0, texts.size() - MENU_ROWS)
 	_list.show_rows(texts, enabled)
 	_list.chosen.connect(_on_chosen)
 	_reveal_logo()
@@ -88,6 +98,11 @@ func _on_chosen(index: int) -> void:
 func _continue_campaign(hero: HeroData, mode: ModeData, save: SaveData) -> void:
 	GameState.begin(hero, mode, save.progress)
 	SceneRouter.go_to_room(GameState.room_path(save.room_id), save.spawn, Facing.Direction.DOWN)
+
+
+func _show_true_ending() -> void:
+	GameState.choose_true_ending()
+	SceneRouter.go_to_scene(ENDING)
 
 
 func _quit() -> void:

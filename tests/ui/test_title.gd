@@ -8,6 +8,7 @@ var _chosen: Array = []
 
 func before_each() -> void:
 	GameState.saves = SaveRepository.new(DIRECTORY)
+	GameState.endings = EndingRepository.new(DIRECTORY.path_join("finais.json"))
 	_chosen = []
 
 
@@ -17,6 +18,7 @@ func after_each() -> void:
 			DirAccess.remove_absolute(DIRECTORY.path_join(file))
 		DirAccess.remove_absolute(DIRECTORY)
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
+	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
 
 
 func _open() -> TitleScreen:
@@ -25,6 +27,7 @@ func _open() -> TitleScreen:
 		_chosen = [hero.id, mode.id, save.room_id]
 	screen.choose_hero = func() -> void: _chosen = ["escolher"]
 	screen.open_options = func() -> void: _chosen = ["opções"]
+	screen.show_true_ending = func() -> void: _chosen = ["final verdadeiro"]
 	screen.quit = func() -> void: _chosen = ["sair"]
 	add_child_autofree(screen)
 	return screen
@@ -76,3 +79,20 @@ func test_broken_saves_are_not_offered() -> void:
 	file.store_string("{")
 	file.close()
 	assert_eq(_rows(_open()), ["Novo jogo", "Opções", "Sair"])
+
+
+func test_true_ending_is_offered_after_the_nine() -> void:
+	var record := EndingRecord.new()
+	for hero: StringName in GameState.CONFIG.heroes_to_finish.slice(1):
+		record.add(hero, &"voltar")
+	GameState.endings.write(record)
+	assert_does_not_have(_rows(_open()), "Final verdadeiro")
+	record.add(GameState.CONFIG.heroes_to_finish[0], &"ficar")
+	GameState.endings.write(record)
+	_save(&"binga", 2)
+	var screen := _open()
+	assert_eq(_rows(screen), ["Continuar: Binga, nível 2", "Final verdadeiro", "Novo jogo", "Opções", "Sair"])
+	var list: RowList = screen.get_node("Screen/Menu/List")
+	assert_lte(list.position.y + RowList.ROW * 5, (screen.get_node("Screen/Menu") as Control).size.y, "as cinco linhas cabem no painel")
+	_press(screen, [&"move_down", &"ui_accept"])
+	assert_eq(_chosen, ["final verdadeiro"])

@@ -16,6 +16,7 @@ func before_all() -> void:
 
 func before_each() -> void:
 	GameState.saves = SaveRepository.new(DIRECTORY)
+	GameState.endings = EndingRepository.new(DIRECTORY.path_join("finais.json"))
 	_clear()
 	_chosen = []
 	_screen = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
@@ -32,6 +33,7 @@ func after_all() -> void:
 	_clear()
 	DirAccess.remove_absolute(DIRECTORY)
 	GameState.saves = _original_saves
+	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
 	GameState.reset()
 
 
@@ -184,3 +186,16 @@ func test_the_mode_description_stays_clear_of_the_hint() -> void:
 	var hint_width: float = font.get_string_size(screen._hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 8).x
 	var hint_left: float = screen._hint.position.x + (screen._hint.size.x - hint_width) / 2.0
 	assert_gt(hint_left, screen._description.position.x + screen._description.size.x)
+
+
+func test_finished_heroes_carry_the_badge() -> void:
+	var record := EndingRecord.new()
+	record.add(&"dodo", &"voltar")
+	GameState.endings.write(record)
+	var screen: HeroSelect = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
+	add_child_autofree(screen)
+	var finished: Array = screen.get_node("Screen/Columns").get_children().map(
+		func(column: Control) -> bool:
+			return column.get_children().any(func(part: Node) -> bool: return part is Label and part.text == HeroSelect.FINISHED)
+	)
+	assert_eq(finished, HEROES.map(func(id: StringName) -> bool: return id == &"dodo"))

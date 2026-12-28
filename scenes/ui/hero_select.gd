@@ -17,6 +17,8 @@ const CONTINUE: String = "Continuar"
 const NEW_CAMPAIGN: String = "Nova campanha"
 const KEEP: String = "Não"
 const ERASE: String = "Sim"
+## Sobre a cabeça de quem já chegou a um final.
+const FINISHED: String = "Zerado"
 const TITLE: String = "res://scenes/ui/title.tscn"
 
 @export var heroes: Array[HeroData] = []
@@ -33,6 +35,7 @@ var _option_index: int = 0
 var _options: Array[String] = []
 var _save: SaveResult
 var _hero_names: Array[Label] = []
+var _endings: EndingRecord = GameState.endings.read()
 ## Primeiro herói à vista. A fila anda quando a escolha sai da tela.
 var _first: int = 0
 var _is_leaving: bool = false
@@ -103,6 +106,14 @@ func _add_column(index: int) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	column.add_child(label)
 	_hero_names.append(label)
+	if _endings.has_finished(heroes[index].id):
+		var badge := Label.new()
+		badge.text = FINISHED
+		badge.position = Vector2(x - 60, 26)
+		badge.size = Vector2(120, 8)
+		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		badge.add_theme_color_override("font_color", GOLD)
+		column.add_child(badge)
 	var click_area := Control.new()
 	click_area.position = Vector2(x - 60, 32)
 	click_area.size = Vector2(120, 124)
