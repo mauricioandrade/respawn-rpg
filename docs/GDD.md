@@ -156,6 +156,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Generais (região 5):** os golpes tiram uma parte da vida do herói, e não um valor fixo. Defender corta pela metade e evita o estado e o roubo que vêm junto.
 - **Roubo de moedas (região 5):** o general leva parte das moedas e se cura um pouco. Elas voltam com a vitória; na derrota, somem.
 - **Estados dos generais (região 5):** Frost (10% a mais de dano recebido), Lentidão (uma ação a menos), Abalado (o próximo golpe 25% mais fraco), Tonto (golpes 25% mais fracos), Serra Cega (o ataque básico não corta e as habilidades caem 20%), Ruptura e Farpas (perda de vida no fim do turno). O jogo explica cada um quando ele cai.
+- **Rei Demônio (região 5):** muda de aparência a cada etapa. Na segunda, proíbe itens e põe fogo no café do chão; o Banco de Horas dele cresce a cada uso. Na terceira, faz uma oferta e ataca o recurso próprio do herói (Autoridade, Tilt, Dívida, Estoque, marcas, Pena, tinta, cartas ou magia). Defender evita.
 - **Uma vez por luta (região 5):** a última habilidade de cada herói só pode ser usada uma vez em cada luta. O menu avisa.
 - **Proibições:** um chefe pode mudar de golpes por etapa de vida e proibir itens, habilidades ou Defender. O ataque básico nunca é proibido, e a etapa só muda no fim do turno.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.
@@ -187,7 +188,9 @@ A primeira de cada herói já está no jogo. Na região 1 só o Binga consegue c
 ## Zerar mais de uma vez
 - Cada herói tem save próprio.
 - Zerar com um libera uma lembrança para os outros.
-- Zerar com os nove libera o final verdadeiro.
+- Depois do Rei, o Deus oferece **voltar** ou **ficar**: dois finais por herói. O save continua antes da escolha, então dá para ver o outro.
+- Os finais vistos ficam em `user://finais.json`, separados das campanhas. Quem já chegou ao fim aparece como "Zerado" na escolha de herói.
+- Zerar com os nove libera o **final verdadeiro**: ele toca sozinho depois do nono, e fica no menu da tela de início para rever.
 
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.

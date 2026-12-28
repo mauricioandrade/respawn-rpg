@@ -92,6 +92,11 @@ Os inimigos comuns da região 5 (Estagiário do Inferno, Minotauro da Segurança
 
 Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. Os efeitos das últimas habilidades dos heróis saem de `tools/efeitos_castelo.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
 
+O Rei Demônio, em três folhas, uma por etapa, e o Expedito também saem de `tools/generais.py`, com os retratos. A antessala e o trono saem de `tools/castelo.py`, e a luta usa `scenes/battle/battle_trono.tscn`.
+
+## Finais
+O dragão, as placas, a lata torta, a muda, a mesa do posto e o relógio das 18:01 saem de `tools/finais.py`. Cada final é um `.tres` em `data/endings/`: ele pega emprestado o cenário de um prólogo ou de uma sala, sem inimigos nem interface, e põe as figuras dele por cima. O Expedito é inventado, sem referência em ninguém.
+
 ## Regerar
 ```
 python3 -m venv .venv && . .venv/bin/activate
@@ -101,7 +106,7 @@ pip install -r tools/requirements.txt
 Quem retocar um sprite à mão deve tirá-lo do script, senão a próxima geração apaga o retoque.
 
 ## Falta criar
-Animação de queda, ataque com roupa da Terra, Rei Demônio, demais NPCs, ícones.
+Animação de queda, ataque com roupa da Terra, demais NPCs, ícones.
 
 ## Som
 Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/batalha/`, e os do mapa, de `tools/sons_mundo.py` para `assets/sons/mundo/`. As peças de síntese ficam em `tools/sintese.py`. São sintetizados do zero, sem gravação de terceiros, e todos têm o mesmo volume percebido; a tabela `SOFTER` de cada arquivo diz quais ficam mais baixos.

@@ -54,7 +54,7 @@ Inimigos aparecem no mapa e podem ser evitados. De 6 a 8 batalhas por região, n
 - **Mecânica:** as quatro anteriores combinadas, uma por ala. Nenhuma regra nova para o jogador aprender.
 - **Rotas:** três entradas, cada uma de três heróis. Portão: Dodo, Serginho e Pedro. Fornalhas: Binga, Rael e Anderson. Cripta: Daniel, Gustavo e Mauricio.
 - **Generais:** nove, um por herói, antes do Rei.
-- **Chefe, Rei Demônio:** 3 fases. A última muda de acordo com o herói.
+- **Chefe, Rei Demônio:** três etapas, cada uma com uma aparência. Entrevista, de paletó; Hora Extra, de camisa e com café inflamável no chão; Contraproposta, já com o uniforme de frentista, com uma oferta e um golpe contra o recurso de cada herói.
 
 ## Primeira região, sala a sala
 Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
@@ -130,7 +130,9 @@ O espelho da 4G vira passagem depois do Rival. O herói chega por volta do níve
 | 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Estagiário com Caveira; Cobrador com Estagiário |
 | 5F Fogueira | 16 x 12 | Fogueira, última filial do Cogu e o mural com recados dos outros oito heróis |
 | 5G Ala da Guarda | 36 x 14 | Minotauro com Caveira, Minotauro com Cobrador e o Gerente de Garras, a Prova da região. No fim, a porta de nove fechaduras do General, que abre depois do Gerente |
-| 5H Sala do General | 28 x 14 | Fogueira na entrada e o general de quem está jogando. A decoração muda com o herói: posto (Binga), sala de aula (Dodo), arena de jogo (Daniel), mural de cobrança (Gustavo), estoque e fila do INSS (Serginho), serraria (Rael), tribunal (Mauricio), assistência técnica (Anderson) ou academia (Pedro). No fundo, a porta da antessala, ainda trancada |
+| 5H Sala do General | 28 x 14 | Fogueira na entrada e o general de quem está jogando. A decoração muda com o herói: posto (Binga), sala de aula (Dodo), arena de jogo (Daniel), mural de cobrança (Gustavo), estoque e fila do INSS (Serginho), serraria (Rael), tribunal (Mauricio), assistência técnica (Anderson) ou academia (Pedro). No fundo, a porta da antessala, que abre depois do general |
+| 5I Antessala | 24 x 14 | A última fogueira. Rádio de pilha tocando uma estação da Terra, uniforme de frentista passado e nove fichas na mesa. Ler o crachá revela quem é o Rei e abre a porta do trono |
+| 5J Trono | 28 x 14 | O Rei Demônio, num trono feito de bomba de gasolina. Depois da luta, o Expedito aparece de uniforme, e o Deus oferece a escolha do final. Quem ficar pensando pode falar com ele de novo |
 
 ## Checklist de sala
 - [ ] Dá para entender para onde ir em 3 segundos, pela luz ou por um marco

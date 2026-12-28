@@ -224,7 +224,27 @@ Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% e
 | Hepson (Anderson) | 520 |
 | Cariri (Pedro) | 520 |
 
-O Rei Demônio ainda não existe.
+### Rei Demônio
+`tests/simulation/test_king_fight.gd` joga a luta com cada herói no nível 20, descansado na fogueira da 5I, com três poções e a última habilidade. Vitórias do jogador simulado:
+
+| Herói | História | Aventura | Isekai Raiz | Vida do Rei |
+|---|---|---|---|---|
+| Dodo | 97% | 48% | 26% | 475 |
+| Binga | 96% | 50% | 9% | 950 |
+| Daniel | 100% | 45% | 30% | 525 |
+| Gustavo | 95% | 47% | 30% | 705 |
+| Serginho | 97% | 50% | 32% | 600 |
+| Rael | 100% | 50% | 10% | 640 |
+| Mauricio Joker | 100% | 45% | 22% | 635 |
+| Anderson Cagnin | 100% | 45% | 18% | 675 |
+| Pedro Polises | 100% | 44% | 28% | 635 |
+
+A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador simulado erra uma jogada a cada quatro; quem presta atenção aos avisos vence mais.
+
+- **A vida muda com o herói** porque o dano dos nove é muito diferente. Os golpes e as etapas são os mesmos, em `data/enemies/rei/`; cada `data/enemies/rei_<herói>.tres` traz só a vida e a oferta daquele herói.
+- **Confere o Relógio** não dá dano. É a folga de cada ciclo, para curar ou preparar o próximo golpe.
+- **Os itens são proibidos na Hora Extra.** Vale entrar nela com a vida alta.
+- **Quem perde** volta para a 5I com os itens que gastou. As moedas roubadas somem.
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|

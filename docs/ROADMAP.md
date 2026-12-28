@@ -28,7 +28,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **6c. Rael, Mauricio, Anderson e Pedro.** Em duas partes.
     - [x] **Parte 1, Rael e Mauricio:** regras de marcas, maldições e Rotação, prólogos da serraria e da mesa de estudos com escolhas de fala, inícios próprios, rotas com Corte Final e Prisão Preventiva, e as fusões Pé na Bunda e Trânsito em Julgado.
     - [x] **Parte 2, Anderson e Pedro:** regras de tintas, doses e cartas, prólogos da loja de impressoras e da academia, inícios próprios, rotas com Fórmula Verde e Mais Uma Repetição, e as fusões Tinta Preta e Chuva de Cartas.
-- [ ] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os nove antes de passar para a próxima.
+- [x] **7. Regiões 2 a 5.** Uma por vez, jogáveis com os nove antes de passar para a próxima.
   - [x] **7a. Região 2, Vila do Recreio.** Em duas partes.
     - [x] **Parte 1:** magia que se interrompe, ajuda entre inimigos, veneno e proibições por etapa; quatro inimigos, a Diretora Espectral e as sete salas comuns, do portão à Diretoria, com falas dos nove.
     - [x] **Parte 2:** três rotas compartilhadas (Biblioteca, Laboratório e Quadra), uma habilidade nova por herói e o balanceamento final da região.
@@ -39,11 +39,11 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **7c. Região 4, Torre dos Espíritos.** Em duas partes.
     - [x] **Parte 1:** escudo, sopro de magia, habilidade trancada e espelho; cinco inimigos, o Rival de cada herói, as sete salas comuns com falas dos nove e a música da torre.
     - [x] **Parte 2:** três rotas compartilhadas (Arquivo Morto, Elevador e Portaria), uma habilidade nova por herói e o balanceamento final da região.
-  - [ ] **7d. Região 5, Castelo do Rei Demônio.** Em quatro partes.
+  - [x] **7d. Região 5, Castelo do Rei Demônio.** Em quatro partes.
     - [x] **Parte 1:** cinco inimigos, a ponte, a Ala do Óleo, a fogueira com o mural e a Ala da Guarda, com falas dos nove e a música do castelo.
     - [x] **Parte 2:** os nove generais, um por herói, com golpes que tiram parte da vida, roubo de moedas e estados novos, e a sala deles, decorada para cada um.
     - [x] **Parte 3:** as três entradas (Portão, Fornalhas e Cripta), a última habilidade de cada herói, que vale uma vez por luta, e os generais medidos de novo.
-    - [ ] **Parte 4:** o Rei Demônio e os finais.
+    - [x] **Parte 4:** a antessala, o trono, o Rei Demônio em três etapas, a escolha entre voltar e ficar, os dezoito finais e o verdadeiro, que abre depois dos nove.
 - [ ] **8. Acabamento.** Em três partes.
   - [x] **8a. Exportação:** pacotes de Windows e Linux por `tools/exportar.sh`, com ícone, instruções e licenças.
   - [x] **8b. Som.** Em três partes.

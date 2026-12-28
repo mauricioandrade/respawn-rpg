@@ -35,15 +35,15 @@ O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles de
 | Dodo | Falhou como professor | Ensinar também é proteger |
 | Binga | É só mais um no turno | Sempre foi ele que manteve tudo funcionando |
 | Daniel | O problema são os outros | Ele era parte do problema, e pode mudar |
-| Gustavo | *a definir* | *a definir* |
-| Serginho | *a definir* | *a definir* |
-| Rael | *a definir* | *a definir* |
-| Mauricio | *a definir* | *a definir* |
-| Anderson | *a definir* | *a definir* |
-| Pedro | *a definir* | *a definir* |
+| Gustavo | Escapar é a única saída | Dá para parar de correr e olhar para trás |
+| Serginho | Se estiver tudo no lugar, ele está bem | Pode ir embora com uma lata torta |
+| Rael | Só vale se alguém gostar dele | Ele já é boa companhia |
+| Mauricio | Só mais uma questão e aí ele descansa | Descansar também é dever |
+| Anderson | Tudo tem conserto, menos ele parar | Nem todo defeito é culpa do técnico |
+| Pedro | Ajuda é uma coisa que ele dá | Ele também pode pedir |
 
-## Virada [sugestão]
-O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele.
+## Virada
+O Rei Demônio também veio da Terra. Foi o primeiro convocado, venceu e nunca conseguiu voltar. A bomba de gasolina da região 1 é dele. Detalhes em "O Rei Demônio".
 
 ## Os nove generais demônio
 Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e pares estão definidos. História, falas e habilidades quem cria é o autor; o que ele pediu para sugerir está marcado.
@@ -120,10 +120,112 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - As imagens ficam em `referencias/generais/`, fora do repositório.
 - São caricaturas: parecidas de propósito, para reconhecer na hora, mas com desenho nosso em pixel art, não cópia. É tudo ficção.
 
-## Finais [sugestão]
-1. **Voltar:** o herói acorda segundos antes de morrer, lembrando de tudo.
-2. **Ficar:** Dodo abre uma escola, Binga abre um posto para dragões, Daniel treina um time. Os dos outros seis estão a definir.
-3. **Verdadeiro** (zerar com os nove): as cópias do mundo se juntam e os nove vão cobrar satisfação do Deus.
+## O Rei Demônio
+Na Terra ele se chamava **Expedito** e era frentista do turno da noite, no mesmo posto do Binga, muito antes dele. Foi o primeiro convocado. Venceu o Rei Demônio da época e pediu para voltar, mas o Deus tinha perdido a ficha dele. Enquanto esperava, sentou na cadeira vazia. O tempo corre diferente entre os dois mundos: a espera já tem três séculos. Ele não é mau, é alguém que nunca bateu o ponto de saída e não aceita que outro saia antes.
+
+### Antessala
+Um rádio toca uma estação da Terra. Na parede, o uniforme de frentista dele, passado. Na mesa, nove fichas: a de cada herói. Três objetos para examinar e, no último, a revelação:
+- Aviso: "Crachá número 1. Nome: Expedito. Cargo: frentista. Data de saída: em branco."
+- Deus: "Ah. Você achou. Eu ia te contar. Eu ia contar para ele também."
+
+| Herói | O que diz ao descobrir |
+|---|---|
+| Binga | "Turno da noite, posto da rodovia. Eu fiquei com o armário dele. Nunca abriram a parte de cima." |
+| Dodo | "Trezentos anos esperando alguém responder à chamada. E ninguém disse o nome dele." |
+| Daniel | "Ele zerou o jogo e não apareceu a tela final. Eu também ia virar o chefe." |
+| Gustavo | "Moço, esse aí é o único aqui que não deve. Ficaram devendo para ele." |
+| Serginho | "Ninguém rendeu ele no turno. Trezentos anos. Eu reclamei de dez minutos." |
+| Rael | "Ele deixou o rádio ligado para ter alguém falando. Eu também faço isso." |
+| Mauricio | "Prisão sem sentença e sem prazo. O réu desta sala não é ele." |
+| Anderson | "Pedido na fila de impressão há três séculos. Ninguém foi ver por que não saiu." |
+| Pedro | "Ele está segurando essa barra sozinho desde o começo. Ninguém fica sozinho no supino!" |
+
+### A luta
+Três etapas. Todo golpe de 35% ou mais é avisado um turno antes, e Defender corta pela metade.
+
+**1. Entrevista** (da vida cheia até 65%): "Sente-se. Me fale um pouco sobre você."
+- **Fale Sobre Você:** 18% de dano. É o golpe comum.
+- **Pretensão Salarial:** 15% de dano e leva 15% das moedas.
+- **Dinâmica de Grupo:** magia, dá para interromper. 35% de dano.
+- **Qual É o Seu Maior Defeito?:** avisado. 40% de dano.
+- **Confere o Relógio:** não dá dano. Uma vez por ciclo, em todas as etapas, ele para e olha a hora.
+
+**2. Hora Extra** (de 65% até 30%): "Ninguém sai antes de mim." Itens proibidos.
+- **Cafezinho:** 10% de dano e derrama café no chão, que pega fogo igual a óleo.
+- **Queima de Arquivo:** 20% de dano e acende o café.
+- **Banco de Horas:** 12% de dano, e mais 4% a cada vez que ele repete.
+- **Virar a Noite:** avisado. 45% de dano.
+
+**3. Contraproposta** (abaixo de 30%): "Então me diz. O que falta para você ficar?" Os itens voltam.
+- **Aperto de Mão:** 20% de dano. É o golpe comum.
+- **Contraproposta:** avisado. 15% de dano e ataca o recurso do herói. Defender evita.
+- **Assina Aqui:** avisado. 50% de dano.
+
+| Herói | A proposta dele | Nome do golpe e o que faz |
+|---|---|---|
+| Binga | "Gerente do posto. Sala com ar-condicionado." | **Racionamento:** tira 12 de magia, e dói mais se não houver |
+| Dodo | "Uma turma que presta atenção. Trinta alunos, em silêncio." | **Conselho de Classe:** zera a Autoridade |
+| Daniel | "Um time que nunca erra. Você nem precisa jogar." | **Derrota Automática:** sobe o Tilt em 40 |
+| Gustavo | "Eu pago tudo. Você só fica me devendo." | **Refinanciamento:** sobe a Dívida em 30 |
+| Serginho | "Um estoque onde nada sai do lugar. Nunca." | **Inventário Surpresa:** esvazia o Estoque |
+| Rael | "Alguém que nunca vai embora. Está no contrato." | **Só Colegas:** fecha todas as marcas de sangramento dele |
+| Mauricio | "Cargo vitalício. Sem prova, sem edital." | **Indulto:** corta a Pena dele pela metade |
+| Anderson | "Uma impressora que nunca trava." | **Suprimento em Falta:** esvazia a tinta mais cheia |
+| Pedro | "Resultado sem treino. Assina e o shape aparece." | **Dia de Descanso:** descarta a carta mais forte da mão |
+
+### A última fala
+- Rei: "Que horas são?"
+- Herói, comum aos nove: "Dezoito horas. Pode ir, Expedito."
+- Rei: "Alguém apaga a luz?"
+- Aviso: "O relógio de ponto do castelo volta a andar."
+
+## Finais
+Depois da luta, o Deus acha a ficha perdida e oferece uma escolha: **voltar** ou **ficar**. O Expedito enfim volta para casa nos três finais.
+
+### 1. Voltar
+O herói acorda segundos antes de morrer, lembrando de tudo.
+
+| Herói | O que muda |
+|---|---|
+| Binga | O cliente diz "completa". Binga desliga a bomba na chave geral, tira o boné e diz: "Fechado. Volta amanhã." No armário, na parte de cima, tem um crachá: Expedito. |
+| Dodo | Vem a primeira pergunta do ano. Ele desce da cadeira antes de responder. A turma toda olha. "Muito bem. Agora, sim, vamos começar." |
+| Daniel | Tela de derrota. Ele respira, abre o chat e escreve: "a culpa foi minha, gg". Alguém responde: "bora outra?" |
+| Gustavo | Atrás do esconderijo, larga a pedra no chão e sai com as mãos para cima. "Moço, vamos conversar. Dá para parcelar?" |
+| Serginho | A latinha torta está lá embaixo. Ele olha, sofre, apaga a luz e vai embora. Dezoito horas. |
+| Rael | Passa a mulher casada. Ele abre a boca, fecha e volta para a serra. No fim do dia, planta uma muda na porta da serraria. |
+| Mauricio | O relógio marca três da manhã. "Só mais uma." Ele fecha a apostila, tira os óculos pela primeira vez no jogo e dorme. |
+| Anderson | O raio cai. A impressora está fora da tomada. Ele sorri: "Desliguei. Não liguei de novo." |
+| Pedro | Mais um disco na barra. Ele para, olha em volta e chama: "Ô, amigo! Me dá uma ajuda aqui?" |
+
+### 2. Ficar
+| Herói | O que ele faz naquele mundo |
+|---|---|
+| Binga | Abre um posto para dragões. Placa na entrada: "É proibido soltar fogo perto da bomba." Não há filas: ninguém discute com ele. |
+| Dodo | Abre uma escola. A Diretora Espectral cuida da disciplina, e as gosmas sentam na frente. Todo mundo faz pergunta. |
+| Daniel | Treina um time de fantasmas. Perdem as dez primeiras. Ele não xinga ninguém. Na décima primeira, ganham. |
+| Gustavo | Abre uma casa de empréstimo que não cobra juros nem corre atrás. "Paga quando der, uai. Eu sei como é." Vai à falência todo mês e reabre. |
+| Serginho | Vira dono da filial do Cogu. Prateleiras no prumo e, na entrada, uma lata torta de propósito. A loja fecha às dezoito. |
+| Rael | Refloresta a serraria com o Tokinho. Não procura ninguém. Um dia, alguém pede ajuda para carregar uma muda, e a tela escurece ali. |
+| Mauricio | Vira juiz da Vila. A primeira sentença: todo mundo descansa aos domingos, ele também. Cumpra-se. |
+| Anderson | Fica no castelo para consertar tudo. A primeira página que sai limpa diz "OK". Ele emoldura. |
+| Pedro | Abre uma academia. Tem minotauro, esqueleto e dragão. Só uma regra na parede: ninguém treina sozinho. |
+
+### 3. Verdadeiro (zerar com os nove)
+As nove cópias do mundo se juntam no salão do Deus. É a primeira vez que os nove se veem.
+- Deus: "Senha 1. Ah. Senhas 1 a 9."
+- Binga: "Boa noite. A gente veio falar com o gerente."
+- Dodo: "O senhor perdeu dez fichas. Dez. Quer me explicar?"
+- Daniel: "O matchmaking desse cara é horrível. Eu falei. Eu falei desde o começo."
+- Gustavo: "Moço, dessa vez quem está devendo é o senhor."
+- Serginho: "Eu posso arrumar este arquivo. Em ordem alfabética. Hoje mesmo."
+- Rael: "Nove pessoas e ninguém foi embora ainda. Acho que eu vou chorar."
+- Mauricio: "Litisconsórcio ativo. Nove autores. O senhor está citado."
+- Anderson: "O sistema dele é de 1926. Já tentou desligar e ligar?"
+- Pedro: "Bora, gente! Todo mundo junto! No três!"
+- Deus: "Está bem. O que vocês querem?"
+- Expedito, com o uniforme de frentista: "Eu quero que ninguém mais fique esperando."
+
+O Deus entrega o carimbo aos nove, e a fila anda. Última imagem: os nove numa mesa de posto, com o Expedito, o rádio ligado e o relógio marcando 18:01. Ninguém está trabalhando.
 
 ## Tom
 - **Binga:** calmo, piada seca, resolve rápido.
