@@ -78,6 +78,7 @@ func run_path(
 			var before: float = progress.life
 			var battle := Battle.new(progress.stats, progress.items, enemies, mode, _config, rng)
 			battle.hero.enter_with(progress.life, progress.magic)
+			battle.purse = progress.coins
 			_fight(battle, _strategies[hero.id], rng)
 			if battle.outcome != Battle.Outcome.VICTORY:
 				break

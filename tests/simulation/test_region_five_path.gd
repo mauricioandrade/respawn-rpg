@@ -1,6 +1,7 @@
 extends GutTest
 ## O caminho comum do castelo nos três modos, com cada herói chegando como sai da torre.
-## As duas lutas da Ala do Óleo, a fogueira, e as três da Ala da Guarda sem descanso no meio.
+## As duas lutas da Ala do Óleo, a fogueira, as três da Ala da Guarda sem descanso no meio,
+## outra fogueira e o general de cada um.
 ## A tabela está em docs/DIFICULDADE.md.
 
 const COMMON_LOSS: float = 25.0
@@ -17,9 +18,33 @@ const PATH: Array[Array] = [
 	["minotauro_da_seguranca", "cobrador_de_metas"],
 	["gerente_de_garras"],
 ]
-## Entre as duas alas.
-const CAMPS: Array[int] = [2]
-## Quem chega e vence, por modo. No Isekai Raiz a Ala da Guarda já cobra caro.
+## Entre as duas alas e na porta do general.
+const CAMPS: Array[int] = [2, 5]
+const GENERALS: Dictionary[StringName, String] = {
+	&"dodo": "tarkrysio",
+	&"binga": "seu_completa",
+	&"daniel": "rito_jogos",
+	&"gustavo": "tonho_strala",
+	&"serginho": "vraunelas",
+	&"rael": "tokinho",
+	&"mauricio": "bolsolauro",
+	&"anderson": "hepson",
+	&"pedro": "cariri",
+}
+const TOLERANCE: float = 7.0
+## Vitória contra o general. Uma linha por herói, na ordem de HEROES.
+const EXPECTED: Array[float] = [
+	99.0, 60.0, 22.0,
+	100.0, 58.0, 30.0,
+	100.0, 55.0, 22.0,
+	98.0, 59.0, 28.0,
+	99.0, 54.0, 32.0,
+	99.0, 57.0, 22.0,
+	100.0, 63.0, 21.0,
+	99.0, 63.0, 15.0,
+	99.0, 53.0, 21.0,
+]
+## Quem vence as cinco lutas comuns, por modo. No Isekai Raiz a Ala da Guarda já cobra caro.
 const LEAST_WINS: Dictionary[StringName, float] = {&"historia": 97.0, &"aventura": 93.0, &"isekai_raiz": 45.0}
 ## O que ele leva, com as quatro lições e as duas fusões aprendidas.
 const BUILDS: Dictionary[StringName, Array] = {
@@ -48,11 +73,16 @@ func test_path_matches_the_document() -> void:
 		modes.append(load("res://data/modes/%s.tres" % id) as ModeData)
 	for ids: Array in PATH:
 		path.append(ids.map(func(foe: String) -> EnemyData: return load("res://data/enemies/%s.tres" % foe)))
+	var paths: Array[Array] = []
+	for id: StringName in HEROES:
+		var whole: Array[Array] = path.duplicate()
+		whole.append([_general(id)])
+		paths.append(whole)
 	var results: Array[Array] = []
 	results.resize(HEROES.size() * MODES.size())
 	var simulate: Callable = func(i: int) -> void:
 		results[i] = simulator.run_path(
-			heroes[i / 3], modes[i % 3], path, FIGHTS, 150 + i, starts[i / 3], [] as Array[SkillData], -1, [] as Array[StringName], CAMPS
+			heroes[i / 3], modes[i % 3], paths[i / 3], FIGHTS, 150 + i, starts[i / 3], [] as Array[SkillData], -1, [] as Array[StringName], CAMPS
 		)
 	var group: int = WorkerThreadPool.add_group_task(simulate, results.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
@@ -63,11 +93,16 @@ func test_path_matches_the_document() -> void:
 			var at: Vector4 = steps[step]
 			var label: String = "%s / luta %d" % [name_in_log, step + 1]
 			gut.p("%s: chegou e venceu %.0f%%, %.1f turnos, -%.0f%%, nível %.1f" % [label, at.x, at.y, at.z, at.w])
-			if MODES[i % 3] == &"aventura":
-				assert_lte(at.z, ELITE_LOSS if step == steps.size() - 1 else COMMON_LOSS, label)
-		assert_gt((steps[-1] as Vector4).x, LEAST_WINS[MODES[i % 3]], name_in_log)
+			if MODES[i % 3] == &"aventura" and step < PATH.size():
+				assert_lte(at.z, ELITE_LOSS if step == PATH.size() - 1 else COMMON_LOSS, label)
+		assert_gt((steps[-2] as Vector4).x, LEAST_WINS[MODES[i % 3]], name_in_log)
+		assert_almost_eq((steps[-1] as Vector4).x, EXPECTED[i], TOLERANCE, name_in_log)
 		# Subir de nível cura tudo: no meio da Ala da Guarda, isso estragaria a sequência.
-		assert_eq((steps[2] as Vector4).w, (steps[-1] as Vector4).w, "mesmo nível na Ala da Guarda: " + name_in_log)
+		assert_eq((steps[2] as Vector4).w, (steps[-2] as Vector4).w, "mesmo nível na Ala da Guarda: " + name_in_log)
+
+
+func _general(id: StringName) -> EnemyData:
+	return load("res://data/enemies/%s.tres" % GENERALS[id])
 
 
 # Fim da região 4: descansado, com as quatro lições, as duas fusões e três poções.
@@ -105,3 +140,20 @@ func test_no_blow_takes_more_than_the_limit() -> void:
 					var blow: float = (move.power + 2.0 * move.power_per_use) * move.dry_multiplier * rally * config.max_variation
 					blow *= enemy.attack / (enemy.attack + progress.stats.defense)
 					assert_lte(blow / progress.stats.life, BLOW_LIMIT, "%s / %s" % [id, move.display_name])
+
+
+## O mesmo para os generais, com o reforço deles e o Frost, que já entra no golpe seguinte.
+func test_no_general_blow_takes_more_than_the_limit() -> void:
+	for id: StringName in HEROES:
+		for phase: EnemyPhaseData in _general(id).phases:
+			for i: int in phase.moves.size():
+				var move: EnemyMoveData = phase.moves[i]
+				var before: EnemyMoveData = phase.moves[i - 1]
+				var blow: float = maxf(move.life_ratio, move.punished_life_ratio) * before.rally_multiplier
+				if before.ailment != null:
+					blow *= before.ailment.taken_multiplier
+				assert_lte(blow, BLOW_LIMIT, "%s / %s" % [id, move.display_name])
+				# Aviso de golpe forte, e quem perde um turno não leva o golpe forte parado.
+				assert_eq(move.is_heavy, move.life_ratio >= 0.3, move.display_name)
+				if before.ailment != null and before.ailment.skips_turn:
+					assert_false(move.is_heavy, "%s logo depois de atordoar" % move.display_name)
