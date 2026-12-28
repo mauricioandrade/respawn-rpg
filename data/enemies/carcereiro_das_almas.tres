@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/effects/cutelada.tres" id="fx_cutelada"]
 [ext_resource type="Resource" path="res://data/effects/execucao.tres" id="fx_execucao"]
 [ext_resource type="Resource" path="res://data/effects/gaiola_de_almas.tres" id="fx_gaiola_de_almas"]
+[ext_resource type="Resource" path="res://data/voices/alma.tres" id="voice"]
 
 [sub_resource type="Resource" id="cutelada"]
 script = ExtResource("2")
@@ -53,3 +54,4 @@ level = 16
 experience = 260
 coins = 40
 moves = Array[ExtResource("2")]([SubResource("cutelada"), SubResource("gaiola_de_almas"), SubResource("correntada"), SubResource("execucao")])
+voice = ExtResource("voice")

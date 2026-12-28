@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/minhoca_de_graxa.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/cuspe_de_graxa.tres" id="fx_cuspe_de_graxa"]
 [ext_resource type="Resource" path="res://data/effects/dentada.tres" id="fx_dentada"]
+[ext_resource type="Resource" path="res://data/voices/oleo.tres" id="voice"]
 
 [sub_resource type="Resource" id="cuspe_de_graxa"]
 script = ExtResource("2")
@@ -35,3 +36,4 @@ moves = Array[ExtResource("2")]([SubResource("cuspe_de_graxa"), SubResource("den
 level = 10
 experience = 70
 coins = 12
+voice = ExtResource("voice")

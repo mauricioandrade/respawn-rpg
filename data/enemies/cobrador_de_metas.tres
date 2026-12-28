@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/cobrador_de_metas.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/dobrar_a_meta.tres" id="fx_dobrar_a_meta"]
 [ext_resource type="Resource" path="res://data/effects/flechada_de_meta.tres" id="fx_flechada_de_meta"]
+[ext_resource type="Resource" path="res://data/voices/papelada.tres" id="voice"]
 
 [sub_resource type="Resource" id="flechada_de_meta"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ level = 17
 experience = 85
 coins = 16
 moves = Array[ExtResource("2")]([SubResource("flechada_de_meta"), SubResource("dobrar_a_meta")])
+voice = ExtResource("voice")

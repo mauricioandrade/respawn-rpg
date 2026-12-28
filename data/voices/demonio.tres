@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="VoiceData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/voice_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/sons/vozes/demonio_entra.wav" id="entrance"]
+[ext_resource type="AudioStream" path="res://assets/sons/vozes/demonio_cai.wav" id="defeat"]
+
+[resource]
+script = ExtResource("1")
+entrance = ExtResource("entrance")
+defeat = ExtResource("defeat")

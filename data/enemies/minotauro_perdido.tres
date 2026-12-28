@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/effects/cabecada.tres" id="fx_cabecada"]
 [ext_resource type="Resource" path="res://data/effects/cutelada.tres" id="fx_cutelada"]
 [ext_resource type="Resource" path="res://data/effects/rei_confere_o_relogio.tres" id="fx_rei_confere_o_relogio"]
+[ext_resource type="Resource" path="res://data/voices/gigante.tres" id="voice"]
 
 [sub_resource type="Resource" id="machadada"]
 script = ExtResource("2")
@@ -44,3 +45,4 @@ moves = Array[ExtResource("2")]([SubResource("machadada"), SubResource("le_o_map
 level = 4
 experience = 20
 coins = 16
+voice = ExtResource("voice")

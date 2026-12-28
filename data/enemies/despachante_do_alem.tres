@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/papelada.tres" id="fx_papelada"]
 [ext_resource type="Resource" path="res://data/effects/carimbo_gigante.tres" id="fx_carimbo_gigante"]
 [ext_resource type="Resource" path="res://data/effects/carimbada.tres" id="fx_carimbada"]
+[ext_resource type="Resource" path="res://data/voices/papelada.tres" id="voice"]
 
 [sub_resource type="Resource" id="pastada"]
 script = ExtResource("2")
@@ -76,3 +77,4 @@ experience = 130
 coins = 110
 extra_move = SubResource("clipada")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

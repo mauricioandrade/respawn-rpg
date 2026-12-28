@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/lobo_cinzento.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/mordida.tres" id="fx_mordida"]
 [ext_resource type="Resource" path="res://data/effects/bote.tres" id="fx_bote"]
+[ext_resource type="Resource" path="res://data/voices/lobo.tres" id="voice"]
 
 [sub_resource type="Resource" id="mordida"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ moves = Array[ExtResource("2")]([SubResource("mordida"), SubResource("bote")])
 level = 3
 experience = 28
 coins = 8
+voice = ExtResource("voice")

@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/effects/garrada.tres" id="fx_garrada"]
 [ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
 [ext_resource type="Resource" path="res://data/effects/justa_causa.tres" id="fx_justa_causa"]
+[ext_resource type="Resource" path="res://data/voices/demonio.tres" id="voice"]
 
 [sub_resource type="Resource" id="cafezinho"]
 script = ExtResource("2")
@@ -59,3 +60,4 @@ broken_label = "Paletó em chamas!"
 restored_label = "O paletó apagou"
 broken_sheet = ExtResource("quente")
 moves = Array[ExtResource("2")]([SubResource("cafezinho"), SubResource("garrada"), SubResource("advertencia"), SubResource("justa_causa")])
+voice = ExtResource("voice")

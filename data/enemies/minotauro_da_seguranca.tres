@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/minotauro_da_seguranca.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/cassetetada.tres" id="fx_cassetetada"]
 [ext_resource type="Resource" path="res://data/effects/escudada.tres" id="fx_escudada"]
+[ext_resource type="Resource" path="res://data/voices/gigante.tres" id="voice"]
 
 [sub_resource type="Resource" id="cassetetada"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ experience = 90
 coins = 16
 cover_multiplier = 0.5
 moves = Array[ExtResource("2")]([SubResource("cassetetada"), SubResource("escudada")])
+voice = ExtResource("voice")

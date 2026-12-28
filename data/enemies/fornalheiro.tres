@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/dois_punhos.tres" id="fx_dois_punhos"]
 [ext_resource type="Resource" path="res://data/effects/fole.tres" id="fx_fole"]
 [ext_resource type="Resource" path="res://data/effects/fosforada.tres" id="fx_fosforada"]
+[ext_resource type="Resource" path="res://data/voices/maquina.tres" id="voice"]
 
 [sub_resource type="Resource" id="murro_de_bigorna"]
 script = ExtResource("2")
@@ -78,3 +79,4 @@ fire_multiplier = 0.0
 fire_heal_ratio = 0.01
 extra_move = SubResource("fagulha")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

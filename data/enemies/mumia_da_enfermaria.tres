@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/mumia_da_enfermaria.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/atadura.tres" id="fx_atadura"]
 [ext_resource type="Resource" path="res://data/effects/curativo.tres" id="fx_curativo"]
+[ext_resource type="Resource" path="res://data/voices/osso.tres" id="voice"]
 
 [sub_resource type="Resource" id="atadura"]
 script = ExtResource("2")
@@ -36,3 +37,4 @@ moves = Array[ExtResource("2")]([SubResource("atadura"), SubResource("curativo")
 level = 7
 experience = 42
 coins = 10
+voice = ExtResource("voice")

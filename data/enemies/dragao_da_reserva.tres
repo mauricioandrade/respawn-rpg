@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/fosforada.tres" id="fx_fosforada"]
 [ext_resource type="Resource" path="res://data/effects/golfada.tres" id="fx_golfada"]
 [ext_resource type="Resource" path="res://data/effects/patada.tres" id="fx_patada"]
+[ext_resource type="Resource" path="res://data/voices/reptil.tres" id="voice"]
 
 [sub_resource type="Resource" id="patada"]
 script = ExtResource("2")
@@ -78,3 +79,4 @@ extra_move = SubResource("faisca_no_nariz")
 level = 8
 experience = 70
 coins = 90
+voice = ExtResource("voice")

@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/effects/coice.tres" id="fx_coice"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/javali_seco.png" id="seco"]
 [ext_resource type="Resource" path="res://data/dialogues/1h_meio.tres" id="talk"]
+[ext_resource type="Resource" path="res://data/voices/javali.tres" id="voice"]
 
 [sub_resource type="Resource" id="presada"]
 script = ExtResource("2")
@@ -54,3 +55,4 @@ level = 5
 experience = 60
 coins = 40
 talk = ExtResource("talk")
+voice = ExtResource("voice")

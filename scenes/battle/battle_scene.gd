@@ -21,6 +21,8 @@ const READING_PACE: float = 0.02
 const GIANT_BULK: float = 1.9
 ## O balão fica acima do cabelo e do boné.
 const BALLOON_LIFT := Vector3(0.0, 0.55, 0.0)
+## Vozes diferentes entram uma depois da outra.
+const VOICE_GAP: float = 0.35
 const HERO_PLACE := Vector3(4.6, 0.0, -1.0)
 const ENEMY_PLACES: Array[Array] = [
 	[Vector3(-4.2, 0, -1.0)],
@@ -125,8 +127,21 @@ func _ready() -> void:
 	_ui.menu.action_chosen.connect(_on_action_chosen)
 	_ui.say("")
 	await get_tree().process_frame
+	_greet()
 	_speak(BattleLines.Moment.START)
 	_run(battle.start())
+
+
+# Cada voz uma vez: três lobos não uivam por cima um do outro.
+func _greet() -> void:
+	var voices: Array[VoiceData] = []
+	for enemy: BattleEnemy in battle.enemies:
+		if enemy.data.voice != null and enemy.data.voice not in voices:
+			voices.append(enemy.data.voice)
+	for i: int in voices.size():
+		var tween: Tween = create_tween()
+		tween.tween_interval(i * VOICE_GAP)
+		tween.tween_callback(AudioBus.play.bind(voices[i].entrance))
 
 
 func _process(_delta: float) -> void:
@@ -418,7 +433,10 @@ func _play(event: BattleEvent) -> void:
 		BattleEvent.Type.AILMENT_ENDED:
 			_hero_unit.remove_status(_status(event.key))
 		BattleEvent.Type.PHASE_STARTED:
-			AudioBus.play(THREAT_SOUND)
+			var voice: VoiceData = battle.enemies[event.source].data.voice
+			# A primeira etapa é anunciada na chegada, quando a voz de entrada já toca.
+			if voice == null or int(event.amount) > 0:
+				AudioBus.play(voice.rage if voice != null and voice.rage != null else THREAT_SOUND)
 			var phase: EnemyPhaseData = battle.enemies[event.source].data.phases[int(event.amount)]
 			_ui.say(phase.announcement)
 			_enemy_units[event.source].hurt()
@@ -507,6 +525,9 @@ func _play(event: BattleEvent) -> void:
 				await _hero_unit.fall(false)
 			else:
 				_ui.plate(event.target).hide()
+				var fallen: VoiceData = battle.enemies[event.target].data.voice
+				if fallen != null:
+					AudioBus.play(fallen.defeat)
 				var unit: BattleUnit = _enemy_units[event.target]
 				unit.vanishing.connect(func() -> void: _effects.play(DEATH_EFFECT, _hero_unit, [unit]), CONNECT_ONE_SHOT)
 				await unit.fall(true)

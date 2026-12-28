@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/baforada.tres" id="fx_baforada"]
 [ext_resource type="Resource" path="res://data/effects/reabastecer.tres" id="fx_reabastecer"]
 [ext_resource type="Resource" path="res://data/effects/respingo.tres" id="fx_respingo"]
+[ext_resource type="Resource" path="res://data/voices/oleo.tres" id="voice"]
 
 [sub_resource type="Resource" id="tres_bocas"]
 script = ExtResource("2")
@@ -77,3 +78,4 @@ coins = 90
 fire_multiplier = 1.5
 extra_move = SubResource("gosminha")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

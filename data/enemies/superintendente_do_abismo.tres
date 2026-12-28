@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/carimbo_gigante.tres" id="fx_carimbo_gigante"]
 [ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
 [ext_resource type="Resource" path="res://data/effects/carimbada.tres" id="fx_carimbada"]
+[ext_resource type="Resource" path="res://data/voices/demonio.tres" id="voice"]
 
 [sub_resource type="Resource" id="carimbada_seca"]
 script = ExtResource("2")
@@ -78,3 +79,4 @@ experience = 180
 coins = 150
 extra_move = SubResource("rubrica")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

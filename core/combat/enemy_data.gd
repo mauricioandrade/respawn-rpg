@@ -9,6 +9,7 @@ extends Resource
 @export var denies_revival: bool = false
 ## Folha de 6 quadros: 2 de guarda, 3 de ataque, 1 de dano.
 @export var battle_sheet: Texture2D
+@export var voice: VoiceData
 @export var life: float
 @export var attack: float
 @export var defense: float

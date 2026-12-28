@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/inspetor_de_osso.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/reguada.tres" id="fx_reguada"]
 [ext_resource type="Resource" path="res://data/effects/sino.tres" id="fx_sino"]
+[ext_resource type="Resource" path="res://data/voices/osso.tres" id="voice"]
 
 [sub_resource type="Resource" id="sino"]
 script = ExtResource("2")
@@ -37,3 +38,4 @@ moves = Array[ExtResource("2")]([SubResource("sino"), SubResource("reguada"), Su
 level = 6
 experience = 40
 coins = 10
+voice = ExtResource("voice")

@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/effects/tesourada.tres" id="fx_tesourada"]
 [ext_resource type="Resource" path="res://data/effects/vazamento.tres" id="fx_vazamento"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/escaravelho_quente.png" id="quente"]
+[ext_resource type="Resource" path="res://data/voices/inseto.tres" id="voice"]
 
 [sub_resource type="Resource" id="vazamento"]
 script = ExtResource("2")
@@ -51,3 +52,4 @@ broken_turns = 2
 broken_label = "Blindagem mole!"
 restored_label = "A blindagem esfriou"
 broken_sheet = ExtResource("quente")
+voice = ExtResource("voice")

@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/reguada.tres" id="fx_reguada"]
 [ext_resource type="Resource" path="res://data/effects/suspensao.tres" id="fx_suspensao"]
 [ext_resource type="Resource" path="res://data/dialogues/2g_meio.tres" id="talk"]
+[ext_resource type="Resource" path="res://data/voices/diretora.tres" id="voice"]
 
 [sub_resource type="Resource" id="regua"]
 script = ExtResource("2")
@@ -98,3 +99,4 @@ level = 9
 experience = 180
 coins = 60
 talk = ExtResource("talk")
+voice = ExtResource("voice")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/boi_de_carga.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/barrilada.tres" id="fx_barrilada"]
 [ext_resource type="Resource" path="res://data/effects/cabecada.tres" id="fx_cabecada"]
+[ext_resource type="Resource" path="res://data/voices/gigante.tres" id="voice"]
 
 [sub_resource type="Resource" id="chifrada"]
 script = ExtResource("2")
@@ -35,3 +36,4 @@ moves = Array[ExtResource("2")]([SubResource("chifrada"), SubResource("barrilada
 level = 11
 experience = 90
 coins = 15
+voice = ExtResource("voice")

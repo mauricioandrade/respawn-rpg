@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/vela_penada.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/cera_quente.tres" id="fx_cera_quente"]
 [ext_resource type="Resource" path="res://data/effects/sopro_da_vela.tres" id="fx_sopro_da_vela"]
+[ext_resource type="Resource" path="res://data/voices/alma.tres" id="voice"]
 
 [sub_resource type="Resource" id="sopro_da_vela"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ level = 14
 experience = 50
 coins = 10
 moves = Array[ExtResource("2")]([SubResource("sopro_da_vela"), SubResource("cera_quente")])
+voice = ExtResource("voice")

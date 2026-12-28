@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/gosma_de_musgo.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/respingo.tres" id="fx_respingo"]
 [ext_resource type="Resource" path="res://data/effects/achatar.tres" id="fx_achatar"]
+[ext_resource type="Resource" path="res://data/voices/oleo.tres" id="voice"]
 
 [sub_resource type="Resource" id="respingo"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ moves = Array[ExtResource("2")]([SubResource("respingo"), SubResource("respingo"
 level = 1
 experience = 20
 coins = 4
+voice = ExtResource("voice")

@@ -7,6 +7,7 @@
 [ext_resource type="Resource" path="res://data/effects/esguicho.tres" id="fx_esguicho"]
 [ext_resource type="Resource" path="res://data/effects/mordida.tres" id="fx_mordida"]
 [ext_resource type="Resource" path="res://data/effects/tres_de_uma_vez.tres" id="fx_tres_de_uma_vez"]
+[ext_resource type="Resource" path="res://data/voices/reptil.tres" id="voice"]
 
 [sub_resource type="Resource" id="dentada_dupla"]
 script = ExtResource("2")
@@ -53,3 +54,4 @@ moves = Array[ExtResource("2")]([SubResource("dentada_dupla"), SubResource("esgu
 level = 4
 experience = 12
 coins = 20
+voice = ExtResource("voice")

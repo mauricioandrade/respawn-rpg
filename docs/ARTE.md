@@ -122,6 +122,7 @@ Os sons de batalha e de menu saem de `tools/sons_batalha.py` para `assets/sons/b
 - **Batalha:** 44,1 kHz, estéreo, em camadas (estalo, corpo e resto) e com o eco da tabela `ROOMS`. Os do mapa continuam em mono, a 22 kHz.
 - **Versões:** golpe, golpe forte, golpe no herói, baque, corte, garras e mordida têm três cada. Use o `.tres` de mesmo nome, que sorteia uma, e não o `.wav`.
 - **Magias:** o começo toca o som do tipo dela: `conjura_fogo`, `_agua`, `_natureza`, `_sombra`, `_luz`, `_papel`, `_metal` ou `_raio`.
+- **Vozes:** saem de `tools/sons_vozes.py` para `assets/sons/vozes/`. Cada família e cada chefe tem uma ficha em `data/voices/`, com entrada, fúria (troca de etapa) e queda, e o inimigo aponta para ela em `EnemyData.voice`. A do Rival é o som do herói ao contrário. O teste recusa inimigo sem voz.
 - **Efeito:** o som fica na peça (`EffectStep.sound`), então toca junto com o desenho dela. Uma habilidade nova escolhe os sons no próprio `.tres`. O teste recusa efeito sem som.
 - **Resultado:** dano, cura, estados e fim de luta têm sons próprios, tocados por `battle_scene.gd`.
 - **Passos:** cada sala diz o som do piso em `Room.step_sound`. O padrão é grama.

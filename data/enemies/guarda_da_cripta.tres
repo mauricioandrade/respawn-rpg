@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/guarda_da_cripta.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/lapidada.tres" id="fx_lapidada"]
 [ext_resource type="Resource" path="res://data/effects/macada.tres" id="fx_macada"]
+[ext_resource type="Resource" path="res://data/voices/pedra.tres" id="voice"]
 
 [sub_resource type="Resource" id="macada"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ experience = 70
 coins = 13
 cover_multiplier = 0.5
 moves = Array[ExtResource("2")]([SubResource("macada"), SubResource("lapidada")])
+voice = ExtResource("voice")

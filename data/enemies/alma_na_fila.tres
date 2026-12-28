@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/alma_na_fila.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/minha_vez.tres" id="fx_minha_vez"]
 [ext_resource type="Resource" path="res://data/effects/senhada.tres" id="fx_senhada"]
+[ext_resource type="Resource" path="res://data/voices/alma.tres" id="voice"]
 
 [sub_resource type="Resource" id="senhada"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ level = 14
 experience = 55
 coins = 12
 moves = Array[ExtResource("2")]([SubResource("senhada"), SubResource("minha_vez")])
+voice = ExtResource("voice")

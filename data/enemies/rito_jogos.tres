@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/propaganda_de_skin.tres" id="fx_propaganda_de_skin"]
 [ext_resource type="Resource" path="res://data/effects/restricao.tres" id="fx_restricao"]
 [ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/voices/general.tres" id="voice"]
 
 [sub_resource type="Resource" id="mal_stun"]
 script = ExtResource("5")
@@ -83,3 +84,4 @@ experience = 2500
 coins = 150
 extra_move = SubResource("propaganda_de_skin_extra")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

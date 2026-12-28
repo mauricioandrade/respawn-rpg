@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/gaiola_de_almas.tres" id="fx_gaiola_de_almas"]
 [ext_resource type="Resource" path="res://data/effects/espelho.tres" id="fx_espelho"]
 [ext_resource type="Resource" path="res://data/effects/espirito.tres" id="fx_espirito"]
+[ext_resource type="Resource" path="res://data/voices/alma.tres" id="voice"]
 
 [sub_resource type="Resource" id="tentaculada"]
 script = ExtResource("2")
@@ -77,3 +78,4 @@ experience = 130
 coins = 110
 extra_move = SubResource("cutucada")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

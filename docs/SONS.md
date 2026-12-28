@@ -1,6 +1,6 @@
 # Proposta para os sons
 
-**A parte 1 está no jogo. As outras são proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
+**As partes 1 e 2 estão no jogo. As outras são proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
 
 ## O que existia antes da parte 1
 88 sons e 8 músicas, todos sintetizados do zero.
@@ -21,9 +21,9 @@
 - Três versões dos golpes mais comuns, sorteadas.
 - Trocar o `conjura` único por um para cada tipo de magia: fogo, água, sombra, luz, papel e tinta, metal, raio e natureza.
 
-### 2. Voz das criaturas
-- Um som de entrada e um de queda por família: feras, gigantes, mortos-vivos, máquinas, óleo, papelada e demônios.
-- Som próprio para os cinco chefes, também na troca de etapa. No Rival, o som do herói distorcido.
+### 2. Voz das criaturas (feita)
+- Um som de entrada e um de queda para 13 famílias: lobo, ave, gigante, réptil, óleo, inseto, osso, alma, papelada, pedra, máquina, demônio e diabrete. Os nove generais dividem uma voz, com fúria.
+- Som próprio para os cinco chefes, também na troca de etapa. No Rival, o som do herói ao contrário.
 - O som fica na ficha do inimigo (`.tres`), sem regra por nome.
 
 ### 3. Som do lugar

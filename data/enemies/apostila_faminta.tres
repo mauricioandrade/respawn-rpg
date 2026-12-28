@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/effects/engolida.tres" id="fx_engolida"]
 [ext_resource type="Resource" path="res://data/effects/papelada.tres" id="fx_papelada"]
 [ext_resource type="Resource" path="res://data/effects/boca_inteira.tres" id="fx_boca_inteira"]
+[ext_resource type="Resource" path="res://data/voices/papelada.tres" id="voice"]
 
 [sub_resource type="Resource" id="capa_dura"]
 script = ExtResource("2")
@@ -75,3 +76,4 @@ coins = 70
 fire_multiplier = 1.5
 extra_move = SubResource("orelha_de_pagina")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

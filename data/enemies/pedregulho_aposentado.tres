@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/cochilo.tres" id="fx_cochilo"]
 [ext_resource type="Resource" path="res://data/effects/dois_punhos.tres" id="fx_dois_punhos"]
 [ext_resource type="Resource" path="res://data/effects/achatar.tres" id="fx_achatar"]
+[ext_resource type="Resource" path="res://data/voices/pedra.tres" id="voice"]
 
 [sub_resource type="Resource" id="troncada"]
 script = ExtResource("2")
@@ -74,3 +75,4 @@ experience = 45
 coins = 60
 extra_move = SubResource("pedrisco")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

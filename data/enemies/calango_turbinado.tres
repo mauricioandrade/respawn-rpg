@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/fole.tres" id="fx_fole"]
 [ext_resource type="Resource" path="res://data/effects/atropelo.tres" id="fx_atropelo"]
 [ext_resource type="Resource" path="res://data/effects/coice.tres" id="fx_coice"]
+[ext_resource type="Resource" path="res://data/voices/reptil.tres" id="voice"]
 
 [sub_resource type="Resource" id="rabada"]
 script = ExtResource("2")
@@ -75,3 +76,4 @@ experience = 110
 coins = 90
 extra_move = SubResource("buzina")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/corvo_ladrao.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/bicada.tres" id="fx_bicada"]
 [ext_resource type="Resource" path="res://data/effects/rasante.tres" id="fx_rasante"]
+[ext_resource type="Resource" path="res://data/voices/ave.tres" id="voice"]
 
 [sub_resource type="Resource" id="bicada"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ moves = Array[ExtResource("2")]([SubResource("bicada"), SubResource("bicada"), S
 level = 2
 experience = 14
 coins = 6
+voice = ExtResource("voice")

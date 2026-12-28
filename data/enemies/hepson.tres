@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/imprimir_tudo.tres" id="fx_imprimir_tudo"]
 [ext_resource type="Resource" path="res://data/effects/papel_atolado.tres" id="fx_papel_atolado"]
 [ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/voices/general.tres" id="voice"]
 
 [sub_resource type="Resource" id="mal_lento"]
 script = ExtResource("5")
@@ -80,3 +81,4 @@ experience = 2500
 coins = 150
 extra_move = SubResource("folha_solta_extra")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

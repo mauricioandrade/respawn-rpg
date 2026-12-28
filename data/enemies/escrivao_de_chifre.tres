@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/escrivao_de_chifre.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/carimbada.tres" id="fx_carimbada"]
 [ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
+[ext_resource type="Resource" path="res://data/voices/demonio.tres" id="voice"]
 
 [sub_resource type="Resource" id="carimbada"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ level = 14
 experience = 75
 coins = 13
 moves = Array[ExtResource("2")]([SubResource("carimbada"), SubResource("indeferimento")])
+voice = ExtResource("voice")

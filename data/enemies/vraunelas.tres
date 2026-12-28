@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/pericia_negada.tres" id="fx_pericia_negada"]
 [ext_resource type="Resource" path="res://data/effects/preguicoso.tres" id="fx_preguicoso"]
 [ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/voices/general.tres" id="voice"]
 
 [sub_resource type="Resource" id="mal_lento"]
 script = ExtResource("5")
@@ -82,3 +83,4 @@ experience = 2500
 coins = 150
 extra_move = SubResource("carimbo_da_pericia_extra")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

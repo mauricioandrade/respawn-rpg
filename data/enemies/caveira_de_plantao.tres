@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/inimigos/caveira_de_plantao.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/banco_de_horas.tres" id="fx_banco_de_horas"]
 [ext_resource type="Resource" path="res://data/effects/fogo_do_plantao.tres" id="fx_fogo_do_plantao"]
+[ext_resource type="Resource" path="res://data/voices/osso.tres" id="voice"]
 
 [sub_resource type="Resource" id="banco_de_horas"]
 script = ExtResource("2")
@@ -36,3 +37,4 @@ level = 16
 experience = 85
 coins = 15
 moves = Array[ExtResource("2")]([SubResource("banco_de_horas"), SubResource("fogo_do_plantao")])
+voice = ExtResource("voice")

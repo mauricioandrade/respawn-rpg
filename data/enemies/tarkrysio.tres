@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/effects/corte_salarial.tres" id="fx_corte_salarial"]
 [ext_resource type="Resource" path="res://data/effects/marreta_de_valores.tres" id="fx_marreta_de_valores"]
 [ext_resource type="Resource" path="res://data/effects/tigrinho.tres" id="fx_tigrinho"]
+[ext_resource type="Resource" path="res://data/voices/general.tres" id="voice"]
 
 [sub_resource type="Resource" id="canetada"]
 script = ExtResource("2")
@@ -77,3 +78,4 @@ experience = 2500
 coins = 150
 extra_move = SubResource("canetada_extra")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

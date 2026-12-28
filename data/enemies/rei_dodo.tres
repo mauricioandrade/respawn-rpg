@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://data/enemies/rei/fale_sobre_voce_extra.tres" id="fale_sobre_voce_extra"]
 [ext_resource type="Resource" path="res://data/enemies/rei/etapa_1.tres" id="etapa_1"]
 [ext_resource type="Resource" path="res://data/enemies/rei/etapa_2.tres" id="etapa_2"]
+[ext_resource type="Resource" path="res://data/voices/rei.tres" id="voice"]
 
 [sub_resource type="Resource" id="etapa_3"]
 script = ExtResource("2")
@@ -34,3 +35,4 @@ level = 20
 coins = 300
 extra_move = ExtResource("fale_sobre_voce_extra")
 phases = Array[ExtResource("2")]([ExtResource("etapa_1"), ExtResource("etapa_2"), SubResource("etapa_3")])
+voice = ExtResource("voice")

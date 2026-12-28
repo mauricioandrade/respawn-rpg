@@ -8,6 +8,7 @@
 [ext_resource type="Resource" path="res://data/effects/banco_de_horas.tres" id="fx_banco_de_horas"]
 [ext_resource type="Resource" path="res://data/effects/indeferimento.tres" id="fx_indeferimento"]
 [ext_resource type="Resource" path="res://data/effects/chamada.tres" id="fx_chamada"]
+[ext_resource type="Resource" path="res://data/voices/papelada.tres" id="voice"]
 
 [sub_resource type="Resource" id="olhar_severo"]
 script = ExtResource("2")
@@ -77,3 +78,4 @@ experience = 80
 coins = 70
 extra_move = SubResource("pigarro")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/effects/bora_time.tres" id="fx_bora_time"]
 [ext_resource type="Resource" path="res://data/effects/cafe_derramado.tres" id="fx_cafe_derramado"]
 [ext_resource type="Resource" path="res://data/effects/papelada.tres" id="fx_papelada"]
+[ext_resource type="Resource" path="res://data/voices/diabrete.tres" id="voice"]
 
 [sub_resource type="Resource" id="cafe_derramado"]
 script = ExtResource("2")
@@ -43,3 +44,4 @@ level = 16
 experience = 70
 coins = 14
 moves = Array[ExtResource("2")]([SubResource("cafe_derramado"), SubResource("papelada"), SubResource("bora_time")])
+voice = ExtResource("voice")

@@ -6,6 +6,7 @@
 [ext_resource type="Resource" path="res://data/effects/atropelo.tres" id="fx_atropelo"]
 [ext_resource type="Resource" path="res://data/effects/cabecada.tres" id="fx_cabecada"]
 [ext_resource type="Texture2D" path="res://assets/inimigos/besouro_quente.png" id="quente"]
+[ext_resource type="Resource" path="res://data/voices/inseto.tres" id="voice"]
 
 [sub_resource type="Resource" id="cabecada"]
 script = ExtResource("2")
@@ -41,3 +42,4 @@ broken_turns = 2
 broken_label = "Casco mole!"
 restored_label = "O casco esfriou"
 broken_sheet = ExtResource("quente")
+voice = ExtResource("voice")

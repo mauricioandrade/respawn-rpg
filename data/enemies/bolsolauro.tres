@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/esquerdalha.tres" id="fx_esquerdalha"]
 [ext_resource type="Resource" path="res://data/effects/rachadinha.tres" id="fx_rachadinha"]
 [ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/voices/general.tres" id="voice"]
 
 [sub_resource type="Resource" id="mal_ruptura"]
 script = ExtResource("5")
@@ -87,3 +88,4 @@ experience = 2500
 coins = 150
 extra_move = SubResource("bate_boca_extra")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")

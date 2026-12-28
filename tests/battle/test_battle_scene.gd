@@ -685,3 +685,48 @@ func test_long_move_names_spread_instead_of_overlapping() -> void:
 	assert_eq(BattleUI.clear_of(Vector2(100, 58), 70.0, other, 70.0), Vector2(100, 58), "nomes curtos: fica")
 	assert_eq(BattleUI.clear_of(Vector2(170, 20), 98.0, other, 98.0), Vector2(170, 20), "já está bem acima: fica")
 	assert_eq(BattleUI.clear_of(Vector2(170, 58), 0.0, other, 98.0), Vector2(170, 58), "sem golpe anunciado: fica")
+
+
+func test_every_enemy_has_a_voice() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/enemies"):
+		if not file.ends_with(".tres"):
+			continue
+		var enemy: EnemyData = load("res://data/enemies/" + file)
+		assert_not_null(enemy.voice, file)
+		assert_not_null(enemy.voice.entrance, file)
+		assert_not_null(enemy.voice.defeat, file)
+
+
+## Dois lobos entram com uma voz só, e quem é de outra família vem logo depois.
+func test_voices_enter_once_and_fall() -> void:
+	var heard: Array[AudioStream] = []
+	var listen: Callable = func(sound: AudioStream) -> void: heard.append(sound)
+	AudioBus.played.connect(listen)
+	var wolf := _enemy("lobo_cinzento", 1.0)
+	var scene := _open(&"dodo", [wolf, _enemy("lobo_cinzento", 900.0), _enemy("corvo_ladrao", 900.0)])
+	await _menu(scene._ui.menu)
+	await wait_seconds(0.5)
+	assert_eq(heard.count(wolf.voice.entrance), 1)
+	assert_eq(heard.count((load("res://data/voices/ave.tres") as VoiceData).entrance), 1)
+	scene._ui.menu._choose(BattleAction.use_skill(scene.battle.hero.data.basic_attack, 0))
+	await _menu(scene._ui.menu)
+	assert_eq(heard.count(wolf.voice.defeat), 1)
+	AudioBus.played.disconnect(listen)
+
+
+func test_boss_changes_phase_with_its_own_voice() -> void:
+	var heard: Array[AudioStream] = []
+	var listen: Callable = func(sound: AudioStream) -> void: heard.append(sound)
+	AudioBus.played.connect(listen)
+	var boss := _enemy("rei_dodo", 5000.0)
+	boss.attack = 0.1
+	var scene := _open(&"dodo", [boss])
+	await _menu(scene._ui.menu)
+	scene.battle.enemies[0].life = boss.life * boss.phases[1].life_ratio - 1.0
+	scene._ui.menu._choose(BattleAction.defend())
+	await _menu(scene._ui.menu)
+	scene._ui.menu._choose(BattleAction.defend())
+	await _menu(scene._ui.menu)
+	assert_eq(heard.count(boss.voice.rage), 1)
+	assert_eq(heard.count(BattleScene.THREAT_SOUND), 0)
+	AudioBus.played.disconnect(listen)

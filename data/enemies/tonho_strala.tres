@@ -9,6 +9,7 @@
 [ext_resource type="Resource" path="res://data/effects/tapinha_nas_costas.tres" id="fx_tapinha_nas_costas"]
 [ext_resource type="Resource" path="res://data/effects/venceu_hoje.tres" id="fx_venceu_hoje"]
 [ext_resource type="Script" path="res://core/combat/ailment_data.gd" id="5"]
+[ext_resource type="Resource" path="res://data/voices/general.tres" id="voice"]
 
 [sub_resource type="Resource" id="mal_abalado"]
 script = ExtResource("5")
@@ -85,3 +86,4 @@ experience = 2500
 coins = 150
 extra_move = SubResource("tapinha_nas_costas_extra")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
+voice = ExtResource("voice")
