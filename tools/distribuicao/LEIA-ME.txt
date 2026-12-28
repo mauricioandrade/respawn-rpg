@@ -18,12 +18,14 @@ Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
 Tela cheia: F11 ou Alt+Enter
 
 O QUE TEM NESTA VERSÃO
-Quatro regiões completas, com nove heróis. Ela termina depois do Rival, no topo
-da torre. Cada herói tem um save separado. Já tem efeitos sonoros e música.
+O jogo completo: cinco regiões, do prólogo ao Rei Demônio, com nove heróis.
+Cada herói tem um save separado e dois finais. Quem terminar com os nove vê o
+final verdadeiro. Os saves da versão 0.1.0 continuam valendo.
 
 O QUE AJUDA CONTAR DEPOIS
 - Herói e dificuldade que você jogou
 - Onde morreu, e quantas vezes
 - Onde ficou perdido ou não entendeu o que fazer
+- Se chegou ao fim, em quanto tempo, e qual final escolheu
 - Luta que pareceu fácil, longa ou injusta
 - Qualquer erro, travamento ou lentidão, com uma foto da tela
