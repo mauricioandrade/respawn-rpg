@@ -88,6 +88,21 @@ func change_music(song: AudioStream) -> void:
 	if music == null or not _music_player.playing:
 		play_music(song)
 		return
+	_cross_to(song, _music_player.get_playback_position() + AudioServer.get_time_since_last_mix())
+
+
+## Troca de música sem corte, como ao entrar e sair da loja. resumes: volta de onde parou.
+func cross_music(song: AudioStream, resumes: bool = false) -> void:
+	if song == music:
+		return
+	if music == null or not _music_player.playing:
+		play_music(song, resumes)
+		return
+	_remember_place()
+	_cross_to(song, _paused_at.get(song, 0.0) if resumes else 0.0)
+
+
+func _cross_to(song: AudioStream, place: float) -> void:
 	var old: AudioStreamPlayer = _music_player
 	if _fade != null:
 		_fade.kill()
@@ -97,7 +112,7 @@ func change_music(song: AudioStream) -> void:
 	_music_player.stream = song
 	_music_player.volume_db = SILENCE
 	add_child(_music_player)
-	_music_player.play(old.get_playback_position() + AudioServer.get_time_since_last_mix())
+	_music_player.play(place)
 	_fade = create_tween()
 	_fade.tween_method(_set_level.bind(_music_player), 0.0, 1.0, CROSSFADE)
 	var leaving: Tween = old.create_tween()

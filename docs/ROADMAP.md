@@ -60,7 +60,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Sons de batalha:** refeitos em estéreo e em camadas, três versões dos golpes comuns e um som para cada tipo de magia (ver `SONS.md`).
   - [x] **Vozes dos inimigos:** entrada e queda por família, e voz própria para os generais e os cinco chefes (ver `SONS.md`).
   - [x] **Som dos lugares:** dez fundos contínuos no mapa, com volume próprio nas opções (ver `SONS.md`).
-  - [x] **Música do Rei Demônio:** três versões que crescem com as etapas da luta (ver `SONS.md`).
+  - [x] **Músicas novas:** Rei Demônio (cresce com as etapas da luta), Rival, finais e loja do Cogu (ver `SONS.md`).
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

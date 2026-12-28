@@ -2,7 +2,7 @@ class_name EndingScene
 extends Node3D
 ## Mostra o final escolhido em GameState.ending: monta o cenário, toca a conversa e fecha com o cartão de fim.
 
-const MUSIC: AudioStream = preload("res://assets/musica/titulo.ogg")
+const MUSIC: AudioStream = preload("res://assets/musica/final.ogg")
 const TITLE: String = "res://scenes/ui/title.tscn"
 const ENDING: String = "res://scenes/endings/ending.tscn"
 const FLASH_SECONDS: float = 0.8

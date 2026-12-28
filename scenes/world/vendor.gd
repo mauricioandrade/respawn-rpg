@@ -3,6 +3,7 @@ extends Npc
 ## NPC que abre a loja. Na primeira vez em cada filial, antes ele conta uma parte da história dele.
 ## Quando o herói chega perto, ele abre o casaco e mostra a mercadoria.
 
+const SHOP_MUSIC: AudioStream = preload("res://assets/musica/loja.ogg")
 const BREATH: Array[int] = [0, 1]
 const BLINK: int = 2
 const OPENING: int = 3
@@ -59,7 +60,9 @@ func _on_used() -> void:
 	room.hero.stop()
 	var status: MapStatus = room.get_node("MapStatus")
 	status.hide()
+	AudioBus.cross_music(SHOP_MUSIC)
 	await (room.get_node("ShopUI") as ShopUI).open(stock, speaker, talk)
+	AudioBus.cross_music(room.music, true)
 	room.refresh_status()
 	status.show()
 	room.hero.resume()

@@ -115,3 +115,27 @@ func test_a_boss_has_its_own_song() -> void:
 	GameState.battle = BattleRequest.new(enemies, "", Vector3.ZERO)
 	add_child_autofree((load(BattleRequest.DEFAULT_STAGE) as PackedScene).instantiate())
 	assert_eq(AudioBus.music, BattleScene.BOSS_MUSIC)
+
+
+func test_the_rival_has_its_own_song() -> void:
+	for hero: String in ["binga", "dodo", "daniel", "gustavo", "serginho", "rael", "mauricio", "anderson", "pedro"]:
+		var rival: EnemyData = load("res://data/enemies/rival_%s.tres" % hero)
+		assert_eq(rival.song().resource_path.get_file(), "rival.ogg", hero)
+
+
+func test_the_shop_song_ends_with_the_shop_and_the_map_song_returns() -> void:
+	var room := _open("room_2e")
+	# A história dele já foi contada: a loja abre direto.
+	var vendor: Vendor = room.get_node("Props/Vendor")
+	GameState.progress.clear(vendor.story_id)
+	await wait_seconds(0.5)
+	vendor.point.used.emit()
+	assert_same(AudioBus.music, Vendor.SHOP_MUSIC)
+	var place: float = AudioBus._paused_at[room.music]
+	var shop: ShopUI = room.get_node("ShopUI")
+	assert_true(shop.visible)
+	_press(shop, &"ui_cancel")
+	await wait_process_frames(2)
+	assert_false(shop.visible)
+	assert_same(AudioBus.music, room.music)
+	assert_between(AudioBus._music_player.get_playback_position(), place, place + 0.3)

@@ -12,6 +12,7 @@
 [ext_resource type="Resource" path="res://data/effects/sentenca.tres" id="fx_sentenca"]
 [ext_resource type="Resource" path="res://data/dialogues/4g_meio_mauricio.tres" id="talk"]
 [ext_resource type="Resource" path="res://data/voices/rival_mauricio.tres" id="voice"]
+[ext_resource type="AudioStream" path="res://assets/musica/rival.ogg" id="musica"]
 
 [sub_resource type="Resource" id="rival_martelada"]
 script = ExtResource("2")
@@ -89,3 +90,4 @@ extra_move = SubResource("reflexo")
 phases = Array[ExtResource("4")]([SubResource("fase_1"), SubResource("fase_2")])
 talk = ExtResource("talk")
 voice = ExtResource("voice")
+music = ExtResource("musica")

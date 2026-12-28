@@ -460,6 +460,70 @@ def king_fight(song, stage, at, bar, low, tones, seed, is_calm):
         song.add("snare", at + 3.75, snare(seed + 9))
 
 
+# ---- o Rival ----
+def backwards(parts):
+    """A mesma música de trás para a frente: compassos, notas e acordes."""
+    out = []
+    for chords, notes in parts:
+        flipped = []
+        for words in notes.split("|")[::-1]:
+            pairs = words.split()
+            for name, length in list(zip(pairs[::2], pairs[1::2]))[::-1]:
+                flipped += [name, length]
+        out.append((" ".join(chords.split()[::-1]), " ".join(flipped)))
+    return out
+
+
+def rival():
+    """A batalha do avesso, com um reflexo que responde meia batida depois, do outro lado."""
+    song = Song(158, 128)
+    for part, (chords, notes) in enumerate(backwards(BATTLE)):
+        start = part * 32
+        is_calm = part == 2
+        melody(song, "lead", start, notes, lambda m, n: lead(m, n, 0.5 if is_calm else 0.25), 1, -0.55)
+        melody(song, "mirror", start + 0.5, notes, celesta if is_calm else lambda m, n: lead(m, n, 0.125), 1, 0.75)
+        if part == 3:
+            melody(song, "voice", start, notes, voice, 1, 0, -12)
+        for bar, name in enumerate(chords.split()):
+            at = start + bar * 4
+            root, tones = chord(name)
+            low = root - 12 if root - 12 >= 33 else root
+            low -= 12 if low > 45 else 0
+            for i, tone in enumerate(tones):
+                song.add("choir", at, voice(tone + 12 * (part == 3), song.seconds(3.9)), 1, (i - 1) * 0.7)
+            for i in range(8):
+                song.add("bass", at + i / 2, bass(low + (12 if i in (1, 4) else 0), song.seconds(0.46)))
+            high = [tones[k % 3] + 12 * (1 + k // 3) for k in (3, 2, 1, 0, 1, 2)]
+            for i in range(16):
+                note = pluck(high[i % 6], song.seconds(0.25)) if i % 2 else celesta(high[i % 6] + 12, song.seconds(0.2))
+                song.add("arp", at + i / 4, note, 1, -0.6 if i % 2 else 0.6)
+            rival_drums(song, at, bar, 5000 + part * 100 + bar * 10, is_calm)
+    song.echo("mirror", 0.75, 0.3)
+    song.echo("lead", 0.75, 0.18)
+    return song.master({
+        "lead": 0.44, "mirror": 0.24, "voice": 0.4, "choir": 0.34, "bass": 0.42, "arp": 0.17, "crash": 0.45, "kick": 0.5,
+        "snare": 0.85, "sucked": 0.5, "hat": 0.5, "tom": 0.55,
+    }, 0.108)
+
+
+def rival_drums(song, at, bar, seed, is_calm):
+    if bar == 0:
+        # O prato também vem ao contrário, antes da hora.
+        song.add("crash", at - 1.6 / song.beat, crash(seed)[::-1])
+        song.add("crash", at, crash(seed + 1), 0.7)
+    for beat in (0, 2) if is_calm else (0, 1.5, 2, 3.5) if bar % 2 else (0, 0.5, 2):
+        song.add("kick", at + beat, kick())
+    for beat in (2,) if is_calm else (1, 3):
+        song.add("snare", at + beat, snare(seed + beat))
+        if not is_calm and bar % 2:
+            song.add("sucked", at + beat - 0.22 / song.beat, snare(seed + beat)[::-1], 0.5)
+    for i in range(8):
+        song.add("hat", at + i / 2, hat(seed + i), 1 if i % 2 else 0.6, -0.3)
+    if bar == 7:
+        for i, freq in enumerate((105, 140, 190, 190)):
+            song.add("tom", at + 3 + i / 4, tom(freq), 1, -0.4 + i * 0.27)
+
+
 # ---- título e regiões ----
 TITLE = [
     (
@@ -744,8 +808,74 @@ def castle():
     return song.master({"lead": 0.46, "low": 0.16, "bell": 0.44, "choir": 0.3, "bass": 0.3, "pizz": 0.16, "drum": 0.36, "snare": 0.2, "keys": 0.55, "ding": 0.2}, 0.07)
 
 
-SONGS = {"batalha": battle, "chefe": boss, "titulo": title, "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower, "regiao_5": castle,
-         "rei_1": lambda: king(1), "rei_2": lambda: king(2), "rei_3": lambda: king(3)}
+def ending():
+    """O tema do título, devagar: caixinha de música, depois flauta, depois cordas e coro."""
+    song = Song(76, 96)
+    sing(song, TITLE, 4, celesta, (0,))
+    sing(song, TITLE, 4, flute, (1, 2), "flute")
+    sing(song, TITLE, 4, strings, (2,), "strings")
+    for part, bar, at, low, tones in bars(song, TITLE, 4):
+        for i, k in enumerate((0, 1, 2, 3, 4, 3, 2, 1)):
+            tone = tones[k % 3] + 12 * (k // 3) + (12 if part else 0)
+            song.add("harp", at + i / 2, strum(tone, song.seconds(1.2)), 1 if i == 0 else 0.75, 0.5 if i % 2 else -0.5)
+        song.add("bass", at, strum(low, song.seconds(3.6)))
+        if part > 0 or bar >= 4:
+            for i, tone in enumerate(tones):
+                song.add("pad", at, strings(tone + 12 * (part == 2 and i > 0), song.seconds(3.99)), 1, (i - 1) * 0.6)
+        if part == 2:
+            for i, tone in enumerate(tones):
+                song.add("choir", at, voice(tone + 12, song.seconds(3.95)), 1, (i - 1) * 0.7)
+            if bar % 4 == 0:
+                song.add("bell", at, celesta(tones[0] + 36, song.seconds(1)), 1, 0.3)
+    for track in ("lead", "flute", "harp"):
+        song.echo(track, 1, 0.3)
+    return song.master({"lead": 0.5, "flute": 0.4, "strings": 0.5, "harp": 0.3, "bass": 0.5, "pad": 0.26, "choir": 0.2, "bell": 0.25}, 0.075)
+
+
+SHOP = [
+    (
+        "Dm A7 Dm Gm Dm Gm A7 Dm",
+        "A4 .5 D5 .5 F5 .5 E5 .5 D5 1 - 1 | C#5 .5 E5 .5 G5 .5 F5 .5 E5 1 - 1 | D5 .5 F5 .5 A5 .75 G#5 .25 A5 1 F5 1 | G5 .5 Bb5 .5 A5 .5 G5 .5 D5 2 | A5 .5 G#5 .5 A5 .5 F5 .5 D5 1 - 1 | Bb5 .5 A5 .5 G5 .5 D5 .5 G5 1 - 1 | E5 .5 G5 .5 C#6 .5 Bb5 .5 A5 .5 G5 .5 E5 1 | D5 1 - .5 A4 .5 D5 2",
+    ),
+    (
+        "F C7 F A7 Dm Gm A7 Dm",
+        "C5 .5 F5 .5 A5 1 G5 .5 F5 .5 A5 1 | Bb5 .5 A5 .5 G5 1 E5 1 C5 1 | A5 1 C6 .5 A5 .5 F5 2 | E5 .5 F5 .5 G5 .5 A5 .5 C#6 1 A5 1 | D6 1 A5 .5 F5 .5 D5 2 | Bb5 .5 D6 .5 Bb5 .5 G5 .5 D5 2 | C#5 .5 E5 .5 G5 .5 Bb5 .5 A5 1 - 1 | D5 1 - .5 D5 .5 D5 1 - 1",
+    ),
+] * 2
+
+
+def shop():
+    """Loja do Cogu: palheta, viola e um baixo na ponta do pé."""
+    song = Song(116, 128)
+    sing(song, SHOP, 4, reed, (0, 3))
+    sing(song, SHOP, 4, strum, (1, 2), "string")
+    sing(song, SHOP, 4, celesta, (2,), "bell", 12)
+    sing(song, SHOP, 4, strum, (3,), "string", -12)
+    for part, bar, at, low, tones in bars(song, SHOP, 4):
+        third = tones[1] - tones[0]
+        for beat, step in ((0, 0), (1.5, 7), (2, 0), (3, 7), (3.5, 12 if bar % 2 else third)):
+            song.add("bass", at + beat, strum(low + step, song.seconds(0.35)), 1 if beat in (0, 2) else 0.7)
+        for beat in (0.5, 1.25, 1.75, 2.5, 3.25):
+            for i, tone in enumerate(tones):
+                song.add("viola", at + beat, strum(tone + 12, song.seconds(0.12)), 0.8, (i - 1) * 0.5)
+        for i in range(16):
+            song.add("shaker", at + i / 4, hat(part * 300 + bar * 20 + i, 0.012), (1, 0.35, 0.6, 0.35)[i % 4], 0.45)
+        for beat in (0, 1.5, 2.5) if part else (0, 2.5):
+            song.add("drum", at + beat, tom(72), 1 if beat else 0.7)
+        if part % 2 and bar % 4 == 3:
+            # As moedas caindo no balcão.
+            for i, midi in enumerate((88, 93)):
+                song.add("coin", at + 3 + i * 0.2, celesta(midi, song.seconds(0.3)), 1, -0.4)
+    song.echo("bell", 0.75, 0.3)
+    song.echo("lead", 0.5, 0.15, 2)
+    return song.master({"lead": 0.3, "string": 0.42, "bell": 0.2, "bass": 0.62, "viola": 0.17, "shaker": 0.45, "drum": 0.5, "coin": 0.25}, 0.075)
+
+
+SONGS = {
+    "batalha": battle, "chefe": boss, "rival": rival, "titulo": title, "final": ending, "loja": shop,
+    "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower, "regiao_5": castle,
+    "rei_1": lambda: king(1), "rei_2": lambda: king(2), "rei_3": lambda: king(3),
+}
 
 if __name__ == "__main__":
     import soundfile

@@ -1,6 +1,6 @@
 # Proposta para os sons
 
-**As partes 1, 2 e 3 estão no jogo. As outras são proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
+**As partes 1 a 4 estão no jogo. A parte 5 é proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
 
 ## O que existia antes da parte 1
 88 sons e 8 músicas, todos sintetizados do zero.
@@ -30,10 +30,10 @@
 - Dez fundos: floresta, lago, pátio da escola, escola com relógio, deserto com bombas de óleo, casa das válvulas, tempestade, torre com sininho, ponte de lava e castelo com máquinas de escrever.
 - Volume próprio nas opções, ao lado de música e efeitos.
 
-### 4. Músicas novas
-- Rei Demônio, com o motivo da batalha crescendo a cada etapa (no jogo).
-- Rival, com o tema da luta do avesso (amostra).
-- Finais e a loja do Cogu (amostras).
+### 4. Músicas novas (feita)
+- Rei Demônio, com o motivo da batalha crescendo a cada etapa.
+- Rival, com o tema da luta do avesso.
+- Finais e a loja do Cogu.
 
 ### 5. Detalhes
 - Letra das falas com um tom por personagem: grave para o Rei, agudo para o Cogu.
