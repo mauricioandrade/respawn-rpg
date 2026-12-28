@@ -41,6 +41,10 @@ var actions_owed: int = 0
 var credit: SkillData
 ## Quem deixou a próxima carta mais forte. null: ela sai com a força de sempre.
 var charge: SkillData
+## Quem deixou o próximo golpe sem gastar as marcas. null: ele gasta normalmente.
+var mark_saver: SkillData
+## As de uma vez por luta que ele já usou.
+var spent_skills: Array[StringName] = []
 
 ## O golpe que ele acabou de dar e quanto tirou. As que não gastam ação não contam.
 var last_skill: SkillData
@@ -78,11 +82,36 @@ func can_pay(skill: SkillData) -> bool:
 	for i: int in skill.ink_cost.size():
 		if i >= inks.size() or inks[i] < skill.ink_cost[i]:
 			return false
-	return magic >= magic_cost(skill) and gauge >= skill.gauge_cost
+	return magic >= magic_cost(skill) and gauge >= gauge_cost(skill)
 
 
 func magic_cost(skill: SkillData) -> int:
-	return 0 if credit != null else skill.magic_cost
+	if credit != null:
+		return 0
+	return maxi(skill.magic_cost, magic) if skill.empties_magic else skill.magic_cost
+
+
+func gauge_cost(skill: SkillData) -> int:
+	return 0 if spares_gauge() else skill.gauge_cost
+
+
+func spares_gauge() -> bool:
+	return drinks.any(func(active: ActiveDrink) -> bool: return active.data.spares_gauge)
+
+
+## A barra cheia não tira o turno dele?
+func keeps_turn() -> bool:
+	return drinks.any(func(active: ActiveDrink) -> bool: return active.data.keeps_turn)
+
+
+## Doses que pesam na toxicidade.
+func doses() -> int:
+	return drinks.filter(func(active: ActiveDrink) -> bool: return not active.is_extra).size()
+
+
+## Está tão bem escondido que nenhum golpe pega?
+func dodges_everything() -> bool:
+	return evasion >= 1.0
 
 
 ## Com o que ele bebeu.

@@ -26,8 +26,8 @@ enum Type {
 	MARKS_HURT, ## target: inimigo; amount: dano das marcas no fim do turno
 	CURSE_HURT, ## target: inimigo; amount: dano no fim do turno; key: estado da maldição
 	INK_CHANGED, ## target: qual tinta, na ordem de LabData; amount: doses
-	DRINK_ADDED, ## key: estado da dose, uma vez por dose
-	DRINK_ENDED, ## key: estado da dose
+	DRINK_ADDED, ## key: estado da dose, uma vez por dose; amount: 1 se conta na toxicidade
+	DRINK_ENDED, ## key: estado da dose; amount: 1 se contava na toxicidade
 	OVERDOSE, ## bebeu demais e perdeu uma ação
 	HAND_CHANGED,
 	CARD_PLAYED, ## target: quem ela atinge; key: carta; amount: CardHand.Combo
@@ -51,6 +51,7 @@ enum Type {
 	MAGIC_DRAINED, ## source: inimigo; amount: magia que tirou do herói
 	COINS_STOLEN, ## source: inimigo; amount: moedas que levou
 	BLUNTED, ## o golpe do herói não tira nada; target: inimigo
+	DODGED, ## source: inimigo que bateu no vazio
 	SKILL_LOCKED, ## key: habilidade do herói; amount: turnos
 	SKILL_UNLOCKED, ## key: habilidade do herói
 	DEFENDED,

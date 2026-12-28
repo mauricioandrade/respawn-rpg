@@ -50,6 +50,7 @@ const LOCKED_STATUS: StringName = &"trancado"
 const DRAINED_COLOR := Color(0.62, 0.88, 1.0)
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const EXECUTED_TEXT: String = "Cumpra-se!"
+const DODGED_TEXT: String = "Não achou!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.NONE: "!",
 	CardHand.Combo.ALL_SAME: ": trinca, em dobro!",
@@ -298,12 +299,12 @@ func _play(event: BattleEvent) -> void:
 			_ui.status.set_ink(event.target, int(event.amount))
 		BattleEvent.Type.DRINK_ADDED:
 			AudioBus.play(BOOST_SOUND)
-			_change_doses(event.key, 1)
+			_change_doses(event.key, 1, event.amount > 0.0)
 			var drink: StatusData = _status(event.key)
 			_ui.pop_number(_head(BattleEvent.HERO), drink.display_name, drink.color)
 			await _pause(0.3)
 		BattleEvent.Type.DRINK_ENDED:
-			_change_doses(event.key, -1)
+			_change_doses(event.key, -1, event.amount > 0.0)
 		BattleEvent.Type.OVERDOSE:
 			var lab: LabData = _hero_data.battle.lab
 			_ui.say(lab.overdose_message)
@@ -403,6 +404,10 @@ func _play(event: BattleEvent) -> void:
 			AudioBus.play(AILMENT_SOUND)
 			_ui.pop_number(_head(event.target), "Nem arranhou!", HURT)
 			await _pause(0.5)
+		BattleEvent.Type.DODGED:
+			AudioBus.play(FLEE_SOUND)
+			_ui.pop_number(_head(BattleEvent.HERO), DODGED_TEXT, HEAL)
+			await _pause(0.4)
 		BattleEvent.Type.SKILL_LOCKED:
 			AudioBus.play(AILMENT_SOUND)
 			_hero_unit.add_status(_status(LOCKED_STATUS))
@@ -496,10 +501,11 @@ func _play_card(event: BattleEvent) -> void:
 	await _effects.play(_effect, _hero_unit, _units_hit(event.target))
 
 
-func _change_doses(status: StringName, difference: int) -> void:
+func _change_doses(status: StringName, difference: int, weighs: bool) -> void:
 	var before: int = _doses.get(status, 0)
 	_doses[status] = before + difference
-	_ui.status.change_doses(difference)
+	if weighs:
+		_ui.status.change_doses(difference)
 	if before == 0:
 		_hero_unit.add_status(_status(status))
 	elif _doses[status] == 0:

@@ -11,3 +11,7 @@ extends Resource
 @export var defense_multiplier: float = 1.0
 ## Parte da vida máxima que volta no fim de cada turno.
 @export var heal_ratio: float
+## As habilidades não gastam a barra dele.
+@export var spares_gauge: bool
+## A barra cheia não tira o turno dele.
+@export var keeps_turn: bool

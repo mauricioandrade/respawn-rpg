@@ -4,8 +4,11 @@ extends RefCounted
 
 var data: DrinkData
 var turns_left: int
+## Não conta na toxicidade.
+var is_extra: bool
 
 
-func _init(drink: DrinkData) -> void:
+func _init(drink: DrinkData, is_extra_dose: bool = false) -> void:
 	data = drink
 	turns_left = drink.turns
+	is_extra = is_extra_dose

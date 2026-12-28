@@ -19,6 +19,7 @@ enum CardUse {
 	PLAY_HAND, ## joga a mão inteira
 	REDRAW, ## troca a mão inteira
 	PLAY_NEXT, ## joga a escolhida e a próxima do baralho
+	PLAY_UNTIL_REPEAT, ## joga as do topo do baralho até sair uma cor repetida, com ela junto
 }
 
 @export var id: StringName
@@ -30,6 +31,8 @@ enum CardUse {
 @export var variants: Array[SkillData] = []
 ## Não gasta ação do turno.
 @export var is_free: bool
+## Só dá para usar uma vez em cada luta.
+@export var is_once_per_battle: bool
 
 @export_group("Animação")
 @export var effect: EffectData
@@ -38,6 +41,8 @@ enum CardUse {
 
 @export_group("Custo")
 @export var magic_cost: int
+## Gasta toda a magia. magic_cost vira o mínimo para usar.
+@export var empties_magic: bool
 @export var gauge_cost: int
 ## Doses de cada tinta, na ordem de LabData. Vazio: não usa tinta.
 @export var ink_cost: Array[int] = []
@@ -49,12 +54,16 @@ enum CardUse {
 @export var missing_life_power: float
 ## Poder somado por ponto da barra que o golpe gasta.
 @export var power_per_gauge: float
+## Poder somado por ponto de magia que o golpe gasta.
+@export var power_per_magic: float
 ## Poder somado conforme a vida que falta ao herói.
 @export var own_missing_life_power: float
 ## Quanto o dano pesa na Concentração (2.0 = o dobro).
 @export var concentration_multiplier: float = 1.0
 ## Quantas vezes o golpe acerta.
 @export var hits: int = 1
+## Quantas vezes o golpe pula de inimigo em inimigo. Sozinho, o mesmo leva todas. 0: não pula.
+@export var bounces: int
 
 @export_group("Estado")
 @export var applied_status: StringName
@@ -81,6 +90,8 @@ enum CardUse {
 ## Poder somado por marca que o alvo já tem.
 @export var power_per_mark: float
 @export var spends_marks: bool
+## O próximo golpe que gastaria as marcas não gasta.
+@export var saves_next_marks: bool
 ## Só pega em quem tem pelo menos estas marcas.
 @export var marks_needed: int
 ## Derruba de vez quem está com esta parte da vida ou menos (0.3 = 30%). Chefe só leva o dano.
@@ -91,6 +102,8 @@ enum CardUse {
 @export var ink_gain: int
 @export var refills_inks: bool
 @export var drink: DrinkData
+## Doses que entram todas juntas e não contam na toxicidade.
+@export var extra_drinks: Array[DrinkData] = []
 ## Tira tudo o que ele bebeu e devolve estas doses de cada tinta por efeito tirado. 0: não tira nada.
 @export var inks_per_drink: int
 
@@ -116,6 +129,7 @@ enum CardUse {
 
 @export_group("Efeito no herói")
 ## Escondido neste turno, ele escapa desta parte do dano, mais um tanto por ponto da barra.
+## Com 1.0 os golpes nem pegam: nada do que vem junto com eles vale.
 @export var evasion: float
 @export var evasion_per_gauge: float
 ## Até o próximo turno, ele recebe esta parte a mais de dano.

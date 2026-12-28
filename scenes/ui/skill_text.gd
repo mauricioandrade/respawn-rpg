@@ -11,7 +11,9 @@ const FLOOR_TEXTS: Dictionary[FloorData.Effect, String] = {
 
 static func describe(skill: SkillData, hero: HeroBattleData) -> String:
 	var text: String = skill.description + FLOOR_TEXTS.get(skill.floor_effect, "")
-	if skill.magic_cost > 0:
+	if skill.empties_magic:
+		text += "\nZera a magia."
+	elif skill.magic_cost > 0:
 		text += "\nCusta %d de magia." % skill.magic_cost
 	if skill.gauge_cost > 0 and skill.empties_gauge:
 		text += "\nZera %s." % hero.gauge.display_name
@@ -29,4 +31,6 @@ static func describe(skill: SkillData, hero: HeroBattleData) -> String:
 			inks.append("%d %s" % [ink_cost[i], hero.lab.ink_names[i]])
 	if not inks.is_empty():
 		text += "\nGasta %s." % " e ".join(inks) if inks.size() < 3 else "\nGasta %d de cada tinta." % ink_cost.max()
+	if skill.is_once_per_battle:
+		text += "\n1 vez por luta."
 	return text

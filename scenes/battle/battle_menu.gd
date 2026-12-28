@@ -115,6 +115,8 @@ func _show_skills() -> void:
 		var is_ready: bool = _is_ready(skill) or skill.variants.any(_is_ready)
 		if skill == _battle.hero.locked_skill:
 			details = "Indeferida! Faltam %d turnos." % _battle.hero.locked_turns_left
+		elif skill.is_once_per_battle and skill.id in _battle.hero.spent_skills:
+			details = "Já usou nesta luta."
 		elif not _battle.hero.has_room_for(skill.summon):
 			details = "Já há %d em campo." % skill.summon.limit
 		elif (skill.summon_strength > 0.0 or skill.takes_summon) and _battle.hero.summons.is_empty():
