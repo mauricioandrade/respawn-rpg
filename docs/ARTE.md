@@ -27,6 +27,8 @@ Estilo: **HD-2D**. A referência principal é o protótipo em `docs/prototipo-hd
 ## Tela de início
 O logo e o subtítulo saem de `tools/titulo.py` para `assets/titulo/`. As letras de RESPAWN são desenhadas ali, com pena larga e relevo de ouro. O subtítulo usa a Jacquard 12 (licença OFL), que fica em `tools/fontes/` e não vai no jogo. O ícone é o R do logo e sai de `tools/icone.py`.
 
+O fundo é `scenes/ui/title_backdrop.tscn`: os nove de costas num salão de masmorra em ruínas, com a tempestade e o castelo do Rei lá fora. Céu, raios, castelo, piso e corrente saem de `tools/titulo_fundo.py`. `Storm` sorteia um raio a cada 5 a 9 segundos. O clarão sobe uma vez e some devagar, sem piscar, por causa de quem é sensível à luz. Chuva e trovão usam o volume "Ambiente".
+
 ## Folha de batalha
 Heróis (1152x96), virados para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano, 2 canalizando e 1 soltando a magia.
 Inimigos (768x96), virados para a direita: só os 6 primeiros.

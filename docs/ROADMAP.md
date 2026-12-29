@@ -62,6 +62,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Som dos lugares:** dez fundos contínuos no mapa, com volume próprio nas opções (ver `SONS.md`).
   - [x] **Músicas novas:** Rei Demônio (cresce com as etapas da luta), Rival, finais e loja do Cogu (ver `SONS.md`).
   - [x] **Detalhes de som:** letra das falas com um tom por personagem, e sons próprios da compra, da marmita, da costura, da conquista e do balão de fala.
+  - [x] **Tela de título nova:** masmorra em ruínas, com raios sobre o castelo do Rei, chuva e trovão.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

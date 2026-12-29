@@ -109,3 +109,32 @@ func test_true_ending_is_offered_after_the_nine() -> void:
 	assert_lte(list.position.y + RowList.ROW * 6, (screen.get_node("Screen/Menu") as Control).size.y, "as seis linhas cabem no painel")
 	_press(screen, [&"move_down", &"ui_accept"])
 	assert_eq(_chosen, ["final verdadeiro"])
+
+
+func test_the_storm_strikes_now_and_then_and_the_thunder_comes_later() -> void:
+	var screen := _open()
+	var storm: Storm = screen.get_node("Backdrop")
+	storm.rng.seed = 7
+	storm.set_process(false)
+	assert_same(AudioBus.ambience, storm.rain)
+	watch_signals(storm)
+	var strikes: Array[float] = []
+	var bolts: Array[int] = []
+	var step: float = 0.05
+	for i: int in 1200:
+		storm._process(step)
+		if get_signal_emit_count(storm, "struck") == strikes.size():
+			continue
+		assert_false(storm._thunder.playing, "o trovão vem depois do raio")
+		strikes.append(i * step)
+		assert_ne(storm._last_bolt, bolts.back() if not bolts.is_empty() else -1)
+		bolts.append(storm._last_bolt)
+		# O trovão da vez já tocou antes do próximo raio.
+		for k: int in 40:
+			storm._process(0.0 if k < 39 else storm.thunder_delay.y)
+		assert_true(storm._thunder.playing)
+		storm._thunder.stop()
+	assert_between(strikes.size(), 7, 16)
+	remove_child(screen)
+	assert_null(AudioBus.ambience, "a chuva fica na tela de título")
+	add_child(screen)

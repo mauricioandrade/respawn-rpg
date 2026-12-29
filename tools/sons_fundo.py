@@ -261,14 +261,59 @@ def castelo():
     return s.finish()
 
 
-PLACES = (floresta, lago, patio, escola, deserto, tempestade, refinaria, torre, lava, castelo)
+def chuva():
+    """Chuva lá fora, vista de dentro da masmorra: a tela de título."""
+    s = Scene(11)
+    s.air(700, 6500, 1.0, s.wave(5, 0.7), s.wave(9, 0.8))
+    s.air(150, 600, 0.5, s.wave(3, 0.4), s.wave(7, 0.6))
+    s.scatter(26, drop, 1.6)
+    s.scatter(120, crackle, 0.8)
+    s.echo(1.8, 0.25)
+    return s.finish(4)
+
+
+# ---- trovões ----
+def thunder(seed, seconds, near):
+    """Estalo, depois o ronco que rola e vai embora. near: 1 é em cima da torre, 0 é longe."""
+    rng = np.random.default_rng(seed)
+    out = np.zeros((int(RATE * seconds), 2))
+    rolls = [(0.0, 1.0)] + [(at, 0.75 - 0.5 * at / seconds) for at in np.sort(rng.uniform(0.25, seconds * 0.55, 6))]
+    for side in (0, 1):
+        for i, (at, volume) in enumerate(rolls):
+            size = seconds - at
+            roll = band(noise(size, seed * 100 + i * 10 + side), 55, 260 + 420 * near) + band(noise(size, seed * 100 + i * 10 + side + 5), 250, 1300) * (0.25 + 0.35 * near)
+            t = time(size)[:roll.size]
+            roll = roll * (1 - np.exp(-t * (14 + 30 * near))) * np.exp(-t * (2.6 + rng.random()))
+            begin = int(at * RATE)
+            end = min(len(out), begin + roll.size)
+            out[begin:end, side] += roll[:end - begin] * volume
+        crack = band(noise(0.35, seed + side), 700, 6000) * np.exp(-time(0.35) * 16) * near
+        out[:crack.size, side] += crack * 0.55
+    out *= np.linspace(1, 0, len(out))[:, None] ** 0.7
+    return np.tanh(out / np.abs(out).max() * 1.6) * (0.16 + 0.14 * near)
+
+
+def trovao_1():
+    return thunder(61, 4.5, 0.9)
+
+
+def trovao_2():
+    return thunder(62, 5.0, 0.5)
+
+
+def trovao_3():
+    return thunder(63, 5.5, 0.15)
+
+
+PLACES = (floresta, lago, patio, escola, deserto, tempestade, refinaria, torre, lava, castelo, chuva)
+THUNDERS = (trovao_1, trovao_2, trovao_3)
 
 if __name__ == "__main__":
     import soundfile
 
     folder = sys.argv[1] if len(sys.argv) > 1 else "assets/sons/fundo"
     os.makedirs(folder, exist_ok=True)
-    for make in PLACES:
+    for make in PLACES + THUNDERS:
         x = make()
         with soundfile.SoundFile(f"{folder}/{make.__name__}.ogg", "w", RATE, 2, format="OGG", subtype="VORBIS") as out:
             # Em blocos: de uma vez só, o codificador estoura a pilha.
