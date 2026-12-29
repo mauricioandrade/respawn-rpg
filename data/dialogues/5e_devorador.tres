@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("devorador")
-text = "Currículo... Experiência... Pretensão salarial... NHAC!"
+text = "Currículo... Nome... Vida inteira... Tudo tem o mesmo gosto."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -27,7 +27,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("devorador")
-text = "O senhor... tem... PERFIL! Vai para o banco de talentos!"
+text = "O seu nome... está fresco."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")

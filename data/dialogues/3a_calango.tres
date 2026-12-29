@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("calango")
-text = "Vrum. Vrum-vrum. Tá olhando o quê? Bora um racha?"
+text = "Esta pista é minha. Corre comigo. Quem perde fica na areia."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -27,7 +27,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("calango")
-text = "Quem perde lava o meu escapamento!"
+text = "Os ossos na beira da estrada também largaram na frente."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")

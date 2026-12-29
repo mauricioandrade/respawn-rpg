@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("minotauro")
-text = "Finalmente! Alguém! Moço, a saída do labirinto é por onde?"
+text = "Trezentos anos andando. Você. Onde fica a saída do labirinto?"
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -27,7 +27,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("minotauro")
-text = "Mentira! Faz trezentos anos que TODO MUNDO diz isso!"
+text = "Mentira. Todos disseram isso. Todos ainda estão aqui, debaixo da terra."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")

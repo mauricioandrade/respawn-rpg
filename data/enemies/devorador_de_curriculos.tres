@@ -60,7 +60,7 @@ announcement = "A boca se abre de um lado ao outro."
 script = ExtResource("4")
 life_ratio = 0.4
 moves = Array[ExtResource("2")]([SubResource("mastigar"), SubResource("engole_curriculo"), SubResource("boca_inteira")])
-announcement = "A fome apertou!"
+announcement = "Ele mastiga mais rápido. Já não olha o que é."
 
 [resource]
 script = ExtResource("1")

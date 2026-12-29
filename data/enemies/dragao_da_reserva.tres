@@ -57,13 +57,13 @@ effect = ExtResource("fx_fosforada")
 script = ExtResource("4")
 life_ratio = 1.0
 moves = Array[ExtResource("2")]([SubResource("patada"), SubResource("golfada"), SubResource("baforada")])
-announcement = "Ele acorda de mau humor."
+announcement = "Ele abre um olho. O ar começa a ferver."
 
 [sub_resource type="Resource" id="fase_2"]
 script = ExtResource("4")
 life_ratio = 0.4
 moves = Array[ExtResource("2")]([SubResource("rabada"), SubResource("golfada"), SubResource("baforada")])
-announcement = "O tanque entrou na reserva!"
+announcement = "O fogo dele está no fim. Agora ele usa tudo."
 
 [resource]
 script = ExtResource("1")

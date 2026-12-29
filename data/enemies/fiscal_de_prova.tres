@@ -62,7 +62,7 @@ script = ExtResource("4")
 life_ratio = 0.4
 moves = Array[ExtResource("2")]([SubResource("faltam_cinco_minutos"), SubResource("confisca_a_cola"), SubResource("questao_anulada")])
 ban = 2
-announcement = "Todo o material embaixo da carteira! Agora!"
+announcement = "Eu vi a sua mão tremer. Larga tudo."
 
 [resource]
 script = ExtResource("1")

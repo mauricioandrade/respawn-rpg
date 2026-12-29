@@ -53,13 +53,13 @@ effect = ExtResource("fx_papelada")
 script = ExtResource("4")
 life_ratio = 1.0
 moves = Array[ExtResource("2")]([SubResource("capa_dura"), SubResource("dever_de_casa"), SubResource("capitulo_final")])
-announcement = "A apostila se abriu sozinha."
+announcement = "O livro se abriu sozinho."
 
 [sub_resource type="Resource" id="fase_2"]
 script = ExtResource("4")
 life_ratio = 0.4
 moves = Array[ExtResource("2")]([SubResource("decoreba"), SubResource("dever_de_casa"), SubResource("capitulo_final")])
-announcement = "Isso cai na prova! TUDO cai na prova!"
+announcement = "As páginas viram sozinhas. Falta só a última."
 
 [resource]
 script = ExtResource("1")

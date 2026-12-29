@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("hidra")
-text = "Visita! — Almoço! — ...zzz..."
+text = "Carne viva. — Deixa que eu mordo. — ...sono..."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

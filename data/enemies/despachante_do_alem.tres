@@ -61,7 +61,7 @@ announcement = "Ele abriu a pasta. Tem o seu nome lá."
 script = ExtResource("4")
 life_ratio = 0.4
 moves = Array[ExtResource("2")]([SubResource("tres_vias"), SubResource("taxa_de_urgencia"), SubResource("firma_reconhecida")])
-announcement = "Faltou um documento! Volta para o começo!"
+announcement = "Falta uma assinatura. Ela sai em sangue."
 
 [resource]
 script = ExtResource("1")

@@ -42,7 +42,7 @@ display_name = "Sopro do Fole"
 power = 0.0
 effect = ExtResource("fx_fole")
 heal_ratio = 0.05
-taunt = "Mais relatório! MAIS!"
+taunt = "Mais lenha. Você serve."
 
 [sub_resource type="Resource" id="fagulha"]
 script = ExtResource("2")

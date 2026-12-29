@@ -32,7 +32,7 @@ display_name = "Sono de Pedra"
 power = 0.0
 effect = ExtResource("fx_cochilo")
 heal_ratio = 0.05
-taunt = "Cinco minutinhos... cinco séculos..."
+taunt = "A pedra não tem pressa..."
 
 [sub_resource type="Resource" id="desmoronamento"]
 script = ExtResource("2")

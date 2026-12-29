@@ -23,7 +23,7 @@ display_name = "Farejar o Caminho"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_rei_confere_o_relogio")
-taunt = "Eu JURO que era por aqui!"
+taunt = "Sinto o cheiro da saída. Ela passa por você."
 
 [sub_resource type="Resource" id="chifrada"]
 script = ExtResource("2")
