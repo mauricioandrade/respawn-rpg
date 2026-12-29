@@ -14,7 +14,7 @@
 [sub_resource type="Resource" id="regua"]
 script = ExtResource("2")
 id = &"regua"
-display_name = "Régua"
+display_name = "Palmatória"
 power = 37.0
 is_heavy = false
 effect = ExtResource("fx_reguada")
@@ -22,7 +22,7 @@ effect = ExtResource("fx_reguada")
 [sub_resource type="Resource" id="chamada"]
 script = ExtResource("2")
 id = &"chamada"
-display_name = "Chamada Oral"
+display_name = "Chamada dos Mortos"
 power = 47.0
 is_heavy = false
 effect = ExtResource("fx_chamada")
@@ -39,7 +39,7 @@ concentration = 0.034
 [sub_resource type="Resource" id="bilhete"]
 script = ExtResource("2")
 id = &"bilhete"
-display_name = "Bilhete aos Pais"
+display_name = "Carta Lacrada"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_bilhete")

@@ -12,7 +12,7 @@
 [sub_resource type="Resource" id="dentada_dupla"]
 script = ExtResource("2")
 id = &"dentada_dupla"
-display_name = "Dentada Dupla"
+display_name = "Duas Bocas"
 power = 17.0
 is_heavy = false
 effect = ExtResource("fx_mordida")
@@ -20,7 +20,7 @@ effect = ExtResource("fx_mordida")
 [sub_resource type="Resource" id="esguicho"]
 script = ExtResource("2")
 id = &"esguicho"
-display_name = "Esguicho"
+display_name = "Jato Turvo"
 power = 14.0
 is_heavy = false
 effect = ExtResource("fx_esguicho")
@@ -28,7 +28,7 @@ effect = ExtResource("fx_esguicho")
 [sub_resource type="Resource" id="cochilo"]
 script = ExtResource("2")
 id = &"cochilo"
-display_name = "Cochilo"
+display_name = "Regenerar"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_cochilo")
@@ -37,7 +37,7 @@ heal_ratio = 0.06
 [sub_resource type="Resource" id="tres_de_uma_vez"]
 script = ExtResource("2")
 id = &"tres_de_uma_vez"
-display_name = "As Três"
+display_name = "Três Gargantas"
 power = 30.0
 is_heavy = true
 effect = ExtResource("fx_tres_de_uma_vez")
@@ -45,7 +45,7 @@ effect = ExtResource("fx_tres_de_uma_vez")
 [resource]
 script = ExtResource("1")
 id = &"hidra_do_lago"
-display_name = "Hidra do Lago"
+display_name = "Hidra da Água Morta"
 battle_sheet = ExtResource("3")
 life = 170.0
 attack = 28.0

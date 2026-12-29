@@ -21,12 +21,12 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "O café daqui tem três séculos e pega fogo igual a óleo. O Estagiário derrama, e a magia da Caveira acende."
+text = "O café daqui tem três séculos e pega fogo igual a óleo. O Servo derrama, e a magia do Ceifador acende."
 
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Interrompa a magia da Caveira, ou acenda o café antes, na sua hora."
+text = "Interrompa a magia do Ceifador, ou acenda o café antes, na sua hora."
 
 [resource]
 script = ExtResource("1")

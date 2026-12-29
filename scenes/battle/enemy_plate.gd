@@ -3,6 +3,8 @@ extends Control
 ## Acima do inimigo: o golpe que ele vai usar e a barra de vida.
 
 const WIDTH: float = 60.0
+## Mais larga que a placa: os nomes compridos passam dela dos dois lados.
+const TEXT_WIDTH: float = 200.0
 const NORMAL := Color("f6f8ff")
 const BACKDROP := Color(0.047, 0.039, 0.086, 0.72)
 const HEAVY := Color("ff8d5a")
@@ -34,11 +36,12 @@ var _marks := Label.new()
 func _ready() -> void:
 	size = Vector2(120, 22)
 	mouse_filter = MOUSE_FILTER_IGNORE
-	_label.size = Vector2(120, 8)
+	_label.size = Vector2(TEXT_WIDTH, 8)
+	_label.position.x = (size.x - TEXT_WIDTH) / 2.0
 	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_label)
-	_marks.size = Vector2(120, 8)
-	_marks.position = Vector2(0, -13)
+	_marks.size = Vector2(TEXT_WIDTH, 8)
+	_marks.position = Vector2((size.x - TEXT_WIDTH) / 2.0, -13)
 	_marks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	add_child(_marks)
 

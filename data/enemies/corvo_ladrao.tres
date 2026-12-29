@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="bicada"]
 script = ExtResource("2")
 id = &"bicada"
-display_name = "Bicada"
+display_name = "Fura-Olho"
 power = 11.0
 is_heavy = false
 effect = ExtResource("fx_bicada")
@@ -18,7 +18,7 @@ effect = ExtResource("fx_bicada")
 [sub_resource type="Resource" id="rasante"]
 script = ExtResource("2")
 id = &"rasante"
-display_name = "Rasante"
+display_name = "Mergulho Negro"
 power = 20.0
 is_heavy = true
 effect = ExtResource("fx_rasante")
@@ -26,7 +26,7 @@ effect = ExtResource("fx_rasante")
 [resource]
 script = ExtResource("1")
 id = &"corvo_ladrao"
-display_name = "Corvo Ladrão"
+display_name = "Corvo Carniceiro"
 battle_sheet = ExtResource("3")
 life = 34.0
 attack = 22.0

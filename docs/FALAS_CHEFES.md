@@ -7,7 +7,7 @@ Limite de 120 letras por fala de chefe e de 45 por frase de batalha.
 ## 1. Conversas no meio da luta
 As falas de chegada e de vitória continuam como estão. Estas tocam uma vez, quando o chefe cai para metade da vida. Na revanche, não repetem.
 
-### Javali de Musgo (região 1)
+### Javali Flagelo (região 1)
 Ele não fala. Aviso: "O Javali bufa, risca o chão com a pata e olha para você de outro jeito."
 
 | Herói | Resposta |

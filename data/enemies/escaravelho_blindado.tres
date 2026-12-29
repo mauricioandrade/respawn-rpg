@@ -12,7 +12,7 @@
 [sub_resource type="Resource" id="vazamento"]
 script = ExtResource("2")
 id = &"vazamento"
-display_name = "Vazamento"
+display_name = "Sangria de Óleo"
 power = 9.0
 is_heavy = false
 effect = ExtResource("fx_vazamento")
@@ -21,7 +21,7 @@ floor_effect = 1
 [sub_resource type="Resource" id="tesourada"]
 script = ExtResource("2")
 id = &"tesourada"
-display_name = "Tesourada"
+display_name = "Mandíbula"
 power = 20.0
 is_heavy = false
 effect = ExtResource("fx_tesourada")
@@ -29,7 +29,7 @@ effect = ExtResource("fx_tesourada")
 [sub_resource type="Resource" id="prensa"]
 script = ExtResource("2")
 id = &"prensa"
-display_name = "Prensa"
+display_name = "Esmagar"
 power = 34.0
 is_heavy = true
 effect = ExtResource("fx_prensa")
@@ -37,7 +37,7 @@ effect = ExtResource("fx_prensa")
 [resource]
 script = ExtResource("1")
 id = &"escaravelho_blindado"
-display_name = "Escaravelho Blindado"
+display_name = "Escaravelho de Guerra"
 battle_sheet = ExtResource("3")
 life = 170.0
 attack = 37.0

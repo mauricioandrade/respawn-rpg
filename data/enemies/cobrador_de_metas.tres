@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="flechada_de_meta"]
 script = ExtResource("2")
 id = &"flechada_de_meta"
-display_name = "Meta Batida"
+display_name = "Cota de Sangue"
 power = 12.0
 effect = ExtResource("fx_flechada_de_meta")
 power_per_use = 4.0
@@ -18,7 +18,7 @@ power_per_use = 4.0
 [sub_resource type="Resource" id="dobrar_a_meta"]
 script = ExtResource("2")
 id = &"dobrar_a_meta"
-display_name = "Dobrar a Meta"
+display_name = "Cota em Dobro"
 power = 15.0
 effect = ExtResource("fx_dobrar_a_meta")
 power_per_use = 4.0
@@ -26,7 +26,7 @@ power_per_use = 4.0
 [resource]
 script = ExtResource("1")
 id = &"cobrador_de_metas"
-display_name = "Cobrador de Metas"
+display_name = "Cobrador de Sangue"
 battle_sheet = ExtResource("3")
 life = 76.0
 attack = 34.0

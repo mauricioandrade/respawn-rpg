@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="sopro_da_vela"]
 script = ExtResource("2")
 id = &"sopro_da_vela"
-display_name = "Sopro Gelado"
+display_name = "Último Sopro"
 power = 8.0
 effect = ExtResource("fx_sopro_da_vela")
 magic_drain = 8
@@ -19,14 +19,14 @@ dry_multiplier = 1.6
 [sub_resource type="Resource" id="cera_quente"]
 script = ExtResource("2")
 id = &"cera_quente"
-display_name = "Cera Quente"
+display_name = "Cera Fúnebre"
 power = 15.0
 effect = ExtResource("fx_cera_quente")
 
 [resource]
 script = ExtResource("1")
 id = &"vela_penada"
-display_name = "Vela Penada"
+display_name = "Círio dos Mortos"
 battle_sheet = ExtResource("3")
 life = 56.0
 attack = 28.0

@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="lapisada"]
 script = ExtResource("2")
 id = &"lapisada"
-display_name = "Lapisada"
+display_name = "Estocada"
 power = 10.0
 is_heavy = false
 effect = ExtResource("fx_lapisada")
@@ -19,7 +19,7 @@ power_per_use = 2.5
 [sub_resource type="Resource" id="de_novo"]
 script = ExtResource("2")
 id = &"de_novo"
-display_name = "De Novo!"
+display_name = "Sem Recreio"
 power = 22.0
 is_heavy = true
 effect = ExtResource("fx_de_novo")
@@ -27,7 +27,7 @@ effect = ExtResource("fx_de_novo")
 [resource]
 script = ExtResource("1")
 id = &"repetente"
-display_name = "Repetente"
+display_name = "Condenado da Última Fila"
 battle_sheet = ExtResource("3")
 life = 48.0
 attack = 26.0

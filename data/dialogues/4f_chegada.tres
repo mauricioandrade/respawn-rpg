@@ -26,7 +26,7 @@ text = "O Guarda protege quem está atrás dele: os golpes nos outros caem pela 
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "O Escrivão indefere a sua última habilidade por dois turnos. Escolha qual vai por último."
+text = "O Escriba proíbe a sua última habilidade por dois turnos. Escolha qual vai por último."
 
 [resource]
 script = ExtResource("1")

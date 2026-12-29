@@ -25,7 +25,7 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Mauricio Joker | 100 | 22 | 27 | 17 |
 | Anderson Cagnin | 96 | 24 | 27 | 16 |
 | Pedro Polises | 96 | 22 | 27 | 16 |
-| Javali de Musgo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
+| Javali Flagelo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
 
 **Musgo seco:** quando o Binga encharca o Javali e queima, a defesa cai de 18 para 13 naquele turno e no seguinte. **Golpe a mais (Isekai Raiz):** Coice, poder 4, junto de cada golpe.
 
@@ -76,7 +76,7 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 ## O caminho até o chefe
 `tests/simulation/test_region_path.gd` joga a região 1 inteira em Aventura, do nível 1 ao chefe, levando de uma luta para a outra o que sobrou. São 600 campanhas por herói. Supõe que o jogador vence todas as lutas, descansa no acampamento antes das ruínas, antes do Minotauro e antes do chefe e compra poção até ter 3, com as moedas que ganhou.
 
-| | Pior luta comum | Lobo Alfa | Minotauro | Vence o chefe |
+| | Pior luta comum | Presa-Rubra | Minotauro | Vence o chefe |
 |---|---|---|---|---|
 | Dodo | -19% de vida | -19% | -18% | 88% |
 | Binga | -21% | -23% | -22% | 90% |
@@ -88,12 +88,12 @@ Quem deixa espaço vazio pode ficar bem mais fraco: é escolha do jogador e não
 | Anderson Cagnin | -16% | -22% | -19% | 81% |
 | Pedro Polises | -19% | -22% | -19% | 85% |
 
-Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% nas duas lutas de elite (Lobo Alfa e Minotauro) e chegar ao chefe no nível 5. O Lobo Alfa passou a dar 24 de experiência (era 42), porque o Minotauro dá 20.
+Limites do teste: 25% nas lutas comuns, 30% na luta opcional da rota exclusiva, 35% nas duas lutas de elite (Presa-Rubra e Minotauro) e chegar ao chefe no nível 5. O Presa-Rubra passou a dar 24 de experiência (era 42), porque o Minotauro dá 20.
 
 As duas criaturas opcionais ficam fora do teste. Medição à parte, 150 lutas por herói, em Aventura:
 
-- **Hidra do Lago:** no nível 3 todos vencem e perdem de 17 a 27% da vida.
-- **Dragão da Reserva:** no nível 5 vence de 0 a 11% das vezes; no 6, de 0 a 31%; no 8, de 35% (Anderson) a 93% (Binga); no 9, de 54 a 99%. Não dá para fugir dele.
+- **Hidra da Água Morta:** no nível 3 todos vencem e perdem de 17 a 27% da vida.
+- **Dragão da Última Reserva:** no nível 5 vence de 0 a 11% das vezes; no 6, de 0 a 31%; no 8, de 35% (Anderson) a 93% (Binga); no 9, de 54 a 99%. Não dá para fugir dele.
 
 ## Região 2
 `tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e na fogueira seguinte cria a segunda fusão, que passa a levar. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
@@ -119,10 +119,10 @@ Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Todos ficam
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Repetente | 48 | 26 | 13 |
-| Inspetor de Osso | 62 | 26 | 14 |
-| Múmia da Enfermaria | 54 | 25 | 13 |
-| Carniçal da Cantina | 150 | 31 | 15 |
+| Condenado da Última Fila | 48 | 26 | 13 |
+| Algoz do Corredor | 62 | 26 | 14 |
+| Amortalhada | 54 | 25 | 13 |
+| Carniçal da Cozinha | 150 | 31 | 15 |
 | Diretora Espectral | 460 | 38 | 17 |
 
 ## Região 3
@@ -142,7 +142,7 @@ Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Todos ficam
 
 A coluna de Aventura vem de uma medida à parte, com 900 campanhas por herói. Todos ficam na meta de 60 a 75%.
 
-Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas comuns custam até 25% da vida; a da rota e o Escaravelho Blindado, até 35%.
+Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas comuns custam até 25% da vida; a da rota e o Escaravelho de Guerra, até 35%.
 
 - **Nenhum golpe do Verme passa de 60% da vida**, nem a Emboscada saindo do fogo, que é o mais forte. O teste confere isso com os nove heróis no nível 13.
 - **O fogo do chão** tira 4% da vida máxima do herói e 11 de cada inimigo por turno, durante 3 turnos.
@@ -150,11 +150,11 @@ Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas 
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Minhoca de Graxa | 62 | 25 | 15 |
-| Besouro de Betume | 34 | 24 | 44 (13 no fogo) |
-| Diabrete da Brasa | 46 | 25 | 13 (cura 12% por turno no fogo) |
-| Boi de Carga | 74 | 26 | 16 |
-| Escaravelho Blindado | 170 | 37 | 60 (15 no fogo) |
+| Sanguessuga de Óleo | 62 | 25 | 15 |
+| Aríete de Betume | 34 | 24 | 44 (13 no fogo) |
+| Incendiário | 46 | 25 | 13 (cura 12% por turno no fogo) |
+| Touro Acorrentado | 74 | 26 | 16 |
+| Escaravelho de Guerra | 170 | 37 | 60 (15 no fogo) |
 | Verme da Refinaria | 430 | 48 | 18 |
 
 ## Região 4
@@ -182,17 +182,17 @@ Em Aventura as vitórias levam de 12 a 17 turnos, e 18 com o Daniel. As lutas co
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Alma na Fila | 72 | 27 | 16 |
-| Vela Penada | 56 | 28 | 14 |
-| Guarda da Cripta | 60 | 28 | 18 |
-| Escrivão de Chifre | 84 | 30 | 15 |
+| Alma Sem Chamado | 72 | 27 | 16 |
+| Círio dos Mortos | 56 | 28 | 14 |
+| Guardião da Cripta | 60 | 28 | 18 |
+| Escriba do Juízo | 84 | 30 | 15 |
 | Carcereiro das Almas | 225 | 54 | 20 |
 | O Rival | 392 a 540 | 40 a 100 | 20 |
 
 ## Região 5
 `tests/simulation/test_region_five_path.gd` joga a entrada de cada um, onde ele aprende a última habilidade, as duas alas e o general nos três modos, 400 campanhas por casa, com o mesmo jogador simulado. Cada herói chega no nível 17 com 120 moedas e descansa na fogueira da 5F antes da Ala da Guarda. Ninguém sobe de nível entre a fogueira e o Gerente; o nível 18 vem com a vitória sobre ele.
 
-Em Aventura, as lutas comuns custam até 18% da vida e o Gerente, de 17 a 28%.
+Em Aventura, as lutas comuns custam até 18% da vida e o Capataz, de 17 a 28%.
 
 ### Generais
 Cada herói enfrenta só o próprio general, descansado, na fogueira da 5H. Vitórias do jogador simulado:
@@ -232,7 +232,7 @@ Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% e
 ### Gigantes opcionais
 Três lutas fora do caminho, que só começam quando o herói desafia. Não dá para fugir delas. Medição à parte, em Aventura, com 150 lutas por casa, vida cheia, três poções e a última habilidade. Vitórias nos níveis 18 e 20:
 
-| Herói | Fornalheiro | Devorador de Currículos | Superintendente do Abismo |
+| Herói | Senhor da Fornalha | Devorador de Nomes | Regente do Abismo |
 |---|---|---|---|
 | Dodo | 27% e 58% | 53% e 74% | 70% e 79% |
 | Binga | 97% e 99% | 97% e 99% | 48% e 76% |
@@ -244,11 +244,11 @@ Três lutas fora do caminho, que só começam quando o herói desafia. Não dá 
 | Anderson Cagnin | 38% e 71% | 53% e 79% | 67% e 67% |
 | Pedro Polises | 89% e 95% | 85% e 96% | 79% e 93% |
 
-O Fornalheiro fica no fosso da Ponte, na chegada. Quem o enfrenta logo ali, no nível 17 e ainda sem a última habilidade, tem bem menos chance: ele é para voltar depois.
+O Senhor da Fornalha fica no fosso da Ponte, na chegada. Quem o enfrenta logo ali, no nível 17 e ainda sem a última habilidade, tem bem menos chance: ele é para voltar depois.
 
-- **Fornalheiro:** derrama óleo e acende com o golpe forte. O fogo cura 1% da vida dele por turno.
-- **Devorador de Currículos:** tranca a última habilidade usada e se cura com parte do dano que causa.
-- **Superintendente do Abismo:** suga magia, derruba barreira e, com 40% da vida, proíbe itens.
+- **Senhor da Fornalha:** derrama óleo e acende com o golpe forte. O fogo cura 1% da vida dele por turno.
+- **Devorador de Nomes:** tranca a última habilidade usada e se cura com parte do dano que causa.
+- **Regente do Abismo:** suga magia, derruba barreira e, com 40% da vida, proíbe itens.
 - **Nenhum golpe deles passa de 60% da vida**, nem no Binga, o mais frágil. O teste confere isso no nível 17.
 
 ### Rei Demônio
@@ -275,19 +275,19 @@ A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Estagiário do Inferno | 66 | 35 | 16 |
-| Minotauro da Segurança | 62 | 36 | 20 |
-| Caveira de Plantão | 64 | 35 | 16 |
-| Cobrador de Metas | 76 | 34 | 18 |
-| Gerente de Garras | 245 | 68 | 64 (20 com o paletó em chamas) |
-| Fornalheiro | 590 | 60 | 19 |
-| Devorador de Currículos | 620 | 60 | 18 |
-| Superintendente do Abismo | 630 | 62 | 20 |
+| Servo da Brasa | 66 | 35 | 16 |
+| Muralha de Chifres | 62 | 36 | 20 |
+| Ceifador de Plantão | 64 | 35 | 16 |
+| Cobrador de Sangue | 76 | 34 | 18 |
+| Capataz de Garras | 245 | 68 | 64 (20 com o paletó em chamas) |
+| Senhor da Fornalha | 590 | 60 | 19 |
+| Devorador de Nomes | 620 | 60 | 18 |
+| Regente do Abismo | 630 | 62 | 20 |
 
 ## Criaturas opcionais das regiões 1 a 4
 Sete criaturas que só lutam com quem desafia, sem fuga. Vitórias em %, no modo Aventura, com vida cheia e três poções. Entre parênteses, os dois níveis medidos: quem arrisca cedo e quem volta mais tarde.
 
-| Herói | Pedregulho (6, 8) | Apostila (8, 10) | Fiscal (8, 10) | Borra (11, 13) | Calango (11, 13) | Despachante (14, 16) | Ladrão (14, 16) |
+| Herói | Sentinela (6, 8) | Grimório (8, 10) | Olho (8, 10) | Aberração (11, 13) | Lagarto (11, 13) | Mercador (14, 16) | Ladrão (14, 16) |
 |---|---|---|---|---|---|---|---|
 | Dodo | 35, 80 | 56, 90 | 46, 85 | 57, 92 | 45, 80 | 42, 74 | 70, 83 |
 | Binga | 89, 96 | 96, 99 | 59, 74 | 92, 99 | 95, 100 | 95, 96 | 89, 97 |
@@ -303,16 +303,16 @@ Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures
 
 | Criatura | Vida | Ataque | Defesa | Experiência | Moedas |
 |---|---|---|---|---|---|
-| Pedregulho Aposentado | 355 | 38 | 17 | 45 | 60 |
-| Apostila Faminta | 390 | 41 | 17 | 80 | 70 |
-| Fiscal de Prova | 430 | 42 | 16 | 80 | 70 |
-| Borra do Tanque | 560 | 48 | 18 | 110 | 90 |
-| Calango Turbinado | 500 | 48 | 18 | 110 | 90 |
-| Despachante do Além | 530 | 53 | 19 | 130 | 110 |
+| Sentinela Esquecida | 355 | 38 | 17 | 45 | 60 |
+| Grimório Faminto | 390 | 41 | 17 | 80 | 70 |
+| Olho do Exame | 430 | 42 | 16 | 80 | 70 |
+| Aberração do Tanque | 560 | 48 | 18 | 110 | 90 |
+| Lagarto de Combustão | 500 | 48 | 18 | 110 | 90 |
+| Mercador de Óbitos | 530 | 53 | 19 | 130 | 110 |
 | Ladrão de Lembranças | 600 | 54 | 19 | 130 | 110 |
 
 ## Fusões das regiões 3 e 4
-`tests/simulation/test_late_fusions.gd` põe cada uma das 18 fusões numa boa combinação do herói, no nível 18, com três poções, em Aventura, contra o próprio general. As duas do Binga são medidas no Despachante do Além, no nível 14: o Seu Completa quase não perde para combinações de água e óleo. São 400 lutas por casa. Limite: 45 a 97%.
+`tests/simulation/test_late_fusions.gd` põe cada uma das 18 fusões numa boa combinação do herói, no nível 18, com três poções, em Aventura, contra o próprio general. As duas do Binga são medidas no Mercador de Óbitos, no nível 14: o Seu Completa quase não perde para combinações de água e óleo. São 400 lutas por casa. Limite: 45 a 97%.
 
 | Fusão | Vitórias | Turnos |
 |---|---|---|
@@ -341,9 +341,9 @@ Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures
 - Números que baixaram na medição: a força do Speedrun, o preço do Raid, o dano devolvido no Dever de Casa, o veneno do Lote Vencido e a força do Drop Set.
 
 ## Lembranças da Terra
-As metas das regiões foram medidas **sem** lembrança. Quem leva uma joga mais fácil a partir da região 2. Porcentagem de vitórias em Aventura com a própria lembrança, sem ela e com ela: contra o próprio general no nível 18 (`tests/simulation/test_keepsakes_balance.gd`, 400 lutas) e contra o Despachante do Além no nível 14 (250 lutas).
+As metas das regiões foram medidas **sem** lembrança. Quem leva uma joga mais fácil a partir da região 2. Porcentagem de vitórias em Aventura com a própria lembrança, sem ela e com ela: contra o próprio general no nível 18 (`tests/simulation/test_keepsakes_balance.gd`, 400 lutas) e contra o Mercador de Óbitos no nível 14 (250 lutas).
 
-| Herói | Lembrança | General | Despachante |
+| Herói | Lembrança | General | Mercador |
 |---|---|---|---|
 | Binga | Flanela do Posto | 58 para 71 | 99 para 98 |
 | Dodo | Caneta Vermelha | 84 para 91 | 46 para 60 |
@@ -355,7 +355,7 @@ As metas das regiões foram medidas **sem** lembrança. Quem leva uma joga mais 
 | Anderson Cagnin | Cartucho Reserva | 58 para 84 | 70 para 70 |
 | Pedro Polises | Garrafa de Whey | 58 para 76 | 95 para 97 |
 
-- Com todos os heróis, a média sobe de 4 a 14 pontos contra os generais, e 20 com o Cartucho Reserva: os generais usam muitos estados ruins. Contra o Despachante, ele não muda nada.
+- Com todos os heróis, a média sobe de 4 a 14 pontos contra os generais, e 20 com o Cartucho Reserva: os generais usam muitos estados ruins. Contra o Mercador, ele não muda nada.
 - A primeira versão era mais forte, e seis baixaram: Caneta, Boleto, Crachá, Foto, Carimbo e Garrafa.
 
 ## Metas para as próximas regiões

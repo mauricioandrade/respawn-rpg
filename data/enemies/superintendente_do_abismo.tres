@@ -14,14 +14,14 @@
 [sub_resource type="Resource" id="carimbada_seca"]
 script = ExtResource("2")
 id = &"carimbada_seca"
-display_name = "Carimbada Seca"
+display_name = "Martelo Seco"
 power = 39.0
 effect = ExtResource("fx_murro")
 
 [sub_resource type="Resource" id="vistoria"]
 script = ExtResource("2")
 id = &"vistoria"
-display_name = "Vistoria"
+display_name = "Olhar do Abismo"
 power = 24.0
 effect = ExtResource("fx_banco_de_horas")
 concentration = 0.06
@@ -31,7 +31,7 @@ dry_multiplier = 1.3
 [sub_resource type="Resource" id="carimbo_final"]
 script = ExtResource("2")
 id = &"carimbo_final"
-display_name = "Carimbo Final"
+display_name = "Selo Final"
 power = 48.0
 effect = ExtResource("fx_carimbo_gigante")
 is_heavy = true
@@ -40,7 +40,7 @@ breaks_barrier = true
 [sub_resource type="Resource" id="indefere_tudo"]
 script = ExtResource("2")
 id = &"indefere_tudo"
-display_name = "Indefere Tudo"
+display_name = "Condenação"
 power = 32.0
 effect = ExtResource("fx_indeferimento")
 power_per_use = 3.0
@@ -48,7 +48,7 @@ power_per_use = 3.0
 [sub_resource type="Resource" id="rubrica"]
 script = ExtResource("2")
 id = &"rubrica"
-display_name = "Rubrica"
+display_name = "Marca"
 power = 4.0
 effect = ExtResource("fx_carimbada")
 
@@ -68,7 +68,7 @@ announcement = "Itens suspensos até segunda ordem!"
 [resource]
 script = ExtResource("1")
 id = &"superintendente_do_abismo"
-display_name = "Superintendente do Abismo"
+display_name = "Regente do Abismo"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 630.0

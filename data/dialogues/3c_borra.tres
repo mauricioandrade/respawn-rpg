@@ -32,7 +32,7 @@ text = "COMUM! ADITIVADA! TEM CAFÉ?"
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Ela derrama óleo e depois acende. Mas a própria borra queima bem. Volte por volta do nível 12. Não dá para fugir."
+text = "Ela derrama óleo e depois acende. Mas ela mesma queima bem. Volte por volta do nível 12. Não dá para fugir."
 
 [resource]
 script = ExtResource("1")

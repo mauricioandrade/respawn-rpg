@@ -15,7 +15,7 @@
 [sub_resource type="Resource" id="mordida_do_verme"]
 script = ExtResource("2")
 id = &"mordida_do_verme"
-display_name = "Mordida"
+display_name = "Triturar"
 power = 76.0
 is_heavy = false
 effect = ExtResource("fx_mordida_do_verme")
@@ -23,7 +23,7 @@ effect = ExtResource("fx_mordida_do_verme")
 [sub_resource type="Resource" id="golfada"]
 script = ExtResource("2")
 id = &"golfada"
-display_name = "Golfada de Óleo"
+display_name = "Maré Negra"
 power = 56.0
 is_heavy = false
 effect = ExtResource("fx_golfada")
@@ -61,7 +61,7 @@ burning_multiplier = 1.35
 [sub_resource type="Resource" id="mordida_em_brasa"]
 script = ExtResource("2")
 id = &"mordida_em_brasa"
-display_name = "Mordida em Brasa"
+display_name = "Presas em Brasa"
 power = 88.0
 is_heavy = false
 effect = ExtResource("fx_mordida_do_verme")

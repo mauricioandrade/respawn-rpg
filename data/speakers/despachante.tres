@@ -5,5 +5,5 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Despachante"
+display_name = "Mercador"
 letter_sound = ExtResource("letra")

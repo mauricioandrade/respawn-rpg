@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="mordida"]
 script = ExtResource("2")
 id = &"mordida"
-display_name = "Mordida"
+display_name = "Rasga-Carne"
 power = 15.0
 is_heavy = false
 effect = ExtResource("fx_mordida")
@@ -26,7 +26,7 @@ effect = ExtResource("fx_bote")
 [resource]
 script = ExtResource("1")
 id = &"lobo_cinzento"
-display_name = "Lobo Cinzento"
+display_name = "Lobo Esfaimado"
 battle_sheet = ExtResource("3")
 life = 74.0
 attack = 24.0

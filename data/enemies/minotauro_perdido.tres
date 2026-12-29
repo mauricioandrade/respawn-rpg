@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="machadada"]
 script = ExtResource("2")
 id = &"machadada"
-display_name = "Machadada"
+display_name = "Decepar"
 power = 19.0
 is_heavy = false
 effect = ExtResource("fx_cutelada")
@@ -19,7 +19,7 @@ effect = ExtResource("fx_cutelada")
 [sub_resource type="Resource" id="le_o_mapa"]
 script = ExtResource("2")
 id = &"le_o_mapa"
-display_name = "Lê o Mapa"
+display_name = "Farejar o Caminho"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_rei_confere_o_relogio")
@@ -28,7 +28,7 @@ taunt = "Eu JURO que era por aqui!"
 [sub_resource type="Resource" id="chifrada"]
 script = ExtResource("2")
 id = &"chifrada"
-display_name = "Chifrada"
+display_name = "Empalar"
 power = 34.0
 is_heavy = true
 effect = ExtResource("fx_cabecada")
@@ -36,7 +36,7 @@ effect = ExtResource("fx_cabecada")
 [resource]
 script = ExtResource("1")
 id = &"minotauro_perdido"
-display_name = "Minotauro Perdido"
+display_name = "Minotauro Errante"
 battle_sheet = ExtResource("3")
 life = 130.0
 attack = 30.0

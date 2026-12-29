@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="banco_de_horas"]
 script = ExtResource("2")
 id = &"banco_de_horas"
-display_name = "Banco de Horas"
+display_name = "Roubo de Horas"
 power = 9.0
 effect = ExtResource("fx_banco_de_horas")
 magic_drain = 9
@@ -19,7 +19,7 @@ dry_multiplier = 1.6
 [sub_resource type="Resource" id="fogo_do_plantao"]
 script = ExtResource("2")
 id = &"fogo_do_plantao"
-display_name = "Fogo do Plantão"
+display_name = "Fogo da Vigília"
 power = 19.0
 effect = ExtResource("fx_fogo_do_plantao")
 concentration = 0.3
@@ -28,7 +28,7 @@ floor_effect = 2
 [resource]
 script = ExtResource("1")
 id = &"caveira_de_plantao"
-display_name = "Caveira de Plantão"
+display_name = "Ceifador de Plantão"
 battle_sheet = ExtResource("3")
 life = 64.0
 attack = 35.0

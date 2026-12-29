@@ -31,7 +31,7 @@ text = "Sou o Cogu. A fogueira é de graça: descansa e guarda o jogo. Poção e
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Depois das ruínas mora o Javali de Musgo. Se cair, você acorda aqui. Já vi acontecer."
+text = "Depois das ruínas mora o Javali Flagelo. Se cair, você acorda aqui. Já vi acontecer."
 
 [resource]
 script = ExtResource("1")

@@ -14,7 +14,7 @@
 [sub_resource type="Resource" id="troncada"]
 script = ExtResource("2")
 id = &"troncada"
-display_name = "Troncada"
+display_name = "Tronco Partido"
 power = 40.0
 effect = ExtResource("fx_martelada")
 
@@ -28,7 +28,7 @@ effect = ExtResource("fx_patada")
 [sub_resource type="Resource" id="soneca_de_pedra"]
 script = ExtResource("2")
 id = &"soneca_de_pedra"
-display_name = "Soneca de Pedra"
+display_name = "Sono de Pedra"
 power = 0.0
 effect = ExtResource("fx_cochilo")
 heal_ratio = 0.05
@@ -37,7 +37,7 @@ taunt = "Cinco minutinhos... cinco séculos..."
 [sub_resource type="Resource" id="desmoronamento"]
 script = ExtResource("2")
 id = &"desmoronamento"
-display_name = "Desmoronamento"
+display_name = "Desmoronar"
 power = 54.0
 effect = ExtResource("fx_dois_punhos")
 is_heavy = true
@@ -64,7 +64,7 @@ announcement = "O passarinho assustou! Agora ele acordou de verdade!"
 [resource]
 script = ExtResource("1")
 id = &"pedregulho_aposentado"
-display_name = "Pedregulho Aposentado"
+display_name = "Sentinela Esquecida"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 355.0

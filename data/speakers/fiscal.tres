@@ -4,5 +4,5 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Fiscal de Prova"
+display_name = "Olho do Exame"
 letter_pitch = 0.95

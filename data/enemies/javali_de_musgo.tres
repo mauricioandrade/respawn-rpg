@@ -13,7 +13,7 @@
 [sub_resource type="Resource" id="presada"]
 script = ExtResource("2")
 id = &"presada"
-display_name = "Presada"
+display_name = "Estripar"
 power = 36.0
 is_heavy = false
 effect = ExtResource("fx_presada")
@@ -37,7 +37,7 @@ effect = ExtResource("fx_coice")
 [resource]
 script = ExtResource("1")
 id = &"javali_de_musgo"
-display_name = "Javali de Musgo"
+display_name = "Javali Flagelo"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 240.0

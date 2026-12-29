@@ -21,7 +21,7 @@ effect = ExtResource("fx_tres_de_uma_vez")
 [sub_resource type="Resource" id="mangueirada"]
 script = ExtResource("2")
 id = &"mangueirada"
-display_name = "Mangueirada"
+display_name = "Jato de Óleo"
 power = 30.0
 effect = ExtResource("fx_golfada")
 floor_effect = 1
@@ -29,7 +29,7 @@ floor_effect = 1
 [sub_resource type="Resource" id="arroto_aceso"]
 script = ExtResource("2")
 id = &"arroto_aceso"
-display_name = "Arroto Aceso"
+display_name = "Hálito em Chamas"
 power = 51.0
 effect = ExtResource("fx_baforada")
 is_heavy = true
@@ -38,7 +38,7 @@ floor_effect = 2
 [sub_resource type="Resource" id="completa_o_nivel"]
 script = ExtResource("2")
 id = &"completa_o_nivel"
-display_name = "Completa o Nível"
+display_name = "Refluxo"
 power = 0.0
 effect = ExtResource("fx_reabastecer")
 heal_ratio = 0.05
@@ -47,7 +47,7 @@ concentration = 0.05
 [sub_resource type="Resource" id="gosminha"]
 script = ExtResource("2")
 id = &"gosminha"
-display_name = "Gosminha"
+display_name = "Respingo"
 power = 4.0
 effect = ExtResource("fx_respingo")
 
@@ -66,7 +66,7 @@ announcement = "A bomba engolida voltou a girar!"
 [resource]
 script = ExtResource("1")
 id = &"borra_do_tanque"
-display_name = "Borra do Tanque"
+display_name = "Aberração do Tanque"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 560.0

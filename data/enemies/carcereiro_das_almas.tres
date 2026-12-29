@@ -12,7 +12,7 @@
 [sub_resource type="Resource" id="cutelada"]
 script = ExtResource("2")
 id = &"cutelada"
-display_name = "Machadada"
+display_name = "Machado do Carrasco"
 power = 21.0
 effect = ExtResource("fx_cutelada")
 
@@ -30,7 +30,7 @@ heal_per_magic = 0.012
 [sub_resource type="Resource" id="correntada"]
 script = ExtResource("2")
 id = &"correntada"
-display_name = "Correntada"
+display_name = "Grilhões"
 power = 18.0
 effect = ExtResource("fx_correntada")
 

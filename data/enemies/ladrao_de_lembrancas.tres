@@ -14,7 +14,7 @@
 [sub_resource type="Resource" id="tentaculada"]
 script = ExtResource("2")
 id = &"tentaculada"
-display_name = "Tentaculada"
+display_name = "Tentáculo"
 power = 42.0
 effect = ExtResource("fx_correntada")
 
@@ -30,7 +30,7 @@ lock_turns = 2
 [sub_resource type="Resource" id="suga_saudade"]
 script = ExtResource("2")
 id = &"suga_saudade"
-display_name = "Suga Saudade"
+display_name = "Suga-Memória"
 power = 26.0
 effect = ExtResource("fx_gaiola_de_almas")
 magic_drain = 8
@@ -40,7 +40,7 @@ heal_per_magic = 0.004
 [sub_resource type="Resource" id="branco_total"]
 script = ExtResource("2")
 id = &"branco_total"
-display_name = "Branco Total"
+display_name = "Vazio"
 power = 50.0
 effect = ExtResource("fx_espelho")
 is_heavy = true
@@ -48,7 +48,7 @@ is_heavy = true
 [sub_resource type="Resource" id="cutucada"]
 script = ExtResource("2")
 id = &"cutucada"
-display_name = "Cutucada"
+display_name = "Toque Frio"
 power = 4.0
 effect = ExtResource("fx_espirito")
 

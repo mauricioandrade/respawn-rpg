@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Fornalheiro"
+display_name = "Senhor da Fornalha"
 letter_sound = ExtResource("letra")
 letter_pitch = 0.55

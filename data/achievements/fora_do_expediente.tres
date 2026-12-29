@@ -8,5 +8,5 @@ script = ExtResource("1")
 encounters = Array[StringName]([&"1b_pedregulho", &"2b_fiscal", &"2c_apostila", &"3a_calango", &"3c_borra", &"4a_despachante", &"4b_ladrao"])
 id = &"fora_do_expediente"
 display_name = "Fora do Expediente"
-description = "Vença, com o mesmo herói, o Pedregulho, o Fiscal, a Apostila, o Calango, a Borra, o Despachante e o Ladrão."
+description = "Vença, com o mesmo herói, a Sentinela, o Olho, o Grimório, o Lagarto, a Aberração, o Mercador e o Ladrão."
 icon = ExtResource("2")

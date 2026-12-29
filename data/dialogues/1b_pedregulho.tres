@@ -32,7 +32,7 @@ text = "Eu trabalhei mil anos segurando uma ponte. Agora eu descanso. Quem me ac
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Ele cochila para se curar. Guarde uma ação para o Desmoronamento e volte aqui depois do nível 7. Não dá para fugir."
+text = "A Sentinela dorme para se curar. Guarde uma ação para o Desmoronar e volte aqui depois do nível 7. Não dá para fugir."
 
 [resource]
 script = ExtResource("1")

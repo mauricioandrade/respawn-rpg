@@ -13,14 +13,14 @@
 [sub_resource type="Resource" id="capa_dura"]
 script = ExtResource("2")
 id = &"capa_dura"
-display_name = "Capa Dura"
+display_name = "Capa de Ferro"
 power = 38.0
 effect = ExtResource("fx_mordida")
 
 [sub_resource type="Resource" id="dever_de_casa"]
 script = ExtResource("2")
 id = &"dever_de_casa"
-display_name = "Dever de Casa"
+display_name = "Página Proibida"
 power = 28.0
 effect = ExtResource("fx_engolida")
 lock_turns = 2
@@ -28,7 +28,7 @@ lock_turns = 2
 [sub_resource type="Resource" id="decoreba"]
 script = ExtResource("2")
 id = &"decoreba"
-display_name = "Decoreba"
+display_name = "Ladainha"
 power = 26.0
 effect = ExtResource("fx_papelada")
 power_per_use = 3.0
@@ -45,7 +45,7 @@ drain = 0.3
 [sub_resource type="Resource" id="orelha_de_pagina"]
 script = ExtResource("2")
 id = &"orelha_de_pagina"
-display_name = "Orelha de Página"
+display_name = "Corte de Papel"
 power = 4.0
 effect = ExtResource("fx_papelada")
 
@@ -64,7 +64,7 @@ announcement = "Isso cai na prova! TUDO cai na prova!"
 [resource]
 script = ExtResource("1")
 id = &"apostila_faminta"
-display_name = "Apostila Faminta"
+display_name = "Grimório Faminto"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 390.0

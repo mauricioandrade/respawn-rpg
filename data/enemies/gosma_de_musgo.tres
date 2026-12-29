@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="respingo"]
 script = ExtResource("2")
 id = &"respingo"
-display_name = "Respingo"
+display_name = "Cuspe Ácido"
 power = 12.0
 is_heavy = false
 effect = ExtResource("fx_respingo")
@@ -18,7 +18,7 @@ effect = ExtResource("fx_respingo")
 [sub_resource type="Resource" id="achatar"]
 script = ExtResource("2")
 id = &"achatar"
-display_name = "Achatar"
+display_name = "Soterrar"
 power = 23.0
 is_heavy = true
 effect = ExtResource("fx_achatar")
@@ -26,7 +26,7 @@ effect = ExtResource("fx_achatar")
 [resource]
 script = ExtResource("1")
 id = &"gosma_de_musgo"
-display_name = "Gosma de Musgo"
+display_name = "Lodo Devorador"
 battle_sheet = ExtResource("3")
 life = 64.0
 attack = 20.0

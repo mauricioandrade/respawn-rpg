@@ -32,7 +32,7 @@ text = "Mentira! Faz trezentos anos que TODO MUNDO diz isso!"
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "O Minotauro fecha a passagem. Depois de ler o mapa, ele sempre vem de chifre: guarde uma ação para Defender."
+text = "O Minotauro fecha a passagem. Depois de farejar o caminho, ele sempre vem de chifre: guarde uma ação para Defender."
 
 [resource]
 script = ExtResource("1")

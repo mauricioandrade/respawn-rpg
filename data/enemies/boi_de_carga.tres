@@ -18,7 +18,7 @@ effect = ExtResource("fx_cabecada")
 [sub_resource type="Resource" id="barrilada"]
 script = ExtResource("2")
 id = &"barrilada"
-display_name = "Barrilada"
+display_name = "Barril Negro"
 power = 26.0
 is_heavy = true
 effect = ExtResource("fx_barrilada")
@@ -27,7 +27,7 @@ floor_effect = 1
 [resource]
 script = ExtResource("1")
 id = &"boi_de_carga"
-display_name = "Boi de Carga"
+display_name = "Touro Acorrentado"
 battle_sheet = ExtResource("3")
 life = 74.0
 attack = 26.0

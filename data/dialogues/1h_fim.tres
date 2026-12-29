@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Javali de Musgo, baixa confirmada. Olha só, alguém trabalhando direito."
+text = "Javali Flagelo, baixa confirmada. Olha só, alguém trabalhando direito."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

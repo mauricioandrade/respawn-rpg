@@ -151,7 +151,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Óleo e fogo no chão (região 3):** alguns golpes derramam óleo. Com óleo no chão, qualquer herói pode gastar uma ação em **Acender óleo**, e habilidade de fogo acende de graça. O fogo dura 3 turnos e queima os dois lados no fim de cada um. Defender corta a queimadura pela metade, água apaga, e o fogo do chão nunca dá o golpe final no herói. Os números ficam em `data/floor/oleo.tres`.
 - **Quem mergulha** não pode ser atingido até voltar para atacar, a não ser que o óleo pegue fogo com ele no fundo: aí ele sobe tonto e perde a vez.
 - **Recurso em risco (região 4):** alguns golpes apagam a magia do herói, e doem mais se não houver magia para apagar. Outros trancam por alguns turnos a última habilidade usada. Defender evita os dois.
-- **Escudo (região 4):** enquanto o Guarda está de pé, os golpes do herói nos outros inimigos caem pela metade.
+- **Escudo (região 4):** enquanto o Guardião está de pé, os golpes do herói nos outros inimigos caem pela metade.
 - **Espelho (região 4):** o Rival devolve o último golpe do herói, mais forte, dentro de um máximo. O dano da Bituca Acesa e dos Juros de Mora não volta.
 - **Generais (região 5):** os golpes tiram uma parte da vida do herói, e não um valor fixo. Defender corta pela metade e evita o estado e o roubo que vêm junto.
 - **Roubo de moedas (região 5):** o general leva parte das moedas e se cura um pouco. Elas voltam com a vitória; na derrota, somem.

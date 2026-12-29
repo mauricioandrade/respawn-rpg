@@ -14,7 +14,7 @@
 [sub_resource type="Resource" id="patada"]
 script = ExtResource("2")
 id = &"patada"
-display_name = "Patada"
+display_name = "Garra de Ferro"
 power = 44.0
 is_heavy = false
 effect = ExtResource("fx_patada")
@@ -22,7 +22,7 @@ effect = ExtResource("fx_patada")
 [sub_resource type="Resource" id="golfada"]
 script = ExtResource("2")
 id = &"golfada"
-display_name = "Golfada"
+display_name = "Vômito de Óleo"
 power = 26.0
 is_heavy = false
 effect = ExtResource("fx_golfada")
@@ -31,7 +31,7 @@ floor_effect = 1
 [sub_resource type="Resource" id="baforada"]
 script = ExtResource("2")
 id = &"baforada"
-display_name = "Baforada"
+display_name = "Sopro de Cinzas"
 power = 66.0
 is_heavy = true
 effect = ExtResource("fx_baforada")
@@ -40,7 +40,7 @@ floor_effect = 2
 [sub_resource type="Resource" id="rabada"]
 script = ExtResource("2")
 id = &"rabada"
-display_name = "Rabada"
+display_name = "Chicote de Escamas"
 power = 49.0
 is_heavy = false
 effect = ExtResource("fx_cabecada")
@@ -48,7 +48,7 @@ effect = ExtResource("fx_cabecada")
 [sub_resource type="Resource" id="faisca_no_nariz"]
 script = ExtResource("2")
 id = &"faisca_no_nariz"
-display_name = "Faísca no Nariz"
+display_name = "Faísca"
 power = 4.0
 is_heavy = false
 effect = ExtResource("fx_fosforada")
@@ -68,7 +68,7 @@ announcement = "O tanque entrou na reserva!"
 [resource]
 script = ExtResource("1")
 id = &"dragao_da_reserva"
-display_name = "Dragão da Reserva"
+display_name = "Dragão da Última Reserva"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 375.0

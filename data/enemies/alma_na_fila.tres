@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="senhada"]
 script = ExtResource("2")
 id = &"senhada"
-display_name = "Senhada"
+display_name = "Senha Maldita"
 power = 12.0
 effect = ExtResource("fx_senhada")
 power_per_use = 4.0
@@ -18,7 +18,7 @@ power_per_use = 4.0
 [sub_resource type="Resource" id="minha_vez"]
 script = ExtResource("2")
 id = &"minha_vez"
-display_name = "Minha Vez!"
+display_name = "Grito da Espera"
 power = 14.0
 effect = ExtResource("fx_minha_vez")
 power_per_use = 4.0
@@ -26,7 +26,7 @@ power_per_use = 4.0
 [resource]
 script = ExtResource("1")
 id = &"alma_na_fila"
-display_name = "Alma na Fila"
+display_name = "Alma Sem Chamado"
 battle_sheet = ExtResource("3")
 life = 72.0
 attack = 27.0

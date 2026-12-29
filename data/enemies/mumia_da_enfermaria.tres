@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="atadura"]
 script = ExtResource("2")
 id = &"atadura"
-display_name = "Atadura"
+display_name = "Garrote"
 power = 15.0
 is_heavy = false
 effect = ExtResource("fx_atadura")
@@ -18,7 +18,7 @@ effect = ExtResource("fx_atadura")
 [sub_resource type="Resource" id="curativo"]
 script = ExtResource("2")
 id = &"curativo"
-display_name = "Curativo"
+display_name = "Sutura Profana"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_curativo")
@@ -28,7 +28,7 @@ heal_ratio = 0.25
 [resource]
 script = ExtResource("1")
 id = &"mumia_da_enfermaria"
-display_name = "Múmia da Enfermaria"
+display_name = "Amortalhada"
 battle_sheet = ExtResource("3")
 life = 54.0
 attack = 25.0

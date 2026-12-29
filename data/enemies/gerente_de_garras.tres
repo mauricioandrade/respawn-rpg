@@ -13,7 +13,7 @@
 [sub_resource type="Resource" id="cafezinho"]
 script = ExtResource("2")
 id = &"cafezinho"
-display_name = "Cafezinho"
+display_name = "Café Negro"
 power = 14.0
 effect = ExtResource("fx_cafezinho")
 floor_effect = 1
@@ -21,14 +21,14 @@ floor_effect = 1
 [sub_resource type="Resource" id="garrada"]
 script = ExtResource("2")
 id = &"garrada"
-display_name = "Garrada"
+display_name = "Cinco Lâminas"
 power = 21.0
 effect = ExtResource("fx_garrada")
 
 [sub_resource type="Resource" id="advertencia"]
 script = ExtResource("2")
 id = &"advertencia"
-display_name = "Advertência"
+display_name = "Último Aviso"
 power = 12.0
 effect = ExtResource("fx_indeferimento")
 concentration = 0.14
@@ -37,7 +37,7 @@ lock_turns = 2
 [sub_resource type="Resource" id="justa_causa"]
 script = ExtResource("2")
 id = &"justa_causa"
-display_name = "Justa Causa"
+display_name = "Degola"
 power = 36.0
 effect = ExtResource("fx_justa_causa")
 is_heavy = true
@@ -45,7 +45,7 @@ is_heavy = true
 [resource]
 script = ExtResource("1")
 id = &"gerente_de_garras"
-display_name = "Gerente de Garras"
+display_name = "Capataz de Garras"
 battle_sheet = ExtResource("3")
 life = 245.0
 attack = 68.0

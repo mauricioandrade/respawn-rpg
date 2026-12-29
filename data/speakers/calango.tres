@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("1")
-display_name = "Calango"
+display_name = "Lagarto"
 letter_sound = ExtResource("letra")
 letter_pitch = 1.4

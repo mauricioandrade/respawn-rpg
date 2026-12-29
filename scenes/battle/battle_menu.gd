@@ -15,6 +15,8 @@ const MUTED := Color("b8bed8")
 const DISABLED := Color("5a6592")
 const NO_TARGET: int = -1
 const BANNED: String = "Proibido!"
+## Nome inteiro de quem está na mira e, embaixo, a pergunta.
+const TARGET_TEXT: String = "%s\n%s"
 const OUT_OF_REACH: String = "Ninguém ao alcance."
 const COMBO_TEXTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.ALL_SAME: "\nTrinca: em dobro!",
@@ -206,7 +208,8 @@ func _pick_item(item: ItemData) -> void:
 	var options: Array[Option] = []
 	for target: int in targets:
 		var short_name: String = _battle.enemies[target].data.display_name.get_slice(" ", 0)
-		var option := Option.new(short_name, "Quem recebe o %s?" % item.display_name, _choose.bind(BattleAction.use_item(item, target)))
+		var text: String = TARGET_TEXT % [_battle.enemies[target].data.display_name, "Quem recebe o %s?" % item.display_name]
+		var option := Option.new(short_name, text, _choose.bind(BattleAction.use_item(item, target)))
 		option.target = target
 		options.append(option)
 	_show_options(options, _show_items)
@@ -232,9 +235,10 @@ func _pick_target(skill: SkillData, card: int, needs_target: bool) -> void:
 	var options: Array[Option] = []
 	for target: int in targets:
 		var action := BattleAction.use_skill(skill, target, card)
-		# Só o primeiro nome, para caber na coluna.
+		# Só o primeiro nome, para caber na coluna. O inteiro vai na caixa ao lado.
 		var short_name: String = _battle.enemies[target].data.display_name.get_slice(" ", 0)
-		var option := Option.new(short_name, _target_text(skill, target), _choose.bind(action), _battle.is_valid(action))
+		var text: String = TARGET_TEXT % [_battle.enemies[target].data.display_name, _target_text(skill, target)]
+		var option := Option.new(short_name, text, _choose.bind(action), _battle.is_valid(action))
 		option.target = target
 		options.append(option)
 	_show_options(options, _show_root)

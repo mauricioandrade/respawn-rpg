@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="cafe_derramado"]
 script = ExtResource("2")
 id = &"cafe_derramado"
-display_name = "Café no Chão"
+display_name = "Borra Fervente"
 power = 10.0
 effect = ExtResource("fx_cafe_derramado")
 floor_effect = 1
@@ -19,14 +19,14 @@ floor_effect = 1
 [sub_resource type="Resource" id="papelada"]
 script = ExtResource("2")
 id = &"papelada"
-display_name = "Papelada"
+display_name = "Papéis em Chamas"
 power = 14.0
 effect = ExtResource("fx_papelada")
 
 [sub_resource type="Resource" id="bora_time"]
 script = ExtResource("2")
 id = &"bora_time"
-display_name = "Bora, Time!"
+display_name = "Clamor"
 power = 0.0
 effect = ExtResource("fx_bora_time")
 rally_multiplier = 1.3
@@ -35,7 +35,7 @@ rally_turns = 2
 [resource]
 script = ExtResource("1")
 id = &"estagiario_do_inferno"
-display_name = "Estagiário do Inferno"
+display_name = "Servo da Brasa"
 battle_sheet = ExtResource("3")
 life = 66.0
 attack = 35.0

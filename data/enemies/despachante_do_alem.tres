@@ -14,14 +14,14 @@
 [sub_resource type="Resource" id="pastada"]
 script = ExtResource("2")
 id = &"pastada"
-display_name = "Pastada"
+display_name = "Mala de Ossos"
 power = 42.0
 effect = ExtResource("fx_macada")
 
 [sub_resource type="Resource" id="taxa_de_urgencia"]
 script = ExtResource("2")
 id = &"taxa_de_urgencia"
-display_name = "Taxa de Urgência"
+display_name = "Tributo"
 power = 30.0
 effect = ExtResource("fx_corte_salarial")
 coin_ratio = 0.1
@@ -38,7 +38,7 @@ power_per_use = 4.0
 [sub_resource type="Resource" id="firma_reconhecida"]
 script = ExtResource("2")
 id = &"firma_reconhecida"
-display_name = "Firma Reconhecida"
+display_name = "Pacto Selado"
 power = 50.0
 effect = ExtResource("fx_carimbo_gigante")
 is_heavy = true
@@ -66,7 +66,7 @@ announcement = "Faltou um documento! Volta para o começo!"
 [resource]
 script = ExtResource("1")
 id = &"despachante_do_alem"
-display_name = "Despachante do Além"
+display_name = "Mercador de Óbitos"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 530.0

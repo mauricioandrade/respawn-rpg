@@ -14,14 +14,14 @@
 [sub_resource type="Resource" id="garra_de_selecao"]
 script = ExtResource("2")
 id = &"garra_de_selecao"
-display_name = "Garra de Seleção"
+display_name = "Garra"
 power = 40.0
 effect = ExtResource("fx_garrada")
 
 [sub_resource type="Resource" id="engole_curriculo"]
 script = ExtResource("2")
 id = &"engole_curriculo"
-display_name = "Engole Currículo"
+display_name = "Engolir o Nome"
 power = 30.0
 effect = ExtResource("fx_engolida")
 lock_turns = 2
@@ -29,7 +29,7 @@ lock_turns = 2
 [sub_resource type="Resource" id="boca_inteira"]
 script = ExtResource("2")
 id = &"boca_inteira"
-display_name = "Boca Inteira"
+display_name = "Boca do Abismo"
 power = 49.0
 effect = ExtResource("fx_boca_inteira")
 is_heavy = true
@@ -65,7 +65,7 @@ announcement = "A fome apertou!"
 [resource]
 script = ExtResource("1")
 id = &"devorador_de_curriculos"
-display_name = "Devorador de Currículos"
+display_name = "Devorador de Nomes"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 620.0

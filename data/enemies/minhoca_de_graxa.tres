@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="cuspe_de_graxa"]
 script = ExtResource("2")
 id = &"cuspe_de_graxa"
-display_name = "Cuspe de Graxa"
+display_name = "Bile Negra"
 power = 10.0
 is_heavy = false
 effect = ExtResource("fx_cuspe_de_graxa")
@@ -19,7 +19,7 @@ floor_effect = 1
 [sub_resource type="Resource" id="dentada"]
 script = ExtResource("2")
 id = &"dentada"
-display_name = "Dentada"
+display_name = "Mil Dentes"
 power = 14.0
 is_heavy = false
 effect = ExtResource("fx_dentada")
@@ -27,7 +27,7 @@ effect = ExtResource("fx_dentada")
 [resource]
 script = ExtResource("1")
 id = &"minhoca_de_graxa"
-display_name = "Minhoca de Graxa"
+display_name = "Sanguessuga de Óleo"
 battle_sheet = ExtResource("3")
 life = 62.0
 attack = 25.0

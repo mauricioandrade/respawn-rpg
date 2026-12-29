@@ -14,7 +14,7 @@
 [sub_resource type="Resource" id="rabada"]
 script = ExtResource("2")
 id = &"rabada"
-display_name = "Rabada"
+display_name = "Cauda-Lâmina"
 power = 40.0
 effect = ExtResource("fx_cassetetada")
 
@@ -29,7 +29,7 @@ power_per_use = 4.0
 [sub_resource type="Resource" id="esquenta_o_motor"]
 script = ExtResource("2")
 id = &"esquenta_o_motor"
-display_name = "Esquenta o Motor"
+display_name = "Ignição"
 power = 0.0
 effect = ExtResource("fx_fole")
 rally_multiplier = 1.2
@@ -38,7 +38,7 @@ rally_turns = 2
 [sub_resource type="Resource" id="volta_rapida"]
 script = ExtResource("2")
 id = &"volta_rapida"
-display_name = "Volta Rápida"
+display_name = "Volta da Morte"
 power = 42.0
 effect = ExtResource("fx_atropelo")
 is_heavy = true
@@ -46,7 +46,7 @@ is_heavy = true
 [sub_resource type="Resource" id="buzina"]
 script = ExtResource("2")
 id = &"buzina"
-display_name = "Buzina"
+display_name = "Silvo"
 power = 4.0
 effect = ExtResource("fx_coice")
 
@@ -65,7 +65,7 @@ announcement = "Última volta! Os escapamentos ficaram azuis!"
 [resource]
 script = ExtResource("1")
 id = &"calango_turbinado"
-display_name = "Calango Turbinado"
+display_name = "Lagarto de Combustão"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 500.0

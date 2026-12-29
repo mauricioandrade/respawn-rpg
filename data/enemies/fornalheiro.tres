@@ -14,14 +14,14 @@
 [sub_resource type="Resource" id="murro_de_bigorna"]
 script = ExtResource("2")
 id = &"murro_de_bigorna"
-display_name = "Murro de Bigorna"
+display_name = "Bigorna"
 power = 38.0
 effect = ExtResource("fx_murro")
 
 [sub_resource type="Resource" id="oleo_na_caldeira"]
 script = ExtResource("2")
 id = &"oleo_na_caldeira"
-display_name = "Óleo na Caldeira"
+display_name = "Caldeira Aberta"
 power = 28.0
 effect = ExtResource("fx_golfada")
 floor_effect = 1
@@ -29,7 +29,7 @@ floor_effect = 1
 [sub_resource type="Resource" id="dois_punhos"]
 script = ExtResource("2")
 id = &"dois_punhos"
-display_name = "Dois Punhos"
+display_name = "Punhos de Magma"
 power = 49.0
 effect = ExtResource("fx_dois_punhos")
 is_heavy = true
@@ -66,7 +66,7 @@ announcement = "A pressão da caldeira passou do limite!"
 [resource]
 script = ExtResource("1")
 id = &"fornalheiro"
-display_name = "Fornalheiro"
+display_name = "Senhor da Fornalha"
 is_boss = true
 battle_sheet = ExtResource("3")
 life = 590.0

@@ -279,6 +279,19 @@ func test_every_skill_fits_the_battle_panel(hero: StringName = use_parameters(HE
 		assert_lte(width, interface.menu.size.x, skill.display_name)
 
 
+func test_target_list_tells_the_whole_name() -> void:
+	var scene := _open(&"dodo", [_enemy("lobo_cinzento"), _enemy("repetente")])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	interface.menu._pick_target(scene.battle.hero.data.skills[0], 0, true)
+	assert_string_contains(interface.menu._options[1].description, scene.battle.enemies[1].data.display_name)
+	var description: Label = interface.get_node("Screen/Description")
+	for file: String in ResourceLoader.list_directory("res://data/enemies"):
+		if not file.ends_with("/"):
+			var enemy: EnemyData = load("res://data/enemies/" + file)
+			description.text = BattleMenu.TARGET_TEXT % [enemy.display_name, "Atrás do escudo: recebe só 50% do golpe."]
+			assert_lte(description.get_line_count(), 5, enemy.display_name)
+
+
 func test_life_carries_over_to_the_next_battle() -> void:
 	var scene := _open(&"binga", [_enemy("gosma_de_musgo")])
 	scene.free()

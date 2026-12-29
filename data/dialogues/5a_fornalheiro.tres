@@ -32,7 +32,7 @@ text = "Acabou o relatório. Hoje eu queimo é visita."
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Ele derrama óleo e depois acende com os dois punhos. Fogo não machuca o Fornalheiro: cura. Não dá para fugir."
+text = "Ele derrama óleo e depois acende com os dois punhos. Fogo não machuca o Senhor da Fornalha: cura. Não dá para fugir."
 
 [resource]
 script = ExtResource("1")

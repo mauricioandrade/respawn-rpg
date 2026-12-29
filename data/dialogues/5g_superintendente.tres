@@ -32,12 +32,12 @@ text = "Indeferido. Próximo."
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "A Vistoria dele suga magia, mas dá para interromper. Quando ele se irrita, proíbe itens."
+text = "O Olhar do Abismo suga magia, mas dá para interromper. Quando ele se irrita, proíbe itens."
 
 [sub_resource type="Resource" id="fala_5"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Guarde uma ação para o Carimbo Final. Não dá para fugir."
+text = "Guarde uma ação para o Selo Final. Não dá para fugir."
 
 [resource]
 script = ExtResource("1")

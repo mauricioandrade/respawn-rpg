@@ -10,7 +10,7 @@
 [sub_resource type="Resource" id="sino"]
 script = ExtResource("2")
 id = &"sino"
-display_name = "Sino"
+display_name = "Toque de Finados"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_sino")
@@ -21,7 +21,7 @@ rally_turns = 2
 [sub_resource type="Resource" id="reguada"]
 script = ExtResource("2")
 id = &"reguada"
-display_name = "Reguada"
+display_name = "Disciplina"
 power = 15.0
 is_heavy = false
 effect = ExtResource("fx_reguada")
@@ -29,7 +29,7 @@ effect = ExtResource("fx_reguada")
 [resource]
 script = ExtResource("1")
 id = &"inspetor_de_osso"
-display_name = "Inspetor de Osso"
+display_name = "Algoz do Corredor"
 battle_sheet = ExtResource("3")
 life = 62.0
 attack = 26.0

@@ -11,7 +11,7 @@
 [sub_resource type="Resource" id="cabecada"]
 script = ExtResource("2")
 id = &"cabecada"
-display_name = "Cabeçada"
+display_name = "Chifre"
 power = 11.0
 is_heavy = false
 effect = ExtResource("fx_cabecada")
@@ -19,7 +19,7 @@ effect = ExtResource("fx_cabecada")
 [sub_resource type="Resource" id="atropelo"]
 script = ExtResource("2")
 id = &"atropelo"
-display_name = "Atropelo"
+display_name = "Atropelar"
 power = 19.0
 is_heavy = true
 effect = ExtResource("fx_atropelo")
@@ -27,7 +27,7 @@ effect = ExtResource("fx_atropelo")
 [resource]
 script = ExtResource("1")
 id = &"besouro_de_betume"
-display_name = "Besouro de Betume"
+display_name = "Aríete de Betume"
 battle_sheet = ExtResource("3")
 life = 34.0
 attack = 24.0

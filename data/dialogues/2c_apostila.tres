@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Uma apostila do tamanho de um armário. A última turma não terminou de ler. Ela terminou a turma."
+text = "Um livro do tamanho de um armário. A última turma não terminou de ler. Ele terminou a turma."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -32,7 +32,7 @@ text = "NHAC. Capítulo um."
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Ela tranca a última habilidade usada e se cura mordendo. Papel queima bem. Volte no nível 9. Não dá para fugir."
+text = "Ele tranca a última habilidade usada e se cura mordendo. Papel queima bem. Volte no nível 9. Não dá para fugir."
 
 [resource]
 script = ExtResource("1")
