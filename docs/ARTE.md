@@ -82,7 +82,7 @@ As criaturas mitológicas (Minotauro Errante, Hidra da Água Morta e Dragão da 
 
 **Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a de todos os inimigos comuns, dos gigantes, da Diretora e do Rei Demônio: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve aos rivais e aos generais; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
-Os inimigos da região 2 (Condenado da Última Fila, Algoz do Corredor, Amortalhada e Carniçal da Cozinha) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
+Os inimigos da região 2 (Algoz do Corredor, Amortalhada e Carniçal da Cozinha) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144, junto com o Repetente antigo, que só aparece no final da escola do Dodo. O Condenado da Última Fila e o Olho do Exame, criatura opcional, saem de `tools/condenado_e_olho.py`. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
 
 Os chãos, as placas, os armários, as portas, os quadros e o retrato da Diretora saem de `tools/escola.py`. As lutas dentro da escola usam `scenes/battle/battle_escola.tscn`: cada sala escolhe o cenário no campo `battle_stage`.
 
@@ -98,7 +98,7 @@ Os inimigos comuns da região 5 (Servo da Brasa, Muralha de Chifres, Ceifador de
 
 Os três gigantes do castelo (Senhor da Fornalha, Regente do Abismo e Devorador de Nomes) saem de `tools/gigantes.py`, em 12 quadros de 224x160, com as mesmas regras das criaturas mitológicas.
 
-As sete criaturas opcionais das regiões 1 a 4 (Sentinela Esquecida, Grimório Faminto, Olho do Exame, Aberração do Tanque, Lagarto de Combustão, Mercador de Óbitos e Ladrão de Lembranças) saem de `tools/criaturas.py`, em 12 quadros de 264 a 330 px de largura.
+As outras seis criaturas opcionais das regiões 1 a 4 (Sentinela Esquecida, Grimório Faminto, Aberração do Tanque, Lagarto de Combustão, Mercador de Óbitos e Ladrão de Lembranças) saem de `tools/criaturas.py`, em 12 quadros de 264 a 330 px de largura.
 
 Os nove generais saem de `tools/generais.py`, e o tigre, o gelo, as estacas, a mão de tora, a carteira e o planeta dos golpes deles, de `tools/efeitos_generais.py`. Os efeitos das últimas habilidades dos heróis saem de `tools/efeitos_castelo.py`. A Sala do General reaproveita texturas das outras regiões: cada filho de `Props/Decor` em `room_5h.tscn` tem o id de um herói, e só o de quem joga aparece.
 

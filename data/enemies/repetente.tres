@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/inimigos/repetente.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/condenado_da_ultima_fila.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/de_novo.tres" id="fx_de_novo"]
 [ext_resource type="Resource" path="res://data/effects/lapisada.tres" id="fx_lapisada"]
 [ext_resource type="Resource" path="res://data/voices/osso.tres" id="voice"]

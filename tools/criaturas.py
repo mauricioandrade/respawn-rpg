@@ -1,4 +1,4 @@
-"""Criaturas opcionais das regioes 1 a 4: Pedregulho Aposentado, Apostila Faminta, Fiscal de Prova, Borra do Tanque,
+"""Criaturas opcionais das regioes 1 a 4: Pedregulho Aposentado, Apostila Faminta, Borra do Tanque,
 Calango Turbinado, Despachante do Alem e Ladrao de Lembrancas. 12 quadros por folha (ver tools/quadros.py), pe a 4 px da borda.
 Uso: python3 tools/criaturas.py [pasta de saida]"""
 import os,sys
@@ -108,46 +108,6 @@ def apostila(i):
     c.f([u(-34,0),u(-24,1),u(-22,14),u(-30,24),u(-29,12)],'bone',.4,4)
     # folhas arrancadas
     for k,(a,b) in enumerate(((-66,-22),(-60,12),(-74,-52))): w=giro(x+a-s*(1+k*.3),y+b+s*(k-1)*.6,k*40-20+s*2); n=c.f([w(-8,-10),w(8,-10),w(8,10),w(-8,10)],'pag',.6,3,False); [c.l([w(-5,d),w(5,d)],1.1,'pag',1,n) for d in(-6,-2,2)]; c.l([w(-4,6),w(3,6)],1.6,'san',3,n)
-    return c.out()
-
-# ---------- escola: Fiscal de Prova ----------
-def fiscal(i):
-    P=[dict(x=84,y=0,a=0,o=(5,3),s=0,b=0,k=1.0,g=0),dict(x=84,y=-4,a=1,o=(5,4),s=5,b=0,k=1.06,g=0),dict(x=76,y=-9,a=-12,o=(2,-4),s=-8,b=0,k=.62,g=.6),dict(x=92,y=2,a=11,o=(12,1),s=13,b=0,k=1.3,g=1),dict(x=88,y=3,a=8,o=(9,3),s=8,b=0,k=1.1,g=.3),dict(x=74,y=-4,a=-16,o=(-4,0),s=-12,b=1,k=.5,g=0),dict(x=82,y=20,a=6,o=(3,5),s=2,b=1,k=.8,g=0),dict(x=82,y=0,a=0,o=(0,0),s=0,b=1,k=1,g=0)]
-    P=pose(P,i); fim=queda(i); c=T(296,184,54,1.0); x,y,s=P['x'],56+P['y'],P['s']
-    if fim==2:
-        c.f([(38,G),(46,G-24),(66,G-38),(94,G-38),(114,G-22),(122,G)],'tea',.4,17); c.f([(50,G-14),(80,G-20),(110,G-13),(104,G-7),(80,G-10),(56,G-7)],'tea',1.1,4); c.l([(52,G-9),(80,G-12),(108,G-9)],2.4,'coal',0); c.f([(120,G-4),(150,G-12),(176,G-3),(150,G)],'pag',.6,3,False); c.f([(60,G-44),(94,G-54),(116,G-42),(82,G-32)],'tin',.8,3,False); c.l([(88,G-43),(110,G-38),(112,G-26)],2,'cob2',4); return c.out()
-    u=giro(x,y,P['a'])
-    # barba de fios verdes que ele arrasta
-    for k in range(9): a=-34+k*7; b=u(a,24); tent(c,[b,(b[0]-6-s*.4,b[1]+12),(b[0]+5-s*.9,b[1]+22),(b[0]-9-s*1.5,min(G-1,b[1]+30+(k%3)*7))],4.4,1.2,'mgo',-.4 if k%2 else .2)
-    # letras do gabarito girando
-    LET={'A':('0110','1001','1111','1001','1001'),'B':('1110','1001','1110','1001','1110'),'C':('0111','1000','1000','1000','0111'),'D':('1110','1001','1001','1001','1110'),'E':('1111','1000','1110','1000','1111')}
-    for k,n in enumerate('ABCDE'):
-        g=math.radians((-196,-166,-14,14,-38)[k]+s*.8); X,Y=x+math.cos(g)*70,y+6+math.sin(g)*62; tr=3.2 
-        for d in(0,1):
-            for a,r_ in enumerate(LET[n]):
-                for b,z in enumerate(r_):
-                    if z=='1': p,q=X+(b-2)*tr-d*1.4+1.4,Y+(a-2.5)*tr-d*1.4+1.4; c.flat(c.poly([(p,q),(p+tr,q),(p+tr,q+tr),(p,q+tr)],False),'san' if d else 'coal',(4 if k%2 else 3) if d else 0)
-    m=c.f([u(-42,4),u(-40,-20),u(-24,-39),u(2,-45),u(28,-37),u(43,-16),u(43,8),u(32,28),u(8,38),u(-18,35),u(-36,22)],'tea',.4,25)
-    for p in([(-34,-14),(-26,-26),(-16,-23),(-20,-14)],[(-38,6),(-30,12),(-32,21)],[(20,-34),(30,-26),(27,-18)]): c.l([u(*q) for q in p],2.6,'tea',1,m); c.l([u(a+1.6,b+1.6) for a,b in p],1.2,'tea',5,m)
-    # olho gigante
-    c.flat(c.ell(*u(12,3),29,24,math.radians(P['a'])),'tea',0); c.e(*u(12,3),26,21,'cam',.9,16)
-    for g in(150,172,195,215,130): p=giro(*u(12,3),g+P['a']); c.l([p(25,0),p(18,2),p(13,-1)],1.4,'san',3)
-    X,Y=u(12+P['o'][0],3+P['o'][1])
-    if i==5: xis(c,X,Y,9,'san',2)
-    else:
-        c.flat(c.ell(X,Y,14.4,14.4),'mgo',0); c.flat(c.ell(X,Y,12.8,12.8),'mgo',3); [c.l([giro(X,Y,g)(6,0),giro(X,Y,g)(12,0)],1.5,'mgo',5 if g%60 else 1) for g in range(0,360,30)]; c.flat(c.ell(X,Y,7*P['k'],7.6*P['k']),'coal',0); c.flat(c.ell(X-4,Y-5,3,2.6),'cam',5)
-        if P['g']>.2: w=12*P['g']; c.f([(X+5,Y-4),(X+82,Y-w-4),(X+90,Y),(X+82,Y+w+4),(X+5,Y+4)],'mgo',1.6,4,False); c.f([(X+4,Y-2),(X+82,Y-w*.45),(X+86,Y),(X+82,Y+w*.45),(X+4,Y+2)],'cam',2,2,False)
-    # palpebras severas
-    c.f([u(-18,-3),u(-11,-19),u(8,-26),u(30,-19),u(41,1),u(31,-6+P['g']*-5),u(12,-11-P['g']*5),u(-6,-6-P['g']*4)],'tea',.9,7); c.l([u(-18,-3),u(-6,-6-P['g']*4),u(12,-11-P['g']*5),u(31,-6-P['g']*5),u(41,1)],2.6,'tea',0); c.f([u(-14,12),u(-2,22),u(13,25),u(29,21),u(39,10),u(33,25),u(12,33),u(-8,28)],'tea',.4,5)
-    c.f([u(-14,-22),u(6,-35),u(30,-30),u(40,-17),u(27,-23),u(7,-27)],'tin',.7,4)
-    # barrete de formatura
-    c.f([u(-26,-34),u(20,-41),u(22,-50),u(-26,-46)],'tin',.2,6); c.f([u(-46,-49),u(-6,-66),u(42,-55),u(2,-38)],'tin',.9,5,False); c.e(*u(-2,-52),3,2.4,'cob2',.8,2); q=u(-36,-46); c.l(curva4([u(-2,-52),u(-20,-50),q,(q[0]-s*.6,q[1]+17)]),2.2,'cob2',4); c.f([(q[0]-3-s*.6,q[1]+15),(q[0]+3-s*.6,q[1]+15),(q[0]+5-s,q[1]+29),(q[0]-5-s,q[1]+29)],'cob2',.6,3,False)
-    # caderno de prova flutuando na frente
-    w=giro(x+34+s*.3,min(G-20,y+52),P['a']*.6-4); c.f([w(-35,-6),w(0,2),w(35,-9),w(38,10),w(0,20),w(-37,12)],'azu',-.2,5,False)
-    for d in(-1,1):
-        n=c.f([w(0,-1),w(d*16,-9),w(d*33,-9 if d>0 else -6),w(d*35,7),w(d*17,8),w(0,16)],'pag',.7 if d>0 else .4,4,False)
-        for r_ in range(3):
-            for k in range(4): z=w(d*(8+k*7),-2+r_*5.4-(abs(k-1.5)*.4)); c.flat(c.ell(*z,2,1.7),'san' if (k+r_)%4==1 else 'pag',3 if (k+r_)%4==1 else 1)
     return c.out()
 
 # ---------- deserto: Borra do Tanque ----------
@@ -298,9 +258,9 @@ def ladrao(i):
     if e_>.8: [c.e(p[0]+24+k*8,p[1]-5+math.sin(k*2)*6,4.4-k*.7,4-k*.6,'luz',1.4,3) for k in range(4)]
     return c.out()
 
-NOVOS={'pedregulho_aposentado':pedregulho,'apostila_faminta':apostila,'fiscal_de_prova':fiscal,'borra_do_tanque':borra,'calango_turbinado':calango,'despachante_do_alem':despachante,'ladrao_de_lembrancas':ladrao}
+NOVOS={'pedregulho_aposentado':pedregulho,'apostila_faminta':apostila,'borra_do_tanque':borra,'calango_turbinado':calango,'despachante_do_alem':despachante,'ladrao_de_lembrancas':ladrao}
 TEMPOS={n:tempos(1.5,(0,0,2,.2)) for n in NOVOS}
-for n in('apostila_faminta','fiscal_de_prova','despachante_do_alem','ladrao_de_lembrancas'): TEMPOS[n]=tempos(1.2)
+for n in('apostila_faminta','despachante_do_alem','ladrao_de_lembrancas'): TEMPOS[n]=tempos(1.2)
 def um(t):
     n,k=t; q=TEMPOS[n][k]; r=NOVOS[n](q); return corta_chao(r,r.height-4) if queda(q) else r
 if __name__=='__main__':
