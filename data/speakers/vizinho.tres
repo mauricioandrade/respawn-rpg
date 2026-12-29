@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1")
 display_name = "Vizinho"
+letter_pitch = 0.9

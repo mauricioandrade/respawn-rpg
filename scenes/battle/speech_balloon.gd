@@ -2,6 +2,7 @@ class_name SpeechBalloon
 extends PixelPanel
 ## Frase curta em cima da cabeça do herói. Some sozinha e não para a luta.
 
+const POP_SOUND: AudioStream = preload("res://assets/sons/batalha/balao.wav")
 const MARGIN := Vector2(8, 7)
 const TEXT_WIDTH: float = 150.0
 const LINE: float = 12.0
@@ -37,6 +38,7 @@ func say(text: String, head: Vector2) -> float:
 	_left = BASE_SECONDS + text.length() * SECONDS_PER_LETTER
 	queue_redraw()
 	show()
+	AudioBus.play(POP_SOUND)
 	return _left
 
 

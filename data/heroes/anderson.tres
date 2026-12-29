@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/herois/anderson_terra.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/retratos/anderson_terra.png" id="7"]
 [ext_resource type="Resource" path="res://data/battle_lines/anderson.tres" id="battle_lines"]
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/letra_suave.wav" id="letra"]
 
 [resource]
 script = ExtResource("1")
@@ -32,3 +33,5 @@ magic_bars = 5
 defense_bars = 3
 battle = ExtResource("4")
 battle_lines = ExtResource("battle_lines")
+letter_sound = ExtResource("letra")
+letter_pitch = 0.95

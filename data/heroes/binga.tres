@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" path="res://assets/herois/binga_terra.png" id="6"]
 [ext_resource type="Texture2D" path="res://assets/retratos/binga_terra.png" id="7"]
 [ext_resource type="Resource" path="res://data/battle_lines/binga.tres" id="battle_lines"]
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/letra_suave.wav" id="letra"]
 
 [resource]
 script = ExtResource("1")
@@ -32,3 +33,5 @@ magic_bars = 9
 defense_bars = 2
 battle = ExtResource("4")
 battle_lines = ExtResource("battle_lines")
+letter_sound = ExtResource("letra")
+letter_pitch = 1.25

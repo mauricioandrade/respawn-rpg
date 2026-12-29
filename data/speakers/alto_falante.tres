@@ -1,7 +1,10 @@
 [gd_resource type="Resource" script_class="SpeakerData" format=3]
 
 [ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/letra_metal.wav" id="letra"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Alto-falante"
+letter_sound = ExtResource("letra")
+letter_pitch = 0.8

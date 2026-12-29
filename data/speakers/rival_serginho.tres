@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/retratos/rival_serginho.png" id="2"]
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/letra_eco.wav" id="letra"]
 
 [resource]
 script = ExtResource("1")
 display_name = "O Rival"
 portrait = ExtResource("2")
+letter_sound = ExtResource("letra")
+letter_pitch = 0.94

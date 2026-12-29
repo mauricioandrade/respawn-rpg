@@ -62,3 +62,17 @@ func test_first_shop_does_not_stitch() -> void:
 	GameState.progress.carry(GameState.CONFIG.keepsakes[0])
 	_open(1)
 	assert_eq(_row("Costurar"), -1)
+
+
+func test_buying_eating_and_stitching_sound_different() -> void:
+	GameState.progress.coins = 1000
+	GameState.progress.carry(GameState.CONFIG.keepsakes[0])
+	_open(2)
+	watch_signals(AudioBus)
+	var sounds: Dictionary[String, AudioStream] = {
+		"Bolso Costurado": ShopUI.BUY_SOUND, "Marmitex": ShopUI.EAT_SOUND, "Costurar": ShopUI.STITCH_SOUND,
+	}
+	for title: String in sounds:
+		_shop._select(_row(title))
+		_shop._confirm()
+		assert_same(get_signal_parameters(AudioBus, "played")[0], sounds[title], title)

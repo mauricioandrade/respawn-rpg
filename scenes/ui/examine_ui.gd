@@ -62,7 +62,7 @@ func _open(point: ExaminePoint) -> void:
 	is_talking = true
 	_hero.stop_and_face(point.global_position)
 	_prompt.hide()
-	_box.show_line(hero_data.display_name, hero_data.portrait_for(_hero.wears_earth_clothes), point.data.line_for(hero_data.id))
+	_box.show_hero(hero_data, _hero.wears_earth_clothes, point.data.line_for(hero_data.id))
 
 
 func _close() -> void:

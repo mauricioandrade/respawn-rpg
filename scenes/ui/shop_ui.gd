@@ -4,7 +4,9 @@ extends PixelCanvas
 
 signal _closed
 
-const BUY_SOUND: AudioStream = preload("res://assets/sons/batalha/moeda.wav")
+const BUY_SOUND: AudioStream = preload("res://assets/sons/mundo/compra.wav")
+const EAT_SOUND: AudioStream = preload("res://assets/sons/mundo/marmita.wav")
+const STITCH_SOUND: AudioStream = preload("res://assets/sons/mundo/costura.wav")
 const STITCH_ICON: Texture2D = preload("res://assets/loja/costura.png")
 const LEAVE: String = "Sair"
 const ROW: int = 12
@@ -25,6 +27,7 @@ class Offer:
 	var is_bag_full: bool = false
 	var buy: Callable
 	var is_stitch: bool = false
+	var sound: AudioStream = BUY_SOUND
 
 
 var _stock: ShopStock
@@ -119,6 +122,7 @@ func _offer_meal(meal: MealData) -> Offer:
 	offer.price = meal.price
 	offer.can_buy = progress.can_eat(meal)
 	offer.buy = progress.eat.bind(meal)
+	offer.sound = EAT_SOUND
 	var note: String = "Come na hora e vale por %d lutas." % meal.fights
 	if progress.meal == meal:
 		note = "Ainda vale por %d." % progress.meal_fights
@@ -151,6 +155,7 @@ func _offer_stitch() -> Offer:
 	offer.is_stitch = true
 	offer.can_buy = progress.can_stitch()
 	offer.buy = progress.stitch
+	offer.sound = STITCH_SOUND
 	if progress.has_stitch_left():
 		offer.price = progress.stitch_price()
 		var next: KeepsakeData = progress.keepsake.after_stitches(progress.stitches_on(progress.keepsake) + 1)
@@ -214,7 +219,7 @@ func _confirm() -> void:
 		return
 	var offer: Offer = _offers[_index]
 	if offer.can_buy:
-		AudioBus.play(BUY_SOUND)
+		AudioBus.play(offer.sound)
 		offer.buy.call()
 		_speech.text = _talk.stitch_thanks if offer.is_stitch else _talk.thanks_for(_purchases, GameState.hero_or_default().display_name)
 		_purchases += 1

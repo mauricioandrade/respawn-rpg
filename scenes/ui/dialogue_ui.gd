@@ -41,6 +41,6 @@ func _show_next() -> void:
 	var line: DialogueLine = _lines.pop_front()
 	var hero: HeroData = GameState.hero_or_default()
 	if line.speaker != null:
-		_box.show_line(line.speaker.display_name, line.speaker.portrait, line.text_for(hero.id))
+		_box.show_speaker(line.speaker, line.text_for(hero.id))
 	else:
-		_box.show_line(hero.display_name, hero.portrait_for(in_earth_clothes), line.text_for(hero.id))
+		_box.show_hero(hero, in_earth_clothes, line.text_for(hero.id))

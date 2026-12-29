@@ -7,3 +7,4 @@
 script = ExtResource("1")
 display_name = "Mauricio Joker"
 portrait = ExtResource("2")
+letter_pitch = 0.72

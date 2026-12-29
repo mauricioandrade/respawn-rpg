@@ -139,3 +139,35 @@ func test_the_shop_song_ends_with_the_shop_and_the_map_song_returns() -> void:
 	assert_false(shop.visible)
 	assert_same(AudioBus.music, room.music)
 	assert_between(AudioBus._music_player.get_playback_position(), place, place + 0.3)
+
+
+func test_the_king_speaks_low_and_the_merchant_high() -> void:
+	var king: SpeakerData = load("res://data/speakers/rei_demonio.tres")
+	var merchant: SpeakerData = load("res://data/speakers/cogu.tres")
+	assert_lt(king.letter_pitch, 0.7)
+	assert_gt(merchant.letter_pitch, 1.4)
+	var box: DialogueBox = (load("res://scenes/ui/dialogue_box.tscn") as PackedScene).instantiate()
+	add_child_autofree(box)
+	box.show_speaker(king, "Então me diz. O que falta para você ficar?")
+	await wait_seconds(0.3)
+	assert_has(_heard(), "letra_grossa")
+
+
+## No mapa, no diálogo e no reflexo dele, o herói tem a mesma voz.
+func test_every_hero_keeps_the_same_voice() -> void:
+	var voices: Array[String] = []
+	for id: String in ["binga", "dodo", "daniel", "gustavo", "serginho", "rael", "mauricio", "anderson", "pedro"]:
+		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
+		var speaker: SpeakerData = load("res://data/speakers/%s.tres" % id)
+		assert_same(hero.letter_sound, speaker.letter_sound, id)
+		assert_eq(hero.letter_pitch, speaker.letter_pitch, id)
+		var voice: String = "%s %s" % [hero.letter_sound.resource_path, hero.letter_pitch]
+		assert_does_not_have(voices, voice, id)
+		voices.append(voice)
+
+
+func test_the_speech_balloon_pops() -> void:
+	var balloon := SpeechBalloon.new()
+	add_child_autofree(balloon)
+	balloon.say("Próximo!", Vector2(240, 120))
+	assert_eq(_heard(), ["balao"])

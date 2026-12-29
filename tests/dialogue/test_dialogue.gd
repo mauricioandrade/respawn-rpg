@@ -38,7 +38,7 @@ func test_every_line_fits() -> void:
 		for hero: StringName in _speakers(file):
 			assert_gt(dialogue.lines_for(hero).size(), 0, "%s sem falas para %s" % [file, hero])
 			for line: DialogueLine in dialogue.lines_for(hero):
-				box.show_line("", load("res://assets/retratos/binga.png"), line.text_for(hero))
+				box.show_hero(load("res://data/heroes/binga.tres"), false, line.text_for(hero))
 				assert_lte(label.get_line_count(), TEXT_LINES, line.text_for(hero))
 
 

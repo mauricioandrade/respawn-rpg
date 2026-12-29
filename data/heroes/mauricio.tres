@@ -32,3 +32,4 @@ magic_bars = 6
 defense_bars = 4
 battle = ExtResource("4")
 battle_lines = ExtResource("battle_lines")
+letter_pitch = 0.72

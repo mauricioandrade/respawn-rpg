@@ -45,13 +45,14 @@ func _ready() -> void:
 
 
 ## volume em decibéis. Avisos e menus tocam sempre no mesmo tom (varies = false).
-func play(sound: AudioStream, volume: float = 0.0, varies: bool = true) -> void:
+## pitch: 2.0 é uma oitava acima.
+func play(sound: AudioStream, volume: float = 0.0, varies: bool = true, pitch: float = 1.0) -> void:
 	var now: int = Time.get_ticks_msec()
 	if now - _last_played.get(sound, -REPEAT_GAP_MSEC) < REPEAT_GAP_MSEC:
 		return
 	_last_played[sound] = now
-	var pitch: float = randf_range(1.0 - PITCH_SPREAD, 1.0 + PITCH_SPREAD) if varies else 1.0
-	(_player.get_stream_playback() as AudioStreamPlaybackPolyphonic).play_stream(sound, 0.0, volume, pitch)
+	var spread: float = randf_range(1.0 - PITCH_SPREAD, 1.0 + PITCH_SPREAD) if varies else 1.0
+	(_player.get_stream_playback() as AudioStreamPlaybackPolyphonic).play_stream(sound, 0.0, volume, pitch * spread)
 	played.emit(sound)
 
 

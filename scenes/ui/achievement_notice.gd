@@ -1,7 +1,7 @@
 extends PixelCanvas
 ## Aviso de conquista ganha. Fica por cima de tudo, atravessa a troca de cena e mostra uma de cada vez.
 
-const SOUND: AudioStream = preload("res://assets/sons/batalha/nivel.wav")
+const SOUND: AudioStream = preload("res://assets/sons/mundo/conquista.wav")
 const SLIDE_SECONDS: float = 0.3
 const STAY_SECONDS: float = 3.0
 ## Distância do canto direito: no esquerdo fica a vida do herói.

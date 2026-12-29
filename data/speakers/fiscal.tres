@@ -5,3 +5,4 @@
 [resource]
 script = ExtResource("1")
 display_name = "Fiscal de Prova"
+letter_pitch = 0.95

@@ -16,6 +16,11 @@ extends Resource
 ## O que ele sabe fazer no mapa. Abre as passagens que pedem a mesma coisa.
 @export var map_ability: StringName
 
+@export_group("Fala")
+## Som e tom das letras enquanto ele fala.
+@export var letter_sound: AudioStream = preload("res://assets/sons/mundo/letra.wav")
+@export var letter_pitch: float = 1.0
+
 @export_group("Arte")
 @export var walk_sheet: Texture2D
 ## Caminhada com a roupa da Terra, usada nos prólogos.

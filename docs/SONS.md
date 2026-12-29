@@ -1,6 +1,6 @@
 # Proposta para os sons
 
-**As partes 1 a 4 estão no jogo. A parte 5 é proposta.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
+**As cinco partes estão no jogo.** As amostras saem de `referencias/scripts_sons/amostras.py` para `referencias/previa_sons/`.
 
 ## O que existia antes da parte 1
 88 sons e 8 músicas, todos sintetizados do zero.
@@ -35,8 +35,8 @@
 - Rival, com o tema da luta do avesso.
 - Finais e a loja do Cogu.
 
-### 5. Detalhes
-- Letra das falas com um tom por personagem: grave para o Rei, agudo para o Cogu.
+### 5. Detalhes (feita)
+- Letra das falas com um som e um tom por personagem: grave para o Rei, agudo para o Cogu, com eco para o Rival. Ficam em `letter_sound` e `letter_pitch`, na ficha de quem fala.
 - Sons da loja, das marmitas, da costura, da conquista e do balão de fala.
 
 ## Vale a pena usar sons prontos?

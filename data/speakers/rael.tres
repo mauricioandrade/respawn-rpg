@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="1"]
 [ext_resource type="Texture2D" path="res://assets/retratos/rael.png" id="2"]
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/letra_grossa.wav" id="letra"]
 
 [resource]
 script = ExtResource("1")
 display_name = "Rael"
 portrait = ExtResource("2")
+letter_sound = ExtResource("letra")
+letter_pitch = 0.8

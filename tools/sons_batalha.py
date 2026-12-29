@@ -18,7 +18,7 @@ from sintese import RATE, Bank, band, bell, fall, mix, moving_band, noise, squar
 SOFTER = {
     "cursor": 9, "confirma": 6, "volta": 7, "negado": 6, "papel": 4, "baque": 5,
     "vento": 4, "tonto": 6, "estado": 4, "aura": 4, "gotas": 3, "golpe_forte": -3, "explosao": -2,
-    "conjura_fogo": 7, "conjura_agua": 7, "conjura_sombra": 7, "conjura_luz": 9, "conjura_papel": 7, "conjura_metal": 8,
+    "balao": 9, "conjura_fogo": 7, "conjura_agua": 7, "conjura_sombra": 7, "conjura_luz": 9, "conjura_papel": 7, "conjura_metal": 8,
     "conjura_raio": 8, "conjura_natureza": 7,
 }
 # As versões de um golpe pesam o mesmo.
@@ -30,7 +30,7 @@ ROOMS = {
     "invoca": (1.4, 0.5), "brilho": (1.2, 0.45), "silencio": (1.4, 0.5), "cura": (1.1, 0.4), "queda": (1.0, 0.4),
     "conjura_sombra": (1.4, 0.55), "conjura_luz": (1.3, 0.5), "conjura_agua": (1.0, 0.4), "conjura_metal": (1.0, 0.4),
     "vitoria": (0.9, 0.25), "nivel": (0.9, 0.25), "derrota_batalha": (1.2, 0.35),
-    "cursor": DRY, "confirma": DRY, "volta": DRY, "negado": DRY,
+    "balao": DRY, "cursor": DRY, "confirma": DRY, "volta": DRY, "negado": DRY,
 }
 bank = Bank("assets/sons/batalha", SOFTER, ROOMS)
 sound = bank.sound
@@ -443,6 +443,11 @@ def nivel():
 @sound
 def derrota_batalha():
     return tune([(0, 330, 0.5, 1), (0.32, 311, 0.5, 1), (0.64, 294, 0.5, 1), (0.96, 220, 1.3, 1), (0.96, 110, 1.3, 0.9), (0.96, 262, 1.3, 0.6)], 0.5, 2.6)
+
+
+@sound
+def balao():
+    return mix((0, fall(sweep(380, 900, 0.07, 0.7), 26, 0.004)), (0, fall(band(noise(0.02, 58), 1500, 8000), 160) * 0.3))
 
 
 # ---- menus ----
