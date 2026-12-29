@@ -17,10 +17,22 @@ Menus e batalha: setas escolhem, Enter confirma, Esc volta
 Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
 Tela cheia: F11 ou Alt+Enter
 
-O QUE TEM NESTA VERSÃO
+O QUE TEM NESTA VERSÃO (0.3.0)
 O jogo completo: cinco regiões, do prólogo ao Rei Demônio, com nove heróis.
 Cada herói tem um save separado e dois finais. Quem terminar com os nove vê o
-final verdadeiro. Os saves da versão 0.1.0 continuam valendo.
+final verdadeiro. Os saves das versões 0.1.0 e 0.2.0 continuam valendo.
+
+NOVIDADES DESDE A 0.2.0
+- Monstros redesenhados nas cinco regiões, maiores e mais animados
+- Treze criaturas opcionais, entre elas minotauro, hidra e dragão
+- Rei Demônio novo, com três formas
+- Dezoito fusões de magia novas
+- Nove lembranças da Terra, que mudam o jeito de jogar
+- Loja do Cogu com itens, marmitas, peças únicas e costura
+- Vinte conquistas
+- Mais conversas: na fogueira, no meio das lutas e com o Cogu
+- Sons refeitos, fundo sonoro em cada lugar e músicas novas
+- Tela de título nova. Ela tem clarões de raio, que somem devagar
 
 O QUE AJUDA CONTAR DEPOIS
 - Herói e dificuldade que você jogou
@@ -28,4 +40,6 @@ O QUE AJUDA CONTAR DEPOIS
 - Onde ficou perdido ou não entendeu o que fazer
 - Se chegou ao fim, em quanto tempo, e qual final escolheu
 - Luta que pareceu fácil, longa ou injusta
+- O que comprou na loja, e se sobrou ou faltou moeda
+- Som ou música que cansou, ficou alto demais ou não deu para ouvir
 - Qualquer erro, travamento ou lentidão, com uma foto da tela
