@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Você passou por esta pedra no primeiro dia. Ela tem ninho, musgo e, olhando bem, uma cara."
+text = "Você passou por esta pedra no primeiro dia. Ela tem musgo, uma espada cravada e, olhando bem, uma cara."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -18,7 +18,7 @@ hero_texts = Dictionary[StringName, String]({
 &"daniel": "Eu sabia. Pedra desse tamanho em área inicial nunca é cenário.",
 &"gustavo": "Moço, desculpa. Eu encostei no senhor achando que era pedra.",
 &"serginho": "Eu já empilhei coisa mais pesada. Mas nenhuma me encarou.",
-&"rael": "Tem um passarinho morando nele. Quem cuida de ninho não é ruim.",
+&"rael": "Deixaram uma espada enfiada nele, tadinho. Quer que eu tire?",
 &"mauricio": "Construção irregular em área de preservação. O senhor está notificado.",
 &"anderson": "Mil anos sem manutenção e ainda funciona. Não fazem mais assim.",
 &"pedro": "Olha esse trapézio! Isso é treino de pedreira ou é genética?"

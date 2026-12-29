@@ -59,7 +59,7 @@ announcement = "A pedra levantou. Não era uma pedra."
 script = ExtResource("4")
 life_ratio = 0.4
 moves = Array[ExtResource("2")]([SubResource("pisao"), SubResource("troncada"), SubResource("desmoronamento")])
-announcement = "O passarinho assustou! Agora ele acordou de verdade!"
+announcement = "A espada no ombro tremeu. Agora ela acordou de verdade!"
 
 [resource]
 script = ExtResource("1")

@@ -43,10 +43,10 @@ def pedregulho(i):
         return m
     def tronco(X,Y,a):
         u=giro(X,Y,a); m=c.f([u(-24,-6),u(30,-9),u(74,-13),u(80,0),u(74,14),u(28,9),u(-24,6)],'lea',.3,10); [c.l([u(a_,b),u(a_+22,b*1.3)],1.8,'lea',1,m) for a_,b in((-16,-2),(6,3),(30,-5),(46,5))]; c.e(*u(77,0),4,12,'pel',1,3,math.radians(a)); c.e(*u(78,0),2,6,'pel',.2,2,math.radians(a))
-        c.l([u(44,-10),u(50,-26),u(60,-32)],5,'lea',2); [c.e(*u(d,e),8,6,'mgo',.6,5) for d,e in((58,-34),(50,-31),(66,-29))]; c.f([u(20,-10),u(40,-13),u(44,-6),u(30,-3),u(18,-5)],'mgo',.6,4)
+        c.l([u(44,-10),u(50,-26),u(60,-32)],5,'lea',2); [c.l([u(*p),u(*q)],w,'lea',v) for p,q,w,v in(((56,-30),(62,-46),3.4,1),((60,-32),(76,-38),3,2),((50,-24),(42,-38),3,1),((68,-35),(74,-47),2,2))]; c.f([u(20,-10),u(40,-13),u(44,-6),u(30,-3),u(18,-5)],'mgo',.6,4)
     if fim==2:      # voltou a ser um monte de pedras, com o ninho em cima
         for a,b,r,k in((30,12,20,-.4),(134,11,19,-.4),(56,19,25,-.1),(108,18,25,0),(82,32,28,.3)): pedra([(a-r,G),(a-r*.9,G-b),(a-r*.3,G-b*1.6),(a+r*.5,G-b*1.5),(a+r,G-b*.7),(a+r*.9,G)],k,[(a-r*.7,G-b*1.2),(a-r*.2,G-b*1.65),(a+r*.5,G-b*1.5),(a+r*.2,G-b*1.15)])
-        [c.l([(a-5,G-24),(a+5,G-21)],2.6,'coal',0) for a in(74,92)]; tronco(150,G-13,2); c.f([(66,G-50),(98,G-50),(92,G-42),(72,G-42)],'lea',.5,4); [c.e(a,G-52,4.4,5.4,'cam',.6,4) for a in(76,84,91)]; return c.out()
+        [c.l([(a-5,G-24),(a+5,G-21)],2.6,'coal',0) for a in(74,92)]; tronco(150,G-13,2); z=giro(84,G-44,-98); c.f([z(-3,-4),z(38,-4),z(38,4),z(-3,4)],'st',-.6,3,False); [c.l([z(d,-3),z(d+5,2)],2.2,'lea',3) for d in(8,20,30)]; c.f([z(38,-12),z(43,-12),z(43,12),z(38,12)],'lea',.6,3,False); c.l([z(43,0),z(54,0)],4.4,'lea',1); c.e(*z(56,0),4,4,'lea',.8,3); return c.out()
     q=(x,86+y); o=(x+l*.8,48+y); hx,hy=o[0]+12+P['h'][0]+l*.2,o[1]-31+P['h'][1]; M=(o[0]+P['m'][0],o[1]+P['m'][1]); N=(o[0]+P['n'][0],min(G-14,o[1]+P['n'][1]))
     if i==2: tronco(*M,P['a'])
     def mao(p,k): 
@@ -59,17 +59,19 @@ def pedregulho(i):
     for p in([(-40,2),(-24,8),(-16,22),(-20,34)],[(30,6),(20,16),(23,30)],[(-26,-34),(-22,-18),(-30,-6)],[(-16,22),(2,28),(20,17)]): c.l([(o[0]+a,o[1]+b) for a,b in p],2.4,'roc',0,m); c.l([(o[0]+a+1.6,o[1]+b+1.6) for a,b in p],1.2,'roc',5,m)
     # musgo, flores e cogumelos
     c.f([(o[0]-46,o[1]-12),(o[0]-32,o[1]-36),(o[0]-12,o[1]-42),(o[0]+9,o[1]-39),(o[0]+3,o[1]-29),(o[0]-7,o[1]-32),(o[0]-13,o[1]-19-s*.2),(o[0]-20,o[1]-28),(o[0]-28,o[1]-12),(o[0]-34,o[1]-20),(o[0]-41,o[1]-1)],'mgo',.6,7); c.f([(q[0]-26,q[1]-4),(q[0]+25,q[1]-5),(q[0]+22,q[1]+8),(q[0]+13-s*.2,q[1]+17),(q[0]+6,q[1]+8),(q[0]-4-s*.3,q[1]+21),(q[0]-11,q[1]+9),(q[0]-20-s*.3,q[1]+17)],'mgo',.1,6)
-    for a,b,r in((-37,-22,'ama'),(-24,-37,'cpa'),(-6,-39,'ama')): [c.e(o[0]+a+math.cos(t)*2.6,o[1]+b+math.sin(t)*2.6,1.8,1.8,r,1,1) for t in(0,1.6,3.1,4.7)]; c.e(o[0]+a,o[1]+b,1.4,1.4,'cam',1,1)
+    for a,b,r in(): [c.e(o[0]+a+math.cos(t)*2.6,o[1]+b+math.sin(t)*2.6,1.8,1.8,r,1,1) for t in(0,1.6,3.1,4.7)]; c.e(o[0]+a,o[1]+b,1.4,1.4,'cam',1,1)
     # cara afundada no peito: sobrancelha de laje, olhos verdes, boca de fenda
     u=giro(hx,hy,l*.3); j=P['j']; pedra([u(-19,-10),u(-13,-22),u(6,-25),u(21,-16),u(25,2),u(20,14+j*.5),u(4,20+j*.7),u(-13,15+j*.5),u(-20,3)],.7)
     c.flat(c.poly([u(-9,7),u(20,5),u(19,9+j*.6),u(5,12+j*.75),u(-8,10+j*.6)],False),'coal',0); dentes(c,[(u(-5+d*6,7-d*.3),90+l*.3) for d in range(5)],6+j*.12,'roc',1.6,2.8); j>8 and dentes(c,[(u(-1+d*7,11+j*.66),-90+l*.3) for d in range(3)],6,'roc',1.4,2.6)
     for a in(-3,13):
-        c.flat(c.ell(*u(a,-3),6,4.6),'coal',0)
+        c.flat(c.ell(*u(a,-3),7.4,6),'coal',0)
         if i==5: xis(c,*u(a,-3),3,'mgo',5)
-        else: c.flat(c.ell(*u(a,-2.6),4,2.8),'mgo',3); c.flat(c.ell(*u(a+.6,-2.6),2,1.7),'mgo',5)
+        else: z=1 if a<5 else -1; c.flat(c.poly([u(a-5,-2.6-z*2.4),u(a+5,-2.6+z*2.4),u(a+1,1.6)],False),'mgo',3); c.flat(c.ell(*u(a+z*1.2,-1.4),1.9,1.5),'mgo',5)
     pedra([u(-15,-11),u(-10,-17),u(6,-10),u(5,-5)],1.2); pedra([u(6,-9),u(22,-13),u(23,-6),u(7,-4)],1); c.f([u(-14,13+j*.4),u(-2,17+j*.6),u(14,15+j*.5),u(9,28+j*.5),u(3-s*.3,24+j*.5),u(-2-s*.4,37+j*.4),u(-8,24+j*.5)],'mgo',.4,5)
-    # ninho no ombro
-    z=(o[0]-28,o[1]-41); c.e(z[0],z[1]+2,14,6,'lea',.5,5); [c.l([(z[0]-13+k*5,z[1]+4),(z[0]-8+k*4,z[1]-2)],1.4,'lea',4 if k%2 else 1) for k in range(6)]; c.e(z[0]-1,z[1]-8-abs(s)*.3,6.4,6,'azu',.6,5); c.f([(z[0]+4,z[1]-10-abs(s)*.3),(z[0]+12,z[1]-7-abs(s)*.3),(z[0]+4,z[1]-5-abs(s)*.3)],'ama',.8,2,False); c.flat(c.ell(z[0]+1.6,z[1]-9.6-abs(s)*.3,1.3,1.3),'coal',0); c.f([(z[0]-6,z[1]-9),(z[0]-14,z[1]-13),(z[0]-6,z[1]-4)],'azu',.2,2,False)
+    # espada cravada no ombro e corrente partida
+    z=giro(o[0]-27,o[1]-34,-112+s*.3); c.f([z(-4,-4),z(40,-4.4),z(44,-1),z(41,4),z(-4,4)],'st',-.6,3,False); c.l([z(0,-.4),z(38,-.4)],1.2,'st',1); [c.l([z(d,-3),z(d+5,2)],2.2,'lea',3) for d in(6,17,27)]
+    c.f([z(40,-12),z(45,-12),z(45,12),z(40,12)],'lea',.6,3,False); c.l([z(45,0),z(56,0)],4.4,'lea',1); c.e(*z(58,0),4,4,'lea',.8,3); c.f([(o[0]-38,o[1]-37),(o[0]-28,o[1]-42),(o[0]-16,o[1]-38),(o[0]-20,o[1]-31),(o[0]-34,o[1]-31)],'roc',.4,4)
+    for k in range(7): c.e(o[0]-41-math.sin(k*.5)*2-s*.06*k,o[1]-26+k*6,(2.4,3.4)[k%2],3.4,'roc',-2+(k%2)*.9,2)
     if i!=2: tronco(*M,P['a'])
     s2=(o[0]+36,o[1]-2) if i!=2 else (o[0]+34,o[1]-12); e=((s2[0]+M[0])/2+(5 if i!=2 else 30),(s2[1]+M[1])/2+(6 if i!=2 else -22)); c.limb(s2,e,17,14,'roc',.5); c.limb(e,M,14.6,14,'roc',.6); c.f([(s2[0]-14,s2[1]-10),(s2[0]+2,s2[1]-18),(s2[0]+16,s2[1]-8),(s2[0]+10,s2[1]-3),(s2[0]+4,s2[1]+7),(s2[0]-3,s2[1]-3)],'mgo',.8,5); mao(M,.8)
     return c.out()
@@ -258,7 +260,8 @@ def ladrao(i):
     if e_>.8: [c.e(p[0]+24+k*8,p[1]-5+math.sin(k*2)*6,4.4-k*.7,4-k*.6,'luz',1.4,3) for k in range(4)]
     return c.out()
 
-NOVOS={'pedregulho_aposentado':pedregulho,'apostila_faminta':apostila,'borra_do_tanque':borra,'calango_turbinado':calango,'despachante_do_alem':despachante,'ladrao_de_lembrancas':ladrao}
+SOMBRIA={'roc':hexs('10141a 262c30 424a4a 626c68 8a948a bcc2b0'),'mgo':hexs('0e1810 1c3018 304a22 4a6a2c 84b840 d8f88c')}      # pedra e musgo so da Sentinela
+NOVOS={'pedregulho_aposentado':com(SOMBRIA,pedregulho),'apostila_faminta':apostila,'borra_do_tanque':borra,'calango_turbinado':calango,'despachante_do_alem':despachante,'ladrao_de_lembrancas':ladrao}
 TEMPOS={n:tempos(1.5,(0,0,2,.2)) for n in NOVOS}
 for n in('apostila_faminta','despachante_do_alem','ladrao_de_lembrancas'): TEMPOS[n]=tempos(1.2)
 def um(t):

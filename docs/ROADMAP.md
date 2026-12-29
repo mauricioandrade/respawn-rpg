@@ -63,7 +63,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Músicas novas:** Rei Demônio (cresce com as etapas da luta), Rival, finais e loja do Cogu (ver `SONS.md`).
   - [x] **Detalhes de som:** letra das falas com um tom por personagem, e sons próprios da compra, da marmita, da costura, da conquista e do balão de fala.
   - [x] **Tela de título nova:** masmorra em ruínas, com raios sobre o castelo do Rei, chuva e trovão.
-  - [ ] **Tom mais sério:** criaturas e golpes com nomes novos nas cinco regiões e nome inteiro na mira; redesenhados o Lodo Devorador, o Corvo Carniceiro, o Javali Flagelo, o Condenado da Última Fila e o Olho do Exame. Faltam ajustes na Sentinela Esquecida, no Aríete de Betume, no Servo da Brasa e na Amortalhada.
+  - [ ] **Tom mais sério:** criaturas e golpes com nomes novos nas cinco regiões e nome inteiro na mira; redesenhados o Lodo Devorador, o Corvo Carniceiro, o Javali Flagelo, o Condenado da Última Fila e o Olho do Exame; escurecidos os detalhes da Sentinela Esquecida, do Aríete de Betume, do Servo da Brasa e da Amortalhada.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code
