@@ -12,22 +12,21 @@ const FIRE_TEXT: String = "Fogo no chão: %d"
 const MESSAGE_HEIGHT: float = 20.0
 ## O que cada linha a mais soma.
 const LINE_STEP: float = 13.0
-## Canto da placa dos inimigos enormes, logo abaixo da mensagem.
-const PLATE_TOP: float = 30.0
+## O mais perto que uma placa chega da borda da tela.
 const PLATE_SIDE: float = 4.0
-## Ao lado do inimigo ela desce, para não encostar no aviso do chão.
+## Ao lado do inimigo enorme, abaixo do aviso do chão.
 const PLATE_BESIDE_TOP: float = 48.0
 ## Comprimento da barra ao lado do inimigo. Nome de golpe até aqui não empurra a placa.
 const PLATE_ROOM: float = 150.0
 ## Duas placas com essa diferença de altura não se tocam.
-const PLATE_HEIGHT: float = 20.0
+const PLATE_HEIGHT: float = 32.0
+## Do alto da placa até a cabeça do inimigo.
+const PLATE_RISE: float = 34.0
 ## Espaço entre os nomes de duas placas vizinhas.
-const PLATE_GAP: float = 2.0
+const PLATE_GAP: float = 4.0
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
-## Quem ficou no canto. Só muda com o tamanho da janela: a câmera treme e a placa não pode pular de lugar.
-var _in_corner: Dictionary[int, bool] = {}
 var _is_waiting: bool = false
 var _balloon := SpeechBalloon.new()
 
@@ -48,7 +47,6 @@ var _balloon := SpeechBalloon.new()
 
 func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorData) -> void:
 	_camera = camera
-	get_viewport().size_changed.connect(func() -> void: _in_corner.clear())
 	_hero_name.text = hero_data.display_name
 	_screen.add_child(_balloon)
 	# Atrás do quadro de fim de luta.
@@ -61,6 +59,9 @@ func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorD
 		var plate := EnemyPlate.new()
 		_screen.add_child(plate)
 		_screen.move_child(plate, 0)
+		# Sozinho cabe o nome inteiro. Em grupo vale o curto, o mesmo do menu.
+		var full: String = enemy.data.display_name
+		plate.show_name(full if battle.enemies.size() == 1 else full.get_slice(" ", 0))
 		_plates.append(plate)
 
 
@@ -68,34 +69,31 @@ func plate(index: int) -> EnemyPlate:
 	return _plates[index]
 
 
-## is_big: a placa vai para o canto esquerdo, para não cobrir a cabeça de quem ocupa a tela toda.
-## side: ponta direita do desenho, para quem é tão alto que nem o canto serve.
+## is_big: a placa vai para o lado, para não cobrir a cabeça de quem ocupa a tela toda.
+## side: ponta direita do desenho dele.
 func place_plate(index: int, head: Vector3, is_big: bool = false, side: Vector3 = Vector3.ZERO) -> void:
-	var place: Vector2 = (_to_screen(head) - Vector2(60, 24)).round()
+	var place: Vector2 = (_to_screen(head) - Vector2(60, PLATE_RISE)).round()
 	if is_big:
-		if not _in_corner.has(index):
-			_in_corner[index] = fits_corner(_to_screen(head).y)
-		place = big_place(_in_corner[index], _to_screen(side).x, _plates[index].text_width())
-		_plates[index].bar_width = EnemyPlate.WIDTH if _in_corner[index] else PLATE_ROOM
+		place = beside(_to_screen(side).x, _plates[index].text_width())
+		_plates[index].bar_width = PLATE_ROOM
+	place = inside_screen(place, _plates[index].text_width(), _plates[index].marks_height())
 	for i: int in index:
 		var other: EnemyPlate = _plates[i]
 		place = clear_of(place, _plates[index].text_width(), other.position, other.text_width())
 	_plates[index].position = place
 
 
-## No canto, ou ao lado de quem tem a cabeça acima da placa.
-static func big_place(in_corner: bool, side: float, width: float) -> Vector2:
-	if in_corner:
-		return Vector2(PLATE_SIDE, PLATE_TOP)
+## Encostada na direita do inimigo.
+static func beside(side: float, width: float) -> Vector2:
 	return Vector2(side + maxf(width, PLATE_ROOM) * 0.5 - 60.0 + PLATE_GAP, PLATE_BESIDE_TOP).round()
 
 
-## A cabeça fica baixa o bastante para a placa caber no canto.
-static func fits_corner(top: float) -> bool:
-	return top >= PLATE_TOP - PLATE_HEIGHT * 0.5
+## Nome comprido não sai pela esquerda, nem a placa por cima. above: o que ela tem acima do nome.
+static func inside_screen(place: Vector2, width: float, above: float = 0.0) -> Vector2:
+	return Vector2(maxf(place.x, width * 0.5 - 60.0 + PLATE_SIDE), maxf(place.y, PLATE_SIDE + above))
 
 
-## Afasta a placa para a esquerda quando o nome do golpe encostaria no da vizinha da direita.
+## Afasta a placa para a esquerda quando o texto dela encostaria no da vizinha da direita.
 static func clear_of(place: Vector2, width: float, other: Vector2, other_width: float) -> Vector2:
 	if width <= 0.0 or other_width <= 0.0 or place.x > other.x or absf(place.y - other.y) >= PLATE_HEIGHT:
 		return place

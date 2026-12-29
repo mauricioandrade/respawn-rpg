@@ -17,7 +17,7 @@ const AREA_PACE: float = 0.3
 ## Tempo a mais para ler cada letra do que o chefe grita.
 const READING_PACE: float = 0.02
 
-## Folga a partir da qual o inimigo ocupa a tela toda. Se luta sozinho, a placa dele vai para o canto.
+## Folga a partir da qual o inimigo ocupa a tela toda. Se luta sozinho, a placa dele vai para o lado.
 const GIANT_BULK: float = 1.9
 ## O balão fica acima do cabelo e do boné.
 const BALLOON_LIFT := Vector3(0.0, 0.55, 0.0)
@@ -157,7 +157,7 @@ func _process(_delta: float) -> void:
 		var unit: BattleUnit = _enemy_units[i]
 		_ui.place_plate(
 			i, unit.position + Vector3.UP * unit.height,
-			_goes_to_corner(unit.bulk, _enemy_units.size()), unit.position + Vector3.RIGHT * unit.reach
+			_is_giant(unit.bulk, _enemy_units.size()), unit.position + Vector3.RIGHT * unit.reach
 		)
 
 
@@ -630,7 +630,7 @@ func _play_damage(event: BattleEvent) -> void:
 	await _pause((0.6 if _effect.is_big else 0.42) * _pace)
 
 
-static func _goes_to_corner(bulk: float, enemies: int) -> bool:
+static func _is_giant(bulk: float, enemies: int) -> bool:
 	return enemies == 1 and bulk >= GIANT_BULK
 
 

@@ -664,13 +664,13 @@ func test_every_enemy_sheet_matches_its_frame_set() -> void:
 			assert_between(frame_width / sheet.get_height(), 1.2, widest, file)
 
 
-## Só o gigante, que luta sozinho, leva a placa para o canto. Em grupo elas ficariam uma sobre a outra.
-func test_only_lone_giants_move_their_plate_to_the_corner() -> void:
+## Só o gigante, que luta sozinho, leva a placa para o lado. Em grupo elas ficariam uma sobre a outra.
+func test_only_lone_giants_move_their_plate_to_the_side() -> void:
 	for id: String in ["repetente", "inspetor_de_osso", "mumia_da_enfermaria", "carnical_da_cantina"]:
-		assert_false(BattleScene._goes_to_corner(_bulk(id), 1), id)
+		assert_false(BattleScene._is_giant(_bulk(id), 1), id)
 	for id: String in ["diretora_espectral", "minotauro_perdido", "fornalheiro", "verme_da_refinaria", "boi_de_carga"]:
-		assert_true(BattleScene._goes_to_corner(_bulk(id), 1), id)
-		assert_false(BattleScene._goes_to_corner(_bulk(id), 2), id)
+		assert_true(BattleScene._is_giant(_bulk(id), 1), id)
+		assert_false(BattleScene._is_giant(_bulk(id), 2), id)
 
 
 func _bulk(id: String) -> float:
@@ -681,9 +681,8 @@ func _bulk(id: String) -> float:
 
 
 func test_plate_goes_beside_whoever_is_taller_than_it() -> void:
-	assert_eq(BattleUI.big_place(true, 180.0, 98.0), Vector2(BattleUI.PLATE_SIDE, BattleUI.PLATE_TOP), "cabe no canto")
 	for width: float in [0.0, 98.0, 254.0]:
-		var place: Vector2 = BattleUI.big_place(false, 180.0, width)
+		var place: Vector2 = BattleUI.beside(180.0, width)
 		assert_gt(place.x + 60.0 - width * 0.5, 180.0, "não cobre o inimigo")
 		assert_lt(place.x + 60.0 + width * 0.5, 480.0, "não sai da tela")
 	var interface: BattleUI = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate().find_children("*", "BattleUI")[0]
@@ -694,10 +693,8 @@ func test_plate_goes_beside_whoever_is_taller_than_it() -> void:
 
 func test_bar_beside_a_giant_starts_right_next_to_it() -> void:
 	var side: float = 192.0
-	var place: Vector2 = BattleUI.big_place(false, side, 102.0)
-	assert_false(BattleUI.fits_corner(-8.0))
+	var place: Vector2 = BattleUI.beside(side, 102.0)
 	assert_almost_eq(place.x + 60.0 - BattleUI.PLATE_ROOM * 0.5, side + BattleUI.PLATE_GAP, 1.0, "encostada no inimigo")
-	assert_true(BattleUI.fits_corner(BattleUI.PLATE_TOP), "no canto a barra fica curta")
 
 
 func test_long_move_names_spread_instead_of_overlapping() -> void:
@@ -705,7 +702,25 @@ func test_long_move_names_spread_instead_of_overlapping() -> void:
 	assert_eq(BattleUI.clear_of(Vector2(100, 58), 98.0, other, 98.0), Vector2(180.0 - 98.0 - BattleUI.PLATE_GAP, 58), "nomes compridos: abre")
 	assert_eq(BattleUI.clear_of(Vector2(100, 58), 70.0, other, 70.0), Vector2(100, 58), "nomes curtos: fica")
 	assert_eq(BattleUI.clear_of(Vector2(170, 20), 98.0, other, 98.0), Vector2(170, 20), "já está bem acima: fica")
-	assert_eq(BattleUI.clear_of(Vector2(170, 58), 0.0, other, 98.0), Vector2(170, 58), "sem golpe anunciado: fica")
+	assert_eq(BattleUI.clear_of(Vector2(170, 58), 0.0, other, 98.0), Vector2(170, 58), "sem texto: fica")
+
+
+func test_long_names_stay_inside_the_screen() -> void:
+	var place: Vector2 = BattleUI.inside_screen(Vector2(-20, -9), 198.0)
+	assert_eq(place, Vector2(99.0 - 60.0 + BattleUI.PLATE_SIDE, BattleUI.PLATE_SIDE))
+	assert_eq(BattleUI.inside_screen(Vector2(120, 0), 98.0, 13.0).y, BattleUI.PLATE_SIDE + 13.0, "as marcas cabem em cima")
+	assert_eq(BattleUI.inside_screen(Vector2(120, 50), 98.0), Vector2(120, 50), "já cabe: fica")
+
+
+## Sozinho, o nome inteiro. Em grupo, o curto, igual ao do menu.
+func test_plate_tells_who_the_enemy_is() -> void:
+	var alone := _open(&"dodo", [_enemy("pedregulho_aposentado")])
+	assert_eq(alone._ui.plate(0)._name.text, "Sentinela Esquecida")
+	alone._ui.plate(0).clear_intent()
+	assert_eq(alone._ui.plate(0)._name.text, "Sentinela Esquecida", "o golpe some, o nome fica")
+	var pair := _open(&"dodo", [_enemy("repetente"), _enemy("lobo_cinzento")])
+	assert_eq(pair._ui.plate(0)._name.text, "Condenado")
+	assert_eq(pair._ui.plate(1)._name.text, "Lobo")
 
 
 func test_every_enemy_has_a_voice() -> void:

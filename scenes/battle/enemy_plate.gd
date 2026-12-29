@@ -1,10 +1,15 @@
 class_name EnemyPlate
 extends Control
-## Acima do inimigo: o golpe que ele vai usar e a barra de vida.
+## Acima do inimigo: o nome dele, a barra de vida e o golpe que vem.
 
 const WIDTH: float = 60.0
 ## Mais larga que a placa: os nomes compridos passam dela dos dois lados.
-const TEXT_WIDTH: float = 200.0
+const TEXT_WIDTH: float = 260.0
+const BAR_TOP: float = 10.0
+## Altura do golpe anunciado, e quanto ele desce para dar lugar à barra de concentração.
+const INTENT_TOP: float = 18.0
+const FOCUS_STEP: float = 4.0
+const MARKS_RISE: float = 13.0
 const NORMAL := Color("f6f8ff")
 const BACKDROP := Color(0.047, 0.039, 0.086, 0.72)
 const HEAVY := Color("ff8d5a")
@@ -29,21 +34,30 @@ var bar_width: float = WIDTH:
 var _ratio: float = 1.0
 # Quanto falta para a magia falhar. Negativo: não está preparando nenhuma.
 var _concentration: float = -1.0
+var _name := Label.new()
 var _label := Label.new()
 var _marks := Label.new()
 
 
 func _ready() -> void:
-	size = Vector2(120, 22)
+	size = Vector2(120, 28)
 	mouse_filter = MOUSE_FILTER_IGNORE
-	_label.size = Vector2(TEXT_WIDTH, 8)
-	_label.position.x = (size.x - TEXT_WIDTH) / 2.0
-	_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(_label)
-	_marks.size = Vector2(TEXT_WIDTH, 8)
-	_marks.position = Vector2((size.x - TEXT_WIDTH) / 2.0, -13)
-	_marks.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(_marks)
+	_place_line(_name, 0.0)
+	_place_line(_label, INTENT_TOP)
+	_place_line(_marks, -MARKS_RISE)
+	_name.add_theme_color_override("font_color", POINTER)
+
+
+func _place_line(label: Label, top: float) -> void:
+	label.size = Vector2(TEXT_WIDTH, 8)
+	label.position = Vector2((size.x - TEXT_WIDTH) / 2.0, top)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(label)
+
+
+func show_name(text: String) -> void:
+	_name.text = text
+	queue_redraw()
 
 
 ## extra_hits: golpes a mais que vêm junto.
@@ -52,25 +66,22 @@ func show_intent(move: EnemyMoveData, extra_hits: int = 0, can_break: bool = fal
 	_label.text = "! %s !" % text if move.is_heavy else text
 	var color: Color = SPELL if move.is_spell() else NORMAL
 	_label.add_theme_color_override("font_color", HEAVY if move.is_heavy and not move.is_spell() else color)
-	_concentration = 1.0 if can_break else -1.0
-	queue_redraw()
+	set_concentration(1.0 if can_break else -1.0)
 
 
 ## O golpe anunciado não vai mais sair neste turno.
 func block_intent() -> void:
 	_label.text = "Sem ação"
-	_concentration = -1.0
+	set_concentration(-1.0)
 	_label.add_theme_color_override("font_color", BLOCKED)
-	queue_redraw()
 
 
 func clear_intent() -> void:
 	_label.text = ""
-	_concentration = -1.0
-	queue_redraw()
+	set_concentration(-1.0)
 
 
-## Marcas que o herói deixou nele, acima do golpe anunciado.
+## Marcas que o herói deixou nele, acima do nome.
 func set_marks(marks: MarkData, amount: int) -> void:
 	_marks.text = marks.plate_format % amount if amount > 0 else ""
 	_marks.add_theme_color_override("font_color", marks.color)
@@ -79,6 +90,7 @@ func set_marks(marks: MarkData, amount: int) -> void:
 
 func set_concentration(ratio: float) -> void:
 	_concentration = ratio
+	_label.position.y = INTENT_TOP + (FOCUS_STEP if ratio >= 0.0 else 0.0)
 	queue_redraw()
 
 
@@ -87,37 +99,42 @@ func set_life(ratio: float) -> void:
 	queue_redraw()
 
 
-## Largura do nome do golpe na tela. Zero: nenhum anunciado.
+## Largura do texto mais comprido da placa: o nome dele ou o golpe.
 func text_width() -> float:
-	return _width_of(_label) if _label.text != "" else 0.0
+	return maxf(_width_of(_name), _width_of(_label) if _label.text != "" else 0.0)
+
+
+## Quanto a placa ocupa acima do nome.
+func marks_height() -> float:
+	return MARKS_RISE if _marks.text != "" else 0.0
 
 
 func _width_of(label: Label) -> float:
 	return label.text.length() * 8.0 + 6.0
 
 
+## Um bloco só: nome, barra encostada nele e, embaixo, a concentração e o golpe que vem.
 func _draw() -> void:
-	if bar_width > WIDTH:
-		# Um fundo só para o nome e a barra, para a placa não parecer solta no cenário.
-		var back: float = maxf(bar_width, text_width())
-		draw_rect(Rect2((size.x - back) / 2.0, -2.0, back, 13.0), BACKDROP)
-	for label: Label in [_label, _marks]:
-		if label.text != "" and (label == _marks or bar_width <= WIDTH):
-			var width: float = _width_of(label)
-			draw_rect(Rect2((size.x - width) / 2.0, label.position.y - 2.0, width, 11.0), BACKDROP)
-	var box := Rect2((size.x - bar_width) / 2.0, 11.0, bar_width, 5.0)
+	var bar: float = maxf(bar_width, _width_of(_name))
+	var bottom: float = _label.position.y + 9.0 if _label.text != "" else BAR_TOP + 6.0
+	var panel: float = maxf(bar, text_width()) + 2.0
+	draw_rect(Rect2((size.x - panel) / 2.0, -2.0, panel, bottom + 2.0), BACKDROP)
+	if _marks.text != "":
+		var width: float = _width_of(_marks)
+		draw_rect(Rect2((size.x - width) / 2.0, _marks.position.y - 2.0, width, 11.0), BACKDROP)
+	var box := Rect2((size.x - bar) / 2.0, BAR_TOP, bar, 5.0)
 	draw_rect(box, INK)
 	var inside: Rect2 = box.grow(-1.0)
 	inside.size.x = ceilf(inside.size.x * _ratio)
 	draw_rect(inside, LIFE)
 	if _concentration >= 0.0:
-		var focus := Rect2(box.position + Vector2(0.0, 6.0), Vector2(bar_width, 4.0))
+		var focus := Rect2(box.position + Vector2(0.0, 5.0), Vector2(bar, 4.0))
 		draw_rect(focus, INK)
 		focus = focus.grow(-1.0)
 		focus.size.x = ceilf(focus.size.x * _concentration)
 		draw_rect(focus, SPELL)
 	if is_targeted:
 		for i: int in 7:
-			draw_rect(Rect2(size.x / 2.0 - 7.0 + i, 21.0 + i, 14.0 - i * 2.0, 1.0), INK)
+			draw_rect(Rect2(size.x / 2.0 - 7.0 + i, bottom + 1.0 + i, 14.0 - i * 2.0, 1.0), INK)
 		for i: int in 5:
-			draw_rect(Rect2(size.x / 2.0 - 5.0 + i, 22.0 + i, 10.0 - i * 2.0, 1.0), POINTER)
+			draw_rect(Rect2(size.x / 2.0 - 5.0 + i, bottom + 2.0 + i, 10.0 - i * 2.0, 1.0), POINTER)
