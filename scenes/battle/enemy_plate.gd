@@ -17,6 +17,13 @@ var is_targeted: bool = false:
 		is_targeted = value
 		queue_redraw()
 
+## Comprimento da barra. Ao lado dos inimigos enormes ela é bem maior.
+var bar_width: float = WIDTH:
+	set(value):
+		if value != bar_width:
+			bar_width = value
+			queue_redraw()
+
 var _ratio: float = 1.0
 # Quanto falta para a magia falhar. Negativo: não está preparando nenhuma.
 var _concentration: float = -1.0
@@ -87,17 +94,21 @@ func _width_of(label: Label) -> float:
 
 
 func _draw() -> void:
+	if bar_width > WIDTH:
+		# Um fundo só para o nome e a barra, para a placa não parecer solta no cenário.
+		var back: float = maxf(bar_width, text_width())
+		draw_rect(Rect2((size.x - back) / 2.0, -2.0, back, 13.0), BACKDROP)
 	for label: Label in [_label, _marks]:
-		if label.text != "":
+		if label.text != "" and (label == _marks or bar_width <= WIDTH):
 			var width: float = _width_of(label)
 			draw_rect(Rect2((size.x - width) / 2.0, label.position.y - 2.0, width, 11.0), BACKDROP)
-	var box := Rect2((size.x - WIDTH) / 2.0, 11.0, WIDTH, 5.0)
+	var box := Rect2((size.x - bar_width) / 2.0, 11.0, bar_width, 5.0)
 	draw_rect(box, INK)
 	var inside: Rect2 = box.grow(-1.0)
 	inside.size.x = ceilf(inside.size.x * _ratio)
 	draw_rect(inside, LIFE)
 	if _concentration >= 0.0:
-		var focus := Rect2(box.position + Vector2(0.0, 6.0), Vector2(WIDTH, 4.0))
+		var focus := Rect2(box.position + Vector2(0.0, 6.0), Vector2(bar_width, 4.0))
 		draw_rect(focus, INK)
 		focus = focus.grow(-1.0)
 		focus.size.x = ceilf(focus.size.x * _concentration)

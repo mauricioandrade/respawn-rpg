@@ -668,15 +668,23 @@ func _bulk(id: String) -> float:
 
 
 func test_plate_goes_beside_whoever_is_taller_than_it() -> void:
-	assert_eq(BattleUI.big_place(BattleUI.PLATE_TOP, 180.0, 98.0), Vector2(BattleUI.PLATE_SIDE, BattleUI.PLATE_TOP), "cabe no canto")
+	assert_eq(BattleUI.big_place(true, 180.0, 98.0), Vector2(BattleUI.PLATE_SIDE, BattleUI.PLATE_TOP), "cabe no canto")
 	for width: float in [0.0, 98.0, 254.0]:
-		var place: Vector2 = BattleUI.big_place(4.0, 180.0, width)
+		var place: Vector2 = BattleUI.big_place(false, 180.0, width)
 		assert_gt(place.x + 60.0 - width * 0.5, 180.0, "não cobre o inimigo")
 		assert_lt(place.x + 60.0 + width * 0.5, 480.0, "não sai da tela")
 	var interface: BattleUI = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate().find_children("*", "BattleUI")[0]
 	autofree(interface.owner if interface.owner != null else interface)
 	var floor_box: Control = interface.get_node("Screen/Floor")
 	assert_gt(BattleUI.PLATE_BESIDE_TOP - 2.0, floor_box.offset_bottom, "não encosta no aviso do chão")
+
+
+func test_bar_beside_a_giant_starts_right_next_to_it() -> void:
+	var side: float = 192.0
+	var place: Vector2 = BattleUI.big_place(false, side, 102.0)
+	assert_false(BattleUI.fits_corner(-8.0))
+	assert_almost_eq(place.x + 60.0 - BattleUI.PLATE_ROOM * 0.5, side + BattleUI.PLATE_GAP, 1.0, "encostada no inimigo")
+	assert_true(BattleUI.fits_corner(BattleUI.PLATE_TOP), "no canto a barra fica curta")
 
 
 func test_long_move_names_spread_instead_of_overlapping() -> void:

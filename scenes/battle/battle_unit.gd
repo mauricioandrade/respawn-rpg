@@ -33,7 +33,8 @@ var forward: float = 1.0
 ## Quanto o corpo passa do tamanho comum para cada lado, em unidades do mundo.
 var bulk: float = 0.0
 
-## Até onde o desenho parado vai, para a direita, em unidades do mundo.
+## Até onde a metade de cima do desenho parado vai, para a direita, em unidades do mundo.
+## Rabo no chão não conta: a placa fica na altura da cabeça.
 var reach: float = 0.0
 
 var _sprite := Sprite3D.new()
@@ -63,9 +64,11 @@ func setup(sheet: Texture2D, faces_right: bool) -> void:
 	add_child(_sprite)
 	var frame_size := Vector2i(sheet.get_width() / _sprite.hframes, sheet.get_height())
 	bulk = maxf(0.0, (frame_size.x - COMMON_WIDTH) * 0.5 * PIXEL_SIZE)
-	var used: Rect2i = sheet.get_image().get_region(Rect2i(Vector2i.ZERO, frame_size)).get_used_rect()
+	var image: Image = sheet.get_image()
+	var used: Rect2i = image.get_region(Rect2i(Vector2i.ZERO, frame_size)).get_used_rect()
+	var upper: Rect2i = image.get_region(Rect2i(0, 0, frame_size.x, frame_size.y / 2)).get_used_rect()
 	height = (frame_size.y - FOOT_MARGIN - used.position.y) * PIXEL_SIZE
-	reach = (used.end.x - frame_size.x * 0.5) * PIXEL_SIZE
+	reach = (upper.end.x - frame_size.x * 0.5) * PIXEL_SIZE
 	_time = absf(position.x)
 	_rest()
 

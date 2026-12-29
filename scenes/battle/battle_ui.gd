@@ -17,7 +17,7 @@ const PLATE_TOP: float = 30.0
 const PLATE_SIDE: float = 4.0
 ## Ao lado do inimigo ela desce, para não encostar no aviso do chão.
 const PLATE_BESIDE_TOP: float = 48.0
-## Nome de golpe que cabe ao lado do inimigo sem empurrar a placa.
+## Comprimento da barra ao lado do inimigo. Nome de golpe até aqui não empurra a placa.
 const PLATE_ROOM: float = 150.0
 ## Duas placas com essa diferença de altura não se tocam.
 const PLATE_HEIGHT: float = 20.0
@@ -26,6 +26,8 @@ const PLATE_GAP: float = 2.0
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
+## Quem ficou no canto. Só muda com o tamanho da janela: a câmera treme e a placa não pode pular de lugar.
+var _in_corner: Dictionary[int, bool] = {}
 var _is_waiting: bool = false
 var _balloon := SpeechBalloon.new()
 
@@ -46,6 +48,7 @@ var _balloon := SpeechBalloon.new()
 
 func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorData) -> void:
 	_camera = camera
+	get_viewport().size_changed.connect(func() -> void: _in_corner.clear())
 	_hero_name.text = hero_data.display_name
 	_screen.add_child(_balloon)
 	# Atrás do quadro de fim de luta.
@@ -70,7 +73,10 @@ func plate(index: int) -> EnemyPlate:
 func place_plate(index: int, head: Vector3, is_big: bool = false, side: Vector3 = Vector3.ZERO) -> void:
 	var place: Vector2 = (_to_screen(head) - Vector2(60, 24)).round()
 	if is_big:
-		place = big_place(_to_screen(head).y, _to_screen(side).x, _plates[index].text_width())
+		if not _in_corner.has(index):
+			_in_corner[index] = fits_corner(_to_screen(head).y)
+		place = big_place(_in_corner[index], _to_screen(side).x, _plates[index].text_width())
+		_plates[index].bar_width = EnemyPlate.WIDTH if _in_corner[index] else PLATE_ROOM
 	for i: int in index:
 		var other: EnemyPlate = _plates[i]
 		place = clear_of(place, _plates[index].text_width(), other.position, other.text_width())
@@ -78,10 +84,15 @@ func place_plate(index: int, head: Vector3, is_big: bool = false, side: Vector3 
 
 
 ## No canto, ou ao lado de quem tem a cabeça acima da placa.
-static func big_place(top: float, side: float, width: float) -> Vector2:
-	if top >= PLATE_TOP - PLATE_HEIGHT * 0.5:
+static func big_place(in_corner: bool, side: float, width: float) -> Vector2:
+	if in_corner:
 		return Vector2(PLATE_SIDE, PLATE_TOP)
 	return Vector2(side + maxf(width, PLATE_ROOM) * 0.5 - 60.0 + PLATE_GAP, PLATE_BESIDE_TOP).round()
+
+
+## A cabeça fica baixa o bastante para a placa caber no canto.
+static func fits_corner(top: float) -> bool:
+	return top >= PLATE_TOP - PLATE_HEIGHT * 0.5
 
 
 ## Afasta a placa para a esquerda quando o nome do golpe encostaria no da vizinha da direita.
