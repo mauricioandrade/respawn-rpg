@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c168mn8ehd1yb"
-path="res://.godot/imported/javali_de_musgo.png-6f0a62056a2c55ef547fb3a52b36d87d.ctex"
+uid="uid://cngyhpug3omh6"
+path="res://.godot/imported/lodo_devorador.png-eb56d3a381ac5d6c4089502472528742.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/inimigos/javali_de_musgo.png"
-dest_files=["res://.godot/imported/javali_de_musgo.png-6f0a62056a2c55ef547fb3a52b36d87d.ctex"]
+source_file="res://assets/inimigos/lodo_devorador.png"
+dest_files=["res://.godot/imported/lodo_devorador.png-eb56d3a381ac5d6c4089502472528742.ctex"]
 
 [params]
 
@@ -40,4 +40,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=0
+detect_3d/compress_to=1

@@ -10,6 +10,7 @@ python3 mauricio.py
 python3 anderson.py
 python3 pedro.py
 python3 inimigos.py
+python3 inimigos_mata.py
 python3 mitologicos.py
 python3 gigantes.py
 python3 inimigos_escola.py

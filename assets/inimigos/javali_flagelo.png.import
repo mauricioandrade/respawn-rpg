@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg74x7828orst"
-path="res://.godot/imported/javali_seco.png-f33fa40c0a4efa0d284991afd081654c.ctex"
+uid="uid://cg713mh0o7p0g"
+path="res://.godot/imported/javali_flagelo.png-12db939604386958e692bc432ab7531a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/inimigos/javali_seco.png"
-dest_files=["res://.godot/imported/javali_seco.png-f33fa40c0a4efa0d284991afd081654c.ctex"]
+source_file="res://assets/inimigos/javali_flagelo.png"
+dest_files=["res://.godot/imported/javali_flagelo.png-12db939604386958e692bc432ab7531a.ctex"]
 
 [params]
 

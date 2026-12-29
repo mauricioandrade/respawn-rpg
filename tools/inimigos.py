@@ -259,48 +259,8 @@ def corvo(i):
         for k in range(3): c.l([(x-4-k*4,y+s*11-5),(x-4-k*3,y+s*6-3)],1.1,'cw',2,v)
     return c.out()
 
-# ---------- javali de musgo ----------
-def javali(i):
-    P=[dict(x=56,y=58,h=(0,0),f=(0,0),t=(0,0)),dict(x=56,y=59,h=(0,1),f=(0,0),t=(0,0)),
-       dict(x=48,y=61,h=(-3,9),f=(5,-6),t=(-2,0)),dict(x=62,y=57,h=(5,7),f=(13,-9),t=(-13,-5)),
-       dict(x=62,y=58,h=(6,-8),f=(6,0),t=(-6,0)),dict(x=50,y=59,h=(-3,-7),f=(-3,0),t=(-3,0)),
-       dict(x=50,y=60,h=(-3,-5),f=(9,-9),t=(3,0)),dict(x=60,y=58,h=(-2,-2),f=(7,-7),t=(-3,-9))]; P=pose(P,i); qd=queda(i)
-    c=S(W,H); c.af={0:None,1:tomba(26,91,-24,13,0),2:lambda p:[(a,120-b) for a,b in p]}[qd]; x,y=P['x'],P['y']; hx,hy=x+28+P['h'][0],y+3+P['h'][1]; g=91; fx,fy=P['f']; tx,ty=P['t']
-    def pata(ax,ay,px,py,q,wd=7):
-        c.limb((ax,ay),((ax+px)/2,(ay+py)/2),wd,5,'bo',q); c.limb(((ax+px)/2,(ay+py)/2),(px,py-4),4.8,3.6,'bo',q)
-        c.f([(px-4.5,py),(px-4,py-5),(px+4,py-5),(px+5.5,py)],'coal',.3+q*.4,3,False)
-    c.l([(x-36,y-6),(x-42,y-10),(x-43,y-4),(x-40,y-3)],1.8,'bo',2)      # rabinho
-    pata(x-19,y+12,x-15+tx,g+ty,-1.4); pata(x+15,y+13,x+22+fx,g+fy,-1.4)
-    m=c.f([(x-37,y),(x-33,y-15),(x-18,y-23),(x+2,y-29),(x+20,y-26),(x+32,y-14),(x+32,y+8),(x+18,y+18),(x-6,y+18),(x-28,y+16)],'bo',.1,16)
-    c.shift(c.poly([(x-28,y+9),(x+22,y+11),(x+16,y+20),(x-24,y+18)])&m,-1,m)
-    for k in range(9): a=x-26+k*6; c.fold([(a,y+4+(k*5)%7),(a-3,y+9+(k*5)%7)],1 if k%2 else -1,m,1.2)
-    pata(x-26,y+10,x-28+tx,g+ty,0,8.5); pata(x+10,y+12,x+9+fx,g+fy,0,8)
-    # manto de musgo com franja
-    pts=[(x-37,y-4)]
-    for k in range(12): pts.append((x-35+k*5.6,y+(3 if k%2 else -7)-k*.35+(k*7%4)))
-    pts+=[(x+32,y-12),(x+22,y-28),(x+3,y-32),(x-18,y-26),(x-34,y-17)]
-    mu=c.fill(c.poly(pts),'mus',10,bias=.1,dith=1.0,noise=.4,seed=9)
-    rng=np.random.default_rng(3)
-    for _ in range(20): a,b=x+rng.uniform(-28,24),y-rng.uniform(4,24); c.shift(c.ell(a,b,2.6,1.5,rng.uniform(-1,1)),1 if rng.random()<.6 else -1,mu)
-    for a,b in((-24,-21),(-12,-27),(8,-31),(17,-28)):       # samambaias
-        for d in(-4,0,4): c.l([(x+a,y+b+3),(x+a+d,y+b-5+abs(d)*.5)],1.2,'mus',4 if d<=0 else 3)
-    cogumelo(c,x-17,y-22,1.35); cogumelo(c,x-7,y-27,1.0,'au'); cogumelo(c,x+1,y-29,1.5)
-    # cabeca
-    c.f([(hx-6,hy-14),(hx-14,hy-24),(hx+1,hy-17)],'bo',-1,3)
-    k=c.f([(hx-15,hy-9),(hx-6,hy-18),(hx+5,hy-15),(hx+14,hy-6),(hx+23,hy-1),(hx+24,hy+7),(hx+14,hy+11),(hx+2,hy+14),(hx-11,hy+11)],'bo',.5,10)
-    c.shift(c.poly([(hx-8,hy+6),(hx+16,hy+7),(hx+4,hy+15),(hx-10,hy+12)])&k,-1,k)
-    c.fill(c.poly([(hx-17,hy-10),(hx-6,hy-20),(hx+5,hy-16),(hx+7,hy-11),(hx+1,hy-12),(hx-2,hy-7),(hx-7,hy-9),(hx-10,hy-2),(hx-15,hy-3)]),'mus',5,bias=.4,dith=.9,noise=.3,seed=2)
-    c.f([(hx-1,hy-13),(hx-3,hy-25),(hx+7,hy-13)],'bo',.3,3); c.l([(hx-.5,hy-20),(hx+2,hy-14)],1.6,'crm',1)
-    c.f([(hx+20,hy-3),(hx+25,hy-3),(hx+27,hy+3),(hx+25,hy+8),(hx+20,hy+8)],'crm',.6,4); c.px(hx+24,hy,'coal',0); c.px(hx+24,hy+1,'coal',0); c.px(hx+24,hy+4,'coal',0)
-    c.l([(hx+4,hy+9),(hx+12,hy+8),(hx+19,hy+9)],1.2,'bo',0)
-    c.f([(hx+9,hy+10),(hx+15,hy+9),(hx+22,hy+3),(hx+24,hy-6),(hx+19,hy-1),(hx+14,hy+3)],'bone',.5,3)       # presa
-    if i==5: c.l([(hx+3,hy-6),(hx+9,hy-3)],1.5,'coal',0)
-    else:
-        c.flat(c.ell(hx+6,hy-4,3.4,2.4),'coal',0); c.flat(c.ell(hx+6.5,hy-4,2,1.4),'au',5 if i in(2,3) else 4); c.px(hx+7,hy-4,'crm',2); c.l([(hx+1,hy-9),(hx+10,hy-5)],1.8,'bo',0)
-    if i in(2,3): c.l([(hx+28,hy+4),(hx+32,hy+3)],1.3,'lin',4); c.l([(hx+28,hy+7),(hx+31,hy+9)],1.3,'lin',3)
-    return c.out()
-
-INIMIGOS={'gosma_de_musgo':gosma,'lobo_cinzento':lobo,'lobo_alfa':alfa,'corvo_ladrao':corvo,'javali_de_musgo':javali}
+# A gosma e o corvo pequenos so aparecem nos finais. Os da luta saem de inimigos_mata.py.
+INIMIGOS={'gosma_de_musgo':gosma,'lobo_cinzento':lobo,'lobo_alfa':alfa,'corvo_ladrao':corvo}
 # ---------- variacoes por troca de cor ----------
 def com(cores,f):
     def g(i):
@@ -308,10 +268,8 @@ def com(cores,f):
         try: return f(i)
         finally: R.update(antes)
     return g
-INIMIGOS['javali_seco']=com({'mus':hexs('2a1c12 4a3320 73552f 9c7b42 c4a25c e6cd8c')},javali)   # musgo seco, depois do vapor
 
-TEMPOS={'gosma_de_musgo':tempos(1.0),'lobo_cinzento':tempos(1.8),'lobo_alfa':tempos(1.8),'corvo_ladrao':tempos(1.6,(0,0,2,-.35),(4,4,2,.35)),'javali_de_musgo':tempos(1.8)}
-TEMPOS['javali_seco']=TEMPOS['javali_de_musgo']
+TEMPOS={'gosma_de_musgo':tempos(1.0),'lobo_cinzento':tempos(1.8),'lobo_alfa':tempos(1.8),'corvo_ladrao':tempos(1.6,(0,0,2,-.35),(4,4,2,.35))}
 
 def folha(f,tempos_,w,h):
     """todos os quadros lado a lado; na derrota, nada passa do chao"""

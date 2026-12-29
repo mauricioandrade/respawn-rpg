@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/enemy_move_data.gd" id="2"]
-[ext_resource type="Texture2D" path="res://assets/inimigos/javali_de_musgo.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/javali_flagelo.png" id="3"]
 [ext_resource type="Resource" path="res://data/effects/presada.tres" id="fx_presada"]
 [ext_resource type="Resource" path="res://data/effects/investida.tres" id="fx_investida"]
 [ext_resource type="Resource" path="res://data/effects/coice.tres" id="fx_coice"]
-[ext_resource type="Texture2D" path="res://assets/inimigos/javali_seco.png" id="seco"]
+[ext_resource type="Texture2D" path="res://assets/inimigos/javali_flagelo_seco.png" id="seco"]
 [ext_resource type="Resource" path="res://data/dialogues/1h_meio.tres" id="talk"]
 [ext_resource type="Resource" path="res://data/voices/javali.tres" id="voice"]
 
