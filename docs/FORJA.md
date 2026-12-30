@@ -13,9 +13,17 @@ Engenheiro da Terra, dono de oficina. Testou um gerador que todos disseram que i
 **Jeito:** convencido, rápido, dá apelido a todos e tem razão quase sempre. **É a única exceção à regra do mundo sério**, e tem motivo: ele também veio da Terra. A graça nunca é sobre a morte de alguém, e ele fica sério uma vez, na última forja.
 
 ### Primeiro encontro
+Já está no jogo, em `data/dialogues/teo_encontro.tres`. Acontece uma vez, na primeira fogueira em que os dois conversarem. Ao trocar uma fala, mude aqui e lá.
+
+1. Cuidado com a faísca, com o ferro quente e comigo. Nessa ordem.
+2. A conversa da tabela.
+3. Téo Ferraz, engenheiro. Da Terra, igual a você. Meu último gerador foi um sucesso por quatro segundos.
+4. Aqui me chamaram para a guerra. Recusei e montei uma bigorna. Todo mundo que luta precisa de mim.
+5. Os monstros deixam material bom para trás. Vá juntando. O que você tem na mão pode ficar muito melhor.
+
 | Herói | Téo | Herói |
 |---|---|---|
-| Binga | Fogo no cajado e cigarro na boca. Você é um acidente de trabalho com chapéu. | Vinte anos de posto e nunca explodi nada. E você? |
+| Binga | Fogo no cajado e cigarro na boca. Você é um acidente de trabalho com chapéu. | Vinte anos de posto e só explodi uma vez. E você? |
 | Dodo | Professor! Eu fui expulso de três escolas. Duas ainda têm o teto. | A terceira eu imagino. Senta direito. |
 | Daniel | Fone de ouvido em mundo medieval. Finalmente alguém com prioridades. | Você tem tomada aqui? É sério. Você tem? |
 | Gustavo | Óculos escuros à noite. Ou é estilo, ou é dívida. | Uai, moço, pode ser os dois. |
@@ -25,13 +33,15 @@ Engenheiro da Terra, dono de oficina. Testou um gerador que todos disseram que i
 | Anderson | Um técnico! Diga que você lê o manual antes de abrir a máquina. | Leio depois, para saber o que sobrou. |
 | Pedro | Quarenta quilos de braço para jogar baralho. O universo tem senso de humor. | E você pula o treino de perna! Dá para ver daqui! |
 
-### Frases soltas, na chegada
-1. Pode olhar. Tocar custa um dedo. Seu, não meu.
-2. Eu poderia explicar como funciona, mas aí nós dois perderíamos tempo.
-3. Boa notícia: não explodiu. Má notícia: eu tinha apostado que ia.
-4. O último que duvidou de mim virou aquele cabide ali.
-5. Eu não sou modesto. Já tentei. Era bom demais nisso também.
-6. O Cogu vende. Eu crio. Não conte a ele que eu disse isso. Pode contar.
+### Frases soltas
+Uma por conversa, em ordem, em `data/dialogues/*_teo_*.tres`.
+
+| Fogueira | Frases |
+|---|---|
+| 2E, escola | Pode olhar. Tocar custa um dedo. Seu, não meu. / O último que duvidou de mim virou aquele cabide ali. |
+| 3E, deserto | Boa notícia: não explodiu. Má notícia: eu tinha apostado que ia. / O Cogu vende. Eu crio. Não conte a ele que eu disse isso. Pode contar. |
+| 4E, torre | Eu poderia explicar como funciona, mas aí nós dois perderíamos tempo. / Eu não sou modesto. Já tentei. Era bom demais nisso também. |
+| 5F, castelo | Se o Rei perguntar quem fez a sua arma, diga o meu nome. Soletre, se for preciso. / Metade da armadura está pronta. A outra metade é confiança. |
 
 ### Ao forjar
 1. Pronto. De nada. Pode admirar em silêncio.
@@ -157,7 +167,7 @@ Para acertar quando as telas de cada herói entrarem:
 
 ## Etapas
 1. Regras, materiais, save e testes, sem tela. **Pronta.**
-2. Téo: desenho, retrato e falas, com prévia antes de entrar no jogo.
+2. Téo: desenho, retrato, falas e o som do martelo. **Pronta.** As falas de forjar entram com a tela.
 3. Tela da forja e armas do Binga, do Dodo e do Daniel. Medir.
 4. Os outros seis heróis. Medir de novo.
 5. **[sugestão]** Conquistas da forja. A roupa fica para depois.

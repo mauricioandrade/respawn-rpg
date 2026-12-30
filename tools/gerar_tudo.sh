@@ -25,6 +25,7 @@ python3 conquistas.py
 python3 rival.py
 python3 diretora.py
 python3 regiao1.py
+python3 teo.py
 python3 efeitos.py
 python3 efeitos_generais.py
 python3 efeitos_castelo.py

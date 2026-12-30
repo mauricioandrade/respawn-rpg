@@ -32,9 +32,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	# Nos finais ele é só cenário: não tem sala nem freguês.
-	var room := owner as Room
-	var is_near: bool = room != null and room.hero.global_position.distance_to(global_position) <= notice_radius
+	var is_near: bool = sees_hero(notice_radius)
 	if is_near != _is_showing:
 		_is_showing = is_near
 		_time = 0.0

@@ -26,6 +26,10 @@
 [ext_resource type="Resource" path="res://data/shops/cogu.tres" id="cogu_loja"]
 [ext_resource type="Resource" path="res://data/dialogues/3e_cogu.tres" id="cogu_story"]
 [ext_resource type="Resource" path="res://data/dialogues/3e_fogueira.tres" id="thought"]
+[ext_resource type="PackedScene" path="res://scenes/world/blacksmith.tscn" id="blacksmith_tscn"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="dialogue_data_gd"]
+[ext_resource type="Resource" path="res://data/dialogues/3e_teo_1.tres" id="teo_1"]
+[ext_resource type="Resource" path="res://data/dialogues/3e_teo_2.tres" id="teo_2"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3e_png")
@@ -318,6 +322,17 @@ sheet = ExtResource("cogu_png")
 frame_count = 6
 
 [node name="ShopUI" parent="." instance=ExtResource("shop_ui_tscn")]
+
+[node name="Smith" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -0.8)
+script = ExtResource("examine_point_gd")
+action = "Conversar"
+radius = 2.0
+
+[node name="Smith" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("blacksmith_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -5.4, 0, -2.2)
+point = NodePath("../../ExaminePoints/Smith")
+chats = Array[ExtResource("dialogue_data_gd")]([ExtResource("teo_1"), ExtResource("teo_2")])
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.8)

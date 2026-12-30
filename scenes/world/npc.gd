@@ -20,6 +20,12 @@ func _ready() -> void:
 	_sprite.flip_h = looks_left
 
 
+## Nos finais ele é só cenário: sem sala, não há ninguém para ver.
+func sees_hero(radius: float) -> bool:
+	var room := owner as Room
+	return room != null and room.hero.global_position.distance_to(global_position) <= radius
+
+
 func _process(delta: float) -> void:
 	_time += delta
 	var step: int = int(_time / seconds_per_frame)

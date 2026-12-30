@@ -10,7 +10,7 @@ SOFTER = {
     "passo_grama": 14, "passo_madeira": 13, "passo_ladrilho": 14, "passo_areia": 14, "passo_metal": 15,
     "letra": 14, "passagem": 9, "fogueira": 12, "arrasta": 4, "bau": 3, "descanso": 3, "aprende": 2, "fusao": 1,
     "letra_suave": 12, "letra_grossa": 12, "letra_eco": 12, "letra_metal": 14, "letra_papel": 13,
-    "compra": 2, "marmita": 3, "costura": 3, "conquista": 1,
+    "compra": 2, "marmita": 3, "costura": 3, "conquista": 1, "martelo": 9,
 }
 bank = Bank("assets/sons/mundo", SOFTER)
 sound = bank.sound
@@ -136,6 +136,13 @@ def costura():
     """A linha passa três vezes e a tesoura corta."""
     pulls = [(i * 0.2, swell(moving_band(noise(0.16, 90 + i), 1500, 4200, 0.4), 0.7) * 0.8) for i in range(3)]
     return mix(*pulls, (0.64, fall(band(noise(0.05, 94), 2500, 9000), 70)), (0.7, bell(2400, 0.2, 26) * 0.6), (0.74, tune([(0, 784, 0.15, 1), (0.09, 1175, 0.4, 1)], 0.25, 7.0) * 0.6))
+
+
+@sound
+def martelo():
+    """O martelo do ferreiro na bigorna: a pancada seca e o metal que fica cantando."""
+    ring = bell(1240, 0.7, 9, ((1, 1), (1.51, 0.7), (2.67, 0.45), (4.2, 0.2)))
+    return mix((0, fall(sweep(260, 110, 0.08), 38)), (0, fall(band(noise(0.04, 95), 1800, 8000), 90) * 0.7), (0.004, ring * 0.6))
 
 
 @sound

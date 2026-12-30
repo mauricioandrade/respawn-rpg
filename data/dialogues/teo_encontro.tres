@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/teo.tres" id="teo"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("teo")
+text = "Cuidado com a faísca, com o ferro quente e comigo. Nessa ordem."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+speaker = ExtResource("teo")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Fogo no cajado e cigarro na boca. Você é um acidente de trabalho com chapéu.",
+&"dodo": "Professor! Eu fui expulso de três escolas. Duas ainda têm o teto.",
+&"daniel": "Fone de ouvido em mundo medieval. Finalmente alguém com prioridades.",
+&"gustavo": "Óculos escuros à noite. Ou é estilo, ou é dívida.",
+&"serginho": "Você acabou de alinhar os meus martelos. Por tamanho. Eu me sinto invadido.",
+&"rael": "Uma serra circular. No braço. E dizem que o exagerado sou eu.",
+&"mauricio": "Um juiz. Tudo o que eu construí aqui é legal. Quase tudo. Aquilo ali, não olhe.",
+&"anderson": "Um técnico! Diga que você lê o manual antes de abrir a máquina.",
+&"pedro": "Quarenta quilos de braço para jogar baralho. O universo tem senso de humor."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Vinte anos de posto e só explodi uma vez. E você?",
+&"dodo": "A terceira eu imagino. Senta direito.",
+&"daniel": "Você tem tomada aqui? É sério. Você tem?",
+&"gustavo": "Uai, moço, pode ser os dois.",
+&"serginho": "Estavam por cor. Por cor, moço.",
+&"rael": "Ela foi a única que nunca me deixou.",
+&"mauricio": "Já olhei. Conste nos autos.",
+&"anderson": "Leio depois, para saber o que sobrou.",
+&"pedro": "E você pula o treino de perna! Dá para ver daqui!"
+})
+
+[sub_resource type="Resource" id="fala_4"]
+script = ExtResource("2")
+speaker = ExtResource("teo")
+text = "Téo Ferraz, engenheiro. Da Terra, igual a você. Meu último gerador foi um sucesso por quatro segundos."
+
+[sub_resource type="Resource" id="fala_5"]
+script = ExtResource("2")
+speaker = ExtResource("teo")
+text = "Aqui me chamaram para a guerra. Recusei e montei uma bigorna. Todo mundo que luta precisa de mim."
+
+[sub_resource type="Resource" id="fala_6"]
+script = ExtResource("2")
+speaker = ExtResource("teo")
+text = "Os monstros deixam material bom para trás. Vá juntando. O que você tem na mão pode ficar muito melhor."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3"), SubResource("fala_4"), SubResource("fala_5"), SubResource("fala_6")])

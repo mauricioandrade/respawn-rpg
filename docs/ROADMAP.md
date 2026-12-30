@@ -68,7 +68,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 - [ ] **9. Forja.** Os monstros deixam material e o ferreiro melhora a arma em três caminhos (ver `FORJA.md`). A 8c continua aberta, à espera dos testadores.
   - [x] **9a. Regras:** materiais, caminhos, save e testes, sem tela.
-  - [ ] **9b. Téo Ferraz:** desenho, retrato e falas.
+  - [x] **9b. Téo Ferraz:** desenho, retrato e falas.
   - [ ] **9c. Tela da forja** e as armas do Binga, do Dodo e do Daniel.
   - [ ] **9d. Os outros seis heróis** e a medição final.
 
