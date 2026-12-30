@@ -79,8 +79,8 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 
 | Caminho | I | II | III | Preço |
 |---|---|---|---|---|
-| **Fúria** | bate 4% mais | 7% | 10% | recebe 3%, 5% e 7% a mais de dano |
-| **Guarda** | recebe 4% menos | 7% | 10% | bate 3%, 5% e 7% mais fraco |
+| **Fúria** | bate 3% mais | 5% | 7% | recebe 2%, 4% e 6% a mais de dano |
+| **Guarda** | recebe 2% menos | 4% | 6% | bate 1%, 3% e 5% mais fraco |
 | **Ofício** | muda o recurso do herói | mais | mais | um por herói, na tabela abaixo |
 
 - **Têmpera:** gasta uma relíquia e corta o preço do caminho pela metade. Uma vez por arma.
@@ -103,27 +103,47 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 ### O Ofício de cada um
 | Herói | I | II | III | Preço |
 |---|---|---|---|---|
-| Dodo | Começa a luta com 1 de Autoridade | 2 | 3 | O Escudo não dá mais Autoridade |
-| Binga | O golpe em alvo Encharcado causa 2,1 vezes o dano, e não 2 | 2,2 | 2,3 | 6 de magia máxima a menos |
-| Daniel | Espíritos duram 1 turno a mais | e batem 5% mais | 10% | Começa a luta com 30 de Tilt |
-| Gustavo | Nunca saem duas tortas seguidas | ricochete 10% mais forte | 20% | Começa a luta com 20 de Dívida |
-| Serginho | Começa a luta com 1 lata | 2 | 3 | Pega no Fundo escapa de 30%, e não de 35% |
-| Rael | Cada marca de sangramento tira 9% do ataque, e não 8% | 10% | 11% | Os golpes diretos saem 5% mais fracos |
-| Mauricio | Os inimigos entram com 1 ano de Pena | 2 | 3 | 4 de magia máxima a menos |
+| Dodo | Começa a luta com 2 de Autoridade | 3 | 4 | Bate 2% mais fraco |
+| Binga | O golpe em alvo Encharcado causa 2% mais dano | 3% | 5% | 6 de magia máxima a menos |
+| Daniel | Espíritos ficam 1 turno a mais | e batem 3% mais | 5% | Começa a luta com 30 de Tilt |
+| Gustavo | Nunca erra duas flechas seguidas | ricochete 10% mais forte | 20% | Começa a luta com 20 de Dívida |
+| Serginho | Começa a luta com 2 latas | 3 | 4 | Pega no Fundo escapa de 4% a menos |
+| Rael | Cada marca de sangramento tira 8,5% do ataque, e não 8% | 9% | 9,5% | Os golpes diretos saem 5% mais fracos |
+| Mauricio | Os inimigos entram com 1 ano de Pena | 2 | 3 | 2 de magia máxima a menos |
 | Anderson | A cada três Jatos, um repõe 2 doses | a cada dois | todos | Aguenta 2 efeitos bebidos, e não 3 |
 | Pedro | Vê mais 1 carta do baralho | 2 | 3 | Embaralhar devolve 1 de magia, e não 3 |
 
-A têmpera também corta estes preços pela metade. Onde não existe metade: o Escudo do Dodo dá Autoridade uma vez sim, uma não; e o Anderson volta a aguentar 3 efeitos.
+A têmpera também corta estes preços pela metade. Só o do Anderson não tem metade: ele volta a aguentar 3 efeitos.
 
 ## Balanceamento
 Hoje, com tudo da loja, o Pedro vence o Rei em 92% das lutas e o Mauricio em 90%. A forja não pode empurrar isso para 100%.
 
 Metas em Aventura, no nível 20 e com a própria lembrança:
-- Só a forja, sem loja: até 12 pontos acima de não comprar nada.
-- Forja e loja juntas: no máximo 95%.
-- Entre os três caminhos do mesmo herói: até 8 pontos de diferença, para nenhum ser a escolha óbvia.
+- Só a forja, sem loja: até 12 pontos acima de não comprar nada. Com têmpera, que pede uma criatura opcional, até 20.
+- Forja e loja juntas: até 95%.
+- Entre os três caminhos do mesmo herói: até 8 pontos de diferença, para nenhum ser a escolha óbvia. **Ainda não fechou**, ver abaixo.
 
-Se a segunda meta não fechar, diminuem os números da forja. Os inimigos não sobem, para não punir quem não forja.
+Se passar do teto, diminuem os números da forja. Os inimigos não sobem, para não punir quem não forja.
+
+### Medido na etapa 1
+Vitórias contra o Rei, em %, com a arma no último nível: sem loja / com tudo da loja. São 300 lutas por caso, então 5 pontos para cima ou para baixo são sorteio. `tests/simulation/test_forge_balance.gd` guarda as duas primeiras metas, com essa margem.
+
+| Herói | Sem forja | Fúria | Guarda | Ofício | Fúria temperada | Guarda temperada | Ofício temperado |
+|---|---|---|---|---|---|---|---|
+| Binga | 63/87 | 68/86 | 64/85 | 74/90 | 74/88 | 72/87 | 77/89 |
+| Dodo | 58/56 | 68/66 | 55/53 | 48/68 | 72/69 | 59/62 | 52/69 |
+| Daniel | 48/62 | 36/53 | 38/74 | 62/87 | 46/60 | 45/81 | 59/89 |
+| Gustavo | 48/81 | 61/83 | 53/75 | 55/75 | 68/85 | 57/81 | 48/78 |
+| Serginho | 49/78 | 58/67 | 49/71 | 58/78 | 59/72 | 52/78 | 58/78 |
+| Rael | 63/83 | 58/86 | 62/83 | 79/88 | 82/86 | 72/89 | 77/90 |
+| Mauricio | 62/90 | 58/89 | 62/94 | 56/90 | 65/91 | 73/95 | 54/88 |
+| Anderson | 53/71 | 56/70 | 47/78 | 54/72 | 63/74 | 54/79 | 54/72 |
+| Pedro | 62/90 | 60/89 | 65/95 | 62/90 | 63/92 | 73/96 | 62/90 |
+
+Para acertar quando as telas de cada herói entrarem:
+- **Daniel:** a Fúria e a Guarda sem têmpera deixam ele pior do que sem forja.
+- **Dodo:** o Ofício ajuda com a loja e atrapalha sem ela.
+- **Pedro e Anderson:** o jogador simulado não olha as cartas que vêm nem planeja as tintas a mais. O Ofício dos dois só dá para avaliar com gente jogando.
 
 ## Na tela
 - A arma muda de cor e ganha brilho por caminho: vermelho na Fúria, azul-aço na Guarda, dourado no Ofício.
@@ -136,7 +156,7 @@ Se a segunda meta não fechar, diminuem os números da forja. Os inimigos não s
 - O save guarda o caminho, o nível, a têmpera e quantas relíquias foram gastas. O que foi ganho sai da lista de lutas vencidas, então **campanhas antigas já chegam com o material**.
 
 ## Etapas
-1. Regras, materiais, save e testes, sem tela.
+1. Regras, materiais, save e testes, sem tela. **Pronta.**
 2. Téo: desenho, retrato e falas, com prévia antes de entrar no jogo.
 3. Tela da forja e armas do Binga, do Dodo e do Daniel. Medir.
 4. Os outros seis heróis. Medir de novo.

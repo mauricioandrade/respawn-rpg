@@ -45,6 +45,13 @@ func next() -> CardData:
 	return _pile.back()
 
 
+## As próximas do baralho, na ordem. Podem vir menos, se o monte estiver no fim.
+func upcoming(amount: int) -> Array[CardData]:
+	var coming: Array[CardData] = _pile.slice(maxi(0, _pile.size() - amount))
+	coming.reverse()
+	return coming
+
+
 ## Cartas jogadas que ainda contam para a combinação.
 func sequence() -> Array[CardData]:
 	return _sequence.duplicate()

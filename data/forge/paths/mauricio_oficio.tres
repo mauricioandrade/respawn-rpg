@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Os inimigos entram com 1 ano de Pena."
+price = "2 de magia máxima a menos."
+starting_marks = 1
+magic_change = -2
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Os inimigos entram com 2 anos de Pena."
+price = "2 de magia máxima a menos."
+starting_marks = 2
+magic_change = -2
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Os inimigos entram com 3 anos de Pena."
+price = "2 de magia máxima a menos."
+starting_marks = 3
+magic_change = -2
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Os inimigos entram com 1 ano de Pena."
+price = "1 de magia máxima a menos."
+starting_marks = 1
+magic_change = -1
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Os inimigos entram com 2 anos de Pena."
+price = "1 de magia máxima a menos."
+starting_marks = 2
+magic_change = -1
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Os inimigos entram com 3 anos de Pena."
+price = "1 de magia máxima a menos."
+starting_marks = 3
+magic_change = -1
+
+[resource]
+script = ExtResource("1")
+id = &"mauricio_oficio"
+display_name = "Peso da Lei"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

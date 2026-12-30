@@ -20,6 +20,10 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_raid.tres" id="lesson_3"]
 [ext_resource type="Resource" path="res://data/skills/speedrun.tres" id="speedrun"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_speedrun.tres" id="lesson_4"]
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Resource" path="res://data/forge/paths/daniel_furia.tres" id="furia"]
+[ext_resource type="Resource" path="res://data/forge/paths/daniel_guarda.tres" id="guarda"]
+[ext_resource type="Resource" path="res://data/forge/paths/daniel_oficio.tres" id="oficio"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -68,3 +72,4 @@ skills = Array[ExtResource("2")]([ExtResource("invocar"), ExtResource("respira_f
 later_skills = Array[ExtResource("2")]([ExtResource("lag"), ExtResource("suporte"), ExtResource("duo"), ExtResource("incorporar"), ExtResource("conta_smurf")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
+weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])

@@ -27,6 +27,10 @@ extends Resource
 @export var meal: MealData
 ## As peças do vendedor que ele tem.
 @export var gear: Array[GearData] = []
+## O que a arma pode virar na forja.
+@export var weapon_paths: Array[WeaponPathData] = []
+## Como a arma está hoje. Quem põe é o progresso. null: a de sempre.
+@export var weapon: WeaponData
 
 
 ## O que as peças somam na cura dos itens.

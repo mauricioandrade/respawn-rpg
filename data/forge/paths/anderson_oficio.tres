@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "A cada três Jatos de Tinta, um repõe 2 doses."
+price = "Aguenta 2 efeitos bebidos, e não 3."
+bonus_ink_every = 3
+dose_limit_cut = 1
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "A cada dois Jatos de Tinta, um repõe 2 doses."
+price = "Aguenta 2 efeitos bebidos, e não 3."
+bonus_ink_every = 2
+dose_limit_cut = 1
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Todo Jato de Tinta repõe 2 doses."
+price = "Aguenta 2 efeitos bebidos, e não 3."
+bonus_ink_every = 1
+dose_limit_cut = 1
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "A cada três Jatos de Tinta, um repõe 2 doses."
+price = "Volta a aguentar 3 efeitos bebidos."
+bonus_ink_every = 3
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "A cada dois Jatos de Tinta, um repõe 2 doses."
+price = "Volta a aguentar 3 efeitos bebidos."
+bonus_ink_every = 2
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Todo Jato de Tinta repõe 2 doses."
+price = "Volta a aguentar 3 efeitos bebidos."
+bonus_ink_every = 1
+
+[resource]
+script = ExtResource("1")
+id = &"anderson_oficio"
+display_name = "Bico Duplo"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

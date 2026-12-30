@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"chifre_do_errante"
+display_name = "Chifre do Errante"
+kind = 2
+sources = Array[StringName]([&"1g_minotauro"])

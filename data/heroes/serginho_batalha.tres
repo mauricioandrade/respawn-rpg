@@ -20,6 +20,10 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_lote_vencido.tres" id="lesson_3"]
 [ext_resource type="Resource" path="res://data/skills/black_friday.tres" id="black_friday"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_black_friday.tres" id="lesson_4"]
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Resource" path="res://data/forge/paths/serginho_furia.tres" id="furia"]
+[ext_resource type="Resource" path="res://data/forge/paths/serginho_guarda.tres" id="guarda"]
+[ext_resource type="Resource" path="res://data/forge/paths/serginho_oficio.tres" id="oficio"]
 
 [sub_resource type="Resource" id="gauge"]
 script = ExtResource("3")
@@ -66,3 +70,4 @@ skills = Array[ExtResource("2")]([ExtResource("etiqueta"), ExtResource("pega_no_
 later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResource("vencido"), ExtResource("reposicao"), ExtResource("preco_congelado"), ExtResource("fim_de_expediente")])
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
+weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])

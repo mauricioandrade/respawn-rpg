@@ -24,6 +24,11 @@ var gear: Array[StringName] = []
 var spent_gear: Array[StringName] = []
 ## Costuras de cada lembrança, pelo id dela.
 var stitches: Dictionary[StringName, int] = {}
+## A forja. Tudo vazio nos saves de antes dela: o material sai das lutas já vencidas.
+var weapon_path: StringName
+var weapon_level: int = 0
+var is_weapon_tempered: bool = false
+var spent_relics: int = 0
 
 
 func to_dictionary() -> Dictionary:
@@ -45,6 +50,10 @@ func to_dictionary() -> Dictionary:
 		"gear": gear,
 		"spent_gear": spent_gear,
 		"stitches": stitches,
+		"weapon_path": String(weapon_path),
+		"weapon_level": weapon_level,
+		"is_weapon_tempered": is_weapon_tempered,
+		"spent_relics": spent_relics,
 	}
 
 
@@ -53,9 +62,11 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	for key: String in ["level", "experience", "life", "magic", "coins"]:
 		if not _is_amount(source.get(key)):
 			return null
-	for key: String in ["shop_visits", "meal_fights"]:
+	for key: String in ["shop_visits", "meal_fights", "weapon_level", "spent_relics"]:
 		if not _is_amount(source.get(key, 0.0)):
 			return null
+	if not source.get("is_weapon_tempered", false) is bool:
+		return null
 	if not source.get("stitches", {}) is Dictionary:
 		return null
 	if source["level"] < 1.0 or not source.get("items") is Dictionary:
@@ -67,7 +78,7 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 		if not _is_id_list(source.get(key, [])):
 			return null
 	# Os primeiros saves da versão 2 ainda não tinham acampamento nem lembrança.
-	for key: String in ["camp", "keepsake", "meal"]:
+	for key: String in ["camp", "keepsake", "meal", "weapon_path"]:
 		var id: Variant = source.get(key, "")
 		if not id is String or (id != "" and not (id as String).is_valid_ascii_identifier()):
 			return null
@@ -82,6 +93,10 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 	snapshot.shop_visits = int(source.get("shop_visits", 0.0))
 	snapshot.meal = StringName(source.get("meal", ""))
 	snapshot.meal_fights = int(source.get("meal_fights", 0.0))
+	snapshot.weapon_path = StringName(source.get("weapon_path", ""))
+	snapshot.weapon_level = int(source.get("weapon_level", 0.0))
+	snapshot.is_weapon_tempered = source.get("is_weapon_tempered", false)
+	snapshot.spent_relics = int(source.get("spent_relics", 0.0))
 	for id: String in source.get("gear", []):
 		snapshot.gear.append(StringName(id))
 	for id: String in source.get("spent_gear", []):

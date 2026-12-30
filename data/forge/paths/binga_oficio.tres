@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Em alvo Encharcado, causa 2% mais dano."
+price = "6 de magia máxima a menos."
+consumed_bonus = 0.04
+magic_change = -6
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Em alvo Encharcado, causa 3% mais dano."
+price = "6 de magia máxima a menos."
+consumed_bonus = 0.06
+magic_change = -6
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Em alvo Encharcado, causa 5% mais dano."
+price = "6 de magia máxima a menos."
+consumed_bonus = 0.1
+magic_change = -6
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Em alvo Encharcado, causa 2% mais dano."
+price = "3 de magia máxima a menos."
+consumed_bonus = 0.04
+magic_change = -3
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Em alvo Encharcado, causa 3% mais dano."
+price = "3 de magia máxima a menos."
+consumed_bonus = 0.06
+magic_change = -3
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Em alvo Encharcado, causa 5% mais dano."
+price = "3 de magia máxima a menos."
+consumed_bonus = 0.1
+magic_change = -3
+
+[resource]
+script = ExtResource("1")
+id = &"binga_oficio"
+display_name = "Cajado da Maré"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

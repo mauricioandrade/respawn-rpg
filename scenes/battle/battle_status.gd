@@ -92,7 +92,7 @@ func change_doses(difference: int) -> void:
 	if _hero.data.lab == null:
 		return
 	_dose_count += difference
-	var limit: int = _hero.data.lab.dose_limit
+	var limit: int = _hero.dose_limit()
 	_doses.text = "Doses %d/%d" % [_dose_count, limit]
 	_doses.add_theme_color_override("font_color", AIM_COLORS[BattleHero.Aim.CROOKED if _dose_count >= limit else BattleHero.Aim.STRAIGHT])
 

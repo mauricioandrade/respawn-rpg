@@ -24,6 +24,10 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_drop_set.tres" id="lesson_3"]
 [ext_resource type="Resource" path="res://data/skills/treino_completo.tres" id="treino_completo"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_treino_completo.tres" id="lesson_4"]
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Resource" path="res://data/forge/paths/pedro_furia.tres" id="furia"]
+[ext_resource type="Resource" path="res://data/forge/paths/pedro_guarda.tres" id="guarda"]
+[ext_resource type="Resource" path="res://data/forge/paths/pedro_oficio.tres" id="oficio"]
 
 [sub_resource type="Resource" id="baralho"]
 script = ExtResource("deck")
@@ -72,3 +76,4 @@ skills = Array[ExtResource("2")]([ExtResource("embaralhar"), ExtResource("carta_
 later_skills = Array[ExtResource("2")]([ExtResource("mais_uma_repeticao"), ExtResource("carta_marcada"), ExtResource("carga_maxima"), ExtResource("superset"), ExtResource("ate_a_falha")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 deck = SubResource("baralho")
+weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])

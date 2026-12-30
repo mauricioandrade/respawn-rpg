@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="ForgeConfig" format=3]
+
+[ext_resource type="Script" path="res://core/progress/forge_config.gd" id="1"]
+[ext_resource type="Script" path="res://core/progress/material_data.gd" id="material"]
+[ext_resource type="Script" path="res://core/progress/forge_step_data.gd" id="step"]
+[ext_resource type="Resource" path="res://data/forge/materials/couro_bruto.tres" id="couro_bruto"]
+[ext_resource type="Resource" path="res://data/forge/materials/osso_negro.tres" id="osso_negro"]
+[ext_resource type="Resource" path="res://data/forge/materials/betume_vivo.tres" id="betume_vivo"]
+[ext_resource type="Resource" path="res://data/forge/materials/alma_do_javali.tres" id="alma_do_javali"]
+[ext_resource type="Resource" path="res://data/forge/materials/alma_da_diretora.tres" id="alma_da_diretora"]
+[ext_resource type="Resource" path="res://data/forge/materials/alma_do_verme.tres" id="alma_do_verme"]
+[ext_resource type="Resource" path="res://data/forge/materials/chifre_do_errante.tres" id="chifre_do_errante"]
+[ext_resource type="Resource" path="res://data/forge/materials/cabeca_da_hidra.tres" id="cabeca_da_hidra"]
+[ext_resource type="Resource" path="res://data/forge/materials/escama_da_ultima_reserva.tres" id="escama_da_ultima_reserva"]
+[ext_resource type="Resource" path="res://data/forge/materials/coracao_da_sentinela.tres" id="coracao_da_sentinela"]
+[ext_resource type="Resource" path="res://data/forge/materials/lente_do_olho.tres" id="lente_do_olho"]
+[ext_resource type="Resource" path="res://data/forge/materials/pagina_do_grimorio.tres" id="pagina_do_grimorio"]
+[ext_resource type="Resource" path="res://data/forge/materials/pistao_do_lagarto.tres" id="pistao_do_lagarto"]
+[ext_resource type="Resource" path="res://data/forge/materials/lodo_da_aberracao.tres" id="lodo_da_aberracao"]
+[ext_resource type="Resource" path="res://data/forge/materials/selo_do_mercador.tres" id="selo_do_mercador"]
+[ext_resource type="Resource" path="res://data/forge/materials/memoria_engarrafada.tres" id="memoria_engarrafada"]
+[ext_resource type="Resource" path="res://data/forge/materials/brasa_da_fornalha.tres" id="brasa_da_fornalha"]
+[ext_resource type="Resource" path="res://data/forge/materials/lingua_do_devorador.tres" id="lingua_do_devorador"]
+[ext_resource type="Resource" path="res://data/forge/materials/coroa_do_regente.tres" id="coroa_do_regente"]
+
+[sub_resource type="Resource" id="forja_1"]
+script = ExtResource("step")
+material = ExtResource("couro_bruto")
+amount = 4
+soul = ExtResource("alma_do_javali")
+
+[sub_resource type="Resource" id="forja_2"]
+script = ExtResource("step")
+material = ExtResource("osso_negro")
+amount = 4
+soul = ExtResource("alma_da_diretora")
+
+[sub_resource type="Resource" id="forja_3"]
+script = ExtResource("step")
+material = ExtResource("betume_vivo")
+amount = 4
+soul = ExtResource("alma_do_verme")
+
+[resource]
+script = ExtResource("1")
+materials = Array[ExtResource("material")]([ExtResource("couro_bruto"), ExtResource("osso_negro"), ExtResource("betume_vivo"), ExtResource("alma_do_javali"), ExtResource("alma_da_diretora"), ExtResource("alma_do_verme"), ExtResource("chifre_do_errante"), ExtResource("cabeca_da_hidra"), ExtResource("escama_da_ultima_reserva"), ExtResource("coracao_da_sentinela"), ExtResource("lente_do_olho"), ExtResource("pagina_do_grimorio"), ExtResource("pistao_do_lagarto"), ExtResource("lodo_da_aberracao"), ExtResource("selo_do_mercador"), ExtResource("memoria_engarrafada"), ExtResource("brasa_da_fornalha"), ExtResource("lingua_do_devorador"), ExtResource("coroa_do_regente")])
+steps = Array[ExtResource("step")]([SubResource("forja_1"), SubResource("forja_2"), SubResource("forja_3")])
+relics_to_temper = 1
+relics_to_switch = 1

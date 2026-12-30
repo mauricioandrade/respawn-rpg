@@ -66,12 +66,14 @@ func start() -> Array[BattleEvent]:
 	assert(turn == 0, "A batalha já começou.")
 	if hero.has_free_magic:
 		_emit(BattleEvent.Type.BOOST_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.keepsake.first_magic_status)
+	_change_gauge(hero.weapon.starting_gauge)
 	if hero.data.aim != null:
 		hero.roll_aim(_rng)
 		_announce_aim()
 	if hero.hand != null:
 		_emit(BattleEvent.Type.HAND_CHANGED)
 	for i: int in enemies.size():
+		_change_marks(i, hero.weapon.starting_marks)
 		if not enemies[i].data.phases.is_empty():
 			_emit(BattleEvent.Type.PHASE_STARTED, i)
 		if is_covered(i):
@@ -414,10 +416,13 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		return
 	if skill.evasion > 0.0:
 		hero.evasion = skill.evasion + skill.evasion_per_gauge * hero.gauge
+		if skill.evasion < 1.0:
+			hero.evasion = maxf(0.0, hero.evasion - hero.weapon.evasion_cut)
 	hero.exposure = maxf(hero.exposure, skill.exposure)
 	if is_crooked:
 		var hit: int = ricochet_target(target)
 		multiplier *= hero.data.aim.same_target_multiplier if hit == target else hero.data.aim.ricochet_multiplier
+		multiplier *= hero.weapon.ricochet_multiplier
 		targets = [hit]
 		_emit(BattleEvent.Type.RICOCHET, BattleEvent.HERO, hit)
 	if skill.bounces > 0:
@@ -443,7 +448,7 @@ func _call_summons(skill: SkillData) -> void:
 	var calls: int = skill.summon.limit if skill.fills_summons else 1
 	for i: int in calls:
 		if hero.has_room_for(skill.summon):
-			hero.summons.append(ActiveSummon.new(skill.summon))
+			hero.summons.append(ActiveSummon.new(skill.summon, hero.weapon.summon_turns))
 			_emit(BattleEvent.Type.SUMMONED)
 
 
@@ -481,7 +486,10 @@ func _announce_unlock(skill: SkillData) -> void:
 
 # A habilidade que sai fiado, ou por conta da lembrança, gasta a vantagem, não a magia.
 func _pay_magic(skill: SkillData) -> void:
-	_change_magic(skill.magic_restored - hero.magic_cost(skill))
+	var restored: int = skill.magic_restored
+	if skill.card_use == SkillData.CardUse.REDRAW:
+		restored = maxi(0, restored - hero.weapon.redraw_magic_cut)
+	_change_magic(restored - hero.magic_cost(skill))
 	if hero.uses_free_magic(skill):
 		hero.has_free_magic = false
 		_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.keepsake.first_magic_status)
@@ -516,7 +524,8 @@ func _clear_ailments() -> void:
 func _spend_inks(skill: SkillData) -> void:
 	for i: int in skill.ink_cost.size():
 		_change_ink(i, -skill.ink_cost[i])
-	for dose: int in skill.ink_gain:
+	var gain: int = skill.ink_gain + (hero.bonus_ink() if skill == hero.data.basic_attack else 0)
+	for dose: int in gain:
 		_change_ink(hero.scarcest_ink(), 1)
 	if skill.refills_inks:
 		for i: int in hero.inks.size():
@@ -536,7 +545,7 @@ func _drink(drink: DrinkData) -> void:
 		if hero.renew_drink(drink):
 			_emit(BattleEvent.Type.DRINK_ADDED, BattleEvent.HERO, BattleEvent.HERO, 1.0, drink.status)
 		return
-	if hero.doses() < hero.data.lab.dose_limit:
+	if hero.doses() < hero.dose_limit():
 		_add_dose(ActiveDrink.new(drink))
 		return
 	_emit(BattleEvent.Type.OVERDOSE)
@@ -698,7 +707,7 @@ func _strike(
 		_spend_marks(target)
 	var element: float = 1.0
 	if skill.consumed_status != &"" and skill.consumed_status in enemy.statuses:
-		element = skill.consumed_multiplier
+		element = skill.consumed_multiplier + hero.weapon.consumed_bonus
 		enemy.statuses.erase(skill.consumed_status)
 		_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
 		if enemy.break_shell(skill.consumed_status):
@@ -841,8 +850,9 @@ func _summons_act(strength: float) -> void:
 		var target: int = _first_reachable()
 		if target < 0:
 			continue
+		var power_ratio: float = hero.weapon.summon_multiplier * (1.0 + summon.full_gauge_bonus * hero.gauge_ratio())
 		_emit(BattleEvent.Type.SUMMON_ATTACK, BattleEvent.HERO, target, i)
-		_damage_enemy(target, summon.power * strength * (1.0 + summon.full_gauge_bonus * hero.gauge_ratio()), 1.0, 1.0, true)
+		_damage_enemy(target, summon.power * strength * power_ratio, 1.0, 1.0, true)
 		if outcome != Outcome.ONGOING:
 			return
 		_block_intent(target, summon.intent_effect)
@@ -858,7 +868,7 @@ func _marks_hurt() -> void:
 		if not enemy.is_alive() or enemy.marks == 0:
 			continue
 		if marks.attack_ratio_per_mark > 0.0:
-			_hurt_enemy(i, hero.attack() * marks.attack_ratio_per_mark * enemy.marks, BattleEvent.Type.MARKS_HURT)
+			_hurt_enemy(i, hero.attack() * (marks.attack_ratio_per_mark + hero.weapon.mark_ratio_bonus) * enemy.marks, BattleEvent.Type.MARKS_HURT)
 			if outcome != Outcome.ONGOING:
 				return
 		if enemy.is_alive() and not enemy.keeps_marks():

@@ -39,6 +39,8 @@ var barrier: ActiveBarrier
 var keepsake: KeepsakeData
 ## Nunca é null: sem marmita, é uma que não muda nada.
 var meal: MealData
+## Nunca é null: sem forja, é uma que não muda nada.
+var weapon: WeaponData
 ## Peças que valem nesta luta.
 var gear: Array[GearData] = []
 ## A lembrança ainda deve a ele uma magia de graça.
@@ -63,6 +65,7 @@ var last_taught_skill: SkillData
 var locked_skill: SkillData
 var locked_turns_left: int = 0
 
+var _basic_attacks: int = 0
 var _next_is_straight: bool = false
 var _crooked_in_a_row: int = 0
 
@@ -73,6 +76,7 @@ func _init(hero_data: HeroBattleData, life_multiplier: float = 1.0) -> void:
 	magic = hero_data.magic
 	keepsake = hero_data.keepsake if hero_data.keepsake != null else KeepsakeData.new()
 	meal = hero_data.meal if hero_data.meal != null else MealData.new()
+	weapon = hero_data.weapon if hero_data.weapon != null else WeaponData.new()
 	gear = hero_data.gear.duplicate()
 	has_free_magic = keepsake.frees_first_magic
 	if hero_data.lab != null:
@@ -126,6 +130,17 @@ func doses() -> int:
 	return drinks.filter(func(active: ActiveDrink) -> bool: return not active.is_extra).size()
 
 
+## Quantas doses o corpo aguenta. Só para quem mistura tintas.
+func dose_limit() -> int:
+	return data.lab.dose_limit - weapon.dose_limit_cut
+
+
+## Conta um ataque básico e devolve as doses que ele repõe além das da habilidade.
+func bonus_ink() -> int:
+	_basic_attacks += 1
+	return 1 if weapon.bonus_ink_every > 0 and _basic_attacks % weapon.bonus_ink_every == 0 else 0
+
+
 ## Está tão bem escondido que nenhum golpe pega?
 func dodges_everything() -> bool:
 	return evasion >= 1.0
@@ -172,9 +187,9 @@ func reviver() -> GearData:
 	return null
 
 
-## Quanto a lembrança e a marmita aumentam qualquer golpe do lado dele, espíritos também.
+## Quanto a lembrança, a marmita e a arma aumentam qualquer golpe do lado dele, espíritos também.
 func bonus_multiplier(enemy: BattleEnemy) -> float:
-	var value: float = meal.hit_multiplier * keepsake.hit_multiplier * (1.0 + keepsake.missing_life_bonus * missing_life_ratio())
+	var value: float = weapon.hit_multiplier * meal.hit_multiplier * keepsake.hit_multiplier * (1.0 + keepsake.missing_life_bonus * missing_life_ratio())
 	return value * (keepsake.wounded_multiplier if enemy.life <= enemy.max_life * keepsake.wounded_below else 1.0)
 
 
@@ -283,7 +298,7 @@ func aim() -> Aim:
 ## Sorteia a próxima flecha antes de o jogador escolher, para ele ver como ela sai.
 func roll_aim(rng: RandomNumberGenerator) -> void:
 	_next_is_straight = (
-		_crooked_in_a_row >= data.aim.longest_crooked or rng.randf() < data.aim.straight_chance
+		_crooked_in_a_row >= data.aim.longest_crooked - weapon.crooked_cut or rng.randf() < data.aim.straight_chance
 	)
 	_crooked_in_a_row = 0 if _next_is_straight else _crooked_in_a_row + 1
 
@@ -310,9 +325,9 @@ func strength_of(skill: SkillData) -> float:
 	return value
 
 
-## Quanto os golpes doem a mais por causa dos males, da lembrança e da marmita.
+## Quanto os golpes doem a mais por causa dos males, da lembrança, da marmita e da arma.
 func taken_multiplier() -> float:
-	var value: float = keepsake.taken_multiplier * meal.taken_multiplier
+	var value: float = keepsake.taken_multiplier * meal.taken_multiplier * weapon.taken_multiplier
 	for active: ActiveAilment in ailments:
 		value *= active.data.taken_multiplier
 	return value

@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Espíritos ficam 1 turno a mais."
+price = "Começa a luta com 30 de Tilt."
+summon_turns = 1
+starting_gauge = 30
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Espíritos ficam 1 turno a mais e batem 3% mais."
+price = "Começa a luta com 30 de Tilt."
+summon_turns = 1
+summon_multiplier = 1.03
+starting_gauge = 30
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Espíritos ficam 1 turno a mais e batem 5% mais."
+price = "Começa a luta com 30 de Tilt."
+summon_turns = 1
+summon_multiplier = 1.05
+starting_gauge = 30
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Espíritos ficam 1 turno a mais."
+price = "Começa a luta com 15 de Tilt."
+summon_turns = 1
+starting_gauge = 15
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Espíritos ficam 1 turno a mais e batem 3% mais."
+price = "Começa a luta com 15 de Tilt."
+summon_turns = 1
+summon_multiplier = 1.03
+starting_gauge = 15
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Espíritos ficam 1 turno a mais e batem 5% mais."
+price = "Começa a luta com 15 de Tilt."
+summon_turns = 1
+summon_multiplier = 1.05
+starting_gauge = 15
+
+[resource]
+script = ExtResource("1")
+id = &"daniel_oficio"
+display_name = "Voz do Além"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

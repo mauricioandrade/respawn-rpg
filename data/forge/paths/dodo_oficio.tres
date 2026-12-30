@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Começa a luta com 2 de Autoridade."
+price = "Bate 2% mais fraco."
+starting_gauge = 2
+hit_multiplier = 0.98
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Começa a luta com 3 de Autoridade."
+price = "Bate 2% mais fraco."
+starting_gauge = 3
+hit_multiplier = 0.98
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Começa a luta com 4 de Autoridade."
+price = "Bate 2% mais fraco."
+starting_gauge = 4
+hit_multiplier = 0.98
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Começa a luta com 2 de Autoridade."
+price = "Bate 1% mais fraco."
+starting_gauge = 2
+hit_multiplier = 0.99
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Começa a luta com 3 de Autoridade."
+price = "Bate 1% mais fraco."
+starting_gauge = 3
+hit_multiplier = 0.99
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Começa a luta com 4 de Autoridade."
+price = "Bate 1% mais fraco."
+starting_gauge = 4
+hit_multiplier = 0.99
+
+[resource]
+script = ExtResource("1")
+id = &"dodo_oficio"
+display_name = "Palavra Final"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

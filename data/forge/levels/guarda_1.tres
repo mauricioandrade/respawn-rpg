@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+gain = "Recebe 2% menos dano."
+price = "Bate 1% mais fraco."
+hit_multiplier = 0.99
+taken_multiplier = 0.98

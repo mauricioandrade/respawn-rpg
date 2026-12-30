@@ -20,6 +20,7 @@ var keepsake: KeepsakeData
 ## A marmita que ainda vale, e por quantas lutas. null: nenhuma.
 var meal: MealData
 var meal_fights: int = 0
+var forge: WeaponForge
 
 var _base: HeroBattleData
 var _config: CampaignConfig
@@ -38,6 +39,8 @@ func _init(base: HeroBattleData, config: CampaignConfig) -> void:
 	coins = config.starting_coins
 	items = config.starting_items.duplicate()
 	_equipped = base.skills.slice(0, config.equipped_limit)
+	forge = WeaponForge.new(base.weapon_paths, config.forge, _cleared)
+	forge.weapon_changed.connect(_on_weapon_changed)
 	_refresh_stats()
 	recover(1.0)
 
@@ -267,6 +270,7 @@ func snapshot() -> ProgressSnapshot:
 	saved.spent_gear.assign(_spent_gear.map(func(piece: GearData) -> StringName: return piece.id))
 	saved.stitches = _stitches.duplicate()
 	saved.cleared = _cleared.duplicate()
+	forge.save_to(saved)
 	return saved
 
 
@@ -288,7 +292,9 @@ func restore(saved: ProgressSnapshot) -> void:
 	if _equipped.is_empty():
 		_equipped = known_skills()
 	_equipped = _equipped.slice(0, _config.equipped_limit)
-	_cleared = saved.cleared.duplicate()
+	# Sem trocar a lista: a forja lê a mesma.
+	_cleared.assign(saved.cleared)
+	forge.restore(saved)
 	keepsake = _config.keepsake_by_id(saved.keepsake)
 	meal = _config.meal_by_id(saved.meal) if saved.meal_fights > 0 else null
 	meal_fights = mini(saved.meal_fights, meal.fights) if meal != null else 0
@@ -315,6 +321,11 @@ func _gain_experience(amount: int) -> bool:
 	return true
 
 
+func _on_weapon_changed() -> void:
+	_refresh_stats()
+	magic = mini(magic, stats.magic)
+
+
 func _coin_multiplier() -> float:
 	return _gear.reduce(func(total: float, piece: GearData) -> float: return total * piece.coin_multiplier, 1.0)
 
@@ -335,6 +346,9 @@ func _refresh_stats() -> void:
 	stats.gear = _gear.duplicate()
 	stats.life = roundf(_base.life * ratio * (carried.life_multiplier if carried != null else 1.0) * (meal.life_multiplier if meal != null else 1.0))
 	stats.magic = roundi(_base.magic * ratio * (meal.magic_multiplier if meal != null else 1.0))
+	stats.weapon = forge.weapon()
+	if stats.weapon != null:
+		stats.magic = maxi(0, stats.magic + stats.weapon.magic_change)
 	stats.attack = roundf(_base.attack * ratio)
 	stats.defense = roundf(_base.defense * ratio)
 	# Sempre na ordem em que aprendeu, para o menu da batalha não mudar de lugar.

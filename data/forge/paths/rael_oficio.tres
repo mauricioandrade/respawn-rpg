@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Cada marca de sangramento tira 8,5% do ataque, e não 8%."
+price = "Os golpes diretos saem 5% mais fracos."
+mark_ratio_bonus = 0.005
+hit_multiplier = 0.95
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Cada marca de sangramento tira 9% do ataque, e não 8%."
+price = "Os golpes diretos saem 5% mais fracos."
+mark_ratio_bonus = 0.01
+hit_multiplier = 0.95
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Cada marca de sangramento tira 9,5% do ataque, e não 8%."
+price = "Os golpes diretos saem 5% mais fracos."
+mark_ratio_bonus = 0.015
+hit_multiplier = 0.95
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Cada marca de sangramento tira 8,5% do ataque, e não 8%."
+price = "Os golpes diretos saem 2,5% mais fracos."
+mark_ratio_bonus = 0.005
+hit_multiplier = 0.975
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Cada marca de sangramento tira 9% do ataque, e não 8%."
+price = "Os golpes diretos saem 2,5% mais fracos."
+mark_ratio_bonus = 0.01
+hit_multiplier = 0.975
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Cada marca de sangramento tira 9,5% do ataque, e não 8%."
+price = "Os golpes diretos saem 2,5% mais fracos."
+mark_ratio_bonus = 0.015
+hit_multiplier = 0.975
+
+[resource]
+script = ExtResource("1")
+id = &"rael_oficio"
+display_name = "Dente Fundo"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

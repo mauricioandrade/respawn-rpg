@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="WeaponPathData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Vê mais 1 carta do baralho."
+price = "Embaralhar devolve 2 de magia a menos."
+extra_visible_cards = 1
+redraw_magic_cut = 2
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Vê mais 2 cartas do baralho."
+price = "Embaralhar devolve 2 de magia a menos."
+extra_visible_cards = 2
+redraw_magic_cut = 2
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Vê mais 3 cartas do baralho."
+price = "Embaralhar devolve 2 de magia a menos."
+extra_visible_cards = 3
+redraw_magic_cut = 2
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Vê mais 1 carta do baralho."
+price = "Embaralhar devolve 1 de magia a menos."
+extra_visible_cards = 1
+redraw_magic_cut = 1
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Vê mais 2 cartas do baralho."
+price = "Embaralhar devolve 1 de magia a menos."
+extra_visible_cards = 2
+redraw_magic_cut = 1
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Vê mais 3 cartas do baralho."
+price = "Embaralhar devolve 1 de magia a menos."
+extra_visible_cards = 3
+redraw_magic_cut = 1
+
+[resource]
+script = ExtResource("1")
+id = &"pedro_oficio"
+display_name = "Marca d'Água"
+needs_souls = true
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

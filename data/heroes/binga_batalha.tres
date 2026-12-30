@@ -20,6 +20,10 @@
 [ext_resource type="Resource" path="res://data/dialogues/fusao_vazamento.tres" id="lesson_3"]
 [ext_resource type="Resource" path="res://data/skills/maco_inteiro.tres" id="maco_inteiro"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_maco_inteiro.tres" id="lesson_4"]
+[ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Resource" path="res://data/forge/paths/binga_furia.tres" id="furia"]
+[ext_resource type="Resource" path="res://data/forge/paths/binga_guarda.tres" id="guarda"]
+[ext_resource type="Resource" path="res://data/forge/paths/binga_oficio.tres" id="oficio"]
 
 [sub_resource type="Resource" id="fusao"]
 script = ExtResource("fusion")
@@ -59,3 +63,4 @@ basic_attack = ExtResource("atacar")
 skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), ExtResource("reabastecer")])
 later_skills = Array[ExtResource("2")]([ExtResource("poca"), ExtResource("barreira_de_calor"), ExtResource("tanque_cheio"), ExtResource("bituca_acesa"), ExtResource("completa_ai")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
+weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="MaterialData" format=3]
+
+[ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"osso_negro"
+display_name = "Osso Negro"
+kind = 0
+sources = Array[StringName]([&"2b_inspetor", &"2c_repetentes", &"2c_inspetor", &"2f_mumia", &"2f_carnical", &"2h_leitores", &"2i_inspetores", &"2j_time"])
