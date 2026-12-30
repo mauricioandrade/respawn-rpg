@@ -17,22 +17,20 @@ Menus e batalha: setas escolhem, Enter confirma, Esc volta
 Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
 Tela cheia: F11 ou Alt+Enter
 
-O QUE TEM NESTA VERSÃO (0.3.0)
+O QUE TEM NESTA VERSÃO (0.4.0)
 O jogo completo: cinco regiões, do prólogo ao Rei Demônio, com nove heróis.
 Cada herói tem um save separado e dois finais. Quem terminar com os nove vê o
-final verdadeiro. Os saves das versões 0.1.0 e 0.2.0 continuam valendo.
+final verdadeiro. Os saves das versões anteriores continuam valendo.
 
-NOVIDADES DESDE A 0.2.0
-- Monstros redesenhados nas cinco regiões, maiores e mais animados
-- Treze criaturas opcionais, entre elas minotauro, hidra e dragão
-- Rei Demônio novo, com três formas
-- Dezoito fusões de magia novas
-- Nove lembranças da Terra, que mudam o jeito de jogar
-- Loja do Cogu com itens, marmitas, peças únicas e costura
-- Vinte conquistas
-- Mais conversas: na fogueira, no meio das lutas e com o Cogu
-- Sons refeitos, fundo sonoro em cada lugar e músicas novas
-- Tela de título nova. Ela tem clarões de raio, que somem devagar
+NOVIDADES DESDE A 0.3.0
+- Mundo mais sério: monstros, generais, o Deus e o Cogu têm falas novas. A
+  piada ficou com os heróis
+- Nove generais redesenhados, maiores e mais animados
+- Criaturas e golpes com nomes novos
+- Nome do monstro em cima da barra de vida
+- Rei Demônio com golpes e carimbo novos
+- Placas e cartazes sombrios, da escola ao castelo
+- Conquistas com nomes novos. O modo Isekai Raiz agora se chama Provação
 
 O QUE AJUDA CONTAR DEPOIS
 - Herói e dificuldade que você jogou
