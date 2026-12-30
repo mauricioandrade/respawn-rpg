@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"banco_de_horas"
-display_name = "Banco de Horas"
+display_name = "Séculos de Espera"
 effect = ExtResource("2")
 life_ratio = 0.12
 life_ratio_per_use = 0.04

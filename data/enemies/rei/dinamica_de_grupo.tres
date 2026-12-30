@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"dinamica_de_grupo"
-display_name = "Dinâmica de Grupo"
+display_name = "Coro dos Esquecidos"
 effect = ExtResource("2")
 life_ratio = 0.35
 concentration = 0.06

@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1")
 id = &"fale_sobre_voce"
-display_name = "Fale Sobre Você"
+display_name = "Riscar da Lista"
 effect = ExtResource("2")
 life_ratio = 0.18

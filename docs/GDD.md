@@ -28,7 +28,7 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - **Espadada:** dano, +1 Autoridade.
 - **Escudo:** reduz o dano do turno, +1 Autoridade se for atingido.
 - **Reprovado** (3 Autoridade): dano alto, maior quanto menos vida o alvo tiver.
-- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Conselho de Classe** (fusão da região 2: Prova Surpresa + Reprovado. 4 Autoridade, acerta todos e dói mais nos feridos. No menu, "Conselho Classe"), **Livro Aberto** (região 3: no turno, metade do golpe não passa e volta em quem bateu), **Recreio** (região 4: gasta toda a Autoridade e cura 6% da vida por ponto), **Professor Titular** (castelo: por 2 turnos, nenhuma habilidade gasta Autoridade).
+- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Sala Sem Voz** (fusão da região 2: Prova Surpresa + Reprovado. 4 Autoridade, acerta todos e dói mais nos feridos. No menu, "Conselho Classe"), **Livro Aberto** (região 3: no turno, metade do golpe não passa e volta em quem bateu), **Recreio** (região 4: gasta toda a Autoridade e cura 6% da vida por ponto), **Professor Titular** (castelo: por 2 turnos, nenhuma habilidade gasta Autoridade).
 
 ### Binga: prepara e explode
 - **Jato:** dano baixo, deixa o alvo Encharcado.
@@ -156,7 +156,7 @@ Mago das cartas. Na Terra, era personal trainer. O dano depende da carta que ele
 - **Generais (região 5):** os golpes tiram uma parte da vida do herói, e não um valor fixo. Defender corta pela metade e evita o estado e o roubo que vêm junto.
 - **Roubo de moedas (região 5):** o general leva parte das moedas e se cura um pouco. Elas voltam com a vitória; na derrota, somem.
 - **Estados dos generais (região 5):** Frost (10% a mais de dano recebido), Lentidão (uma ação a menos), Abalado (o próximo golpe 25% mais fraco), Tonto (golpes 25% mais fracos), Serra Cega (o ataque básico não corta e as habilidades caem 20%), Ruptura e Farpas (perda de vida no fim do turno). O jogo explica cada um quando ele cai.
-- **Rei Demônio (região 5):** muda de aparência a cada etapa. Na segunda, proíbe itens e põe fogo no café do chão; o Banco de Horas dele cresce a cada uso. Na terceira, faz uma oferta e ataca o recurso próprio do herói (Autoridade, Tilt, Dívida, Estoque, marcas, Pena, tinta, cartas ou magia). Defender evita.
+- **Rei Demônio (região 5):** muda de aparência a cada etapa. Na segunda, proíbe itens e põe fogo no café do chão; o Séculos de Espera dele cresce a cada uso. Na terceira, faz uma oferta e ataca o recurso próprio do herói (Autoridade, Tilt, Dívida, Estoque, marcas, Pena, tinta, cartas ou magia). Defender evita.
 - **Uma vez por luta (região 5):** a última habilidade de cada herói só pode ser usada uma vez em cada luta. O menu avisa.
 - **Proibições:** um chefe pode mudar de golpes por etapa de vida e proibir itens, habilidades ou Defender. O ataque básico nunca é proibido, e a etapa só muda no fim do turno.
 - Ações comuns: Atacar, Habilidade, Item, Defender. Fugir gasta o turno todo e não funciona em chefe.

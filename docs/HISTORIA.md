@@ -152,35 +152,35 @@ Um rádio toca uma estação da Terra. Na parede, o uniforme de frentista dele, 
 ### A luta
 Três etapas. Todo golpe de 35% ou mais é avisado um turno antes, e Defender corta pela metade.
 
-**1. Entrevista** (da vida cheia até 65%): "Sente-se. Me fale um pouco sobre você."
-- **Fale Sobre Você:** 18% de dano. É o golpe comum.
-- **Pretensão Salarial:** 15% de dano e leva 15% das moedas.
-- **Dinâmica de Grupo:** magia, dá para interromper. 35% de dano.
-- **Qual É o Seu Maior Defeito?:** avisado. 40% de dano.
-- **Confere o Relógio:** não dá dano. Uma vez por ciclo, em todas as etapas, ele para e olha a hora.
+**1. Entrevista** (da vida cheia até 65%): "De joelhos. Diga o seu nome, para eu riscar da lista."
+- **Riscar da Lista:** 18% de dano. É o golpe comum.
+- **Dízimo da Coroa:** 15% de dano e leva 15% das moedas.
+- **Coro dos Esquecidos:** magia, dá para interromper. 35% de dano.
+- **Marca da Coroa:** avisado. 40% de dano.
+- **O Minuto Parado:** não dá dano. Uma vez por ciclo, em todas as etapas, ele para e olha a hora.
 
 **2. Hora Extra** (de 65% até 30%): "Ninguém sai antes de mim." Itens proibidos.
-- **Cafezinho:** 10% de dano e derrama café no chão, que pega fogo igual a óleo.
-- **Queima de Arquivo:** 20% de dano e acende o café.
-- **Banco de Horas:** 12% de dano, e mais 4% a cada vez que ele repete.
-- **Virar a Noite:** avisado. 45% de dano.
+- **Poça Negra:** 10% de dano e derrama café no chão, que pega fogo igual a óleo.
+- **Nomes ao Fogo:** 20% de dano e acende o café.
+- **Séculos de Espera:** 12% de dano, e mais 4% a cada vez que ele repete.
+- **Noite Sem Fim:** avisado. 45% de dano.
 
 **3. Contraproposta** (abaixo de 30%): "Então me diz. O que falta para você ficar?" Os itens voltam.
-- **Aperto de Mão:** 20% de dano. É o golpe comum.
+- **Mão de Ferro:** 20% de dano. É o golpe comum.
 - **Contraproposta:** avisado. 15% de dano e ataca o recurso do herói. Defender evita.
-- **Assina Aqui:** avisado. 50% de dano.
+- **Contrato Eterno:** avisado. 50% de dano.
 
 | Herói | A proposta dele | Nome do golpe e o que faz |
 |---|---|---|
-| Binga | "Gerente do posto. Sala com ar-condicionado." | **Racionamento:** tira 12 de magia, e dói mais se não houver |
-| Dodo | "Uma turma que presta atenção. Trinta alunos, em silêncio." | **Conselho de Classe:** zera a Autoridade |
-| Daniel | "Um time que nunca erra. Você nem precisa jogar." | **Derrota Automática:** sobe o Tilt em 40 |
-| Gustavo | "Eu pago tudo. Você só fica me devendo." | **Refinanciamento:** sobe a Dívida em 30 |
-| Serginho | "Um estoque onde nada sai do lugar. Nunca." | **Inventário Surpresa:** esvazia o Estoque |
-| Rael | "Alguém que nunca vai embora. Está no contrato." | **Só Colegas:** fecha todas as marcas de sangramento dele |
-| Mauricio | "Cargo vitalício. Sem prova, sem edital." | **Indulto:** corta a Pena dele pela metade |
-| Anderson | "Uma impressora que nunca trava." | **Suprimento em Falta:** esvazia a tinta mais cheia |
-| Pedro | "Resultado sem treino. Assina e o shape aparece." | **Dia de Descanso:** descarta a carta mais forte da mão |
+| Binga | "Um posto só seu. E nunca mais o turno da noite." | **Poço Seco:** tira 12 de magia, e dói mais se não houver |
+| Dodo | "Uma turma que presta atenção. Trinta alunos, em silêncio." | **Sala Sem Voz:** zera a Autoridade |
+| Daniel | "Um time que nunca erra. Você nem precisa jogar." | **Derrota Escrita:** sobe o Tilt em 40 |
+| Gustavo | "Eu pago tudo. Você só fica me devendo." | **Dívida Sem Fim:** sobe a Dívida em 30 |
+| Serginho | "Um estoque onde nada sai do lugar. Nunca." | **Prateleiras Vazias:** esvazia o Estoque |
+| Rael | "Alguém que nunca vai embora. Está no contrato." | **Ferida Fechada:** fecha todas as marcas de sangramento dele |
+| Mauricio | "Um trono de juiz, para sempre. Sem prova, sem edital." | **Falso Perdão:** corta a Pena dele pela metade |
+| Anderson | "Máquinas que nunca mais vão falhar." | **Veias Secas:** esvazia a tinta mais cheia |
+| Pedro | "Resultado sem treino. Assine, e o corpo obedece." | **Mão Vazia:** descarta a carta mais forte da mão |
 
 ### A última fala
 - Rei: "Que horas são?"

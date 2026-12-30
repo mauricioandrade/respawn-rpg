@@ -75,7 +75,7 @@ func test_strong_blows_are_announced_and_never_pass_the_limit() -> void:
 	for id: StringName in HEROES:
 		for phase: EnemyPhaseData in _king(id).phases:
 			for move: EnemyMoveData in phase.moves:
-				# Seis usos do Banco de Horas é uma etapa muito mais longa que a meta.
+				# Seis usos de Séculos de Espera é uma etapa muito mais longa que a meta.
 				var blow: float = (move.life_ratio + move.life_ratio_per_use * 5.0) * move.dry_multiplier
 				assert_lte(blow, BLOW_LIMIT, move.display_name)
 				if move.life_ratio >= WARNED_FROM or move.taunt != "":

@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"assina_aqui"
-display_name = "Assina Aqui"
+display_name = "Contrato Eterno"
 effect = ExtResource("2")
 life_ratio = 0.5
 is_heavy = true

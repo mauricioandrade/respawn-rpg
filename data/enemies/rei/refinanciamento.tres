@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = &"refinanciamento"
-display_name = "Refinanciamento"
+display_name = "Dívida Sem Fim"
 effect = ExtResource("2")
 life_ratio = 0.15
 taunt = "Eu pago tudo. Você só fica me devendo."

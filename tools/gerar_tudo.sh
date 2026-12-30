@@ -28,6 +28,7 @@ python3 regiao1.py
 python3 efeitos.py
 python3 efeitos_generais.py
 python3 efeitos_castelo.py
+python3 efeitos_rei.py
 python3 efeitos_fusoes.py
 python3 lembrancas.py
 python3 recados.py
@@ -41,6 +42,7 @@ python3 escola.py
 python3 deserto.py
 python3 torre.py
 python3 castelo.py
+python3 cartazes_castelo.py
 python3 finais.py
 python3 titulo.py
 python3 titulo_fundo.py

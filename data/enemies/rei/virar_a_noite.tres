@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"virar_a_noite"
-display_name = "Virar a Noite"
+display_name = "Noite Sem Fim"
 effect = ExtResource("2")
 life_ratio = 0.45
 is_heavy = true

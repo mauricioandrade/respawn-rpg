@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/onda.wav" id="som_onda"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/onda.png" id="onda"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/tontura.png" id="tontura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/vertigem.png" id="vertigem"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/tonto.wav" id="som_tonto"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/explosao_magica.wav" id="som_explosao_magica"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
@@ -43,7 +43,7 @@ glow = 1.6
 script = ExtResource("step")
 place = 1
 start = 0.7
-sheet = ExtResource("tontura")
+sheet = ExtResource("vertigem")
 frames = 8
 sound = ExtResource("som_tonto")
 fps = 12.0

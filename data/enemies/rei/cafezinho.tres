@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"cafezinho"
-display_name = "Cafezinho"
+display_name = "Poça Negra"
 effect = ExtResource("2")
 life_ratio = 0.1
 floor_effect = 1

@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = &"conselho_de_classe"
-display_name = "Conselho de Classe"
+display_name = "Sala Sem Voz"
 effect = ExtResource("2")
 life_ratio = 0.15
 taunt = "Uma turma que presta atenção. Trinta alunos, em silêncio."

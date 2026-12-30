@@ -4,7 +4,7 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/ameaca.wav" id="som_ameaca"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/tontura.png" id="tontura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/vertigem.png" id="vertigem"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/tonto.wav" id="som_tonto"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe_forte.tres" id="som_golpe_forte"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
@@ -26,7 +26,7 @@ light_energy = 2.0
 script = ExtResource("step")
 place = 1
 start = 0.5
-sheet = ExtResource("tontura")
+sheet = ExtResource("vertigem")
 frames = 8
 sound = ExtResource("som_tonto")
 fps = 12.0

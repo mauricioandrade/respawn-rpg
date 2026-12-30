@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"pretensao_salarial"
-display_name = "Pretensão Salarial"
+display_name = "Dízimo da Coroa"
 effect = ExtResource("2")
 life_ratio = 0.15
 coin_ratio = 0.15

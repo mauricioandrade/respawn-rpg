@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"qual_seu_defeito"
-display_name = "Qual É o Seu Maior Defeito?"
+display_name = "Marca da Coroa"
 effect = ExtResource("2")
 life_ratio = 0.4
 is_heavy = true

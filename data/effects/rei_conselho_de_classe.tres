@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/indeferido.png" id="indeferido"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/selo_do_rei.png" id="selo_do_rei"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/golpe.tres" id="som_golpe"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
@@ -45,8 +45,8 @@ script = ExtResource("step")
 place = 1
 start = 0.75
 sound = ExtResource("som_carimbo")
-sheet = ExtResource("indeferido")
-frames = 7
+sheet = ExtResource("selo_do_rei")
+frames = 8
 fps = 12.0
 anchor = 0.9
 offset = Vector3(0, 0.3, 0.95)

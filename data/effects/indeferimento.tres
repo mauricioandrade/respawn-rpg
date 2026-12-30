@@ -4,9 +4,9 @@
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/conjura_papel.wav" id="som_conjura_papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/brilho.png" id="brilho"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo.png" id="carimbo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo_do_rei.png" id="carimbo_do_rei"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/indeferido.png" id="indeferido"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/selo_do_rei.png" id="selo_do_rei"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
@@ -26,8 +26,8 @@ light_energy = 2.4
 script = ExtResource("step")
 place = 1
 start = 0.42
-sheet = ExtResource("carimbo")
-frames = 1
+sheet = ExtResource("carimbo_do_rei")
+frames = 4
 fps = 10.0
 duration = 0.29
 stands = true
@@ -41,8 +41,8 @@ script = ExtResource("step")
 place = 1
 start = 0.72
 sound = ExtResource("som_carimbo")
-sheet = ExtResource("indeferido")
-frames = 7
+sheet = ExtResource("selo_do_rei")
+frames = 8
 fps = 14.0
 anchor = 0.6
 offset = Vector3(0, 0.2, 0.9)

@@ -7,10 +7,10 @@
 [resource]
 script = ExtResource("1")
 id = &"indulto"
-display_name = "Indulto"
+display_name = "Falso Perdão"
 effect = ExtResource("2")
 life_ratio = 0.15
-taunt = "Cargo vitalício. Sem prova, sem edital."
+taunt = "Um trono de juiz, para sempre. Sem prova, sem edital."
 is_heavy = true
 mark_loss = 0.5
 answer = ExtResource("answer")

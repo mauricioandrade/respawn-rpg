@@ -149,17 +149,6 @@ def relogio_ponto():
     c=S(40,64); c.f([(3,2),(37,2),(37,46),(3,46)],'mad',.6,4,False); c.e(20,17,13,13,'lat2',.6,4); c.e(20,17,10.4,10.4,'pap',1.2,4)
     for k in range(12): c.px(20+math.sin(k*math.pi/6)*8.4,17-math.cos(k*math.pi/6)*8.4,'coal',1)
     c.l([(20,17),(20,24)],1.6,'coal',0); c.l([(20,17),(19,8)],1.2,'crm',2); c.f([(9,35),(31,35),(31,39),(9,39)],'coal',0,2,False); c.f([(14,37),(26,37),(26,55),(14,55)],'pap',1,2,False); [c.l([(16,y),(24,y)],1,'coal' if y%2 else 'crm',2) for y in(42,45,48,51)]; return c.out()
-def quadro_metas():
-    """grafico de metas: a seta fura a moldura, 104x80"""
-    a=Image.new('RGBA',(104,80)); q=fundo(104,64,'pap',4); d=moldura(q,'mad',2); txt(d,8,6,'METAS',esc('coal',1)); [d.line([(10,y),(94,y)],fill=esc('pap',2)) for y in(22,32,42,52)]; [d.rectangle([14+k*12,54-h,21+k*12,55],fill=esc('carp',3)) for k,h in enumerate((6,9,14,20,27,36))]; a.paste(q,(0,16))
-    d=ImageDraw.Draw(a); P=[(12,64),(26,60),(38,52),(50,50),(64,34),(76,30),(92,6)]; d.line(P,fill=esc('coal',0),width=6); d.line(P,fill=esc('crm',3),width=3); d.polygon([(84,8),(97,0),(98,16)],fill=esc('crm',3),outline=esc('coal',0)); return a
-def cartaz(i):
-    """cartazes da firma, 64x72: 0 somos familia, 1 o funcionario do mes"""
-    a=fundo(64,72,('carp','ama')[i],(2,3)[i]); moldura(a,('st','mad')[i],2); c=S(64,72)
-    if i==0:
-        for x,y,k in((19,38,.9),(45,38,.9),(32,46,.6)): c.f([(x-8*k,y+20*k),(x-6*k,y+8*k),(x+6*k,y+8*k),(x+8*k,y+20*k)],'bras',.6,3); c.e(x,y,8*k,7.4*k,'pap',.8,4); [c.px(x+b,y-1,'coal',0) for b in(-3,-2,2,3)]; c.l([(x-2,y+3),(x+2,y+3)],1,'coal',0)
-    else: c.f([(17,66),(20,52),(44,52),(47,66)],'carp',.8,4); c.f([(29,52),(35,52),(36,65),(28,65)],'bras',.8,2,False); c.e(32,41,11,10.6,'pap',.8,5); [c.px(x+j,y,'coal',0) for x in(27,35) for y in(40,41,42) for j in(0,1)]; c.l([(28,47),(36,47)],1,'coal',0)
-    im=c.out(); a.paste(im,(0,0),im); d=ImageDraw.Draw(a); [txt(d,x,y,s,esc('lin',4) if i==0 else esc('coal',1)) for x,y,s in (((13,4,'Somos'),(5,14,'família')) if i==0 else ((9,4,'O pior'),(9,14,'do mês')))]; return a
 def mural():
     """os oito recados dos outros mundos, 112x72"""
     a=fundo(112,72,'mad',3); d=moldura(a,'mad',1); q=np.asarray(a).copy(); r=np.random.default_rng(110); q[4:-4,4:-4,:3]=np.clip(q[4:-4,4:-4,:3]+r.integers(-8,9,(64,104,1)),0,255); a=Image.fromarray(q); d=ImageDraw.Draw(a)
@@ -186,7 +175,6 @@ PECAS={'chao_5a':lambda:ponte(),
  'chao_5b':lambda:recepcao(),
  'chao_5c':lambda:fornalhas(),
  'chao_5d':lambda:cripta(),
- 'quadro_seculo':lambda:quadro_seculo(),
  'crachas':lambda:crachas(),
  'caldeira':lambda:fila([caldeira(i) for i in(0,1)]),
  'esteira':lambda:esteira(),
@@ -203,8 +191,6 @@ PECAS={'chao_5a':lambda:ponte(),
  'baia':lambda:fila([baia(i) for i in(0,1)]),
  'cafeteira':lambda:cafeteira(),
  'relogio_ponto':lambda:relogio_ponto(),
- 'quadro_metas':lambda:quadro_metas(),
- 'cartaz_firma':lambda:fila([cartaz(i) for i in(0,1)]),
  'mural_recados':lambda:mural(),
  'estandarte':lambda:estandarte(),
  'armadura':lambda:armadura(),
@@ -214,12 +200,6 @@ PECAS={'chao_5a':lambda:ponte(),
  'placa_cripta':lambda:placa('Cripta','mad','lat2'),
  'placa_castelo':lambda:placa('Matriz do Rei Demônio','esc','au')}
 # ---------- as tres entradas ----------
-def quadro_seculo():
-    """funcionario do seculo: o mesmo retrato nove vezes, 112x72"""
-    a=fundo(112,72,'carp',1); d=moldura(a,'lat2',3); txt(d,9,5,'Do século',esc('lat2',4))
-    for k in range(9):
-        x=8+(k%5)*20+(k//5)*10; y=17+(k//5)*26; d.rectangle([x,y,x+15,y+21],fill=esc('ama',3),outline=esc('mad',1)); d.rectangle([x+3,y+14,x+12,y+20],fill=esc('bras',2)); d.ellipse([x+4,y+5,x+11,y+14],fill=esc('pap',3)); d.polygon([(x+4,y+5),(x+4,y+2),(x+6,y+4),(x+8,y+1),(x+9,y+4),(x+11,y+2),(x+11,y+5)],fill=esc('lat2',4)); [d.point((x+j,y+9),fill=esc('coal',0)) for j in(6,9)]
-    return a
 def crachas():
     """painel de crachas que ninguem veio buscar, 80x64"""
     a=fundo(80,64,'mad',2); d=moldura(a,'st',2); r=np.random.default_rng(111)

@@ -2,13 +2,13 @@
 
 [ext_resource type="Script" path="res://core/combat/status_data.gd" id="status"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/tontura.png" id="tontura"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/vertigem.png" id="vertigem"]
 
 [sub_resource type="Resource" id="step_1"]
 script = ExtResource("step")
 place = 1
 start = 0.0
-sheet = ExtResource("tontura")
+sheet = ExtResource("vertigem")
 frames = 8
 fps = 10.0
 duration = 0.8

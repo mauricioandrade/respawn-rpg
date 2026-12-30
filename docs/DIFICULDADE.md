@@ -269,7 +269,7 @@ O Senhor da Fornalha fica no fosso da Ponte, na chegada. Quem o enfrenta logo al
 A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador simulado erra uma jogada a cada quatro; quem presta atenção aos avisos vence mais.
 
 - **A vida muda com o herói** porque o dano dos nove é muito diferente. Os golpes e as etapas são os mesmos, em `data/enemies/rei/`; cada `data/enemies/rei_<herói>.tres` traz só a vida e a oferta daquele herói.
-- **Confere o Relógio** não dá dano. É a folga de cada ciclo, para curar ou preparar o próximo golpe.
+- **O Minuto Parado** não dá dano. É a folga de cada ciclo, para curar ou preparar o próximo golpe.
 - **Os itens são proibidos na Hora Extra.** Vale entrar nela com a vida alta.
 - **Quem perde** volta para a 5I com os itens que gastou. As moedas roubadas somem.
 

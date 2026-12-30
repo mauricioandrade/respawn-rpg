@@ -64,6 +64,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Detalhes de som:** letra das falas com um tom por personagem, e sons próprios da compra, da marmita, da costura, da conquista e do balão de fala.
   - [x] **Tela de título nova:** masmorra em ruínas, com raios sobre o castelo do Rei, chuva e trovão.
   - [x] **Tom mais sério:** criaturas e golpes com nomes novos nas cinco regiões e nome inteiro na mira; nome do monstro na placa, em cima da barra de vida; falas de monstro sérias, com a piada só no herói (os generais ficam cômicos de propósito); redesenhados o Lodo Devorador, o Corvo Carniceiro, o Javali Flagelo, o Condenado da Última Fila e o Olho do Exame; escurecidos os detalhes da Sentinela Esquecida, do Aríete de Betume, do Servo da Brasa e da Amortalhada.
+  - [ ] **Mundo sério, piada só no herói:** narrador, Deus, Cogu, os nove generais, o Rei Demônio (golpes, ofertas, carimbo de ferro, selo em brasa) e os quadros do castelo. Faltam as placas da escola e da torre, os nomes das conquistas e o modo Isekai Raiz.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
 
 ## Primeiro prompt para o Claude Code

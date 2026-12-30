@@ -5,7 +5,7 @@
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/ameaca.wav" id="som_ameaca"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/aura.png" id="aura"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/vento.wav" id="som_vento"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo.png" id="carimbo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo_do_rei.png" id="carimbo_do_rei"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/papel.wav" id="som_papel"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/papel.png" id="papel"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
@@ -31,8 +31,8 @@ script = ExtResource("step")
 place = 1
 start = 0.45
 sound = ExtResource("som_vento")
-sheet = ExtResource("carimbo")
-frames = 1
+sheet = ExtResource("carimbo_do_rei")
+frames = 4
 fps = 10.0
 duration = 0.55
 loop_from = 0

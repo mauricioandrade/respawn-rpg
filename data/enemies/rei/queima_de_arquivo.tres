@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 id = &"queima_de_arquivo"
-display_name = "Queima de Arquivo"
+display_name = "Nomes ao Fogo"
 effect = ExtResource("2")
 life_ratio = 0.2
 floor_effect = 2

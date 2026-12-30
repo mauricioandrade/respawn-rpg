@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://core/combat/effect_data.gd" id="effect"]
 [ext_resource type="Script" path="res://core/combat/effect_step.gd" id="step"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/arremesso.wav" id="som_arremesso"]
-[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo.png" id="carimbo"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/carimbo_do_rei.png" id="carimbo_do_rei"]
 [ext_resource type="AudioStream" path="res://assets/sons/batalha/carimbo.wav" id="som_carimbo"]
 [ext_resource type="Texture2D" path="res://assets/efeitos/estrela.png" id="estrela"]
 
@@ -12,8 +12,8 @@ script = ExtResource("step")
 place = 2
 start = 0.32
 sound = ExtResource("som_arremesso")
-sheet = ExtResource("carimbo")
-frames = 1
+sheet = ExtResource("carimbo_do_rei")
+frames = 4
 fps = 16.0
 duration = 0.3
 loop_from = 0

@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1")
 id = &"confere_o_relogio"
-display_name = "Confere o Relógio"
+display_name = "O Minuto Parado"
 effect = ExtResource("2")
 life_ratio = 0.0

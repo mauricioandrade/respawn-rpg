@@ -7,7 +7,7 @@
 [resource]
 script = ExtResource("1")
 id = &"so_colegas"
-display_name = "Só Colegas"
+display_name = "Ferida Fechada"
 effect = ExtResource("2")
 life_ratio = 0.15
 taunt = "Alguém que nunca vai embora. Está no contrato."

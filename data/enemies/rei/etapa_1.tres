@@ -13,5 +13,5 @@
 script = ExtResource("2")
 life_ratio = 1.0
 moves = Array[ExtResource("1")]([ExtResource("fale_sobre_voce"), ExtResource("pretensao_salarial"), ExtResource("fale_sobre_voce"), ExtResource("dinamica_de_grupo"), ExtResource("confere_o_relogio"), ExtResource("fale_sobre_voce"), ExtResource("qual_seu_defeito")])
-announcement = "Sente-se. Me fale um pouco sobre você."
+announcement = "De joelhos. Diga o seu nome, para eu riscar da lista."
 music = ExtResource("musica")

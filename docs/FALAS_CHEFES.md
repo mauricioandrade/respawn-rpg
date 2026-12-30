@@ -72,14 +72,14 @@ Na terceira etapa ele já faz uma proposta para cada herói. Hoje ninguém respo
 
 | Herói | A proposta | Resposta |
 |---|---|---|
-| Binga | Gerente do posto. Sala com ar-condicionado. | E quem fica na bomba? Não. Eu quero é a minha folga. |
+| Binga | Um posto só seu. E nunca mais o turno da noite. | E quem fica na bomba? Não. Eu quero é a minha folga. |
 | Dodo | Trinta alunos, em silêncio. | Turma em silêncio não aprendeu. Só desistiu de perguntar. |
 | Daniel | Um time que nunca erra. | E eu ia jogar com quem? Prefiro os que erram comigo. |
 | Gustavo | Eu pago tudo. Você só fica me devendo. | Essa eu já ouvi, moço. Foi assim que começou. |
 | Serginho | Um estoque onde nada sai do lugar. | Se nada sai, é porque ninguém entrou. Isso é triste. |
 | Rael | Alguém que nunca vai embora. Está no contrato. | Se está no contrato, não é amor. Anota isso. |
-| Mauricio | Cargo vitalício. Sem prova, sem edital. | Sem concurso? O senhor me ofende. |
-| Anderson | Uma impressora que nunca trava. | Agora eu sei que é mentira. |
+| Mauricio | Um trono de juiz, para sempre. Sem prova, sem edital. | Sem concurso? O senhor me ofende. |
+| Anderson | Máquinas que nunca mais vão falhar. | Agora eu sei que é mentira. |
 | Pedro | Resultado sem treino. | Aí não é resultado. É filtro! |
 
 Os generais ficam para depois: as provocações são suas, e só faltaria a resposta de cada herói.
