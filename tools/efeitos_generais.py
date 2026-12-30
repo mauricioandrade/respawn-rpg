@@ -1,26 +1,10 @@
-"""Efeitos dos golpes dos generais demonio (regiao 5): tigre, gelo, estacas, mao de tora, carteira de trabalho e planeta.
+"""Efeitos dos golpes dos generais demonio (regiao 5): gelo, estacas, mao de tora, carteira de trabalho e planeta.
 Uso: python3 tools/efeitos_generais.py [pasta de saida]"""
 from efeitos import *
-R['tig']=hexs('5a2010 a8481a ee8a2a ffc06a fff0d0')
 R['gel']=hexs('1c4a8c 3a8cec 8ccaff d2efff ffffff')
 R['tora']=hexs('2a140c 50281a 7e4628 aa6a3a d09858 f0cc90')
 R['cart']=hexs('0c1a4a 1c3a94 3a66d8 7aa4ff')
 def el(x,y,cx,cy,a,b): return ((x-cx)/a)**2+((y-cy)/b)**2<1
-def tigre(i):
-    """o tigrinho pula de boca aberta, com as moedas voando"""
-    w,h=80,56; o=vazio(w,h); x,y=grade(w,h); k=(0,-3,-6,-7,-4,0)[i]; e=(0,2,4,5,3,1)[i]
-    pinta(o,linha(w,h,[(16,30+k),(8,24+k),(6,14+k+i%2*2)],4),'tig',2)
-    c=el(x,y,-6,3+k,20+e*.6,10); pinta(o,c,'tig',2); pinta(o,c&(y>8+k),'tig',4); pinta(o,c&(y<-3+k),'tig',3)
-    for a in(-20,-13,-6,1): pinta(o,c&(np.abs(x-a-(y-k)*.25)<1.3)&(y<5+k),'coal',0)
-    for a,s in((-18,-1),(-10,-1),(6,1),(12,1)): pinta(o,linha(w,h,[(a+40,38+k),(a+40+s*(5+e),46+k-(e if s>0 else 0))],5),'tig',2); pinta(o,el(x,y,a+s*(6+e),19+k-(e if s>0 else 0),3.4,2.6),'tig',4)
-    f=el(x,y,17,-4+k,13,11.5); pinta(o,f,'tig',2); pinta(o,f&(y<-9+k),'tig',3)
-    for a in(9,24): pinta(o,el(x,y,a,-15+k,4,4),'tig',1); pinta(o,el(x,y,a,-14.6+k,2,2),'tig',3)
-    pinta(o,f&(np.abs(x-16)<1.1)&(y<-8+k),'coal',0); pinta(o,f&(np.abs(np.abs(x-16)-4)<1)&(y<-10+k),'coal',0)
-    pinta(o,el(x,y,21,1+k,8,7),'tig',4); b=el(x,y,22,3+k,5.4,1.2+e); pinta(o,b,'crm',0); pinta(o,b&(np.abs(np.abs(x-22)-3)<1.1)&(y<3+k),'osso',4)
-    for a in(12,22): pinta(o,el(x,y,a,-6+k,2.6,3),'osso',4); pinta(o,el(x,y,a+.8,-5.6+k,1.3,1.8),'coal',0)
-    pinta(o,el(x,y,23,-2+k,2.2,1.5),'coal',1)
-    for a,q in((-30,-14),(-22,-20),(32,-18)): pinta(o,el(x,y,a-i,q+i*2,2.6,3),'ouro',2); pinta(o,el(x,y,a-i-.6,q+i*2-.6,1,1.4),'ouro',4)
-    return borda(o,R['coal'][0])
 def gelo(i):
     """lascas de gelo correm pelo chao e estouram para cima"""
     w,h=96,64; o=vazio(w,h); x,y=grade(w,h); g=np.random.default_rng(31); f=(.25,.6,.95,1,.96,.7,.4)[i]
@@ -62,7 +46,7 @@ def planeta(i):
     for k in range(5): pinta(o,b&(tom==k),'pena',k)
     q=np.hypot((x-6)*1.0,(y-4)*3.4+(x-6)*.9); an=(np.abs(q-34)<3.2)&((y-4)*3.4+(x-6)*.9>-9999)&~(b&((y-4)*3.4+(x-6)*.9<0)); pinta(o,an,'ouro',3); pinta(o,an&(np.abs(q-34)<1),'ouro',4)
     return borda(o,R['noi'][0])
-GENERAIS={'tigre':(tigre,6),'gelo':(gelo,7),'estacas':(estacas,8),'mao_de_tora':(mao,4),'carteira':(carteira,8),'planeta':(planeta,4)}
+GENERAIS={'gelo':(gelo,7),'estacas':(estacas,8),'mao_de_tora':(mao,4),'carteira':(carteira,8),'planeta':(planeta,4)}
 def quadro_g(p): return GENERAIS[p[0]][0](p[1])
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','efeitos')

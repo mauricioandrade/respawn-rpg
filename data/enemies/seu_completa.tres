@@ -28,14 +28,14 @@ actions_lost = 1
 [sub_resource type="Resource" id="buzinada"]
 script = ExtResource("2")
 id = &"buzinada"
-display_name = "Buzinada"
+display_name = "Buzina dos Mortos"
 effect = ExtResource("fx_buzinada")
 life_ratio = 0.18
 
 [sub_resource type="Resource" id="confere_o_oleo"]
 script = ExtResource("2")
 id = &"confere_o_oleo"
-display_name = "Confere o Óleo"
+display_name = "Óleo nos Pulmões"
 effect = ExtResource("fx_confere_o_oleo")
 life_ratio = 0.15
 ailment = SubResource("mal_lento")
@@ -43,7 +43,7 @@ ailment = SubResource("mal_lento")
 [sub_resource type="Resource" id="mais_barato"]
 script = ExtResource("2")
 id = &"mais_barato"
-display_name = "Tá Mais Barato no Outro Posto"
+display_name = "Desprezo"
 effect = ExtResource("fx_mais_barato")
 life_ratio = 0.2
 ailment = SubResource("mal_abalado")
@@ -51,7 +51,7 @@ ailment = SubResource("mal_abalado")
 [sub_resource type="Resource" id="falar_com_o_gerente"]
 script = ExtResource("2")
 id = &"falar_com_o_gerente"
-display_name = "Quero Falar com o Gerente"
+display_name = "Encher Até Transbordar"
 effect = ExtResource("fx_falar_com_o_gerente")
 life_ratio = 0.4
 is_heavy = true
@@ -59,7 +59,7 @@ is_heavy = true
 [sub_resource type="Resource" id="buzinada_extra"]
 script = ExtResource("2")
 id = &"buzinada_extra"
-display_name = "Buzinada"
+display_name = "Buzina dos Mortos"
 effect = ExtResource("fx_buzinada")
 life_ratio = 0.004
 
@@ -67,13 +67,13 @@ life_ratio = 0.004
 script = ExtResource("4")
 life_ratio = 1.0
 moves = Array[ExtResource("2")]([SubResource("buzinada"), SubResource("confere_o_oleo"), SubResource("buzinada"), SubResource("mais_barato"), SubResource("falar_com_o_gerente")])
-announcement = "Completa aí, mas só vinte reais!"
+announcement = "Completa. E não para enquanto eu não mandar."
 
 [sub_resource type="Resource" id="fase_2"]
 script = ExtResource("4")
 life_ratio = 0.5
 moves = Array[ExtResource("2")]([SubResource("buzinada"), SubResource("mais_barato"), SubResource("confere_o_oleo"), SubResource("buzinada"), SubResource("falar_com_o_gerente")])
-announcement = "Vinte reais e não encheu? Chama o gerente!"
+announcement = "Vinte anos me servindo, e eu continuo vazio!"
 
 [resource]
 script = ExtResource("1")

@@ -9,9 +9,9 @@
 script = ExtResource("2")
 speaker = ExtResource("aviso")
 hero_texts = Dictionary[StringName, String]({
-&"binga": "Seu Completa: \"Tá. Pode completar.\"",
-&"dodo": "Tarkrysio: \"Vou ter que cortar... o meu próprio salário...\"",
-&"daniel": "Rito Jogos: \"Você ganhou. A gente vai lançar uma skin sua. Paga.\"",
+&"binga": "Seu Completa: \"Chega. Pode desligar a bomba.\"",
+&"dodo": "Tarkrysio: \"Não sobrou... nada para cortar...\"",
+&"daniel": "Rito Jogos: \"Você venceu. E ninguém estava olhando.\"",
 &"gustavo": "Tonho Strala: \"Tá quitado, Gustavo. O abraço eu ainda devo.\"",
 &"serginho": "Vraunelas: \"Ai, minhas costas. Alguém me dá um atestado?\"",
 &"rael": "Tokinho: \"Então planta uma. Só uma. Já serve.\"",

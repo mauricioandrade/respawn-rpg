@@ -1,4 +1,4 @@
-"""Os nove generais demonio (regiao 5) em 128x96 (pe em y=91), virados para a direita.
+"""Seis dos nove generais demonio (regiao 5) em 128x96 (pe em y=91), virados para a direita. Os outros tres estao em generais_grandes.py.
 Folha de batalha 768x96: 2 quadros de guarda, 3 de ataque, 1 de dano.
 Uso: python3 tools/generais.py [pasta de saida]"""
 import os, sys, math
@@ -64,90 +64,6 @@ def boca(g,k=1.0,sorriso=0,r='coal'):
 def chifrinhos(g,r='bone',k=.72,y=-11): c=g.c; x,h=g.h; chifre(c,x+8,h+y,1,k,r,.2); chifre(c,x-6,h+y-1,-1,k,r,.7)
 def cabelo(g,pts,r,q=.6,b=4): c,(x,y)=g.c,g.h; return c.f([(x+a,y+d) for a,d in pts],r,q,b)
 def moeda(c,x,y,k=2.6): c.e(x,y,k,k,'au',.8,2); c.px(x,y,'au',1)
-
-# ---------- Dodo: Tarkrysio, marreta de brinquedo ----------
-def tarkrysio(i):
-    g=G(i,1.08,{5:dict(m=(18,9),a=-42)}); c=g.c
-    # tigrinho espiando atras
-    x,y=g.q[0]-25-(2 if i==3 else 0),79+(g.P['y']>0)
-    c.f([(x-9,91),(x-8,y+3),(x+6,y+3),(x+8,91)],'mol',.8,4); r=curva4([(x-7,88),(x-13,86),(x-13,78),(x-9,75)]); c.l(r,2.2,'mol',3)
-    for d in(-6,5): c.e(x+d,y-7,2.6,3,'mol',.8,2)
-    c.e(x,y-1,8,7,'mol',1,6); c.e(x+3,y+2,4,3,'lin',.6,2); c.px(x+4,y+1,'coal',0)
-    for a in(-1,5): c.px(x+a,y-2,'coal',0); c.px(x+a,y-3,'coal',0)
-    for a in(-5,-1,3): c.l([(x+a,y-8),(x+a+.6,y-5)],1.2,'coal',0)
-    for d in(6,10): c.l([(x-7,y+d-1),(x-3,y+d)],1.2,'coal',0)
-    pernas(g,'marinho'); braco(g,(g.o[0]-12,g.o[1]-2),g.n,'marinho',5,'claro',-.4,2,'lin');
-    for k in range(3): moeda(c,g.n[0]-2+k*2.6,g.n[1]+5-k%2*2,2.2)
-    paleto(g,'marinho','lin','cob',q=-.5); gravata(g,'cob','esc')
-    rosto(g,'claro',1.04,'lin','gris'); boca(g,sorriso=-1.6); hx,hy=g.h
-    for d in(-9.4,-7.6): c.l([(hx+3,hy+d),(hx+8,hy+d+.3)],1,'claro',2)
-    chifrinhos(g,'dem'); cabelo(g,[(-12,1),(-13,-8),(-8,-15),(1,-17),(9,-14),(11,-8),(6,-11),(0,-11.5),(-5,-9),(-8,-3),(-9,2)],'gris',.7)
-    # marreta vermelha e amarela
-    X=g.m; barra(c,*X,g.a,-9,21,1.9,1.9,'ama',.6); t=pol(*X,g.a,24); n=g.a+90
-    c.f([pol(*pol(*t,g.a,-6),n,-9),pol(*pol(*t,g.a,6),n,-9),pol(*pol(*t,g.a,6),n,9),pol(*pol(*t,g.a,-6),n,9)],'verm',.7,4,False)
-    for z in(-11,11): c.f([pol(*pol(*t,g.a,-7.4),n,z-2),pol(*pol(*t,g.a,7.4),n,z-2),pol(*pol(*t,g.a,7.4),n,z+2),pol(*pol(*t,g.a,-7.4),n,z+2)],'ama',.8,2,False)
-    if i==4:
-        for k in range(4): moeda(c,t[0]-2+k*6,t[1]-13-k%2*5)
-    braco(g,(g.o[0]+(10 if not g.atras else -11),g.o[1]-3),X,'marinho',5.4,'claro',.8,5 if not g.atras else 1,'lin'); return c.out()
-
-# ---------- Binga: Seu Completa, o cliente chato ----------
-def completa(i):
-    g=G(i,1.12,{2:dict(m=(27,-9),a=-70),0:dict(m=(17,5),a=-75),1:dict(m=(17,6),a=-72)}); c=g.c; q,o=g.q,g.o
-    # pernas de bermuda, chinelo e meia
-    for d,k in((g.P['p'][0],-.9),(g.P['p'][1],.1)):
-        u=(q[0]+(5 if k<0 else -5),q[1]+4); c.limb(u,(q[0]+d,86),3.4,3,'claro',k); c.limb((q[0]+d,81),(q[0]+d,87),3.3,3.3,'lin',k+.4); c.f([(q[0]+d-4,91),(q[0]+d-4,88.6),(q[0]+d+8,88.4),(q[0]+d+8,91)],'cob',k+.8,2,False); c.limb(u,lerp(u,(q[0]+d,86),.55),6,6,'pelo',k+.6)
-    # braco de tras com galao
-    b=g.n; c.f([(b[0]-10,b[1]+2),(b[0]+5,b[1]+2),(b[0]+7,b[1]+6),(b[0]+7,b[1]+18),(b[0]-10,b[1]+18)],'verm',.6,4,False); c.l([(b[0]-6,b[1]+7),(b[0]+3,b[1]+15)],1.6,'verm',1); c.l([(b[0]+3,b[1]+7),(b[0]-6,b[1]+15)],1.6,'verm',1); c.l([(b[0]-6,b[1]+2),(b[0]-5,b[1]-2),(b[0]+3,b[1]-2),(b[0]+4,b[1]+2)],2,'verm',3); braco(g,(o[0]-12,o[1]-1),b,'claro',4.4,'claro',-.5,2)
-    # camisa polo com barriga
-    m=c.f([(o[0]-16,o[1]-6),(o[0]-2,o[1]-10),(o[0]+13,o[1]-7),(o[0]+18,o[1]+6),(q[0]+19,q[1]-3),(q[0]+13,q[1]+6),(q[0]-12,q[1]+6),(o[0]-17,o[1]+8)],'tq',.2,13)
-    for k in range(4): c.l([(o[0]-17,o[1]+1+k*6),(o[0]+3,o[1]+3+k*6),(o[0]+20,o[1]+k*6)],2,'ama',3,m)
-    c.f([(o[0]-2,o[1]-10),(o[0]+9,o[1]-10),(o[0]+5,o[1]+1)],'claro',.2,2,False); c.f([(o[0]-4,o[1]-10),(o[0]-7,o[1]-4),(o[0]+2,o[1]-2)],'lin',.6,2,False); c.f([(o[0]+10,o[1]-10),(o[0]+12,o[1]-4),(o[0]+6,o[1]-2)],'lin',.4,2,False)
-    c.f([(q[0]+3,q[1]+3),(q[0]+13,q[1]+1),(q[0]+12,q[1]+5),(q[0]+3,q[1]+7)],'claro',.4,2)
-    c.e(q[0]-11,q[1]+7,3,3,'au',.6,2)
-    rosto(g,'claro',1.1,'lin','hrD'); hx,hy=g.h; chifrinhos(g,'dem')
-    c.f([(hx+1,hy+4.4),(hx+7,hy+3),(hx+14,hy+4.6),(hx+12,hy+7.4),(hx+7,hy+6),(hx+2,hy+7.4)],'hrD',.9,2); g.h=(hx,hy+2); boca(g); g.h=(hx,hy)
-    # bone virado com oculos em cima
-    c.f([(hx-13,hy-4),(hx-13,hy-12),(hx-5,hy-18),(hx+5,hy-17),(hx+11,hy-10),(hx+2,hy-9),(hx-7,hy-6)],'verm',.7,6); c.f([(hx+4,hy-11),(hx+13,hy-11),(hx+21,hy-7),(hx+13,hy-7),(hx+4,hy-8)],'verm',1.2,2); c.e(hx-2,hy-12.6,3.6,3,'lin',.6,2); c.px(hx-2,hy-13,'verm',2)
-    # nota de vinte
-    X=g.m; braco(g,(o[0]+11,o[1]-2),X,'tq',5,'claro',.6,5); p=pol(*X,g.a,6)
-    barra(c,*p,g.a+90,-9,9,4.6,4.6,'ama',.9); c.e(*p,2.6,2.6,'mol',1,2);
-    for z in(-6,6): c.px(*pol(*p,g.a+90,z),'mol',2)
-    if i==3:
-        for k in range(3): c.l([(hx+17+k*4,hy+3-k*2),(hx+17+k*4,hy+10+k*2)],1.4,'lin',4)
-    return c.out()
-
-# ---------- Daniel: Rito Jogos, gigante cosmico ----------
-def rito(i):
-    g=G(i,1.1,{0:dict(m=(23,9),n=(-23,11),y=-2),1:dict(m=(23,7),n=(-23,13),y=-3),2:dict(m=(17,-17),n=(-23,-13),y=-3),3:dict(m=(27,-1),n=(-21,4),y=-1),4:dict(m=(23,9),n=(-22,8),y=0),5:dict(y=-1,m=(18,2),n=(-21,2))}); c=g.c; q,o,s=g.q,g.o,g.s
-    # nuvem de estrelas no lugar das pernas
-    m=c.f([(q[0]-12,q[1]-3),(q[0]+12,q[1]-3),(q[0]+15,q[1]+9),(q[0]+25,q[1]+15),(q[0]+18,q[1]+22),(q[0]+4,q[1]+20),(q[0]-7,q[1]+24),(q[0]-21-s,q[1]+20),(q[0]-27-s,q[1]+13),(q[0]-15,q[1]+9)],'cosmo',.5,9)
-    for a,b,w in((-16,16,6),(-2,19,7),(14,16,5),(4,9,6)): c.e(q[0]+a-s*.5,q[1]+b,w,w*.6,'azul',.9,3)
-    for a,b in((-9,5),(6,3),(12,11),(-4,13),(-20,18),(20,17),(1,17)): c.px(q[0]+a,q[1]+b,'lin',4)
-    def planeta(p,k,r,anel=False):
-        if anel: c.l([(p[0]-k*1.9,p[1]+k*.5),(p[0],p[1]-k*.2),(p[0]+k*1.9,p[1]-k*.5)],1.6,'ama',2)
-        z=c.e(*p,k,k,r,.4,k*.9); c.l([(p[0]-k,p[1]+.4),(p[0]+k,p[1]-1)],1.3,r,1,z)
-        if anel: c.l([(p[0]-k*1.9,p[1]+k*.5),(p[0],p[1]+k*.55),(p[0]+k*1.9,p[1]-k*.5)],1.6,'ama',4)
-    braco(g,(o[0]-13,o[1]-3),g.n,'cosmo',5.8,'azul',-.1,4); planeta((max(8,g.n[0]-1),g.n[1]-11),6,'mag',True)
-    # casaco de ceu com gola alta
-    m=c.f([(o[0]-18,o[1]-8),(o[0]-3,o[1]-12),(o[0]+15,o[1]-9),(o[0]+18,o[1]+1),(q[0]+13,q[1]+2),(q[0]-13,q[1]+3),(o[0]-17,o[1]+6)],'cosmo',.7,14)
-    c.f([(o[0]-3,o[1]-10),(o[0]+9,o[1]-10),(q[0]+4,q[1]+2),(q[0]-1,q[1]+2)],'cosmo',-1.6,3,False)
-    for a,b in((-12,-2),(-9,7),(11,3),(8,13),(-13,13),(-5,16),(13,-4),(1,0),(3,9)): c.px(o[0]+a,o[1]+b,'lin',4)
-    c.px(o[0]-9,o[1]+6,'azul',4); c.px(o[0]-9,o[1]+8,'azul',4)
-    c.f([(o[0]-3,o[1]-8),(o[0]-13,o[1]-9),(o[0]-14,o[1]-20),(o[0]-7,o[1]-14)],'cosmo',1.4,3,False);
-    rosto(g,'cosmo',1.02,'azul',None); hx,hy=g.h
-    if not g.dor:
-        for a in(hx+2,hx+8.4): c.flat(c.ell(a,hy-1,3.2,2),'lin',4); c.px(a-3,hy-2,'azul',4)
-        c.l([(hx-2,hy-4.6),(hx+4,hy-3)],1.4,'cosmo',0); c.l([(hx+7,hy-3),(hx+12,hy-4.6)],1.4,'cosmo',0)
-    j=g.j; c.flat(c.poly([(hx+1,hy+4.6),(hx+11,hy+4),(hx+9,hy+7.6+j*.6),(hx+4,hy+8+j*.6)],False),'lin',4); c.l([(hx+2,hy+6.2),(hx+10,hy+5.8)],1,'cosmo',1)
-    c.f([(o[0]+10,o[1]-7),(o[0]+17,o[1]-11),(o[0]+17,o[1]-19),(o[0]+11,o[1]-12)],'cosmo',1.2,3,False)
-    cabelo(g,[(-12,2),(-15,-7),(-11,-10),(-12,-17),(-5,-15),(-1,-21),(3,-16),(10,-18),(9,-12),(12,-8),(5,-9),(-3,-9),(-8,-3)],'noite',.6,5)
-    for a,b in((-9,-10),(-2,-14),(6,-13)): c.px(hx+a,hy+b,'lin',4)
-    X=g.m; braco(g,(o[0]+13,o[1]-3),X,'cosmo',6,'azul',.7,5)
-    if i==3:
-        for k in range(4): c.e(X[0]+5+k*4,X[1]-1,5-k*.8,4-k*.7,'azul',1-k*.1,3)
-        planeta((min(118,X[0]+23),X[1]-2),7,'mol')
-    else: planeta((X[0]+3,X[1]-13),7 if i!=2 else 9,'mol')
-    return c.out()
 
 # ---------- Gustavo: Tonho Strala, o agiota ----------
 def tonho(i):
@@ -342,7 +258,7 @@ def expedito(i):
     if i==2: c.e(X[0]-3,X[1]+4,2.8,2.6,'au',1,2)
     return c.out()
 
-GENERAIS={'tarkrysio':tarkrysio,'seu_completa':completa,'rito_jogos':rito,'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho,'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
+GENERAIS={'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho,'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
 # O Expedito, depois da luta, tem so tres quadros e mora com os personagens do mapa.
 GENERAIS['expedito']=expedito
 def quadros(nome): return 3 if nome=='expedito' else 6

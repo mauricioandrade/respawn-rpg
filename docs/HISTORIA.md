@@ -3,7 +3,7 @@
 O que está marcado com **[sugestão]** foi proposto para preencher lacunas e pode ser trocado.
 
 ## Tom
-O mundo é sério, e só os nove heróis fazem graça. Monstros, narrador, Deus e Cogu falam a sério. Quanto mais sombrio o lugar, melhor funciona a piada de quem caiu ali.
+O mundo é sério, e só os nove heróis fazem graça. Monstros, generais, narrador, Deus e Cogu falam a sério. Quanto mais sombrio o lugar, melhor funciona a piada de quem caiu ali.
 
 ## Prólogos
 Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas da Terra.
@@ -68,6 +68,8 @@ Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e par
 | Anderson | **Hepson** | Mecha montado com pedaços de impressoras | Sem imagem |
 | Pedro | **Cariri** | O fitness em pessoa | Muito musculoso, barba curta, óculos aviador, tatuagem no braço, bermuda clara |
 
+No jogo, cada general é a versão monstruosa dessa referência. Tarkrysio é um carrasco de chifres com um tigre ao lado; Seu Completa tem uma boca na barriga que nunca enche; Rito Jogos é um manto de estrelas com um buraco negro no peito.
+
 ### Provocações e golpes já definidos
 Porcentagem de dano é sobre a vida máxima do herói. Os generais entram com o combate da fase em que aparecerem.
 
@@ -75,19 +77,19 @@ Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender cort
 
 O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo espera quando o Tonho usa o Venceu Hoje.
 
-**[sugestão]** Todos têm um golpe comum de 18%: Peitada (Cariri), Canetada (Tarkrysio), Carimbada (Vraunelas), Galhada (Tokinho), Propaganda de Skin (Rito Jogos), Bate-Boca (Bolsolauro), Buzinada (Seu Completa), Tapinha nas Costas (Tonho Strala) e Folha Solta (Hepson).
+**[sugestão]** Todos têm um golpe comum de 18%: Peitada (Cariri), Sentença Assinada (Tarkrysio), Carimbada (Vraunelas), Galhada (Tokinho), Pele Vendida (Rito Jogos), Bate-Boca (Bolsolauro), Buzina dos Mortos (Seu Completa), Tapinha nas Costas (Tonho Strala) e Folha Solta (Hepson).
 
-**[sugestão]** Na metade da vida, cada um fala de novo: "Isso aí é aquecimento! Eu quero, eu posso!" (Cariri), "Tem corte para todo mundo. Para você, tem dois!" (Tarkrysio), "Dor nas costas? Eu também tenho. E olha eu aqui." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte reais e não encheu? Chama o gerente!" (Seu Completa), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "ERRO 0xE8. DESLIGUE E LIGUE O MUNDO DE NOVO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
+**[sugestão]** Na metade da vida, cada um fala de novo: "Isso aí é aquecimento! Eu quero, eu posso!" (Cariri), "Já cortei a escola, o giz e a merenda. Falta você." (Tarkrysio), "Dor nas costas? Eu também tenho. E olha eu aqui." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte anos me servindo, e eu continuo vazio!" (Seu Completa), "Não foi a conexão. Sempre foi você." (Rito Jogos), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "ERRO 0xE8. DESLIGUE E LIGUE O MUNDO DE NOVO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
 
 **Cariri** (Pedro): "Você tem elo, mas e shape? Tá tendo?"
 - **Creize, Creize!:** atordoa por 1 turno.
 - **Islaicedi:** desliza e joga gelo. Deixa com Frost: o herói recebe 10% a mais de dano.
 - **Eu quero, eu posso:** canaliza um raio de energia e causa bastante dano.
 
-**Tarkrysio** (Dodo): "Você não merece o salário que o Taxad te deu, agora sofra!"
+**Tarkrysio** (Dodo): "Você não merece nem o que te deram. Agora sofra."
 - **Corte Salarial:** um tapa. 15% de dano e leva 20% das moedas.
-- **Marreta de Valores:** uma marreta vermelha e amarela de brinquedo. 30% de dano e leva 5% das moedas.
-- **Invocação do Tigrinho:** joga um tigre no herói. 20% de dano e leva 20% das moedas.
+- **Marreta do Confisco:** uma marreta vermelha e dourada, com pontas de ferro. 30% de dano e leva 5% das moedas.
+- **Fome do Tigre:** solta o tigre no herói. 20% de dano e leva 20% das moedas.
 
 **Vraunelas** (Serginho): "Você está bem apto para trabalhar, pode voltar para o seu trabalho!"
 - **Perícia Negada:** joga uma carteira de trabalho. 35% de dano.
@@ -99,10 +101,9 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - **Mokutoco: Floresta de Farpas:** espinhos e estacas de madeira. Sangramento de 20% da vida.
 - **Mil Tapas de Tora:** uma estátua de mil mãos estapeia o herói. 45% de dano.
 
-**Rito Jogos** (Daniel): "Tá tiltadinho?", "Solado, maluco!", "Chora, noob!"
-- Mais provocações **[sugestão]**: "Reporta o jungle!", "Seu ping está ótimo. O problema é você.", "Quer revanche? Compra uma skin."
+**Rito Jogos** (Daniel): "Todas as suas noites foram minhas. Falta a última."
 - **Restrição:** 15% de dano e deixa o Daniel um turno sem poder agir.
-- **Chora Noob:** 20% de dano, e o próximo golpe dela sai 25% mais forte.
+- **Colheita de Lágrimas:** 20% de dano, e o próximo golpe dela sai 25% mais forte.
 - **Juízo Final:** avisado um turno antes. 30% de dano, ou 50% se o Daniel usar o Carry.
 
 **Bolsolauro** (Mauricio): "Toma esse 22 no peito!", "Comunistinha safado!", "Esquerdalha!", "Seu socialista metido a filósofo!"
@@ -110,10 +111,10 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - **Esquerdalha:** 10% de dano e deixa o herói tonto por 2 turnos: os ataques dele saem 25% mais fracos.
 - **Comunistinha:** avisado um turno antes. 40% de dano.
 
-**Seu Completa** (Binga): "Completa aí, mas só vinte reais!"
-- **Confere o Óleo:** 15% de dano, e o Binga perde uma ação no turno seguinte.
-- **Tá Mais Barato no Outro Posto:** 20% de dano, e o próximo golpe do Binga sai 25% mais fraco.
-- **Quero Falar com o Gerente:** avisado um turno antes. 40% de dano.
+**Seu Completa** (Binga): "Completa. E não para enquanto eu não mandar."
+- **Óleo nos Pulmões:** 15% de dano, e o Binga perde uma ação no turno seguinte.
+- **Desprezo:** 20% de dano, e o próximo golpe do Binga sai 25% mais fraco.
+- **Encher Até Transbordar:** avisado um turno antes. 40% de dano.
 
 **Tonho Strala** (Gustavo) **[sugestão]**: "Sumiu, hein, Gustavo? Vim trazer um abraço e a conta."
 - **Juros do Dia:** 15% de dano e leva 15% das moedas.

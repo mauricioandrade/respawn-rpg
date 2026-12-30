@@ -27,7 +27,7 @@ hero_texts = Dictionary[StringName, String]({
 script = ExtResource("2")
 speaker = ExtResource("aviso")
 hero_texts = Dictionary[StringName, String]({
-&"binga": "Seu Completa avisa quando vai chamar o gerente. Defenda. O Confere o Óleo custa uma ação do turno seguinte.",
+&"binga": "Seu Completa avisa quando vai Encher Até Transbordar. Defenda. O Óleo nos Pulmões custa uma ação do turno seguinte.",
 &"dodo": "Tarkrysio leva as suas moedas a cada golpe, e se cura com elas. Defender segura a carteira.",
 &"daniel": "Rito Jogos anuncia o Juízo Final. Não use o Carry nesse turno: ela bate muito mais forte.",
 &"gustavo": "Venceu Hoje dói mais se a sua Dívida estiver alta. Pague um pouco antes, ou defenda.",
