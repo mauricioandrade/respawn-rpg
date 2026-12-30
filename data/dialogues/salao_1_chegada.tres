@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Próximo! Anda, que a fila hoje dobrou a eternidade."
+text = "Próximo. A fila de hoje dobrou a eternidade."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

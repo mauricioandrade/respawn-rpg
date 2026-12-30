@@ -26,7 +26,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "E, por favor, cuidado com fogo. O último herói acendeu um cigarro ali. Aquela mancha é ele."
+text = "Cuidado com o fogo. O último herói acendeu uma chama aqui. A mancha no chão é tudo o que restou."
 
 [resource]
 script = ExtResource("1")

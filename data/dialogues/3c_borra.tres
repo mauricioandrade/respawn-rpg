@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "O fundo do tanque passou cem anos sem limpeza. Ele criou olhos. Depois, opinião."
+text = "O fundo do tanque passou cem anos no escuro. Primeiro ele criou olhos. Depois, fome."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

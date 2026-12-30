@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "O dragão bebeu a gasolina da bomba inteira e pegou no sono. Você cutucou."
+text = "O dragão bebeu a bomba até secar e dormiu sobre os ossos. O seu passo o acordou."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

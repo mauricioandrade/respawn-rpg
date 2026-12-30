@@ -27,7 +27,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Senha 9.999.999, guichê... Ah, é você. Passou na frente de cem anos de fila. Parabéns."
+text = "Senha 9.999.999. É você. Cem anos de mortos na fila, e você passou por todos eles."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")

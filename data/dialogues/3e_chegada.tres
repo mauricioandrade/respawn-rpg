@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Freguês! Filial três. Promoção de verão: aqui é sempre verão."
+text = "Freguês. Terceira filial. Aqui a sede não passa, e a areia cobre quem para."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -26,7 +26,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Atrás da refinaria mora um Verme. Ele mergulha no óleo e ninguém acerta o bicho lá embaixo."
+text = "Atrás da refinaria mora um Verme. Ele mergulha no óleo, e lá embaixo nenhum golpe o alcança."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")

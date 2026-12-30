@@ -26,7 +26,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Eu te devolvo e preencho três formulários. Então capricha."
+text = "Vença, e eu devolvo você ao instante em que morreu. Falhe, e a fila ganha mais um nome."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")

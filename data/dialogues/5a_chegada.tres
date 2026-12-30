@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Castelo do Rei Demônio. Por dentro é uma firma. A mais antiga do mundo, e ninguém nunca foi embora no horário."
+text = "O castelo do Rei Demônio. Por dentro é uma firma, a mais antiga do mundo. Quem entra para trabalhar não sai."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

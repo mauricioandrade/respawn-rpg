@@ -113,7 +113,7 @@ func test_cogu_tells_each_part_once() -> void:
 func test_cogu_greets_the_hero_and_never_repeats_himself() -> void:
 	var talk: ShopTalk = load("res://data/shops/cogu.tres")
 	for hero: StringName in WorldRooms.HEROES:
-		assert_string_contains(talk.line_for_visit(0, hero, "Fulano"), "quero dizer")
+		assert_string_contains(talk.line_for_visit(0, hero, "Fulano"), "ah, é você")
 	var said: Array[String] = []
 	for visit: int in range(1, talk.greetings.size() * 2 + 1):
 		var line: String = talk.line_for_visit(visit, &"binga", "Binga")

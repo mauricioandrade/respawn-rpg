@@ -14,31 +14,31 @@ O capuz tapa a visão, e ele só reconhece o herói no meio da frase. `{nome}` �
 ### Na primeira loja, uma para cada herói
 | Herói | Fala do Cogu |
 |---|---|
-| Binga | Olá, estranh... quero dizer, Binga! Apaga isso aí. Metade do estoque pega fogo. |
-| Dodo | Olá, estranh... quero dizer, professor Dodo! Eu fiz a lição. Um lobo comeu. |
-| Daniel | Olá, estranh... quero dizer, Daniel! Não, não dá para pular esta conversa. |
-| Gustavo | Olá, estranh... quero dizer, Gustavo! Fiado, não. Não é pessoal. É um pouco pessoal. |
-| Serginho | Olá, estranh... quero dizer, Serginho! Não arruma o casaco. A bagunça tem método. |
-| Rael | Olá, estranh... quero dizer, Rael! Não estou te olhando assim. É o capuz. |
-| Mauricio | Olá, estranh... quero dizer, doutor Mauricio! Tenho nota de tudo. De quase tudo. |
-| Anderson | Olá, estranh... quero dizer, Anderson! O caixa travou. Não, não era a tomada. |
-| Pedro | Olá, estranh... quero dizer, Pedro! A mochila? Quarenta quilos. Faço série com ela, sim. |
+| Binga | Olá, estranh... ah, é você, Binga. Apague essa brasa. Metade do que eu carrego pega fogo. |
+| Dodo | Olá, estranh... ah, é você, professor Dodo. Quem ensina costuma cair primeiro. Fique atento. |
+| Daniel | Olá, estranh... ah, é você, Daniel. Ande devagar. Quem tem pressa aqui não chega. |
+| Gustavo | Olá, estranh... ah, é você, Gustavo. Fiado, não. Neste mundo, dívida também mata. |
+| Serginho | Olá, estranh... ah, é você, Serginho. Não mexa no casaco. Há coisas aí que mordem. |
+| Rael | Olá, estranh... ah, é você, Rael. Guarde bem esse coração. Aqui há bichos que sentem o cheiro. |
+| Mauricio | Olá, estranh... ah, é você, doutor Mauricio. A lei não chega até aqui. Só a minha palavra. |
+| Anderson | Olá, estranh... ah, é você, Anderson. Nem tudo o que quebra neste mundo quer conserto. |
+| Pedro | Olá, estranh... ah, é você, Pedro. A mochila pesa quarenta quilos. A estrada pesa mais. |
 
 ### Nas visitas seguintes, uma por vez, junto com as frases soltas que já existem
-1. Olá, estranh... quero dizer, {nome}! Chega mais. Hoje o casaco está cheio.
-2. Saudações, forast... opa, {nome}! É o capuz. Não enxergo nada daqui de dentro.
-3. É perigoso ir sozinho! Leva isto. Leva, mas paga, {nome}.
-4. Pssst. Ei, você. É, você, {nome}. Tem mais alguém aqui?
-5. Alto lá, viajan... ah, é {nome}. Pode passar. Pode comprar, também.
-6. O que vai levar, estr... {nome}! Desculpa. Está escrito assim no manual da franquia.
-7. Quanto tempo, estranh... {nome}! Cinco minutos? Para o caixa, foi uma eternidade.
-8. Bom dia, aventur... {nome}. A matriz manda chamar de aventureiro. Eu acho frio.
+1. Olá, estranh... ah, é você, {nome}. Chegue mais. Hoje o casaco está cheio.
+2. Saudações, forast... {nome}. O capuz me tapa a vista. Às vezes é melhor assim.
+3. É perigoso ir sozinho, {nome}. E você vai sozinho.
+4. Fale baixo, {nome}. Alguma coisa seguiu você até aqui?
+5. Alto lá, viajan... ah, é {nome}. Pode passar. O fogo já conhece você.
+6. O que vai levar, estr... {nome}? Escolha bem. A estrada não perdoa.
+7. Ainda de pé, estranh... {nome}. Eu tinha as minhas dúvidas.
+8. Você de novo, {nome}. Já foi mais longe do que a maioria.
 
 ### Ao comprar
 1. He, he, he... Obrigado, {nome}.
-2. Boa escolha. Eu diria isso de qualquer uma.
+2. Boa escolha. Que ela dure mais do que a luta.
 3. Sem troca, sem devolução, sem testemunha.
-4. Esse aí era o meu preferido. Todos são, até vender.
+4. Use antes que seja tarde. Muitos guardaram demais.
 
 ## O que ele vende
 ### 1. Para a bolsa: usa na luta
@@ -64,7 +64,7 @@ Come na hora e vale pelas próximas 4 lutas. Só uma por vez: comer outra troca 
 ### 3. Costura: melhora a lembrança da Terra
 Cada lembrança pode ser melhorada duas vezes, por 150 e depois por 350 moedas. Cada costura deixa o efeito dela perto de um terço maior, a partir da segunda loja. É o gasto grande do jogo e reforça a escolha de build.
 
-Ao costurar: "Pronto. Ficou melhor do que era. Se não ficou, também era melhor."
+Ao costurar: "Pronto. A linha aguenta. Agora falta você aguentar."
 
 ### 4. Peça única: uma por loja
 Compra uma vez e vale até o fim da campanha. Dá para voltar e comprar depois.

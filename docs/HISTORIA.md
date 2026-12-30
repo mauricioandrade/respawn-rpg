@@ -2,6 +2,9 @@
 
 O que está marcado com **[sugestão]** foi proposto para preencher lacunas e pode ser trocado.
 
+## Tom
+O mundo é sério, e só os nove heróis fazem graça. Monstros, narrador, Deus e Cogu falam a sério. Quanto mais sombrio o lugar, melhor funciona a piada de quem caiu ali.
+
 ## Prólogos
 Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas da Terra.
 
@@ -24,7 +27,7 @@ Cada campanha abre com o prólogo do herói escolhido, jogável, com as roupas d
 **Pedro Polises, a academia.** Personal trainer. Morre em um acidente no supino. Tudo em tom de comédia: o jogador corrige três alunos, e toda correção termina no mesmo conselho, nunca treinar pesado sem ajuda. Na hora dele, sozinho na academia, põe mais um disco. A tela corta e só se ouve a barra. O Deus: "Causa da morte: não seguiu o próprio conselho."
 
 ## O salão do Deus
-Um Deus com pressa e uma prancheta anuncia a classe e a regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio.
+Um Deus cansado, com uma prancheta, anuncia a classe e a regra: sobreviver, superar aquele mundo e derrotar o Rei Demônio.
 
 ## Por que cada um está sozinho [sugestão]
 O Deus errou a papelada e mandou cada um para uma cópia do mesmo mundo. Eles deixam rastros um para o outro: recado na lousa, adesivo do posto, nome no placar da torre. Também há um recado por região, da 1 à 4, que o herói lê e responde (`docs/FALAS.md`).

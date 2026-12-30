@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Freguês! Faz uns cem anos que não passa um vivo por aqui."
+text = "Freguês... Vivo. Faz cem anos que nenhum vivo chega até aqui."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -26,12 +26,12 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Sou o Cogu. A fogueira é de graça: descansa e guarda o jogo. Poção eu cobro."
+text = "Sou o Cogu. A fogueira é de quem precisa: descansa e guarda o jogo. A poção tem preço."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Depois das ruínas mora o Javali Flagelo. Se cair, você acorda aqui. Já vi acontecer."
+text = "Depois das ruínas mora o Javali Flagelo. Se cair, você acorda aqui. Nem todos tiveram coragem de voltar lá."
 
 [resource]
 script = ExtResource("1")

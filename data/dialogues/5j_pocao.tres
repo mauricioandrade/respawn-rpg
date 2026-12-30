@@ -28,7 +28,7 @@ text = "Trezentos anos, e ainda está gelada."
 [sub_resource type="Resource" id="fala_5"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Conta aberta há três séculos, e quem fechou foi um cogumelo. Vou precisar de um minuto."
+text = "Três séculos de conta aberta. Uma família inteira lembrou dele. Eu, não."
 
 [resource]
 script = ExtResource("1")

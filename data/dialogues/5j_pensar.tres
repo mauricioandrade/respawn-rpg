@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Sem pressa. Ele já esperou trezentos anos, eu espero mais um café."
+text = "Sem pressa. Ele esperou trezentos anos. Eu espero com você."
 
 [resource]
 script = ExtResource("1")

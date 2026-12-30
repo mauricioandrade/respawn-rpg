@@ -7,12 +7,12 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "O senhor quer saber por que eu abro loja onde não passa ninguém? Todo mundo quer."
+text = "O senhor quer saber por que eu abro loja onde não passa ninguém. É por causa de uma promessa."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "É tradição de família. Eu conto na próxima filial. É assim que se segura freguês."
+text = "Ela é mais velha do que eu. O resto eu conto na próxima filial. Chegue até lá."
 
 [resource]
 script = ExtResource("1")

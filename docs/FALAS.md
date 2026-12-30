@@ -158,7 +158,7 @@ Toca na primeira vez que o herói fala com o Cogu naquela loja, antes de ela abr
 
 | Filial | Fala do Cogu |
 |---|---|
-| 1, floresta | O senhor quer saber por que eu abro loja onde não passa ninguém? Todo mundo quer. / É tradição de família. Eu conto na próxima filial. É assim que se segura freguês. |
+| 1, floresta | O senhor quer saber por que eu abro loja onde não passa ninguém. É por causa de uma promessa. / Ela é mais velha do que eu. O resto eu conto na próxima filial. Chegue até lá. |
 | 2, escola | Quem começou foi o meu avô. Barraquinha na floresta, uma poção, um banquinho. / Um dia passou um freguês. Comprou a poção, pagou adiantado e disse: "Volto já." |
 | 3, deserto | O freguês do meu avô não voltou. Mas ele tinha pagado por duas. Levou só uma. / Aqui em casa, conta aberta é coisa séria. O meu avô foi atrás dele para entregar. |
 | 4, torre | Meu avô abria uma loja mais na frente, sempre. Depois, o meu pai. Agora, eu. / Cada filial é um lugar por onde o freguês passou. Eu só estou seguindo o caminho. |
@@ -174,7 +174,7 @@ Depois da vitória contra o Rei e antes da escolha do final, só para quem ouviu
 - Expedito: "A minha poção... Eu falei para o moço da barraquinha que voltava já."
 - Aviso: "O barbante ainda tem o nó de trezentos anos atrás. Ele desfaz com cuidado e guarda no bolso."
 - Expedito: "Trezentos anos, e ainda está gelada."
-- Deus: "Conta aberta há três séculos, e quem fechou foi um cogumelo. Vou precisar de um minuto."
+- Deus: "Três séculos de conta aberta. Uma família inteira lembrou dele. Eu, não."
 
 ### O que cada herói responde na última filial
 | Herói | Resposta |
@@ -192,19 +192,19 @@ Depois da vitória contra o Rei e antes da escolha do final, só para quem ouviu
 ### Frases soltas, ao abrir a loja
 Uma por visita, em ordem, sem repetir até acabarem.
 
-1. Freguês! Pode olhar. Olhar é de graça. Cheirar, eu cobro.
-2. A poção vermelha é a boa. As outras também são vermelhas.
-3. Aceito moeda. Osso eu parei de aceitar, dava briga.
-4. Está com uma cara de quem apanhou. Tenho uma coisa para isso. É a mesma de sempre.
-5. O sabor? Morango. Não tem morango neste mundo. Eu não faço perguntas.
-6. Teve promoção ontem. O senhor perdeu. Hoje é o preço de ontem.
-7. Um lobo entrou aqui e pediu desconto. Eu dei. Ele tinha bons argumentos.
-8. Se a poção vier borbulhando, é normal. Se vier cantando, devolve.
-9. Vendi uma para um esqueleto. Escorreu tudo. Não aceitei a devolução.
-10. O segredo do comércio é estar onde o freguês está. E o senhor está sempre em perigo.
+1. Freguês. Olhe com calma. Aqui, por enquanto, ninguém morre.
+2. A poção fecha a ferida. A cicatriz fica com você.
+3. Aceito moeda. Osso eu parei de aceitar. Os donos vinham buscar.
+4. Você está sangrando. Tenho uma coisa para isso.
+5. Não pergunte do que ela é feita. Beba e siga.
+6. Achei uma mochila na estrada. O dono não vai voltar para buscar.
+7. Um lobo rondou a loja a noite inteira. Ele também sabe esperar.
+8. Se a poção borbulhar, beba. Se ela sussurrar, jogue fora.
+9. Já vendi para mortos. Eles compram por hábito. É o que resta deles.
+10. Eu abro a loja onde há perigo. Por isso estou sempre no seu caminho.
 
-Ao tentar comprar sem moedas: "Está sem trocado? Senta aí. A fogueira ainda é de graça."
-Ao tentar comprar com a bolsa cheia: "Mais que isso não cabe. Eu queria vender, mas tenho princípios."
+Ao tentar comprar sem moedas: "Sem moeda, sem poção. Mas o fogo é de todos. Sente-se."
+Ao tentar comprar com a bolsa cheia: "Mais que isso não cabe. Peso demais também mata."
 
 ## O que ainda dá para mudar
 - Bordões, manias ou piadas internas de cada amigo.

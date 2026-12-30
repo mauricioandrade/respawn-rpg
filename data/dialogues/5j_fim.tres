@@ -29,7 +29,7 @@ text = "O relógio de ponto do castelo volta a andar."
 [sub_resource type="Resource" id="fala_5"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Achei. A ficha dele. Estava embaixo do pires do café. Trezentos anos embaixo do pires."
+text = "Achei a ficha dele. Estava embaixo de todas as outras. Trezentos anos, e eu não procurei."
 
 [sub_resource type="Resource" id="fala_6"]
 script = ExtResource("2")

@@ -5,19 +5,19 @@
 [resource]
 script = ExtResource("1")
 first_greetings = Dictionary[StringName, String]({
-&"binga": "Olá, estranh... quero dizer, Binga! Apaga isso aí. Metade do estoque pega fogo.",
-&"dodo": "Olá, estranh... quero dizer, professor Dodo! Eu fiz a lição. Um lobo comeu.",
-&"daniel": "Olá, estranh... quero dizer, Daniel! Não, não dá para pular esta conversa.",
-&"gustavo": "Olá, estranh... quero dizer, Gustavo! Fiado, não. Não é pessoal. É um pouco pessoal.",
-&"serginho": "Olá, estranh... quero dizer, Serginho! Não arruma o casaco. A bagunça tem método.",
-&"rael": "Olá, estranh... quero dizer, Rael! Não estou te olhando assim. É o capuz.",
-&"mauricio": "Olá, estranh... quero dizer, doutor Mauricio! Tenho nota de tudo. De quase tudo.",
-&"anderson": "Olá, estranh... quero dizer, Anderson! O caixa travou. Não, não era a tomada.",
-&"pedro": "Olá, estranh... quero dizer, Pedro! A mochila? Quarenta quilos. Faço série com ela, sim."
+&"binga": "Olá, estranh... ah, é você, Binga. Apague essa brasa. Metade do que eu carrego pega fogo.",
+&"dodo": "Olá, estranh... ah, é você, professor Dodo. Quem ensina costuma cair primeiro. Fique atento.",
+&"daniel": "Olá, estranh... ah, é você, Daniel. Ande devagar. Quem tem pressa aqui não chega.",
+&"gustavo": "Olá, estranh... ah, é você, Gustavo. Fiado, não. Neste mundo, dívida também mata.",
+&"serginho": "Olá, estranh... ah, é você, Serginho. Não mexa no casaco. Há coisas aí que mordem.",
+&"rael": "Olá, estranh... ah, é você, Rael. Guarde bem esse coração. Aqui há bichos que sentem o cheiro.",
+&"mauricio": "Olá, estranh... ah, é você, doutor Mauricio. A lei não chega até aqui. Só a minha palavra.",
+&"anderson": "Olá, estranh... ah, é você, Anderson. Nem tudo o que quebra neste mundo quer conserto.",
+&"pedro": "Olá, estranh... ah, é você, Pedro. A mochila pesa quarenta quilos. A estrada pesa mais."
 })
-greetings = Array[String](["Olá, estranh... quero dizer, {nome}! Chega mais. Hoje o casaco está cheio.", "Saudações, forast... opa, {nome}! É o capuz. Não enxergo nada daqui de dentro.", "É perigoso ir sozinho! Leva isto. Leva, mas paga, {nome}.", "Pssst. Ei, você. É, você, {nome}. Tem mais alguém aqui?", "Alto lá, viajan... ah, é {nome}. Pode passar. Pode comprar, também.", "O que vai levar, estr... {nome}! Desculpa. Está escrito assim no manual da franquia.", "Quanto tempo, estranh... {nome}! Cinco minutos? Para o caixa, foi uma eternidade.", "Bom dia, aventur... {nome}. A matriz manda chamar de aventureiro. Eu acho frio."])
-lines = Array[String](["Freguês! Pode olhar. Olhar é de graça. Cheirar, eu cobro.", "A poção vermelha é a boa. As outras também são vermelhas.", "Aceito moeda. Osso eu parei de aceitar, dava briga.", "Está com uma cara de quem apanhou. Tenho uma coisa para isso. É a mesma de sempre.", "O sabor? Morango. Não tem morango neste mundo. Eu não faço perguntas.", "Teve promoção ontem. O senhor perdeu. Hoje é o preço de ontem.", "Um lobo entrou aqui e pediu desconto. Eu dei. Ele tinha bons argumentos.", "Se a poção vier borbulhando, é normal. Se vier cantando, devolve.", "Vendi uma para um esqueleto. Escorreu tudo. Não aceitei a devolução.", "O segredo do comércio é estar onde o freguês está. E o senhor está sempre em perigo."])
-thanks = Array[String](["He, he, he... Obrigado, {nome}.", "Boa escolha. Eu diria isso de qualquer uma.", "Sem troca, sem devolução, sem testemunha.", "Esse aí era o meu preferido. Todos são, até vender."])
-stitch_thanks = "Pronto. Ficou melhor do que era. Se não ficou, também era melhor."
-no_coins = "Está sem trocado? Senta aí. A fogueira ainda é de graça."
-full_bag = "Mais que isso não cabe. Eu queria vender, mas tenho princípios."
+greetings = Array[String](["Olá, estranh... ah, é você, {nome}. Chegue mais. Hoje o casaco está cheio.", "Saudações, forast... {nome}. O capuz me tapa a vista. Às vezes é melhor assim.", "É perigoso ir sozinho, {nome}. E você vai sozinho.", "Fale baixo, {nome}. Alguma coisa seguiu você até aqui?", "Alto lá, viajan... ah, é {nome}. Pode passar. O fogo já conhece você.", "O que vai levar, estr... {nome}? Escolha bem. A estrada não perdoa.", "Ainda de pé, estranh... {nome}. Eu tinha as minhas dúvidas.", "Você de novo, {nome}. Já foi mais longe do que a maioria."])
+lines = Array[String](["Freguês. Olhe com calma. Aqui, por enquanto, ninguém morre.", "A poção fecha a ferida. A cicatriz fica com você.", "Aceito moeda. Osso eu parei de aceitar. Os donos vinham buscar.", "Você está sangrando. Tenho uma coisa para isso.", "Não pergunte do que ela é feita. Beba e siga.", "Achei uma mochila na estrada. O dono não vai voltar para buscar.", "Um lobo rondou a loja a noite inteira. Ele também sabe esperar.", "Se a poção borbulhar, beba. Se ela sussurrar, jogue fora.", "Já vendi para mortos. Eles compram por hábito. É o que resta deles.", "Eu abro a loja onde há perigo. Por isso estou sempre no seu caminho."])
+thanks = Array[String](["He, he, he... Obrigado, {nome}.", "Boa escolha. Que ela dure mais do que a luta.", "Sem troca, sem devolução, sem testemunha.", "Use antes que seja tarde. Muitos guardaram demais."])
+stitch_thanks = "Pronto. A linha aguenta. Agora falta você aguentar."
+no_coins = "Sem moeda, sem poção. Mas o fogo é de todos. Sente-se."
+full_bag = "Mais que isso não cabe. Peso demais também mata."

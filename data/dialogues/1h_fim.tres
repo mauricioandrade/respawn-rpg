@@ -8,7 +8,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Javali Flagelo, baixa confirmada. Olha só, alguém trabalhando direito."
+text = "O Javali Flagelo caiu. Há cem anos ninguém riscava um nome desta lista."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
@@ -27,12 +27,12 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Falta o resto do mundo. O portão da vila abriu sozinho. Eu não perguntaria por quê."
+text = "Falta o resto do mundo. O portão da vila abriu sozinho. Isso nunca é bom sinal."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Fim da região 1. Obrigado por jogar! Dá para continuar andando por aqui."
+text = "Fim da região 1. O caminho segue pelo portão da vila. Dá para continuar andando por aqui."
 
 [resource]
 script = ExtResource("1")

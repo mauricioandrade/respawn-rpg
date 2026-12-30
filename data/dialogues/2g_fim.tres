@@ -27,12 +27,12 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Cem anos de alunos liberados de uma vez. Minha fila de atendimento vai até a lua."
+text = "Cem anos de almas presas, soltas de uma vez. Hoje a fila dos mortos dobrou."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "O portão dos fundos abriu. Lá fora o chão é preto. Não acenda nada. É sério, Binga ou não."
+text = "O portão dos fundos abriu. Lá fora o chão é preto. Não acenda nada. Eu não vou avisar de novo."
 
 [resource]
 script = ExtResource("1")

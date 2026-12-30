@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="fala_1"]
 script = ExtResource("2")
 speaker = ExtResource("cogu")
-text = "Freguês! Filial quatro. Morto não come, mas o ponto é ótimo: ninguém vai embora."
+text = "Freguês. Quarta filial. Aqui ninguém compra nada. Mas alguém precisa deixar uma luz acesa."
 
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")

@@ -26,7 +26,7 @@ text = "Ele lê o enunciado. Lê de novo. E fecha a apostila."
 [sub_resource type="Resource" id="fala_5"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Mauricio tira os óculos. É a primeira vez no jogo inteiro."
+text = "Mauricio tira os óculos. É a primeira vez que alguém vê os olhos dele."
 
 [sub_resource type="Resource" id="fala_6"]
 script = ExtResource("2")

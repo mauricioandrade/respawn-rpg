@@ -26,7 +26,7 @@ hero_texts = Dictionary[StringName, String]({
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("deus")
-text = "Tem uma diretora lá dentro que não aceita férias. Nem a própria morte."
+text = "Só a diretora ficou. Nem a morte conseguiu tirá-la de lá."
 
 [resource]
 script = ExtResource("1")
