@@ -42,7 +42,7 @@ ailment = SubResource("mal_serra")
 [sub_resource type="Resource" id="floresta_de_farpas"]
 script = ExtResource("2")
 id = &"floresta_de_farpas"
-display_name = "Mokutoco: Floresta de Farpas"
+display_name = "Floresta de Farpas"
 effect = ExtResource("fx_floresta_de_farpas")
 life_ratio = 0.05
 ailment = SubResource("mal_farpas")
@@ -50,7 +50,7 @@ ailment = SubResource("mal_farpas")
 [sub_resource type="Resource" id="mil_tapas"]
 script = ExtResource("2")
 id = &"mil_tapas"
-display_name = "Mil Tapas de Tora"
+display_name = "Mil Mãos da Mata"
 effect = ExtResource("fx_mil_tapas")
 life_ratio = 0.45
 is_heavy = true
@@ -66,7 +66,7 @@ life_ratio = 0.004
 script = ExtResource("4")
 life_ratio = 1.0
 moves = Array[ExtResource("2")]([SubResource("galhada"), SubResource("cega_a_serra"), SubResource("galhada"), SubResource("floresta_de_farpas"), SubResource("galhada"), SubResource("mil_tapas")])
-announcement = "Você cortou muitos dos meus descendentes, agora você vai pagar!"
+announcement = "Você derrubou os meus filhos, um por um. Agora é a sua vez."
 
 [sub_resource type="Resource" id="fase_2"]
 script = ExtResource("4")

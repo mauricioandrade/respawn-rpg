@@ -12,9 +12,9 @@ hero_texts = Dictionary[StringName, String]({
 &"binga": "Seu Completa: \"Chega. Pode desligar a bomba.\"",
 &"dodo": "Tarkrysio: \"Não sobrou... nada para cortar...\"",
 &"daniel": "Rito Jogos: \"Você venceu. E ninguém estava olhando.\"",
-&"gustavo": "Tonho Strala: \"Tá quitado, Gustavo. O abraço eu ainda devo.\"",
-&"serginho": "Vraunelas: \"Ai, minhas costas. Alguém me dá um atestado?\"",
-&"rael": "Tokinho: \"Então planta uma. Só uma. Já serve.\"",
+&"gustavo": "Tonho Strala: \"Está quitado, Gustavo. Pode ir...\"",
+&"serginho": "Vraunelas: \"Não pode ser... Eu assinei a sua ficha sem nem olhar.\"",
+&"rael": "Tokinho: \"Então plante uma. Só uma. Já basta.\"",
 &"mauricio": "Bolsolauro: \"Vou recorrer.\"",
 &"anderson": "Hepson: \"PRONTO PARA IMPRIMIR. TARDE DEMAIS.\"",
 &"pedro": "Cariri: \"Tá tendo shape, sim. Respeito.\""

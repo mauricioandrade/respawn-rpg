@@ -31,7 +31,7 @@ hero_texts = Dictionary[StringName, String]({
 &"dodo": "Tarkrysio leva as suas moedas a cada golpe, e se cura com elas. Defender segura a carteira.",
 &"daniel": "Rito Jogos anuncia o Juízo Final. Não use o Carry nesse turno: ela bate muito mais forte.",
 &"gustavo": "Venceu Hoje dói mais se a sua Dívida estiver alta. Pague um pouco antes, ou defenda.",
-&"serginho": "Vraunelas avisa a Perícia Negada e a dívida do INSS. Defenda, e guarde uma ação para o turno depois da bronca.",
+&"serginho": "Vraunelas avisa a Perícia Negada e a Dívida de uma Vida. Defenda, e guarde uma ação para o turno depois da bronca.",
 &"rael": "Depois da Serra Cega, a Serrada não tira nada. As habilidades ainda cortam.",
 &"mauricio": "Rachadinha continua doendo no fim do turno. O Habeas Corpus limpa. A Comunistinha é avisada: defenda.",
 &"anderson": "Cartucho Não Original esvazia a sua tinta mais cheia. Imprimir Tudo é avisado: defenda.",

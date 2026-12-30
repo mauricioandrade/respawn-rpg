@@ -1,4 +1,4 @@
-"""Seis dos nove generais demonio (regiao 5) em 128x96 (pe em y=91), virados para a direita. Os outros tres estao em generais_grandes.py.
+"""Tres dos nove generais demonio (regiao 5) em 128x96 (pe em y=91), virados para a direita. Os outros seis estao em generais_grandes.py.
 Folha de batalha 768x96: 2 quadros de guarda, 3 de ataque, 1 de dano.
 Uso: python3 tools/generais.py [pasta de saida]"""
 import os, sys, math
@@ -64,92 +64,6 @@ def boca(g,k=1.0,sorriso=0,r='coal'):
 def chifrinhos(g,r='bone',k=.72,y=-11): c=g.c; x,h=g.h; chifre(c,x+8,h+y,1,k,r,.2); chifre(c,x-6,h+y-1,-1,k,r,.7)
 def cabelo(g,pts,r,q=.6,b=4): c,(x,y)=g.c,g.h; return c.f([(x+a,y+d) for a,d in pts],r,q,b)
 def moeda(c,x,y,k=2.6): c.e(x,y,k,k,'au',.8,2); c.px(x,y,'au',1)
-
-# ---------- Gustavo: Tonho Strala, o agiota ----------
-def tonho(i):
-    g=G(i,1.0,{0:dict(m=(19,9),a=2),1:dict(m=(19,10),a=4),2:dict(m=(-13,-8),a=-150),5:dict(m=(17,8),a=40)}); c=g.c; o,q=g.o,g.q
-    pernas(g,'marinho');
-    # mala de dinheiro atras
-    b=g.n; c.f([(b[0]-13,b[1]+3),(b[0]+7,b[1]+3),(b[0]+8,b[1]+17),(b[0]-13,b[1]+17)],'pelo',.4,4,False); c.l([(b[0]-13,b[1]+9),(b[0]+8,b[1]+9)],1.2,'pelo',0); c.f([(b[0]-10,b[1]+5),(b[0]-3,b[1]+2),(b[0]+1,b[1]+4),(b[0]-6,b[1]+7)],'slm',.8,2,False); c.px(b[0]-3,b[1]+9,'au',4); c.px(b[0]-2,b[1]+9,'au',4)
-    braco(g,(o[0]-11,o[1]-2),b,'marinho',4.8,'claro',-.5,2,'lin')
-    paleto(g,'marinho','lin','cob',True,-.3); gravata(g,'verm','ama')
-    c.l([(o[0]-9,o[1]+2),(o[0]-5,o[1]+1)],1.4,'verm',3)
-    rosto(g,'claro',1.0,'lin','hrD'); boca(g,sorriso=1); hx,hy=g.h; chifrinhos(g,'dem',.62)
-    # cavanhaque desenhado
-    c.l([(hx+2,hy+4.8),(hx+6.6,hy+3.8),(hx+11,hy+4.6)],1.6,'hrD',1); c.f([(hx+3,hy+9.4+g.j*.3),(hx+9,hy+9+g.j*.3),(hx+8,hy+13.6),(hx+5.4,hy+15),(hx+3,hy+13)],'hrD',.7,2); c.px(hx+1,hy+7,'hrD',1); c.l([(hx-8,hy+5),(hx-2,hy+10.6)],1.2,'hrD',2)
-    # oculos escuros de aro
-    if not g.dor:
-        for a,w in((hx+1.8,4),(hx+9,3.4)): c.f([(a-w,hy-4),(a+w,hy-4),(a+w-.4,hy+1),(a-w+1,hy+1.6)],'au',.9,2,False); c.f([(a-w+1,hy-3),(a+w-1,hy-3),(a+w-1.4,hy+.4),(a-w+2,hy+.8)],'lea',.4,2,False); c.px(a-1,hy-2,'au',4)
-        c.l([(hx-10,hy-3),(hx-2,hy-3)],1,'au',3)
-    cabelo(g,[(-12,2),(-14,-6),(-11,-14),(-6,-18),(-2,-16),(3,-21),(6,-17),(12,-17),(12,-10),(7,-11),(1,-9),(-5,-10),(-8,-4),(-9,2)],'hrD',.9,5)
-    # caderneta de cobranca e taco
-    X=g.m; barra(c,*X,g.a-62,-10,26,1.8,3.4,'tora',.7); e=pol(*X,g.a-62,20); c.l([pol(*e,g.a+28,-3),pol(*e,g.a+28,3)],1.2,'tora',1)
-    braco(g,(o[0]+(9 if not g.atras else -10),o[1]-3),X,'marinho',5,'claro',.4,5 if not g.atras else 1,'lin');
-    for t in(-1,1.5): c.px(X[0]+t,X[1]+1,'au',4)
-    if i==3:
-        for k in range(3): c.f([(X[0]+13+k*5,X[1]-15+k*9),(X[0]+20+k*5,X[1]-17+k*9),(X[0]+21+k*5,X[1]-12+k*9),(X[0]+14+k*5,X[1]-10+k*9)],'pap',.8,1,False); c.l([(X[0]+15+k*5,X[1]-13+k*9),(X[0]+19+k*5,X[1]-14+k*9)],1,'crm',2)
-    return c.out()
-
-# ---------- Serginho: Vraunelas, o perito ----------
-def vraunelas(i):
-    g=G(i,.94,{0:dict(m=(23,-3),l=1),1:dict(m=(23,-2),l=1),2:dict(m=(25,-9)),3:dict(m=(24,-4)),4:dict(m=(21,6))}); c=g.c; o,q=g.o,g.q
-    pernas(g,'terno',w=4.4)
-    b=g.n; braco(g,(o[0]-10,o[1]-2),b,'ave',4.4,'velho',-.6,2)
-    c.f([(b[0]-10,b[1]-6),(b[0]+4,b[1]-8),(b[0]+7,b[1]+9),(b[0]-7,b[1]+11)],'pelo',.4,3,False); c.f([(b[0]-8,b[1]-3),(b[0]+3,b[1]-5),(b[0]+5,b[1]+6),(b[0]-5,b[1]+8)],'pap',.7,2,False); c.l([(b[0]-5,b[1]+1),(b[0]+2,b[1]+4)],2,'crm',3); c.l([(b[0]-3,b[1]-2),(b[0]+1,b[1]-2.6)],1,'coal',2)
-    # camisa listrada
-    k=.95; m=c.f([(o[0]-13,o[1]-6),(o[0]-2,o[1]-10),(o[0]+12,o[1]-6),(o[0]+12,o[1]+6),(q[0]+10,q[1]+3),(q[0]-10,q[1]+3),(o[0]-13,o[1]+7)],'ave',.2,11)
-    for a in range(-11,13,3): c.l([(o[0]+a,o[1]-8),(q[0]+a*.85,q[1]+3)],1,'noite',4,m)
-    c.l([(o[0]+4,o[1]-6),(q[0]+3,q[1]+2)],1.2,'ave',1,m);
-    for d in(0,6,12): c.px(o[0]+5,o[1]+d,'lin',1)
-    c.f([(o[0]-3,o[1]-11),(o[0]-6,o[1]-5),(o[0]+3,o[1]-4)],'ave',1.2,2,False); c.f([(o[0]+8,o[1]-11),(o[0]+11,o[1]-5),(o[0]+4,o[1]-4)],'ave',.9,2,False)
-    c.l([(q[0]-10,q[1]+2),(q[0]+10,q[1]+2)],2.6,'lea',2); c.px(q[0]+3,q[1]+2,'au',4)
-    # estetoscopio
-    c.l(curva4([(o[0]-5,o[1]-7),(o[0]-4,o[1]+4),(o[0]+2,o[1]+9),(o[0]+7,o[1]+5),(o[0]+9,o[1]-6)]),1.6,'coal',2); c.e(o[0]+2,o[1]+12,2.6,2.6,'st',.9,2)
-    rosto(g,'velho',1.02,'lin','gris'); boca(g,sorriso=-1); hx,hy=g.h; chifrinhos(g,'dem',.62,-10)
-    c.flat(c.poly([(hx-3,hy-11),(hx+3,hy-11.6),(hx+1,hy-9),(hx-3,hy-8.4)]),'velho',5)
-    for d in(-7.6,-6): c.l([(hx+2,hy+d),(hx+8,hy+d)],1,'velho',2)
-    c.l([(hx,hy+3),(hx+1.6,hy+6)],1,'velho',1); c.l([(hx,hy+1.6),(hx+3.6,hy+2)],1,'velho',2)
-    cabelo(g,[(-8,6),(-13,4),(-14,-4),(-11,-9),(-8,-7),(-9,-2),(-7,1)],'gris',1,3)
-    X=g.m; braco(g,(o[0]+9,o[1]-2),X,'ave',4.8,'velho',.6,7 if i in(0,1,2) else 4)
-    if i!=5:
-        a=-85 if i<3 else (-8 if i==3 else 25); c.limb(X,pol(*X,a,8),1.5,1.3,'velho',1)
-    if i in(3,4):   # carteira de trabalho
-        z=(X[0]+(20 if i==3 else 17),X[1]+(-1 if i==3 else 10)); barra(c,*z,-18 if i==3 else 30,-7,7,9,9,'cob',.5); barra(c,*z,-18 if i==3 else 30,-1,3,4,4,'au',.8)
-    return c.out()
-
-# ---------- Rael: Tokinho, o boneco de toras ----------
-def tora(c,a,b,w,q=0):
-    d=math.degrees(math.atan2(b[1]-a[1],b[0]-a[0])); n=d+90; m=c.f([pol(*a,n,w),pol(*b,n,w*.94),pol(*b,n,-w*.94),pol(*a,n,-w)],'tora',q,w*1.1,False)
-    c.l([pol(*lerp(a,b,.15),n,w*.3),pol(*lerp(a,b,.8),n,w*.4)],1,'tora',1,m); c.l([pol(*lerp(a,b,.3),n,-w*.4),pol(*lerp(a,b,.9),n,-w*.25)],1,'tora',1,m); return m
-def tokinho(i):
-    g=G(i,1.0,{0:dict(m=(20,-3),n=(-17,-2),p=(14,-16)),1:dict(m=(20,-2),n=(-17,-1),p=(14,-16)),2:dict(m=(-13,-7),n=(-17,2),p=(15,-16)),3:dict(m=(29,-3),n=(-17,-1),p=(20,-20)),4:dict(m=(23,10),n=(-17,-3),p=(19,-19)),5:dict(m=(17,-9),n=(-17,-6),p=(9,-16))}); c=g.c; o,q,s=g.o,g.q,g.s
-    def punho(p,k,de):
-        e=(p[0]-2,p[1]+3); elos(c,[e,(e[0]-3-s*.4,e[1]+8),(e[0]-1-s*.8,e[1]+15),(e[0]-5-s,e[1]+21)],2,'st'); z=c.e(*p,k,k,'st',.2,k);
-        for a,b in((-2,1),(2,-3),(3,2),(-3,-3)): c.px(p[0]+a,p[1]+b,'tq',2)
-    n=g.n; tora(c,(o[0]-9,o[1]-3),((o[0]-9+n[0])/2-5,(o[1]+n[1])/2+7),4,-.8); tora(c,((o[0]-9+n[0])/2-5,(o[1]+n[1])/2+7),n,3.8,-.6); punho(n,6.4,0)
-    for d,k in((g.P['p'][0],-.9),(g.P['p'][1],0)):
-        u=(q[0]+(6 if k else -6),q[1]+3); j=((u[0]+q[0]+d)/2+(4 if d>0 else -1),(u[1]+84)/2); c.e(*j,4,4,'tora',k-.8,3); tora(c,u,(lerp(u,j,.86)),5.6,k+.2); tora(c,lerp(j,(q[0]+d,85),.16),(q[0]+d,85),4.8,k+.2)
-        c.f([(q[0]+d-6,91),(q[0]+d-5,86),(q[0]+d+1,83.4),(q[0]+d+8,86),(q[0]+d+10,91)],'tora',k+.6,4); c.l([(q[0]+d+3,86),(q[0]+d+5,91)],1,'tora',1)
-    # tronco
-    t=(o[0]+1,o[1]-9); m=c.f([(t[0]-12,t[1]),(t[0]+12,t[1]),(q[0]+12,q[1]+4),(q[0],q[1]+7),(q[0]-12,q[1]+4)],'tora',.3,12,False); c.flat(c.ell(t[0],t[1],12,3),'tora',4); c.flat(c.ell(t[0],t[1],8,1.8),'tora',3)
-    for a,b,h in((-7,5,18),(-2,3,22),(3,6,14),(8,4,20)): c.l([(o[0]+a,o[1]+b-6),(o[0]+a+1,o[1]+b+h*.4-6),(q[0]+a-.6,o[1]+b+h-8)],1,'tora',1,m)
-    c.e(o[0]+4,o[1]+8,4,5,'tora',-.8,3); c.e(o[0]+4,o[1]+8,2,2.6,'tora',.5,2)
-    elos(c,[(o[0]-12,o[1]+3),(o[0]-2,o[1]+13),(o[0]+6,o[1]+15),(q[0]+12,q[1]-6)],2.3)
-    # cabeca: toco com broto
-    hx,hy=g.h; a=math.radians(-8+g.P['l']); f=lambda *p:[(hx+x*math.cos(a)-y*math.sin(a),hy+x*math.sin(a)+y*math.cos(a)) for x,y in p]
-    m=c.f(f((-10,-11),(11,-11),(11,10),(1,12),(-10,10)),'tora',.5,10,False); z=f((.5,-11))[0]; c.flat(c.ell(*z,10.6,3.4,a),'tora',5); c.flat(c.ell(*z,6.6,2,a),'tora',3); c.flat(c.ell(*z,2.6,.9,a),'tora',5)
-    for x in(-7,0,7): c.l(f((x,-7),(x+1,8)),1,'tora',2,m)
-    for x in(1,8.4):
-        p=f((x,-2))[0]
-        if g.dor: xis(c,*p,2.4)
-        else: c.flat(c.ell(*p,3.6,3.2),'verm',2); c.flat(c.ell(*p,2.5,2.2),'brs',2); c.flat(c.ell(*p,1.2,1.1),'brs',5)
-    if not g.dor and g.bravo: c.l(f((-3,-7),(4,-4)),1.6,'tora',0); c.l(f((6,-4),(12,-6.6)),1.6,'tora',0)
-    p=f((5.6,5))[0]; c.e(p[0],p[1],3.2+g.j*.2,2.6+g.j*.4,'tora',.9,2); c.flat(c.ell(p[0]+.6,p[1],1.5+g.j*.2,1.2+g.j*.4),'coal',0)
-    w=(z[0]-s*.5,z[1]-9); c.l([z,w],1.6,'slm',2); c.f([w,(w[0]-7,w[1]-1),(w[0]-9,w[1]-6),(w[0]-2,w[1]-4)],'slm',1,2); c.f([w,(w[0]+4,w[1]-6),(w[0]+10,w[1]-6),(w[0]+6,w[1]-.6)],'slm',1.4,2)
-    X=g.m; om=(o[0]+(11 if not g.atras else -9),o[1]-3); cot=((om[0]+X[0])/2+(2 if i<2 else 0),(om[1]+X[1])/2+(8 if i in(0,1,5) else 2)); tora(c,om,cot,4.6,.4); tora(c,cot,X,4.2,.6); punho(X,7.4,1)
-    if i==3:
-        for k in range(4): b=(X[0]+9+k*4,X[1]-8+k*5); c.f([(b[0]-3,b[1]-1.6),(b[0]+7,b[1]),(b[0]-3,b[1]+1.6)],'tora',1.2,1,False)
-    return c.out()
 
 # ---------- Mauricio: Bolsolauro ----------
 def bolsolauro(i):
@@ -258,7 +172,7 @@ def expedito(i):
     if i==2: c.e(X[0]-3,X[1]+4,2.8,2.6,'au',1,2)
     return c.out()
 
-GENERAIS={'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho,'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
+GENERAIS={'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
 # O Expedito, depois da luta, tem so tres quadros e mora com os personagens do mapa.
 GENERAIS['expedito']=expedito
 def quadros(nome): return 3 if nome=='expedito' else 6

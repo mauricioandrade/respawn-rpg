@@ -22,14 +22,14 @@ ends_on_hit = true
 [sub_resource type="Resource" id="tapinha_nas_costas"]
 script = ExtResource("2")
 id = &"tapinha_nas_costas"
-display_name = "Tapinha nas Costas"
+display_name = "Mão no Ombro"
 effect = ExtResource("fx_tapinha_nas_costas")
 life_ratio = 0.18
 
 [sub_resource type="Resource" id="juros_do_dia"]
 script = ExtResource("2")
 id = &"juros_do_dia"
-display_name = "Juros do Dia"
+display_name = "Juros de Sangue"
 effect = ExtResource("fx_juros_do_dia")
 life_ratio = 0.15
 coin_ratio = 0.15
@@ -38,7 +38,7 @@ heal_per_theft = 0.02
 [sub_resource type="Resource" id="so_uma_conversinha"]
 script = ExtResource("2")
 id = &"so_uma_conversinha"
-display_name = "Só Uma Conversinha"
+display_name = "Ameaça Sussurrada"
 effect = ExtResource("fx_so_uma_conversinha")
 life_ratio = 0.2
 ailment = SubResource("mal_abalado")
@@ -56,7 +56,7 @@ punished_life_ratio = 0.45
 [sub_resource type="Resource" id="tapinha_nas_costas_extra"]
 script = ExtResource("2")
 id = &"tapinha_nas_costas_extra"
-display_name = "Tapinha nas Costas"
+display_name = "Mão no Ombro"
 effect = ExtResource("fx_tapinha_nas_costas")
 life_ratio = 0.004
 
@@ -64,7 +64,7 @@ life_ratio = 0.004
 script = ExtResource("4")
 life_ratio = 1.0
 moves = Array[ExtResource("2")]([SubResource("tapinha_nas_costas"), SubResource("juros_do_dia"), SubResource("tapinha_nas_costas"), SubResource("so_uma_conversinha"), SubResource("venceu_hoje")])
-announcement = "Sumiu, hein, Gustavo? Vim trazer um abraço e a conta."
+announcement = "Boa noite, seu Gustavo. Achou que morrer quitava?"
 
 [sub_resource type="Resource" id="fase_2"]
 script = ExtResource("4")

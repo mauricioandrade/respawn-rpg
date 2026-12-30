@@ -1,9 +1,8 @@
-"""Efeitos dos golpes dos generais demonio (regiao 5): gelo, estacas, mao de tora, carteira de trabalho e planeta.
+"""Efeitos dos golpes dos generais demonio (regiao 5): gelo, estacas e planeta. Os outros saem de generais_grandes.py.
 Uso: python3 tools/efeitos_generais.py [pasta de saida]"""
 from efeitos import *
 R['gel']=hexs('1c4a8c 3a8cec 8ccaff d2efff ffffff')
 R['tora']=hexs('2a140c 50281a 7e4628 aa6a3a d09858 f0cc90')
-R['cart']=hexs('0c1a4a 1c3a94 3a66d8 7aa4ff')
 def el(x,y,cx,cy,a,b): return ((x-cx)/a)**2+((y-cy)/b)**2<1
 def gelo(i):
     """lascas de gelo correm pelo chao e estouram para cima"""
@@ -23,21 +22,6 @@ def estacas(i):
         pinta(o,m,'tora',2); pinta(o,m&(u<-1.4),'tora',4); pinta(o,m&(u>2),'tora',1); pinta(o,m&(np.abs(u-.4)<.6)&(((y+k*5)//4)%3==0),'tora',0); pinta(o,m&(y<34-alt+5),'tora',5)
     for k in range(10): an=g.random()*3.1; d=(10+g.random()*26)*(.4+i*.14); pinta(o,el(x,y,math.cos(an)*d*1.3,20-math.sin(an)*d,2.6,1.1),'tora',3 if k%2 else 1)
     return borda(o,R['coal'][0])
-def mao(i):
-    """a mao de tora da estatua: chega aberta, estapeia e some em riscos"""
-    w,h=64,64; o=vazio(w,h); x,y=grade(w,h); dx=(-14,-6,2,4)[i]; X=x-dx
-    if i<3:
-        for q in(-14,-4,8): pinta(o,(np.abs(y-q)<1)&(X<-10)&(X>-10-(i+1)*7),'osso',3)
-    for k,(a,l) in enumerate(((-13,15),(-5,19),(3,18),(11,14))):
-        m=(np.abs(y-a*1.05)<3.6)&(X>0)&(X<l); pinta(o,m,'tora',3); pinta(o,m&(y-a*1.05<-1.4),'tora',4); pinta(o,m&(np.abs(X-l*.55)<.7),'tora',1); pinta(o,(np.abs(y-a*1.05)<3)&(np.abs(X-l)<1.4),'tora',5)
-    p=(np.abs(X+6)<10)&(np.abs(y)<17); pinta(o,p,'tora',2); pinta(o,p&(y<-9),'tora',3); pinta(o,p&(np.abs(np.hypot(X+5,y+1)-6)<.8),'tora',1); pinta(o,p&(np.abs(np.hypot(X+5,y+1)-2.6)<.8),'tora',1)
-    d=linha(w,h,[(24+dx,18),(32+dx,9)],6); pinta(o,d,'tora',3)
-    return borda(o,R['coal'][0])
-def carteira(i):
-    """a carteira de trabalho voando"""
-    w,h=36,36; o=vazio(w,h); x,y=grade(w,h); a=math.radians(i*45-20); u=x*math.cos(a)+y*math.sin(a); v=-x*math.sin(a)+y*math.cos(a)
-    m=(np.abs(u)<9)&(np.abs(v)<12); pinta(o,m,'cart',2); pinta(o,m&(u<-6.6),'cart',1); pinta(o,m&(u>7.4),'osso',4); pinta(o,m&(np.abs(u-.6)<4.2)&(np.abs(v+3)<3.6),'ouro',2); pinta(o,m&(np.abs(u-.6)<1.8)&(np.abs(v+3)<1.7),'ouro',4); pinta(o,m&(np.abs(u-.6)<4.6)&(np.abs(v-5.4)<.8),'ouro',3)
-    return borda(o,R['coal'][0])
 def planeta(i):
     """o planeta do Juizo Final, com anel e rastro"""
     w,h=88,88; o=vazio(w,h); x,y=grade(w,h); d=np.hypot(x-6,y-4); r=ruido(w,h,4,51+i)
@@ -46,7 +30,7 @@ def planeta(i):
     for k in range(5): pinta(o,b&(tom==k),'pena',k)
     q=np.hypot((x-6)*1.0,(y-4)*3.4+(x-6)*.9); an=(np.abs(q-34)<3.2)&((y-4)*3.4+(x-6)*.9>-9999)&~(b&((y-4)*3.4+(x-6)*.9<0)); pinta(o,an,'ouro',3); pinta(o,an&(np.abs(q-34)<1),'ouro',4)
     return borda(o,R['noi'][0])
-GENERAIS={'gelo':(gelo,7),'estacas':(estacas,8),'mao_de_tora':(mao,4),'carteira':(carteira,8),'planeta':(planeta,4)}
+GENERAIS={'gelo':(gelo,7),'estacas':(estacas,8),'planeta':(planeta,4)}
 def quadro_g(p): return GENERAIS[p[0]][0](p[1])
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','efeitos')

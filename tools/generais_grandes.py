@@ -1,5 +1,5 @@
-"""Generais demonio em tamanho de chefe: Tarkrysio, Seu Completa e Rito Jogos. 12 quadros de 256x176 (ver tools/quadros.py), pe a 4 px da borda.
-Sai daqui tambem o tigre que salta no golpe Fome do Tigre: 6 quadros de 120x76 em assets/efeitos/tigre.png.
+"""Generais demonio em tamanho de chefe: Tarkrysio, Seu Completa, Rito Jogos, Tonho Strala, Vraunelas e Tokinho. 12 quadros de 256x176 (ver tools/quadros.py), pe a 4 px da borda.
+Saem daqui tambem os efeitos do tigre (6 quadros de 120x76), da garra de raiz (4 de 76x64) e da carteira de trabalho (8 de 40x40).
 Uso: python3 tools/generais_grandes.py [pasta de saida] [nome...]"""
 import os,sys
 from condenado_e_olho import *
@@ -210,8 +210,200 @@ def rito(i):
     else: planeta(c,pl,11 if i!=2 else 14,'plb')
     e=braco(c,s,M,11 if i!=2 else -11,11.6,'ceu',.5); [c.px(s[0]+(e[0]-s[0])*t+d,s[1]+(e[1]-s[1])*t,'gel',4) for t,d in((.2,-3),(.5,2),(.8,-2))]; unhas(c,M,A,'neb',.7,1.5); return c.out()
 
-GENERAIS={'tarkrysio':tarkrysio,'seu_completa':completa,'rito_jogos':rito}
+R.update({
+ 'ton':hexs('08060a 15121c 262230 3c3648 5c5468 9088a0'),
+ 'cbl':hexs('040304 0a0708 140e10 241819 3c2826 5e4238'),
+ 'vin':hexs('1a0408 3e0a14 6a1420 9c2430 cc4844 f08c74'),
+ 'cin':hexs('241c20 54464a 8a7672 b8a294 dcc8b0 f6ecd6'),
+ 'jal':hexs('16181a 3a3e40 687070 9aa4a0 c8d0c4 f0f2e4'),
+ 'velh':hexs('20181a 4a3a38 7a655c a89482 d0bea4 f0e6cc'),
+ 'cas':hexs('0c0806 20140e 3c2618 5c3e26 80603c ac8c5c'),
+ 'cer':hexs('2a1408 5a3014 8c5426 b87e42 dcaa68 f8dca0'),
+ 'vrd':hexs('0a2010 1a4a1e 348030 62b848 a4e470 e4ffb0'),
+})
+def riscas(c,m,ps,r,n=3):
+    for p in ps: c.l(p,1.1,r,n,m)
+def olho(c,u,a,b,k,i,r,d):
+    c.flat(c.ell(*u(a,b),k*1.4,k*1.05),'coal',0)
+    if i==5: xis(c,*u(a,b),3,r,4)
+    else: c.flat(c.poly([u(a-k,b-d*2),u(a+k,b+d*2),u(a+1,b+3)],False),r,2); c.flat(c.ell(*u(a+d,b+.6),1.7,1.3),r,4)
+
+# ---------- Gustavo: Tonho Strala, o cobrador de quatro bracos ----------
+def porrete(c,x,y,a):
+    u=giro(x,y,a); m=c.f([u(-20,-3.4),u(14,-4.4),u(44,-9),u(66,-10),u(72,-5),u(72,5),u(66,10),u(44,9),u(14,4.4),u(-20,3.4)],'mdr',.3,8,False)
+    c.f([u(-24,-5),u(-18,-5),u(-18,5),u(-24,5)],'our',.2,3); [c.l([u(d,-4),u(d+4,4)],2,'vin',2,m) for d in(-14,-8,-2,4)]
+    for d in(36,50,62):
+        for z in(-1,1): dente(c,u(d,z*7),u(d+5,z*20),2.4,.5,'fer')
+    dente(c,u(70,0),u(83,1),2.8,.6,'fer'); [c.l([u(d,-9),u(d+2,9)],2.2,'fer',2,m) for d in(43,57)]
+def tonho(i):
+    P=[dict(x=108,y=0,l=8,h=(0,0),m=(44,34),a=-48,n=(-44,34),b1=(-52,-16),b2=(52,-24),p=(20,-24),r=0,j=3),dict(x=108,y=2,l=8,h=(0,1.6),m=(44,37),a=-46,n=(-44,37),b1=(-54,-13),b2=(54,-21),p=(20,-24),r=4,j=5),
+       dict(x=98,y=4,l=-7,h=(-3,0),m=(26,-30),a=-128,n=(-40,26),b1=(-58,-34),b2=(50,-6),p=(24,-26),r=-8,j=12),dict(x=118,y=10,l=26,h=(6,4),m=(40,30),a=18,n=(-48,16),b1=(-52,-30),b2=(58,-14),p=(38,-36),r=14,j=20),
+       dict(x=115,y=9,l=20,h=(4,4),m=(40,36),a=24,n=(-46,24),b1=(-52,-22),b2=(56,-16),p=(33,-33),r=8,j=8),dict(x=96,y=1,l=-13,h=(-7,-2),m=(40,20),a=-46,n=(-42,14),b1=(-46,-30),b2=(46,-34),p=(15,-28),r=-12,j=16),
+       dict(x=102,y=22,l=10,h=(5,11),m=(42,36),a=-30,n=(-38,38),b1=(-44,6),b2=(46,2),p=(24,-26),r=2,j=10),dict(x=100,y=0,l=0,h=(0,2),m=(30,34),a=-86,n=(-28,34),b1=(-34,10),b2=(34,8),p=(12,-12),r=0,j=12)]
+    P=pose(P,i); fim=queda(i); c=Gr(); x,y,l,r=P['x'],P['y'],P['l'],P['r']; q=(x,96+y); o=(x+l*.8,54+y); hx,hy=o[0]+8+P['h'][0]+l*.25,o[1]-37+P['h'][1]; pt=lambda k:(o[0]+P[k][0],o[1]+P[k][1]); M,N,B1,B2=pt('m'),pt('n'),pt('b1'),pt('b2')
+    if fim==2: c.af=tomba(x,GG,-87,56,-20)
+    # capa de cobranca atras: promissorias presas em correntes
+    c.f([(o[0]-22,o[1]-10),(o[0]+14,o[1]-12),(q[0]+18,q[1]),(q[0]+10-r*.5,q[1]+38),(q[0]+2-r*.6,q[1]+24),(q[0]-8-r,q[1]+46),(q[0]-15-r,q[1]+28),(q[0]-28-r*1.4,q[1]+44),(q[0]-28-r,q[1]+12),(o[0]-26,o[1]+14)],'vin',-1,12)
+    # os dois bracos de tras, abertos para o abraco
+    for s,p,d,a,k in(((o[0]-17,o[1]-12),B1,22,-116,-.7),((o[0]+12,o[1]-14),B2,-18,-46,-.5)): braco(c,s,p,14 if d<0 else -14,7.4,'ton',k); unhas(c,p,a+r*.6,'cin',k+.3,1.35)
+    # braco de baixo, com o saco de dinheiro acorrentado
+    s=(o[0]-20,o[1]-3); braco(c,s,N,9,8.6,'ton',-.7); z=(N[0]-4,N[1]+26); elos(c,(N[0],N[1]+4),(z[0],z[1]-12),1,3)
+    if fim!=2:
+        m=c.f([(z[0]-6,z[1]-14),(z[0]+6,z[1]-14),(z[0]+16,z[1]+4),(z[0]+14,z[1]+17),(z[0]-14,z[1]+17),(z[0]-17,z[1]+4)],'cas',.5,9); c.l([(z[0]-7,z[1]-9),(z[0]+7,z[1]-9)],2.6,'our',3); c.e(z[0],z[1]+4,6,6,'our',.3,3); c.l([(z[0],z[1]),(z[0],z[1]+8)],1.6,'our',0); moedas(c,(z[0]-5,z[1]-16),3)
+    unhas(c,N,88,'cin',-.3,1.15)
+    for d,k in((P['p'][0],-1),(P['p'][1],0)):
+        a_=(q[0]+(8 if k<0 else -8),q[1]+2); jo=(q[0]+d*.75+8,q[1]+(GG-q[1])*.46); t=(q[0]+d,GG-8); m1=c.limb(a_,jo,10.5,7.6,'ton',k); m2=c.limb(jo,t,7.6,5.6,'ton',k); c.f([(t[0]-8,GG),(t[0]-8,GG-9),(t[0]+3,GG-11),(t[0]+13,GG-5),(t[0]+20,GG)],'vaz' if 'vaz' in R else 'coal',k*.4+.9,5); c.l([(t[0]+6,GG-7),(t[0]+15,GG-3)],1.3,'our',3)
+    # paleto risca de giz
+    m=c.f([(o[0]-28,o[1]-9),(o[0]-14,o[1]-21),(o[0]+14,o[1]-20),(o[0]+27,o[1]-8),(o[0]+21,o[1]+14),(q[0]+16,q[1]+1),(q[0]+18,q[1]+17),(q[0]+4,q[1]+10),(q[0]-18,q[1]+18),(q[0]-15,q[1]),(o[0]-24,o[1]+14)],'ton',.4,16)
+    riscas(c,m,[[(o[0]+a,o[1]-22),(q[0]+a*.72,q[1]),(q[0]+a*.8,q[1]+20)] for a in range(-27,30,6)],'jal',2)
+    c.f([(o[0]-2,o[1]-20),(o[0]+16,o[1]-19),(o[0]+17,o[1]-2),(q[0]+8,q[1]-3),(q[0]+3,q[1]-5)],'jal',-.2,5)
+    for a,k in(((-3,-22,2,-19,5,-4,-13,-1,-7,-6,-14,-11),1.2),((17,-20,13,-18,8,-4,25,-3,20,-8,25,-13),.8)): c.f([(o[0]+a[0],o[1]+a[1]),(o[0]+a[2],o[1]+a[3]),(q[0]+a[4],q[1]+a[5]),(o[0]+a[6],o[1]+a[7]),(o[0]+a[8],o[1]+a[9]),(o[0]+a[10],o[1]+a[11])],'ton',k,4)
+    t=c.f([(o[0]+5,o[1]-17),(o[0]+12,o[1]-17),(o[0]+11,o[1]-10),(o[0]+15-r*.2,o[1]+16),(o[0]+9-r*.4,o[1]+25),(o[0]+3-r*.3,o[1]+15),(o[0]+6,o[1]-10)],'vin',.8,4); [c.e(o[0]+9-r*.2+d,o[1]+e,1.8,1.6,'our',.4,1) for d,e in((0,-4),(-1,5),(2,12),(-2,18))]
+    c.l([(o[0]-20,o[1]+2),(o[0]-11,o[1])],2.4,'vin',4)
+    # cabeca: magra, cavanhaque em ponta, lentes escuras acesas por dentro
+    c.limb((o[0]+3,o[1]-15),(hx-3,hy+9),8,7,'cin',-.7); u=giro(hx,hy,l*.5); w=giro(*u(0,8),l*.5+P['j'])
+    chifrao(c,[(*u(6,-14),4.6),(*u(12,-25),4.2),(*u(24,-31),2.8),(*u(35,-28),.4)],'vin',-.6)
+    c.flat(c.poly([u(0,8),u(18,6),w(16,3),w(2,4)],False),'sgu',0); m=c.f([w(-7,-3),w(2,3),w(16,1),w(18,5),w(13,11),w(12,27),w(6,15),w(-4,10)],'cin',.1,6); c.f([w(3,7),w(16,5),w(15,11),w(12,30),w(7,15)],'cbl',.8,4)
+    m=c.f([u(-13,-4),u(-11,-15),u(0,-20),u(12,-17),u(17,-8),u(17,-3),u(26,4),u(19,6),u(17,9),u(4,8),u(-3,10),u(-11,8)],'cin',.6,10)
+    for k in range(6): f=2+k*2.7; c.f([u(f,6.4),u(f+2.3,6.2),u(f+1.6,11),u(f+.6,11)],'our',.6,1,False)
+    c.f([u(3,4.6),u(11,2.6),u(22,4.8),u(20,7),u(11,5.4),u(2,8)],'cbl',.8,2); c.l([u(-6,0),u(1,7)],1.3,'cin',1,m)
+    c.f([u(2,-15),u(12,-18),u(17,-23),u(3,-28),u(-3,-24),u(-9,-29),u(-13,-21),u(-22,-20),u(-19,-9),u(-23,0),u(-14,6),u(-11,-3),u(-8,-10)],'cbl',1.0,5); [c.l([u(-2-k*5,-24+k*3),u(-7-k*3,-13+k*4)],1.3,'cbl',4) for k in range(3)]
+    if i==5: [olho(c,u,a,b,k,i,'fire',1) for a,b,k in((4,-4,4.4),(14,-4,3.4))]; c.l([u(-2,3),u(6,1),u(8,4)],1.6,'our',3)
+    else:
+        for a,k in((3,6),(14.4,4.6)): c.f([u(a-k,-8.6),u(a+k,-8),u(a+k-.8,0),u(a-k+1.6,1)],'our',.5,2,False); z=c.f([u(a-k+1.4,-7.2),u(a+k-1.2,-6.8),u(a+k-2,-1.2),u(a-k+2.6,-.6)],'coal',.2,2,False); c.flat(c.ell(*u(a+.6,-3.6),2,1.7)&z,'fire',2); c.flat(c.ell(*u(a+.6,-3.6),1,.8)&z,'fire',4)
+        c.l([u(-11,-6),u(-2,-7)],1.6,'our',2); c.f([u(-3,-13),u(8,-9),u(8,-7),u(-3,-10)],'cbl',.4,1,False); c.f([u(9,-9),u(19,-13),u(18,-9),u(10,-7)],'cbl',.4,1,False)
+    chifrao(c,[(*u(-8,-15),5.4),(*u(-13,-27),5),(*u(-25,-35),3.8),(*u(-39,-33),2),(*u(-46,-24),.4)],'vin',.4)
+    s=(o[0]+24,o[1]+1)
+    if fim==2: porrete(c,M[0]+6,M[1]+4,-90)
+    elif i!=2: porrete(c,*M,P['a'])
+    else: porrete(c,*M,P['a'])
+    m=braco(c,s,M,10 if i!=2 else -12,10,'ton',.6); c.f([(s[0]-11,s[1]-6),(s[0],s[1]-12),(s[0]+11,s[1]-6),(s[0]+12,s[1]+4),(s[0],s[1]+7),(s[0]-9,s[1]+3)],'ton',.9,7); unhas(c,M,P['a']+24,'cin',.6,1.15); [c.e(M[0]+a,M[1]+b,2.4,2,'our',.7,1) for a,b in((-1,-4),(3,-1),(3,3))]
+    if i!=2: c.f([w(4,8),w(10,10),w(17,6),w(18,12),w(15,21),w(13,31),w(8,20),w(3,13)],'cbl',.3,4)
+    return c.out()
+
+# ---------- Serginho: Vraunelas, o abutre da pericia ----------
+def muleta(c,a,b,k):
+    dx,dy=b[0]-a[0],b[1]-a[1]; L=math.hypot(dx,dy); g=giro(*b,math.degrees(math.atan2(dy,dx)))
+    c.l([a,b],3.6,'cer',2+k); c.l([g(-L*.5,-3),g(-3,-6)],2.4,'cer',2+k); c.l([g(-L*.5,3),g(-3,6)],2.4,'cer',1+k); c.l([g(-L*.3,-4.6),g(-L*.3,4.6)],2.6,'cer',3+k); c.l([g(0,-9),g(0,9)],5,'velh',2+k); c.l([g(-1,-8),g(-1,8)],1.2,'sgu',2)
+def folha_(c,x,y,a,k=1.0,q=.4):
+    u=giro(x,y,a,k); m=c.f([u(-9,-12),u(9,-11),u(10,6),u(5,12),u(-9,12)],'velh',q+.6,3,False); [c.l([u(-6,d),u(5 if d<4 else 0,d)],1.1,'velh',1,m) for d in(-7,-3,1)]; c.l([u(-6,8),u(6,-3)],2.4,'sgu',3,m)
+def vraunelas(i):
+    P=[dict(x=104,y=0,l=16,h=(0,0),m=(76,6),a=-80,n=(-20,42),p=(22,-22),r=0,j=4),dict(x=104,y=2,l=16,h=(1,2),m=(76,9),a=-78,n=(-20,45),p=(22,-22),r=4,j=7),
+       dict(x=94,y=4,l=4,h=(-6,-3),m=(66,-24),a=-100,n=(-26,30),p=(24,-26),r=-8,j=16),dict(x=112,y=8,l=32,h=(10,4),m=(56,4),a=8,n=(-34,20),p=(36,-36),r=14,j=30),
+       dict(x=109,y=7,l=27,h=(6,4),m=(50,14),a=18,n=(-30,28),p=(31,-31),r=8,j=12),dict(x=92,y=1,l=-4,h=(-12,-6),m=(60,2),a=-70,n=(-30,18),p=(15,-28),r=-12,j=24),
+       dict(x=98,y=20,l=18,h=(4,14),m=(38,28),a=20,n=(-20,38),p=(24,-26),r=2,j=16),dict(x=96,y=0,l=6,h=(0,4),m=(34,26),a=-60,n=(-20,30),p=(12,-12),r=0,j=16)]
+    P=pose(P,i); fim=queda(i); c=Gr(); x,y,l,r=P['x'],P['y'],P['l'],P['r']; q=(x,96+y); o=(x+l*.8,54+y); hx,hy=o[0]+28+P['h'][0]+l*.2,o[1]-26+P['h'][1]; M=(o[0]+P['m'][0],o[1]+P['m'][1]); N=(o[0]+P['n'][0],o[1]+P['n'][1])
+    if fim==2: c.af=tomba(x,GG,-86,56,-16)
+    # muletas de quem ele negou, cravadas nas costas
+    for (a,b,k) in ((-46,-58,-1),(-62,-34,0),(-20,-66,-1),(-66,-8,-1)): muleta(c,(o[0]-12,o[1]-2),(o[0]+a-r*.25,o[1]+b),k)
+    c.f([(o[0]-26,o[1]-8),(o[0]+10,o[1]-12),(q[0]+16,q[1]),(q[0]+14-r*.6,q[1]+36),(q[0]+4-r*.8,q[1]+25),(q[0]-5-r,q[1]+46),(q[0]-14-r,q[1]+30),(q[0]-28-r*1.5,q[1]+47),(q[0]-31-r,q[1]+12),(o[0]-32,o[1]+14)],'jal',-1.1,12)
+    for d,k in((P['p'][0],-1),(P['p'][1],0)):
+        a_=(q[0]+(7 if k<0 else -7),q[1]+2); jo=(q[0]+d*.75+9,q[1]+(GG-q[1])*.46); t=(q[0]+d,GG-9); c.limb(a_,jo,8.6,6,'oeo',k+.6); c.limb(jo,t,6,4,'oeo',k+.6); c.f([(t[0]-7,GG-21),(t[0]+6,GG-22),(t[0]+5,GG-12),(t[0]+1,GG-15),(t[0]-4,GG-9)],'oeo',k+.6,3)
+        for z in(-9,-1,8): c.l([(t[0],GG-8),(t[0]+z+3,GG-5),(t[0]+z+7,GG-2)],3.2,'velh',2 if k<0 else 3); dente(c,(t[0]+z+6,GG-3),(t[0]+z+14,GG-.4),2,.5,'grf')
+    # braco de tras: prontuario grosso, encadernado em couro
+    s=(o[0]-22,o[1]+2); braco(c,s,N,9,7.6,'jal',-.8); g=giro(N[0]-6,N[1]+10,14+r*.5)
+    if fim!=2:
+        c.f([g(-17,-14),g(15,-14),g(15,16),g(-17,16)],'vin',-.2,4,False); [c.l([g(-15,d),g(17,d)],1.6,'velh',3 if d%4 else 4) for d in(-9,-5,-1,3,7,11)]; c.f([g(-19,-17),g(17,-17),g(18,-11),g(-19,-11)],'vin',.6,3,False); c.f([g(-19,12),g(18,12),g(17,19),g(-19,19)],'vin',.2,3,False); c.l([g(-2,-17),g(-2,19)],3,'fer',2); folha_(c,*g(-15,24),28+r,.7)
+    unhas(c,N,70,'velh',-.3,1.2)
+    # corcunda, jaleco sujo e camisa listrada
+    m=c.f([(o[0]-33,o[1]+2),(o[0]-28,o[1]-17),(o[0]-8,o[1]-28),(o[0]+14,o[1]-22),(o[0]+26,o[1]-7),(o[0]+20,o[1]+14),(q[0]+16,q[1]-1),(q[0]+20,q[1]+22),(q[0]+8,q[1]+16),(q[0]+2,q[1]+24),(q[0]-8,q[1]+16),(q[0]-19,q[1]+26),(q[0]-17,q[1]),(o[0]-28,o[1]+16)],'jal',.1,17)
+    v=c.f([(o[0]+2,o[1]-20),(o[0]+19,o[1]-15),(o[0]+18,o[1]+3),(q[0]+10,q[1]),(q[0]+3,q[1]+2)],'velh',.2,6); riscas(c,v,[[(o[0]+a,o[1]-22),(q[0]+a*.6,q[1]+3)] for a in(3,7,11,15,19)],'neb',1); c.l([(q[0]+2,q[1]-1),(q[0]+12,q[1]-2)],3,'coal',2)
+    c.f([(o[0]-1,o[1]-24),(o[0]+4,o[1]-18),(q[0]+4,q[1]),(q[0]-4,q[1]),(o[0]-9,o[1]-4),(o[0]-4,o[1]-9),(o[0]-11,o[1]-14)],'jal',.9,4)
+    for a,b,k in((-19,8,5),(-13,17,3.4),(-22,20,2.6),(-8,30,2)): c.flat(c.ell(o[0]+a,o[1]+b,k,k*1.3)&m,'sgu',1); c.l([(o[0]+a,o[1]+b),(o[0]+a-1,o[1]+b+k*3)],1.4,'sgu',1,m)
+    # estetoscopio como corrente de osso
+    e=curva4([(o[0]-2,o[1]-21),(o[0]-2,o[1]+2),(o[0]+10,o[1]+14),(o[0]+15,o[1]-14)]); c.l(e,2.4,'coal',2); c.l([(o[0]+7,o[1]+3),(o[0]+8,o[1]+15+r*.2)],2.4,'coal',2); c.e(o[0]+8,o[1]+19+r*.2,5,5,'fer',.6,3); c.flat(c.ell(o[0]+8,o[1]+19+r*.2,2,2),'sgu',3)
+    # pescoco de abutre com gola de penas
+    c.limb((o[0]+8,o[1]-16),(hx-10,hy+12),8,6.4,'velh',-.5); c.limb((hx-10,hy+12),(hx-4,hy+4),6.4,6,'velh',-.3); [c.l([(o[0]+10+k*3,o[1]-15-k*2),(o[0]+17+k*3,o[1]-10-k*2)],1.2,'velh',1) for k in range(3)]
+    for k in range(7): a=o[0]-22+k*6.4; b=o[1]-20-4*math.sin(k/6*3.1); c.f([(a-5,b+4),(a-6+k*.6,b-9-(k%2)*3),(a+5,b+2)],'jal',.8-k*.1,3); 
+    u=giro(hx,hy,l*.35); w=giro(*u(-2,7),l*.35+P['j'])
+    c.flat(c.poly([u(-2,6),u(22,8),w(20,3),w(0,4)],False),'sgu',0); c.f([w(-8,-4),w(0,3),w(20,2),w(23,6),w(12,11),w(-4,9)],'velh',0,5); [dente(c,w(d,3),w(d,-4),1.5,.6,'osc') for d in(5,10,15)]
+    m=c.f([u(-17,-4),u(-15,-16),u(-4,-24),u(8,-22),u(15,-13),u(15,-6),u(26,-3),u(33,6),u(31,15),u(25,7),u(16,7),u(2,8),u(-6,10),u(-15,6)],'velh',.7,11)
+    [dente(c,u(d,6.6),u(d,13 if d%2 else 11),1.5,.8,'osc') for d in(3,8,13,18)]; [c.l([u(-2,-18+k*3),u(10,-17+k*3)],1.1,'velh',2,m) for k in range(3)]; c.l([u(20,1),u(25,2)],1.6,'velh',1,m); c.l([u(-3,0),u(1,7)],1.4,'velh',1,m); [c.flat(c.ell(*u(a,b),1.6,1.2)&m,'velh',2) for a,b in((-9,-15),(-5,-19),(-11,-9))]
+    olho(c,u,3,-5,4.6,i,'amb',1); olho(c,u,13,-5,3.4,i,'amb',-1); c.f([u(-3,-11),u(7,-7),u(8,-4.6),u(-4,-8)],'jal',.8,2,False); c.f([u(9,-7),u(18,-12),u(17,-8),u(10,-5)],'jal',.8,2,False)
+    c.f([u(-13,-8),u(-21,-12),u(-25,-3-r*.1),u(-30,6-r*.3),u(-20,5),u(-21,12),u(-12,8),u(-10,0)],'jal',1,4)
+    chifrao(c,[(*u(-8,-19),4.4),(*u(-12,-30),3.8),(*u(-9,-41),2.6),(*u(-2,-49),.4)],'grf',.6); chifrao(c,[(*u(6,-21),3.6),(*u(9,-31),3),(*u(16,-39),2),(*u(24,-43),.4)],'grf',.2)
+    # dedo erguido, comprido como uma lanca de osso
+    s=(o[0]+20,o[1]-2); braco(c,s,M,11 if i!=2 else -10,9,'jal',.5); c.f([(M[0]-7,M[1]+4),(M[0]+6,M[1]+7),(M[0]+4,M[1]+15+r*.2),(M[0]-1,M[1]+11),(M[0]-7,M[1]+17+r*.2)],'jal',.8,4); g=giro(*M,P['a']); c.e(*M,7,6.6,'velh',.5,4)
+    for d in(-1,2.6,6): c.l([g(3,d),g(8,d+.6),g(4,d+2)],3,'velh',3); c.l([g(9,d+.4),g(5,d+2.4)],1.4,'grf',2)
+    c.limb(g(3,-4),g(17,-5),3.2,2.8,'velh',.9); c.limb(g(17,-5),g(29,-4),2.8,2.2,'velh',.9); c.e(*g(17,-5),3.4,3.2,'velh',1,2); dente(c,g(28,-4),g(43,-2),2.6,.6,'grf')
+    if i==3: [folha_(c,*g(48+k*8,-16+k*13+(k%2)*5),-20+k*24,.85-k*.05) for k in range(3)]; c.l([g(40,-2),g(60,-2)],2,'amb',4)
+    return c.out()
+
+# ---------- Rael: Tokinho, a floresta que levantou ----------
+def tora_(c,a,b,w0,w1,q,anel=False):
+    """tora com casca rachada; anel mostra o corte serrado na ponta a"""
+    dx,dy=b[0]-a[0],b[1]-a[1]; L=math.hypot(dx,dy) or 1; g=giro(*a,math.degrees(math.atan2(dy,dx)))
+    e=[g(L*t,-(w0+(w1-w0)*t)+(1.4 if k%2 else -1)) for k,t in enumerate((0,.2,.4,.6,.8,1))]; d=[g(L*t,(w0+(w1-w0)*t)+(1.2 if k%2 else -1)) for k,t in enumerate((1,.8,.6,.4,.2,0))]
+    m=c.f(e+d,'cas',q,min(w0,w1)*1.1,False)
+    for z,t0,t1 in((-.55,.08,.6),(-.1,.3,.95),(.4,.05,.5),(.65,.45,.9),(-.4,.7,1)): c.l([g(L*t0,w0*z),g(L*(t0+t1)/2,w0*z+1.6),g(L*t1,w0*z)],1.3,'cas',0,m)
+    c.l([g(L*.15,-w0*.75),g(L*.7,-w0*.78)],1.2,'cas',5,m)
+    if anel: c.f([g(-2.6,-w0),g(2,-w0*.8),g(3,0),g(2,w0*.8),g(-2.6,w0),g(-4,0)],'cer',.6,4); c.l([g(-1.4,-w0*.5),g(0,0),g(-1.4,w0*.5)],1.2,'cer',1)
+    return m
+def punho_de_ferro(c,p,k,q):
+    m=c.e(*p,k,k,'fer',q,k*.9); [c.l([(p[0]+a,p[1]+b),(p[0]+a+3,p[1]+b+2)],2,'plb',2,m) for a,b in((-k*.4,k*.2),(k*.2,-k*.5),(0,k*.5))]
+    for a in range(0,360,45): u=giro(*p,a+20); dente(c,u(k*.8,0),u(k*1.42,0),2.8,q+.3,'fer')
+def galho(c,p,w,q,folha=None):
+    for a,b,k in zip(p,p[1:],range(9)): c.limb(a,b,w*(1-k*.25),w*(.75-k*.22),'cas',q)
+def tokinho(i):
+    P=[dict(x=108,y=0,l=6,h=(0,0),m=(48,18),n=(-46,22),p=(34,-34),r=0,j=4),dict(x=108,y=2.4,l=6,h=(0,2),m=(48,21),n=(-46,25),p=(34,-34),r=4,j=7),
+       dict(x=98,y=5,l=-8,h=(-3,0),m=(30,-48),n=(-44,-30),p=(36,-36),r=-8,j=14),dict(x=120,y=11,l=24,h=(7,4),m=(66,30),n=(-50,0),p=(44,-46),r=14,j=24),
+       dict(x=117,y=10,l=18,h=(5,4),m=(60,36),n=(-48,14),p=(40,-42),r=8,j=10),dict(x=96,y=1,l=-13,h=(-7,-3),m=(44,-2),n=(-44,2),p=(28,-40),r=-12,j=18),
+       dict(x=102,y=20,l=8,h=(4,8),m=(50,38),n=(-44,40),p=(36,-36),r=2,j=10),dict(x=100,y=0,l=0,h=(0,0),m=(40,30),n=(-40,30),p=(30,-30),r=0,j=6)]
+    P=pose(P,i); fim=queda(i); c=Gr(); x,y,l,r=P['x'],P['y'],P['l'],P['r']; q=(x,94+y); o=(x+l*.8,50+y); hx,hy=o[0]+10+P['h'][0]+l*.3,o[1]-34+P['h'][1]; M=(o[0]+P['m'][0],o[1]+P['m'][1]); N=(o[0]+P['n'][0],o[1]+P['n'][1])
+    if fim==2:      # desmontou: uma pilha de toras, e o broto continua vivo em cima
+        for a,b,w,k in(((34,GG-10),(94,GG-9),10,-.4),((120,GG-9),(182,GG-10),9.6,-.2),((74,GG-10),(130,GG-11),10.4,.1),((60,GG-28),(118,GG-26),10,.2),((112,GG-27),(158,GG-29),9,.4)): tora_(c,a,b,w,w,k,True)
+        punho_de_ferro(c,(196,GG-14),12,.3); punho_de_ferro(c,(22,GG-12),10,-.2); elos(c,(46,GG-2),(110,GG-4),3,10); m=tora_(c,(92,GG-42),(120,GG-45),13,12,.6,True); [c.l([(a,GG-49),(a+6,GG-43)],2.2,'cas',0) for a in(100,110)]
+        z=(108,GG-57); c.l([z,(107,GG-70)],2.4,'vrd',2); c.f([(107,GG-69),(96,GG-72),(93,GG-80),(104,GG-77)],'vrd',.8,3); c.f([(107,GG-69),(112,GG-79),(122,GG-80),(117,GG-71)],'vrd',1.2,3); return c.out()
+    # galhos mortos saindo das costas
+    for p in(((-18,-14),(-42,-28),(-58,-44),(-58,-60)),((-42,-28),(-62,-30),(-74,-42)),((-24,-4),(-52,-10),(-68,-24)),((14,-18),(34,-40),(38,-60)),((34,-40),(50,-46),(58,-58))): galho(c,[(o[0]+a-r*.012*abs(b),o[1]+b) for a,b in p],5,-.8)
+    s=(o[0]-28,o[1]-6); e=((s[0]+N[0])/2-9,(s[1]+N[1])/2+6); tora_(c,s,e,10,9,-1); tora_(c,e,N,9,8,-.9); elos(c,(N[0]-4,N[1]+8),(N[0]-8-r,N[1]+42),-1,7); punho_de_ferro(c,N,13,-.3)
+    for d,k in((P['p'][1],-.9),(P['p'][0],.1)):
+        a_=(q[0]+(12 if d>0 else -12),q[1]+6); jo=(q[0]+d*.9+(5 if d>0 else 2),q[1]+(GG-q[1])*.5); t=(q[0]+d,GG-8); tora_(c,a_,jo,13,11,k); c.e(*jo,9,8.6,'cas',k-.3,5); tora_(c,jo,t,11,12,k)
+        for z in(-20,-9,3,15,25): c.f([(t[0]+z*.3-5,GG-12),(t[0]+z*.3+5,GG-12),(t[0]+z*.8+4,GG-5),(t[0]+z*1.1,GG),(t[0]+z*.7-5,GG-1)],'cas',k+.4,4)
+    # tronco: tora enorme rachada, brasa por dentro
+    m=c.f([(o[0]-32,o[1]-10),(o[0]-24,o[1]-22),(o[0]-8,o[1]-19),(o[0]+4,o[1]-25),(o[0]+18,o[1]-19),(o[0]+31,o[1]-21),(o[0]+34,o[1]-6),(o[0]+29,o[1]+12),(q[0]+25,q[1]+2),(q[0]+21,q[1]+14),(q[0]+6,q[1]+10),(q[0]-8,q[1]+15),(q[0]-23,q[1]+10),(q[0]-24,q[1]-2),(o[0]-30,o[1]+12)],'cas',.2,18)
+    for a,t in((-24,2),(-17,0),(-10,3),(22,1),(28,3)): c.l([(o[0]+a,o[1]-18),(o[0]+a+t,o[1]),(q[0]+a*.8,q[1]-6),(q[0]+a*.8+t,q[1]+12)],1.6,'cas',0,m); c.l([(o[0]+a+2,o[1]-14),(o[0]+a+t+2,o[1]+2)],1.1,'cas',4,m)
+    f=[(o[0]+6,o[1]-16),(o[0]+13,o[1]-4),(o[0]+9,o[1]+5),(o[0]+18,o[1]+14),(q[0]+11,q[1]-6),(q[0]+8,q[1]+7),(q[0]+3,q[1]-8),(o[0]+3,o[1]+12),(o[0]+1,o[1]+2)]; c.flat(c.poly(f,False)&m,'coal',0); z=((sum(a for a,_ in f)/9),(sum(b for _,b in f)/9))
+    for k,n in((.72,1),(.48,2),(.24,4)): c.flat(c.poly([(z[0]+(a-z[0])*k,z[1]+(b-z[1])*k*1.1) for a,b in f],False)&m,'fire',n)
+    # machado de lenhador esquecido no peito e correntes de arrasto
+    v=giro(o[0]-14,o[1]+12,-148); c.l([v(0,0),v(36,0)],3.6,'cer',2); c.f([v(-6,-9),v(5,-6),v(5,6),v(-6,11),v(-9,0)],'fer',.6,3); c.l([v(-7,-7),v(-8,0),v(-6,9)],1.4,'sgu',2)
+    elos(c,(o[0]-30,o[1]+4),(q[0]+24,q[1]-2),12,13); elos(c,(q[0]-23,q[1]+4),(q[0]+22,q[1]+6),6,9)
+    # cabeca: toco com boca de lascas, galhada e um unico broto
+    tora_(c,(o[0]+2,o[1]-14),(hx-2,hy+12),10,9,-.6); u=giro(hx,hy,l*.5)
+    for p,k in((((-12,-18),(-25,-27),(-39,-30),(-49,-41)),.1),(((-25,-27),(-27,-38),(-35,-46)),0),(((12,-18),(24,-27),(37,-29),(46,-40)),-.2),(((24,-27),(26,-37),(33,-45)),-.3)): galho(c,[u(*t) for t in p],4.8,k)
+    m=c.f([u(-18,-20),u(-12,-24),u(-6,-20),u(1,-25),u(8,-20),u(16,-23),u(19,-10),u(17,2),u(20,12),u(9,18),u(0,16),u(-11,18),u(-18,10),u(-16,-4)],'cas',.6,12); [c.l([u(a,-19),u(a+1,-10),u(a-1,2)],1.4,'cas',1,m) for a in(-13,-8,1,8)]; c.f([u(-14,-20),u(-3,-23),u(9,-22),u(15,-19),u(5,-16),u(-7,-16)],'cer',.4,4)
+    j=P['j']*.35; b=[u(-9,5),u(-2,8),u(5,5),u(12,8),u(20,4),u(18,10+j*.7),u(12,13+j),u(5,11+j),u(-1,14+j),u(-8,10+j*.6)]; c.flat(c.poly(b,False),'coal',0); c.flat(c.poly([u(-4,9),u(6,8.4),u(15,8.6),u(12,11+j*.8),u(2,11.4+j*.8)],False),'fire',2); c.flat(c.ell(*u(6,10+j*.5),5,1.6+j*.2),'fire',4)
+    for a,h in((-6,5),(0,7),(6,5),(12,7),(17,5)): dente(c,u(a,5.4),u(a+.6,5+h),2.2,.7,'cer')
+    for a,h in((-3,5),(4,6),(10,5),(15,5)): dente(c,u(a,14+j*.9),u(a,13-h+j*.9),2.2,.2,'cer')
+    for a,k,d in((0,6,1),(13,4.8,-1)):
+        c.flat(c.ell(*u(a,-5),k*1.3,k*.95),'coal',0)
+        if i==5: xis(c,*u(a,-5),3.6,'fire',4)
+        else: c.flat(c.poly([u(a-k,-5-d*3),u(a+k,-5+d*3),u(a+1,-1),u(a-k*.6,-2)],False),'fire',2); c.flat(c.ell(*u(a+d*.6,-3.6),2.4,1.8),'fire',4); c.l([u(a,-9),u(a-1,-14-r*.1)],1.4,'fire',2)
+    c.f([u(-8,-13),u(6,-8),u(6,-5),u(-8,-9)],'cas',1.2,3,False); c.f([u(7,-8),u(20,-14),u(19,-9),u(8,-5)],'cas',1,3,False)
+    z=u(1,-22); w=(z[0]-r*.4,z[1]-13); c.l([z,w],2.4,'vrd',2); c.f([w,(w[0]-9,w[1]-2),(w[0]-13,w[1]-9),(w[0]-3,w[1]-7)],'vrd',.8,3); c.f([w,(w[0]+4,w[1]-9),(w[0]+13,w[1]-10),(w[0]+9,w[1]-2)],'vrd',1.2,3)
+    s=(o[0]+30,o[1]-4); e=((s[0]+M[0])/2+(3 if i!=2 else 12),(s[1]+M[1])/2+(9 if i!=2 else 4)); tora_(c,s,e,12,10.5,.4); tora_(c,e,M,10.5,9,.6); [dente(c,(s[0]+a,s[1]-8),(s[0]+a*1.9,s[1]-22),3.6,.5,'cas') for a in(-6,2,9)]
+    elos(c,(M[0]-6,M[1]+10),(M[0]-14-r,M[1]+44 if i!=3 else M[1]+36),-2,7); punho_de_ferro(c,M,17,.4)
+    if i==3: [c.f([(M[0]+22+a,M[1]+b-2.4),(M[0]+38+a,M[1]+b*1.3),(M[0]+22+a,M[1]+b+2.4)],'cer',.9,2,False) for a,b in((-2,-18),(4,-6),(4,8),(-4,20))]
+    return c.out()
+
+# ---------- efeitos ----------
+def garra(i):
+    """a mao de raiz do Mil Maos da Mata: chega aberta, fecha e recua"""
+    c=S(76,64); dx=(-10,-3,5,1)[i]; f=(0,.5,1,.4)[i]; x,y=30+dx,33
+    c.l(curva4([(x-34,y+9),(x-24,y-4),(x-14,y+6),(x-4,y)]),7.5,'cas',2); c.l(curva4([(x-36,y-5),(x-26,y+7),(x-14,y-5),(x-4,y+2)]),4.6,'cas',1)
+    for a,k in((-46,-.6),(-20,.1),(4,.4),(28,.2)):
+        u=giro(x+3,y,a*(1-f*.35)); c.limb(u(4,0),u(17,-2),4.6,3.6,'cas',k); v=giro(*u(17,-2),a*(1-f*.35)+18+f*46); c.limb(v(0,0),v(10,0),3.6,2.4,'cas',k+.2); dente(c,v(8,0),v(20,2),2.4,.7,'cer')
+    u=giro(x-1,y+5,70-f*20); c.limb(u(0,0),u(12,2),4.4,3,'cas',.5); dente(c,u(11,2),u(21,-1),2.4,.7,'cer')
+    m=c.f([(x-10,y-9),(x+2,y-13),(x+11,y-7),(x+12,y+5),(x+4,y+12),(x-8,y+9)],'cas',.5,8); [c.l([(x-7+k*5,y-9),(x-5+k*5,y),(x-8+k*5,y+8)],1.2,'cas',0,m) for k in range(4)]; c.flat(c.poly([(x-2,y-6),(x+4,y-1),(x+1,y+6),(x-3,y+1)],False),'fire',2); c.flat(c.ell(x,y,1.6,2.4),'fire',4); return c.out()
+def carteira(i):
+    """a carteira de trabalho girando, gasta e manchada"""
+    c=S(40,40); u=giro(20,20,i*45-20); m=c.f([u(-9,-12),u(9,-12),u(9,12),u(-9,12)],'azm',.3,4,False); c.l([u(8,-11),u(8,11)],2.2,'velh',3); c.l([u(-7,-12),u(-7,12)],2,'azm',1,m)
+    c.e(*u(0,-3),4,4,'our',-.2,2); c.l([u(-4,5),u(5,5)],1.4,'our',2); c.l([u(-6,9),u(6,-8)],2.6,'sgu',3,m); c.f([u(9,12),u(3,12),u(9,5)],'sgu',-.6,2,False); return c.out()
+EFEITOS={'tigre':(salto,6),'mao_de_tora':(garra,4),'carteira':(carteira,8)}
+
+GENERAIS={'tarkrysio':tarkrysio,'seu_completa':completa,'rito_jogos':rito,'tonho_strala':tonho,'vraunelas':vraunelas,'tokinho':tokinho}
 TG={'tarkrysio':tempos(1.5,(0,0,2,.2)),'seu_completa':tempos(1.6,(0,0,2,.2)),'rito_jogos':tempos(3.4,(0,0,2,.2))}
+for n in ('tonho_strala','vraunelas','tokinho'): TG[n]=tempos(1.6,(0,0,2,.2))
 def quadro_g(t):
     n,k=t; q=TG[n][k]; r=GENERAIS[n](q); return corta_chao(r,HG-4) if queda(q) else r
 if __name__=='__main__':
@@ -220,4 +412,5 @@ if __name__=='__main__':
     with ProcessPoolExecutor(8) as ex: qs=dict(zip(ts,ex.map(quadro_g,ts)))
     for n in ns:
         fo=Image.new('RGBA',(WG*12,HG)); [fo.paste(qs[n,k],(k*WG,0)) for k in range(12)]; fo.save(f'{sai}/{n}.png')
-    f=Image.new('RGBA',(720,76)); [f.paste(salto(k),(k*120,0)) for k in range(6)]; f.save(f'{sai}/../efeitos/tigre.png' if len(sys.argv)<2 else f'{sai}/tigre.png')
+    for n,(f,k) in EFEITOS.items():
+        q=[f(z) for z in range(k)]; w,h=q[0].size; fo=Image.new('RGBA',(w*k,h)); [fo.paste(z,(j*w,0)) for j,z in enumerate(q)]; fo.save(f'{sai}/../efeitos/{n}.png' if len(sys.argv)<2 else f'{sai}/{n}.png')

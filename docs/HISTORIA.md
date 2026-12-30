@@ -68,7 +68,7 @@ Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e par
 | Anderson | **Hepson** | Mecha montado com pedaços de impressoras | Sem imagem |
 | Pedro | **Cariri** | O fitness em pessoa | Muito musculoso, barba curta, óculos aviador, tatuagem no braço, bermuda clara |
 
-No jogo, cada general é a versão monstruosa dessa referência. Tarkrysio é um carrasco de chifres com um tigre ao lado; Seu Completa tem uma boca na barriga que nunca enche; Rito Jogos é um manto de estrelas com um buraco negro no peito.
+No jogo, cada general é a versão monstruosa dessa referência. Tarkrysio é um carrasco de chifres com um tigre ao lado; Seu Completa tem uma boca na barriga que nunca enche; Rito Jogos é um manto de estrelas com um buraco negro no peito; Tonho Strala tem quatro braços, dois deles abertos para o abraço; Vraunelas é um abutre com as muletas dos segurados cravadas nas costas; Tokinho é uma árvore morta em brasa, com um broto vivo na cabeça.
 
 ### Provocações e golpes já definidos
 Porcentagem de dano é sobre a vida máxima do herói. Os generais entram com o combate da fase em que aparecerem.
@@ -77,9 +77,9 @@ Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender cort
 
 O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo espera quando o Tonho usa o Venceu Hoje.
 
-**[sugestão]** Todos têm um golpe comum de 18%: Peitada (Cariri), Sentença Assinada (Tarkrysio), Carimbada (Vraunelas), Galhada (Tokinho), Pele Vendida (Rito Jogos), Bate-Boca (Bolsolauro), Buzina dos Mortos (Seu Completa), Tapinha nas Costas (Tonho Strala) e Folha Solta (Hepson).
+**[sugestão]** Todos têm um golpe comum de 18%: Peitada (Cariri), Sentença Assinada (Tarkrysio), Carimbo de Ferro (Vraunelas), Galhada (Tokinho), Pele Vendida (Rito Jogos), Bate-Boca (Bolsolauro), Buzina dos Mortos (Seu Completa), Mão no Ombro (Tonho Strala) e Folha Solta (Hepson).
 
-**[sugestão]** Na metade da vida, cada um fala de novo: "Isso aí é aquecimento! Eu quero, eu posso!" (Cariri), "Já cortei a escola, o giz e a merenda. Falta você." (Tarkrysio), "Dor nas costas? Eu também tenho. E olha eu aqui." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte anos me servindo, e eu continuo vazio!" (Seu Completa), "Não foi a conexão. Sempre foi você." (Rito Jogos), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "ERRO 0xE8. DESLIGUE E LIGUE O MUNDO DE NOVO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
+**[sugestão]** Na metade da vida, cada um fala de novo: "Isso aí é aquecimento! Eu quero, eu posso!" (Cariri), "Já cortei a escola, o giz e a merenda. Falta você." (Tarkrysio), "Todos eles juravam que doía. Ouça como estão quietos." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte anos me servindo, e eu continuo vazio!" (Seu Completa), "Não foi a conexão. Sempre foi você." (Rito Jogos), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "ERRO 0xE8. DESLIGUE E LIGUE O MUNDO DE NOVO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
 
 **Cariri** (Pedro): "Você tem elo, mas e shape? Tá tendo?"
 - **Creize, Creize!:** atordoa por 1 turno.
@@ -91,15 +91,15 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - **Marreta do Confisco:** uma marreta vermelha e dourada, com pontas de ferro. 30% de dano e leva 5% das moedas.
 - **Fome do Tigre:** solta o tigre no herói. 20% de dano e leva 20% das moedas.
 
-**Vraunelas** (Serginho): "Você está bem apto para trabalhar, pode voltar para o seu trabalho!"
+**Vraunelas** (Serginho): "Você está apto. Levante e volte para o trabalho."
 - **Perícia Negada:** joga uma carteira de trabalho. 35% de dano.
-- **Você é preguiçoso:** 20% de dano e causa Lentidão: no turno seguinte o herói tem uma ação em vez de duas.
-- **Você deve para o INSS:** 40% de dano e leva 20% das moedas.
+- **Peso da Culpa:** 20% de dano e causa Lentidão: no turno seguinte o herói tem uma ação em vez de duas.
+- **Dívida de uma Vida:** 40% de dano e leva 20% das moedas.
 
-**Tokinho** (Rael): "Você cortou muitos dos meus descendentes, agora você vai pagar!"
+**Tokinho** (Rael): "Você derrubou os meus filhos, um por um. Agora é a sua vez."
 - **Serra Cega:** por 2 turnos, o ataque básico do Rael não causa dano e as habilidades causam 20% a menos.
-- **Mokutoco: Floresta de Farpas:** espinhos e estacas de madeira. Sangramento de 20% da vida.
-- **Mil Tapas de Tora:** uma estátua de mil mãos estapeia o herói. 45% de dano.
+- **Floresta de Farpas:** espinhos e estacas de madeira. Sangramento de 20% da vida.
+- **Mil Mãos da Mata:** uma estátua de mil mãos estapeia o herói. 45% de dano.
 
 **Rito Jogos** (Daniel): "Todas as suas noites foram minhas. Falta a última."
 - **Restrição:** 15% de dano e deixa o Daniel um turno sem poder agir.
@@ -116,9 +116,9 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - **Desprezo:** 20% de dano, e o próximo golpe do Binga sai 25% mais fraco.
 - **Encher Até Transbordar:** avisado um turno antes. 40% de dano.
 
-**Tonho Strala** (Gustavo) **[sugestão]**: "Sumiu, hein, Gustavo? Vim trazer um abraço e a conta."
-- **Juros do Dia:** 15% de dano e leva 15% das moedas.
-- **Só Uma Conversinha:** 20% de dano. O próximo golpe do Gustavo sai 25% mais fraco, de medo.
+**Tonho Strala** (Gustavo) **[sugestão]**: "Boa noite, seu Gustavo. Achou que morrer quitava?"
+- **Juros de Sangue:** 15% de dano e leva 15% das moedas.
+- **Ameaça Sussurrada:** 20% de dano. O próximo golpe do Gustavo sai 25% mais fraco, de medo.
 - **Venceu Hoje:** avisado um turno antes. 30% de dano, ou 45% se a Dívida do Gustavo estiver alta.
 
 **Hepson** (Anderson) **[sugestão]**: "PC LOAD LETTER. VOCÊ NÃO SABE O QUE É? NEM EU."
