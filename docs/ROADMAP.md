@@ -66,6 +66,11 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **Tom mais sério:** criaturas e golpes com nomes novos nas cinco regiões e nome inteiro na mira; nome do monstro na placa, em cima da barra de vida; falas de monstro sérias, com a piada só no herói; redesenhados o Lodo Devorador, o Corvo Carniceiro, o Javali Flagelo, o Condenado da Última Fila e o Olho do Exame; escurecidos os detalhes da Sentinela Esquecida, do Aríete de Betume, do Servo da Brasa e da Amortalhada.
   - [x] **Mundo sério, piada só no herói:** narrador, Deus, Cogu, os nove generais, o Rei Demônio (golpes, ofertas, carimbo de ferro, selo em brasa) e os quadros do castelo, as placas e os quadros da escola à torre, os nomes das conquistas e o modo difícil, que agora se chama Provação.
   - [ ] **8c. Balanceamento com pessoas:** ajustar com o que os testadores contarem.
+- [ ] **9. Forja.** Os monstros deixam material e o ferreiro melhora a arma em três caminhos (ver `FORJA.md`). A 8c continua aberta, à espera dos testadores.
+  - [ ] **9a. Regras:** materiais, caminhos, save e testes, sem tela.
+  - [ ] **9b. Téo Ferraz:** desenho, retrato e falas.
+  - [ ] **9c. Tela da forja** e as armas do Binga, do Dodo e do Daniel.
+  - [ ] **9d. Os outros seis heróis** e a medição final.
 
 ## Primeiro prompt para o Claude Code
 ```
