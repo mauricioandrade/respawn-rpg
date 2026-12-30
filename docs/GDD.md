@@ -28,7 +28,7 @@ Explorar → escolher rota → batalha por turnos → acampamento (salvar, melho
 - **Espadada:** dano, +1 Autoridade.
 - **Escudo:** reduz o dano do turno, +1 Autoridade se for atingido.
 - **Reprovado** (3 Autoridade): dano alto, maior quanto menos vida o alvo tiver.
-- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Sala Sem Voz** (fusão da região 2: Prova Surpresa + Reprovado. 4 Autoridade, acerta todos e dói mais nos feridos. No menu, "Conselho Classe"), **Livro Aberto** (região 3: no turno, metade do golpe não passa e volta em quem bateu), **Recreio** (região 4: gasta toda a Autoridade e cura 6% da vida por ponto), **Professor Titular** (castelo: por 2 turnos, nenhuma habilidade gasta Autoridade).
+- Mais tarde: **Silêncio na Sala** (3 Autoridade, cancela o golpe anunciado), **Prova Surpresa** (região 2: 2 Autoridade, acerta todos e tira o dobro de Concentração), **Conselho de Classe** (fusão da região 2: Prova Surpresa + Reprovado. 4 Autoridade, acerta todos e dói mais nos feridos. No menu, "Conselho Classe"), **Livro Aberto** (região 3: no turno, metade do golpe não passa e volta em quem bateu), **Recreio** (região 4: gasta toda a Autoridade e cura 6% da vida por ponto), **Professor Titular** (castelo: por 2 turnos, nenhuma habilidade gasta Autoridade).
 
 ### Binga: prepara e explode
 - **Jato:** dano baixo, deixa o alvo Encharcado.
