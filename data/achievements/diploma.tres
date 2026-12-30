@@ -7,6 +7,6 @@
 script = ExtResource("1")
 encounters = Array[StringName]([&"2g_diretora"])
 id = &"diploma"
-display_name = "Diploma Póstumo"
+display_name = "A Última Chamada"
 description = "Vença a Diretora Espectral."
 icon = ExtResource("2")

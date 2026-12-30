@@ -7,6 +7,6 @@
 script = ExtResource("1")
 ending_id = &"ficar"
 id = &"fico_mais"
-display_name = "Fico Mais um Pouco"
+display_name = "Aquele que Ficou"
 description = "Escolha ficar no outro mundo."
 icon = ExtResource("2")

@@ -7,6 +7,6 @@
 script = ExtResource("1")
 by_fire = true
 id = &"piromaniaco"
-display_name = "Piromaníaco"
+display_name = "Terra em Chamas"
 description = "Derrube um inimigo com o fogo do chão e vença a luta."
 icon = ExtResource("2")

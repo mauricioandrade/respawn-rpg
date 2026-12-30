@@ -7,6 +7,6 @@
 script = ExtResource("1")
 encounters = Array[StringName]([&"5a_fornalheiro", &"5e_devorador", &"5g_superintendente"])
 id = &"peso_pesado"
-display_name = "Peso Pesado"
+display_name = "Queda dos Gigantes"
 description = "Vença os três gigantes do castelo com o mesmo herói."
 icon = ExtResource("2")

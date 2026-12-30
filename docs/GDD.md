@@ -241,26 +241,26 @@ Vinte, iguais para todos os heróis e guardadas em `user://conquistas.json`, for
 
 | Grupo | Conquista | Como ganhar |
 |---|---|---|
-| História | Bem-vindo ao Isekai | Vencer a primeira luta |
-| História | Diploma Póstumo | Vencer a Diretora Espectral |
-| História | Refinaria Fechada | Vencer o Verme da Refinaria |
-| História | Espelho, Espelho Meu | Vencer o próprio rival |
-| História | Problema Pessoal | Vencer o próprio general |
+| História | Primeiro Sangue | Vencer a primeira luta |
+| História | A Última Chamada | Vencer a Diretora Espectral |
+| História | O Fim da Maré Negra | Vencer o Verme da Refinaria |
+| História | Atrás do Espelho | Vencer o próprio rival |
+| História | Acerto de Contas | Vencer o próprio general |
 | História | Pode Ir, Expedito | Vencer o Rei Demônio |
-| Finais | Última Condução | Voltar para a Terra |
-| Finais | Fico Mais um Pouco | Escolher ficar |
-| Finais | Escala Completa | Zerar com os nove |
-| Finais | Hora Extra Não Remunerada | Zerar no Isekai Raiz |
-| Opcionais | Não Cutuque | Vencer o dragão |
-| Opcionais | Três Contra Um | Vencer a hidra |
-| Opcionais | Fora do Expediente | Vencer as sete criaturas opcionais com o mesmo herói |
-| Opcionais | Peso Pesado | Vencer os três gigantes do castelo com o mesmo herói |
-| Desafio | Sem Farmácia | Vencer um chefe sem usar item |
+| Finais | O Caminho de Casa | Voltar para a Terra |
+| Finais | Aquele que Ficou | Escolher ficar |
+| Finais | Os Nove Nomes | Zerar com os nove |
+| Finais | Além da Provação | Zerar na Provação |
+| Opcionais | O Sono do Dragão | Vencer o dragão |
+| Opcionais | As Três Cabeças | Vencer a hidra |
+| Opcionais | Caçador de Monstros | Vencer as sete criaturas opcionais com o mesmo herói |
+| Opcionais | Queda dos Gigantes | Vencer os três gigantes do castelo com o mesmo herói |
+| Desafio | Sem Remédio | Vencer um chefe sem usar item |
 | Desafio | Por um Fio | Vencer com menos de 5% da vida |
-| Desafio | Nem Encostou | Vencer sem perder vida, nem pela barra ou por veneno |
-| Desafio | Piromaníaco | Derrubar um inimigo com o fogo do chão e vencer |
-| Secretas | Fujão Profissional | Fugir dez vezes, somando as campanhas |
-| Secretas | Demitido | Perder para o Rei Demônio |
+| Desafio | Intocado | Vencer sem perder vida, nem pela barra ou por veneno |
+| Desafio | Terra em Chamas | Derrubar um inimigo com o fogo do chão e vencer |
+| Secretas | Dez Vezes Vivo | Fugir dez vezes, somando as campanhas |
+| Secretas | Mais um na Lista | Perder para o Rei Demônio |
 
 Conquista nova é um `.tres` em `data/achievements/`, posto na `lista.tres`, com um desenho de `tools/conquistas.py`.
 

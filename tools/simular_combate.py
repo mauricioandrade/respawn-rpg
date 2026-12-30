@@ -2,7 +2,7 @@
 Politica: jogador razoavel que erra (acao aleatoria) em ERRO das acoes."""
 import random
 ERRO=.25; N=4000
-MODOS={'História':(.85,.75),'Aventura':(1,1),'Isekai Raiz':(1.05,1.12)}   # (vida, dano) do inimigo
+MODOS={'História':(.85,.75),'Aventura':(1,1),'Provação':(1.05,1.12)}   # (vida, dano) do inimigo
 HEROIS={'Dodo':dict(vida=110,mp=20,atk=24,df=24),'Binga':dict(vida=96,mp=60,atk=36,df=14),'Daniel':dict(vida=106,mp=52,atk=27,df=17)}
 CHEFE=dict(vida=240,atk=30,df=18,poder=36)   # Javali de Musgo; a cada 3 turnos anuncia uma Investida (x2)
 def dano(p,a,d,r): return max(1,p*a/(a+d)*r.uniform(.95,1.05))

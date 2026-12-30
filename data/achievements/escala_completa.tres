@@ -7,6 +7,6 @@
 script = ExtResource("1")
 needs_everyone = true
 id = &"escala_completa"
-display_name = "Escala Completa"
+display_name = "Os Nove Nomes"
 description = "Zere o jogo com os nove heróis."
 icon = ExtResource("2")

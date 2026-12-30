@@ -7,12 +7,12 @@ Duas escolhas independentes: **quem** você joga e **em que modo**.
 |---|---|---|---|
 | História | x0,85 | x0,75 | Se perder, pode tentar com 20% a mais de vida |
 | Aventura | x1 | x1 | Padrão |
-| Isekai Raiz | x1,05 | x1,03 | Chefes com um golpe a mais, o acampamento só recupera até 70% |
+| Provação | x1,05 | x1,03 | Chefes com um golpe a mais, o acampamento só recupera até 70% |
 
-Dá para baixar o modo a qualquer momento. Subir, só em campanha nova. Isekai Raiz já vem liberado.
+Dá para baixar o modo a qualquer momento. Subir, só em campanha nova. A Provação já vem liberada.
 
 ## Valores iniciais: chefe da região 1
-Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o chefe passa de 90% de vitória até no Isekai Raiz para o Dodo e o Daniel.
+Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o chefe passa de 90% de vitória até na Provação para o Dodo e o Daniel.
 
 | | Vida | Magia | Ataque | Defesa |
 |---|---|---|---|---|
@@ -27,12 +27,12 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 | Pedro Polises | 96 | 22 | 27 | 16 |
 | Javali Flagelo | 240 | | 30 | 18 (poder 36, Investida x2 a cada 3 turnos) |
 
-**Musgo seco:** quando o Binga encharca o Javali e queima, a defesa cai de 18 para 13 naquele turno e no seguinte. **Golpe a mais (Isekai Raiz):** Coice, poder 4, junto de cada golpe.
+**Musgo seco:** quando o Binga encharca o Javali e queima, a defesa cai de 18 para 13 naquele turno e no seguinte. **Golpe a mais (Provação):** Coice, poder 4, junto de cada golpe.
 
 ## Resultado da simulação
 4.000 lutas por casa, com um jogador que erra uma em cada quatro ações. Quem manda é `tests/simulation/`, que usa as regras do próprio jogo e aceita até 5 pontos de diferença desta tabela. O `tools/simular_combate.py` foi o rascunho inicial e não conhece o musgo seco nem o Coice.
 
-| | História | Aventura | Isekai Raiz |
+| | História | Aventura | Provação |
 |---|---|---|---|
 | Dodo | 100% | 87% | 49% |
 | Binga | 100% | 89% | 53% |
@@ -47,9 +47,9 @@ Nível 5, com 3 poções que curam 40%. A bolsa não leva mais que 3: com 5, o c
 As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só cobre este chefe; gente de verdade vai aprender e se sair diferente. Serve para começar perto do lugar certo, não para substituir teste com pessoas.
 
 ## Builds
-`tests/simulation/test_builds.gd` luta contra o Javali com todas as builds que enchem os espaços, já com as fusões e a habilidade da rota da região 1. São 1.500 lutas por casa. Limites: 74 a 96% em Aventura e 15 a 75% no Isekai Raiz.
+`tests/simulation/test_builds.gd` luta contra o Javali com todas as builds que enchem os espaços, já com as fusões e a habilidade da rota da região 1. São 1.500 lutas por casa. Limites: 74 a 96% em Aventura e 15 a 75% na Provação.
 
-| Build | Aventura | Isekai Raiz |
+| Build | Aventura | Provação |
 |---|---|---|
 | Dodo com as três | 79% | 45% |
 | Binga sem Curto-Circuito | 88% | 52% |
@@ -98,7 +98,7 @@ As duas criaturas opcionais ficam fora do teste. Medição à parte, 150 lutas p
 ## Região 2
 `tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e na fogueira seguinte cria a segunda fusão, que passa a levar. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
 
-| Vitória contra a Diretora | História | Aventura | Isekai Raiz | Aventura, sem fazer a rota |
+| Vitória contra a Diretora | História | Aventura | Provação | Aventura, sem fazer a rota |
 |---|---|---|---|---|
 | Dodo | 100% | 77% | 29% | 39% |
 | Binga | 100% | 77% | 48% | 24% |
@@ -115,7 +115,7 @@ A última coluna é uma medição à parte, de 200 lutas por herói, e não entr
 Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93% (medido antes de as fusões de Daniel, Gustavo e Serginho enfraquecerem um pouco para a região 3). O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
 
 - **Concentração é parte da vida máxima.** Ao dar mais vida a um chefe, baixe a parte, senão o ataque básico deixa de quebrar a magia e a chance de vitória despenca.
-- **O nível 9 vem no Carniçal**, a última luta antes da Diretora, com ou sem a rota. Subir de nível cura tudo, e isso compensa o acampamento de 70% do Isekai Raiz.
+- **O nível 9 vem no Carniçal**, a última luta antes da Diretora, com ou sem a rota. Subir de nível cura tudo, e isso compensa o acampamento de 70% da Provação.
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
@@ -128,7 +128,7 @@ Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Todos ficam
 ## Região 3
 `tests/simulation/test_region_three_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa. Cada herói chega no nível 10, com as duas lições, as duas fusões e três poções, faz a rota da encruzilhada, aprende a terceira lição e encontra o Verme no nível 13. Depois da rota ele leva a habilidade nova. O jogador simulado espera o Verme mergulhar para acender o óleo e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
 
-| Vitória contra o Verme | História | Aventura | Isekai Raiz |
+| Vitória contra o Verme | História | Aventura | Provação |
 |---|---|---|---|
 | Dodo | 98% | 74% | 36% |
 | Binga | 99% | 65% | 43% |
@@ -160,7 +160,7 @@ Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas 
 ## Região 4
 `tests/simulation/test_region_four_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa, com o mesmo jogador simulado: ele erra uma ação em cada quatro. Cada herói chega no nível 14, com as três lições, as duas fusões e três poções. Ele passa pela rota dele, aprende a quarta lição e descansa antes da subida. A subida tem três lutas seguidas entre uma fogueira e outra, e ninguém sobe de nível no meio dela. O Rival aparece no nível 16. Aceita até 7 pontos de diferença.
 
-| Vitória contra o Rival | História | Aventura | Isekai Raiz |
+| Vitória contra o Rival | História | Aventura | Provação |
 |---|---|---|---|
 | Dodo | 98% | 60% | 26% |
 | Binga | 98% | 57% | 35% |
@@ -197,7 +197,7 @@ Em Aventura, as lutas comuns custam até 18% da vida e o Capataz, de 17 a 28%.
 ### Generais
 Cada herói enfrenta só o próprio general, descansado, na fogueira da 5H. Vitórias do jogador simulado:
 
-| Herói | História | Aventura | Isekai Raiz |
+| Herói | História | Aventura | Provação |
 |---|---|---|---|
 | Dodo | 100% | 60% | 22% |
 | Binga | 100% | 60% | 32% |
@@ -215,7 +215,7 @@ Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% e
 
 - **Os golpes tiram uma parte da vida do herói**, e não um valor fixo. Por isso a vida do general é o que regula a luta: ataque 50 e defesa 20 para todos.
 - O golpe comum tira 18%. Os avisados tiram de 30 a 50%.
-- **Uma porcentagem deixa a chance de vencer muito sensível:** 3% a mais de dano custam uns 20 pontos. Por isso o golpe extra do Isekai Raiz tira só 0,4% da vida.
+- **Uma porcentagem deixa a chance de vencer muito sensível:** 3% a mais de dano custam uns 20 pontos. Por isso o golpe extra da Provação tira só 0,4% da vida.
 
 | General | Vida |
 |---|---|
@@ -254,7 +254,7 @@ O Senhor da Fornalha fica no fosso da Ponte, na chegada. Quem o enfrenta logo al
 ### Rei Demônio
 `tests/simulation/test_king_fight.gd` joga a luta com cada herói no nível 20, descansado na fogueira da 5I, com três poções e a última habilidade. Vitórias do jogador simulado:
 
-| Herói | História | Aventura | Isekai Raiz | Vida do Rei |
+| Herói | História | Aventura | Provação | Vida do Rei |
 |---|---|---|---|---|
 | Dodo | 97% | 48% | 26% | 475 |
 | Binga | 96% | 50% | 9% | 950 |

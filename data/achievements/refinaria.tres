@@ -7,6 +7,6 @@
 script = ExtResource("1")
 encounters = Array[StringName]([&"3g_verme"])
 id = &"refinaria"
-display_name = "Refinaria Fechada"
+display_name = "O Fim da Maré Negra"
 description = "Vença o Verme da Refinaria."
 icon = ExtResource("2")

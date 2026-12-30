@@ -7,6 +7,6 @@
 script = ExtResource("1")
 encounters = Array[StringName]([&"4g_rival"])
 id = &"espelho"
-display_name = "Espelho, Espelho Meu"
+display_name = "Atrás do Espelho"
 description = "Vença o seu rival no alto da torre."
 icon = ExtResource("2")

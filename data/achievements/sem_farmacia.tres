@@ -8,6 +8,6 @@ script = ExtResource("1")
 needs_boss = true
 without_items = true
 id = &"sem_farmacia"
-display_name = "Sem Farmácia"
+display_name = "Sem Remédio"
 description = "Vença um chefe sem usar nenhum item."
 icon = ExtResource("2")

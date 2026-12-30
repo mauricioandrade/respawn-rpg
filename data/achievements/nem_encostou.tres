@@ -7,6 +7,6 @@
 script = ExtResource("1")
 without_damage = true
 id = &"nem_encostou"
-display_name = "Nem Encostou"
+display_name = "Intocado"
 description = "Vença uma luta sem perder nenhuma vida."
 icon = ExtResource("2")

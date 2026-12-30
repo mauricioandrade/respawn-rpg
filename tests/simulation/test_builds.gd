@@ -26,7 +26,7 @@ func test_any_full_build_stays_in_range() -> void:
 	for i: int in builds.size():
 		var names: Array = builds[i].battle.skills.map(func(skill: SkillData) -> String: return skill.display_name)
 		var label: String = "%s / %s" % [builds[i].id, ", ".join(names)]
-		gut.p("%s: %.0f%% em Aventura, %.0f%% em Isekai Raiz" % [label, results[i].x, results[i].y])
+		gut.p("%s: %.0f%% em Aventura, %.0f%% em Provação" % [label, results[i].x, results[i].y])
 		assert_between(results[i].x, 74.0, 96.0, label)
 		assert_between(results[i].y, 15.0, 75.0, label)
 

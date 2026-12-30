@@ -26,7 +26,7 @@ Nove trabalhadores brasileiros morrem de jeitos ridículos. Um Deus sem paciênc
 - **Um herói, uma campanha:** sem grupo e sem troca. Cada um tem prólogo, começo, passagem secreta e falas próprias, e um save separado.
 - **Combate por turnos com 2 ações:** cada inimigo mostra o que vai fazer no próximo turno.
 - **Build e fusão:** você leva até quatro habilidades e, na fogueira, junta duas para criar uma nova.
-- **Três modos de dificuldade**, da história tranquila ao Isekai Raiz.
+- **Três modos de dificuldade**, da história tranquila à Provação.
 
 ![Batalha](docs/capturas/batalha.png)
 ![Exploração](docs/capturas/mapa.png)

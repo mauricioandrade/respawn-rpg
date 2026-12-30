@@ -7,6 +7,6 @@
 script = ExtResource("1")
 encounters = Array[StringName]([&"5h_general"])
 id = &"problema_pessoal"
-display_name = "Problema Pessoal"
-description = "Vença o general que cuida do seu caso."
+display_name = "Acerto de Contas"
+description = "Vença o general que nasceu da sua vida."
 icon = ExtResource("2")

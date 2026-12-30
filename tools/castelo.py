@@ -194,11 +194,7 @@ PECAS={'chao_5a':lambda:ponte(),
  'mural_recados':lambda:mural(),
  'estandarte':lambda:estandarte(),
  'armadura':lambda:armadura(),
- 'braseiro':lambda:braseiro(),
- 'placa_portao':lambda:placa('Portão','mad','lat2'),
- 'placa_fornalhas':lambda:placa('Fornalhas','mad','lat2'),
- 'placa_cripta':lambda:placa('Cripta','mad','lat2'),
- 'placa_castelo':lambda:placa('Matriz do Rei Demônio','esc','au')}
+ 'braseiro':lambda:braseiro()}
 # ---------- as tres entradas ----------
 def crachas():
     """painel de crachas que ninguem veio buscar, 80x64"""

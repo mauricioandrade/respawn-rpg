@@ -209,9 +209,8 @@ def quadro_chaves():
 if __name__=='__main__':
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     T={f'chao_{k}':piso_torre(*v) for k,v in PISOS.items()}
-    T.update(chao_4a=patio(),tijolo_torre=tijolo(),guiche=fila([guiche(i) for i in range(3)]),maquina_senha=maquina(),cordao_fila=cordao(),painel_senha=painel_senha(),cadeiras_espera=fila([cadeiras(i) for i in(0,1)]),placar_torre=placar_torre(),janela_torre=janela_torre(),velas_torre=velas(),chama_azul=vela_acesa(),espelho_rival=espelho(),portao_torre=portao_torre(),
+    T.update(chao_4a=patio(),tijolo_torre=tijolo(),maquina_senha=maquina(),cordao_fila=cordao(),painel_senha=painel_senha(),cadeiras_espera=fila([cadeiras(i) for i in(0,1)]),janela_torre=janela_torre(),velas_torre=velas(),chama_azul=vela_acesa(),espelho_rival=espelho(),portao_torre=portao_torre(),
         porta_arquivo=fila([porta_arquivo(i) for i in(0,1)]),porta_elevador=fila([porta_elevador(i) for i in(0,1)]),porta_portaria=fila([porta_portaria(i) for i in(0,1)]),
-        estante_arquivo=fila([estante_arquivo(i) for i in(0,1)]),pilha_papel=pilha_papel(),mesa_arquivo=mesa_arquivo(),polia=polia(),contrapeso=contrapeso(),painel_elevador=painel_elevador(),balcao_portaria=balcao_portaria(),catraca=catraca(),quadro_chaves=quadro_chaves(),
-        placa_fila=placa('Retire sua senha','esc','au'),placa_arquivo=placa('Arquivo Morto','mad','lat2'),placa_elevador=placa('Elevador','mad','lat2'),placa_portaria=placa('Portaria','mad','lat2'),placa_subida=placa('Subida: 3 andares','mad','lat2'))
+        estante_arquivo=fila([estante_arquivo(i) for i in(0,1)]),pilha_papel=pilha_papel(),mesa_arquivo=mesa_arquivo(),polia=polia(),contrapeso=contrapeso(),painel_elevador=painel_elevador(),balcao_portaria=balcao_portaria(),catraca=catraca(),quadro_chaves=quadro_chaves())
     for n,q in T.items(): q.save(f'{A}/texturas/{n}.png')
     fila([protecao(i) for i in range(4)]).save(f'{A}/efeitos/protecao.png')

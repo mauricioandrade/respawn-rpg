@@ -5,9 +5,9 @@
 [resource]
 script = ExtResource("1")
 id = &"isekai_raiz"
-display_name = "Isekai Raiz"
+display_name = "Provação"
 description = "Inimigos mais fortes, chefe
-com golpe extra. Boa sorte."
+com golpe extra. Sem volta."
 is_default = false
 enemy_life_multiplier = 1.05
 enemy_damage_multiplier = 1.03

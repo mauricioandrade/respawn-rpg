@@ -146,6 +146,6 @@ if __name__=='__main__':
     os.makedirs(f'{A}/texturas',exist_ok=True)
     for n,k in CHAOS.items(): areia(**k).save(f'{A}/texturas/chao_{n}.png')
     grade_piso().save(f'{A}/texturas/chao_3h.png')
-    T=dict(poca_de_oleo=poca(),chapa=chapa(),cacto=fila([cacto(i) for i in(0,1)]),ossada=ossada(),aviso_fogo=aviso(),manometro=manometro(),planta_oleodutos=planta(),placa_deserto=placa('Deserto de Óleo'),placa_valvulas=placa('Válvulas',w=96),placa_poco=placa('Poço',w=72),placa_tempestade=placa('Tempestade',w=100),placa_refinaria=placa('Refinaria','coal','au',96))
+    T=dict(poca_de_oleo=poca(),chapa=chapa(),cacto=fila([cacto(i) for i in(0,1)]),ossada=ossada(),aviso_fogo=aviso(),manometro=manometro(),planta_oleodutos=planta(),)
     T.update(porta_ferro=fila([porta_ferro(i) for i in(0,1)]),cerca_poco=fila([cerca(i) for i in(0,1)]),cortina_areia=fila([cortina(i) for i in(0,1)]),painel_valvulas=painel(),volante=volante(),bigorna=bigorna(),carroca=carroca(),bau_viajante=bau_viajante())
     for n,q in T.items(): q.save(f'{A}/texturas/{n}.png')

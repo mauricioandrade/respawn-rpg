@@ -7,6 +7,6 @@
 script = ExtResource("1")
 ending_id = &"voltar"
 id = &"ultima_conducao"
-display_name = "Última Condução"
+display_name = "O Caminho de Casa"
 description = "Volte para a Terra."
 icon = ExtResource("2")

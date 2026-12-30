@@ -56,7 +56,7 @@ const EXPECTED: Array[float] = [
 	98.0, 56.0, 14.0,
 	100.0, 57.0, 23.0,
 ]
-## Quem vence as cinco lutas comuns, por modo. No Isekai Raiz a Ala da Guarda já cobra caro.
+## Quem vence as cinco lutas comuns, por modo. Na Provação a Ala da Guarda já cobra caro.
 const LEAST_WINS: Dictionary[StringName, float] = {&"historia": 97.0, &"aventura": 93.0, &"isekai_raiz": 45.0}
 ## O que ele leva ao chegar, com as quatro lições e as duas fusões aprendidas.
 const BUILDS: Dictionary[StringName, Array] = {

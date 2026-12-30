@@ -7,6 +7,6 @@
 script = ExtResource("1")
 mode_id = &"isekai_raiz"
 id = &"hora_extra"
-display_name = "Hora Extra Não Remunerada"
-description = "Zere o jogo no modo Isekai Raiz."
+display_name = "Além da Provação"
+description = "Zere o jogo no modo Provação."
 icon = ExtResource("2")

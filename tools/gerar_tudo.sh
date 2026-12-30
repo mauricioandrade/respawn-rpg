@@ -43,6 +43,7 @@ python3 deserto.py
 python3 torre.py
 python3 castelo.py
 python3 cartazes_castelo.py
+python3 placas_gastas.py
 python3 finais.py
 python3 titulo.py
 python3 titulo_fundo.py

@@ -7,6 +7,6 @@
 script = ExtResource("1")
 encounters = Array[StringName]([&"1d_dragao"])
 id = &"nao_cutuque"
-display_name = "Não Cutuque"
-description = "Vença o dragão que dormia do lado da bomba de gasolina."
+display_name = "O Sono do Dragão"
+description = "Vença o dragão que dormia ao lado da bomba."
 icon = ExtResource("2")

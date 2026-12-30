@@ -143,8 +143,8 @@ if __name__=='__main__':
     for d in('retratos','texturas'): os.makedirs(f'{A}/{d}',exist_ok=True)
     for n,k in CHAOS.items(): chao(**k).save(f'{A}/texturas/chao_{n}.png')
     for n,k in DENTRO.items(): piso(*k).save(f'{A}/texturas/chao_{n}.png')
-    T=dict(placa_vila=placa('Vila do Recreio'),placa_escola=placa('Academia do Saber',cor='crm'),placa_biblioteca=placa('Biblioteca',w=96),placa_laboratorio=placa('Laboratório',w=102),placa_quadra=placa('Quadra',w=96),placa_diretoria=placa('Diretoria','coal','crm',96),faixa_escola=faixa(),
-     armario=fila([armario(i) for i in range(3)]),porta_escola=fila([porta(i) for i in(0,1)]),retrato_oficial=quadro_diretora(),cardapio=cardapio(),trofeus=trofeus(),mapa=mapa(),
-     estante_livros=fila([estante_livros(i) for i in(0,1)]),livro_voador=fila([livro_voador(i) for i in range(4)]),livro_aberto=livro_aberto(),esqueleto_aula=esqueleto_aula(),bancada_quimica=bancada_quimica(),placar=placar(),prancheta=prancheta(),bola=bola(),cesta=cesta(),cartaz_silencio=silencio())
+    T=dict(
+     armario=fila([armario(i) for i in range(3)]),porta_escola=fila([porta(i) for i in(0,1)]),trofeus=trofeus(),mapa=mapa(),
+     estante_livros=fila([estante_livros(i) for i in(0,1)]),livro_voador=fila([livro_voador(i) for i in range(4)]),livro_aberto=livro_aberto(),esqueleto_aula=esqueleto_aula(),bancada_quimica=bancada_quimica(),prancheta=prancheta(),bola=bola(),cesta=cesta())
     for n,q in T.items(): q.save(f'{A}/texturas/{n}.png')
     k=2.3; dr.diretora(0,(96,96),(46-54*k,46-26*k,k)).save(f'{A}/retratos/diretora.png')

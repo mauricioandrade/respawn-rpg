@@ -6,6 +6,6 @@
 [resource]
 script = ExtResource("1")
 id = &"bem_vindo"
-display_name = "Bem-vindo ao Isekai"
+display_name = "Primeiro Sangue"
 description = "Vença a primeira luta."
 icon = ExtResource("2")
