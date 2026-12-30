@@ -68,7 +68,7 @@ Cada herói tem o próprio general, que nasce da vida dele na Terra. Nomes e par
 | Anderson | **Hepson** | Mecha montado com pedaços de impressoras | Sem imagem |
 | Pedro | **Cariri** | O fitness em pessoa | Muito musculoso, barba curta, óculos aviador, tatuagem no braço, bermuda clara |
 
-No jogo, cada general é a versão monstruosa dessa referência. Tarkrysio é um carrasco de chifres com um tigre ao lado; Seu Completa tem uma boca na barriga que nunca enche; Rito Jogos é um manto de estrelas com um buraco negro no peito; Tonho Strala tem quatro braços, dois deles abertos para o abraço; Vraunelas é um abutre com as muletas dos segurados cravadas nas costas; Tokinho é uma árvore morta em brasa, com um broto vivo na cabeça.
+No jogo, cada general é a versão monstruosa dessa referência. Tarkrysio é um carrasco de chifres com um tigre ao lado; Seu Completa tem uma boca na barriga que nunca enche; Rito Jogos é um manto de estrelas com um buraco negro no peito; Tonho Strala tem quatro braços, dois deles abertos para o abraço; Vraunelas é um abutre com as muletas dos segurados cravadas nas costas; Tokinho é uma árvore morta em brasa, com um broto vivo na cabeça; Bolsolauro tem um megafone com dentes fundido no braço; Hepson é uma máquina de guerra que sangra tinta; Cariri é um gigante com gelo nas rachaduras da pele.
 
 ### Provocações e golpes já definidos
 Porcentagem de dano é sobre a vida máxima do herói. Os generais entram com o combate da fase em que aparecerem.
@@ -77,14 +77,14 @@ Regras de todos: golpe de 35% ou mais é avisado um turno antes, e Defender cort
 
 O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo espera quando o Tonho usa o Venceu Hoje.
 
-**[sugestão]** Todos têm um golpe comum de 18%: Peitada (Cariri), Sentença Assinada (Tarkrysio), Carimbo de Ferro (Vraunelas), Galhada (Tokinho), Pele Vendida (Rito Jogos), Bate-Boca (Bolsolauro), Buzina dos Mortos (Seu Completa), Mão no Ombro (Tonho Strala) e Folha Solta (Hepson).
+**[sugestão]** Todos têm um golpe comum de 18%: Impacto (Cariri), Sentença Assinada (Tarkrysio), Carimbo de Ferro (Vraunelas), Galhada (Tokinho), Pele Vendida (Rito Jogos), Berro (Bolsolauro), Buzina dos Mortos (Seu Completa), Mão no Ombro (Tonho Strala) e Lâmina de Papel (Hepson).
 
-**[sugestão]** Na metade da vida, cada um fala de novo: "Isso aí é aquecimento! Eu quero, eu posso!" (Cariri), "Já cortei a escola, o giz e a merenda. Falta você." (Tarkrysio), "Todos eles juravam que doía. Ouça como estão quietos." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte anos me servindo, e eu continuo vazio!" (Seu Completa), "Não foi a conexão. Sempre foi você." (Rito Jogos), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "ERRO 0xE8. DESLIGUE E LIGUE O MUNDO DE NOVO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
+**[sugestão]** Na metade da vida, cada um fala de novo: "Isso foi só o aquecimento. Agora dói." (Cariri), "Mais alto! Ninguém vai ouvir a sua sentença!" (Bolsolauro), "Já cortei a escola, o giz e a merenda. Falta você." (Tarkrysio), "Todos eles juravam que doía. Ouça como estão quietos." (Vraunelas), "A floresta inteira está de pé atrás de mim!" (Tokinho), "Vinte anos me servindo, e eu continuo vazio!" (Seu Completa), "Não foi a conexão. Sempre foi você." (Rito Jogos), "Eu gosto de você, Gustavo. É por isso que dói." (Tonho Strala) e "DANO DETECTADO. DOR NÃO ENCONTRADA. CONTINUANDO." (Hepson). As últimas falas deles e as respostas dos heróis, em `data/dialogues/5h_fim.tres`, também são sugestão.
 
-**Cariri** (Pedro): "Você tem elo, mas e shape? Tá tendo?"
-- **Creize, Creize!:** atordoa por 1 turno.
-- **Islaicedi:** desliza e joga gelo. Deixa com Frost: o herói recebe 10% a mais de dano.
-- **Eu quero, eu posso:** canaliza um raio de energia e causa bastante dano.
+**Cariri** (Pedro): "Você confia em cartas. Eu confio em ossos quebrados."
+- **Quebra-Crânio:** atordoa por 1 turno.
+- **Investida Glacial:** desliza e joga gelo. Deixa com Frost: o herói recebe 10% a mais de dano.
+- **Limite Rompido:** canaliza um raio de energia e causa bastante dano.
 
 **Tarkrysio** (Dodo): "Você não merece nem o que te deram. Agora sofra."
 - **Corte Salarial:** um tapa. 15% de dano e leva 20% das moedas.
@@ -106,10 +106,10 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - **Colheita de Lágrimas:** 20% de dano, e o próximo golpe dela sai 25% mais forte.
 - **Juízo Final:** avisado um turno antes. 30% de dano, ou 50% se o Daniel usar o Carry.
 
-**Bolsolauro** (Mauricio): "Toma esse 22 no peito!", "Comunistinha safado!", "Esquerdalha!", "Seu socialista metido a filósofo!"
-- **Rachadinha:** 15% de dano e deixa Ruptura: mais 5% por turno, por 2 turnos.
-- **Esquerdalha:** 10% de dano e deixa o herói tonto por 2 turnos: os ataques dele saem 25% mais fracos.
-- **Comunistinha:** avisado um turno antes. 40% de dano.
+**Bolsolauro** (Mauricio): "Aqui só existe uma voz. Cale-se, juiz!"
+- **Rachadura:** 15% de dano e deixa Ruptura: mais 5% por turno, por 2 turnos.
+- **Ensurdecer:** 10% de dano e deixa o herói tonto por 2 turnos: os ataques dele saem 25% mais fracos.
+- **Grito de Guerra:** avisado um turno antes. 40% de dano.
 
 **Seu Completa** (Binga): "Completa. E não para enquanto eu não mandar."
 - **Óleo nos Pulmões:** 15% de dano, e o Binga perde uma ação no turno seguinte.
@@ -121,10 +121,10 @@ O herói nunca perde dois turnos seguidos, e a cobrança da Dívida do Gustavo e
 - **Ameaça Sussurrada:** 20% de dano. O próximo golpe do Gustavo sai 25% mais fraco, de medo.
 - **Venceu Hoje:** avisado um turno antes. 30% de dano, ou 45% se a Dívida do Gustavo estiver alta.
 
-**Hepson** (Anderson) **[sugestão]**: "PC LOAD LETTER. VOCÊ NÃO SABE O QUE É? NEM EU."
-- **Papel Atolado:** 15% de dano, e o Anderson perde uma ação no turno seguinte.
-- **Cartucho Não Original:** 20% de dano e esvazia uma das tintas do Anderson.
-- **Imprimir Tudo:** avisado um turno antes. Uma rajada de folhas, 40% de dano.
+**Hepson** (Anderson) **[sugestão]**: "TÉCNICO ANDERSON LOCALIZADO. INICIANDO DESCARTE."
+- **Esmagar nos Rolos:** 15% de dano, e o Anderson perde uma ação no turno seguinte.
+- **Sangria de Tinta:** 20% de dano e esvazia uma das tintas do Anderson.
+- **Impressão Final:** avisado um turno antes. Uma rajada de folhas, 40% de dano.
 
 - As imagens ficam em `referencias/generais/`, fora do repositório.
 - São caricaturas: parecidas de propósito, para reconhecer na hora, mas com desenho nosso em pixel art, não cópia. É tudo ficção.

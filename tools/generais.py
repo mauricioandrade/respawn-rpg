@@ -1,5 +1,4 @@
-"""Tres dos nove generais demonio (regiao 5) em 128x96 (pe em y=91), virados para a direita. Os outros seis estao em generais_grandes.py.
-Folha de batalha 768x96: 2 quadros de guarda, 3 de ataque, 1 de dano.
+"""O Expedito, o frentista por tras do Rei Demonio, em 128x96 (pe em y=91): tres quadros no mapa e o retrato. Os nove generais estao em generais_grandes.py.
 Uso: python3 tools/generais.py [pasta de saida]"""
 import os, sys, math
 from multiprocessing import Pool
@@ -65,97 +64,6 @@ def chifrinhos(g,r='bone',k=.72,y=-11): c=g.c; x,h=g.h; chifre(c,x+8,h+y,1,k,r,.
 def cabelo(g,pts,r,q=.6,b=4): c,(x,y)=g.c,g.h; return c.f([(x+a,y+d) for a,d in pts],r,q,b)
 def moeda(c,x,y,k=2.6): c.e(x,y,k,k,'au',.8,2); c.px(x,y,'au',1)
 
-# ---------- Mauricio: Bolsolauro ----------
-def bolsolauro(i):
-    g=G(i,1.04,{0:dict(m=(16,4)),1:dict(m=(16,5)),2:dict(m=(17,-11)),3:dict(m=(24,-3)),4:dict(m=(21,7))}); c=g.c; o,q=g.o,g.q; pernas(g,'terno')
-    b=g.n; braco(g,(o[0]-12,o[1]-2),b,'terno',5,'claro',-.4,2,'lin')
-    # caixa de chocolates, da rachadinha
-    c.f([(b[0]-10,b[1]+1),(b[0]+6,b[1]-1),(b[0]+8,b[1]+9),(b[0]-9,b[1]+11)],'lea',.6,3,False); c.l([(b[0]-10,b[1]+6),(b[0]+7,b[1]+4)],1.6,'au',3); c.l([(b[0]-2,b[1]),(b[0],b[1]+10)],1.6,'au',3)
-    paleto(g,'terno','lin','ave',q=.1); c.e(o[0]-7,o[1]-1,1.8,1.8,'au',1,2)
-    rosto(g,'claro',1.02,'lin','hrD'); boca(g,sorriso=1.4); hx,hy=g.h; chifrinhos(g,'dem')
-    cabelo(g,[(-12,2),(-13,-7),(-9,-15),(0,-17.6),(9,-14.6),(11.6,-8),(8,-10.6),(2,-10),(-3,-12),(-7,-8),(-9,2)],'hrD',.9,5); c.l([(hx-6,hy-13),(hx+4,hy-15)],1.2,'hrD',4)
-    # corneta de megafone
-    X=g.m; a={0:-25,1:-23,2:-50,3:-6,4:18,5:-60}[i]; n=a+90; e=lambda d,k:pol(*pol(*X,a,d),n,k)
-    c.f([e(-5,-2.4),e(4,-3),e(17,-9),e(17,9),e(4,3),e(-5,2.4)],'lin',.3,5,False); c.f([e(4,-3.2),e(7,-4.4),e(7,4.4),e(4,3.2)],'verm',.6,2,False); c.f([e(16,-10),e(19,-10),e(19,10),e(16,10)],'verm',.9,2,False)
-    braco(g,(o[0]+11,o[1]-3),X,'terno',5.2,'claro',.5,6,'lin')
-    if i in(3,4):
-        for k in range(3): c.l([e(23+k*5,-5-k*2),e(25+k*5,0),e(23+k*5,5+k*2)],1.8,'ama',4)
-    return c.out()
-
-# ---------- Anderson: Hepson, mecha de impressoras ----------
-def impr(c,x,y,w,h,q=.3,luz=True):
-    c.f([(x-w,y-h),(x+w,y-h),(x+w,y+h),(x-w,y+h)],'plast',q,4,False); c.l([(x-w+1,y+h*.35),(x+w-1,y+h*.35)],1.6,'plast',0); c.l([(x-w,y-h+2.4),(x+w,y-h+2.4)],1,'plast',5)
-    if luz: c.px(x+w-2.4,y-h*.3,'slm',4); c.px(x+w-4.6,y-h*.3,'verm',3)
-def hepson(i):
-    g=G(i,1.1,{0:dict(m=(23,11),n=(-22,12),p=(12,-13)),1:dict(m=(23,12),n=(-22,13),p=(12,-13)),2:dict(m=(29,-4),n=(-22,3),p=(14,-14)),3:dict(m=(27,-1),n=(-23,5),p=(18,-18)),4:dict(m=(23,8),n=(-22,8),p=(17,-17)),5:dict(m=(18,4),n=(-21,2),p=(9,-15))}); c=g.c; o,q,s=g.o,g.q,g.s
-    # cabos
-    c.l(curva4([(o[0]-12,o[1]-6),(o[0]-27,o[1]-9),(o[0]-25-s,o[1]+8),(g.n[0],g.n[1])]),2,'coal',2);
-    n=g.n; c.limb((o[0]-14,o[1]-3),lerp((o[0]-14,o[1]-3),n,.6),4,3.6,'st',-.8); impr(c,n[0]-1,n[1]+1,7.4,8,-.3);
-    for k,r in enumerate(('cob','crm','ama')): c.f([(n[0]-7+k*4.4,n[1]+9),(n[0]-4+k*4.4,n[1]+9),(n[0]-5.4+k*4.4,n[1]+15)],r,.8,1,False)
-    for d,k in((g.P['p'][0],-.9),(g.P['p'][1],0)):
-        u=(q[0]+(7 if k else -7),q[1]+3); j=((u[0]+q[0]+d)/2+3,(u[1]+80)/2); c.limb(u,j,4,4,'st',k); c.limb(j,(q[0]+d,81),3.4,3.4,'st',k); c.e(*j,4.8,4.8,'coal',k+1,3); impr(c,q[0]+d+2,86,8.4,5,k+.2,k==0)
-    # folhas presas nas costas
-    for t in range(3): c.f([(o[0]-14-t*2,o[1]-10-t*3),(o[0]-21-t*3,o[1]-15-t*3),(o[0]-24-t*2,o[1]-4-t),(o[0]-16,o[1])],'pap',.5-t*.3,2,False)
-    # tronco: multifuncional grande com bandeja
-    x,y=(o[0]+q[0])/2,o[1]+8; c.f([(o[0]-17,o[1]-9),(o[0]+17,o[1]-9),(q[0]+15,q[1]+5),(q[0]-15,q[1]+5)],'plast',.4,6,False)
-    c.f([(o[0]-17,o[1]-13),(o[0]+17,o[1]-13),(o[0]+18,o[1]-7),(o[0]-18,o[1]-7)],'terno',.9,3,False); c.f([(x-11,y-7),(x+11,y-7),(x+11,y+3),(x-11,y+3)],'coal',-.4,2,False)
-    c.f([(x-8,y-1),(x+9,y-1),(x+11,y+11+s*.3),(x-7,y+12+s*.3)],'pap',.8,2,False)
-    for k in(2,5,8): c.l([(x-5,y+k),(x+(7 if k!=8 else 1),y+k)],1,'crm' if k==2 else 'coal',2)
-    for k,r in enumerate(('cob','crm','ama')): c.e(o[0]-12+k*4,o[1]-4.6,1.4,1.2,r,1,2)
-    c.px(o[0]+13,o[1]-5,'slm',4); c.px(o[0]+11,o[1]-5,'slm',4)
-    # cabeca: impressora com visor
-    hx,hy=g.h[0]+1,g.h[1]+1; c.limb((hx-1,hy+7),(o[0]+1,o[1]-10),3.4,4,'st',-.7)
-    c.f([(hx-9,hy-10),(hx-7,hy-21),(hx+7,hy-22),(hx+8,hy-10)],'pap',.6,2,False); c.l([(hx-4,hy-17),(hx+4,hy-17.6)],1,'coal',2); c.l([(hx-4,hy-14),(hx+2,hy-14.4)],1,'coal',2)
-    c.f([(hx-14,hy-10),(hx+12,hy-10),(hx+15,hy-4),(hx+14,hy+9),(hx-13,hy+9)],'plast',.6,6,False); c.f([(hx-14,hy-10),(hx+12,hy-10),(hx+14,hy-6),(hx-14,hy-6)],'terno',1,2,False)
-    c.f([(hx-5,hy-4),(hx+13,hy-4),(hx+13,hy+3),(hx-5,hy+3)],'coal',-.6,1,False)
-    r='brs' if g.bravo else 'tq'
-    for a in(hx+.4,hx+8.6):
-        if g.dor: xis(c,a,hy-.4,1.9,'verm',3)
-        else: c.flat(c.poly([(a-2.6,hy-(2.4 if a<hx+5 or not g.bravo else 1)),(a+2.6,hy-(2.4 if a>hx+5 or not g.bravo else 1)),(a+2.4,hy+1.6),(a-2.4,hy+1.6)],False),r,3)
-    c.l([(hx-3,hy+6),(hx+12,hy+6)],2.2+g.j*.4,'coal',0)
-    if g.j>1: c.f([(hx+1,hy+6),(hx+11,hy+6),(hx+13,hy+11+g.j),(hx+3,hy+12+g.j)],'pap',.9,2,False); c.l([(hx+4,hy+9),(hx+10,hy+9)],1,'verm',2)
-    c.l([(hx-10,hy-10),(hx-13,hy-17)],1.4,'coal',2); c.e(hx-13,hy-18,2,2,'verm',1.2,2)
-    # braco da frente: canhao de folhas
-    X=g.m; om=(o[0]+15,o[1]-3); cot=((om[0]+X[0])/2-1,(om[1]+X[1])/2+4); c.e(*om,6.4,6.4,'terno',1,4); c.limb(om,cot,4.2,3.8,'st',.4); c.e(*cot,4,4,'coal',1.2,3); impr(c,X[0],X[1],8.6,7.4,.5)
-    c.f([(X[0]+7,X[1]-4),(X[0]+12,X[1]-5),(X[0]+12,X[1]+5),(X[0]+7,X[1]+4)],'coal',.4,2,False)
-    if i in(3,4):
-        for k in range(4 if i==3 else 3):
-            z=(X[0]+18+k*4.4,X[1]+(-9+k*7 if i==3 else 2+k*7)); barra(c,*z,-20+k*23,-4.4,4.4,3.2,3.2,'pap',.9); c.l([pol(*z,-20+k*23,-2.4),pol(*z,-20+k*23,2.4)],1,'coal',2)
-    return c.out()
-
-# ---------- Pedro: Cariri, o fitness ----------
-def cariri(i):
-    g=G(i,1.2,{0:dict(m=(20,-6),n=(-21,10),p=(11,-12)),1:dict(m=(20,-7),n=(-21,11),p=(11,-12)),2:dict(m=(20,-13),n=(-21,-11),p=(13,-13)),3:dict(m=(28,-2),n=(-20,6),p=(19,-18)),4:dict(m=(23,9),n=(-20,8),p=(18,-17)),5:dict(m=(18,3),n=(-20,4),p=(8,-15))}); c=g.c; o,q,s=g.o,g.q,g.s; sk='bron'
-    for d,k in((g.P['p'][0],-.9),(g.P['p'][1],.1)):
-        u=(q[0]+(6 if k<0 else -6),q[1]+3); j=((u[0]+q[0]+d)/2+4,(u[1]+86)/2); c.limb(j,(q[0]+d,84),5.2,3.4,sk,k+.3); c.f([(q[0]+d-4,91),(q[0]+d-4,85),(q[0]+d+3,84.6),(q[0]+d+9,88),(q[0]+d+9,91)],'lin',k*.6+.6,3); c.l([(q[0]+d-3,90.4),(q[0]+d+9,90.4)],1.2,'tq',3); c.limb(u,lerp(u,j,.95),7.6,7,'pap',k*.8+.1)
-    c.f([(q[0]-13,q[1]-1),(q[0]+12,q[1]-1),(q[0]+13,q[1]+8),(q[0],q[1]+6),(q[0]-14,q[1]+8)],'pap',.3,5)
-    # braco de tras
-    def bico(om,mao,q_,tat=False):
-        cot=((om[0]+mao[0])/2+(-3 if om[0]<o[0] else 2),(om[1]+mao[1])/2+6); c.limb(om,cot,7.4,6,sk,q_); m=c.e(*lerp(om,cot,.5),7.6,6.6,sk,q_+.3,6); a=c.limb(cot,mao,6,4,sk,q_)
-        if tat:
-            for t in range(6): z=lerp(cot,mao,t/6); c.l([(z[0]-4,z[1]-2),(z[0],z[1]+1),(z[0]+4,z[1]-2)],1.2,'marinho',2 if t%2 else 1,a)
-            for t in range(3): z=lerp(om,cot,.3+t*.2); c.l([(z[0]-5,z[1]),(z[0]+2,z[1]+2)],1.2,'marinho',2,m)
-        c.e(*mao,4.6,4.4,sk,q_+.4,3); return cot
-    bico((o[0]-15,o[1]-4),g.n,-.3,True)
-    # peitoral em V
-    m=c.f([(o[0]-20,o[1]-8),(o[0]-5,o[1]-13),(o[0]+12,o[1]-11),(o[0]+20,o[1]-4),(o[0]+17,o[1]+6),(q[0]+10,q[1]+1),(q[0]-10,q[1]+1),(o[0]-17,o[1]+7)],sk,.3,14)
-    c.e(o[0]-5,o[1]-1,9,6.4,sk,.6,5); c.e(o[0]+10,o[1]-1,7.4,6,sk,.6,5); c.l([(o[0]+3,o[1]-7),(o[0]+3,q[1])],1.2,sk,1,m)
-    for k in range(3): c.l([(o[0]-4,o[1]+8+k*4),(o[0]+10-k,o[1]+8+k*4)],1.1,sk,1,m)
-    c.px(o[0]-8,o[1]+2,sk,1); c.px(o[0]+12,o[1]+2,sk,1); c.l([(o[0]-6,o[1]-9),(o[0]+3,o[1]-3),(o[0]+9,o[1]-9)],1.1,'coal',1); c.e(o[0]+3,o[1]-2,1.6,1.6,'au',1,2)
-    c.l([(q[0]-13,q[1]),(q[0]+12,q[1])],2,'lin',3); c.l([(q[0]+2,q[1]),(q[0],q[1]+6)],1,'coal',1); c.l([(q[0]+3,q[1]),(q[0]+5,q[1]+5)],1,'coal',1)
-    rosto(g,sk,1.0,'lin','hrD'); hx,hy=g.h; chifrinhos(g,'dem',.66)
-    z=c.f([(hx-9,hy+1),(hx-5,hy+5),(hx+2,hy+4),(hx+7,hy+3),(hx+11.4,hy+4),(hx+10,hy+10),(hx+4,hy+13.6),(hx-4,hy+12),(hx-9,hy+6)],'hrD',.6,4); j=g.j; c.flat(c.ell(hx+6,hy+6.8,3.8,1.5+j*.35),'lin',4); c.l([(hx+3,hy+7),(hx+9,hy+7)],1,'hrD',1)
-    if not g.dor:
-        for a,w in((hx+1.6,4.2),(hx+9,3.6)): c.f([(a-w,hy-4),(a+w,hy-4),(a+w-.6,hy),(a,hy+2.4),(a-w+.6,hy)],'coal',.4,2); c.l([(a-w+1.4,hy-2.6),(a-1,hy-2.6)],1,'mol',3)
-        c.l([(hx-10,hy-3),(hx+13,hy-3.8)],1.1,'au',3)
-    cabelo(g,[(-11,0),(-12,-8),(-8,-15),(0,-18.6),(8,-17),(11,-10),(5,-11),(-2,-10),(-7,-7),(-9,0)],'hrD',.9,5)
-    X=g.m; cot=bico((o[0]+16,o[1]-4),X,.5); p=lerp(cot,X,.78); c.l([(p[0]-4,p[1]-1),(p[0]+4,p[1]+1)],2.6,'coal',2)
-    if i in(3,4):
-        for k in range(5): z=(X[0]+8+k*4.6,X[1]+(k*k*.5 if i==4 else math.sin(k*2)*2)); c.f([(z[0]-3,z[1]),(z[0],z[1]-5+k*.4),(z[0]+4,z[1]),(z[0],z[1]+5-k*.4)],'azul',1.2,2,False)
-    if i==2:
-        for t in range(6): c.l([pol(X[0]+1,X[1]-2,t*60,7),pol(X[0]+1,X[1]-2,t*60,10.6)],1.5,'azul',4)
-    return c.out()
-
 # ---------- Rei Demonio ----------
 def expedito(i):
     """o frentista, sem chifre e sem coroa; 0 e 1 parado, 2 olhando o relogio"""
@@ -172,7 +80,7 @@ def expedito(i):
     if i==2: c.e(X[0]-3,X[1]+4,2.8,2.6,'au',1,2)
     return c.out()
 
-GENERAIS={'bolsolauro':bolsolauro,'hepson':hepson,'cariri':cariri}
+GENERAIS={}
 # O Expedito, depois da luta, tem so tres quadros e mora com os personagens do mapa.
 GENERAIS['expedito']=expedito
 def quadros(nome): return 3 if nome=='expedito' else 6

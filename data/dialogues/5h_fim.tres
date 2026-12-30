@@ -15,9 +15,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Tonho Strala: \"Está quitado, Gustavo. Pode ir...\"",
 &"serginho": "Vraunelas: \"Não pode ser... Eu assinei a sua ficha sem nem olhar.\"",
 &"rael": "Tokinho: \"Então plante uma. Só uma. Já basta.\"",
-&"mauricio": "Bolsolauro: \"Vou recorrer.\"",
-&"anderson": "Hepson: \"PRONTO PARA IMPRIMIR. TARDE DEMAIS.\"",
-&"pedro": "Cariri: \"Tá tendo shape, sim. Respeito.\""
+&"mauricio": "Bolsolauro: \"Isto não acaba aqui... Eu vou recorrer...\"",
+&"anderson": "Hepson: \"FALHA TOTAL. NENHUM TÉCNICO... DISPONÍVEL...\"",
+&"pedro": "Cariri: \"Mais uma... Eu aguento... mais uma...\""
 })
 
 [sub_resource type="Resource" id="fala_2"]

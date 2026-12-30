@@ -33,9 +33,9 @@ hero_texts = Dictionary[StringName, String]({
 &"gustavo": "Venceu Hoje dói mais se a sua Dívida estiver alta. Pague um pouco antes, ou defenda.",
 &"serginho": "Vraunelas avisa a Perícia Negada e a Dívida de uma Vida. Defenda, e guarde uma ação para o turno depois da bronca.",
 &"rael": "Depois da Serra Cega, a Serrada não tira nada. As habilidades ainda cortam.",
-&"mauricio": "Rachadinha continua doendo no fim do turno. O Habeas Corpus limpa. A Comunistinha é avisada: defenda.",
-&"anderson": "Cartucho Não Original esvazia a sua tinta mais cheia. Imprimir Tudo é avisado: defenda.",
-&"pedro": "O raio do Cariri é canalizado: bata bastante para interromper. O Creize tira um turno. Defender evita."
+&"mauricio": "A Rachadura continua doendo no fim do turno. O Habeas Corpus limpa. O Grito de Guerra é avisado: defenda.",
+&"anderson": "A Sangria de Tinta esvazia a sua tinta mais cheia. A Impressão Final é avisada: defenda.",
+&"pedro": "O raio do Cariri é canalizado: bata bastante para interromper. O Quebra-Crânio tira um turno. Defender evita."
 })
 
 [sub_resource type="Resource" id="fala_4"]
