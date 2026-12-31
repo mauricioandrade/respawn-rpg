@@ -95,52 +95,60 @@ As duas criaturas opcionais ficam fora do teste. Medição à parte, 150 lutas p
 - **Hidra da Água Morta:** no nível 3 todos vencem e perdem de 17 a 27% da vida.
 - **Dragão da Última Reserva:** no nível 5 vence de 0 a 11% das vezes; no 6, de 0 a 31%; no 8, de 35% (Anderson) a 93% (Binga); no 9, de 54 a 99%. Não dá para fugir dele.
 
+## A árvore e os inimigos
+A árvore dá pontos a todo mundo, e somava de 6 a 11 pontos nos chefes das regiões 2 a 5. Por isso os inimigos dessas regiões subiram, e as medições a partir daqui já contam com ela: um terço das campanhas simuladas segue cada ramo.
+
+- **Chefes:** só mais vida, de 0 a 12%. O Rei, os Rivais e os generais têm uma vida para cada herói, então cada luta foi acertada sozinha.
+- **Lutas comuns:** quase todas com 4 a 12% a mais de vida e 4 a 35% a mais de ataque. Só vida deixaria a luta mais longa, e não mais perigosa. O dano sobe menos que o ataque, por causa da defesa do herói.
+- **Região 1** não mudou: até o Javali são só 2 pontos.
+- Quem não gastar os pontos vai achar o jogo mais difícil do que antes.
+- **O Rei do Rael tem um degrau:** de 645 para 650 de vida, a chance dele cai uns 20 pontos. Ficou em 645.
+- **A build mais forte do Rael** (Corte Serrado, Textão, Deu Match e Sofrência) ainda vence o Rei em mais de 90%. Mais vida não resolve, porque derruba antes as outras builds dele. Falta acertar as habilidades.
+
 ## Região 2
 `tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e na fogueira seguinte cria a segunda fusão, que passa a levar. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
 
-| Vitória contra a Diretora | História | Aventura | Provação | Aventura, sem fazer a rota |
-|---|---|---|---|---|
-| Dodo | 100% | 77% | 29% | 39% |
-| Binga | 100% | 77% | 48% | 24% |
-| Daniel | 100% | 68% | 29% | 12% |
-| Gustavo | 94% | 68% | 58% | 45% |
-| Serginho | 100% | 65% | 22% | 44% |
-| Rael | 100% | 73% | 45% | 72% |
-| Mauricio Joker | 100% | 79% | 54% | 62% |
-| Anderson Cagnin | 100% | 69% | 13% | 47% |
-| Pedro Polises | 100% | 75% | 54% | 87% |
+| Vitória contra a Diretora | História | Aventura | Provação |
+|---|---|---|---|
+| Dodo | 100% | 75% | 25% |
+| Binga | 100% | 75% | 38% |
+| Daniel | 100% | 63% | 24% |
+| Gustavo | 97% | 62% | 50% |
+| Serginho | 100% | 65% | 22% |
+| Rael | 100% | 63% | 41% |
+| Mauricio Joker | 100% | 78% | 50% |
+| Anderson Cagnin | 99% | 67% | 15% |
+| Pedro Polises | 100% | 73% | 43% |
 
-A última coluna é uma medição à parte, de 200 lutas por herói, e não entra no teste.
-
-Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Todos ficam na meta de 65 a 80% com a combinação de habilidades do teste. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93% (medido antes de as fusões de Daniel, Gustavo e Serginho enfraquecerem um pouco para a região 3). O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
+Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Ficam entre 62 e 78% com a combinação de habilidades do teste, para uma meta de 65 a 80%. Outras combinações passam disso: a mais forte de cada herói ganha de 76 a 93% (medido antes de as fusões de Daniel, Gustavo e Serginho enfraquecerem um pouco para a região 3). O Suporte caiu de 7% para 4% de cura por turno para a luta do Daniel encurtar, então sem o Carry ele fica bem mais fraco (17%). As lutas comuns custam até 25% da vida; a da rota e a do Carniçal, até 35%.
 
 - **Concentração é parte da vida máxima.** Ao dar mais vida a um chefe, baixe a parte, senão o ataque básico deixa de quebrar a magia e a chance de vitória despenca.
 - **O nível 9 vem no Carniçal**, a última luta antes da Diretora, com ou sem a rota. Subir de nível cura tudo, e isso compensa o acampamento de 70% da Provação.
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Condenado da Última Fila | 48 | 26 | 13 |
-| Algoz do Corredor | 62 | 26 | 14 |
-| Amortalhada | 54 | 25 | 13 |
-| Carniçal da Cozinha | 150 | 31 | 15 |
-| Diretora Espectral | 460 | 38 | 17 |
+| Condenado da Última Fila | 53 | 26 | 13 |
+| Algoz do Corredor | 68 | 27 | 14 |
+| Amortalhada | 60 | 30 | 13 |
+| Carniçal da Cozinha | 165 | 32 | 15 |
+| Diretora Espectral | 485 | 38 | 17 |
 
 ## Região 3
 `tests/simulation/test_region_three_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa. Cada herói chega no nível 10, com as duas lições, as duas fusões e três poções, faz a rota da encruzilhada, aprende a terceira lição e encontra o Verme no nível 13. Depois da rota ele leva a habilidade nova. O jogador simulado espera o Verme mergulhar para acender o óleo e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
 
 | Vitória contra o Verme | História | Aventura | Provação |
 |---|---|---|---|
-| Dodo | 98% | 74% | 36% |
-| Binga | 99% | 65% | 43% |
-| Daniel | 100% | 70% | 40% |
-| Gustavo | 95% | 75% | 59% |
-| Serginho | 97% | 70% | 46% |
-| Rael | 100% | 73% | 52% |
-| Mauricio Joker | 99% | 72% | 46% |
-| Anderson Cagnin | 98% | 65% | 34% |
-| Pedro Polises | 98% | 72% | 48% |
+| Dodo | 98% | 67% | 25% |
+| Binga | 98% | 63% | 39% |
+| Daniel | 100% | 67% | 41% |
+| Gustavo | 95% | 64% | 44% |
+| Serginho | 99% | 80% | 62% |
+| Rael | 100% | 71% | 45% |
+| Mauricio Joker | 99% | 68% | 39% |
+| Anderson Cagnin | 98% | 59% | 33% |
+| Pedro Polises | 99% | 70% | 51% |
 
-A coluna de Aventura vem de uma medida à parte, com 900 campanhas por herói. Todos ficam na meta de 60 a 75%.
+A meta em Aventura é de 60 a 75%. O Serginho passa dela (80%), e o Anderson fica logo abaixo (59%).
 
 Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas comuns custam até 25% da vida; a da rota e o Escaravelho de Guerra, até 35%.
 
@@ -150,27 +158,27 @@ Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas 
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Sanguessuga de Óleo | 62 | 25 | 15 |
-| Aríete de Betume | 34 | 24 | 44 (13 no fogo) |
-| Incendiário | 46 | 25 | 13 (cura 12% por turno no fogo) |
+| Sanguessuga de Óleo | 68 | 27 | 15 |
+| Aríete de Betume | 37 | 25 | 44 (13 no fogo) |
+| Incendiário | 48 | 26 | 13 (cura 12% por turno no fogo) |
 | Touro Acorrentado | 74 | 26 | 16 |
-| Escaravelho de Guerra | 170 | 37 | 60 (15 no fogo) |
-| Verme da Refinaria | 430 | 48 | 18 |
+| Escaravelho de Guerra | 184 | 43 | 60 (15 no fogo) |
+| Verme da Refinaria | 455 | 48 | 18 |
 
 ## Região 4
 `tests/simulation/test_region_four_path.gd` joga o caminho principal nos três modos, 400 campanhas por casa, com o mesmo jogador simulado: ele erra uma ação em cada quatro. Cada herói chega no nível 14, com as três lições, as duas fusões e três poções. Ele passa pela rota dele, aprende a quarta lição e descansa antes da subida. A subida tem três lutas seguidas entre uma fogueira e outra, e ninguém sobe de nível no meio dela. O Rival aparece no nível 16. Aceita até 7 pontos de diferença.
 
 | Vitória contra o Rival | História | Aventura | Provação |
 |---|---|---|---|
-| Dodo | 98% | 60% | 26% |
-| Binga | 98% | 57% | 35% |
-| Daniel | 100% | 63% | 25% |
-| Gustavo | 98% | 64% | 32% |
-| Serginho | 99% | 62% | 45% |
-| Rael | 100% | 65% | 14% |
-| Mauricio Joker | 100% | 59% | 15% |
-| Anderson Cagnin | 100% | 60% | 18% |
-| Pedro Polises | 100% | 57% | 23% |
+| Dodo | 98% | 55% | 24% |
+| Binga | 100% | 62% | 31% |
+| Daniel | 99% | 59% | 24% |
+| Gustavo | 97% | 60% | 26% |
+| Serginho | 97% | 61% | 40% |
+| Rael | 100% | 62% | 16% |
+| Mauricio Joker | 100% | 56% | 18% |
+| Anderson Cagnin | 99% | 64% | 22% |
+| Pedro Polises | 100% | 60% | 18% |
 
 A meta em Aventura é de 50 a 65%. Quem não erra nenhuma ação vence quase sempre: o Rival cobra atenção, não sorte.
 
@@ -182,12 +190,12 @@ Em Aventura as vitórias levam de 12 a 17 turnos, e 18 com o Daniel. As lutas co
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Alma Sem Chamado | 72 | 27 | 16 |
-| Círio dos Mortos | 56 | 28 | 14 |
-| Guardião da Cripta | 60 | 28 | 18 |
-| Escriba do Juízo | 84 | 30 | 15 |
-| Carcereiro das Almas | 225 | 54 | 20 |
-| O Rival | 392 a 540 | 40 a 100 | 20 |
+| Alma Sem Chamado | 79 | 28 | 16 |
+| Círio dos Mortos | 63 | 38 | 14 |
+| Guardião da Cripta | 66 | 29 | 18 |
+| Escriba do Juízo | 94 | 40 | 15 |
+| Carcereiro das Almas | 248 | 68 | 20 |
+| O Rival | 422 a 572 | 40 a 100 | 20 |
 
 ## Região 5
 `tests/simulation/test_region_five_path.gd` joga a entrada de cada um, onde ele aprende a última habilidade, as duas alas e o general nos três modos, 400 campanhas por casa, com o mesmo jogador simulado. Cada herói chega no nível 17 com 120 moedas e descansa na fogueira da 5F antes da Ala da Guarda. Ninguém sobe de nível entre a fogueira e o Gerente; o nível 18 vem com a vitória sobre ele.
@@ -199,15 +207,15 @@ Cada herói enfrenta só o próprio general, descansado, na fogueira da 5H. Vit�
 
 | Herói | História | Aventura | Provação |
 |---|---|---|---|
-| Dodo | 100% | 60% | 22% |
-| Binga | 100% | 60% | 32% |
-| Daniel | 100% | 58% | 22% |
-| Gustavo | 98% | 59% | 30% |
-| Serginho | 99% | 63% | 34% |
-| Rael | 98% | 59% | 25% |
-| Mauricio Joker | 100% | 58% | 14% |
-| Anderson Cagnin | 98% | 56% | 14% |
-| Pedro Polises | 100% | 57% | 23% |
+| Dodo | 99% | 61% | 22% |
+| Binga | 100% | 61% | 32% |
+| Daniel | 100% | 62% | 28% |
+| Gustavo | 98% | 54% | 30% |
+| Serginho | 98% | 62% | 39% |
+| Rael | 99% | 56% | 26% |
+| Mauricio Joker | 99% | 58% | 18% |
+| Anderson Cagnin | 99% | 54% | 12% |
+| Pedro Polises | 100% | 59% | 22% |
 
 A meta em Aventura é de 50 a 65%, e as lutas levam de 14 a 17 turnos. Os números já contam com a última habilidade, usada uma vez. Com a vida antiga dos generais, ela somava de 12 a 24 pontos, então a vida deles subiu.
 
@@ -219,30 +227,30 @@ Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% e
 
 | General | Vida |
 |---|---|
-| Tarkrysio (Dodo) | 395 |
-| Seu Completa (Binga) | 775 |
+| Tarkrysio (Dodo) | 425 |
+| Seu Completa (Binga) | 800 |
 | Rito Jogos (Daniel) | 460 |
-| Tonho Strala (Gustavo) | 595 |
-| Vraunelas (Serginho) | 415 |
-| Tokinho (Rael) | 530 |
-| Bolsolauro (Mauricio) | 550 |
-| Hepson (Anderson) | 520 |
-| Cariri (Pedro) | 520 |
+| Tonho Strala (Gustavo) | 632 |
+| Vraunelas (Serginho) | 466 |
+| Tokinho (Rael) | 555 |
+| Bolsolauro (Mauricio) | 562 |
+| Hepson (Anderson) | 535 |
+| Cariri (Pedro) | 542 |
 
 ### Gigantes opcionais
-Três lutas fora do caminho, que só começam quando o herói desafia. Não dá para fugir delas. Medição à parte, em Aventura, com 150 lutas por casa, vida cheia, três poções e a última habilidade. Vitórias nos níveis 18 e 20:
+Três lutas fora do caminho, que só começam quando o herói desafia. Não dá para fugir delas. Medição à parte, em Aventura, com 100 lutas por casa, vida cheia, três poções e a última habilidade. Vitórias nos níveis 18 e 20:
 
 | Herói | Senhor da Fornalha | Devorador de Nomes | Regente do Abismo |
 |---|---|---|---|
-| Dodo | 27% e 58% | 53% e 74% | 70% e 79% |
-| Binga | 97% e 99% | 97% e 99% | 48% e 76% |
-| Daniel | 13% e 57% | 51% e 65% | 25% e 33% |
-| Gustavo | 84% e 91% | 93% e 99% | 69% e 77% |
-| Serginho | 75% e 87% | 80% e 87% | 71% e 81% |
-| Rael | 99% e 98% | 95% e 98% | 93% e 97% |
-| Mauricio Joker | 74% e 86% | 75% e 96% | 74% e 87% |
-| Anderson Cagnin | 38% e 71% | 53% e 79% | 67% e 67% |
-| Pedro Polises | 89% e 95% | 85% e 96% | 79% e 93% |
+| Dodo | 27% e 63% | 63% e 85% | 76% e 89% |
+| Binga | 93% e 96% | 96% e 100% | 46% e 71% |
+| Daniel | 15% e 40% | 26% e 53% | 25% e 46% |
+| Gustavo | 85% e 98% | 93% e 95% | 68% e 71% |
+| Serginho | 77% e 91% | 74% e 92% | 80% e 81% |
+| Rael | 97% e 98% | 98% e 100% | 91% e 97% |
+| Mauricio Joker | 58% e 78% | 72% e 87% | 72% e 82% |
+| Anderson Cagnin | 20% e 71% | 51% e 74% | 72% e 84% |
+| Pedro Polises | 91% e 94% | 85% e 95% | 82% e 85% |
 
 O Senhor da Fornalha fica no fosso da Ponte, na chegada. Quem o enfrenta logo ali, no nível 17 e ainda sem a última habilidade, tem bem menos chance: ele é para voltar depois.
 
@@ -256,17 +264,17 @@ O Senhor da Fornalha fica no fosso da Ponte, na chegada. Quem o enfrenta logo al
 
 | Herói | História | Aventura | Provação | Vida do Rei |
 |---|---|---|---|---|
-| Dodo | 97% | 48% | 26% | 475 |
-| Binga | 96% | 50% | 9% | 950 |
-| Daniel | 100% | 45% | 30% | 525 |
-| Gustavo | 95% | 47% | 30% | 705 |
-| Serginho | 97% | 50% | 32% | 600 |
-| Rael | 100% | 50% | 10% | 640 |
-| Mauricio Joker | 100% | 45% | 22% | 635 |
-| Anderson Cagnin | 100% | 45% | 18% | 675 |
-| Pedro Polises | 100% | 44% | 28% | 635 |
+| Dodo | 98% | 44% | 29% | 505 |
+| Binga | 97% | 48% | 8% | 985 |
+| Daniel | 98% | 47% | 26% | 545 |
+| Gustavo | 91% | 46% | 33% | 740 |
+| Serginho | 98% | 54% | 43% | 605 |
+| Rael | 100% | 60% | 18% | 645 |
+| Mauricio Joker | 100% | 39% | 20% | 670 |
+| Anderson Cagnin | 99% | 51% | 12% | 690 |
+| Pedro Polises | 100% | 49% | 28% | 660 |
 
-A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador simulado erra uma jogada a cada quatro; quem presta atenção aos avisos vence mais.
+A meta em Aventura é de 40 a 55%. O Rael passa dela (60%), e o Mauricio fica em 39%. As lutas levam de 14 a 21 turnos. O jogador simulado erra uma jogada a cada quatro; quem presta atenção aos avisos vence mais.
 
 - **A vida muda com o herói** porque o dano dos nove é muito diferente. Os golpes e as etapas são os mesmos, em `data/enemies/rei/`; cada `data/enemies/rei_<herói>.tres` traz só a vida e a oferta daquele herói.
 - **O Minuto Parado** não dá dano. É a folga de cada ciclo, para curar ou preparar o próximo golpe.
@@ -275,65 +283,65 @@ A meta em Aventura é de 40 a 55%, e as lutas levam de 14 a 21 turnos. O jogador
 
 | | Vida | Ataque | Defesa |
 |---|---|---|---|
-| Servo da Brasa | 66 | 35 | 16 |
-| Muralha de Chifres | 62 | 36 | 20 |
-| Ceifador de Plantão | 64 | 35 | 16 |
-| Cobrador de Sangue | 76 | 34 | 18 |
-| Capataz de Garras | 245 | 68 | 64 (20 com o paletó em chamas) |
-| Senhor da Fornalha | 590 | 60 | 19 |
-| Devorador de Nomes | 620 | 60 | 18 |
-| Regente do Abismo | 630 | 62 | 20 |
+| Servo da Brasa | 74 | 46 | 16 |
+| Muralha de Chifres | 69 | 47 | 20 |
+| Ceifador de Plantão | 72 | 46 | 16 |
+| Cobrador de Sangue | 85 | 44 | 18 |
+| Capataz de Garras | 265 | 82 | 64 (20 com o paletó em chamas) |
+| Senhor da Fornalha | 625 | 60 | 19 |
+| Devorador de Nomes | 655 | 60 | 18 |
+| Regente do Abismo | 665 | 62 | 20 |
 
 ## Criaturas opcionais das regiões 1 a 4
 Sete criaturas que só lutam com quem desafia, sem fuga. Vitórias em %, no modo Aventura, com vida cheia e três poções. Entre parênteses, os dois níveis medidos: quem arrisca cedo e quem volta mais tarde.
 
 | Herói | Sentinela (6, 8) | Grimório (8, 10) | Olho (8, 10) | Aberração (11, 13) | Lagarto (11, 13) | Mercador (14, 16) | Ladrão (14, 16) |
 |---|---|---|---|---|---|---|---|
-| Dodo | 35, 80 | 56, 90 | 46, 85 | 57, 92 | 45, 80 | 42, 74 | 70, 83 |
-| Binga | 89, 96 | 96, 99 | 59, 74 | 92, 99 | 95, 100 | 95, 96 | 89, 97 |
-| Daniel | 45, 80 | 42, 94 | 37, 60 | 74, 92 | 59, 95 | 75, 94 | 16, 63 |
-| Gustavo | 75, 89 | 82, 95 | 63, 72 | 60, 79 | 63, 82 | 66, 89 | 65, 93 |
-| Serginho | 77, 92 | 71, 97 | 66, 89 | 60, 89 | 71, 80 | 68, 95 | 68, 95 |
-| Rael | 81, 93 | 85, 97 | 74, 84 | 77, 94 | 83, 93 | 81, 97 | 85, 98 |
-| Mauricio Joker | 86, 90 | 80, 90 | 66, 69 | 54, 90 | 67, 86 | 70, 94 | 78, 94 |
-| Anderson Cagnin | 53, 89 | 43, 81 | 60, 82 | 19, 77 | 17, 69 | 19, 88 | 44, 85 |
-| Pedro Polises | 77, 96 | 75, 94 | 64, 85 | 73, 82 | 76, 92 | 62, 88 | 74, 96 |
+| Dodo | 61, 76 | 70, 88 | 69, 87 | 68, 84 | 44, 70 | 40, 71 | 66, 87 |
+| Binga | 84, 99 | 100, 100 | 60, 71 | 97, 98 | 98, 100 | 94, 100 | 85, 97 |
+| Daniel | 67, 92 | 77, 95 | 30, 65 | 76, 93 | 60, 93 | 53, 87 | 24, 49 |
+| Gustavo | 75, 89 | 72, 85 | 54, 72 | 51, 70 | 58, 83 | 78, 86 | 95, 96 |
+| Serginho | 81, 95 | 85, 92 | 68, 91 | 62, 91 | 59, 91 | 93, 97 | 88, 100 |
+| Rael | 85, 100 | 79, 98 | 73, 78 | 43, 87 | 50, 97 | 90, 98 | 98, 99 |
+| Mauricio Joker | 88, 95 | 76, 92 | 53, 68 | 59, 92 | 52, 86 | 65, 90 | 79, 96 |
+| Anderson Cagnin | 58, 84 | 25, 68 | 52, 81 | 21, 65 | 5, 64 | 23, 76 | 68, 94 |
+| Pedro Polises | 82, 98 | 69, 93 | 71, 78 | 58, 85 | 71, 84 | 71, 95 | 83, 92 |
 
 Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures.gd`).
 
 | Criatura | Vida | Ataque | Defesa | Experiência | Moedas |
 |---|---|---|---|---|---|
 | Sentinela Esquecida | 355 | 38 | 17 | 45 | 60 |
-| Grimório Faminto | 390 | 41 | 17 | 80 | 70 |
-| Olho do Exame | 430 | 42 | 16 | 80 | 70 |
-| Aberração do Tanque | 560 | 48 | 18 | 110 | 90 |
-| Lagarto de Combustão | 500 | 48 | 18 | 110 | 90 |
-| Mercador de Óbitos | 530 | 53 | 19 | 130 | 110 |
-| Ladrão de Lembranças | 600 | 54 | 19 | 130 | 110 |
+| Grimório Faminto | 415 | 41 | 17 | 80 | 70 |
+| Olho do Exame | 455 | 42 | 16 | 80 | 70 |
+| Aberração do Tanque | 590 | 48 | 18 | 110 | 90 |
+| Lagarto de Combustão | 530 | 48 | 18 | 110 | 90 |
+| Mercador de Óbitos | 560 | 53 | 19 | 130 | 110 |
+| Ladrão de Lembranças | 615 | 54 | 19 | 130 | 110 |
 
 ## Fusões das regiões 3 e 4
-`tests/simulation/test_late_fusions.gd` põe cada uma das 18 fusões numa boa combinação do herói, no nível 18, com três poções, em Aventura, contra o próprio general. As duas do Binga são medidas no Mercador de Óbitos, no nível 14: o Seu Completa quase não perde para combinações de água e óleo. São 400 lutas por casa. Limite: 45 a 97%.
+`tests/simulation/test_late_fusions.gd` põe cada uma das 18 fusões numa boa combinação do herói, no nível 18, com três poções, em Aventura, contra o próprio general. As duas do Binga e a Black Friday são medidas no Mercador de Óbitos, no nível 14: contra o Vraunelas a Black Friday, que é para grupos, cai para 37% ou menos, e o Seu Completa quase não perde para combinações de água e óleo. São 420 lutas por casa, com a árvore. Limite: 45 a 97%.
 
 | Fusão | Vitórias | Turnos |
 |---|---|---|
-| Vazamento | 93% | 10 |
-| Maço Inteiro | 92% | 15 |
+| Vazamento | 88% | 11 |
+| Maço Inteiro | 90% | 15 |
 | Dever de Casa | 91% | 13 |
-| Recuperação | 84% | 14 |
-| Raid | 86% | 13 |
-| Speedrun | 79% | 16 |
-| Rolar a Dívida | 69% | 15 |
-| O Fiador Fugiu | 89% | 15 |
-| Lote Vencido | 73% | 18 |
-| Black Friday | 52% | 23 |
+| Recuperação | 80% | 15 |
+| Raid | 90% | 12 |
+| Speedrun | 90% | 15 |
+| Rolar a Dívida | 63% | 16 |
+| O Fiador Fugiu | 85% | 16 |
+| Lote Vencido | 64% | 20 |
+| Black Friday | 58% | 29 |
 | Churrasco | 82% | 16 |
-| Textão | 84% | 16 |
-| Liminar | 63% | 16 |
-| Dívida Ativa | 63% | 15 |
-| Impressão em Lote | 80% | 15 |
-| Recarga Pirata | 66% | 18 |
-| Drop Set | 72% | 15 |
-| Treino Completo | 70% | 15 |
+| Textão | 85% | 16 |
+| Liminar | 65% | 16 |
+| Dívida Ativa | 60% | 16 |
+| Impressão em Lote | 85% | 16 |
+| Recarga Pirata | 75% | 18 |
+| Drop Set | 66% | 15 |
+| Treino Completo | 62% | 15 |
 
 - **Nenhuma virou a única escolha boa.** Foram medidas as combinações de 4 habilidades de cada herói com as fusões novas, e perto de dois terços das que não as usam. As melhores antigas ganham de 58 a 87% dos generais, e as melhores com fusão nova, de 53 a 89%, fora as do Binga, que quase não vencem o Seu Completa.
 - **Daniel e Pedro foram os que mais ganharam.** A melhor combinação do Daniel foi de 59 para 89%, e a do Pedro, de 61 para cerca de 70%.
@@ -341,19 +349,19 @@ Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures
 - Números que baixaram na medição: a força do Speedrun, o preço do Raid, o dano devolvido no Dever de Casa, o veneno do Lote Vencido e a força do Drop Set.
 
 ## Lembranças da Terra
-As metas das regiões foram medidas **sem** lembrança. Quem leva uma joga mais fácil a partir da região 2. Porcentagem de vitórias em Aventura com a própria lembrança, sem ela e com ela: contra o próprio general no nível 18 (`tests/simulation/test_keepsakes_balance.gd`, 400 lutas) e contra o Mercador de Óbitos no nível 14 (250 lutas).
+As metas das regiões foram medidas **sem** lembrança. A coluna do general já conta com a árvore e a vida nova; a do Mercador é de antes. Quem leva uma joga mais fácil a partir da região 2. Porcentagem de vitórias em Aventura com a própria lembrança, sem ela e com ela: contra o próprio general no nível 18 (`tests/simulation/test_keepsakes_balance.gd`, 420 lutas) e contra o Mercador de Óbitos no nível 14 (250 lutas).
 
 | Herói | Lembrança | General | Mercador |
 |---|---|---|---|
-| Binga | Flanela do Posto | 58 para 71 | 99 para 98 |
-| Dodo | Caneta Vermelha | 84 para 91 | 46 para 60 |
-| Daniel | Headset | 59 para 68 | 82 para 90 |
-| Gustavo | Boleto Vencido | 73 para 82 | 86 para 94 |
-| Serginho | Crachá do Mercado | 64 para 75 | 88 para 90 |
-| Rael | Foto da Ex | 63 para 71 | 94 para 96 |
-| Mauricio Joker | Carimbo | 60 para 70 | 86 para 93 |
-| Anderson Cagnin | Cartucho Reserva | 58 para 84 | 70 para 70 |
-| Pedro Polises | Garrafa de Whey | 58 para 76 | 95 para 97 |
+| Binga | Flanela do Posto | 59 para 72 | 99 para 98 |
+| Dodo | Caneta Vermelha | 81 para 90 | 46 para 60 |
+| Daniel | Headset | 58 para 71 | 82 para 90 |
+| Gustavo | Boleto Vencido | 71 para 81 | 86 para 94 |
+| Serginho | Crachá do Mercado | 71 para 74 | 88 para 90 |
+| Rael | Foto da Ex | 56 para 65 | 94 para 96 |
+| Mauricio Joker | Carimbo | 58 para 75 | 86 para 93 |
+| Anderson Cagnin | Cartucho Reserva | 58 para 81 | 70 para 70 |
+| Pedro Polises | Garrafa de Whey | 55 para 75 | 95 para 97 |
 
 - Com todos os heróis, a média sobe de 4 a 14 pontos contra os generais, e 20 com o Cartucho Reserva: os generais usam muitos estados ruins. Contra o Mercador, ele não muda nada.
 - A primeira versão era mais forte, e seis baixaram: Caneta, Boleto, Crachá, Foto, Carimbo e Garrafa.

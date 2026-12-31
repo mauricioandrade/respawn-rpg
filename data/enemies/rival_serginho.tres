@@ -27,7 +27,7 @@ id = &"rival_vencido"
 display_name = "Vencido"
 power = 30.0
 effect = ExtResource("fx_vencido")
-concentration = 0.08
+concentration = 0.0721
 lock_turns = 2
 
 [sub_resource type="Resource" id="espelho"]
@@ -80,7 +80,7 @@ id = &"rival_serginho"
 display_name = "O Rival"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 392.0
+life = 435.0
 attack = 100.0
 defense = 20.0
 level = 16

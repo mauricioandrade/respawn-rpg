@@ -34,7 +34,7 @@ display_name = "Suspensão"
 power = 56.0
 is_heavy = true
 effect = ExtResource("fx_suspensao")
-concentration = 0.034
+concentration = 0.0322
 
 [sub_resource type="Resource" id="bilhete"]
 script = ExtResource("2")
@@ -43,7 +43,7 @@ display_name = "Carta Lacrada"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_bilhete")
-concentration = 0.023
+concentration = 0.0218
 heal_ratio = 0.05
 
 [sub_resource type="Resource" id="expulsao"]
@@ -53,7 +53,7 @@ display_name = "Expulsão"
 power = 62.0
 is_heavy = true
 effect = ExtResource("fx_suspensao")
-concentration = 0.034
+concentration = 0.0322
 
 [sub_resource type="Resource" id="advertencia"]
 script = ExtResource("2")
@@ -90,7 +90,7 @@ id = &"diretora_espectral"
 display_name = "Diretora Espectral"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 460.0
+life = 485.0
 attack = 38.0
 defense = 17.0
 extra_move = SubResource("advertencia")

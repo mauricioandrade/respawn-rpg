@@ -27,7 +27,7 @@ id = &"rival_prisao_preventiva"
 display_name = "Prisão Preventiva"
 power = 30.0
 effect = ExtResource("fx_prisao_preventiva")
-concentration = 0.08
+concentration = 0.0777
 lock_turns = 2
 
 [sub_resource type="Resource" id="espelho"]
@@ -80,7 +80,7 @@ id = &"rival_mauricio"
 display_name = "O Rival"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 432.0
+life = 445.0
 attack = 50.0
 defense = 20.0
 level = 16

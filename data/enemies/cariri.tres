@@ -53,7 +53,7 @@ display_name = "Limite Rompido"
 effect = ExtResource("fx_eu_quero_eu_posso")
 life_ratio = 0.4
 is_heavy = true
-concentration = 0.12
+concentration = 0.1151
 
 [sub_resource type="Resource" id="peitada_extra"]
 script = ExtResource("2")
@@ -80,7 +80,7 @@ id = &"cariri"
 display_name = "Cariri"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 520.0
+life = 542.0
 attack = 50.0
 defense = 20.0
 level = 18

@@ -10,15 +10,15 @@ const HEROES: Array[StringName] = [&"dodo", &"binga", &"daniel", &"gustavo", &"s
 const MODES: Array[StringName] = [&"historia", &"aventura", &"isekai_raiz"]
 ## Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	97.0, 45.0, 26.0,
-	96.0, 50.0, 9.0,
-	100.0, 45.0, 30.0,
-	95.0, 47.0, 30.0,
-	97.0, 50.0, 32.0,
-	100.0, 50.0, 10.0,
-	100.0, 45.0, 22.0,
-	100.0, 45.0, 18.0,
-	100.0, 48.0, 28.0,
+	98.0, 44.0, 29.0,
+	97.0, 48.0, 8.0,
+	98.0, 47.0, 26.0,
+	91.0, 46.0, 33.0,
+	98.0, 54.0, 43.0,
+	100.0, 60.0, 18.0,
+	100.0, 39.0, 20.0,
+	99.0, 51.0, 12.0,
+	100.0, 49.0, 28.0,
 ]
 const FEWEST_TURNS: float = 13.0
 const MOST_TURNS: float = 22.0
@@ -26,6 +26,7 @@ const MOST_TURNS: float = 22.0
 
 func test_king_matches_the_document() -> void:
 	var simulator := BattleSimulator.new()
+	simulator.uses_tree = true
 	var heroes: Array[HeroData] = []
 	var starts: Array[ProgressSnapshot] = []
 	var builds: Array[Array] = []

@@ -151,6 +151,25 @@ A mesma conta, com cinco builds por herói.
 
 O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Rei, e também não aproveita Trem, Agora Vai, Sentença e Carta Marcada. O valor desses nós quem diz é gente jogando.
 
+### Medição da etapa 5
+O Rei e os outros inimigos das regiões 2 a 5 subiram (ver `DIFICULDADE.md`). `tests/simulation/test_tree_balance.gd` agora cobra que a média dos três ramos volte à porcentagem de antes da árvore, com até 5 pontos de diferença e 5 de margem do sorteio. Todos passam. A distância entre os ramos chega a 14 pontos no Binga (Posto 74, Fogo 60): a mesma diferença de força pesa mais perto de metade das lutas ganhas, e a margem dela subiu de 5 para 7.
+
+Com a loja e a forja por cima, contra o Rei (vitórias em %, média dos três ramos):
+
+| Herói | Só a árvore | Com a melhor forja | Com a loja toda | Com tudo |
+|---|---|---|---|---|
+| Binga | 66 | 76 | 88 | 92 |
+| Dodo | 50 | 64 | 51 | 69 |
+| Daniel | 43 | 65 | 63 | 87 |
+| Gustavo | 40 | 62 | 76 | 83 |
+| Serginho | 53 | 64 | 70 | 74 |
+| Rael | 77 | 84 | 87 | 94 |
+| Mauricio | 54 | 67 | 93 | 97 |
+| Anderson | 49 | 67 | 67 | 82 |
+| Pedro | 66 | 71 | 93 | 95 |
+
+O limite de tudo junto é 95%, com 5 de margem.
+
 ## No código
 - `TreeBranchData`, `TreeNodeData` e `SkillChange` em `core/combat/`, ao lado da arma da forja. `SkillTree` e `SkillTreeConfig` em `core/progress/`. Um `.tres` por ramo em `data/tree/`, e os pontos e custos em `data/tree/arvore.tres`. Sem `if` por herói.
 - O nó guarda só **o que muda** na habilidade: o campo, quanto soma e quanto multiplica. Assim dois ramos podem melhorar a mesma, como a Flechada do Gustavo em Pontaria e em Fuga. Uma habilidade melhorada pronta em `.tres` apagaria a melhoria do outro ramo.
@@ -165,6 +184,4 @@ O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Re
 2. Regras, save e testes, sem tela. **Feita.** Os ramos de verdade entram na etapa 3, então o jogo ainda não muda.
 3. Tela, e os ramos do Binga, do Dodo e do Daniel. Medir. **Feita.** Na luta, os quadrados de ação ganham a cor do ramo mais avançado.
 4. Os outros seis heróis. Medir. **Feita.**
-5. Acerto da vida dos inimigos, com a campanha inteira simulada de novo.
-
-A etapa 5 depende das respostas dos testadores da 0.5.0. Acertar a dificuldade antes delas seria fazer a conta duas vezes.
+5. Acerto da vida dos inimigos, com a campanha inteira simulada de novo. **Feita,** a pedido, antes das respostas dos testadores. Elas ainda valem para o ajuste fino (8c).

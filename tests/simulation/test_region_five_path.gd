@@ -46,15 +46,15 @@ const GIANTS: Array[String] = ["fornalheiro", "devorador_de_curriculos", "superi
 const TOLERANCE: float = 7.0
 ## Vitória contra o general. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	100.0, 60.0, 22.0,
-	100.0, 60.0, 32.0,
-	100.0, 58.0, 22.0,
-	98.0, 59.0, 30.0,
-	99.0, 63.0, 34.0,
-	98.0, 59.0, 25.0,
-	100.0, 58.0, 14.0,
-	98.0, 56.0, 14.0,
-	100.0, 57.0, 23.0,
+	99.0, 61.0, 22.0,
+	100.0, 61.0, 32.0,
+	100.0, 62.0, 28.0,
+	98.0, 54.0, 30.0,
+	98.0, 62.0, 39.0,
+	99.0, 56.0, 26.0,
+	99.0, 58.0, 18.0,
+	99.0, 54.0, 12.0,
+	100.0, 59.0, 22.0,
 ]
 ## Quem vence as cinco lutas comuns, por modo. Na Provação a Ala da Guarda já cobra caro.
 const LEAST_WINS: Dictionary[StringName, float] = {&"historia": 97.0, &"aventura": 93.0, &"isekai_raiz": 45.0}
@@ -87,6 +87,7 @@ const LAST_BUILDS: Dictionary[StringName, Array] = {
 
 func test_path_matches_the_document() -> void:
 	var simulator := BattleSimulator.new()
+	simulator.uses_tree = true
 	var heroes: Array[HeroData] = []
 	var starts: Array[ProgressSnapshot] = []
 	var modes: Array[ModeData] = []

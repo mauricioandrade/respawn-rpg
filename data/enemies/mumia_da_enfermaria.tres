@@ -22,7 +22,7 @@ display_name = "Sutura Profana"
 power = 0.0
 is_heavy = false
 effect = ExtResource("fx_curativo")
-concentration = 0.35
+concentration = 0.315
 heal_ratio = 0.25
 
 [resource]
@@ -30,8 +30,8 @@ script = ExtResource("1")
 id = &"mumia_da_enfermaria"
 display_name = "Amortalhada"
 battle_sheet = ExtResource("3")
-life = 54.0
-attack = 25.0
+life = 60.0
+attack = 30.0
 defense = 13.0
 moves = Array[ExtResource("2")]([SubResource("atadura"), SubResource("curativo")])
 level = 7

@@ -56,20 +56,21 @@ const ROUTE_BUILDS: Dictionary[StringName, Array] = {
 }
 ## Vitória contra o Verme. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	98.0, 73.0, 36.0,
-	99.0, 64.0, 43.0,
-	100.0, 69.0, 40.0,
-	95.0, 74.0, 58.0,
-	97.0, 70.0, 51.0,
-	100.0, 73.0, 52.0,
-	99.0, 73.0, 45.0,
-	98.0, 66.0, 34.0,
-	99.0, 74.0, 54.0,
+	98.0, 67.0, 25.0,
+	98.0, 63.0, 39.0,
+	100.0, 67.0, 41.0,
+	95.0, 64.0, 44.0,
+	99.0, 80.0, 62.0,
+	100.0, 71.0, 45.0,
+	99.0, 68.0, 39.0,
+	98.0, 59.0, 33.0,
+	99.0, 70.0, 51.0,
 ]
 
 
 func test_path_and_boss_match_the_document() -> void:
 	var simulator := BattleSimulator.new()
+	simulator.uses_tree = true
 	var paths: Array[Array] = []
 	var builds: Array[Array] = []
 	for id: StringName in HEROES:

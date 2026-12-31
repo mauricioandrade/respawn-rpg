@@ -1,7 +1,9 @@
 extends GutTest
 ## Quanto a loja ajuda contra os generais e o Rei: cada compra sozinha e tudo junto.
 
-const FIGHTS: int = 200
+## Por ramo da árvore: a conta é a média dos três.
+const FIGHTS: int = 80
+const BRANCHES: int = 3
 const RegionFive := preload("res://tests/simulation/test_region_five_path.gd")
 const CASES: Array[String] = ["nada", "bolsa", "marmita", "vela", "receita", "costura", "tudo"]
 const BAG: Array[StringName] = [&"cha_de_boldo", &"rojao"]
@@ -19,10 +21,12 @@ func test_shop_helps_without_deciding_the_king() -> void:
 	var fighters: Array[HeroData] = []
 	for i: int in total * 2:
 		var id: StringName = heroes[i / 2 / CASES.size()]
-		fighters.append(_hero(id, CASES[i / 2 % CASES.size()], 18 if i % 2 == 0 else 20))
+		for branch: int in BRANCHES:
+			fighters.append(_hero(id, CASES[i / 2 % CASES.size()], 18 if i % 2 == 0 else 20, branch))
 	var results: Array[float] = []
-	results.resize(total * 2)
-	var simulate: Callable = func(i: int) -> void:
+	results.resize(fighters.size())
+	var simulate: Callable = func(place: int) -> void:
+		var i: int = place / BRANCHES
 		var id: StringName = heroes[i / 2 / CASES.size()]
 		var name: String = CASES[i / 2 % CASES.size()]
 		var enemy: String = RegionFive.GENERALS[id] if i % 2 == 0 else "rei_%s" % id
@@ -30,21 +34,24 @@ func test_shop_helps_without_deciding_the_king() -> void:
 		if name in ["bolsa", "tudo"]:
 			for item: StringName in BAG.slice(0, 2 if name == "tudo" else 1):
 				extras[_config.item_by_id(item)] = 1
-		results[i] = simulator.run(fighters[i], mode, [load("res://data/enemies/%s.tres" % enemy)] as Array[EnemyData], 3, FIGHTS, 40 + i / 2 / CASES.size(), extras).x
+		results[place] = simulator.run(fighters[place], mode, [load("res://data/enemies/%s.tres" % enemy)] as Array[EnemyData], 3, FIGHTS, 40 + i / 2 / CASES.size() + 100 * (place % BRANCHES), extras).x
 	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(simulate, results.size()))
+	var means: Array[float] = []
+	for i: int in total * 2:
+		means.append((results[i * BRANCHES] + results[i * BRANCHES + 1] + results[i * BRANCHES + 2]) / BRANCHES)
 	for h: int in heroes.size():
 		var text: String = "%-9s" % heroes[h]
 		for c: int in CASES.size():
 			var at: int = (h * CASES.size() + c) * 2
-			text += "  %s %2.0f/%2.0f" % [CASES[c], results[at], results[at + 1]]
+			text += "  %s %2.0f/%2.0f" % [CASES[c], means[at], means[at + 1]]
 		gut.p(text)
 		var first: int = h * CASES.size() * 2
 		var last: int = first + (CASES.size() - 1) * 2
-		assert_gt(results[last + 1], results[first + 1], heroes[h])
-		assert_lt(results[last + 1], HIGHEST_KING, heroes[h])
+		assert_gt(means[last + 1], means[first + 1], heroes[h])
+		assert_lt(means[last + 1], HIGHEST_KING, heroes[h])
 
 
-func _hero(id: StringName, bought: String, level: int) -> HeroData:
+func _hero(id: StringName, bought: String, level: int, branch: int) -> HeroData:
 	var hero: HeroData = (load("res://data/heroes/%s.tres" % id) as HeroData).duplicate()
 	var progress := HeroProgress.new(hero.battle, _config)
 	progress.level = level
@@ -61,9 +68,7 @@ func _hero(id: StringName, bought: String, level: int) -> HeroData:
 		progress.acquire(load("res://data/gear/vela_reserva.tres"))
 	if bought in ["receita", "tudo"]:
 		progress.acquire(load("res://data/gear/receita_do_avo.tres"))
+	var equipped: Array[SkillData] = BattleSimulator.equip_with_tree(progress, hero, RegionFive.LAST_BUILDS[id], branch)
 	hero.battle = progress.stats.duplicate()
-	var equipped: Array[SkillData] = []
-	for skill: StringName in RegionFive.LAST_BUILDS[id]:
-		equipped.append(load("res://data/skills/%s.tres" % skill))
 	hero.battle.skills = equipped
 	return hero

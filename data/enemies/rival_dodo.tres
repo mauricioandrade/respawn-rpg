@@ -27,7 +27,7 @@ id = &"rival_silencio_na_sala"
 display_name = "Silêncio na Sala"
 power = 30.0
 effect = ExtResource("fx_silencio_na_sala")
-concentration = 0.08
+concentration = 0.0744
 lock_turns = 2
 
 [sub_resource type="Resource" id="espelho"]
@@ -80,7 +80,7 @@ id = &"rival_dodo"
 display_name = "O Rival"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 400.0
+life = 430.0
 attack = 52.0
 defense = 20.0
 level = 16

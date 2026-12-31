@@ -23,7 +23,7 @@ id = &"confisca_a_cola"
 display_name = "Confisco"
 power = 24.0
 effect = ExtResource("fx_banco_de_horas")
-concentration = 0.06
+concentration = 0.0567
 magic_drain = 6
 dry_multiplier = 1.3
 
@@ -70,7 +70,7 @@ id = &"fiscal_de_prova"
 display_name = "Olho do Exame"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 430.0
+life = 455.0
 attack = 42.0
 defense = 16.0
 level = 9

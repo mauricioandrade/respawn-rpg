@@ -42,20 +42,21 @@ const BUILDS: Dictionary[StringName, Array] = {
 }
 ## Vitória contra a Diretora. Uma linha por herói, na ordem de HEROES.
 const EXPECTED: Array[float] = [
-	100.0, 77.0, 29.0,
-	100.0, 77.0, 48.0,
-	100.0, 68.0, 29.0,
-	94.0, 68.0, 58.0,
+	100.0, 75.0, 25.0,
+	100.0, 75.0, 38.0,
+	100.0, 63.0, 24.0,
+	97.0, 62.0, 50.0,
 	100.0, 65.0, 22.0,
-	100.0, 73.0, 45.0,
-	100.0, 79.0, 54.0,
-	100.0, 69.0, 13.0,
-	100.0, 75.0, 54.0,
+	100.0, 63.0, 41.0,
+	100.0, 78.0, 50.0,
+	99.0, 67.0, 15.0,
+	100.0, 73.0, 43.0,
 ]
 
 
 func test_path_and_boss_match_the_document() -> void:
 	var simulator := BattleSimulator.new()
+	simulator.uses_tree = true
 	var heroes: Array[HeroData] = []
 	var modes: Array[ModeData] = []
 	var starts: Array[ProgressSnapshot] = []

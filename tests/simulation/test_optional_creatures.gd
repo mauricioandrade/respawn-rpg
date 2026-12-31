@@ -38,6 +38,7 @@ func test_no_blow_takes_more_than_the_limit(creature: Array = use_parameters(CRE
 
 func test_whoever_comes_back_later_has_a_fair_fight() -> void:
 	var simulator := BattleSimulator.new()
+	simulator.uses_tree = true
 	var results: Array[float] = []
 	results.resize(CREATURES.size() * TWO.HEROES.size())
 	var job := func(index: int) -> void:

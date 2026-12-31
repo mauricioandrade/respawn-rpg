@@ -24,7 +24,7 @@ id = &"esquecimento"
 display_name = "Esquecimento"
 power = 30.0
 effect = ExtResource("fx_lag")
-concentration = 0.06
+concentration = 0.0585
 lock_turns = 2
 
 [sub_resource type="Resource" id="suga_saudade"]
@@ -70,7 +70,7 @@ id = &"ladrao_de_lembrancas"
 display_name = "Ladrão de Lembranças"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 600.0
+life = 615.0
 attack = 54.0
 defense = 19.0
 level = 15

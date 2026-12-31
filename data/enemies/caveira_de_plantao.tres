@@ -22,7 +22,7 @@ id = &"fogo_do_plantao"
 display_name = "Fogo da Vigília"
 power = 19.0
 effect = ExtResource("fx_fogo_do_plantao")
-concentration = 0.3
+concentration = 0.2667
 floor_effect = 2
 
 [resource]
@@ -30,8 +30,8 @@ script = ExtResource("1")
 id = &"caveira_de_plantao"
 display_name = "Ceifador de Plantão"
 battle_sheet = ExtResource("3")
-life = 64.0
-attack = 35.0
+life = 72.0
+attack = 46.0
 defense = 16.0
 level = 16
 experience = 85

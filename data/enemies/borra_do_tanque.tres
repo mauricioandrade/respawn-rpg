@@ -42,7 +42,7 @@ display_name = "Refluxo"
 power = 0.0
 effect = ExtResource("fx_reabastecer")
 heal_ratio = 0.05
-concentration = 0.05
+concentration = 0.0475
 
 [sub_resource type="Resource" id="gosminha"]
 script = ExtResource("2")
@@ -69,7 +69,7 @@ id = &"borra_do_tanque"
 display_name = "Aberração do Tanque"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 560.0
+life = 590.0
 attack = 48.0
 defense = 18.0
 level = 12

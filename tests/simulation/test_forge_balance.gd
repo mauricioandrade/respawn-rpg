@@ -1,7 +1,9 @@
 extends GutTest
 ## Quanto a forja ajuda contra o Rei Demônio, sozinha e com tudo da loja. As metas estão em docs/FORJA.md.
 
-const FIGHTS: int = 300
+## Por ramo da árvore: a conta é a média dos três.
+const FIGHTS: int = 200
+const BRANCHES: int = 3
 const ShopBalance := preload("res://tests/simulation/test_shop_balance.gd")
 const LEVEL: int = 20
 ## Sem forja, e cada caminho no último nível, sem e com têmpera.
@@ -41,20 +43,27 @@ func _check(heroes: Array[StringName]) -> void:
 	for id: StringName in heroes:
 		kings.append(load("res://data/enemies/rei_%s.tres" % id))
 		for bought: String in ["nada", "tudo"]:
-			var plain: HeroData = shop._hero(id, bought, LEVEL)
+			var plain: Array[HeroData] = []
+			for branch: int in BRANCHES:
+				plain.append(shop._hero(id, bought, LEVEL, branch))
 			for case: int in CASES.size():
-				fighters.append(_forged(plain, case))
-	var results: Array[float] = []
-	results.resize(fighters.size())
+				for branch: int in BRANCHES:
+					fighters.append(_forged(plain[branch], case))
+	var all: Array[float] = []
+	all.resize(fighters.size())
 	var per_hero: int = CASES.size() * 2
-	var simulate: Callable = func(i: int) -> void:
+	var simulate: Callable = func(place: int) -> void:
+		var i: int = place / BRANCHES
 		var extras: Dictionary[ItemData, int] = {}
 		if i % per_hero >= CASES.size():
 			for item: StringName in ShopBalance.BAG:
 				extras[_config.item_by_id(item)] = 1
 		var foes: Array[EnemyData] = [kings[i / per_hero]]
-		results[i] = simulator.run(fighters[i], mode, foes, 3, FIGHTS, 500, extras).x
-	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(simulate, results.size()))
+		all[place] = simulator.run(fighters[place], mode, foes, 3, FIGHTS, 500 + place % BRANCHES, extras).x
+	WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(simulate, all.size()))
+	var results: Array[float] = []
+	for i: int in all.size() / BRANCHES:
+		results.append((all[i * BRANCHES] + all[i * BRANCHES + 1] + all[i * BRANCHES + 2]) / BRANCHES)
 	for h: int in heroes.size():
 		var text: String = "%-9s" % heroes[h]
 		var first: int = h * per_hero

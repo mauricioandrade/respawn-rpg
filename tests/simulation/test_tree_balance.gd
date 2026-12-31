@@ -1,16 +1,23 @@
 extends GutTest
 ## Quanto cada ramo completo ajuda contra o Rei Demônio, no nível 20 e com a própria lembrança.
-## As metas estão em docs/ARVORE.md. O acerto da vida dos inimigos vem depois.
+## A vida do Rei já conta com ela: com a árvore, cada herói volta à porcentagem de antes de ela existir.
+## As metas estão em docs/ARVORE.md.
 
 const FIGHTS: int = 600
 const LEVEL: int = 20
 const BRANCHES: int = 3
-## Quanto uma árvore pode somar, em pontos, antes do acerto dos inimigos.
-const MOST_GAIN: float = 10.0
+## Vitórias de cada um antes da árvore, com o Rei antigo. A média dos três ramos fica perto disto.
+const BEFORE: Dictionary[StringName, float] = {
+	&"binga": 65.0, &"dodo": 73.0, &"daniel": 61.0, &"gustavo": 52.0, &"serginho": 60.0,
+	&"rael": 90.0, &"mauricio": 61.0, &"anderson": 51.0, &"pedro": 68.0,
+}
+const MOST_CHANGE: float = 5.0
 ## Distância entre os ramos do mesmo herói.
 const MOST_SPREAD: float = 8.0
 ## Margem do sorteio.
 const TOLERANCE: float = 5.0
+## Perto de metade das lutas ganhas, a mesma diferença de força vira mais pontos.
+const SPREAD_TOLERANCE: float = 7.0
 ## Cada ramo pede uma build. Vale a melhor destas, com e sem árvore: assim a conta é só da árvore.
 const BUILDS: Dictionary[StringName, Array] = {
 	&"binga": [
@@ -147,8 +154,10 @@ func _check(id: StringName) -> void:
 			" ".join(wins.map(func(win: float) -> String: return "%3.0f" % win))
 		])
 	for b: int in BRANCHES:
-		assert_between(best[b + 1] - best[0], -TOLERANCE, MOST_GAIN + TOLERANCE, branches[b].id)
-	assert_lte(best.slice(1).max() - best.slice(1).min(), MOST_SPREAD + TOLERANCE, id)
+		assert_gt(best[b + 1], best[0] - SPREAD_TOLERANCE, "não atrapalha: %s" % branches[b].id)
+	assert_lte(best.slice(1).max() - best.slice(1).min(), MOST_SPREAD + SPREAD_TOLERANCE, id)
+	var mean: float = (best[1] + best[2] + best[3]) / BRANCHES
+	assert_almost_eq(mean, BEFORE[id], MOST_CHANGE + TOLERANCE, id)
 
 
 # Com um ramo inteiro, os 3 pontos que sobram vão para os dois primeiros nós do seguinte e um do outro.

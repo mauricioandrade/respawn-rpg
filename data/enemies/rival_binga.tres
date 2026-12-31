@@ -27,7 +27,7 @@ id = &"rival_reabastecer"
 display_name = "Reabastecer"
 power = 0.0
 effect = ExtResource("fx_reabastecer")
-concentration = 0.08
+concentration = 0.0751
 heal_ratio = 0.05
 
 [sub_resource type="Resource" id="espelho"]
@@ -80,7 +80,7 @@ id = &"rival_binga"
 display_name = "O Rival"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 535.0
+life = 570.0
 attack = 52.0
 defense = 20.0
 level = 16

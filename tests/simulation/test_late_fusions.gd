@@ -3,7 +3,9 @@ extends GutTest
 ## nenhuma inútil e nenhuma que ganhe sempre. As duas do Binga são medidas no Despachante do Além,
 ## porque o general dele tira proveito justamente de água e óleo.
 
-const FIGHTS: int = 400
+## Por ramo da árvore: a conta é a média dos três.
+const FIGHTS: int = 140
+const BRANCHES: int = 3
 const LEVEL: int = 18
 const POTIONS: int = 3
 const FIGHT_PLAN: Dictionary[StringName, Array] = {
@@ -16,7 +18,7 @@ const FIGHT_PLAN: Dictionary[StringName, Array] = {
 	&"rolar_a_divida": [&"gustavo", &"", LEVEL, [&"pega_emprestado", &"fiador", &"flecha_perdida"]],
 	&"o_fiador_fugiu": [&"gustavo", &"", LEVEL, [&"passa_o_pix", &"fiado", &"flecha_perdida"]],
 	&"lote_vencido": [&"serginho", &"", LEVEL, [&"pega_no_fundo", &"vencido", &"fim_de_expediente"]],
-	&"black_friday": [&"serginho", &"", LEVEL, [&"vencido", &"reposicao", &"fim_de_expediente"]],
+	&"black_friday": [&"serginho", &"despachante_do_alem", 14, [&"vencido", &"reposicao", &"fim_de_expediente"]],
 	&"churrasco_de_domingo": [&"rael", &"", LEVEL, [&"corte_serrado", &"deu_match", &"textao"]],
 	&"textao": [&"rael", &"", LEVEL, [&"corte_serrado", &"cantada", &"deu_match"]],
 	&"liminar": [&"mauricio", &"", LEVEL, [&"habeas_corpus", &"pena_perpetua", &"pena_maxima"]],
@@ -47,28 +49,27 @@ func test_no_late_fusion_is_useless_or_dominant() -> void:
 	var foes: Array = []
 	for id: StringName in ids:
 		var plan: Array = FIGHT_PLAN[id]
-		heroes.append(_hero(plan[0], plan[2], plan[3] + [id]))
+		for branch: int in BRANCHES:
+			heroes.append(_hero(plan[0], plan[2], plan[3] + [id], branch))
 		var foe: StringName = plan[1] if plan[1] != &"" else GENERALS[plan[0]]
 		foes.append([load("res://data/enemies/%s.tres" % foe)] as Array[EnemyData])
 	var results: Array[Vector3] = []
-	results.resize(ids.size())
+	results.resize(heroes.size())
 	var simulate: Callable = func(i: int) -> void:
-		results[i] = simulator.run(heroes[i], mode, foes[i], POTIONS, FIGHTS, 700 + i)
-	var group: int = WorkerThreadPool.add_group_task(simulate, ids.size())
+		results[i] = simulator.run(heroes[i], mode, foes[i / BRANCHES], POTIONS, FIGHTS, 700 + i)
+	var group: int = WorkerThreadPool.add_group_task(simulate, heroes.size())
 	WorkerThreadPool.wait_for_group_task_completion(group)
 	for i: int in ids.size():
-		gut.p("%s: %.0f%% em %.0f turnos" % [ids[i], results[i].x, results[i].y])
-		assert_between(results[i].x, 45.0, 97.0, ids[i])
+		var mean: Vector3 = (results[i * BRANCHES] + results[i * BRANCHES + 1] + results[i * BRANCHES + 2]) / BRANCHES
+		gut.p("%s: %.0f%% em %.0f turnos" % [ids[i], mean.x, mean.y])
+		assert_between(mean.x, 45.0, 97.0, ids[i])
 
 
-func _hero(id: StringName, level: int, skills: Array) -> HeroData:
+func _hero(id: StringName, level: int, skills: Array, branch: int) -> HeroData:
 	var hero: HeroData = (load("res://data/heroes/%s.tres" % id) as HeroData).duplicate()
 	var progress := HeroProgress.new(hero.battle, load("res://data/campaign_config.tres"))
 	progress.level = level
-	progress._refresh_stats()
+	var equipped: Array[SkillData] = BattleSimulator.equip_with_tree(progress, hero, skills, branch)
 	hero.battle = progress.stats.duplicate()
-	var equipped: Array[SkillData] = []
-	for skill: StringName in skills:
-		equipped.append(load("res://data/skills/%s.tres" % skill))
 	hero.battle.skills = equipped
 	return hero

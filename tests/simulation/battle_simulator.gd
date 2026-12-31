@@ -10,6 +10,9 @@ const HIGH_TILT: int = 75
 const SOAKED: StringName = &"encharcado"
 const TAGGED: StringName = &"etiquetado"
 
+## Se run_path gasta os pontos da árvore a cada nível. Um terço das campanhas segue cada ramo.
+var uses_tree: bool = false
+
 var _config: CombatConfig = load("res://data/combat_config.tres")
 var _potion: ItemData = load("res://data/items/pocao.tres")
 var _campaign: CampaignConfig = load("res://data/campaign_config.tres")
@@ -69,6 +72,8 @@ func run_path(
 		var progress := HeroProgress.new(hero.battle, _campaign)
 		if start != null:
 			progress.restore(start)
+		if uses_tree:
+			grow_tree(progress, i)
 		for step: int in path.size():
 			var enemies: Array[EnemyData] = []
 			enemies.assign(path[step])
@@ -93,10 +98,33 @@ func run_path(
 				for lesson: SkillData in lessons:
 					progress.learn(lesson)
 				_equip(progress, build)
+			if uses_tree:
+				grow_tree(progress, i)
 	for step: int in path.size():
 		var wins: float = maxf(1.0, totals[step].x)
 		totals[step] = Vector4(100.0 * totals[step].x / fights, totals[step].y / wins, totals[step].z / wins, totals[step].w / wins)
 	return totals
+
+
+## Acende o ramo escolhido até onde der, e o que sobrar nos seguintes, como quem quer uma Maestria.
+static func grow_tree(progress: HeroProgress, branch: int) -> void:
+	var branches: Array[TreeBranchData] = progress.tree.branches()
+	for i: int in branches.size():
+		while progress.tree.can_light(branches[(branch + i) % branches.size()]):
+			progress.tree.light(branches[(branch + i) % branches.size()])
+
+
+## Para as lutas avulsas: aprende tudo, acende a árvore e devolve as habilidades já melhoradas.
+static func equip_with_tree(progress: HeroProgress, hero: HeroData, build: Array, branch: int) -> Array[SkillData]:
+	for skill: SkillData in hero.battle.later_skills:
+		progress.learn(skill)
+	for fusion: FusionData in hero.battle.fusions:
+		progress.learn(fusion.result)
+	grow_tree(progress, branch)
+	var equipped: Array[SkillData] = []
+	for skill: StringName in build:
+		equipped.append(progress.tree.improved(load("res://data/skills/%s.tres" % skill)))
+	return equipped
 
 
 func _equip(progress: HeroProgress, build: Array[StringName]) -> void:

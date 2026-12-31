@@ -27,7 +27,7 @@ id = &"rival_lag"
 display_name = "Lag"
 power = 30.0
 effect = ExtResource("fx_lag")
-concentration = 0.08
+concentration = 0.0782
 lock_turns = 2
 
 [sub_resource type="Resource" id="espelho"]
@@ -82,7 +82,7 @@ id = &"rival_daniel"
 display_name = "O Rival"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 485.0
+life = 496.0
 attack = 90.0
 defense = 20.0
 level = 16

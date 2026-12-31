@@ -31,7 +31,7 @@ id = &"advertencia"
 display_name = "Último Aviso"
 power = 12.0
 effect = ExtResource("fx_indeferimento")
-concentration = 0.14
+concentration = 0.1294
 lock_turns = 2
 
 [sub_resource type="Resource" id="justa_causa"]
@@ -47,8 +47,8 @@ script = ExtResource("1")
 id = &"gerente_de_garras"
 display_name = "Capataz de Garras"
 battle_sheet = ExtResource("3")
-life = 245.0
-attack = 68.0
+life = 265.0
+attack = 82.0
 defense = 64.0
 level = 18
 experience = 360

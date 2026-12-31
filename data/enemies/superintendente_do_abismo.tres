@@ -24,7 +24,7 @@ id = &"vistoria"
 display_name = "Olhar do Abismo"
 power = 24.0
 effect = ExtResource("fx_banco_de_horas")
-concentration = 0.06
+concentration = 0.0568
 magic_drain = 8
 dry_multiplier = 1.3
 
@@ -71,7 +71,7 @@ id = &"superintendente_do_abismo"
 display_name = "Regente do Abismo"
 is_boss = true
 battle_sheet = ExtResource("3")
-life = 630.0
+life = 665.0
 attack = 62.0
 defense = 20.0
 level = 19
