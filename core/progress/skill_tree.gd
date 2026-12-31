@@ -61,6 +61,19 @@ func can_light(branch: TreeBranchData) -> bool:
 	return node != null and is_revealed(node) and points() >= cost_of(branch, node)
 
 
+func can_light_any() -> bool:
+	return _branches.any(can_light)
+
+
+## O ramo em que ele gastou mais pontos. null: nenhum nó aceso.
+func leading_branch() -> TreeBranchData:
+	var leader: TreeBranchData
+	for branch: TreeBranchData in _branches:
+		if lit_in(branch) > (lit_in(leader) if leader != null else 0):
+			leader = branch
+	return leader
+
+
 ## Acende o próximo nó do ramo.
 func light(branch: TreeBranchData) -> void:
 	if can_light(branch):
@@ -75,7 +88,7 @@ func reset() -> void:
 
 
 func magic_change() -> int:
-	return _lit_nodes().reduce(func(total: int, node: TreeNodeData) -> int: return total + node.magic_change, 0)
+	return lit_nodes().reduce(func(total: int, node: TreeNodeData) -> int: return total + node.magic_change, 0)
 
 
 ## A habilidade com tudo o que os nós acesos mudam nela. Sem nenhum, é ela mesma.
@@ -83,7 +96,7 @@ func improved(skill: SkillData) -> SkillData:
 	if skill == null:
 		return null
 	var changes: Array[SkillChange] = []
-	for node: TreeNodeData in _lit_nodes():
+	for node: TreeNodeData in lit_nodes():
 		changes.append_array(node.changes.filter(func(change: SkillChange) -> bool: return change.skill == skill))
 	var variants: Array[SkillData] = []
 	variants.assign(skill.variants.map(improved))
@@ -108,7 +121,7 @@ func restore(saved: ProgressSnapshot) -> void:
 			_lit[branch.id] = lit_in(branch) + 1
 
 
-func _lit_nodes() -> Array[TreeNodeData]:
+func lit_nodes() -> Array[TreeNodeData]:
 	var nodes: Array[TreeNodeData] = []
 	for branch: TreeBranchData in _branches:
 		nodes.append_array(branch.nodes.slice(0, lit_in(branch)))

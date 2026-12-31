@@ -223,6 +223,31 @@ func test_binga_fuses_and_changes_the_build_at_the_campfire() -> void:
 	assert_true(result in saved.stats.skills, "ficou no save")
 
 
+func test_a_node_lit_at_the_campfire_stays_in_the_save() -> void:
+	var room := _open("room_1f", "binga")
+	GameState.record_arrival("res://scenes/world/room_1f.tscn", &"Camp")
+	GameState.progress.level = 2
+	GameState.progress.carry(null)
+	_point(room, "Fire").used.emit()
+	var menu: RowList = _list(room, "CampfireMenu")
+	_press(menu, &"move_down")
+	_press(menu, &"move_down")
+	assert_eq((room.get_node("Props/Campfire/CampfireMenu/Panel/Details") as Label).text, CampfireMenu.NODE_READY)
+	_press(menu, &"interact")
+	var tree: TreeUI = room.get_node("Props/Campfire/TreeUI")
+	assert_true(tree.visible)
+	_press(tree, &"interact")
+	_press(tree, &"ui_cancel")
+	assert_true(menu.is_visible_in_tree(), "volta para a fogueira")
+	_press(menu, &"ui_cancel")
+	await wait_process_frames(2)
+	assert_false(room.hero.is_busy())
+	var saved := HeroProgress.new(GameState.hero.battle, GameState.CONFIG)
+	saved.restore(GameState.read_save(&"binga").data.progress)
+	assert_eq(saved.tree.points(), 0)
+	assert_eq(saved.tree.lit_nodes().size(), 1)
+
+
 func test_missing_ingredient_shows_as_unknown() -> void:
 	var room := _open("room_1f", "binga")
 	_point(room, "Fire").used.emit()

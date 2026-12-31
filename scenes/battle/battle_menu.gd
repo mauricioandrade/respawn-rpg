@@ -114,6 +114,8 @@ func _show_skills() -> void:
 	var options: Array[Option] = []
 	for skill: SkillData in _battle.hero.data.skills:
 		var details: String = SkillText.describe(skill, _battle.hero.data)
+		if _battle.hero.is_free(skill) and not skill.is_free:
+			details += "\nNão gasta ação."
 		var is_ready: bool = _is_ready(skill) or skill.variants.any(_is_ready)
 		if skill == _battle.hero.locked_skill:
 			details = "Indeferida! Faltam %d turnos." % _battle.hero.locked_turns_left

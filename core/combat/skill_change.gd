@@ -7,6 +7,8 @@ extends Resource
 @export var property: String
 @export var multiplier: float = 1.0
 @export var add: float = 0.0
+## Põe este recurso no lugar do que o campo tinha. Com ele, os números acima não valem.
+@export var replacement: Resource
 ## Troca a descrição, para quando ela cita o número. Vazia: fica a mesma.
 @export_multiline var description: String
 
@@ -20,11 +22,10 @@ func apply_to(copy: SkillData) -> void:
 		owner.set(path[i], inner)
 		owner = inner
 	var field: String = path[-1]
-	var before: Variant = owner.get(field)
-	var after: float = before * multiplier + add
-	if before is int:
-		owner.set(field, roundi(after))
+	if replacement != null:
+		owner.set(field, replacement)
 	else:
-		owner.set(field, after)
+		var after: float = owner.get(field) * multiplier + add
+		owner.set(field, roundi(after) if owner.get(field) is int else after)
 	if description != "":
 		copy.description = description

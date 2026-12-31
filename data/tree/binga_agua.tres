@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/jato.tres" id="jato"]
+[ext_resource type="Texture2D" path="res://assets/arvore/binga_jato.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/poca.tres" id="poca"]
+[ext_resource type="Texture2D" path="res://assets/arvore/binga_poca.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/barreira_de_calor.tres" id="barreira_de_calor"]
+[ext_resource type="Resource" path="res://data/skills/ducha_gratis.tres" id="ducha_gratis"]
+[ext_resource type="Texture2D" path="res://assets/arvore/binga_barreira.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/binga_enchente.png" id="icone_4"]
+[ext_resource type="Resource" path="res://data/skills/faisca.tres" id="faisca"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("jato")
+property = "power"
+multiplier = 1.15
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Jato"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 15% maior."
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("poca")
+property = "magic_cost"
+add = -2.0
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Poça"
+icon = ExtResource("icone_2")
+before = "Custa 8 de magia."
+after = "Custa 6 de magia."
+needed_skill = ExtResource("poca")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("barreira_de_calor")
+property = "barrier:damage_multiplier"
+add = -0.05
+
+[sub_resource type="Resource" id="mudanca_3_2"]
+script = ExtResource("change")
+skill = ExtResource("ducha_gratis")
+property = "barrier:damage_multiplier"
+add = -0.05
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Barreira de Calor"
+short_name = "Barreira"
+icon = ExtResource("icone_3")
+before = "Proteção de sempre."
+after = "Ela e a Ducha Grátis seguram 5% a mais do dano."
+needed_skill = ExtResource("barreira_de_calor")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1"), SubResource("mudanca_3_2")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Enchente"
+icon = ExtResource("icone_4")
+before = "A Faísca sempre seca o alvo."
+after = "A primeira Faísca em cada alvo não o seca."
+needed_skill = ExtResource("faisca")
+sparing_skill = ExtResource("faisca")
+
+[resource]
+script = ExtResource("1")
+id = &"binga_agua"
+display_name = "Água"
+color = Color(0.549, 0.784, 1.0, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

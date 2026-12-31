@@ -370,3 +370,4 @@ func _refresh_stats() -> void:
 	carried_skills.assign(known_skills().filter(is_equipped).map(tree.improved))
 	stats.skills = carried_skills
 	stats.basic_attack = tree.improved(_base.basic_attack)
+	stats.tree_nodes = tree.lit_nodes()

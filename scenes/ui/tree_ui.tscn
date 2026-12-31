@@ -1,0 +1,123 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/tree_ui.gd" id="main"]
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+
+[node name="TreeUI" type="CanvasLayer"]
+script = ExtResource("main")
+
+[node name="Panel" type="Control" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 474.0
+offset_bottom = 264.0
+texture_filter = 1
+theme = ExtResource("theme")
+script = ExtResource("panel")
+
+[node name="HeroName" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 150.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+
+[node name="Level" type="Label" parent="Panel"]
+offset_left = 68.0
+offset_top = 10.0
+offset_right = 160.0
+offset_bottom = 18.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+
+[node name="Points" type="Label" parent="Panel"]
+offset_left = 330.0
+offset_top = 10.0
+offset_right = 456.0
+offset_bottom = 18.0
+horizontal_alignment = 2
+
+[node name="Nodes" type="Control" parent="Panel"]
+offset_left = 12.0
+offset_top = 26.0
+offset_right = 460.0
+offset_bottom = 166.0
+mouse_filter = 2
+
+[node name="Line" type="ColorRect" parent="Panel"]
+offset_left = 12.0
+offset_top = 170.0
+offset_right = 456.0
+offset_bottom = 171.0
+mouse_filter = 2
+color = Color(0.251, 0.282, 0.451, 1)
+
+[node name="Title" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 177.0
+offset_right = 240.0
+offset_bottom = 185.0
+
+[node name="Note" type="Label" parent="Panel"]
+offset_left = 200.0
+offset_top = 177.0
+offset_right = 456.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+horizontal_alignment = 2
+
+[node name="BeforeTitle" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 192.0
+offset_right = 100.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+text = "Hoje"
+
+[node name="Before" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 204.0
+offset_right = 226.0
+offset_bottom = 234.0
+theme_override_constants/line_spacing = 3
+autowrap_mode = 2
+
+[node name="Middle" type="ColorRect" parent="Panel"]
+offset_left = 230.0
+offset_top = 192.0
+offset_right = 231.0
+offset_bottom = 234.0
+mouse_filter = 2
+color = Color(0.251, 0.282, 0.451, 1)
+
+[node name="AfterTitle" type="Label" parent="Panel"]
+offset_left = 240.0
+offset_top = 192.0
+offset_right = 340.0
+offset_bottom = 200.0
+theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
+text = "Depois"
+
+[node name="After" type="Label" parent="Panel"]
+offset_left = 240.0
+offset_top = 204.0
+offset_right = 458.0
+offset_bottom = 234.0
+theme_override_constants/line_spacing = 3
+autowrap_mode = 2
+
+[node name="Action" type="Label" parent="Panel"]
+offset_left = 12.0
+offset_top = 243.0
+offset_right = 340.0
+offset_bottom = 251.0
+mouse_filter = 0
+
+[node name="Hint" type="Label" parent="Panel"]
+offset_left = 340.0
+offset_top = 243.0
+offset_right = 456.0
+offset_bottom = 251.0
+theme_override_colors/font_color = Color(0.353, 0.396, 0.573, 1)
+horizontal_alignment = 2
+text = "Esc: voltar"

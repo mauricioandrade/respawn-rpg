@@ -14,9 +14,11 @@ enum Type {
 	HEAL,
 	MAGIC_CHANGED, ## amount: valor novo
 	GAUGE_CHANGED, ## amount: valor novo
+	KEPT_COOL, ## a barra encheu e só tira uma ação do próximo turno
 	LIFE_CHARGED, ## amount: vida cobrada pela barra cheia
 	STATUS_ADDED, ## key: estado
 	STATUS_REMOVED, ## key: estado
+	STATUS_SPARED, ## o golpe aproveitou o estado, mas ele ficou; key: estado
 	CURSE_ENDED, ## key: estado da maldição que acabou
 	PUNISHED, ## target: inimigo castigado por bater; amount: dano; key: estado da maldição ou da barreira
 	RECOVERY_DENIED, ## target: inimigo que ia se curar ou ser reforçado; key: estado da maldição

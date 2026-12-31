@@ -4,5 +4,6 @@ extends Resource
 
 @export var id: StringName
 @export var display_name: String
+@export var color: Color = Color.WHITE
 ## Na ordem em que acendem. O último é a Maestria.
 @export var nodes: Array[TreeNodeData] = []

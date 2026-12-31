@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/respira_fundo.tres" id="respira_fundo"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_sopro.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/carry.tres" id="carry"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_carry.png" id="icone_2"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_calma.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_cabeca_fria.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("respira_fundo")
+property = "magic_restored"
+add = 2.0
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Respira Fundo"
+icon = ExtResource("icone_1")
+before = "Devolve 20 de magia."
+after = "Devolve 22 de magia."
+needed_skill = ExtResource("respira_fundo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("carry")
+property = "power"
+multiplier = 1.05
+
+[sub_resource type="Resource" id="mudanca_2_2"]
+script = ExtResource("change")
+skill = ExtResource("carry")
+property = "power_per_gauge"
+multiplier = 1.05
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Carry"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 5% maior."
+needed_skill = ExtResource("carry")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1"), SubResource("mudanca_2_2")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("respira_fundo")
+property = "gauge_gain"
+add = 10.0
+description = "Deixa 10 de Tilt e recupera magia."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Sangue Quente"
+icon = ExtResource("icone_3")
+before = "Respira Fundo zera o Tilt."
+after = "Respira Fundo deixa 10 de Tilt."
+needed_skill = ExtResource("respira_fundo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Cabeça Fria"
+icon = ExtResource("icone_4")
+before = "Com 100 de Tilt, perde o turno."
+after = "Com 100 de Tilt, perde só uma ação."
+full_gauge_costs_action = true
+
+[resource]
+script = ExtResource("1")
+id = &"daniel_tilt"
+display_name = "Tilt"
+color = Color(1.0, 0.553, 0.353, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

@@ -21,6 +21,10 @@
 [ext_resource type="Resource" path="res://data/skills/maco_inteiro.tres" id="maco_inteiro"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_maco_inteiro.tres" id="lesson_4"]
 [ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="tree_branch"]
+[ext_resource type="Resource" path="res://data/tree/binga_agua.tres" id="ramo_agua"]
+[ext_resource type="Resource" path="res://data/tree/binga_fogo.tres" id="ramo_fogo"]
+[ext_resource type="Resource" path="res://data/tree/binga_posto.tres" id="ramo_posto"]
 [ext_resource type="Resource" path="res://data/forge/paths/binga_furia.tres" id="furia"]
 [ext_resource type="Resource" path="res://data/forge/paths/binga_guarda.tres" id="guarda"]
 [ext_resource type="Resource" path="res://data/forge/paths/binga_oficio.tres" id="oficio"]
@@ -64,3 +68,4 @@ skills = Array[ExtResource("2")]([ExtResource("jato"), ExtResource("faisca"), Ex
 later_skills = Array[ExtResource("2")]([ExtResource("poca"), ExtResource("barreira_de_calor"), ExtResource("tanque_cheio"), ExtResource("bituca_acesa"), ExtResource("completa_ai")])
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])
+tree_branches = Array[ExtResource("tree_branch")]([ExtResource("ramo_agua"), ExtResource("ramo_fogo"), ExtResource("ramo_posto")])

@@ -9,6 +9,17 @@ const FLOOR_TEXTS: Dictionary[FloorData.Effect, String] = {
 }
 
 
+const UNKNOWN: String = "???"
+
+
+## O que ele ainda não sabe aparece como ???.
+static func recipe(fusion: FusionData, known: Array[SkillData]) -> String:
+	return "%s + %s" % [
+		fusion.first.display_name if fusion.first in known else UNKNOWN,
+		fusion.second.display_name if fusion.second in known else UNKNOWN,
+	]
+
+
 static func describe(skill: SkillData, hero: HeroBattleData) -> String:
 	var text: String = skill.description + FLOOR_TEXTS.get(skill.floor_effect, "")
 	if skill.empties_magic:

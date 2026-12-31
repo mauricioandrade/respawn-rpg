@@ -22,6 +22,9 @@ var is_submerged: bool = false
 var rally_multiplier: float = 1.0
 var rally_turns_left: int = 0
 
+## Já ficou com um estado que o herói deveria ter gasto.
+var was_spared: bool = false
+
 var _move_index: int = 0
 var _uses: Dictionary[StringName, int] = {}
 # Quem acabou de perder a vez não perde a seguinte, senão nunca mais agiria.

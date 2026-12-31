@@ -4,8 +4,6 @@ extends PixelCanvas
 
 signal _closed(fusion: FusionData)
 
-const UNKNOWN: String = "???"
-
 var _skills: Array[SkillData] = []
 var _fusions: Array[FusionData] = []
 
@@ -43,7 +41,7 @@ func _refresh(index: int) -> void:
 		enabled.append(progress.can_toggle(skill))
 	for fusion: FusionData in _fusions:
 		var is_ready: bool = progress.can_fuse(fusion)
-		texts.append("Criar " + fusion.result.display_name if is_ready else _recipe(fusion))
+		texts.append("Criar " + fusion.result.display_name if is_ready else SkillText.recipe(fusion, _skills))
 		enabled.append(is_ready)
 	texts.append("Voltar")
 	enabled.append(true)
@@ -54,14 +52,14 @@ func _on_pointed(index: int) -> void:
 	var progress: HeroProgress = GameState.progress
 	if index < _skills.size():
 		var skill: SkillData = _skills[index]
-		_details.text = SkillText.describe(skill, progress.stats)
+		_details.text = SkillText.describe(progress.tree.improved(skill), progress.stats)
 		if not progress.can_toggle(skill):
 			_details.text += "\nLeve pelo menos uma." if progress.is_equipped(skill) else "\nTire outra para levar esta."
 	elif index < _skills.size() + _fusions.size():
 		var fusion: FusionData = _fusions[index - _skills.size()]
 		if progress.can_fuse(fusion):
 			_details.text = "%s (você mantém as duas)\n%s" % [
-				_recipe(fusion), SkillText.describe(fusion.result, progress.stats).replace("\n", " ")
+				SkillText.recipe(fusion, _skills), SkillText.describe(progress.tree.improved(fusion.result), progress.stats).replace("\n", " ")
 			]
 		else:
 			_details.text = "Uma fusão. Ainda falta aprender algo."
@@ -77,15 +75,6 @@ func _on_chosen(index: int) -> void:
 		_close(_fusions[index - _skills.size()])
 	else:
 		_close(null)
-
-
-## O que ele ainda não sabe aparece como ???.
-func _recipe(fusion: FusionData) -> String:
-	var known: Array[SkillData] = GameState.progress.known_skills()
-	return "%s + %s" % [
-		fusion.first.display_name if fusion.first in known else UNKNOWN,
-		fusion.second.display_name if fusion.second in known else UNKNOWN,
-	]
 
 
 func _close(fusion: FusionData) -> void:

@@ -1,0 +1,124 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/invocar.tres" id="invocar"]
+[ext_resource type="Resource" path="res://data/skills/raid.tres" id="raid"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_espirito.png" id="icone_1"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_invocar.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/duo.tres" id="duo"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_duo.png" id="icone_3"]
+[ext_resource type="Resource" path="res://data/skills/espirito_bugado.tres" id="espirito_bugado"]
+[ext_resource type="Resource" path="res://data/skills/suporte.tres" id="suporte"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_guilda.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("invocar")
+property = "summon:power"
+multiplier = 1.05
+
+[sub_resource type="Resource" id="mudanca_1_2"]
+script = ExtResource("change")
+skill = ExtResource("raid")
+property = "summon:power"
+multiplier = 1.05
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Espírito"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 5% maior."
+needed_skill = ExtResource("invocar")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1"), SubResource("mudanca_1_2")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("invocar")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Invocar"
+icon = ExtResource("icone_2")
+before = "Custa 8 de magia."
+after = "Custa 7 de magia."
+needed_skill = ExtResource("invocar")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("duo")
+property = "summon_strength"
+add = 0.05
+description = "Espíritos agem já, 25% mais fortes."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Duo"
+icon = ExtResource("icone_3")
+before = "Espíritos batem 20% mais forte."
+after = "Espíritos batem 25% mais forte."
+needed_skill = ExtResource("duo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="mudanca_4_1"]
+script = ExtResource("change")
+skill = ExtResource("invocar")
+property = "summon:limit"
+add = 1.0
+
+[sub_resource type="Resource" id="mudanca_4_2"]
+script = ExtResource("change")
+skill = ExtResource("invocar")
+property = "summon:power"
+multiplier = 0.7
+
+[sub_resource type="Resource" id="mudanca_4_3"]
+script = ExtResource("change")
+skill = ExtResource("raid")
+property = "summon:limit"
+add = 1.0
+
+[sub_resource type="Resource" id="mudanca_4_4"]
+script = ExtResource("change")
+skill = ExtResource("raid")
+property = "summon:power"
+multiplier = 0.7
+
+[sub_resource type="Resource" id="mudanca_4_5"]
+script = ExtResource("change")
+skill = ExtResource("espirito_bugado")
+property = "summon:limit"
+add = 1.0
+
+[sub_resource type="Resource" id="mudanca_4_6"]
+script = ExtResource("change")
+skill = ExtResource("espirito_bugado")
+property = "summon:power"
+multiplier = 0.7
+
+[sub_resource type="Resource" id="mudanca_4_7"]
+script = ExtResource("change")
+skill = ExtResource("suporte")
+property = "summon:limit"
+add = 1.0
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Guilda Cheia"
+icon = ExtResource("icone_4")
+before = "Até 2 espíritos em campo."
+after = "Até 3 espíritos, cada um batendo 30% mais fraco."
+needed_skill = ExtResource("invocar")
+changes = Array[ExtResource("change")]([SubResource("mudanca_4_1"), SubResource("mudanca_4_2"), SubResource("mudanca_4_3"), SubResource("mudanca_4_4"), SubResource("mudanca_4_5"), SubResource("mudanca_4_6"), SubResource("mudanca_4_7")])
+
+[resource]
+script = ExtResource("1")
+id = &"daniel_guilda"
+display_name = "Guilda"
+color = Color(0.788, 0.627, 1.0, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

@@ -33,6 +33,8 @@ extends Resource
 @export var weapon: WeaponData
 ## Os ramos da árvore de habilidades.
 @export var tree_branches: Array[TreeBranchData] = []
+## Os nós que ele acendeu. Quem põe é o progresso.
+@export var tree_nodes: Array[TreeNodeData] = []
 
 
 ## O que as peças somam na cura dos itens.

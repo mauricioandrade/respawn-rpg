@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/lag.tres" id="lag"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_lag.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/suporte.tres" id="suporte"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_suporte.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/speedrun.tres" id="speedrun"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_speedrun.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_servidor.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("lag")
+property = "magic_cost"
+add = -2.0
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Lag"
+icon = ExtResource("icone_1")
+before = "Custa 14 de magia."
+after = "Custa 12 de magia."
+needed_skill = ExtResource("lag")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("suporte")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Suporte"
+icon = ExtResource("icone_2")
+before = "Custa 7 de magia."
+after = "Custa 6 de magia."
+needed_skill = ExtResource("suporte")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("speedrun")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Speedrun"
+icon = ExtResource("icone_3")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("speedrun")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Queda do Servidor"
+short_name = "Queda"
+icon = ExtResource("icone_4")
+before = "Lag sempre gasta uma ação."
+after = "O primeiro Lag da luta não gasta ação."
+needed_skill = ExtResource("lag")
+free_first_skill = ExtResource("lag")
+
+[resource]
+script = ExtResource("1")
+id = &"daniel_conexao"
+display_name = "Conexão"
+color = Color(0.435, 0.878, 0.878, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

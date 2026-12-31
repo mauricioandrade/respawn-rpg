@@ -29,6 +29,7 @@ const AIM_COLORS: Dictionary[BattleHero.Aim, Color] = {
 var _values: Array[Vector2] = []
 var _colors: Array[Color] = [LIFE, MAGIC]
 var _actions: int = 0
+var _action_color: Color = ACTION_ON
 var _labels: Array[Label] = []
 var _aim: Label
 var _doses: Label
@@ -66,6 +67,12 @@ func setup(hero: BattleHero, accent: Color) -> void:
 		_add_label("Manga", Vector2(84, 3 * ROW), Vector2(64, 8), HORIZONTAL_ALIGNMENT_RIGHT)
 		_add_label("Vem", Vector2(84, 2 * ROW), Vector2(_coming_x() - 88.0, 8), HORIZONTAL_ALIGNMENT_RIGHT)
 	_refresh()
+
+
+## As ações ganham a cor do ramo da árvore em que ele é especialista. null: a de sempre.
+func show_branch(branch: TreeBranchData) -> void:
+	_action_color = branch.color if branch != null else ACTION_ON
+	queue_redraw()
 
 
 func change_life(difference: float) -> void:
@@ -149,7 +156,7 @@ func _draw() -> void:
 			_draw_card(Vector2(_coming_x() + i * CARD_STEP, 2 * ROW - 1.0), _coming[i] if i < _coming.size() else null)
 		_draw_card(Vector2(LAST_CARD_X, 3 * ROW - 1.0), _sleeve)
 	for i: int in 2:
-		draw_rect(Rect2(BAR_X + i * 10.0, 3 * ROW, 7.0, 7.0), ACTION_ON if i < _actions else ACTION_OFF)
+		draw_rect(Rect2(BAR_X + i * 10.0, 3 * ROW, 7.0, 7.0), _action_color if i < _actions else ACTION_OFF)
 
 
 func _draw_inks() -> void:

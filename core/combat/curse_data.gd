@@ -28,6 +28,8 @@ extends Resource
 ## Estado que a explosão consome para doer mais.
 @export var burst_status: StringName
 @export var burst_multiplier: float = 1.0
+## Parte da explosão que também acerta os outros inimigos.
+@export var burst_splash: float
 
 @export_group("Castigo")
 ## Parte do dano que ele causou e que volta nele (1.0 = tudo).

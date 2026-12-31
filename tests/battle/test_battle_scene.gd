@@ -806,3 +806,60 @@ func test_boss_changes_phase_with_its_own_voice() -> void:
 	assert_eq(heard.count(BattleScene.THREAT_SOUND), 0)
 	assert_same(AudioBus.music, boss.phases[1].music)
 	AudioBus.played.disconnect(listen)
+
+
+## Abre a luta com um ramo inteiro aceso e tudo aprendido.
+func _open_specialist(hero_id: StringName, branch: int, skill: String, enemies: Array[EnemyData]) -> BattleScene:
+	GameState.begin(load("res://data/heroes/%s.tres" % hero_id), load("res://data/modes/aventura.tres"))
+	var progress: HeroProgress = GameState.progress
+	progress.level = 20
+	for known: SkillData in progress.known_skills():
+		progress.toggle(known)
+	progress.learn(load("res://data/skills/%s.tres" % skill))
+	for later: SkillData in GameState.hero.battle.later_skills:
+		progress.learn(later)
+	for fusion: FusionData in GameState.hero.battle.fusions:
+		progress.learn(fusion.result)
+	for i: int in 4:
+		progress.tree.light(progress.tree.branches()[branch])
+	progress.recover(1.0)
+	GameState.battle = BattleRequest.new(enemies, "res://scenes/world/room_1a.tscn", Vector3.ZERO)
+	var scene: BattleScene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
+	scene.leave_defeated = func() -> void: _left = [Battle.Outcome.DEFEAT]
+	add_child_autofree(scene)
+	await _menu((scene.get_node("BattleUI") as BattleUI).menu)
+	return scene
+
+
+func test_the_flood_leaves_the_target_wet_on_screen() -> void:
+	var scene: BattleScene = await _open_specialist(&"binga", 0, "poca", [_enemy("lobo_cinzento", 3000.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	assert_eq(interface.status._action_color, GameState.progress.tree.branches()[0].color)
+	scene.battle.enemies[0].statuses.append(&"encharcado")
+	var spark: SkillData = GameState.progress.tree.improved(load("res://data/skills/faisca.tres"))
+	scene.battle.hero.data.skills.append(spark)
+	interface.menu._choose(BattleAction.use_skill(spark, 0))
+	await _menu(interface.menu)
+	assert_true(&"encharcado" in scene.battle.enemies[0].statuses)
+
+
+func test_a_full_guild_fits_the_field() -> void:
+	var scene: BattleScene = await _open_specialist(&"daniel", 0, "raid", [_enemy("lobo_cinzento", 3000.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	var raid: SkillData = scene.battle.hero.data.skills.filter(func(skill: SkillData) -> bool: return skill.id == &"raid")[0]
+	interface.menu._choose(BattleAction.use_skill(raid))
+	await _menu(interface.menu)
+	assert_eq(scene._spirits._spirits.size(), 3)
+
+
+func test_a_cool_head_keeps_playing() -> void:
+	var scene: BattleScene = await _open_specialist(&"daniel", 1, "lag", [_enemy("lobo_cinzento", 3000.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	scene.battle.hero.gauge = 99
+	for i: int in 2:
+		interface.menu._choose(BattleAction.use_skill(scene.battle.hero.data.basic_attack, 0))
+		await _menu(interface.menu)
+	assert_eq(scene.battle.turn, 2)
+	assert_eq(scene.battle.actions_left, 1)
+	assert_eq(interface.status._actions, 1)

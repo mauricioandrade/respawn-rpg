@@ -13,6 +13,8 @@ var is_defending: bool = false
 var evasion: float = 0.0
 ## Parte a mais de dano que ele recebe neste turno.
 var exposure: float = 0.0
+## Pontos da barra que a defesa deste turno já adiantou.
+var prepaid_gauge: int = 0
 var loses_next_turn: bool = false
 ## Passou este turno sem agir. Por isso, não perde o seguinte.
 var lost_this_turn: bool = false
@@ -65,6 +67,8 @@ var last_taught_skill: SkillData
 var locked_skill: SkillData
 var locked_turns_left: int = 0
 
+# As da árvore que já saíram sem gastar ação.
+var _spent_free_skills: Array[StringName] = []
 var _basic_attacks: int = 0
 var _next_is_straight: bool = false
 var _crooked_in_a_row: int = 0
@@ -110,6 +114,36 @@ func magic_cost(skill: SkillData) -> int:
 ## Esta habilidade gastaria a magia de graça da lembrança? O crédito dele sai antes.
 func uses_free_magic(skill: SkillData) -> bool:
 	return has_free_magic and credit == null and skill.magic_cost > 0 and not skill.empties_magic
+
+
+## Usar agora não gasta ação?
+func is_free(skill: SkillData) -> bool:
+	return skill.is_free or skill.id not in _spent_free_skills and data.tree_nodes.any(
+		func(node: TreeNodeData) -> bool: return node.free_first_skill != null and node.free_first_skill.id == skill.id
+	)
+
+
+func spend_free_use(skill: SkillData) -> void:
+	if skill.id not in _spent_free_skills:
+		_spent_free_skills.append(skill.id)
+
+
+## Esta habilidade deixa no alvo, uma vez, o estado que consumiria?
+func spares_status(skill: SkillData) -> bool:
+	return data.tree_nodes.any(
+		func(node: TreeNodeData) -> bool: return node.sparing_skill != null and node.sparing_skill.id == skill.id
+	)
+
+
+## O que os nós da árvore adiantam quando ele defende com a barra vazia.
+func gauge_in_advance() -> int:
+	if gauge > 0:
+		return 0
+	return data.tree_nodes.reduce(func(total: int, node: TreeNodeData) -> int: return total + node.gauge_when_defending, 0)
+
+
+func keeps_cool() -> bool:
+	return data.tree_nodes.any(func(node: TreeNodeData) -> bool: return node.full_gauge_costs_action)
 
 
 func gauge_cost(skill: SkillData) -> int:
@@ -274,6 +308,8 @@ func shelter(defend_multiplier: float) -> float:
 
 ## O mesmo, sem contar a barreira: só a defesa e o esconderijo.
 func own_shelter(defend_multiplier: float) -> float:
+	for node: TreeNodeData in data.tree_nodes:
+		defend_multiplier -= node.defend_cut
 	return minf(defend_multiplier * keepsake.defend_multiplier if is_defending else 1.0, 1.0 - evasion)
 
 

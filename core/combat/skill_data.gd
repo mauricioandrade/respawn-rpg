@@ -142,6 +142,9 @@ enum CardUse {
 @export var exposure: float
 @export var gauge_gain: int
 @export var empties_gauge: bool
+## Pontos da barra que voltam se o alvo está com weak_life da vida ou menos (0.3 = 30%).
+@export var gauge_on_weak: int
+@export var weak_life: float
 ## Parte da barra gasta que volta depois do golpe (0.5 = metade).
 @export var gauge_returned: float
 @export var magic_restored: int

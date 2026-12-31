@@ -34,23 +34,23 @@ Em cada célula, o que o nó faz. "+10%" é sempre sobre a força atual da habil
 ### Binga
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Água** | Jato +15% | Poça custa 2 de magia a menos | Barreira de Calor segura 45%, e não 40% | **Enchente:** a primeira Faísca da luta em cada alvo não o seca |
-| **Fogo** | Faísca +8% | Curto-Circuito custa 2 de magia a menos | Tanque Cheio +10% | **Reação em Cadeia:** a Bituca Acesa espirra metade do dano nos outros inimigos |
-| **Posto** | Reabastecer devolve 28, e não 24 | 4 de magia máxima a mais | Reabastecer também cura 3% da vida | **Pausa do Cigarro:** o primeiro Reabastecer da luta não gasta ação |
+| **Água** | Jato +15% | Poça custa 2 de magia a menos | Barreira de Calor e Ducha Grátis seguram 45%, e não 40% | **Enchente:** a primeira Faísca da luta em cada alvo não o seca |
+| **Fogo** | Faísca +6% | Curto-Circuito custa 2 de magia a menos | Tanque Cheio +4% | **Reação em Cadeia:** a Bituca Acesa espirra metade do dano nos outros inimigos |
+| **Posto** | Reabastecer devolve 26, e não 24 | 2 de magia máxima a mais | Reabastecer também cura 1% da vida | **Pausa do Cigarro:** o primeiro Reabastecer da luta não gasta ação |
 
 ### Dodo
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Rigor** | Reprovado +8% | Silêncio na Sala também causa dano leve | Conselho de Classe custa 3 de Autoridade, e não 4 | **Nota Zero:** Reprovado em alvo com menos de 30% da vida devolve 2 de Autoridade |
-| **Paciência** | Escudo segura 5% a mais | Livro Aberto devolve 10% a mais | Recreio cura 7% por ponto, e não 6% | **Plantão:** o Escudo sempre dá 1 de Autoridade, e 2 se ele for atingido |
-| **Turma** | Espadada +5% | Prova Surpresa +10% | Dever de Casa devolve 26%, e não 22% | **Prova Oral:** quem leva a Prova Surpresa dá o próximo golpe 10% mais fraco |
+| **Rigor** | Reprovado +12% | Silêncio na Sala também causa dano leve | Conselho de Classe +10% | **Nota Zero:** Reprovado em alvo com menos de 30% da vida devolve 2 de Autoridade |
+| **Paciência** | Escudo segura 57%, e não 55% | Livro Aberto devolve 55%, e não 50% | Recreio cura 6,5% por ponto, e não 6% | **Plantão:** sem Autoridade, defender rende 1 na hora, antes do golpe |
+| **Turma** | Espadada +4% | Prova Surpresa +4% | Dever de Casa devolve 26%, e não 22% | **Prova Oral:** quem leva a Prova Surpresa dá o próximo golpe 5% mais fraco |
 
 ### Daniel
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Guilda** | Espírito +8% | Invocar custa 1 de magia a menos | Duo fortalece 25%, e não 20% | **Guilda Cheia:** até 3 espíritos em campo, cada um batendo 20% mais fraco |
-| **Tilt** | Respira Fundo devolve 24 de magia, e não 20 | Carry +10% | Respira Fundo deixa 20 de Tilt | **Cabeça Fria:** com 100 de Tilt ele perde uma ação, e não o turno |
-| **Conexão** | Lag custa 2 de magia a menos | Suporte cura 5% por turno, e não 4% | Speedrun +10% | **Queda do Servidor:** o primeiro Lag da luta não gasta ação |
+| **Guilda** | Espírito +5% | Invocar custa 1 de magia a menos | Duo fortalece 25%, e não 20% | **Guilda Cheia:** até 3 espíritos em campo, cada um batendo 30% mais fraco |
+| **Tilt** | Respira Fundo devolve 22 de magia, e não 20 | Carry +5% | Respira Fundo deixa 10 de Tilt | **Cabeça Fria:** com 100 de Tilt ele perde uma ação, e não o turno |
+| **Conexão** | Lag custa 2 de magia a menos | Suporte custa 1 de magia a menos | Speedrun +10% | **Queda do Servidor:** o primeiro Lag da luta não gasta ação |
 
 ### Gustavo Grobau
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
@@ -121,6 +121,19 @@ Metas em Aventura, no nível 20 e com a própria lembrança:
 
 O jogador simulado não planeja bem Pena, cartas e tintas, como a forja mostrou. Nos ramos do Mauricio, do Pedro e do Anderson, quem decide é gente jogando.
 
+### Medição da etapa 3
+Contra o Rei em Aventura, no nível 20 e com a própria lembrança: a melhor de seis builds, com e sem árvore, 600 lutas cada. O teste é `tests/simulation/test_tree_balance.gd`.
+
+| Herói | Sem árvore | Ramos completos | Distância entre eles |
+|---|---|---|---|
+| Binga | 65 | Água 75, Fogo 73, Posto 80 | 7 |
+| Dodo | 73 | Rigor 80, Paciência 85, Turma 78 | 7 |
+| Daniel | 61 | Guilda 70, Tilt 74, Conexão 73 | 4 |
+
+Quatro ramos passam dos 10 pontos: Posto (15), Tilt (13), Paciência e Conexão (12). Ficam dentro da margem do teste (5), e a etapa 5 compensa. No Posto, quase tudo vem do Fôlego e da Pausa do Cigarro.
+
+O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Rei. O valor desses nós quem diz é gente jogando.
+
 ## No código
 - `TreeBranchData`, `TreeNodeData` e `SkillChange` em `core/combat/`, ao lado da arma da forja. `SkillTree` e `SkillTreeConfig` em `core/progress/`. Um `.tres` por ramo em `data/tree/`, e os pontos e custos em `data/tree/arvore.tres`. Sem `if` por herói.
 - O nó guarda só **o que muda** na habilidade: o campo, quanto soma e quanto multiplica. Assim dois ramos podem melhorar a mesma, como a Flechada do Gustavo em Pontaria e em Fuga. Uma habilidade melhorada pronta em `.tres` apagaria a melhoria do outro ramo.
@@ -131,7 +144,7 @@ O jogador simulado não planeja bem Pena, cartas e tintas, como a forja mostrou.
 ## Etapas
 1. Prévia da tela com a árvore do Binga, em imagem, para aprovar o desenho. **Aprovada.**
 2. Regras, save e testes, sem tela. **Feita.** Os ramos de verdade entram na etapa 3, então o jogo ainda não muda.
-3. Tela, e os ramos do Binga, do Dodo e do Daniel. Medir.
+3. Tela, e os ramos do Binga, do Dodo e do Daniel. Medir. **Feita.** Na luta, os quadrados de ação ganham a cor do ramo mais avançado.
 4. Os outros seis heróis. Medir.
 5. Acerto da vida dos inimigos, com a campanha inteira simulada de novo.
 

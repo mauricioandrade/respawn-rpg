@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_guarda.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/livro_aberto.tres" id="livro_aberto"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_livro.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/recreio.tres" id="recreio"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_recreio.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_plantao.png" id="icone_4"]
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Escudo"
+icon = ExtResource("icone_1")
+before = "Defender segura 55% do dano."
+after = "Defender segura 57% do dano."
+defend_cut = 0.02
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("livro_aberto")
+property = "barrier:returned_damage"
+add = 0.05
+description = "55% do golpe volta em quem bater."
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Livro Aberto"
+icon = ExtResource("icone_2")
+before = "Devolve metade do golpe."
+after = "Devolve 55% do golpe."
+needed_skill = ExtResource("livro_aberto")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("recreio")
+property = "heal_per_gauge"
+add = 0.005
+description = "Cura 6,5% da vida por ponto."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Recreio"
+icon = ExtResource("icone_3")
+before = "Cura 6% da vida por ponto."
+after = "Cura 6,5% da vida por ponto."
+needed_skill = ExtResource("recreio")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Plantão"
+icon = ExtResource("icone_4")
+before = "Defender só rende Autoridade depois do golpe."
+after = "Sem Autoridade, defender rende 1 na hora, antes do golpe."
+gauge_when_defending = 1
+
+[resource]
+script = ExtResource("1")
+id = &"dodo_paciencia"
+display_name = "Paciência"
+color = Color(0.624, 0.816, 1.0, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

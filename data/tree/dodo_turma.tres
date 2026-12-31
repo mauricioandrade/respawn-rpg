@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/espadada.tres" id="espadada"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_espadada.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/prova_surpresa.tres" id="prova_surpresa"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_surpresa.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/dever_de_casa.tres" id="dever_de_casa"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_dever.png" id="icone_3"]
+[ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse"]
+[ext_resource type="Texture2D" path="res://assets/arvore/dodo_oral.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("espadada")
+property = "power"
+multiplier = 1.04
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Espadada"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 4% maior."
+needed_skill = ExtResource("espadada")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("prova_surpresa")
+property = "power"
+multiplier = 1.04
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Prova Surpresa"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 4% maior."
+needed_skill = ExtResource("prova_surpresa")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("dever_de_casa")
+property = "barrier:returned_damage"
+add = 0.04
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Dever de Casa"
+icon = ExtResource("icone_3")
+before = "Devolve 22% do golpe."
+after = "Devolve 26% do golpe."
+needed_skill = ExtResource("dever_de_casa")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="maldicao"]
+script = ExtResource("curse")
+status = &"prova_oral"
+hit_multiplier = 0.95
+
+[sub_resource type="Resource" id="mudanca_4_1"]
+script = ExtResource("change")
+skill = ExtResource("prova_surpresa")
+property = "curse"
+replacement = SubResource("maldicao")
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Prova Oral"
+icon = ExtResource("icone_4")
+before = "Prova Surpresa só causa dano."
+after = "Quem leva a prova dá o próximo golpe 5% mais fraco."
+needed_skill = ExtResource("prova_surpresa")
+changes = Array[ExtResource("change")]([SubResource("mudanca_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"dodo_turma"
+display_name = "Turma"
+color = Color(1.0, 0.827, 0.416, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

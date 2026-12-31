@@ -124,6 +124,7 @@ func _ready() -> void:
 	add_child(_dialogue)
 	_chatter = BattleChatter.new(_hero_data.battle_lines, CHATTER, has_boss, GameState.last_battle_moment, rng)
 	_ui.setup(_hero_data, battle, _camera, CONFIG.ground)
+	_ui.status.show_branch(GameState.progress.tree.leading_branch())
 	_ui.menu.action_chosen.connect(_on_action_chosen)
 	_ui.say("")
 	await get_tree().process_frame
@@ -184,7 +185,7 @@ func _on_action_chosen(action: BattleAction) -> void:
 	_skill = action.skill
 	_item = action.item
 	var flees: bool = action.kind == BattleAction.Kind.FLEE
-	var spent: int = 0 if _skill != null and _skill.is_free else 1
+	var spent: int = 0 if _skill != null and battle.hero.is_free(_skill) else 1
 	_ui.status.set_actions(0 if flees else battle.actions_left - spent)
 	_run(battle.act(action))
 
@@ -246,8 +247,9 @@ func _show_victory() -> void:
 	if reward.new_level > 0:
 		AudioBus.play(LEVEL_SOUND, 0.0, false)
 		var stats: HeroBattleData = progress.stats
-		await _ui.show_ending("Nível %d!" % reward.new_level, "Vida %d   Magia %d\nAtaque %d   Defesa %d\nVida e magia recuperadas." % [
-			roundi(stats.life), stats.magic, roundi(stats.attack), roundi(stats.defense)
+		await _ui.show_ending("Nível %d!" % reward.new_level, "Vida %d   Magia %d\nAtaque %d   Defesa %d\nVida e magia recuperadas.%s" % [
+			roundi(stats.life), stats.magic, roundi(stats.attack), roundi(stats.defense),
+			"\nHá um nó para acender na fogueira." if progress.tree.can_light_any() else ""
 		])
 
 
@@ -270,6 +272,12 @@ func _show_defeat() -> void:
 		SceneRouter.go_to_battle(_request)
 	else:
 		leave_defeated.call()
+
+
+func _play_consumed(target: int) -> void:
+	if _skill.consumed_effect != null:
+		_effect = _skill.consumed_effect
+		await _effects.play(_effect, _hero_unit, [_enemy_units[target]])
 
 
 func _play(event: BattleEvent) -> void:
@@ -337,9 +345,10 @@ func _play(event: BattleEvent) -> void:
 			await _pause(0.3 * _pace)
 		BattleEvent.Type.STATUS_REMOVED:
 			_enemy_units[event.target].remove_status(_status(event.key))
-			if _skill.consumed_effect != null:
-				_effect = _skill.consumed_effect
-				await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _play_consumed(event.target)
+		BattleEvent.Type.STATUS_SPARED:
+			await _play_consumed(event.target)
+			_ui.say("%s continua no alvo!" % _status(event.key).display_name)
 		BattleEvent.Type.CURSE_ENDED:
 			_enemy_units[event.target].remove_status(_status(event.key))
 		BattleEvent.Type.RECOVERY_DENIED:
@@ -376,6 +385,9 @@ func _play(event: BattleEvent) -> void:
 			await _pause(0.3)
 		BattleEvent.Type.DRINK_ENDED:
 			_change_doses(event.key, -1, event.amount > 0.0)
+		BattleEvent.Type.KEPT_COOL:
+			_ui.say("%s mantém a cabeça fria: perde só uma ação." % _hero_data.display_name)
+			await _pause(0.6)
 		BattleEvent.Type.OVERDOSE:
 			var lab: LabData = _hero_data.battle.lab
 			_ui.say(lab.overdose_message)

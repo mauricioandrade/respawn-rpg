@@ -88,12 +88,13 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 	if not is_valid(action):
 		push_error("Ação inválida na batalha.")
 		return []
-	if action.skill == null or not action.skill.is_free:
+	if action.skill == null or not hero.is_free(action.skill):
 		actions_left -= 1
 		_is_turn_fresh = false
 	match action.kind:
 		BattleAction.Kind.SKILL:
 			_dealt = 0.0
+			hero.spend_free_use(action.skill)
 			_use_skill(action.skill, action.target, action.card)
 			_remember(action.skill)
 			if _dealt > 0.0:
@@ -101,10 +102,13 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 		BattleAction.Kind.ITEM:
 			_use_item(action.item, action.target)
 		BattleAction.Kind.DEFEND:
+			var is_first_defense: bool = not hero.is_defending
 			hero.is_defending = true
 			_emit(BattleEvent.Type.DEFENDED)
 			if hero.data.gauge != null:
-				_change_gauge(hero.data.gauge.change_when_defending)
+				if is_first_defense:
+					hero.prepaid_gauge = hero.gauge_in_advance()
+				_change_gauge(hero.data.gauge.change_when_defending + (hero.prepaid_gauge if is_first_defense else 0))
 		BattleAction.Kind.LIGHT:
 			_emit(BattleEvent.Type.FLOOR_LIT)
 			_change_floor(FloorData.Effect.LIGHT)
@@ -302,6 +306,7 @@ func _is_target_valid(skill: SkillData, index: int) -> bool:
 func _begin_turn() -> void:
 	turn += 1
 	hero.is_defending = false
+	hero.prepaid_gauge = 0
 	hero.evasion = 0.0
 	hero.exposure = 0.0
 	_emit(BattleEvent.Type.TURN_STARTED, BattleEvent.HERO, BattleEvent.HERO, turn)
@@ -708,14 +713,20 @@ func _strike(
 	var element: float = 1.0
 	if skill.consumed_status != &"" and skill.consumed_status in enemy.statuses:
 		element = skill.consumed_multiplier + hero.weapon.consumed_bonus
-		enemy.statuses.erase(skill.consumed_status)
-		_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
+		if hero.spares_status(skill) and not enemy.was_spared:
+			enemy.was_spared = true
+			_emit(BattleEvent.Type.STATUS_SPARED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
+		else:
+			enemy.statuses.erase(skill.consumed_status)
+			_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
 		if enemy.break_shell(skill.consumed_status):
 			_emit(BattleEvent.Type.SHELL_BROKEN, BattleEvent.HERO, target)
 	if skill.execution_life > 0.0 and not enemy.data.is_boss and enemy.life <= enemy.max_life * skill.execution_life:
 		_emit(BattleEvent.Type.EXECUTED, BattleEvent.HERO, target)
 		_hurt_enemy(target, enemy.life, BattleEvent.Type.DAMAGE)
 		return
+	if skill.gauge_on_weak > 0 and enemy.life <= enemy.max_life * skill.weak_life:
+		_change_gauge(skill.gauge_on_weak)
 	var life_before: float = enemy.life
 	if power > 0.0 and _strength <= 0.0:
 		_emit(BattleEvent.Type.BLUNTED, BattleEvent.HERO, target)
@@ -902,7 +913,13 @@ func _burst(target: int, curse: CurseData) -> void:
 		_emit(BattleEvent.Type.CURSE_ENDED, BattleEvent.HERO, target, 0.0, curse.burst_status)
 	element *= enemy.taken_multiplier() * hero.bonus_multiplier(enemy)
 	var damage: float = _calculator.calculate(curse.burst_power, hero.attack(), enemy.defense(), element)
+	var reached: Array = range(enemies.size()).filter(func(i: int) -> bool: return i != target and can_reach(i))
 	_hurt_enemy(target, damage * cover_of(target), BattleEvent.Type.CURSE_HURT, curse.status)
+	if curse.burst_splash <= 0.0:
+		return
+	for i: int in reached:
+		if outcome == Outcome.ONGOING:
+			_hurt_enemy(i, damage * curse.burst_splash * cover_of(i), BattleEvent.Type.CURSE_HURT, curse.status)
 
 
 ## Devolve quantas entraram ou saíram de verdade.
@@ -1177,9 +1194,15 @@ func _charge_gauge_when_hit() -> void:
 	var gauge: GaugeData = hero.data.gauge
 	if gauge == null:
 		return
-	_change_gauge(gauge.gain_when_hit + (gauge.gain_when_hit_defending if hero.is_defending else 0))
+	var gain: int = gauge.gain_when_hit + (gauge.gain_when_hit_defending if hero.is_defending else 0)
+	_change_gauge(gain - mini(hero.prepaid_gauge, maxi(0, gain)))
+	hero.prepaid_gauge = 0
 	if gauge.loses_turn_when_full and hero.gauge >= gauge.maximum and not hero.lost_this_turn and not hero.keeps_turn():
-		hero.loses_next_turn = true
+		if hero.keeps_cool():
+			hero.actions_owed = 1
+			_emit(BattleEvent.Type.KEPT_COOL)
+		else:
+			hero.loses_next_turn = true
 		_change_gauge(gauge.value_after_lost_turn - hero.gauge)
 
 
