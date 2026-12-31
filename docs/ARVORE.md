@@ -1,0 +1,137 @@
+# Árvore de habilidades
+
+**Desenho aprovado em 31/12/2026.** É a fase 10 do `ROADMAP.md`. Os números são o ponto de partida da simulação e mudam com ela.
+
+## Em uma frase
+Subir de nível dá pontos, e na fogueira o jogador escolhe **em que o herói dele é especialista**: três ramos por herói, e os pontos só fecham um.
+
+## O que já existe e o que falta
+| Já existe | Continua igual |
+|---|---|
+| Oito habilidades por herói, que vêm com a história | Ninguém gasta ponto para aprender habilidade |
+| Quatro fusões por herói (X + Y = Z) | As receitas são as mesmas |
+| Quatro habilidades levadas para a luta | O limite não muda |
+| Lembrança e forja | A forja muda a arma; a árvore muda as habilidades |
+
+Falta o herói de um jogador ficar diferente do mesmo herói na mão de outro. Hoje os dois terminam sabendo tudo igual.
+
+## Como funciona
+- **Pontos:** 1 a cada nível par, do 2 ao 20. São **10 pontos** na campanha toda.
+- **Ramos:** três por herói, com quatro nós cada. Os nós abrem em ordem e custam **1, 1, 2 e 3**.
+- **Conta:** um ramo inteiro custa 7. Sobram 3 pontos, que chegam no máximo ao segundo nó de outro ramo e ao primeiro do terceiro. Quem prefere misturar pode levar o terceiro nó de dois ramos (4 + 4) e os dois primeiros do outro, sem nenhuma Maestria.
+- **Tipos de nó:** a maioria melhora uma habilidade ou fusão que o herói já tem. O quarto é a **Maestria**, que muda uma regra do jeito de lutar. A primeira pode vir no nível 14, no começo da torre. A que mexe numa habilidade da torre ou do castelo espera por ela: a do Fogo do Binga pede a Bituca Acesa.
+- **Só acende o que ele sabe:** nó de habilidade que ainda não foi aprendida aparece apagado, com "???" no lugar do nome. Vale também para a Maestria: "Reação em Cadeia" só mostra o nome depois da Bituca Acesa.
+- **Refazer é de graça**, em qualquer fogueira e quantas vezes quiser. A forja já é a escolha que custa; a árvore é para experimentar.
+
+### Um exemplo
+Dois Bingas no nível 20:
+- **Fogo completo + 2 de Posto + 1 de Água:** a Bituca Acesa atinge todo mundo, e a magia dura mais.
+- **Água completo + 2 de Fogo + 1 de Posto:** molha uma vez e usa a Faísca em dobro duas vezes seguidas.
+
+## Os ramos de cada herói
+Em cada célula, o que o nó faz. "+10%" é sempre sobre a força atual da habilidade.
+
+### Binga
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Água** | Jato +15% | Poça custa 2 de magia a menos | Barreira de Calor segura 45%, e não 40% | **Enchente:** a primeira Faísca da luta em cada alvo não o seca |
+| **Fogo** | Faísca +8% | Curto-Circuito custa 2 de magia a menos | Tanque Cheio +10% | **Reação em Cadeia:** a Bituca Acesa espirra metade do dano nos outros inimigos |
+| **Posto** | Reabastecer devolve 28, e não 24 | 4 de magia máxima a mais | Reabastecer também cura 3% da vida | **Pausa do Cigarro:** o primeiro Reabastecer da luta não gasta ação |
+
+### Dodo
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Rigor** | Reprovado +8% | Silêncio na Sala também causa dano leve | Conselho de Classe custa 3 de Autoridade, e não 4 | **Nota Zero:** Reprovado em alvo com menos de 30% da vida devolve 2 de Autoridade |
+| **Paciência** | Escudo segura 5% a mais | Livro Aberto devolve 10% a mais | Recreio cura 7% por ponto, e não 6% | **Plantão:** o Escudo sempre dá 1 de Autoridade, e 2 se ele for atingido |
+| **Turma** | Espadada +5% | Prova Surpresa +10% | Dever de Casa devolve 26%, e não 22% | **Prova Oral:** quem leva a Prova Surpresa dá o próximo golpe 10% mais fraco |
+
+### Daniel
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Guilda** | Espírito +8% | Invocar custa 1 de magia a menos | Duo fortalece 25%, e não 20% | **Guilda Cheia:** até 3 espíritos em campo, cada um batendo 20% mais fraco |
+| **Tilt** | Respira Fundo devolve 24 de magia, e não 20 | Carry +10% | Respira Fundo deixa 20 de Tilt | **Cabeça Fria:** com 100 de Tilt ele perde uma ação, e não o turno |
+| **Conexão** | Lag custa 2 de magia a menos | Suporte cura 5% por turno, e não 4% | Speedrun +10% | **Queda do Servidor:** o primeiro Lag da luta não gasta ação |
+
+### Gustavo Grobau
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Pontaria** | Flechada +5% | Trem Desgovernado +10% | Agora Vai garante 3 flechas, e não 2 | **Compensação:** a flecha certa logo depois de uma torta sai 20% mais forte |
+| **Calote** | Pega Emprestado soma 30 de Dívida, e não 35 | Passa o Pix +10% | Rolar a Dívida +10% | **Briga de Agiota:** quando eles vêm cobrar, também batem no inimigo |
+| **Fuga** | Flechada abate 14 de Dívida, e não 12 | Fiado soma 25 de Dívida, e não 30 | Fiador dura 4 turnos, e não 3 | **Nome na Praça:** com menos de 30 de Dívida, recebe 8% menos dano |
+
+### Serginho
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Preço** | Etiqueta custa menos magia | Leve 3 Pague 2 +10% | Preço Congelado vale 60%, e não 50% | **Leve Dois:** a Etiqueta vale para dois golpes; o segundo dói 40% a mais |
+| **Estoque** | Pilha de Refri +10% | Guarda até 7 latas, e não 6 | Reposição custa menos magia | **Sobra de Caixa:** Pilha de Refri devolve 2 latas |
+| **Corredor** | Pega no Fundo escapa de 38%, e não 35% | Vencido custa 2 latas, e não 3 | Pega no Fundo dá 3 latas, e não 2 | **Saiu do Nada:** o primeiro golpe depois de se esconder sai 25% mais forte |
+
+### Rael
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Motor** | Corte Serrado +8% | Puxar a Corda não o deixa mais exposto | Churrasco de Domingo +10% | **Motor Quente:** Corte Serrado deixa 1 de Rotação |
+| **Ferida** | Corte Final +8% | Pé na Bunda +10% | Ferida Aberta dura 4 turnos, e não 3 | **Corte Profundo:** o inimigo aguenta até 6 marcas, e não 5 |
+| **Coração** | Cantada enfraquece 40%, e não 35% | Sofrência devolve 30% do dano, e não 25% | Textão enfraquece 30%, e não 25% | **Superação:** uma vez por luta, ao cair abaixo de metade da vida, cura 8% e a Rotação vai ao máximo |
+
+### Mauricio Joker
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Sentença** | Arremesso +10% | Sentença +8% | Pena Máxima pede 9 anos, e não 10 | **Reincidente:** a Sentença deixa 2 anos de Pena |
+| **Processo** | Intimação +10% | Agravante dura 4 turnos, e não 3 | Juros de Mora duram 5 turnos, e não 4 | **Peso na Consciência:** quem tem 8 anos ou mais bate 8% mais fraco |
+| **Gabinete** | 2 de magia máxima a mais | Habeas Corpus cura 22%, e não 18% | Liminar cura 13%, e não 10% | **Recesso:** a primeira vez na luta que um inimigo perde a vez devolve 6 de magia |
+
+### Anderson Cagnin
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Arremesso** | Vermelha arremessada +8% | Tinta Preta +10% | Impressão em Lote +10% | **Mistura Instável:** fórmula arremessada diferente da anterior sai 15% mais forte |
+| **Dose** | Vermelha bebida dura 4 turnos, e não 3 | Verde bebida cura 5% por turno, e não 4% | Frente e Verso segura 5% a mais | **Fígado de Aço:** no efeito que passaria do limite, só o mais antigo some, sem perder a ação |
+| **Manutenção** | Jato de Tinta +5% | Trocar Cartucho custa menos magia | Recarga Pirata cura 19% por efeito, e não 16% | **Tanque Grande:** cada tinta guarda até 3 doses, e não 2 |
+
+### Pedro Polises
+| Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
+|---|---|---|---|---|
+| **Força** | Carta vermelha +6% | Chuva de Cartas joga com 75% da força, e não 70% | Carga Máxima expõe 10%, e não 15% | **Recorde Pessoal:** a terceira carta da Trinca sai 2,3 vezes mais forte, e não 2 |
+| **Série** | Mais Uma! custa menos magia | Carta Marcada custa 2 de magia, e não 3 | Superset joga com 85% da força, e não 80% | **Circuito:** a carta seguinte a uma Sequência sai 20% mais forte |
+| **Fôlego** | Embaralhar devolve 5 de magia, e não 3 | Carta amarela enfraquece 28%, e não 25% | Carta azul devolve 3 de magia, e não 2 | **Volta à Calma:** a Trinca azul também cura 8% da vida |
+
+São 27 ramos, 108 nós. A forja teve 27 armas.
+
+## Na tela
+Uma opção nova na fogueira, "Árvore", com aviso quando há ponto para gastar.
+
+Três colunas, uma por ramo, com os quatro nós de cima para baixo e a cor do ramo no que está aceso. Embaixo, o nó escolhido, com "Hoje" e "Depois". A prévia está em `referencias/previa_arvore/previa_arvore.png`, fora do repositório.
+
+- As habilidades não têm ícone hoje. Cada nó ganha um, de 24x24, e a prévia do Binga já traz os doze dele. São 108 no total.
+- O ramo mais avançado dá um detalhe de cor na luta, sem herói redesenhado.
+- O antes e o depois ficam lado a lado, como na forja.
+- Nó de fusão mostra a receita. Quem ainda não criou a fusão vê o que falta, e a árvore vira também o mapa das fusões.
+- Menu, lista e textos da luta mostram os números já melhorados.
+
+## Balanceamento
+Este é o ponto que mais pesa. Com loja e forja temperada, Mauricio e Pedro já vencem o Rei em 95 e 96% das lutas simuladas. A árvore por cima, sem mexer em mais nada, tiraria a graça do fim.
+
+A forja é opcional, e por isso os inimigos não subiram. **A árvore é diferente: todo mundo ganha os pontos.** Então a proposta é subir a vida dos inimigos a partir da região 2, na medida do que a árvore dá.
+
+Metas em Aventura, no nível 20 e com a própria lembrança:
+- Uma árvore completa vale até 10 pontos de vitória contra o Rei, antes do acerto dos inimigos.
+- Depois do acerto, cada herói volta à porcentagem que tem hoje, com até 5 pontos de diferença.
+- Loja, forja e árvore juntas: até 95%.
+- Entre os três ramos do mesmo herói: até 8 pontos.
+- Nenhuma Maestria pode deixar o inimigo sem agir. A regra de não perder a vez duas vezes seguidas continua valendo.
+
+O jogador simulado não planeja bem Pena, cartas e tintas, como a forja mostrou. Nos ramos do Mauricio, do Pedro e do Anderson, quem decide é gente jogando.
+
+## No código
+- `SkillTreeData`, `BranchData` e `NodeData` em `core/progress/`, com um `.tres` por ramo em `data/tree/`. Sem `if` por herói.
+- Nó de habilidade troca a habilidade por uma versão melhorada, que é outro `.tres`, como a costura faz com a lembrança. A maioria dos nós não pede regra nova.
+- As Maestrias pedem regra nova. Cada regra serve a qualquer herói.
+- O save guarda só os nós acesos. Os pontos saem do nível, então **campanha antiga já chega com os pontos para gastar**. Save sem o campo abre com a árvore vazia.
+
+## Etapas
+1. Prévia da tela com a árvore do Binga, em imagem, para aprovar o desenho. **Aprovada.**
+2. Regras, save e testes, sem tela.
+3. Tela, e os ramos do Binga, do Dodo e do Daniel. Medir.
+4. Os outros seis heróis. Medir.
+5. Acerto da vida dos inimigos, com a campanha inteira simulada de novo.
+
+A etapa 5 depende das respostas dos testadores da 0.5.0. Acertar a dificuldade antes delas seria fazer a conta duas vezes.

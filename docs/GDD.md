@@ -176,6 +176,7 @@ Vale para todas as classes.
 - **Fusão:** quem sabe X e Y pode criar a Z na fogueira, sem perder as duas. Não precisa estar levando as duas.
 - Receitas feitas à mão, 3 ou 4 por herói, cada uma com efeito e piada próprios. Não é todo par que combina.
 - O acampamento mostra a receita incompleta ("??? + Faísca"), para dar vontade de procurar a que falta.
+- **Árvore (fase 10):** 1 ponto a cada nível par, 10 na campanha toda. Cada herói tem três ramos de quatro nós, que melhoram o que ele já sabe, e os pontos só fecham um. Refazer é de graça na fogueira (ver `ARVORE.md`).
 
 A primeira de cada herói já está no jogo. Na região 1 só o Binga consegue criar a dele: o Dodo e o Daniel aprendem a habilidade que falta nas rotas da fase 6. As três podem ser vistas em `scenes/battle/teste_habilidades.tscn`.
 
