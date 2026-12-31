@@ -9,11 +9,17 @@
 [ext_resource type="Resource" path="res://data/forge/levels/furia_temperada_2.tres" id="furia_temperada_2"]
 [ext_resource type="Resource" path="res://data/forge/levels/furia_temperada_3.tres" id="furia_temperada_3"]
 [ext_resource type="Resource" path="res://data/forge/styles/furia.tres" id="style"]
+[ext_resource type="Texture2D" path="res://assets/armas/rael_furia.png" id="icon"]
+[ext_resource type="Texture2D" path="res://assets/herois/rael_furia.png" id="walk"]
+[ext_resource type="Texture2D" path="res://assets/herois/rael_furia_batalha.png" id="fight"]
 
 [resource]
 script = ExtResource("1")
 id = &"rael_furia"
 display_name = "Serra Voraz"
 style = ExtResource("style")
+icon = ExtResource("icon")
+walk_sheet = ExtResource("walk")
+battle_sheet = ExtResource("fight")
 levels = Array[ExtResource("level")]([ExtResource("furia_1"), ExtResource("furia_2"), ExtResource("furia_3")])
 tempered = Array[ExtResource("level")]([ExtResource("furia_temperada_1"), ExtResource("furia_temperada_2"), ExtResource("furia_temperada_3")])

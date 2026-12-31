@@ -15,7 +15,7 @@ script = ExtResource("1")
 id = &"anderson"
 display_name = "Anderson Cagnin"
 class_label = "Químico"
-plain_weapon = "Pistola de tinta comum."
+plain_weapon = "Frascos comuns."
 tagline = "Consertava impressora.
 Agora ele é o cartucho."
 difficulty_label = "Difícil"

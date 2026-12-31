@@ -11,6 +11,9 @@ const EMPTY := Color("0c0a16")
 const ACTION_ON := Color("ffe27a")
 const ACTION_OFF := Color("404873")
 const CARD_EDGE := Color("f6f8ff")
+## Lugar da última carta à vista, da mesma coluna da manga.
+const LAST_CARD_X: float = 152.0
+const CARD_STEP: float = 10.0
 
 const AIM_TEXTS: Dictionary[BattleHero.Aim, String] = {
 	BattleHero.Aim.CROOKED: "Mira torta",
@@ -33,7 +36,8 @@ var _hero: BattleHero
 var _inks: Array[int] = []
 var _dose_count: int = 0
 var _cards: Array[CardData] = []
-var _next_card: CardData
+## A próxima e, com a arma certa, as que vêm depois dela.
+var _coming: Array[CardData] = []
 var _sleeve: CardData
 
 
@@ -60,7 +64,7 @@ func setup(hero: BattleHero, accent: Color) -> void:
 	if hero.data.deck != null:
 		_add_label("MÃO", Vector2(0, 2 * ROW), Vector2(48, 8), HORIZONTAL_ALIGNMENT_LEFT)
 		_add_label("Manga", Vector2(84, 3 * ROW), Vector2(64, 8), HORIZONTAL_ALIGNMENT_RIGHT)
-		_add_label("Vem", Vector2(84, 2 * ROW), Vector2(64, 8), HORIZONTAL_ALIGNMENT_RIGHT)
+		_add_label("Vem", Vector2(84, 2 * ROW), Vector2(_coming_x() - 88.0, 8), HORIZONTAL_ALIGNMENT_RIGHT)
 	_refresh()
 
 
@@ -99,9 +103,18 @@ func change_doses(difference: int) -> void:
 
 func show_hand(hand: CardHand) -> void:
 	_cards = hand.cards.duplicate()
-	_next_card = hand.next()
+	_coming = hand.upcoming(_visible_cards())
 	_sleeve = hand.sleeve
 	queue_redraw()
+
+
+func _visible_cards() -> int:
+	return 1 + _hero.weapon.extra_visible_cards
+
+
+# A primeira das que vêm: quanto mais cartas, mais à esquerda.
+func _coming_x() -> float:
+	return LAST_CARD_X - (_visible_cards() - 1) * CARD_STEP
 
 
 func set_actions(amount: int) -> void:
@@ -132,8 +145,9 @@ func _draw() -> void:
 	if _hero != null and _hero.data.deck != null:
 		for i: int in _cards.size():
 			_draw_card(Vector2(BAR_X + i * 11.0, 2 * ROW - 1.0), _cards[i])
-		_draw_card(Vector2(152, 2 * ROW - 1.0), _next_card)
-		_draw_card(Vector2(152, 3 * ROW - 1.0), _sleeve)
+		for i: int in _visible_cards():
+			_draw_card(Vector2(_coming_x() + i * CARD_STEP, 2 * ROW - 1.0), _coming[i] if i < _coming.size() else null)
+		_draw_card(Vector2(LAST_CARD_X, 3 * ROW - 1.0), _sleeve)
 	for i: int in 2:
 		draw_rect(Rect2(BAR_X + i * 10.0, 3 * ROW, 7.0, 7.0), ACTION_ON if i < _actions else ACTION_OFF)
 

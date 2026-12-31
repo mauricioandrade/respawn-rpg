@@ -5,6 +5,6 @@
 [resource]
 script = ExtResource("1")
 gain = "Bate 7% mais forte."
-price = "Recebe 6% a mais de dano."
+price = "Recebe 4% a mais de dano."
 hit_multiplier = 1.07
-taken_multiplier = 1.06
+taken_multiplier = 1.04

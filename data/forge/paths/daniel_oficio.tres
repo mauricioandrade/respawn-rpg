@@ -10,48 +10,48 @@
 [sub_resource type="Resource" id="nivel_1"]
 script = ExtResource("level")
 gain = "Espíritos ficam 1 turno a mais."
-price = "Começa a luta com 30 de Tilt."
+price = "Começa a luta com 40 de Tilt."
 summon_turns = 1
-starting_gauge = 30
+starting_gauge = 40
 
 [sub_resource type="Resource" id="nivel_2"]
 script = ExtResource("level")
 gain = "Espíritos ficam 1 turno a mais e batem 3% mais."
-price = "Começa a luta com 30 de Tilt."
+price = "Começa a luta com 50 de Tilt."
 summon_turns = 1
 summon_multiplier = 1.03
-starting_gauge = 30
+starting_gauge = 50
 
 [sub_resource type="Resource" id="nivel_3"]
 script = ExtResource("level")
 gain = "Espíritos ficam 1 turno a mais e batem 5% mais."
-price = "Começa a luta com 30 de Tilt."
+price = "Começa a luta com 60 de Tilt."
 summon_turns = 1
 summon_multiplier = 1.05
-starting_gauge = 30
+starting_gauge = 60
 
 [sub_resource type="Resource" id="temperada_1"]
 script = ExtResource("level")
 gain = "Espíritos ficam 1 turno a mais."
-price = "Começa a luta com 15 de Tilt."
+price = "Começa a luta com 20 de Tilt."
 summon_turns = 1
-starting_gauge = 15
+starting_gauge = 20
 
 [sub_resource type="Resource" id="temperada_2"]
 script = ExtResource("level")
 gain = "Espíritos ficam 1 turno a mais e batem 3% mais."
-price = "Começa a luta com 15 de Tilt."
+price = "Começa a luta com 25 de Tilt."
 summon_turns = 1
 summon_multiplier = 1.03
-starting_gauge = 15
+starting_gauge = 25
 
 [sub_resource type="Resource" id="temperada_3"]
 script = ExtResource("level")
 gain = "Espíritos ficam 1 turno a mais e batem 5% mais."
-price = "Começa a luta com 15 de Tilt."
+price = "Começa a luta com 30 de Tilt."
 summon_turns = 1
 summon_multiplier = 1.05
-starting_gauge = 15
+starting_gauge = 30
 
 [resource]
 script = ExtResource("1")

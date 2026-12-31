@@ -54,7 +54,7 @@ func test_fury_and_guard_trade_blows_for_protection() -> void:
 
 func test_starting_gauge_and_marks_are_there_from_the_first_turn() -> void:
 	assert_eq(_battle("dodo", _path("dodo_oficio").at(3, false)).hero.gauge, 4)
-	assert_eq(_battle("daniel", _path("daniel_oficio").at(1, false)).hero.gauge, 30)
+	assert_eq(_battle("daniel", _path("daniel_oficio").at(1, false)).hero.gauge, 40)
 	assert_eq(_battle("mauricio", _path("mauricio_oficio").at(2, false)).enemies[0].marks, 2)
 	assert_eq(_battle("mauricio").enemies[0].marks, 0)
 

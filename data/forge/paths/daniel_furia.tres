@@ -18,17 +18,17 @@ summon_multiplier = 1.03
 [sub_resource type="Resource" id="nivel_2"]
 script = ExtResource("level")
 gain = "Ele e os espíritos batem 5% mais forte."
-price = "Recebe 4% a mais de dano."
+price = "Recebe 3% a mais de dano."
 hit_multiplier = 1.05
-taken_multiplier = 1.04
+taken_multiplier = 1.03
 summon_multiplier = 1.05
 
 [sub_resource type="Resource" id="nivel_3"]
 script = ExtResource("level")
 gain = "Ele e os espíritos batem 7% mais forte."
-price = "Recebe 6% a mais de dano."
+price = "Recebe 4% a mais de dano."
 hit_multiplier = 1.07
-taken_multiplier = 1.06
+taken_multiplier = 1.04
 summon_multiplier = 1.07
 
 [sub_resource type="Resource" id="temperada_1"]
@@ -42,17 +42,17 @@ summon_multiplier = 1.03
 [sub_resource type="Resource" id="temperada_2"]
 script = ExtResource("level")
 gain = "Ele e os espíritos batem 5% mais forte."
-price = "Recebe 2% a mais de dano."
+price = "Recebe 1,5% a mais de dano."
 hit_multiplier = 1.05
-taken_multiplier = 1.02
+taken_multiplier = 1.015
 summon_multiplier = 1.05
 
 [sub_resource type="Resource" id="temperada_3"]
 script = ExtResource("level")
 gain = "Ele e os espíritos batem 7% mais forte."
-price = "Recebe 3% a mais de dano."
+price = "Recebe 2% a mais de dano."
 hit_multiplier = 1.07
-taken_multiplier = 1.03
+taken_multiplier = 1.02
 summon_multiplier = 1.07
 
 [resource]

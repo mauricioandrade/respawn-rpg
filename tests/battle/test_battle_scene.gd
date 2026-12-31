@@ -72,6 +72,23 @@ func _play(scene: BattleScene, option: int) -> void:
 				_press(interface.menu, &"ui_accept")
 
 
+func test_the_forged_deck_shows_the_cards_ahead() -> void:
+	for level: int in 4:
+		var hero: HeroData = (load("res://data/heroes/pedro.tres") as HeroData).duplicate()
+		hero.battle = hero.battle.duplicate()
+		hero.battle.weapon = hero.battle.weapon_paths[2].at(level, false)
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 3
+		var battle := Battle.new(hero.battle, {}, [_enemy("gosma_de_musgo")] as Array[EnemyData], load("res://data/modes/aventura.tres"), load("res://data/combat_config.tres"), rng)
+		var status := BattleStatus.new()
+		add_child_autofree(status)
+		status.setup(battle.hero, hero.accent)
+		status.show_hand(battle.hero.hand)
+		assert_eq(status._coming.size(), 1 + level)
+		assert_eq(status._coming[0], battle.hero.hand.next())
+		assert_gt(status._coming_x() - 4.0 - 24.0, BattleStatus.BAR_X + battle.hero.hand.cards.size() * 11.0, "não encosta na mão")
+
+
 ## O que a luta deixa aparece no fim, com o quadro maior e a arma forjada na mão dele.
 func test_the_victory_shows_the_material_and_the_forged_weapon() -> void:
 	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 1.0)])

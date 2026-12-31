@@ -70,7 +70,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **9a. Regras:** materiais, caminhos, save e testes, sem tela.
   - [x] **9b. Téo Ferraz:** desenho, retrato e falas.
   - [x] **9c. Tela da forja** e as armas do Binga, do Dodo e do Daniel.
-  - [ ] **9d. Os outros seis heróis** e a medição final.
+  - [x] **9d. Os outros seis heróis** e a medição final.
 
 ## Primeiro prompt para o Claude Code
 ```

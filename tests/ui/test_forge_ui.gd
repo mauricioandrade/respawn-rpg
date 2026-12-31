@@ -2,7 +2,6 @@ extends GutTest
 ## A tela da forja: o que cada cartão oferece, o antes e o depois, e se tudo cabe.
 
 const HEROES: Array[String] = ["binga", "dodo", "daniel", "gustavo", "serginho", "rael", "mauricio", "anderson", "pedro"]
-const WITH_ART: Array[String] = ["binga", "dodo", "daniel"]
 
 var _screen: ForgeUI
 var _talk: SmithTalk = load("res://data/forge/teo_forja.tres")
@@ -138,18 +137,19 @@ func test_every_line_fits_the_speech_box() -> void:
 		assert_between(_screen._speech.get_line_count(), 1, 3, line)
 
 
-func test_art_is_there_for_the_first_three_and_an_emblem_for_the_rest() -> void:
+func test_every_weapon_has_its_own_art() -> void:
 	for id: String in HEROES:
 		var hero: HeroData = load("res://data/heroes/%s.tres" % id)
 		assert_ne(hero.plain_weapon, "", id)
 		for path: WeaponPathData in hero.battle.weapon_paths:
 			assert_not_null(path.style.emblem, path.id)
-			assert_eq(path.icon != null, id in WITH_ART, path.id)
+			assert_not_null(path.icon, path.id)
 			for sheets: Array in [
 				[hero.sheet_for(false, path), hero.walk_sheet, path.walk_sheet],
 				[hero.battle_sheet_for(path), hero.battle_sheet, path.battle_sheet],
 			]:
-				assert_same(sheets[0], sheets[2] if id in WITH_ART else sheets[1], path.id)
+				assert_not_null(sheets[2], path.id)
+				assert_same(sheets[0], sheets[2], path.id)
 				assert_eq((sheets[0] as Texture2D).get_size(), (sheets[1] as Texture2D).get_size(), path.id)
 			assert_same(hero.sheet_for(true, path), hero.earth_sheet, "na Terra não há forja")
 	for material: MaterialData in GameState.CONFIG.forge.materials:

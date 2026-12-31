@@ -96,7 +96,7 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 
 | Caminho | I | II | III | Preço |
 |---|---|---|---|---|
-| **Fúria** | bate 3% mais | 5% | 7% | recebe 2%, 4% e 6% a mais de dano |
+| **Fúria** | bate 3% mais | 5% | 7% | recebe 2%, 3% e 4% a mais de dano |
 | **Guarda** | recebe 2% menos | 4% | 6% | bate 1%, 3% e 5% mais fraco |
 | **Ofício** | muda o recurso do herói | mais | mais | um por herói, na tabela abaixo |
 
@@ -115,7 +115,7 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 | Serginho | Estiletes | Presas Gêmeas | Fios da Sombra | Fio do Estoque |
 | Rael | Serra | Serra Voraz | Serra de Ferro | Dente Fundo |
 | Mauricio | Malhete | Malhete do Carrasco | Malhete do Tribunal | Peso da Lei |
-| Anderson | Pistola de tinta | Bico Ardente | Bico Blindado | Bico Duplo |
+| Anderson | Frascos | Bico Ardente | Bico Blindado | Bico Duplo |
 | Pedro | Baralho | Baralho de Sangue | Baralho de Ferro | Marca d'Água |
 
 ### O Ofício de cada um
@@ -123,7 +123,7 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 |---|---|---|---|---|
 | Dodo | Começa a luta com 2 de Autoridade | 3 | 4 | 4 de magia máxima a menos |
 | Binga | O golpe em alvo Encharcado causa 2% mais dano | 3% | 5% | 6 de magia máxima a menos |
-| Daniel | Espíritos ficam 1 turno a mais | e batem 3% mais | 5% | Começa a luta com 30 de Tilt |
+| Daniel | Espíritos ficam 1 turno a mais | e batem 3% mais | 5% | Começa a luta com 40, 50 e 60 de Tilt |
 | Gustavo | Nunca erra duas flechas seguidas | ricochete 10% mais forte | 20% | Começa a luta com 20 de Dívida |
 | Serginho | Começa a luta com 2 latas | 3 | 4 | Pega no Fundo escapa de 4% a menos |
 | Rael | Cada marca de sangramento tira 8,5% do ataque, e não 8% | 9% | 9,5% | Os golpes diretos saem 5% mais fracos |
@@ -139,7 +139,7 @@ Hoje, com tudo da loja, o Pedro vence o Rei em 92% das lutas e o Mauricio em 90%
 Metas em Aventura, no nível 20 e com a própria lembrança:
 - Só a forja, sem loja: até 12 pontos acima de não comprar nada. Com têmpera, que pede uma criatura opcional, até 20.
 - Forja e loja juntas: até 95%.
-- Entre os três caminhos do mesmo herói: até 8 pontos de diferença, para nenhum ser a escolha óbvia. **Ainda não fechou**, ver abaixo.
+- Entre os três caminhos do mesmo herói: até 8 pontos de diferença, para nenhum ser a escolha óbvia. Ainda não fechou em todos, ver abaixo.
 
 Se passar do teto, diminuem os números da forja. Os inimigos não sobem, para não punir quem não forja.
 
@@ -148,24 +148,25 @@ Vitórias contra o Rei, em %, com a arma no último nível: sem loja / com tudo 
 
 | Herói | Sem forja | Fúria | Guarda | Ofício | Fúria temperada | Guarda temperada | Ofício temperado |
 |---|---|---|---|---|---|---|---|
-| Binga | 63/87 | 68/86 | 64/85 | 74/90 | 74/88 | 72/87 | 77/89 |
-| Dodo | 58/56 | 68/66 | 55/53 | 53/73 | 72/69 | 59/62 | 53/73 |
-| Daniel | 48/62 | 50/62 | 48/77 | 62/87 | 61/64 | 52/79 | 59/89 |
-| Gustavo | 48/81 | 61/83 | 53/75 | 55/75 | 68/85 | 57/81 | 48/78 |
-| Serginho | 49/78 | 58/67 | 49/71 | 58/78 | 59/72 | 52/78 | 58/78 |
-| Rael | 63/83 | 58/86 | 62/83 | 79/88 | 82/86 | 72/89 | 77/90 |
-| Mauricio | 62/90 | 58/89 | 62/94 | 56/90 | 65/91 | 73/95 | 54/88 |
-| Anderson | 53/71 | 56/70 | 47/78 | 54/72 | 63/74 | 54/79 | 54/72 |
-| Pedro | 62/90 | 60/89 | 65/95 | 62/90 | 63/92 | 73/96 | 62/90 |
+| Binga | 63/87 | 73/89 | 64/85 | 74/90 | 78/89 | 72/87 | 77/89 |
+| Dodo | 58/56 | 69/62 | 55/53 | 53/73 | 70/71 | 59/62 | 53/73 |
+| Daniel | 48/62 | 54/62 | 48/77 | 57/75 | 63/69 | 52/79 | 62/87 |
+| Gustavo | 48/81 | 63/85 | 53/75 | 55/75 | 69/86 | 57/81 | 48/78 |
+| Serginho | 49/78 | 58/69 | 49/71 | 58/78 | 61/74 | 52/78 | 58/78 |
+| Rael | 63/83 | 65/86 | 62/83 | 79/88 | 82/87 | 72/89 | 77/90 |
+| Mauricio | 62/90 | 57/90 | 62/94 | 56/90 | 65/93 | 73/95 | 54/88 |
+| Anderson | 53/71 | 57/73 | 47/78 | 54/72 | 67/80 | 54/79 | 54/72 |
+| Pedro | 62/90 | 57/90 | 65/95 | 62/90 | 71/96 | 73/96 | 62/90 |
 
-Para acertar quando as telas de cada herói entrarem:
-- **Daniel:** o Ofício ainda rende bem mais que os outros dois caminhos.
-- **Dodo:** o Ofício rende muito com a loja e perde uns 5 pontos sem ela, o que está dentro do sorteio.
-- **Pedro e Anderson:** o jogador simulado não olha as cartas que vêm nem planeja as tintas a mais. O Ofício dos dois só dá para avaliar com gente jogando.
+O que ainda fica em aberto, para acertar com quem joga:
+- **Caminhos do mesmo herói:** com a loja, Daniel e Dodo ainda têm mais de 8 pontos entre o melhor e o pior.
+- **Mauricio, Pedro e Anderson:** o Ofício fica igual a não forjar para o jogador simulado. Ele não planeja a Pena, as cartas que vêm nem as tintas a mais.
+- **Serginho:** com tudo da loja, a Fúria rende 9 pontos a menos do que não forjar. Ele vive de escapar, e o preço pesa mais.
 
 ## Na tela
 - A arma muda de cor e de forma por caminho, no mapa e na luta: vermelho na Fúria, azul-aço na Guarda, dourado no Ofício. O nível não muda o desenho. O grimório forjado do Daniel flutua na frente dele, e o fantasma acompanha a cor.
-- Quem ainda não tem o desenho da arma nova mostra o emblema do caminho na forja e continua com a arma de sempre na mão.
+- O Anderson luta com frascos até a primeira forja. Dela em diante, dispara com a pistola de tinta.
+- O leque forjado do Pedro tem cinco cartas, e a cor de cada uma continua no centro, porque vale na luta.
 - A tela da forja mostra o antes e o depois, com vantagem e preço lado a lado, antes de confirmar.
 - Os materiais aparecem na tela de vitória e na forja. Não ocupam a bolsa.
 
@@ -178,5 +179,5 @@ Para acertar quando as telas de cada herói entrarem:
 1. Regras, materiais, save e testes, sem tela. **Pronta.**
 2. Téo: desenho, retrato, falas e o som do martelo. **Pronta.** As falas de forjar entram com a tela.
 3. Tela da forja e armas do Binga, do Dodo e do Daniel. **Pronta.** O desenho está em `tools/armas.py` e `tools/materiais.py`.
-4. Os outros seis heróis. Medir de novo.
+4. Os outros seis heróis. Medir de novo. **Pronta.** O desenho está em `tools/armas_seis.py`.
 5. **[sugestão]** Conquistas da forja. A roupa fica para depois.
