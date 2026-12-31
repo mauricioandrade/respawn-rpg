@@ -17,20 +17,18 @@ Menus e batalha: setas escolhem, Enter confirma, Esc volta
 Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
 Tela cheia: F11 ou Alt+Enter
 
-O QUE TEM NESTA VERSÃO (0.4.0)
+O QUE TEM NESTA VERSÃO (0.5.0)
 O jogo completo: cinco regiões, do prólogo ao Rei Demônio, com nove heróis.
 Cada herói tem um save separado e dois finais. Quem terminar com os nove vê o
 final verdadeiro. Os saves das versões anteriores continuam valendo.
 
-NOVIDADES DESDE A 0.3.0
-- Mundo mais sério: monstros, generais, o Deus e o Cogu têm falas novas. A
-  piada ficou com os heróis
-- Nove generais redesenhados, maiores e mais animados
-- Criaturas e golpes com nomes novos
-- Nome do monstro em cima da barra de vida
-- Rei Demônio com golpes e carimbo novos
-- Placas e cartazes sombrios, da escola ao castelo
-- Conquistas com nomes novos. O modo Isekai Raiz agora se chama Provação
+NOVIDADES DESDE A 0.4.0
+- Forja: o ferreiro Téo Ferraz fica nas fogueiras da escola, do deserto, da
+  torre e do castelo, à esquerda
+- 27 armas novas, três por herói. Cada uma dá uma vantagem e cobra um preço
+- Os monstros deixam material, que aparece na tela de vitória. As criaturas
+  opcionais deixam relíquias, usadas na forja do castelo
+- Save antigo já chega com o material das lutas vencidas
 
 O QUE AJUDA CONTAR DEPOIS
 - Herói e dificuldade que você jogou
@@ -39,5 +37,6 @@ O QUE AJUDA CONTAR DEPOIS
 - Se chegou ao fim, em quanto tempo, e qual final escolheu
 - Luta que pareceu fácil, longa ou injusta
 - O que comprou na loja, e se sobrou ou faltou moeda
+- Qual arma forjou, por quê, e se sentiu diferença na luta
 - Som ou música que cansou, ficou alto demais ou não deu para ouvir
 - Qualquer erro, travamento ou lentidão, com uma foto da tela
