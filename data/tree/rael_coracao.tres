@@ -47,14 +47,14 @@ script = ExtResource("change")
 skill = ExtResource("textao")
 property = "curse:hit_multiplier"
 add = -0.05
-description = "Marcas não somem. Bate 30% mais fraco."
+description = "Marcas não somem. Bate 15% mais fraco."
 
 [sub_resource type="Resource" id="no_3"]
 script = ExtResource("node")
 display_name = "Textão"
 icon = ExtResource("icone_3")
-before = "Golpe dele 25% mais fraco."
-after = "Golpe dele 30% mais fraco."
+before = "Golpe dele 10% mais fraco."
+after = "Golpe dele 15% mais fraco."
 needed_skill = ExtResource("textao")
 changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
 

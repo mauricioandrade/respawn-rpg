@@ -113,7 +113,7 @@ func test_each_bleeding_mark_hurts_more() -> void:
 		var life: float = battle.enemies[0].life
 		battle._marks_hurt()
 		damage.append(life - battle.enemies[0].life)
-	assert_almost_eq(damage[0] / damage[1], (0.08 + weapon.mark_ratio_bonus) / 0.08, 0.001)
+	assert_almost_eq(damage[0] / damage[1], (0.075 + weapon.mark_ratio_bonus) / 0.075, 0.001)
 
 
 func test_ink_comes_back_double_and_the_body_takes_less() -> void:

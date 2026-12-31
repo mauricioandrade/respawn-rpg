@@ -7,9 +7,10 @@ const FIGHTS: int = 600
 const LEVEL: int = 20
 const BRANCHES: int = 3
 ## Vitórias de cada um antes da árvore, com o Rei antigo. A média dos três ramos fica perto disto.
+## O Rael tinha 90. A meta dele baixou de propósito, porque a build mais forte passava da de todos.
 const BEFORE: Dictionary[StringName, float] = {
 	&"binga": 65.0, &"dodo": 73.0, &"daniel": 61.0, &"gustavo": 52.0, &"serginho": 60.0,
-	&"rael": 90.0, &"mauricio": 61.0, &"anderson": 51.0, &"pedro": 68.0,
+	&"rael": 80.0, &"mauricio": 61.0, &"anderson": 51.0, &"pedro": 68.0,
 }
 const MOST_CHANGE: float = 5.0
 ## Distância entre os ramos do mesmo herói.

@@ -9,13 +9,13 @@ script = ExtResource("curse_data")
 status = &"textao"
 turns = 3
 keeps_marks = true
-hit_multiplier = 0.75
+hit_multiplier = 0.9
 
 [resource]
 script = ExtResource("1")
 id = &"textao"
 display_name = "Textão"
-description = "Marcas não somem. Bate 25% mais fraco."
+description = "Marcas não somem. Bate 10% mais fraco."
 scope = 1
 magic_cost = 7
 gauge_gain = 1

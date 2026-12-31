@@ -71,7 +71,7 @@ Ladino. Na Terra, era repositor de mercado. Luta com dois estiletes de abrir cai
 ### Rael: amor e serra circular (fase 6)
 Guerreiro. Na Terra, operava máquina de cortar madeira. Luta com uma serra circular, e os golpes dele causam **sangramento**.
 - **Atributos:** vida 102, magia 30, ataque 29, defesa 17.
-- **Sangramento:** marcas no inimigo (0 a 5), que aparecem em cima dele como "Sangra 3". Antes de os inimigos agirem, cada marca tira 8% do ataque do Rael em vida, e uma delas some.
+- **Sangramento:** marcas no inimigo (0 a 5), que aparecem em cima dele como "Sangra 3". Antes de os inimigos agirem, cada marca tira 7,5% do ataque do Rael em vida, e uma delas some.
 - **Rotação** (0 a 3): o recurso dele. Sobe quando ele ataca e desce quando defende. Quanto mais rápida, mais marcas a Serrada deixa.
 - **Serrada:** o ataque básico. 1 marca, ou 2 com a Rotação no máximo. Rotação +1.
 - **Corte Serrado** (magia): gasta a Rotação toda. O dano e as marcas crescem com ela.
@@ -202,7 +202,7 @@ A terceira fusão usa a habilidade da região 3, e a quarta, a da região 4.
 | Serginho | Reposição + Vencido | **Lote Vencido:** gasta as latas e envenena todos por 3 turnos |
 | Serginho | Preço Congelado + Pilha de Refri | **Black Friday:** latas em todos, que sofrem 30% a mais por 2 turnos |
 | Rael | Serra Quente + Corte Serrado | **Churrasco de Domingo:** gasta a Rotação, corta e marca todos, e acende o óleo. No menu, "Churrasco" |
-| Rael | Ferida Aberta + Cantada | **Textão:** por 3 turnos as marcas não somem, e o alvo bate 25% mais fraco |
+| Rael | Ferida Aberta + Cantada | **Textão:** por 3 turnos as marcas não somem, e o alvo bate 10% mais fraco |
 | Mauricio Joker | Habeas Corpus + Intimação | **Liminar:** tira os males, cura 10% da vida e intima todos |
 | Mauricio Joker | Juros de Mora + Agravante | **Dívida Ativa:** 2 anos na hora e mais 1 por turno, por 3 turnos, com a defesa 25% menor |
 | Anderson Cagnin | Modo Rascunho + Fórmula Vermelha | **Impressão em Lote:** fogo em todos, com 1 dose de cada tinta |

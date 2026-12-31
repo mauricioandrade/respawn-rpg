@@ -11,6 +11,6 @@ description = "Gasta as marcas: mais dano por marca."
 scope = 1
 magic_cost = 10
 power = 25.0
-power_per_mark = 8.5
+power_per_mark = 10.0
 spends_marks = true
 effect = ExtResource("fx_corte_final")

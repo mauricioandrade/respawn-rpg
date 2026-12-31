@@ -635,7 +635,7 @@ func test_final_cut_spends_the_marks() -> void:
 	battle.enemies[0].marks = 5
 	battle.hero.magic = 30
 	var marked := float(_damages(_use(battle, "corte_final"), BattleEvent.HERO)[0])
-	assert_almost_eq(marked, plain * 67.5 / 25.0, 0.02)
+	assert_almost_eq(marked, plain * 75.0 / 25.0, 0.02)
 	assert_eq(battle.enemies[0].marks, 0)
 
 

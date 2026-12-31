@@ -193,7 +193,7 @@ func test_long_text_keeps_marks_and_weakens() -> void:
 	var battle := _battle("rael")
 	battle.enemies[0].marks = 3
 	_use(battle, "textao")
-	assert_almost_eq(battle.enemies[0].hit_multiplier(), 0.75, 0.001)
+	assert_almost_eq(battle.enemies[0].hit_multiplier(), 0.9, 0.001)
 	_end_turn(battle)
 	assert_eq(battle.enemies[0].marks, 4, "a marca nova entrou e nenhuma saiu")
 

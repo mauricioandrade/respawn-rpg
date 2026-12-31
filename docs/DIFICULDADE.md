@@ -60,11 +60,11 @@ As vitórias levam de 7 a 12 turnos. É uma conta de primeira tentativa e só co
 | Daniel com as quatro | 84% | 45% |
 | Gustavo com as quatro | 82% | 51% |
 | Serginho com as quatro | 93% | 66% |
-| Rael sem Pé na Bunda | 93% | 59% |
-| Rael sem Corte Final | 89% | 57% |
-| Rael sem Cantada | 90% | 57% |
-| Rael sem Puxar a Corda | 95% | 74% |
-| Rael sem Corte Serrado | 77% | 32% |
+| Rael sem Pé na Bunda | 91% | 59% |
+| Rael sem Corte Final | 88% | 53% |
+| Rael sem Cantada | 91% | 57% |
+| Rael sem Puxar a Corda | 95% | 72% |
+| Rael sem Corte Serrado | 78% | 31% |
 | Mauricio, a melhor das 15 | 95% | 67% |
 | Mauricio, a pior das 15 | 85% | 22% |
 | Anderson, a melhor das 5 (sem Vermelha) | 93% | 56% |
@@ -103,7 +103,7 @@ A árvore dá pontos a todo mundo, e somava de 6 a 11 pontos nos chefes das regi
 - **Região 1** não mudou: até o Javali são só 2 pontos.
 - Quem não gastar os pontos vai achar o jogo mais difícil do que antes.
 - **O Rei do Rael tem um degrau:** de 645 para 650 de vida, a chance dele cai uns 20 pontos. Ficou em 645.
-- **A build mais forte do Rael** (Corte Serrado, Textão, Deu Match e Sofrência) ainda vence o Rei em mais de 90%. Mais vida não resolve, porque derruba antes as outras builds dele. Falta acertar as habilidades.
+- **O Rael foi enfraquecido depois disso.** A build Corte Serrado, Textão, Deu Match e Sofrência vencia o Rei em mais de 90%, e mais vida derrubava antes as outras. Cada marca do Sangramento caiu de 8% para 7,5% do ataque, e o Textão passou a enfraquecer 10%, e não 25%. O Corte Final subiu de 8,5 para 10 por marca, para o começo do jogo não ficar mais difícil. O Rival e o Tokinho dele perderam um pouco de vida.
 
 ## Região 2
 `tests/simulation/test_region_two_path.gd` joga a região nos três modos, 500 campanhas por casa. Cada herói chega no nível 6, com a habilidade da rota da região 1, a fusão e três poções. Na rota da escola ele aprende a segunda lição e na fogueira seguinte cria a segunda fusão, que passa a levar. O jogador simulado bate primeiro em quem prepara magia e erra uma ação em cada quatro. Aceita até 7 pontos de diferença.
@@ -115,7 +115,7 @@ A árvore dá pontos a todo mundo, e somava de 6 a 11 pontos nos chefes das regi
 | Daniel | 100% | 63% | 24% |
 | Gustavo | 97% | 62% | 50% |
 | Serginho | 100% | 65% | 22% |
-| Rael | 100% | 63% | 41% |
+| Rael | 100% | 62% | 41% |
 | Mauricio Joker | 100% | 78% | 50% |
 | Anderson Cagnin | 99% | 67% | 15% |
 | Pedro Polises | 100% | 73% | 43% |
@@ -138,14 +138,14 @@ Em Aventura as vitórias levam de 11 a 17 turnos, e 20 com o Daniel. Ficam entre
 
 | Vitória contra o Verme | História | Aventura | Provação |
 |---|---|---|---|
-| Dodo | 98% | 67% | 25% |
+| Dodo | 98% | 65% | 29% |
 | Binga | 98% | 63% | 39% |
-| Daniel | 100% | 67% | 41% |
-| Gustavo | 95% | 64% | 44% |
+| Daniel | 100% | 67% | 42% |
+| Gustavo | 95% | 64% | 42% |
 | Serginho | 99% | 80% | 62% |
-| Rael | 100% | 71% | 45% |
-| Mauricio Joker | 99% | 68% | 39% |
-| Anderson Cagnin | 98% | 59% | 33% |
+| Rael | 99% | 65% | 44% |
+| Mauricio Joker | 99% | 68% | 38% |
+| Anderson Cagnin | 98% | 59% | 34% |
 | Pedro Polises | 99% | 70% | 51% |
 
 A meta em Aventura é de 60 a 75%. O Serginho passa dela (80%), e o Anderson fica logo abaixo (59%).
@@ -160,7 +160,7 @@ Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas 
 |---|---|---|---|
 | Sanguessuga de Óleo | 68 | 27 | 15 |
 | Aríete de Betume | 37 | 25 | 44 (13 no fogo) |
-| Incendiário | 48 | 26 | 13 (cura 12% por turno no fogo) |
+| Incendiário | 48 | 25 | 13 (cura 12% por turno no fogo) |
 | Touro Acorrentado | 74 | 26 | 16 |
 | Escaravelho de Guerra | 184 | 43 | 60 (15 no fogo) |
 | Verme da Refinaria | 455 | 48 | 18 |
@@ -175,7 +175,7 @@ Em Aventura as vitórias levam de 10 a 15 turnos, e 18 com o Serginho. As lutas 
 | Daniel | 99% | 59% | 24% |
 | Gustavo | 97% | 60% | 26% |
 | Serginho | 97% | 61% | 40% |
-| Rael | 100% | 62% | 16% |
+| Rael | 100% | 61% | 14% |
 | Mauricio Joker | 100% | 56% | 18% |
 | Anderson Cagnin | 99% | 64% | 22% |
 | Pedro Polises | 100% | 60% | 18% |
@@ -212,7 +212,7 @@ Cada herói enfrenta só o próprio general, descansado, na fogueira da 5H. Vit�
 | Daniel | 100% | 62% | 28% |
 | Gustavo | 98% | 54% | 30% |
 | Serginho | 98% | 62% | 39% |
-| Rael | 99% | 56% | 26% |
+| Rael | 100% | 56% | 25% |
 | Mauricio Joker | 99% | 58% | 18% |
 | Anderson Cagnin | 99% | 54% | 12% |
 | Pedro Polises | 100% | 59% | 22% |
@@ -232,7 +232,7 @@ Quem pula a entrada enfrenta o general sem essa ajuda, e vence só de 15 a 49% e
 | Rito Jogos (Daniel) | 460 |
 | Tonho Strala (Gustavo) | 632 |
 | Vraunelas (Serginho) | 466 |
-| Tokinho (Rael) | 555 |
+| Tokinho (Rael) | 540 |
 | Bolsolauro (Mauricio) | 562 |
 | Hepson (Anderson) | 535 |
 | Cariri (Pedro) | 542 |
@@ -247,7 +247,7 @@ Três lutas fora do caminho, que só começam quando o herói desafia. Não dá 
 | Daniel | 15% e 40% | 26% e 53% | 25% e 46% |
 | Gustavo | 85% e 98% | 93% e 95% | 68% e 71% |
 | Serginho | 77% e 91% | 74% e 92% | 80% e 81% |
-| Rael | 97% e 98% | 98% e 100% | 91% e 97% |
+| Rael | 96% e 97% | 90% e 99% | 94% e 97% |
 | Mauricio Joker | 58% e 78% | 72% e 87% | 72% e 82% |
 | Anderson Cagnin | 20% e 71% | 51% e 74% | 72% e 84% |
 | Pedro Polises | 91% e 94% | 85% e 95% | 82% e 85% |
@@ -269,12 +269,12 @@ O Senhor da Fornalha fica no fosso da Ponte, na chegada. Quem o enfrenta logo al
 | Daniel | 98% | 47% | 26% | 545 |
 | Gustavo | 91% | 46% | 33% | 740 |
 | Serginho | 98% | 54% | 43% | 605 |
-| Rael | 100% | 60% | 18% | 645 |
+| Rael | 100% | 46% | 13% | 645 |
 | Mauricio Joker | 100% | 39% | 20% | 670 |
 | Anderson Cagnin | 99% | 51% | 12% | 690 |
 | Pedro Polises | 100% | 49% | 28% | 660 |
 
-A meta em Aventura é de 40 a 55%. O Rael passa dela (60%), e o Mauricio fica em 39%. As lutas levam de 14 a 21 turnos. O jogador simulado erra uma jogada a cada quatro; quem presta atenção aos avisos vence mais.
+A meta em Aventura é de 40 a 55%. O Mauricio fica logo abaixo (39%). As lutas levam de 14 a 21 turnos. O jogador simulado erra uma jogada a cada quatro; quem presta atenção aos avisos vence mais.
 
 - **A vida muda com o herói** porque o dano dos nove é muito diferente. Os golpes e as etapas são os mesmos, em `data/enemies/rei/`; cada `data/enemies/rei_<herói>.tres` traz só a vida e a oferta daquele herói.
 - **O Minuto Parado** não dá dano. É a folga de cada ciclo, para curar ou preparar o próximo golpe.
@@ -302,7 +302,7 @@ Sete criaturas que só lutam com quem desafia, sem fuga. Vitórias em %, no modo
 | Daniel | 67, 92 | 77, 95 | 30, 65 | 76, 93 | 60, 93 | 53, 87 | 24, 49 |
 | Gustavo | 75, 89 | 72, 85 | 54, 72 | 51, 70 | 58, 83 | 78, 86 | 95, 96 |
 | Serginho | 81, 95 | 85, 92 | 68, 91 | 62, 91 | 59, 91 | 93, 97 | 88, 100 |
-| Rael | 85, 100 | 79, 98 | 73, 78 | 43, 87 | 50, 97 | 90, 98 | 98, 99 |
+| Rael | 84, 99 | 83, 95 | 71, 82 | 47, 83 | 56, 91 | 91, 100 | 96, 97 |
 | Mauricio Joker | 88, 95 | 76, 92 | 53, 68 | 59, 92 | 52, 86 | 65, 90 | 79, 96 |
 | Anderson Cagnin | 58, 84 | 25, 68 | 52, 81 | 21, 65 | 5, 64 | 23, 76 | 68, 94 |
 | Pedro Polises | 82, 98 | 69, 93 | 71, 78 | 58, 85 | 71, 84 | 71, 95 | 83, 92 |
@@ -334,8 +334,8 @@ Nenhum golpe tira mais de 60% da vida (`tests/simulation/test_optional_creatures
 | O Fiador Fugiu | 85% | 16 |
 | Lote Vencido | 64% | 20 |
 | Black Friday | 58% | 29 |
-| Churrasco | 82% | 16 |
-| Textão | 85% | 16 |
+| Churrasco | 56% | 16 |
+| Textão | 65% | 16 |
 | Liminar | 65% | 16 |
 | Dívida Ativa | 60% | 16 |
 | Impressão em Lote | 85% | 16 |
@@ -358,7 +358,7 @@ As metas das regiões foram medidas **sem** lembrança. A coluna do general já 
 | Daniel | Headset | 58 para 71 | 82 para 90 |
 | Gustavo | Boleto Vencido | 71 para 81 | 86 para 94 |
 | Serginho | Crachá do Mercado | 71 para 74 | 88 para 90 |
-| Rael | Foto da Ex | 56 para 65 | 94 para 96 |
+| Rael | Foto da Ex | 57 para 64 | 94 para 96 |
 | Mauricio Joker | Carimbo | 58 para 75 | 86 para 93 |
 | Anderson Cagnin | Cartucho Reserva | 58 para 81 | 70 para 70 |
 | Pedro Polises | Garrafa de Whey | 55 para 75 | 95 para 97 |

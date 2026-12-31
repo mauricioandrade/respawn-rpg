@@ -39,7 +39,7 @@ plate_format = "Sangra %d"
 color = Color(1, 0.45, 0.4, 1)
 maximum = 5
 lost_per_turn = 1
-attack_ratio_per_mark = 0.08
+attack_ratio_per_mark = 0.075
 effect = ExtResource("fx_marcas")
 
 [sub_resource type="Resource" id="gauge"]

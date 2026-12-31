@@ -71,7 +71,7 @@ Em cada célula, o que o nó faz. "+10%" é sempre sobre a força atual da habil
 |---|---|---|---|---|
 | **Motor** | Corte Serrado +8% | Puxar a Corda não o deixa mais exposto | Churrasco de Domingo +10% | **Motor Quente:** Corte Serrado deixa 1 de Rotação |
 | **Ferida** | Corte Final +8% | Pé na Bunda +10% | Ferida Aberta dura 4 turnos, e não 3 | **Corte Profundo:** o inimigo aguenta até 6 marcas, e não 5 |
-| **Coração** | Cantada enfraquece 40%, e não 35% | Sofrência devolve 30% do dano, e não 25% | Textão enfraquece 30%, e não 25% | **Superação:** uma vez por luta, abaixo de metade da vida, cura 5% e a Rotação vai ao máximo |
+| **Coração** | Cantada enfraquece 40%, e não 35% | Sofrência devolve 30% do dano, e não 25% | Textão enfraquece 15%, e não 10% | **Superação:** uma vez por luta, abaixo de metade da vida, cura 5% e a Rotação vai ao máximo |
 
 ### Mauricio Joker
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
@@ -152,7 +152,7 @@ A mesma conta, com cinco builds por herói.
 O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Rei, e também não aproveita Trem, Agora Vai, Sentença e Carta Marcada. O valor desses nós quem diz é gente jogando.
 
 ### Medição da etapa 5
-O Rei e os outros inimigos das regiões 2 a 5 subiram (ver `DIFICULDADE.md`). `tests/simulation/test_tree_balance.gd` agora cobra que a média dos três ramos volte à porcentagem de antes da árvore, com até 5 pontos de diferença e 5 de margem do sorteio. Todos passam. A distância entre os ramos chega a 14 pontos no Binga (Posto 74, Fogo 60): a mesma diferença de força pesa mais perto de metade das lutas ganhas, e a margem dela subiu de 5 para 7.
+O Rei e os outros inimigos das regiões 2 a 5 subiram (ver `DIFICULDADE.md`). `tests/simulation/test_tree_balance.gd` agora cobra que a média dos três ramos volte à porcentagem de antes da árvore, com até 5 pontos de diferença e 5 de margem do sorteio. Todos passam. A meta do Rael baixou de 90 para 80, porque ele estava forte demais. A distância entre os ramos chega a 14 pontos no Binga (Posto 74, Fogo 60): a mesma diferença de força pesa mais perto de metade das lutas ganhas, e a margem dela subiu de 5 para 7.
 
 Com a loja e a forja por cima, contra o Rei (vitórias em %, média dos três ramos):
 
@@ -163,7 +163,7 @@ Com a loja e a forja por cima, contra o Rei (vitórias em %, média dos três ra
 | Daniel | 43 | 65 | 63 | 87 |
 | Gustavo | 40 | 62 | 76 | 83 |
 | Serginho | 53 | 64 | 70 | 74 |
-| Rael | 77 | 84 | 87 | 94 |
+| Rael | 67 | 82 | 85 | 90 |
 | Mauricio | 54 | 67 | 93 | 97 |
 | Anderson | 49 | 67 | 67 | 82 |
 | Pedro | 66 | 71 | 93 | 95 |
