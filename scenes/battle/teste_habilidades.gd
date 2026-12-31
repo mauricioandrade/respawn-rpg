@@ -32,6 +32,7 @@ func _ready() -> void:
 	var scene: BattleScene = BATTLE.instantiate()
 	scene.leave = func(_outcome: Battle.Outcome) -> void: _restart()
 	scene.leave_defeated = _restart
+	scene.teaches = false
 	add_child(scene)
 
 

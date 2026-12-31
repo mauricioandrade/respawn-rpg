@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "O Jato deixa o alvo Encharcado, e a Faísca dói o dobro nele. No posto isso dava advertência.",
+&"dodo": "Cada Espadada me dá 1 de Autoridade. Levar um golpe com a defesa erguida também dá.",
+&"daniel": "Eu invoco, o espírito trabalha. Ele ataca sozinho por 3 turnos e ainda segura parte do dano.",
+&"gustavo": "O painel avisa se a próxima flecha sai certa ou torta. A torta pega em outro ou volta mais fraca, uai.",
+&"serginho": "Cada Estiletada me rende 2 latas. No Pega no Fundo eu me escondo atrás delas: mais latas, mais proteção.",
+&"rael": "Cada Serrada acelera a Rotação e deixa uma marca, que sangra sozinha todo turno. Igual saudade.",
+&"mauricio": "Cada Martelada soma 1 ano de Pena ao réu. Pena não some sozinha, e aqui não existe bom comportamento.",
+&"anderson": "Cada fórmula gasta duas tintas. Bebo para me reforçar, arremesso para machucar. O Jato repõe a que mais falta.",
+&"pedro": "Vermelha bate forte, amarela enfraquece o golpe dele, azul devolve magia. A próxima do baralho fica à vista."
+})
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "A magia acaba rápido. Reabastecer põe mais no tanque, e essa eu não cobro.",
+&"dodo": "Com 3 eu aplico o Reprovado. Quanto mais ferido o alvo, mais ele dói. E não tem recuperação.",
+&"daniel": "Cada golpe que eu levo sobe o Tilt. Em 100, perco um turno. Respira Fundo zera. Eu tô calmo. TÔ CALMO.",
+&"gustavo": "E tem a Dívida. Em 100, os agiotas vêm cobrar em vida. Cada Flechada abate um pouquinho.",
+&"serginho": "Etiqueta primeiro, golpe depois: o próximo no alvo dói o dobro. Preço na prateleira é regra.",
+&"rael": "O Corte Serrado gasta a Rotação toda: quanto mais alta, mais fundo. Defender esfria a serra.",
+&"mauricio": "A Sentença gasta a Pena toda: quanto mais anos, mais dói. Cabe recurso? Não cabe.",
+&"anderson": "Aguento 3 doses no corpo. Na quarta eu travo e perco uma ação, que nem impressora em dia de prova.",
+&"pedro": "Três da mesma cor seguidas: a terceira vale o dobro. Uma de cada cor: a terceira acerta todo mundo. Bora!"
+})
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2")])

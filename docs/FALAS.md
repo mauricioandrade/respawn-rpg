@@ -210,3 +210,22 @@ Ao tentar comprar com a bolsa cheia: "Mais que isso não cabe. Peso demais tamb�
 - Bordões, manias ou piadas internas de cada amigo.
 - Alguma fala que não parece com a pessoa. É só marcar, que eu troco.
 - Algo que alguém não gostaria de ver no jogo.
+
+## Primeiras lutas
+Uma lição por turno, cada uma uma vez na campanha e só até o nível 3. Se a luta acabar antes, a seguinte fica para a próxima. A ordem está em `data/battle_lessons.tres`.
+
+**Turno 1, aviso:** "Embaixo do nome do inimigo está o golpe que ele dará neste turno. Leia antes de escolher." / "Você faz duas ações, e só depois ele age. Contra um golpe forte, use uma delas para Defender."
+
+**Turno 2, o herói explica a própria regra:**
+
+| Herói | Primeira caixa | Segunda caixa |
+|---|---|---|
+| Binga | O Jato deixa o alvo Encharcado, e a Faísca dói o dobro nele. No posto isso dava advertência. | A magia acaba rápido. Reabastecer põe mais no tanque, e essa eu não cobro. |
+| Dodo | Cada Espadada me dá 1 de Autoridade. Levar um golpe com a defesa erguida também dá. | Com 3 eu aplico o Reprovado. Quanto mais ferido o alvo, mais ele dói. E não tem recuperação. |
+| Daniel | Eu invoco, o espírito trabalha. Ele ataca sozinho por 3 turnos e ainda segura parte do dano. | Cada golpe que eu levo sobe o Tilt. Em 100, perco um turno. Respira Fundo zera. Eu tô calmo. TÔ CALMO. |
+| Gustavo | O painel avisa se a próxima flecha sai certa ou torta. A torta pega em outro ou volta mais fraca, uai. | E tem a Dívida. Em 100, os agiotas vêm cobrar em vida. Cada Flechada abate um pouquinho. |
+| Serginho | Cada Estiletada me rende 2 latas. No Pega no Fundo eu me escondo atrás delas: mais latas, mais proteção. | Etiqueta primeiro, golpe depois: o próximo no alvo dói o dobro. Preço na prateleira é regra. |
+| Rael | Cada Serrada acelera a Rotação e deixa uma marca, que sangra sozinha todo turno. Igual saudade. | O Corte Serrado gasta a Rotação toda: quanto mais alta, mais fundo. Defender esfria a serra. |
+| Mauricio | Cada Martelada soma 1 ano de Pena ao réu. Pena não some sozinha, e aqui não existe bom comportamento. | A Sentença gasta a Pena toda: quanto mais anos, mais dói. Cabe recurso? Não cabe. |
+| Anderson | Cada fórmula gasta duas tintas. Bebo para me reforçar, arremesso para machucar. O Jato repõe a que mais falta. | Aguento 3 doses no corpo. Na quarta eu travo e perco uma ação, que nem impressora em dia de prova. |
+| Pedro | Vermelha bate forte, amarela enfraquece o golpe dele, azul devolve magia. A próxima do baralho fica à vista. | Três da mesma cor seguidas: a terceira vale o dobro. Uma de cada cor: a terceira acerta todo mundo. Bora! |

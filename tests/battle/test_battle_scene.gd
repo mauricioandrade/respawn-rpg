@@ -22,6 +22,7 @@ func _open(hero: StringName, enemies: Array[EnemyData], mode: String = "aventura
 	GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/%s.tres" % mode))
 	GameState.battle = BattleRequest.new(enemies, "res://scenes/world/room_1a.tscn", Vector3.ZERO)
 	var scene: BattleScene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	scene.teaches = false
 	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
 	scene.leave_defeated = func() -> void: _left = [Battle.Outcome.DEFEAT]
 	add_child_autofree(scene)
@@ -98,6 +99,7 @@ func test_the_victory_shows_the_material_and_the_forged_weapon() -> void:
 	GameState.progress.forge.forge(GameState.progress.forge.paths()[0])
 	GameState.battle.encounter_id = &"1b_gosma"
 	scene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	scene.teaches = false
 	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
 	add_child_autofree(scene)
 	var interface: BattleUI = scene.get_node("BattleUI")
@@ -336,6 +338,7 @@ func test_life_carries_over_to_the_next_battle() -> void:
 	GameState.progress.life = 30.0
 	GameState.progress.magic = 10
 	scene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	scene.teaches = false
 	add_child_autofree(scene)
 	assert_eq(scene.battle.hero.life, 30.0)
 	assert_eq(scene.battle.hero.magic, 10)
@@ -380,6 +383,7 @@ func test_boss_talks_with_every_hero_only_once(hero: StringName = use_parameters
 				GameState.begin(load("res://data/heroes/%s.tres" % hero), load("res://data/modes/aventura.tres"))
 			GameState.battle = BattleRequest.new([boss] as Array[EnemyData], "res://scenes/world/room_1a.tscn", Vector3.ZERO)
 			var scene: BattleScene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+			scene.teaches = false
 			add_child(scene)
 			var enemy: EnemyData = scene.battle.enemies[0].data
 			var line_count: int = 0
@@ -825,6 +829,7 @@ func _open_specialist(hero_id: StringName, branch: int, skill: String, enemies: 
 	progress.recover(1.0)
 	GameState.battle = BattleRequest.new(enemies, "res://scenes/world/room_1a.tscn", Vector3.ZERO)
 	var scene: BattleScene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	scene.teaches = false
 	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
 	scene.leave_defeated = func() -> void: _left = [Battle.Outcome.DEFEAT]
 	add_child_autofree(scene)
@@ -908,3 +913,38 @@ func test_bigger_bars_fit_the_panel() -> void:
 	var each: float = scene.battle.hero.data.lab.maximum * 7.0
 	assert_eq(status._inks, [3, 3, 3] as Array[int])
 	assert_lte(BattleStatus.BAR_X + 2.0 * (each + 5.0) + each, 168.0)
+
+
+## Uma lição por turno, cada uma uma vez na campanha.
+func test_the_first_fight_teaches_the_basics_then_the_hero_rule() -> void:
+	for hero: StringName in HEROES:
+		var scene := _open(hero, [_enemy("gosma_de_musgo", 900.0)])
+		scene.teaches = true
+		var menu: BattleMenu = (scene.get_node("BattleUI") as BattleUI).menu
+		for lesson: BattleLesson in BattleScene.LESSONS.lessons:
+			var lines: Array[DialogueLine] = lesson.dialogue.lines_for(hero)
+			assert_eq(lines.size(), 2, hero)
+			while not scene._dialogue.is_playing:
+				if menu.visible:
+					scene._on_action_chosen(BattleAction.defend())
+					menu.hide()
+				await get_tree().process_frame
+			assert_false(menu.visible, "o menu espera a lição")
+			assert_true(GameState.progress.is_cleared(lesson.id))
+			var label: Label = scene._dialogue.get_node("Box/Text")
+			for line: DialogueLine in lines:
+				assert_eq(label.text, line.text_for(hero))
+				await get_tree().process_frame
+				assert_lte(label.get_line_count() * label.get_line_height(), int(label.size.y), label.text)
+				_press(scene._dialogue, &"ui_accept")
+				_press(scene._dialogue, &"ui_accept")
+			await _menu(menu)
+		assert_null(BattleScene.LESSONS.next_for(GameState.progress))
+		scene.free()
+
+
+func test_experienced_heroes_are_not_taught() -> void:
+	GameState.begin(load("res://data/heroes/dodo.tres"), load("res://data/modes/aventura.tres"))
+	assert_not_null(BattleScene.LESSONS.next_for(GameState.progress))
+	GameState.progress.level = BattleScene.LESSONS.last_level + 1
+	assert_null(BattleScene.LESSONS.next_for(GameState.progress))

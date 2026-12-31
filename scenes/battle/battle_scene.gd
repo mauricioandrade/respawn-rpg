@@ -8,6 +8,7 @@ const DEFAULT_ENEMY: EnemyData = preload("res://data/enemies/gosma_de_musgo.tres
 const DEFAULT_ROOM: String = "res://scenes/world/room_1a.tscn"
 const CONFIG: CombatConfig = preload("res://data/combat_config.tres")
 const CHATTER: ChatterConfig = preload("res://data/chatter_config.tres")
+const LESSONS: BattleLessons = preload("res://data/battle_lessons.tres")
 const DIALOGUE_UI: PackedScene = preload("res://scenes/ui/dialogue_ui.tscn")
 ## Marca no progresso as conversas que já aconteceram, para a revanche não repetir.
 const TALKED: String = "fala_%s"
@@ -73,6 +74,9 @@ const HEAL := Color("9be07f")
 var leave: Callable = SceneRouter.return_from_battle
 var leave_defeated: Callable = SceneRouter.return_after_defeat
 
+## A bancada de habilidades não ensina nem mexe no save.
+var teaches: bool = true
+
 var battle: Battle
 
 var _hero_data: HeroData
@@ -86,6 +90,8 @@ var _skill: SkillData
 var _item: ItemData
 var _dialogue: DialogueUI = DIALOGUE_UI.instantiate()
 var _chatter: BattleChatter
+# Turno da última lição: é uma por turno, mesmo com ação de graça.
+var _taught_turn: int = 0
 # Efeito do golpe em andamento: diz o peso do próximo dano.
 var _effect: EffectData
 # Doses de cada tipo no herói: o desenho em volta dele é um só.
@@ -201,6 +207,7 @@ func _run(events: Array[BattleEvent]) -> void:
 			_ui.status.set_actions(battle.actions_left)
 			if _chatter.is_low(battle.hero.life, battle.hero.max_life):
 				_speak(BattleLines.Moment.LOW_LIFE)
+			await _teach()
 			_ui.menu.open()
 		Battle.Outcome.VICTORY:
 			await _pause(_speak(BattleLines.Moment.VICTORY))
@@ -233,6 +240,19 @@ func _talk_once(id: StringName, dialogue: DialogueData) -> void:
 	GameState.save()
 	_ui.say("")
 	await _dialogue.play(dialogue)
+
+
+# No começo do turno, antes do menu. Luta que acaba cedo deixa o resto para a próxima.
+func _teach() -> void:
+	if not teaches or battle.turn == _taught_turn or battle.actions_left < CONFIG.actions_per_turn:
+		return
+	var lesson: BattleLesson = LESSONS.next_for(GameState.progress)
+	if lesson == null:
+		return
+	_taught_turn = battle.turn
+	GameState.progress.clear(lesson.id)
+	GameState.save()
+	await _dialogue.play(lesson.dialogue)
 
 
 func _show_victory() -> void:

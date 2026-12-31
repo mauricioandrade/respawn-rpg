@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="BattleLessons" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/battle_lessons.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/battle_lesson.gd" id="2"]
+[ext_resource type="Resource" path="res://data/dialogues/luta_basico.tres" id="basico"]
+[ext_resource type="Resource" path="res://data/dialogues/luta_regra_do_heroi.tres" id="regra"]
+
+[sub_resource type="Resource" id="licao_1"]
+script = ExtResource("2")
+id = &"licao_luta_basico"
+dialogue = ExtResource("basico")
+
+[sub_resource type="Resource" id="licao_2"]
+script = ExtResource("2")
+id = &"licao_luta_heroi"
+dialogue = ExtResource("regra")
+
+[resource]
+script = ExtResource("1")
+lessons = Array[ExtResource("2")]([SubResource("licao_1"), SubResource("licao_2")])
+last_level = 3
