@@ -54,7 +54,7 @@ var _is_leaving: bool = false
 @onready var _side_title: Label = $Screen/SideTitle
 @onready var _side_text: Label = $Screen/SideText
 @onready var _option_list: Control = $Screen/Options
-@onready var _hint: Label = $Screen/Hint
+@onready var _hint: HintLabel = $Screen/Hint
 
 
 func _ready() -> void:
@@ -156,7 +156,7 @@ func _go_to(step: Step) -> void:
 	_step = step
 	_option_index = 0
 	_side_text.text = ""
-	_hint.text = "[Enter] Escolher\n[Esc] Início" if step == Step.HERO else "[Esc] Voltar"
+	_hint.raw = "{accept} Escolher\n{back} Início" if step == Step.HERO else "{back} Voltar"
 	match step:
 		Step.HERO:
 			_options = []

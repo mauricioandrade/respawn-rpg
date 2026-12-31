@@ -36,7 +36,8 @@ func _physics_process(delta: float) -> void:
 	# Empurrando uma parede de frente ele fica parado, sem marchar no lugar.
 	if global_position.distance_to(before) > MIN_STEP:
 		var steps: int = _steps()
-		_walk_time += delta
+		# Com o analógico pouco inclinado, o passo é mais lento.
+		_walk_time += delta * movement.length()
 		if _steps() > steps and step_sound != null:
 			AudioBus.play(step_sound)
 	else:

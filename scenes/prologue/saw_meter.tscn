@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/ui/hint_label.gd" id="hint_label"]
 [ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="pixel_panel_gd"]
 [ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="pixel_theme_tres"]
 [ext_resource type="Script" path="res://scenes/prologue/saw_meter.gd" id="saw_meter_gd"]
@@ -24,8 +25,9 @@ offset_top = 11.0
 offset_right = 190.0
 offset_bottom = 19.0
 theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
-text = "[E] no meio do ritmo"
+text = "{interact} no meio do ritmo"
 horizontal_alignment = 1
+script = ExtResource("hint_label")
 
 [node name="Rhythm" type="ColorRect" parent="Panel"]
 offset_left = 14.0

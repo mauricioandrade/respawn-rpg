@@ -15,12 +15,12 @@ text = "Mas primeiro o serviço. Três toras, no ritmo da música."
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Ande com WASD ou com as setas. [E] fala, examina e confirma."
+text = "Ande com {walk}. {interact} fala, examina e confirma."
 
 [sub_resource type="Resource" id="fala_4"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Na bancada, aperte [E] quando o traço passar pelo verde. Assim a serra corta mais fundo."
+text = "Na bancada, aperte {interact} quando o traço passar pelo verde. Assim a serra corta mais fundo."
 
 [resource]
 script = ExtResource("1")

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/ui/hint_label.gd" id="hint_label"]
 [ext_resource type="Script" path="res://scenes/endings/ending.gd" id="main"]
 [ext_resource type="Script" path="res://scenes/endings/ending_card.gd" id="card"]
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_ui.tscn" id="dialogue"]
@@ -80,5 +81,6 @@ offset_top = 240.0
 offset_right = 460.0
 offset_bottom = 252.0
 theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
-text = "Enter continua"
+text = "{accept} Continuar"
 horizontal_alignment = 1
+script = ExtResource("hint_label")

@@ -32,7 +32,7 @@ func _process(_delta: float) -> void:
 	_near = null if _hero.is_busy() else ExaminePoint.nearest(_points, _hero.global_position)
 	_prompt.visible = _near != null
 	if _near != null:
-		_prompt_label.text = "[E] %s" % _near.action
+		_prompt_label.text = Controls.text("{interact} %s") % _near.action
 		_prompt.size.x = maxf(_prompt.custom_minimum_size.x, _prompt_label.get_minimum_size().x + PROMPT_MARGIN)
 		var head: Vector3 = _hero.get_global_transform_interpolated().origin + Vector3.UP * HEAD_HEIGHT
 		var place: Vector2 = (_camera.unproject_position(head) - offset) / scale

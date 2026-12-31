@@ -42,7 +42,7 @@ Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão,
    git clone https://github.com/mauricioandrade/respawn-rpg.git
    ```
 2. No Godot, clique em **Importar** e escolha o `project.godot`.
-3. Aperte **F5**, escolha **Novo jogo**, o herói e a dificuldade com as setas e Enter, e ande com as setas ou WASD. A tecla **E** examina o que estiver por perto. Na batalha, setas escolhem, Enter confirma e Esc volta.
+3. Aperte **F5**, escolha **Novo jogo**, o herói e a dificuldade com as setas e Enter, e ande com as setas ou WASD. A tecla **E** examina o que estiver por perto. Na batalha, setas escolhem, Enter confirma e Esc volta. Também dá para jogar com controle: analógico ou direcional anda, o botão de baixo confirma, o da direita volta e Start abre as opções.
 
 ## Como exportar
 Instale os modelos de exportação no Godot (**Editor > Gerenciar modelos de exportação**) e rode:

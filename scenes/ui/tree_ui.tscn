@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/ui/hint_label.gd" id="hint_label"]
 [ext_resource type="Script" path="res://scenes/ui/tree_ui.gd" id="main"]
 [ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
 [ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
@@ -120,4 +121,5 @@ offset_right = 456.0
 offset_bottom = 251.0
 theme_override_colors/font_color = Color(0.353, 0.396, 0.573, 1)
 horizontal_alignment = 2
-text = "Esc: voltar"
+text = "{back} Voltar"
+script = ExtResource("hint_label")

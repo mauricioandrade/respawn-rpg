@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/ui/hint_label.gd" id="hint_label"]
 [ext_resource type="Script" path="res://scenes/ui/hero_select.gd" id="main"]
 [ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
 [ext_resource type="Script" path="res://scenes/ui/hero_stage.gd" id="stage"]
@@ -231,5 +232,6 @@ offset_top = 250.0
 offset_right = 478.0
 offset_bottom = 258.0
 mouse_filter = 2
-text = "[Enter] Escolher"
+text = "{accept} Escolher"
 horizontal_alignment = 1
+script = ExtResource("hint_label")

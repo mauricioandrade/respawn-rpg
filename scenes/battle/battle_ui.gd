@@ -45,7 +45,7 @@ var _balloon := SpeechBalloon.new()
 @onready var _ending: Control = $Screen/Ending
 @onready var _ending_title: Label = $Screen/Ending/Title
 @onready var _ending_text: Label = $Screen/Ending/Text
-@onready var _ending_hint: Label = $Screen/Ending/Hint
+@onready var _ending_hint: HintLabel = $Screen/Ending/Hint
 @onready var _ending_height: float = _ending.size.y
 @onready var _ending_hint_top: float = _ending_hint.position.y
 
@@ -147,11 +147,11 @@ func pop_number(place: Vector3, text: String, color: Color, is_big: bool = false
 
 
 ## Mostra o fim da luta e espera o jogador confirmar.
-func show_ending(title: String, text: String, hint: String = "[Enter] Continuar") -> void:
+func show_ending(title: String, text: String, hint: String = "{accept} Continuar") -> void:
 	say("")
 	_ending_title.text = title
 	_ending_text.text = text
-	_ending_hint.text = hint
+	_ending_hint.raw = hint
 	# O painel cresce com o que a luta deixou.
 	var extra: float = maxi(0, text.count("\n") + 1 - ENDING_LINES) * ENDING_LINE_HEIGHT
 	_ending.size.y = _ending_height + extra

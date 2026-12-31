@@ -17,6 +17,13 @@ Menus e batalha: setas escolhem, Enter confirma, Esc volta
 Opções (volume, tela cheia, sair para o início): Esc no mapa ou na batalha
 Tela cheia: F11 ou Alt+Enter
 
+COM CONTROLE (Xbox, PlayStation, Nintendo e parecidos)
+Andar e escolher: analógico esquerdo ou direcional
+Confirmar, examinar e conversar: botão de baixo (A no Xbox, X no PlayStation)
+Voltar: botão da direita (B no Xbox, Bola no PlayStation)
+Opções: Start
+Dá para trocar entre teclado e controle a qualquer momento.
+
 O QUE TEM NESTA VERSÃO (0.5.0)
 O jogo completo: cinco regiões, do prólogo ao Rei Demônio, com nove heróis.
 Cada herói tem um save separado e dois finais. Quem terminar com os nove vê o

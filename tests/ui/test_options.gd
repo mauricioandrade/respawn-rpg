@@ -28,11 +28,18 @@ func _bus(bus: StringName) -> int:
 	return AudioServer.get_bus_index(bus)
 
 
+func _press_escape() -> void:
+	var key := InputEventKey.new()
+	key.physical_keycode = KEY_ESCAPE
+	key.pressed = true
+	Options.get_viewport().push_input(key)
+
+
 func test_escape_opens_pauses_and_closes() -> void:
-	_press(&"ui_cancel")
+	_press_escape()
 	assert_true(Options.visible)
 	assert_true(get_tree().paused)
-	_press(&"ui_cancel")
+	_press_escape()
 	assert_false(Options.visible)
 	assert_false(get_tree().paused)
 
@@ -42,7 +49,7 @@ func test_escape_belongs_to_the_open_menu_first() -> void:
 	var returned: Array[bool] = []
 	select.return_to_title = func() -> void: returned.append(true)
 	add_child_autofree(select)
-	_press(&"ui_cancel")
+	_press_escape()
 	assert_eq(returned.size(), 1)
 	assert_false(Options.visible)
 

@@ -32,7 +32,7 @@ func _show_line(speaker: String, portrait: Texture2D, text: String, sound: Audio
 	_letters = 0.0
 	_portrait.texture = portrait
 	_name.text = speaker
-	_text.text = text
+	_text.text = Controls.text(text)
 	_text.visible_characters = 0
 	for label: Label in [_name, _text]:
 		label.offset_left = TEXT_X if portrait != null else TEXT_X_ALONE

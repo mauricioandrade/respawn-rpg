@@ -1,14 +1,14 @@
 class_name OptionsUI
 extends PixelCanvas
-## Tela de opções, por cima de tudo. Abre no título ou com Esc, quando nada na tela usa o Esc.
+## Tela de opções, por cima de tudo. Abre no título, com Start ou com Esc, quando nada na tela usa o Esc.
 ## O jogo fica pausado enquanto ela está aberta.
 
 enum Row { MUSIC, EFFECTS, AMBIENCE, FULLSCREEN, CLOSE, LEAVE }
 
 const DETAILS: Array[String] = [
-	"Setas para os lados mudam.",
-	"Setas para os lados mudam.",
-	"Setas para os lados mudam.",
+	"Esquerda e direita mudam.",
+	"Esquerda e direita mudam.",
+	"Esquerda e direita mudam.",
 	"F11 troca a qualquer hora.",
 	"Volta para o jogo.",
 	"Salva e volta para o título.",
@@ -47,8 +47,11 @@ func close() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible and event.is_action_pressed("ui_cancel") and not event.is_echo():
-		open()
+	if event.is_action_pressed("menu") and not event.is_echo():
+		if visible:
+			close()
+		else:
+			open()
 		get_viewport().set_input_as_handled()
 
 

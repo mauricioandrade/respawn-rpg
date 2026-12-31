@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/ui/hint_label.gd" id="hint_label"]
 [ext_resource type="Script" path="res://scenes/ui/achievements_ui.gd" id="main"]
 [ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
 [ext_resource type="Script" path="res://scenes/ui/achievement_grid.gd" id="grid"]
@@ -74,4 +75,5 @@ offset_top = 162.0
 offset_right = 390.0
 offset_bottom = 170.0
 theme_override_colors/font_color = Color(0.353, 0.396, 0.573, 1)
-text = "Setas escolhem.  Esc volta."
+text = "{back} Voltar"
+script = ExtResource("hint_label")

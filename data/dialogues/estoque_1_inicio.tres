@@ -15,7 +15,7 @@ text = "No capricho. Pilha torta não passa a noite em pé."
 [sub_resource type="Resource" id="fala_3"]
 script = ExtResource("2")
 speaker = ExtResource("aviso")
-text = "Ande com WASD ou com as setas. [E] fala, examina e confirma."
+text = "Ande com {walk}. {interact} fala, examina e confirma."
 
 [resource]
 script = ExtResource("1")
