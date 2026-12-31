@@ -23,16 +23,43 @@ Nove trabalhadores brasileiros morrem de jeitos ridículos. Um Deus sem paciênc
 ![Seleção de personagem](docs/capturas/selecao.png)
 
 ## O jogo
-- **Um herói, uma campanha:** sem grupo e sem troca. Cada um tem prólogo, começo, passagem secreta e falas próprias, e um save separado.
-- **Combate por turnos com 2 ações:** cada inimigo mostra o que vai fazer no próximo turno.
+- **Um herói, uma campanha:** sem grupo e sem troca. Cada um tem prólogo, começo, rotas, general e falas próprias, e um save separado.
+- **Combate por turnos com 2 ações:** cada inimigo mostra o golpe que vem. Magia de inimigo pode ser interrompida, e cada herói tem um recurso só dele.
 - **Build e fusão:** você leva até quatro habilidades e, na fogueira, junta duas para criar uma nova.
-- **Três modos de dificuldade**, da história tranquila à Provação.
+- **Árvore de habilidades:** a cada dois níveis, um ponto para gastar em três caminhos. Dá para refazer de graça.
+- **Forja e loja:** os monstros deixam material para o ferreiro Téo Ferraz, e o Cogu vende itens, marmitas e peças únicas.
+- **Três modos de dificuldade**, da História à Provação.
+- **Teclado ou controle**, com o nome do botão certo na tela.
 
-![Batalha](docs/capturas/batalha.png)
 ![Exploração](docs/capturas/mapa.png)
+![Batalha](docs/capturas/batalha.png)
+![Acampamento, com a forja e a loja](docs/capturas/acampamento.png)
+![Árvore de habilidades](docs/capturas/arvore.png)
 
-## Estado atual
-Em desenvolvimento. A primeira região está completa e jogável do prólogo ao chefe com os nove heróis. Na segunda, a Vila do Recreio, também dá para ir do portão à Diretora Espectral, com três rotas divididas entre os heróis e uma habilidade nova para cada um. A terceira, o Deserto de Óleo Negro, está completa até o Verme da Refinaria, também com três rotas divididas e uma habilidade nova para cada herói. A quarta, a Torre dos Espíritos, está completa até o Rival, com mais três rotas e outra habilidade nova para cada herói. A quinta, o Castelo do Rei Demônio, está completa: três entradas, a última habilidade e o general de cada herói, o Rei Demônio em três etapas e a escolha do final. São dois finais por herói e um verdadeiro, para quem zerar com os nove. Falta o acabamento: ajustar a dificuldade com o que os testadores contarem. Veja o [roadmap](docs/ROADMAP.md).
+## O que já tem
+**Versão atual: 0.6.0.** A campanha está completa, do prólogo ao final, com os nove heróis.
+
+| Região | Chefe |
+|---|---|
+| 1. Beira do Lago e Ruínas | Javali Flagelo |
+| 2. Vila do Recreio | Diretora Espectral |
+| 3. Deserto de Óleo Negro | Verme da Refinaria |
+| 4. Torre dos Espíritos | O Rival, a sombra do seu herói |
+| 5. Castelo do Rei Demônio | O general do seu herói e o Rei Demônio, em três etapas |
+
+- 65 salas, com rotas que só alguns heróis abrem
+- 36 fusões, 108 melhorias na árvore e 27 armas, tudo dividido entre os nove
+- Criaturas opcionais em todas as regiões, para quem quiser desafio
+- 19 finais: dois por herói e um verdadeiro, para quem zerar com todos
+- 20 conquistas e nove lembranças da Terra, que mudam o jeito de lutar
+- Música, sons e arte feitos para o jogo, gerados por código em `tools/`
+
+## O que pode melhorar
+- **Dificuldade:** foi acertada com um jogador simulado. Falta ajustar com o que as pessoas que testam contarem.
+- **Visual:** céu e luz próprios de cada região, heróis com mais quadros de animação, câmera que participa da luta e ícones no menu de batalha.
+- **Mecânica:** apertar o botão na hora do golpe, luta em 2x, livro de criaturas e desafios para quem já zerou.
+
+São propostas, ainda sem data. Os detalhes estão em [O que pode melhorar](docs/MELHORIAS.md), e o que já foi feito, no [roadmap](docs/ROADMAP.md).
 
 ## Como rodar
 Você precisa do [Godot 4.8](https://godotengine.org/download) (versão padrão, sem .NET) e de uma placa de vídeo com suporte a Vulkan ou Direct3D 12.
@@ -72,9 +99,11 @@ docs/       documentação, capturas e protótipo
 
 ## Documentação
 - [Documento do jogo](docs/GDD.md)
+- [Roadmap](docs/ROADMAP.md) e [o que pode melhorar](docs/MELHORIAS.md)
 - [Level design](docs/LEVEL_DESIGN.md)
 - [Dificuldade e balanceamento](docs/DIFICULDADE.md)
-- [Guia de arte](docs/ARTE.md)
+- [Árvore de habilidades](docs/ARVORE.md), [forja](docs/FORJA.md) e [loja](docs/LOJA.md)
+- [Guia de arte](docs/ARTE.md) e [sons](docs/SONS.md)
 - [História](docs/HISTORIA.md) (contém spoilers, inclusive dos finais)
 
 ## Créditos
