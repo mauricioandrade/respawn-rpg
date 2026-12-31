@@ -2,16 +2,60 @@
 
 [ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
-[ext_resource type="Resource" path="res://data/forge/levels/guarda_1.tres" id="guarda_1"]
-[ext_resource type="Resource" path="res://data/forge/levels/guarda_2.tres" id="guarda_2"]
-[ext_resource type="Resource" path="res://data/forge/levels/guarda_3.tres" id="guarda_3"]
-[ext_resource type="Resource" path="res://data/forge/levels/guarda_temperada_1.tres" id="guarda_temperada_1"]
-[ext_resource type="Resource" path="res://data/forge/levels/guarda_temperada_2.tres" id="guarda_temperada_2"]
-[ext_resource type="Resource" path="res://data/forge/levels/guarda_temperada_3.tres" id="guarda_temperada_3"]
+[ext_resource type="Resource" path="res://data/forge/styles/guarda.tres" id="style"]
+[ext_resource type="Texture2D" path="res://assets/armas/daniel_guarda.png" id="icon"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel_guarda.png" id="walk"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel_guarda_batalha.png" id="fight"]
+
+[sub_resource type="Resource" id="nivel_1"]
+script = ExtResource("level")
+gain = "Recebe 2% menos dano."
+price = "Bate 1% mais fraco."
+hit_multiplier = 0.99
+taken_multiplier = 0.98
+
+[sub_resource type="Resource" id="nivel_2"]
+script = ExtResource("level")
+gain = "Recebe 4% menos dano."
+price = "Bate 2% mais fraco."
+hit_multiplier = 0.98
+taken_multiplier = 0.96
+
+[sub_resource type="Resource" id="nivel_3"]
+script = ExtResource("level")
+gain = "Recebe 6% menos dano."
+price = "Bate 3% mais fraco."
+hit_multiplier = 0.97
+taken_multiplier = 0.94
+
+[sub_resource type="Resource" id="temperada_1"]
+script = ExtResource("level")
+gain = "Recebe 2% menos dano."
+price = "Bate 0,5% mais fraco."
+hit_multiplier = 0.995
+taken_multiplier = 0.98
+
+[sub_resource type="Resource" id="temperada_2"]
+script = ExtResource("level")
+gain = "Recebe 4% menos dano."
+price = "Bate 1% mais fraco."
+hit_multiplier = 0.99
+taken_multiplier = 0.96
+
+[sub_resource type="Resource" id="temperada_3"]
+script = ExtResource("level")
+gain = "Recebe 6% menos dano."
+price = "Bate 1,5% mais fraco."
+hit_multiplier = 0.985
+taken_multiplier = 0.94
 
 [resource]
 script = ExtResource("1")
 id = &"daniel_guarda"
 display_name = "Grimório do Véu"
-levels = Array[ExtResource("level")]([ExtResource("guarda_1"), ExtResource("guarda_2"), ExtResource("guarda_3")])
-tempered = Array[ExtResource("level")]([ExtResource("guarda_temperada_1"), ExtResource("guarda_temperada_2"), ExtResource("guarda_temperada_3")])
+style = ExtResource("style")
+icon = ExtResource("icon")
+walk_sheet = ExtResource("walk")
+battle_sheet = ExtResource("fight")
+levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
+tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

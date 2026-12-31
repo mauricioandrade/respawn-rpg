@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/forge_ui.gd" id="main"]
+[ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
+[ext_resource type="Script" path="res://scenes/ui/forge_side.gd" id="side"]
+[ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
+
+[node name="ForgeUI" type="CanvasLayer"]
+script = ExtResource("main")
+
+[node name="Panel" type="Control" parent="."]
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 474.0
+offset_bottom = 264.0
+texture_filter = 1
+theme = ExtResource("theme")
+script = ExtResource("panel")
+
+[node name="Portrait" type="TextureRect" parent="Panel"]
+offset_left = 6.0
+offset_top = 159.0
+offset_right = 102.0
+offset_bottom = 255.0
+mouse_filter = 2
+
+[node name="Materials" type="Control" parent="Panel"]
+offset_left = 8.0
+offset_top = 12.0
+offset_right = 108.0
+offset_bottom = 102.0
+mouse_filter = 2
+
+[node name="SpeakerName" type="Label" parent="Panel"]
+offset_left = 112.0
+offset_top = 12.0
+offset_right = 260.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(1, 0.886, 0.478, 1)
+
+[node name="Speech" type="Label" parent="Panel"]
+offset_left = 112.0
+offset_top = 25.0
+offset_right = 462.0
+offset_bottom = 59.0
+theme_override_constants/line_spacing = 3
+autowrap_mode = 2
+
+[node name="Cards" type="Control" parent="Panel"]
+offset_left = 112.0
+offset_top = 62.0
+offset_right = 457.0
+offset_bottom = 132.0
+mouse_filter = 2
+
+[node name="WeaponTitle" type="Label" parent="Panel"]
+offset_left = 112.0
+offset_top = 138.0
+offset_right = 458.0
+offset_bottom = 146.0
+
+[node name="Before" type="Control" parent="Panel"]
+offset_left = 112.0
+offset_top = 151.0
+offset_right = 276.0
+offset_bottom = 217.0
+mouse_filter = 2
+script = ExtResource("side")
+title = "Hoje"
+
+[node name="Line" type="ColorRect" parent="Panel"]
+offset_left = 280.0
+offset_top = 152.0
+offset_right = 281.0
+offset_bottom = 212.0
+mouse_filter = 2
+color = Color(0.251, 0.282, 0.451, 1)
+
+[node name="After" type="Control" parent="Panel"]
+offset_left = 290.0
+offset_top = 151.0
+offset_right = 460.0
+offset_bottom = 217.0
+mouse_filter = 2
+script = ExtResource("side")
+title = "Depois"
+
+[node name="Actions" type="Control" parent="Panel"]
+offset_left = 112.0
+offset_top = 218.0
+offset_right = 458.0
+offset_bottom = 251.0
+mouse_filter = 2

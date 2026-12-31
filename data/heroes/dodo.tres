@@ -14,6 +14,7 @@ script = ExtResource("1")
 id = &"dodo"
 display_name = "Dodo"
 class_label = "Guerreiro"
+plain_weapon = "Espada comum."
 tagline = "Professor na Terra,
 paredão no outro mundo."
 difficulty_label = "Fácil"

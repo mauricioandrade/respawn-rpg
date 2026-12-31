@@ -265,7 +265,7 @@ radius = 2
 [node name="Smith" type="Marker3D" parent="ExaminePoints"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 0, -0.8)
 script = ExtResource("examine_point_gd")
-action = "Conversar"
+action = "Forjar"
 radius = 2.0
 
 [node name="Smith" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("blacksmith_tscn")]

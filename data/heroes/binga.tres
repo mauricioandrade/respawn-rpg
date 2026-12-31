@@ -15,6 +15,7 @@ script = ExtResource("1")
 id = &"binga"
 display_name = "Binga"
 class_label = "Mago"
+plain_weapon = "Cajado comum."
 tagline = "Frentista na Terra,
 incendiário no outro mundo."
 difficulty_label = "Média"

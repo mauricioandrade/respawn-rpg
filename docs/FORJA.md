@@ -34,7 +34,7 @@ Já está no jogo, em `data/dialogues/teo_encontro.tres`. Acontece uma vez, na p
 | Pedro | Quarenta quilos de braço para jogar baralho. O universo tem senso de humor. | E você pula o treino de perna! Dá para ver daqui! |
 
 ### Frases soltas
-Uma por conversa, em ordem, em `data/dialogues/*_teo_*.tres`.
+Uma por visita, em ordem, ao abrir a forja, em `data/dialogues/*_teo_*.tres`.
 
 | Fogueira | Frases |
 |---|---|
@@ -43,10 +43,17 @@ Uma por conversa, em ordem, em `data/dialogues/*_teo_*.tres`.
 | 4E, torre | Eu poderia explicar como funciona, mas aí nós dois perderíamos tempo. / Eu não sou modesto. Já tentei. Era bom demais nisso também. |
 | 5F, castelo | Se o Rei perguntar quem fez a sua arma, diga o meu nome. Soletre, se for preciso. / Metade da armadura está pronta. A outra metade é confiança. |
 
-### Ao forjar
-1. Pronto. De nada. Pode admirar em silêncio.
-2. Ficou perfeito. Eu diria que é sorte de principiante, mas olha para mim.
-3. Está quente. Também está bonito. Está quente e bonito, como o autor.
+### Com a forja aberta
+Em `data/forge/teo_forja.tres`.
+
+| Quando | Fala |
+|---|---|
+| Forja I | Pronto. De nada. Pode admirar em silêncio. |
+| Forja II | Ficou perfeito. Eu diria que é sorte de principiante, mas olha para mim. |
+| Têmpera | Está quente. Também está bonito. Está quente e bonito, como o autor. |
+| Troca de caminho | Mudar de ideia é sinal de inteligência. Eu não saberia: acerto de primeira. |
+| Falta material | Genialidade eu tenho de sobra. Material, não. Volte com mais. |
+| Têmpera ou troca longe do castelo | Isso pede fogo de verdade. Só na fogueira do castelo. Aqui eu derreto a bigorna. |
 
 ### Na terceira forja, sério
 "Esta é a melhor coisa que eu já fiz. Eu fiz para alguém voltar para casa. Então volte."
@@ -93,6 +100,7 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 | **Guarda** | recebe 2% menos | 4% | 6% | bate 1%, 3% e 5% mais fraco |
 | **Ofício** | muda o recurso do herói | mais | mais | um por herói, na tabela abaixo |
 
+- **Daniel tem números próprios.** A Fúria vale também para os espíritos, que são quem mais bate. A Guarda dele cobra 1%, 2% e 3%, porque ele já bate pouco.
 - **Têmpera:** gasta uma relíquia e corta o preço do caminho pela metade. Uma vez por arma.
 - **Troca de caminho:** gasta uma relíquia, mantém o nível e perde a têmpera. Para o Ofício, precisa ter as almas. Quem sai do Ofício recebe as almas de volta.
 - Quem não forja nada continua conseguindo zerar: nenhum inimigo muda.
@@ -113,7 +121,7 @@ O herói escolhe um na Forja I, e as seguintes fortalecem o mesmo.
 ### O Ofício de cada um
 | Herói | I | II | III | Preço |
 |---|---|---|---|---|
-| Dodo | Começa a luta com 2 de Autoridade | 3 | 4 | Bate 2% mais fraco |
+| Dodo | Começa a luta com 2 de Autoridade | 3 | 4 | 4 de magia máxima a menos |
 | Binga | O golpe em alvo Encharcado causa 2% mais dano | 3% | 5% | 6 de magia máxima a menos |
 | Daniel | Espíritos ficam 1 turno a mais | e batem 3% mais | 5% | Começa a luta com 30 de Tilt |
 | Gustavo | Nunca erra duas flechas seguidas | ricochete 10% mais forte | 20% | Começa a luta com 20 de Dívida |
@@ -135,14 +143,14 @@ Metas em Aventura, no nível 20 e com a própria lembrança:
 
 Se passar do teto, diminuem os números da forja. Os inimigos não sobem, para não punir quem não forja.
 
-### Medido na etapa 1
+### Medido
 Vitórias contra o Rei, em %, com a arma no último nível: sem loja / com tudo da loja. São 300 lutas por caso, então 5 pontos para cima ou para baixo são sorteio. `tests/simulation/test_forge_balance.gd` guarda as duas primeiras metas, com essa margem.
 
 | Herói | Sem forja | Fúria | Guarda | Ofício | Fúria temperada | Guarda temperada | Ofício temperado |
 |---|---|---|---|---|---|---|---|
 | Binga | 63/87 | 68/86 | 64/85 | 74/90 | 74/88 | 72/87 | 77/89 |
-| Dodo | 58/56 | 68/66 | 55/53 | 48/68 | 72/69 | 59/62 | 52/69 |
-| Daniel | 48/62 | 36/53 | 38/74 | 62/87 | 46/60 | 45/81 | 59/89 |
+| Dodo | 58/56 | 68/66 | 55/53 | 53/73 | 72/69 | 59/62 | 53/73 |
+| Daniel | 48/62 | 50/62 | 48/77 | 62/87 | 61/64 | 52/79 | 59/89 |
 | Gustavo | 48/81 | 61/83 | 53/75 | 55/75 | 68/85 | 57/81 | 48/78 |
 | Serginho | 49/78 | 58/67 | 49/71 | 58/78 | 59/72 | 52/78 | 58/78 |
 | Rael | 63/83 | 58/86 | 62/83 | 79/88 | 82/86 | 72/89 | 77/90 |
@@ -151,12 +159,13 @@ Vitórias contra o Rei, em %, com a arma no último nível: sem loja / com tudo 
 | Pedro | 62/90 | 60/89 | 65/95 | 62/90 | 63/92 | 73/96 | 62/90 |
 
 Para acertar quando as telas de cada herói entrarem:
-- **Daniel:** a Fúria e a Guarda sem têmpera deixam ele pior do que sem forja.
-- **Dodo:** o Ofício ajuda com a loja e atrapalha sem ela.
+- **Daniel:** o Ofício ainda rende bem mais que os outros dois caminhos.
+- **Dodo:** o Ofício rende muito com a loja e perde uns 5 pontos sem ela, o que está dentro do sorteio.
 - **Pedro e Anderson:** o jogador simulado não olha as cartas que vêm nem planeja as tintas a mais. O Ofício dos dois só dá para avaliar com gente jogando.
 
 ## Na tela
-- A arma muda de cor e ganha brilho por caminho: vermelho na Fúria, azul-aço na Guarda, dourado no Ofício.
+- A arma muda de cor e de forma por caminho, no mapa e na luta: vermelho na Fúria, azul-aço na Guarda, dourado no Ofício. O nível não muda o desenho. O grimório forjado do Daniel flutua na frente dele, e o fantasma acompanha a cor.
+- Quem ainda não tem o desenho da arma nova mostra o emblema do caminho na forja e continua com a arma de sempre na mão.
 - A tela da forja mostra o antes e o depois, com vantagem e preço lado a lado, antes de confirmar.
 - Os materiais aparecem na tela de vitória e na forja. Não ocupam a bolsa.
 
@@ -168,6 +177,6 @@ Para acertar quando as telas de cada herói entrarem:
 ## Etapas
 1. Regras, materiais, save e testes, sem tela. **Pronta.**
 2. Téo: desenho, retrato, falas e o som do martelo. **Pronta.** As falas de forjar entram com a tela.
-3. Tela da forja e armas do Binga, do Dodo e do Daniel. Medir.
+3. Tela da forja e armas do Binga, do Dodo e do Daniel. **Pronta.** O desenho está em `tools/armas.py` e `tools/materiais.py`.
 4. Os outros seis heróis. Medir de novo.
 5. **[sugestão]** Conquistas da forja. A roupa fica para depois.

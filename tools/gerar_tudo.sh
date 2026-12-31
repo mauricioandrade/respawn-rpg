@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 python3 herois.py
+python3 armas.py
 python3 gustavo.py
 python3 serginho.py
 python3 rael.py
@@ -34,6 +35,7 @@ python3 efeitos_fusoes.py
 python3 lembrancas.py
 python3 recados.py
 python3 loja.py
+python3 materiais.py
 python3 abertura.py
 python3 prologos.py
 python3 beco_e_estoque.py

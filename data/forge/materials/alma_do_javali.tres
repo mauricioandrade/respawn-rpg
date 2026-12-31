@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="MaterialData" format=3]
 
 [ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/forja/alma_do_javali.png" id="icon"]
 
 [resource]
 script = ExtResource("1")
 id = &"alma_do_javali"
 display_name = "Alma do Javali"
+short_name = "Alma"
+icon = ExtResource("icon")
 kind = 1
 sources = Array[StringName]([&"1h_javali"])

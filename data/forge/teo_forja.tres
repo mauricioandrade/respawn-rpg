@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="SmithTalk" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/smith_talk.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+forged = Array[String](["Pronto. De nada. Pode admirar em silêncio.", "Ficou perfeito. Eu diria que é sorte de principiante, mas olha para mim.", "Esta é a melhor coisa que eu já fiz. Eu fiz para alguém voltar para casa. Então volte."])
+tempered = "Está quente. Também está bonito. Está quente e bonito, como o autor."
+switched = "Mudar de ideia é sinal de inteligência. Eu não saberia: acerto de primeira."
+no_material = "Genialidade eu tenho de sobra. Material, não. Volte com mais."
+only_castle = "Isso pede fogo de verdade. Só na fogueira do castelo. Aqui eu derreto a bigorna."

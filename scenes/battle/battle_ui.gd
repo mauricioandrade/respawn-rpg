@@ -24,6 +24,9 @@ const PLATE_HEIGHT: float = 32.0
 const PLATE_RISE: float = 34.0
 ## Espaço entre os nomes de duas placas vizinhas.
 const PLATE_GAP: float = 4.0
+## Linhas que o quadro de fim de luta mostra sem crescer.
+const ENDING_LINES: int = 3
+const ENDING_LINE_HEIGHT: float = 12.0
 
 var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
@@ -43,6 +46,8 @@ var _balloon := SpeechBalloon.new()
 @onready var _ending_title: Label = $Screen/Ending/Title
 @onready var _ending_text: Label = $Screen/Ending/Text
 @onready var _ending_hint: Label = $Screen/Ending/Hint
+@onready var _ending_height: float = _ending.size.y
+@onready var _ending_hint_top: float = _ending_hint.position.y
 
 
 func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorData) -> void:
@@ -147,6 +152,10 @@ func show_ending(title: String, text: String, hint: String = "[Enter] Continuar"
 	_ending_title.text = title
 	_ending_text.text = text
 	_ending_hint.text = hint
+	# O painel cresce com o que a luta deixou.
+	var extra: float = maxi(0, text.count("\n") + 1 - ENDING_LINES) * ENDING_LINE_HEIGHT
+	_ending.size.y = _ending_height + extra
+	_ending_hint.position.y = _ending_hint_top + extra
 	_ending.show()
 	_is_waiting = true
 	await continued

@@ -14,6 +14,7 @@ script = ExtResource("1")
 id = &"daniel"
 display_name = "Daniel"
 class_label = "Invocador"
+plain_weapon = "Grimório comum."
 tagline = "Gamer na Terra,
 assombrado no outro mundo."
 difficulty_label = "Difícil"

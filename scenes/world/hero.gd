@@ -46,7 +46,7 @@ func _physics_process(delta: float) -> void:
 
 func dress(in_earth_clothes: bool) -> void:
 	wears_earth_clothes = in_earth_clothes
-	_sprite.texture = GameState.hero_or_default().sheet_for(in_earth_clothes)
+	_sprite.texture = GameState.hero_or_default().sheet_for(in_earth_clothes, GameState.progress.forge.path)
 
 
 func stop() -> void:

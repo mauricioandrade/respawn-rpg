@@ -15,6 +15,7 @@ script = ExtResource("1")
 id = &"serginho"
 display_name = "Serginho"
 class_label = "Ladino"
+plain_weapon = "Estiletes comuns."
 tagline = "Repositor na Terra,
 sumido no outro mundo."
 difficulty_label = "Média"

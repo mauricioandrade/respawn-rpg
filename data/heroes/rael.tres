@@ -15,6 +15,7 @@ script = ExtResource("1")
 id = &"rael"
 display_name = "Rael"
 class_label = "Guerreiro"
+plain_weapon = "Serra comum."
 tagline = "Serrava madeira na Terra,
 corações no outro mundo."
 difficulty_label = "Média"

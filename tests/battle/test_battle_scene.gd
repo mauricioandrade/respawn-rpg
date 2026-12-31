@@ -72,6 +72,27 @@ func _play(scene: BattleScene, option: int) -> void:
 				_press(interface.menu, &"ui_accept")
 
 
+## O que a luta deixa aparece no fim, com o quadro maior e a arma forjada na mão dele.
+func test_the_victory_shows_the_material_and_the_forged_weapon() -> void:
+	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 1.0)])
+	scene.queue_free()
+	for id: StringName in GameState.CONFIG.forge.steps[0].material.sources:
+		GameState.progress.clear(id)
+	GameState.progress.forge.forge(GameState.progress.forge.paths()[0])
+	GameState.battle.encounter_id = &"1b_gosma"
+	scene = (load("res://scenes/battle/battle.tscn") as PackedScene).instantiate()
+	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
+	add_child_autofree(scene)
+	var interface: BattleUI = scene.get_node("BattleUI")
+	assert_same(scene._hero_unit._sprite.texture, GameState.progress.forge.path.battle_sheet)
+	assert_eq(scene._dropped_text(), "\n+1 Couro Bruto")
+	interface.show_ending("VITÓRIA!", "a\nb\nc")
+	var height: float = interface._ending.size.y
+	interface.show_ending("VITÓRIA!", "a\nb\nc" + scene._dropped_text())
+	assert_eq(interface._ending.size.y, height + BattleUI.ENDING_LINE_HEIGHT)
+	assert_lte(interface._ending_text.position.y + interface._ending_text.get_minimum_size().y, interface._ending_hint.position.y)
+
+
 func test_each_hero_wins_by_attacking(hero: StringName = use_parameters(HEROES)) -> void:
 	var scene := _open(hero, [_enemy("corvo_ladrao", 20.0), _enemy("gosma_de_musgo", 20.0)])
 	await _play(scene, 0)

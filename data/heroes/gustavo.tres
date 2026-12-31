@@ -15,6 +15,7 @@ script = ExtResource("1")
 id = &"gustavo"
 display_name = "Gustavo"
 class_label = "Arqueiro"
+plain_weapon = "Arco comum."
 tagline = "Devia na Terra,
 erra o alvo no outro mundo."
 difficulty_label = "Média"

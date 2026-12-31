@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/weapon_data.gd" id="level"]
+[ext_resource type="Resource" path="res://data/forge/styles/oficio.tres" id="style"]
 
 [sub_resource type="Resource" id="nivel_1"]
 script = ExtResource("level")
@@ -49,6 +50,7 @@ magic_change = -1
 script = ExtResource("1")
 id = &"mauricio_oficio"
 display_name = "Peso da Lei"
+style = ExtResource("style")
 needs_souls = true
 levels = Array[ExtResource("level")]([SubResource("nivel_1"), SubResource("nivel_2"), SubResource("nivel_3")])
 tempered = Array[ExtResource("level")]([SubResource("temperada_1"), SubResource("temperada_2"), SubResource("temperada_3")])

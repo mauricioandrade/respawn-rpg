@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="MaterialData" format=3]
 
 [ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/forja/betume_vivo.png" id="icon"]
 
 [resource]
 script = ExtResource("1")
 id = &"betume_vivo"
 display_name = "Betume Vivo"
+short_name = "Betume"
+icon = ExtResource("icon")
 kind = 0
 sources = Array[StringName]([&"3b_minhoca", &"3c_besouro", &"3c_diabrete", &"3f_boi", &"3f_escaravelho", &"3h_besouros", &"3i_diabretes", &"3j_boi"])

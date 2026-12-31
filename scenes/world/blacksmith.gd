@@ -1,6 +1,7 @@
 class_name Blacksmith
 extends Npc
 ## O Téo na bigorna. Sozinho, ele trabalha. Quando o herói chega perto, mostra a palma acesa e espera.
+## A conversa abre a forja. Na primeira vez, antes os dois se conhecem.
 
 const HAMMER_SOUND: AudioStream = preload("res://assets/sons/mundo/martelo.wav")
 const BREATH: Array[int] = [0, 1]
@@ -25,13 +26,17 @@ const MET: StringName = &"teo_encontro"
 ## Distância em que ele percebe o herói.
 @export var notice_radius: float = 4.0
 @export var meeting: DialogueData
-## Depois de se conhecerem, uma por vez, em ordem.
+## O que ele diz ao abrir a forja, uma por vez, em ordem.
 @export var chats: Array[DialogueData] = []
+@export var talk: SmithTalk
+## Nesta fogueira ele também tempera e troca o caminho.
+@export var can_rework: bool = false
 
 var _is_greeting: bool = false
 var _next_chat: int = 0
 
 @onready var _hammer: AudioStreamPlayer3D = $Hammer
+@onready var _forge_ui: ForgeUI = $ForgeUI
 
 
 func _ready() -> void:
@@ -68,8 +73,16 @@ func _on_used() -> void:
 	if not GameState.progress.is_cleared(MET):
 		await room.talk(meeting)
 		GameState.progress.clear(MET)
-		GameState.save()
-		return
 	var chat: DialogueData = chats[_next_chat % chats.size()]
 	_next_chat += 1
-	await room.talk(chat)
+	var line: DialogueLine = chat.lines[0]
+	room.hero.stop()
+	var status: MapStatus = room.get_node("MapStatus")
+	status.hide()
+	await _forge_ui.open(talk, line.speaker, line.text_for(GameState.hero_or_default().id), can_rework)
+	# A arma nova já aparece na mão dele.
+	room.hero.dress(room.hero.wears_earth_clothes)
+	room.refresh_status()
+	status.show()
+	room.hero.resume()
+	GameState.save()

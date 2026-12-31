@@ -8,10 +8,12 @@
 [ext_resource type="Resource" path="res://data/forge/levels/guarda_temperada_1.tres" id="guarda_temperada_1"]
 [ext_resource type="Resource" path="res://data/forge/levels/guarda_temperada_2.tres" id="guarda_temperada_2"]
 [ext_resource type="Resource" path="res://data/forge/levels/guarda_temperada_3.tres" id="guarda_temperada_3"]
+[ext_resource type="Resource" path="res://data/forge/styles/guarda.tres" id="style"]
 
 [resource]
 script = ExtResource("1")
 id = &"gustavo_guarda"
 display_name = "Arco do Cerco"
+style = ExtResource("style")
 levels = Array[ExtResource("level")]([ExtResource("guarda_1"), ExtResource("guarda_2"), ExtResource("guarda_3")])
 tempered = Array[ExtResource("level")]([ExtResource("guarda_temperada_1"), ExtResource("guarda_temperada_2"), ExtResource("guarda_temperada_3")])

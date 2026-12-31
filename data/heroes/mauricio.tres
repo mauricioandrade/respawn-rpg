@@ -14,6 +14,7 @@ script = ExtResource("1")
 id = &"mauricio"
 display_name = "Mauricio Joker"
 class_label = "Juiz Carrasco"
+plain_weapon = "Malhete comum."
 tagline = "Estudava para concurso,
 agora dá a sentença."
 difficulty_label = "Difícil"

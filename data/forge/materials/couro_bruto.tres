@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="MaterialData" format=3]
 
 [ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/forja/couro_bruto.png" id="icon"]
 
 [resource]
 script = ExtResource("1")
 id = &"couro_bruto"
 display_name = "Couro Bruto"
+short_name = "Couro"
+icon = ExtResource("icon")
 kind = 0
 sources = Array[StringName]([&"1b_gosma", &"1c_corvo", &"1c_lobo", &"1d_corvo_gosma", &"1e_gosmas_anderson", &"1e_gosmas", &"1e_corvos", &"1e_turma", &"1e_corvos_gustavo", &"1e_gosmas_mauricio", &"1e_corvos_pedro", &"1e_corvos_rael", &"1e_gosmas_serginho", &"1g_lobo", &"1g_lobo_alfa"])

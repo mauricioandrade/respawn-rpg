@@ -8,10 +8,12 @@
 [ext_resource type="Resource" path="res://data/forge/levels/furia_temperada_1.tres" id="furia_temperada_1"]
 [ext_resource type="Resource" path="res://data/forge/levels/furia_temperada_2.tres" id="furia_temperada_2"]
 [ext_resource type="Resource" path="res://data/forge/levels/furia_temperada_3.tres" id="furia_temperada_3"]
+[ext_resource type="Resource" path="res://data/forge/styles/furia.tres" id="style"]
 
 [resource]
 script = ExtResource("1")
 id = &"serginho_furia"
 display_name = "Presas Gêmeas"
+style = ExtResource("style")
 levels = Array[ExtResource("level")]([ExtResource("furia_1"), ExtResource("furia_2"), ExtResource("furia_3")])
 tempered = Array[ExtResource("level")]([ExtResource("furia_temperada_1"), ExtResource("furia_temperada_2"), ExtResource("furia_temperada_3")])

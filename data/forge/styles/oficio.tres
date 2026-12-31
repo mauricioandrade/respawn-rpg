@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="WeaponStyleData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/weapon_style_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/forja/oficio.png" id="emblem"]
+
+[resource]
+script = ExtResource("1")
+display_name = "Ofício"
+color = Color(1, 0.8863, 0.4784, 1)
+emblem = ExtResource("emblem")

@@ -14,6 +14,7 @@ script = ExtResource("1")
 id = &"pedro"
 display_name = "Pedro Polises"
 class_label = "Mago das Cartas"
+plain_weapon = "Baralho comum."
 tagline = "Contava repetição,
 agora conta cartas."
 difficulty_label = "Média"

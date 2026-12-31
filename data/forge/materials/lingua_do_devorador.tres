@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="MaterialData" format=3]
 
 [ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/forja/lingua_do_devorador.png" id="icon"]
 
 [resource]
 script = ExtResource("1")
 id = &"lingua_do_devorador"
 display_name = "Língua do Devorador"
+short_name = "Relíquia"
+icon = ExtResource("icon")
 kind = 2
 sources = Array[StringName]([&"5e_devorador"])

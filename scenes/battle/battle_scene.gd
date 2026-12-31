@@ -170,7 +170,7 @@ func _place_units() -> void:
 	_units.add_child(_hero_unit)
 	_hero_unit.position = HERO_PLACE
 	_spirits.position = HERO_PLACE
-	_hero_unit.setup(_hero_data.battle_sheet, false)
+	_hero_unit.setup(_hero_data.battle_sheet_for(GameState.progress.forge.path), false)
 	for i: int in _request.enemies.size():
 		var unit := BattleUnit.new()
 		_units.add_child(unit)
@@ -242,13 +242,20 @@ func _show_victory() -> void:
 		text += "+%d de experiência\n" % reward.experience
 	AudioBus.stop_music(MUSIC_FADE)
 	AudioBus.play(VICTORY_SOUND, 0.0, false)
-	await _ui.show_ending("VITÓRIA!", text + "+%d moedas" % reward.coins)
+	await _ui.show_ending("VITÓRIA!", text + "+%d moedas" % reward.coins + _dropped_text())
 	if reward.new_level > 0:
 		AudioBus.play(LEVEL_SOUND, 0.0, false)
 		var stats: HeroBattleData = progress.stats
 		await _ui.show_ending("Nível %d!" % reward.new_level, "Vida %d   Magia %d\nAtaque %d   Defesa %d\nVida e magia recuperadas." % [
 			roundi(stats.life), stats.magic, roundi(stats.attack), roundi(stats.defense)
 		])
+
+
+func _dropped_text() -> String:
+	var text: String = ""
+	for material: MaterialData in GameState.CONFIG.forge.dropped_by(_request.encounter_id):
+		text += "\n+1 %s" % material.display_name
+	return text
 
 
 func _show_defeat() -> void:

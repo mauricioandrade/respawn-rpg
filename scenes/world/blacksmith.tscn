@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scenes/world/blacksmith.gd" id="script"]
 [ext_resource type="Texture2D" path="res://assets/npcs/teo.png" id="sheet"]
 [ext_resource type="Resource" path="res://data/dialogues/teo_encontro.tres" id="meeting"]
+[ext_resource type="Resource" path="res://data/forge/teo_forja.tres" id="talk"]
+[ext_resource type="PackedScene" path="res://scenes/ui/forge_ui.tscn" id="forge_ui"]
 
 [sub_resource type="BoxShape3D" id="anvil"]
 size = Vector3(1.7, 2, 0.8)
@@ -11,6 +13,7 @@ size = Vector3(1.7, 2, 0.8)
 [node name="Blacksmith" instance=ExtResource("npc")]
 script = ExtResource("script")
 meeting = ExtResource("meeting")
+talk = ExtResource("talk")
 sheet = ExtResource("sheet")
 frame_count = 6
 
@@ -31,3 +34,5 @@ omni_range = 3.5
 unit_size = 6.0
 max_distance = 24.0
 bus = &"Efeitos"
+
+[node name="ForgeUI" parent="." instance=ExtResource("forge_ui")]

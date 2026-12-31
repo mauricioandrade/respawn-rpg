@@ -1,10 +1,13 @@
 [gd_resource type="Resource" script_class="MaterialData" format=3]
 
 [ext_resource type="Script" path="res://core/progress/material_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/forja/coracao_da_sentinela.png" id="icon"]
 
 [resource]
 script = ExtResource("1")
 id = &"coracao_da_sentinela"
 display_name = "Coração da Sentinela"
+short_name = "Relíquia"
+icon = ExtResource("icon")
 kind = 2
 sources = Array[StringName]([&"1b_pedregulho"])

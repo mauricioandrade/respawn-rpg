@@ -7,6 +7,8 @@ extends Resource
 @export var class_label: String
 @export_multiline var tagline: String
 @export var difficulty_label: String
+## A arma antes da primeira forja, como a forja a descreve.
+@export var plain_weapon: String
 
 ## Cena jogável da morte na Terra. Vazio: a campanha começa direto no salão do Deus.
 @export_file("*.tscn") var prologue: String
@@ -42,8 +44,15 @@ extends Resource
 @export var battle_lines: BattleLines
 
 
-func sheet_for(in_earth_clothes: bool) -> Texture2D:
-	return earth_sheet if in_earth_clothes else walk_sheet
+## path: o caminho da arma forjada. null: a arma de sempre.
+func sheet_for(in_earth_clothes: bool, path: WeaponPathData = null) -> Texture2D:
+	if in_earth_clothes:
+		return earth_sheet
+	return path.walk_sheet if path != null and path.walk_sheet != null else walk_sheet
+
+
+func battle_sheet_for(path: WeaponPathData) -> Texture2D:
+	return path.battle_sheet if path != null and path.battle_sheet != null else battle_sheet
 
 
 func portrait_for(in_earth_clothes: bool) -> Texture2D:
