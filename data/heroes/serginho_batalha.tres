@@ -21,6 +21,10 @@
 [ext_resource type="Resource" path="res://data/skills/black_friday.tres" id="black_friday"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_black_friday.tres" id="lesson_4"]
 [ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="tree_branch"]
+[ext_resource type="Resource" path="res://data/tree/serginho_preco.tres" id="ramo_preco"]
+[ext_resource type="Resource" path="res://data/tree/serginho_estoque.tres" id="ramo_estoque"]
+[ext_resource type="Resource" path="res://data/tree/serginho_corredor.tres" id="ramo_corredor"]
 [ext_resource type="Resource" path="res://data/forge/paths/serginho_furia.tres" id="furia"]
 [ext_resource type="Resource" path="res://data/forge/paths/serginho_guarda.tres" id="guarda"]
 [ext_resource type="Resource" path="res://data/forge/paths/serginho_oficio.tres" id="oficio"]
@@ -71,3 +75,4 @@ later_skills = Array[ExtResource("2")]([ExtResource("pilha_de_refri"), ExtResour
 gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])
+tree_branches = Array[ExtResource("tree_branch")]([ExtResource("ramo_preco"), ExtResource("ramo_estoque"), ExtResource("ramo_corredor")])

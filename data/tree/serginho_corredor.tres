@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/pega_no_fundo.tres" id="pega_no_fundo"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_fundo.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/vencido.tres" id="vencido"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_vencido.png" id="icone_2"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_maos_cheias.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_do_nada.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("pega_no_fundo")
+property = "evasion"
+add = 0.03
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Pega no Fundo"
+icon = ExtResource("icone_1")
+before = "Escapa de 35% do dano, mais as latas."
+after = "Escapa de 38% do dano, mais as latas."
+needed_skill = ExtResource("pega_no_fundo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("vencido")
+property = "gauge_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Vencido"
+icon = ExtResource("icone_2")
+before = "Custa 3 latas."
+after = "Custa 2 latas."
+needed_skill = ExtResource("vencido")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("pega_no_fundo")
+property = "gauge_gain"
+add = 1.0
+description = "Ganha 3 latas e se esconde: cada lata protege mais."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Mãos Cheias"
+icon = ExtResource("icone_3")
+before = "Pega no Fundo dá 2 latas."
+after = "Pega no Fundo dá 3 latas."
+needed_skill = ExtResource("pega_no_fundo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Saiu do Nada"
+icon = ExtResource("icone_4")
+before = "Se esconder só protege."
+after = "O primeiro golpe depois de se esconder sai 25% mais forte."
+needed_skill = ExtResource("pega_no_fundo")
+boost_after = 1
+boost_multiplier = 1.25
+boost_status = &"saiu_do_nada"
+
+[resource]
+script = ExtResource("1")
+id = &"serginho_corredor"
+display_name = "Corredor"
+color = Color(0.561, 0.863, 0.478, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

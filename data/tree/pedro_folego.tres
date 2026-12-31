@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/embaralhar.tres" id="embaralhar"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_embaralhar.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/carta_amarela.tres" id="carta_amarela"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_amarela.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/carta_azul.tres" id="carta_azul"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_azul.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_volta_a_calma.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("embaralhar")
+property = "magic_restored"
+add = 2.0
+description = "Troca a mão inteira. Devolve 5 de magia."
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Embaralhar"
+icon = ExtResource("icone_1")
+before = "Devolve 3 de magia."
+after = "Devolve 5 de magia."
+needed_skill = ExtResource("embaralhar")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("carta_amarela")
+property = "curse:hit_multiplier"
+add = -0.01
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Carta Amarela"
+icon = ExtResource("icone_2")
+before = "Golpe dele 25% mais fraco."
+after = "Golpe dele 26% mais fraco."
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("carta_azul")
+property = "magic_restored"
+add = 1.0
+description = "Dano baixo. Devolve 3 de magia."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Carta Azul"
+icon = ExtResource("icone_3")
+before = "Devolve 2 de magia."
+after = "Devolve 3 de magia."
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="mudanca_4_1"]
+script = ExtResource("change")
+skill = ExtResource("carta_azul")
+property = "heal_on_same"
+add = 0.05
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Volta à Calma"
+icon = ExtResource("icone_4")
+before = "A Trinca azul só devolve magia."
+after = "A Trinca azul também cura 5% da vida."
+changes = Array[ExtResource("change")]([SubResource("mudanca_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"pedro_folego"
+display_name = "Fôlego"
+color = Color(0.561, 0.863, 0.478, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

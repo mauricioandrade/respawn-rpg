@@ -16,6 +16,8 @@ enum Type {
 	GAUGE_CHANGED, ## amount: valor novo
 	KEPT_COOL, ## a barra encheu e só tira uma ação do próximo turno
 	LIFE_CHARGED, ## amount: vida cobrada pela barra cheia
+	CHARGE_HURT, ## target: inimigo que apanhou de quem veio cobrar; amount: dano
+	SECOND_WIND, ## caiu abaixo da metade da vida e se reergueu
 	STATUS_ADDED, ## key: estado
 	STATUS_REMOVED, ## key: estado
 	STATUS_SPARED, ## o golpe aproveitou o estado, mas ele ficou; key: estado

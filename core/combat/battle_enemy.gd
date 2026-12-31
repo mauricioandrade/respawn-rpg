@@ -24,6 +24,8 @@ var rally_turns_left: int = 0
 
 ## Já ficou com um estado que o herói deveria ter gasto.
 var was_spared: bool = false
+## Estados que já serviram para um golpe e ainda valem mais um, mais fraco.
+var worn_statuses: Array[StringName] = []
 
 var _move_index: int = 0
 var _uses: Dictionary[StringName, int] = {}

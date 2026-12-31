@@ -324,7 +324,7 @@ func _play(event: BattleEvent) -> void:
 			_ui.status.set_magic(event.amount)
 		BattleEvent.Type.GAUGE_CHANGED:
 			_ui.status.set_gauge(event.amount)
-			_spirits.set_power(event.amount / _hero_data.battle.gauge.maximum)
+			_spirits.set_power(event.amount / battle.hero.data.gauge.maximum)
 		BattleEvent.Type.LIFE_CHARGED:
 			var gauge: GaugeData = _hero_data.battle.gauge
 			_ui.say(gauge.charge_message)
@@ -332,6 +332,16 @@ func _play(event: BattleEvent) -> void:
 			_pace = 1.0
 			await _effects.play(_effect, _hero_unit, [_hero_unit])
 			await _play_damage(event)
+		BattleEvent.Type.CHARGE_HURT:
+			_ui.say("%s também apanha da cobrança!" % battle.enemies[event.target].data.display_name)
+			_effect = battle.hero.data.gauge.charge_effect
+			_pace = 1.0
+			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _play_damage(event)
+		BattleEvent.Type.SECOND_WIND:
+			AudioBus.play(BOOST_SOUND)
+			_ui.say("%s se recusa a cair!" % _hero_data.display_name)
+			await _pause(0.6)
 		BattleEvent.Type.AIM_CHANGED:
 			_ui.status.set_aim(int(event.amount) as BattleHero.Aim)
 		BattleEvent.Type.RICOCHET:
@@ -407,7 +417,7 @@ func _play(event: BattleEvent) -> void:
 			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
 			await _play_damage(event)
 		BattleEvent.Type.MARKS_CHANGED:
-			_ui.plate(event.target).set_marks(_hero_data.battle.marks, int(event.amount))
+			_ui.plate(event.target).set_marks(battle.hero.data.marks, int(event.amount))
 		BattleEvent.Type.MARKS_HURT:
 			_effect = _hero_data.battle.marks.effect
 			_pace = AREA_PACE
@@ -604,7 +614,7 @@ func _play_card(event: BattleEvent) -> void:
 	var combo: CardHand.Combo = int(event.amount) as CardHand.Combo
 	_pace = AREA_PACE if event.target == BattleEvent.ALL_ENEMIES else 1.0
 	_ui.say("Carta %s%s" % [card.display_name.to_lower(), COMBO_SHOUTS[combo]])
-	_effect = card.skill.effect
+	_effect = battle.hero.data.card_skill(card).effect
 	await _effects.play(_effect, _hero_unit, _units_hit(event.target))
 
 

@@ -67,6 +67,15 @@ var last_taught_skill: SkillData
 var locked_skill: SkillData
 var locked_turns_left: int = 0
 
+## Nós da árvore que esperam o próximo golpe para deixá-lo mais forte.
+var boosts: Array[TreeNodeData] = []
+## O último golpe que gastou tinta.
+var last_inked: StringName
+## Já se reergueu nesta luta.
+var had_second_wind: bool = false
+## A árvore já devolveu magia por um inimigo que perdeu a vez.
+var had_skip_magic: bool = false
+
 # As da árvore que já saíram sem gastar ação.
 var _spent_free_skills: Array[StringName] = []
 var _basic_attacks: int = 0
@@ -144,6 +153,75 @@ func gauge_in_advance() -> int:
 
 func keeps_cool() -> bool:
 	return data.tree_nodes.any(func(node: TreeNodeData) -> bool: return node.full_gauge_costs_action)
+
+
+## Força de quem vem cobrar a barra cheia contra o inimigo. 0: só cobram dele.
+func charge_power() -> float:
+	return data.tree_nodes.reduce(func(total: float, node: TreeNodeData) -> float: return total + node.charge_power, 0.0)
+
+
+## Quanto o estado já gasto por um golpe ainda multiplica o segundo. 0: não vale para mais nenhum.
+func second_consumed_multiplier() -> float:
+	return data.tree_nodes.reduce(func(most: float, node: TreeNodeData) -> float: return maxf(most, node.second_consumed_multiplier), 0.0)
+
+
+## Quanto do golpe sai de um inimigo com estas marcas.
+func weight_of_marks(marks: int) -> float:
+	return data.tree_nodes.reduce(
+		func(total: float, node: TreeNodeData) -> float:
+			return total * (node.heavy_marks_hit if node.heavy_marks > 0 and marks >= node.heavy_marks else 1.0),
+		1.0
+	)
+
+
+func sheds_oldest_dose() -> bool:
+	return data.tree_nodes.any(func(node: TreeNodeData) -> bool: return node.sheds_oldest_dose)
+
+
+## Registra o golpe que gasta tinta e devolve quanto ele ganha por ser diferente do anterior.
+func mix_ink(skill: SkillData) -> float:
+	var is_mixed: bool = last_inked != &"" and last_inked != skill.id
+	last_inked = skill.id
+	if not is_mixed:
+		return 1.0
+	return data.tree_nodes.reduce(func(total: float, node: TreeNodeData) -> float: return total * node.mixed_ink_multiplier, 1.0)
+
+
+## Deixa pronto o que espera por isto. Devolve os nós que ainda não estavam.
+func ready_boosts(cause: TreeNodeData.BoostAfter) -> Array[TreeNodeData]:
+	var added: Array[TreeNodeData] = data.tree_nodes.filter(
+		func(node: TreeNodeData) -> bool: return node.boost_after == cause and node not in boosts
+	)
+	boosts.append_array(added)
+	return added
+
+
+## Tira e devolve os que valem para este golpe. A vantagem da flecha torta é só da flecha certa.
+func take_boosts(is_straight_shot: bool) -> Array[TreeNodeData]:
+	var taken: Array[TreeNodeData] = boosts.filter(
+		func(node: TreeNodeData) -> bool: return is_straight_shot or node.boost_after != TreeNodeData.BoostAfter.CROOKED
+	)
+	boosts = boosts.filter(func(node: TreeNodeData) -> bool: return node not in taken)
+	return taken
+
+
+## O nó que o reergue agora, ou null. Vale uma vez por luta.
+func second_wind() -> TreeNodeData:
+	if had_second_wind or not is_alive():
+		return null
+	for node: TreeNodeData in data.tree_nodes:
+		if life < max_life * node.second_wind_life:
+			had_second_wind = true
+			return node
+	return null
+
+
+## Magia que volta porque um inimigo perdeu a vez. Só a primeira vez na luta rende.
+func skip_magic() -> int:
+	if had_skip_magic:
+		return 0
+	had_skip_magic = true
+	return data.tree_nodes.reduce(func(total: int, node: TreeNodeData) -> int: return total + node.magic_on_first_skip, 0)
 
 
 func gauge_cost(skill: SkillData) -> int:
@@ -328,7 +406,8 @@ func age_barrier() -> ActiveBarrier:
 func aim() -> Aim:
 	if steady_shots <= 0 and not _next_is_straight:
 		return Aim.CROOKED
-	return Aim.STRONG if shot_multiplier > 1.0 else Aim.STRAIGHT
+	var is_boosted: bool = boosts.any(func(node: TreeNodeData) -> bool: return node.boost_after == TreeNodeData.BoostAfter.CROOKED)
+	return Aim.STRONG if shot_multiplier > 1.0 or is_boosted else Aim.STRAIGHT
 
 
 ## Sorteia a próxima flecha antes de o jogador escolher, para ele ver como ela sai.
@@ -361,11 +440,14 @@ func strength_of(skill: SkillData) -> float:
 	return value
 
 
-## Quanto os golpes doem a mais por causa dos males, da lembrança, da marmita e da arma.
+## Quanto os golpes doem a mais por causa dos males, da lembrança, da marmita e da arma, ou a menos pela árvore.
 func taken_multiplier() -> float:
 	var value: float = keepsake.taken_multiplier * meal.taken_multiplier * weapon.taken_multiplier
 	for active: ActiveAilment in ailments:
 		value *= active.data.taken_multiplier
+	for node: TreeNodeData in data.tree_nodes:
+		if gauge < node.low_gauge:
+			value *= node.low_gauge_taken
 	return value
 
 

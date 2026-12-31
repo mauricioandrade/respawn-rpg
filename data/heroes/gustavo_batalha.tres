@@ -24,6 +24,10 @@
 [ext_resource type="Resource" path="res://data/skills/o_fiador_fugiu.tres" id="o_fiador_fugiu"]
 [ext_resource type="Resource" path="res://data/dialogues/fusao_o_fiador_fugiu.tres" id="lesson_4"]
 [ext_resource type="Script" path="res://core/combat/weapon_path_data.gd" id="weapon_path"]
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="tree_branch"]
+[ext_resource type="Resource" path="res://data/tree/gustavo_pontaria.tres" id="ramo_pontaria"]
+[ext_resource type="Resource" path="res://data/tree/gustavo_calote.tres" id="ramo_calote"]
+[ext_resource type="Resource" path="res://data/tree/gustavo_fuga.tres" id="ramo_fuga"]
 [ext_resource type="Resource" path="res://data/forge/paths/gustavo_furia.tres" id="furia"]
 [ext_resource type="Resource" path="res://data/forge/paths/gustavo_guarda.tres" id="guarda"]
 [ext_resource type="Resource" path="res://data/forge/paths/gustavo_oficio.tres" id="oficio"]
@@ -86,3 +90,4 @@ gauge = SubResource("gauge")
 fusions = Array[ExtResource("fusion")]([SubResource("fusao"), SubResource("fusao_2"), SubResource("fusao_3"), SubResource("fusao_4")])
 aim = SubResource("mira")
 weapon_paths = Array[ExtResource("weapon_path")]([ExtResource("furia"), ExtResource("guarda"), ExtResource("oficio")])
+tree_branches = Array[ExtResource("tree_branch")]([ExtResource("ramo_pontaria"), ExtResource("ramo_calote"), ExtResource("ramo_fuga")])

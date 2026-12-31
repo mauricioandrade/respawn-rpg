@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/flechada.tres" id="flechada"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_flechada.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/trem_desgovernado.tres" id="trem_desgovernado"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_trem.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/agora_vai.tres" id="agora_vai"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_agora_vai.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_compensacao.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("flechada")
+property = "power"
+multiplier = 1.02
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Flechada"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 2% maior."
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("trem_desgovernado")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Trem Desgovernado"
+short_name = "Trem"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("trem_desgovernado")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("agora_vai")
+property = "steady_shots"
+add = 1.0
+description = "Mira com calma: as próximas 3 flechas vão certas."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Agora Vai, Uai"
+short_name = "Agora Vai"
+icon = ExtResource("icone_3")
+before = "Garante 2 flechas certas."
+after = "Garante 3 flechas certas."
+needed_skill = ExtResource("agora_vai")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Compensação"
+icon = ExtResource("icone_4")
+before = "Flecha torta é só azar."
+after = "A flecha certa logo depois de uma torta sai 20% mais forte."
+boost_after = 3
+boost_multiplier = 1.2
+
+[resource]
+script = ExtResource("1")
+id = &"gustavo_pontaria"
+display_name = "Pontaria"
+color = Color(1.0, 0.827, 0.416, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

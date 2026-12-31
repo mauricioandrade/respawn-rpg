@@ -37,6 +37,48 @@ const BUILDS: Dictionary[StringName, Array] = {
 		[&"invocar", &"lag", &"respira_fundo", &"carry"],
 		[&"espirito_bugado", &"respira_fundo", &"conta_smurf", &"carry"],
 	],
+	&"gustavo": [
+		[&"pega_emprestado", &"flecha_perdida", &"fiador", &"nome_limpo"],
+		[&"pega_emprestado", &"agora_vai", &"fiador", &"passa_o_pix"],
+		[&"pega_emprestado", &"flecha_perdida", &"fiador", &"rolar_a_divida"],
+		[&"agora_vai", &"flecha_perdida", &"fiador", &"fiado"],
+		[&"pega_emprestado", &"flecha_perdida", &"o_fiador_fugiu", &"passa_o_pix"],
+	],
+	&"serginho": [
+		[&"etiqueta", &"vencido", &"preco_congelado", &"fim_de_expediente"],
+		[&"etiqueta", &"leve_3_pague_2", &"preco_congelado", &"fim_de_expediente"],
+		[&"etiqueta", &"pilha_de_refri", &"reposicao", &"fim_de_expediente"],
+		[&"etiqueta", &"pega_no_fundo", &"vencido", &"preco_congelado"],
+		[&"pega_no_fundo", &"vencido", &"reposicao", &"fim_de_expediente"],
+	],
+	&"rael": [
+		[&"serra_quente", &"ferida_aberta", &"deu_match", &"sofrencia"],
+		[&"corte_serrado", &"puxar_a_corda", &"corte_final", &"sofrencia"],
+		[&"corte_serrado", &"textao", &"deu_match", &"sofrencia"],
+		[&"corte_final", &"ferida_aberta", &"deu_match", &"sofrencia"],
+		[&"corte_serrado", &"cantada", &"deu_match", &"corte_final"],
+	],
+	&"mauricio": [
+		[&"arremesso_de_processo", &"pena_perpetua", &"habeas_corpus", &"pena_maxima"],
+		[&"arremesso_de_processo", &"pena_perpetua", &"habeas_corpus", &"sentenca"],
+		[&"intimacao", &"juros_de_mora", &"agravante", &"sentenca"],
+		[&"arremesso_de_processo", &"juros_de_mora", &"habeas_corpus", &"pena_maxima"],
+		[&"arremesso_de_processo", &"pena_perpetua", &"liminar", &"pena_maxima"],
+	],
+	&"anderson": [
+		[&"coquetel_cmyk", &"trocar_cartucho", &"modo_rascunho", &"frente_e_verso"],
+		[&"formula_vermelha", &"trocar_cartucho", &"coquetel_cmyk", &"formula_verde"],
+		[&"formula_vermelha", &"trocar_cartucho", &"formula_verde", &"recarga_pirata"],
+		[&"formula_vermelha", &"trocar_cartucho", &"formula_azul", &"coquetel_cmyk"],
+		[&"formula_vermelha", &"trocar_cartucho", &"coquetel_cmyk", &"frente_e_verso"],
+	],
+	&"pedro": [
+		[&"superset", &"carta_na_manga", &"carga_maxima", &"ate_a_falha"],
+		[&"chuva_de_cartas", &"carta_na_manga", &"carga_maxima", &"ate_a_falha"],
+		[&"mais_uma_repeticao", &"carta_marcada", &"superset", &"ate_a_falha"],
+		[&"embaralhar", &"carta_na_manga", &"superset", &"ate_a_falha"],
+		[&"drop_set", &"carta_na_manga", &"superset", &"ate_a_falha"],
+	],
 }
 
 var _config: CampaignConfig = load("res://data/campaign_config.tres")
@@ -52,6 +94,30 @@ func test_dodo() -> void:
 
 func test_daniel() -> void:
 	_check(&"daniel")
+
+
+func test_gustavo() -> void:
+	_check(&"gustavo")
+
+
+func test_serginho() -> void:
+	_check(&"serginho")
+
+
+func test_rael() -> void:
+	_check(&"rael")
+
+
+func test_mauricio() -> void:
+	_check(&"mauricio")
+
+
+func test_anderson() -> void:
+	_check(&"anderson")
+
+
+func test_pedro() -> void:
+	_check(&"pedro")
 
 
 func _check(id: StringName) -> void:

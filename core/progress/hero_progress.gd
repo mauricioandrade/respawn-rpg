@@ -371,3 +371,5 @@ func _refresh_stats() -> void:
 	stats.skills = carried_skills
 	stats.basic_attack = tree.improved(_base.basic_attack)
 	stats.tree_nodes = tree.lit_nodes()
+	stats.card_skills = tree.improved_cards(_base.deck)
+	tree.improve_sheet(stats)

@@ -109,6 +109,23 @@ func improved(skill: SkillData) -> SkillData:
 	return copy
 
 
+## As cartas cujo golpe algum nó aceso muda.
+func improved_cards(deck: DeckData) -> Dictionary[CardData, SkillData]:
+	var cards: Dictionary[CardData, SkillData] = {}
+	if deck != null:
+		for card: CardData in deck.cards:
+			if improved(card.skill) != card.skill:
+				cards[card] = improved(card.skill)
+	return cards
+
+
+## Muda o que não é de uma habilidade, como o tamanho da barra. Recebe a cópia, nunca a ficha do arquivo.
+func improve_sheet(copy: HeroBattleData) -> void:
+	for node: TreeNodeData in lit_nodes():
+		for change: SkillChange in node.sheet_changes:
+			change.apply_to(copy)
+
+
 func save_to(saved: ProgressSnapshot) -> void:
 	saved.tree = _lit.duplicate()
 

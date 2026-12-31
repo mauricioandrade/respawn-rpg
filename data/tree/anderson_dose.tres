@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/beber_vermelha.tres" id="beber_vermelha"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_beber_vermelha.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/formula_vermelha.tres" id="formula_vermelha"]
+[ext_resource type="Resource" path="res://data/skills/beber_verde.tres" id="beber_verde"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_beber_verde.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/formula_verde.tres" id="formula_verde"]
+[ext_resource type="Resource" path="res://data/skills/frente_e_verso.tres" id="frente_e_verso"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_verso.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_figado.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("beber_vermelha")
+property = "drink:attack_multiplier"
+add = 0.05
+description = "Ataque +55% por 3 turnos."
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Fórmula Vermelha"
+short_name = "Vermelha"
+icon = ExtResource("icone_1")
+before = "Bebida, ataque 50% maior."
+after = "Bebida, ataque 55% maior."
+needed_skill = ExtResource("formula_vermelha")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("beber_verde")
+property = "drink:heal_ratio"
+add = 0.01
+description = "Cura 5% da vida por 3 turnos."
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Fórmula Verde"
+short_name = "Verde"
+icon = ExtResource("icone_2")
+before = "Bebida, cura 4% por turno."
+after = "Bebida, cura 5% por turno."
+needed_skill = ExtResource("formula_verde")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("frente_e_verso")
+property = "curse:hit_multiplier"
+add = -0.05
+description = "Golpe 55% mais fraco, e volta em dobro."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Frente e Verso"
+icon = ExtResource("icone_3")
+before = "O golpe dele sai 50% mais fraco."
+after = "O golpe dele sai 55% mais fraco."
+needed_skill = ExtResource("frente_e_verso")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Fígado de Aço"
+icon = ExtResource("icone_4")
+before = "Beber demais tira tudo e uma ação."
+after = "Beber demais só tira o efeito mais antigo."
+needed_skill = ExtResource("formula_vermelha")
+sheds_oldest_dose = true
+
+[resource]
+script = ExtResource("1")
+id = &"anderson_dose"
+display_name = "Dose"
+color = Color(0.561, 0.863, 0.478, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

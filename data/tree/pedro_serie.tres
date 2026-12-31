@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/mais_uma_repeticao.tres" id="mais_uma_repeticao"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_mais_uma.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/carta_marcada.tres" id="carta_marcada"]
+[ext_resource type="Resource" path="res://data/skills/marcar_vermelha.tres" id="marcar_vermelha"]
+[ext_resource type="Resource" path="res://data/skills/marcar_amarela.tres" id="marcar_amarela"]
+[ext_resource type="Resource" path="res://data/skills/marcar_azul.tres" id="marcar_azul"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_marcada.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/superset.tres" id="superset"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_superset.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_circuito.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("mais_uma_repeticao")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Mais Uma!"
+icon = ExtResource("icone_1")
+before = "Custa 9 de magia."
+after = "Custa 8 de magia."
+needed_skill = ExtResource("mais_uma_repeticao")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("carta_marcada")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="mudanca_2_2"]
+script = ExtResource("change")
+skill = ExtResource("marcar_vermelha")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="mudanca_2_3"]
+script = ExtResource("change")
+skill = ExtResource("marcar_amarela")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="mudanca_2_4"]
+script = ExtResource("change")
+skill = ExtResource("marcar_azul")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Carta Marcada"
+icon = ExtResource("icone_2")
+before = "Custa 3 de magia."
+after = "Custa 2 de magia."
+needed_skill = ExtResource("carta_marcada")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1"), SubResource("mudanca_2_2"), SubResource("mudanca_2_3"), SubResource("mudanca_2_4")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("superset")
+property = "card_strength"
+add = 0.03
+description = "A carta e a próxima, a 83% da força."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Superset"
+icon = ExtResource("icone_3")
+before = "Cartas a 80% da força."
+after = "Cartas a 83% da força."
+needed_skill = ExtResource("superset")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Circuito"
+icon = ExtResource("icone_4")
+before = "A Sequência só acerta todos."
+after = "A carta depois de uma Sequência sai 12% mais forte."
+boost_after = 2
+boost_multiplier = 1.12
+boost_status = &"circuito"
+
+[resource]
+script = ExtResource("1")
+id = &"pedro_serie"
+display_name = "Série"
+color = Color(0.549, 0.784, 1.0, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

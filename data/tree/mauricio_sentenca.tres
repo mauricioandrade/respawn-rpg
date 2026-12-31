@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/arremesso_de_processo.tres" id="arremesso_de_processo"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_processo.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/sentenca.tres" id="sentenca"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_sentenca.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/pena_maxima.tres" id="pena_maxima"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_pena_maxima.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_reincidente.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("arremesso_de_processo")
+property = "power"
+multiplier = 1.07
+
+[sub_resource type="Resource" id="mudanca_1_2"]
+script = ExtResource("change")
+skill = ExtResource("arremesso_de_processo")
+property = "power_per_mark"
+multiplier = 1.07
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Arremesso"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 7% maior."
+needed_skill = ExtResource("arremesso_de_processo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1"), SubResource("mudanca_1_2")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("sentenca")
+property = "power"
+multiplier = 1.08
+
+[sub_resource type="Resource" id="mudanca_2_2"]
+script = ExtResource("change")
+skill = ExtResource("sentenca")
+property = "power_per_mark"
+multiplier = 1.08
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Sentença"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 8% maior."
+needed_skill = ExtResource("sentenca")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1"), SubResource("mudanca_2_2")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("pena_maxima")
+property = "marks_needed"
+add = -1.0
+description = "Pede 9 anos e gasta todos. Derruba quem tem meia vida."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Pena Máxima"
+icon = ExtResource("icone_3")
+before = "Pede 10 anos de Pena."
+after = "Pede 9 anos de Pena."
+needed_skill = ExtResource("pena_maxima")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="mudanca_4_1"]
+script = ExtResource("change")
+skill = ExtResource("sentenca")
+property = "marks"
+add = 2.0
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Reincidente"
+icon = ExtResource("icone_4")
+before = "A Sentença zera a Pena."
+after = "A Sentença deixa 2 anos de Pena."
+needed_skill = ExtResource("sentenca")
+changes = Array[ExtResource("change")]([SubResource("mudanca_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"mauricio_sentenca"
+display_name = "Sentença"
+color = Color(0.788, 0.627, 1.0, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

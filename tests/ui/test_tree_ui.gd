@@ -1,7 +1,7 @@
 extends GutTest
 ## A tela da árvore: acender, refazer, o que fica escondido e se tudo cabe.
 
-const HEROES: Array[String] = ["binga", "dodo", "daniel"]
+const HEROES: Array[String] = ["binga", "dodo", "daniel", "gustavo", "serginho", "rael", "mauricio", "anderson", "pedro"]
 
 var _screen: TreeUI
 var _tree: SkillTree
@@ -131,8 +131,13 @@ func test_improved_descriptions_fit(id: String = use_parameters(HEROES)) -> void
 
 
 func test_the_campfire_only_offers_the_tree_to_who_has_one() -> void:
-	for case: Array in [["binga", 5], ["pedro", 4]]:
-		GameState.begin(load("res://data/heroes/%s.tres" % case[0]), load("res://data/modes/aventura.tres"))
+	for case: Array in [["binga", 5], ["pedro", 5], ["", 4]]:
+		var hero: HeroData = load("res://data/heroes/%s.tres" % (case[0] if case[0] != "" else "pedro"))
+		if case[0] == "":
+			hero = hero.duplicate()
+			hero.battle = hero.battle.duplicate()
+			hero.battle.tree_branches = [] as Array[TreeBranchData]
+		GameState.begin(hero, load("res://data/modes/aventura.tres"))
 		var menu: CampfireMenu = (load("res://scenes/ui/campfire_menu.tscn") as PackedScene).instantiate()
 		add_child_autofree(menu)
 		menu.open()

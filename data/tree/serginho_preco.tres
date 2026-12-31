@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/etiqueta.tres" id="etiqueta"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_etiqueta.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/leve_3_pague_2.tres" id="leve_3_pague_2"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_leve3.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/preco_congelado.tres" id="preco_congelado"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_congelado.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_leve_dois.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("etiqueta")
+property = "magic_cost"
+add = -1.0
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Etiqueta"
+icon = ExtResource("icone_1")
+before = "Custa 4 de magia."
+after = "Custa 3 de magia."
+needed_skill = ExtResource("etiqueta")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("leve_3_pague_2")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Leve 3 Pague 2"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("leve_3_pague_2")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("preco_congelado")
+property = "curse:taken_multiplier"
+add = 0.1
+description = "Golpes no alvo doem 60% a mais. 2 turnos."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Preço Congelado"
+short_name = "Congelado"
+icon = ExtResource("icone_3")
+before = "Golpes no alvo doem 50% a mais."
+after = "Golpes no alvo doem 60% a mais."
+needed_skill = ExtResource("preco_congelado")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Leve Dois"
+icon = ExtResource("icone_4")
+before = "A Etiqueta vale para um golpe."
+after = "A Etiqueta vale para dois. O segundo dói 50% a mais."
+needed_skill = ExtResource("etiqueta")
+second_consumed_multiplier = 1.5
+
+[resource]
+script = ExtResource("1")
+id = &"serginho_preco"
+display_name = "Preço"
+color = Color(1.0, 0.827, 0.416, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

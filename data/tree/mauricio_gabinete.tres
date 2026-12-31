@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_toga.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/habeas_corpus.tres" id="habeas_corpus"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_habeas.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/liminar.tres" id="liminar"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_liminar.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_recesso.png" id="icone_4"]
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Mais Magia"
+icon = ExtResource("icone_1")
+before = "Magia máxima de sempre."
+after = "1 de magia máxima a mais."
+magic_change = 1
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("habeas_corpus")
+property = "heal_ratio"
+add = 0.02
+description = "Tira os males e recupera 20% da vida."
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Habeas Corpus"
+icon = ExtResource("icone_2")
+before = "Cura 18% da vida."
+after = "Cura 20% da vida."
+needed_skill = ExtResource("habeas_corpus")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("liminar")
+property = "heal_ratio"
+add = 0.03
+description = "Tira os males, cura 13% e intima todos."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Liminar"
+icon = ExtResource("icone_3")
+before = "Cura 10% da vida."
+after = "Cura 13% da vida."
+needed_skill = ExtResource("liminar")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Recesso"
+icon = ExtResource("icone_4")
+before = "Inimigo que perde a vez não rende nada."
+after = "A primeira vez que um inimigo perde a vez devolve 6 de magia."
+magic_on_first_skip = 6
+
+[resource]
+script = ExtResource("1")
+id = &"mauricio_gabinete"
+display_name = "Gabinete"
+color = Color(0.561, 0.863, 0.478, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

@@ -1,0 +1,90 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/corte_final.tres" id="corte_final"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_corte_final.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/pe_na_bunda.tres" id="pe_na_bunda"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_bunda.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/ferida_aberta.tres" id="ferida_aberta"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_ferida.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_profundo.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("corte_final")
+property = "power"
+multiplier = 1.08
+
+[sub_resource type="Resource" id="mudanca_1_2"]
+script = ExtResource("change")
+skill = ExtResource("corte_final")
+property = "power_per_mark"
+multiplier = 1.08
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Corte Final"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 8% maior."
+needed_skill = ExtResource("corte_final")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1"), SubResource("mudanca_1_2")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("pe_na_bunda")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="mudanca_2_2"]
+script = ExtResource("change")
+skill = ExtResource("pe_na_bunda")
+property = "power_per_mark"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Pé na Bunda"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("pe_na_bunda")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1"), SubResource("mudanca_2_2")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("ferida_aberta")
+property = "curse:turns"
+add = 1.0
+description = "As marcas não somem por 4 turnos."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Ferida Aberta"
+icon = ExtResource("icone_3")
+before = "Dura 3 turnos."
+after = "Dura 4 turnos."
+needed_skill = ExtResource("ferida_aberta")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="ficha_4_1"]
+script = ExtResource("change")
+property = "marks:maximum"
+add = 1.0
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Corte Profundo"
+icon = ExtResource("icone_4")
+before = "O inimigo aguenta até 5 marcas."
+after = "O inimigo aguenta até 6 marcas."
+sheet_changes = Array[ExtResource("change")]([SubResource("ficha_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"rael_ferida"
+display_name = "Ferida"
+color = Color(1.0, 0.478, 0.416, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

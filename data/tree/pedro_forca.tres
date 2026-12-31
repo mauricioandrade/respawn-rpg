@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/carta_vermelha.tres" id="carta_vermelha"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_vermelha.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/chuva_de_cartas.tres" id="chuva_de_cartas"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_chuva.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/carga_maxima.tres" id="carga_maxima"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_halter.png" id="icone_3"]
+[ext_resource type="Resource" path="res://data/skills/jogar_carta.tres" id="jogar_carta"]
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_recorde.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("carta_vermelha")
+property = "power"
+multiplier = 1.04
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Carta Vermelha"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 4% maior."
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("chuva_de_cartas")
+property = "card_strength"
+add = 0.05
+description = "A mão toda de uma vez, a 75% da força."
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Chuva de Cartas"
+short_name = "Chuva"
+icon = ExtResource("icone_2")
+before = "Cartas a 70% da força."
+after = "Cartas a 75% da força."
+needed_skill = ExtResource("chuva_de_cartas")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("carga_maxima")
+property = "exposure"
+add = -0.05
+description = "Carta +50%, sofre +10%. Não gasta ação."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Carga Máxima"
+icon = ExtResource("icone_3")
+before = "Recebe 15% a mais de dano."
+after = "Recebe 10% a mais de dano."
+needed_skill = ExtResource("carga_maxima")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="mudanca_4_1"]
+script = ExtResource("change")
+skill = ExtResource("jogar_carta")
+description = "3 iguais: vale 2,2. 3 cores: acerta todos."
+
+[sub_resource type="Resource" id="ficha_4_1"]
+script = ExtResource("change")
+property = "deck:same_multiplier"
+add = 0.2
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Recorde Pessoal"
+short_name = "Recorde"
+icon = ExtResource("icone_4")
+before = "A terceira carta da Trinca sai em dobro."
+after = "A terceira carta da Trinca sai 2,2 vezes mais forte."
+sheet_changes = Array[ExtResource("change")]([SubResource("ficha_4_1")])
+changes = Array[ExtResource("change")]([SubResource("mudanca_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"pedro_forca"
+display_name = "Força"
+color = Color(1.0, 0.478, 0.416, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

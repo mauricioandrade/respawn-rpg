@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/cantada.tres" id="cantada"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_cantada.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/sofrencia.tres" id="sofrencia"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_sofrencia.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/textao.tres" id="textao"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_textao.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_superacao.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("cantada")
+property = "curse:hit_multiplier"
+add = -0.05
+description = "Leva um fora. O golpe dele sai 40% mais fraco."
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Cantada"
+icon = ExtResource("icone_1")
+before = "Golpe dele 35% mais fraco."
+after = "Golpe dele 40% mais fraco."
+needed_skill = ExtResource("cantada")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("sofrencia")
+property = "life_steal"
+add = 0.05
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Sofrência"
+icon = ExtResource("icone_2")
+before = "Devolve 25% do dano em vida."
+after = "Devolve 30% do dano em vida."
+needed_skill = ExtResource("sofrencia")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("textao")
+property = "curse:hit_multiplier"
+add = -0.05
+description = "Marcas não somem. Bate 30% mais fraco."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Textão"
+icon = ExtResource("icone_3")
+before = "Golpe dele 25% mais fraco."
+after = "Golpe dele 30% mais fraco."
+needed_skill = ExtResource("textao")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Superação"
+icon = ExtResource("icone_4")
+before = "Abaixo de metade da vida, só sofre."
+after = "Uma vez por luta, abaixo de metade da vida, cura 5% e enche a Rotação."
+second_wind_life = 0.5
+second_wind_heal = 0.05
+
+[resource]
+script = ExtResource("1")
+id = &"rael_coracao"
+display_name = "Coração"
+color = Color(1.0, 0.604, 0.784, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

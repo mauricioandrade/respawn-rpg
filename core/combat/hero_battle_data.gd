@@ -35,6 +35,13 @@ extends Resource
 @export var tree_branches: Array[TreeBranchData] = []
 ## Os nós que ele acendeu. Quem põe é o progresso.
 @export var tree_nodes: Array[TreeNodeData] = []
+## O golpe das cartas que a árvore melhorou. As outras seguem com o delas.
+@export var card_skills: Dictionary[CardData, SkillData] = {}
+
+
+## O golpe que esta carta dá na mão dele.
+func card_skill(card: CardData) -> SkillData:
+	return card_skills.get(card, card.skill)
 
 
 ## O que as peças somam na cura dos itens.

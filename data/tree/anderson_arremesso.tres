@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/arremessar_vermelha.tres" id="arremessar_vermelha"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_arremessar.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/formula_vermelha.tres" id="formula_vermelha"]
+[ext_resource type="Resource" path="res://data/skills/tinta_preta.tres" id="tinta_preta"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_preta.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/impressao_em_lote.tres" id="impressao_em_lote"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_lote.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_mistura.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("arremessar_vermelha")
+property = "power"
+multiplier = 1.04
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Fórmula Vermelha"
+short_name = "Vermelha"
+icon = ExtResource("icone_1")
+before = "Arremessada, dano de sempre."
+after = "Arremessada, dano 4% maior."
+needed_skill = ExtResource("formula_vermelha")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("tinta_preta")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Tinta Preta"
+icon = ExtResource("icone_2")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("tinta_preta")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("impressao_em_lote")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Impressão em Lote"
+short_name = "Em Lote"
+icon = ExtResource("icone_3")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("impressao_em_lote")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Mistura Instável"
+short_name = "Mistura"
+icon = ExtResource("icone_4")
+before = "Trocar de fórmula não muda o dano."
+after = "Arremessar uma fórmula diferente da anterior dói 7% a mais."
+needed_skill = ExtResource("formula_vermelha")
+mixed_ink_multiplier = 1.07
+
+[resource]
+script = ExtResource("1")
+id = &"anderson_arremesso"
+display_name = "Arremesso"
+color = Color(1.0, 0.478, 0.416, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/corte_serrado.tres" id="corte_serrado"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_serrado.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/puxar_a_corda.tres" id="puxar_a_corda"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_corda.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/churrasco_de_domingo.tres" id="churrasco_de_domingo"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_churrasco.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_motor.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("corte_serrado")
+property = "power"
+multiplier = 1.08
+
+[sub_resource type="Resource" id="mudanca_1_2"]
+script = ExtResource("change")
+skill = ExtResource("corte_serrado")
+property = "power_per_gauge"
+multiplier = 1.08
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Corte Serrado"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 8% maior."
+needed_skill = ExtResource("corte_serrado")
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1"), SubResource("mudanca_1_2")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("puxar_a_corda")
+property = "exposure"
+multiplier = 0.0
+description = "Rotação no máximo."
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Puxar a Corda"
+icon = ExtResource("icone_2")
+before = "Recebe 5% a mais de dano no turno."
+after = "Não o deixa mais exposto."
+needed_skill = ExtResource("puxar_a_corda")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("churrasco_de_domingo")
+property = "power"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="mudanca_3_2"]
+script = ExtResource("change")
+skill = ExtResource("churrasco_de_domingo")
+property = "power_per_gauge"
+multiplier = 1.1
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Churrasco"
+icon = ExtResource("icone_3")
+before = "Dano de sempre."
+after = "Dano 10% maior."
+needed_skill = ExtResource("churrasco_de_domingo")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1"), SubResource("mudanca_3_2")])
+
+[sub_resource type="Resource" id="mudanca_4_1"]
+script = ExtResource("change")
+skill = ExtResource("corte_serrado")
+property = "gauge_gain"
+add = 1.0
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Motor Quente"
+icon = ExtResource("icone_4")
+before = "Corte Serrado zera a Rotação."
+after = "Corte Serrado deixa 1 de Rotação."
+needed_skill = ExtResource("corte_serrado")
+changes = Array[ExtResource("change")]([SubResource("mudanca_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"rael_motor"
+display_name = "Motor"
+color = Color(1.0, 0.553, 0.353, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

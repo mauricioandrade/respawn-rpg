@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/flechada.tres" id="flechada"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_abate.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/fiado.tres" id="fiado"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_fiado.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/fiador.tres" id="fiador"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_fiador.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_praca.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("flechada")
+property = "gauge_gain"
+add = -2.0
+description = "Segue a mira e abate 14 da Dívida."
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Flecha Paga"
+icon = ExtResource("icone_1")
+before = "Flechada abate 12 da Dívida."
+after = "Flechada abate 14 da Dívida."
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("fiado")
+property = "gauge_gain"
+add = -5.0
+description = "A próxima sai sem gastar magia. Dívida +25. Não gasta ação."
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Fiado"
+icon = ExtResource("icone_2")
+before = "Soma 30 de Dívida."
+after = "Soma 25 de Dívida."
+needed_skill = ExtResource("fiado")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("fiador")
+property = "barrier:turns"
+add = 1.0
+description = "4 turnos: metade do dano vira Dívida."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Fiador"
+icon = ExtResource("icone_3")
+before = "Dura 3 turnos."
+after = "Dura 4 turnos."
+needed_skill = ExtResource("fiador")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Nome na Praça"
+icon = ExtResource("icone_4")
+before = "Dever pouco não muda nada."
+after = "Com menos de 30 de Dívida, recebe 3% menos dano."
+low_gauge = 30
+low_gauge_taken = 0.97
+
+[resource]
+script = ExtResource("1")
+id = &"gustavo_fuga"
+display_name = "Fuga"
+color = Color(0.549, 0.784, 1.0, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

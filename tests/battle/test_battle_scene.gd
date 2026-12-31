@@ -863,3 +863,48 @@ func test_a_cool_head_keeps_playing() -> void:
 	assert_eq(scene.battle.turn, 2)
 	assert_eq(scene.battle.actions_left, 1)
 	assert_eq(interface.status._actions, 1)
+
+
+func test_the_collectors_hit_the_enemy_on_screen() -> void:
+	var scene: BattleScene = await _open_specialist(&"gustavo", 1, "passa_o_pix", [_enemy("lobo_cinzento", 3000.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	scene.battle.hero.gauge = 90
+	var loan: SkillData = GameState.progress.tree.improved(load("res://data/skills/pega_emprestado.tres"))
+	scene.battle.hero.data.skills.append(loan)
+	interface.menu._choose(BattleAction.use_skill(loan))
+	await _menu(interface.menu)
+	assert_lt(scene.battle.enemies[0].life, scene.battle.enemies[0].max_life)
+	assert_almost_eq(scene._enemy_life[0], scene.battle.enemies[0].life, 0.01, "a barra na tela acompanha")
+
+
+func test_hiding_shows_the_surprise_on_the_hero() -> void:
+	var scene: BattleScene = await _open_specialist(&"serginho", 2, "pilha_de_refri", [_enemy("lobo_cinzento", 3000.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	var hide: SkillData = GameState.progress.tree.improved(load("res://data/skills/pega_no_fundo.tres"))
+	scene.battle.hero.data.skills.append(hide)
+	interface.menu._choose(BattleAction.use_skill(hide))
+	await _menu(interface.menu)
+	assert_true(scene._hero_unit.has_status(&"saiu_do_nada"))
+	interface.menu._choose(BattleAction.use_skill(scene.battle.hero.data.basic_attack, 0))
+	await _menu(interface.menu)
+	assert_false(scene._hero_unit.has_status(&"saiu_do_nada"))
+
+
+func test_the_second_wind_plays_on_screen() -> void:
+	var scene: BattleScene = await _open_specialist(&"rael", 2, "corte_final", [_enemy("lobo_cinzento", 3000.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	scene.battle.hero.life = scene.battle.hero.max_life * 0.4
+	for i: int in 2:
+		interface.menu._choose(BattleAction.defend())
+		await _menu(interface.menu)
+	assert_true(scene.battle.hero.had_second_wind)
+	assert_almost_eq(interface.status._values[2].x, float(scene.battle.hero.gauge), 0.01)
+
+
+## Barras e tintas maiores cabem no painel.
+func test_bigger_bars_fit_the_panel() -> void:
+	var scene: BattleScene = await _open_specialist(&"anderson", 2, "coquetel_cmyk", [_enemy("lobo_cinzento", 3000.0)])
+	var status: BattleStatus = (scene.get_node("BattleUI") as BattleUI).status
+	var each: float = scene.battle.hero.data.lab.maximum * 7.0
+	assert_eq(status._inks, [3, 3, 3] as Array[int])
+	assert_lte(BattleStatus.BAR_X + 2.0 * (each + 5.0) + each, 168.0)

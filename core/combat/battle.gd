@@ -364,6 +364,7 @@ func _finish_turn() -> void:
 		if enemies[i].starts_talk():
 			_emit(BattleEvent.Type.TALK, BattleEvent.HERO, i)
 	_ailments_hurt()
+	_catch_breath()
 	_drinks_work()
 	var barrier: ActiveBarrier = hero.age_barrier()
 	if barrier != null:
@@ -388,6 +389,11 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	_pay_magic(skill)
 	_change_gauge(skill.gauge_gain - gauge_spent + gauge_kept)
 	_spend_inks(skill)
+	if _deals_damage(skill, extra_power):
+		if not skill.ink_cost.is_empty():
+			multiplier *= hero.mix_ink(skill)
+		if not is_crooked:
+			multiplier *= _spend_boosts(skill.follows_aim)
 	# Antes de escolher os alvos: o fogo pode trazer alguém do fundo.
 	_change_floor(skill.floor_effect)
 	var targets: Array[int] = _targets_of(skill, target)
@@ -423,6 +429,7 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		hero.evasion = skill.evasion + skill.evasion_per_gauge * hero.gauge
 		if skill.evasion < 1.0:
 			hero.evasion = maxf(0.0, hero.evasion - hero.weapon.evasion_cut)
+		_ready_boosts(TreeNodeData.BoostAfter.HIDING)
 	hero.exposure = maxf(hero.exposure, skill.exposure)
 	if is_crooked:
 		var hit: int = ricochet_target(target)
@@ -431,7 +438,7 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		targets = [hit]
 		_emit(BattleEvent.Type.RICOCHET, BattleEvent.HERO, hit)
 	if skill.bounces > 0:
-		_bounce(skill, target, extra_power)
+		_bounce(skill, target, multiplier, extra_power)
 		return
 	for index: int in targets:
 		_strike(skill, index, multiplier, extra_power)
@@ -441,12 +448,34 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		if outcome != Outcome.ONGOING:
 			return
 	if skill.follows_aim:
+		if is_crooked:
+			_ready_boosts(TreeNodeData.BoostAfter.CROOKED)
 		hero.spend_shot(_rng)
 		_announce_aim()
 	elif skill.steady_shots > 0:
 		hero.steady(skill)
 		_announce_aim()
 	_charge_full_gauge()
+
+
+func _deals_damage(skill: SkillData, extra_power: float) -> bool:
+	var is_attack: bool = skill.scope != SkillData.Scope.HERO and skill.card_use == SkillData.CardUse.NONE
+	return is_attack and skill.power + skill.power_per_mark + skill.own_missing_life_power + extra_power > 0.0
+
+
+func _ready_boosts(cause: TreeNodeData.BoostAfter) -> void:
+	for node: TreeNodeData in hero.ready_boosts(cause):
+		if node.boost_status != &"":
+			_emit(BattleEvent.Type.BOOST_ADDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, node.boost_status)
+
+
+func _spend_boosts(is_straight_shot: bool) -> float:
+	var multiplier: float = 1.0
+	for node: TreeNodeData in hero.take_boosts(is_straight_shot):
+		multiplier *= node.boost_multiplier
+		if node.boost_status != &"":
+			_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, node.boost_status)
+	return multiplier
 
 
 func _call_summons(skill: SkillData) -> void:
@@ -458,14 +487,14 @@ func _call_summons(skill: SkillData) -> void:
 
 
 # Cada pulo procura o próximo de pé. Sozinho, o mesmo inimigo leva todos.
-func _bounce(skill: SkillData, target: int, extra_power: float) -> void:
+func _bounce(skill: SkillData, target: int, multiplier: float, extra_power: float) -> void:
 	for jump: int in skill.bounces:
 		if jump > 0:
 			target = ricochet_target(target)
 			if not can_reach(target):
 				return
 			_emit(BattleEvent.Type.RICOCHET, BattleEvent.HERO, target)
-		_strike(skill, target, 1.0, extra_power)
+		_strike(skill, target, multiplier, extra_power)
 		if outcome != Outcome.ONGOING:
 			return
 
@@ -480,7 +509,7 @@ func _remember(skill: SkillData) -> void:
 	var is_card: bool = skill.card_use in [
 		SkillData.CardUse.PLAY, SkillData.CardUse.REPEAT, SkillData.CardUse.PLAY_NEXT, SkillData.CardUse.PLAY_WITH_SLEEVE
 	]
-	hero.last_skill = hero.hand.last_played.skill if is_card else skill
+	hero.last_skill = hero.data.card_skill(hero.hand.last_played) if is_card else skill
 	hero.last_skill_damage = _dealt
 
 
@@ -551,6 +580,12 @@ func _drink(drink: DrinkData) -> void:
 			_emit(BattleEvent.Type.DRINK_ADDED, BattleEvent.HERO, BattleEvent.HERO, 1.0, drink.status)
 		return
 	if hero.doses() < hero.dose_limit():
+		_add_dose(ActiveDrink.new(drink))
+		return
+	if hero.sheds_oldest_dose():
+		var oldest: ActiveDrink = hero.drinks[hero.drinks.find_custom(func(dose: ActiveDrink) -> bool: return not dose.is_extra)]
+		hero.drinks.erase(oldest)
+		_end_dose(oldest)
 		_add_dose(ActiveDrink.new(drink))
 		return
 	_emit(BattleEvent.Type.OVERDOSE)
@@ -654,16 +689,22 @@ func _play_card(card: CardData, target: int, card_strength: float) -> void:
 		BattleEvent.Type.CARD_PLAYED, BattleEvent.HERO,
 		BattleEvent.ALL_ENEMIES if hits_all else target, combo, card.id
 	)
-	_change_magic(roundi(card.skill.magic_restored * strength))
+	var skill: SkillData = hero.data.card_skill(card)
+	_change_magic(roundi(skill.magic_restored * strength))
+	if combo == CardHand.Combo.ALL_SAME and skill.heal_on_same > 0.0 and hero.life < hero.max_life:
+		_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * skill.heal_on_same))
+	card_strength *= _spend_boosts(false)
 	if hero.charge != null:
 		card_strength *= hero.charge.next_card_multiplier
 		_emit(BattleEvent.Type.BOOST_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, hero.charge.hero_status)
 		hero.charge = null
 	for i: int in enemies.size():
 		if can_reach(i) and (hits_all or i == target):
-			_strike(card.skill, i, strength * card_strength, 0.0, strength)
+			_strike(skill, i, strength * card_strength, 0.0, strength)
 			if outcome != Outcome.ONGOING:
 				return
+	if hits_all:
+		_ready_boosts(TreeNodeData.BoostAfter.SEQUENCE)
 
 
 func _announce_aim() -> void:
@@ -679,6 +720,10 @@ func _charge_full_gauge() -> void:
 	hero.take_damage(charged)
 	_emit(BattleEvent.Type.LIFE_CHARGED, BattleEvent.HERO, BattleEvent.HERO, charged)
 	_change_gauge(gauge.value_after_charge - hero.gauge)
+	var target: int = _first_reachable()
+	if hero.charge_power() > 0.0 and target >= 0:
+		var damage: float = _calculator.calculate(hero.charge_power(), hero.attack(), enemies[target].defense())
+		_hurt_enemy(target, damage * cover_of(target), BattleEvent.Type.CHARGE_HURT)
 
 
 func _targets_of(skill: SkillData, target: int) -> Array[int]:
@@ -712,12 +757,17 @@ func _strike(
 		_spend_marks(target)
 	var element: float = 1.0
 	if skill.consumed_status != &"" and skill.consumed_status in enemy.statuses:
-		element = skill.consumed_multiplier + hero.weapon.consumed_bonus
-		if hero.spares_status(skill) and not enemy.was_spared:
+		var is_worn: bool = skill.consumed_status in enemy.worn_statuses
+		element = hero.second_consumed_multiplier() if is_worn else skill.consumed_multiplier + hero.weapon.consumed_bonus
+		if hero.second_consumed_multiplier() > 0.0 and not is_worn:
+			enemy.worn_statuses.append(skill.consumed_status)
+			_emit(BattleEvent.Type.STATUS_SPARED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
+		elif hero.spares_status(skill) and not enemy.was_spared:
 			enemy.was_spared = true
 			_emit(BattleEvent.Type.STATUS_SPARED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
 		else:
 			enemy.statuses.erase(skill.consumed_status)
+			enemy.worn_statuses.erase(skill.consumed_status)
 			_emit(BattleEvent.Type.STATUS_REMOVED, BattleEvent.HERO, target, 0.0, skill.consumed_status)
 		if enemy.break_shell(skill.consumed_status):
 			_emit(BattleEvent.Type.SHELL_BROKEN, BattleEvent.HERO, target)
@@ -754,6 +804,7 @@ func _spend_marks(target: int) -> void:
 
 
 func _add_status(target: int, status: StringName) -> void:
+	enemies[target].worn_statuses.erase(status)
 	if status != &"" and status not in enemies[target].statuses:
 		enemies[target].statuses.append(status)
 		_emit(BattleEvent.Type.STATUS_ADDED, BattleEvent.HERO, target, 0.0, status)
@@ -957,6 +1008,18 @@ func _enemies_attack() -> void:
 			_end_hit_curses(i, life_before - hero.life)
 		if outcome != Outcome.ONGOING:
 			return
+		_catch_breath()
+
+
+# A árvore o reergue uma vez por luta, quando a vida cai demais.
+func _catch_breath() -> void:
+	var node: TreeNodeData = hero.second_wind()
+	if node == null:
+		return
+	_emit(BattleEvent.Type.SECOND_WIND)
+	_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * node.second_wind_heal))
+	if hero.data.gauge != null:
+		_change_gauge(hero.data.gauge.maximum)
 
 
 # A peça guardada para esta hora acende uma vez e acaba.
@@ -976,6 +1039,7 @@ func _enemy_attacks(index: int) -> bool:
 	if enemy.blocked != SkillData.IntentEffect.NONE:
 		enemy.skip_turn()
 		_emit(BattleEvent.Type.TURN_SKIPPED, index, index)
+		_change_magic(hero.skip_magic())
 		return false
 	var move: EnemyMoveData = enemy.intent()
 	enemy.advance_intent()
@@ -1134,6 +1198,7 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float, life_share: float)
 	var shelter: float = hero.shelter(_config.defend_multiplier)
 	var protection: float = hero.summon_protection()
 	protection *= shelter * (1.0 + hero.exposure) * hero.taken_multiplier() * enemies[index].hit_multiplier()
+	protection *= hero.weight_of_marks(enemies[index].marks)
 	var damage: float = 0.0
 	if move.life_ratio > 0.0:
 		damage = life_share * _mode.enemy_damage_multiplier * protection
@@ -1144,6 +1209,9 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float, life_share: float)
 	hero.take_damage(damage)
 	_emit(BattleEvent.Type.DAMAGE, index, BattleEvent.HERO, damage)
 	_owe_what_was_held(damage, shelter)
+	# Quem veio cobrar pode ter derrubado quem batia.
+	if not enemies[index].is_alive():
+		return 0.0
 	if move.drain > 0.0:
 		_heal_enemy(index, damage * move.drain)
 	# Quem acabou de perder um turno não perde o seguinte.
@@ -1176,7 +1244,7 @@ func _owe_what_was_held(damage: float, shelter: float) -> void:
 
 # Uma vez por vez do inimigo: o golpe a mais dos chefes não queima de novo.
 func _burn_on_barrier(index: int, blow: float) -> void:
-	if hero.barrier == null or not hero.is_alive():
+	if hero.barrier == null or not hero.is_alive() or not enemies[index].is_alive():
 		return
 	var barrier: BarrierData = hero.barrier.data
 	_change_gauge(barrier.gauge_per_hit)

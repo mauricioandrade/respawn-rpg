@@ -123,6 +123,8 @@ enum CardUse {
 @export var next_card: CardData
 ## Força da próxima carta jogada (1.5 = 50% a mais).
 @export var next_card_multiplier: float = 1.0
+## Para o golpe de uma carta: parte da vida que volta quando ela fecha três iguais.
+@export var heal_on_same: float
 
 @export_group("Mira")
 ## O golpe sai certo ou torto conforme a mira do herói.

@@ -172,7 +172,7 @@ func _show_cards(skill: SkillData) -> void:
 	for place: int in places:
 		var card: CardData = hand.at(place)
 		var text: String = "Manga: " + card.display_name if place == CardHand.SLEEVE else card.display_name
-		var details: String = card.skill.description
+		var details: String = _battle.hero.data.card_skill(card).description
 		var pick: Callable = _choose.bind(BattleAction.use_skill(skill, 0, place))
 		if plays:
 			var combo: CardHand.Combo = hand.combo_with(card)

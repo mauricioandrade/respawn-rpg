@@ -55,44 +55,44 @@ Em cada célula, o que o nó faz. "+10%" é sempre sobre a força atual da habil
 ### Gustavo Grobau
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Pontaria** | Flechada +5% | Trem Desgovernado +10% | Agora Vai garante 3 flechas, e não 2 | **Compensação:** a flecha certa logo depois de uma torta sai 20% mais forte |
-| **Calote** | Pega Emprestado soma 30 de Dívida, e não 35 | Passa o Pix +10% | Rolar a Dívida +10% | **Briga de Agiota:** quando eles vêm cobrar, também batem no inimigo |
-| **Fuga** | Flechada abate 14 de Dívida, e não 12 | Fiado soma 25 de Dívida, e não 30 | Fiador dura 4 turnos, e não 3 | **Nome na Praça:** com menos de 30 de Dívida, recebe 8% menos dano |
+| **Pontaria** | Flechada +2% | Trem Desgovernado +10% | Agora Vai garante 3 flechas, e não 2 | **Compensação:** a flecha certa logo depois de uma torta sai 20% mais forte |
+| **Calote** | Pega Emprestado +2% | Passa o Pix +3% | Rolar a Dívida +10% | **Briga de Agiota:** quando eles vêm cobrar, também batem no inimigo |
+| **Fuga** | Flecha Paga: a Flechada abate 14 de Dívida, e não 12 | Fiado soma 25 de Dívida, e não 30 | Fiador dura 4 turnos, e não 3 | **Nome na Praça:** com menos de 30 de Dívida, recebe 3% menos dano |
 
 ### Serginho
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Preço** | Etiqueta custa menos magia | Leve 3 Pague 2 +10% | Preço Congelado vale 60%, e não 50% | **Leve Dois:** a Etiqueta vale para dois golpes; o segundo dói 40% a mais |
-| **Estoque** | Pilha de Refri +10% | Guarda até 7 latas, e não 6 | Reposição custa menos magia | **Sobra de Caixa:** Pilha de Refri devolve 2 latas |
-| **Corredor** | Pega no Fundo escapa de 38%, e não 35% | Vencido custa 2 latas, e não 3 | Pega no Fundo dá 3 latas, e não 2 | **Saiu do Nada:** o primeiro golpe depois de se esconder sai 25% mais forte |
+| **Preço** | Etiqueta custa 3 de magia, e não 4 | Leve 3 Pague 2 +10% | Preço Congelado vale 60%, e não 50% | **Leve Dois:** a Etiqueta vale para dois golpes; o segundo dói 50% a mais |
+| **Estoque** | Pilha de Refri +15% | Guarda até 7 latas, e não 6 | Reposição custa 13 de magia, e não 16 | **Sobra de Caixa:** Pilha de Refri devolve 2 latas |
+| **Corredor** | Pega no Fundo escapa de 38%, e não 35% | Vencido custa 2 latas, e não 3 | Mãos Cheias: Pega no Fundo dá 3 latas, e não 2 | **Saiu do Nada:** o primeiro golpe depois de se esconder sai 25% mais forte |
 
 ### Rael
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
 | **Motor** | Corte Serrado +8% | Puxar a Corda não o deixa mais exposto | Churrasco de Domingo +10% | **Motor Quente:** Corte Serrado deixa 1 de Rotação |
 | **Ferida** | Corte Final +8% | Pé na Bunda +10% | Ferida Aberta dura 4 turnos, e não 3 | **Corte Profundo:** o inimigo aguenta até 6 marcas, e não 5 |
-| **Coração** | Cantada enfraquece 40%, e não 35% | Sofrência devolve 30% do dano, e não 25% | Textão enfraquece 30%, e não 25% | **Superação:** uma vez por luta, ao cair abaixo de metade da vida, cura 8% e a Rotação vai ao máximo |
+| **Coração** | Cantada enfraquece 40%, e não 35% | Sofrência devolve 30% do dano, e não 25% | Textão enfraquece 30%, e não 25% | **Superação:** uma vez por luta, abaixo de metade da vida, cura 5% e a Rotação vai ao máximo |
 
 ### Mauricio Joker
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Sentença** | Arremesso +10% | Sentença +8% | Pena Máxima pede 9 anos, e não 10 | **Reincidente:** a Sentença deixa 2 anos de Pena |
-| **Processo** | Intimação +10% | Agravante dura 4 turnos, e não 3 | Juros de Mora duram 5 turnos, e não 4 | **Peso na Consciência:** quem tem 8 anos ou mais bate 8% mais fraco |
-| **Gabinete** | 2 de magia máxima a mais | Habeas Corpus cura 22%, e não 18% | Liminar cura 13%, e não 10% | **Recesso:** a primeira vez na luta que um inimigo perde a vez devolve 6 de magia |
+| **Sentença** | Arremesso +7% | Sentença +8% | Pena Máxima pede 9 anos, e não 10 | **Reincidente:** a Sentença deixa 2 anos de Pena |
+| **Processo** | Intimação +10% | Agravante dura 4 turnos, e não 3 | Juros de Mora duram 5 turnos, e não 4 | **Peso na Consciência:** quem tem 8 anos ou mais bate 4% mais fraco |
+| **Gabinete** | 1 de magia máxima a mais | Habeas Corpus cura 20%, e não 18% | Liminar cura 13%, e não 10% | **Recesso:** a primeira vez na luta que um inimigo perde a vez devolve 6 de magia |
 
 ### Anderson Cagnin
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Arremesso** | Vermelha arremessada +8% | Tinta Preta +10% | Impressão em Lote +10% | **Mistura Instável:** fórmula arremessada diferente da anterior sai 15% mais forte |
-| **Dose** | Vermelha bebida dura 4 turnos, e não 3 | Verde bebida cura 5% por turno, e não 4% | Frente e Verso segura 5% a mais | **Fígado de Aço:** no efeito que passaria do limite, só o mais antigo some, sem perder a ação |
-| **Manutenção** | Jato de Tinta +5% | Trocar Cartucho custa menos magia | Recarga Pirata cura 19% por efeito, e não 16% | **Tanque Grande:** cada tinta guarda até 3 doses, e não 2 |
+| **Arremesso** | Vermelha arremessada +4% | Tinta Preta +10% | Impressão em Lote +10% | **Mistura Instável:** golpe de tinta diferente do anterior sai 7% mais forte |
+| **Dose** | Vermelha bebida dá 55% de ataque, e não 50% | Verde bebida cura 5% por turno, e não 4% | Frente e Verso segura 5% a mais | **Fígado de Aço:** no efeito que passaria do limite, só o mais antigo some, sem perder a ação |
+| **Manutenção** | Jato de Tinta +5% | Trocar Cartucho custa 6 de magia, e não 8 | Recarga Pirata cura 19% por efeito, e não 16% | **Tanque Grande:** cada tinta guarda até 3 doses, e não 2 |
 
 ### Pedro Polises
 | Ramo | 1 ponto | 1 ponto | 2 pontos | Maestria, 3 pontos |
 |---|---|---|---|---|
-| **Força** | Carta vermelha +6% | Chuva de Cartas joga com 75% da força, e não 70% | Carga Máxima expõe 10%, e não 15% | **Recorde Pessoal:** a terceira carta da Trinca sai 2,3 vezes mais forte, e não 2 |
-| **Série** | Mais Uma! custa menos magia | Carta Marcada custa 2 de magia, e não 3 | Superset joga com 85% da força, e não 80% | **Circuito:** a carta seguinte a uma Sequência sai 20% mais forte |
-| **Fôlego** | Embaralhar devolve 5 de magia, e não 3 | Carta amarela enfraquece 28%, e não 25% | Carta azul devolve 3 de magia, e não 2 | **Volta à Calma:** a Trinca azul também cura 8% da vida |
+| **Força** | Carta vermelha +4% | Chuva de Cartas joga com 75% da força, e não 70% | Carga Máxima expõe 10%, e não 15% | **Recorde Pessoal:** a terceira carta da Trinca sai 2,2 vezes mais forte, e não 2 |
+| **Série** | Mais Uma! custa 8 de magia, e não 9 | Carta Marcada custa 2 de magia, e não 3 | Superset joga com 83% da força, e não 80% | **Circuito:** a carta seguinte a uma Sequência sai 12% mais forte |
+| **Fôlego** | Embaralhar devolve 5 de magia, e não 3 | Carta amarela enfraquece 26%, e não 25% | Carta azul devolve 3 de magia, e não 2 | **Volta à Calma:** a Trinca azul também cura 5% da vida |
 
 São 27 ramos, 108 nós. A forja teve 27 armas.
 
@@ -132,12 +132,31 @@ Contra o Rei em Aventura, no nível 20 e com a própria lembrança: a melhor de 
 
 Quatro ramos passam dos 10 pontos: Posto (15), Tilt (13), Paciência e Conexão (12). Ficam dentro da margem do teste (5), e a etapa 5 compensa. No Posto, quase tudo vem do Fôlego e da Pausa do Cigarro.
 
-O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Rei. O valor desses nós quem diz é gente jogando.
+### Medição da etapa 4
+A mesma conta, com cinco builds por herói.
+
+| Herói | Sem árvore | Ramos completos | Distância entre eles |
+|---|---|---|---|
+| Gustavo | 52 | Pontaria 60, Calote 60, Fuga 64 | 4 |
+| Serginho | 60 | Preço 57, Estoque 58, Corredor 63 | 6 |
+| Rael | 90 | Motor 94, Ferida 95, Coração 97 | 3 |
+| Mauricio | 61 | Sentença 70, Processo 75, Gabinete 71 | 5 |
+| Anderson | 51 | Arremesso 64, Dose 61, Manutenção 53 | 11 |
+| Pedro | 68 | Força 75, Série 77, Fôlego 79 | 4 |
+
+- Acima dos 10 pontos: Processo (14), Arremesso (13), Fuga (12) e Fôlego (11), dentro da margem do teste.
+- Anderson passa dos 8 pontos de distância. Subir a Manutenção esbarra no jogador simulado, que não planeja tinta.
+- Os ramos do Serginho quase não aparecem na conta: a melhor build dele contra o Rei usa pouco Etiqueta e latas.
+- Rael já vence 90% sem árvore, então a etapa 5 precisa olhar para ele primeiro.
+
+O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Rei, e também não aproveita Trem, Agora Vai, Sentença e Carta Marcada. O valor desses nós quem diz é gente jogando.
 
 ## No código
 - `TreeBranchData`, `TreeNodeData` e `SkillChange` em `core/combat/`, ao lado da arma da forja. `SkillTree` e `SkillTreeConfig` em `core/progress/`. Um `.tres` por ramo em `data/tree/`, e os pontos e custos em `data/tree/arvore.tres`. Sem `if` por herói.
 - O nó guarda só **o que muda** na habilidade: o campo, quanto soma e quanto multiplica. Assim dois ramos podem melhorar a mesma, como a Flechada do Gustavo em Pontaria e em Fuga. Uma habilidade melhorada pronta em `.tres` apagaria a melhoria do outro ramo.
-- A mudança vale também para os jeitos de usar (beber e arremessar). As cartas do Pedro e as tintas do Anderson entram na etapa 4.
+- A mudança vale também para os jeitos de usar (beber e arremessar). O golpe melhorado de uma carta fica em `HeroBattleData.card_skills`: a carta continua a mesma, para o baralho reconhecê-la.
+- Tamanho da barra, das marcas e das tintas é mudança **na ficha** (`sheet_changes`), sempre em cópia.
+- "O próximo golpe sai mais forte" é uma regra só (`boost_after`), usada pela Compensação, pelo Saiu do Nada e pelo Circuito.
 - As Maestrias pedem regra nova na luta, e cada uma entra junto com o ramo dela. Cada regra serve a qualquer herói.
 - O save guarda só quantos nós estão acesos em cada ramo. Os pontos saem do nível, então **campanha antiga já chega com os pontos para gastar**. Save sem o campo abre com a árvore vazia.
 
@@ -145,7 +164,7 @@ O jogador simulado quase não usa Poça, Silêncio, Lag nem Speedrun contra o Re
 1. Prévia da tela com a árvore do Binga, em imagem, para aprovar o desenho. **Aprovada.**
 2. Regras, save e testes, sem tela. **Feita.** Os ramos de verdade entram na etapa 3, então o jogo ainda não muda.
 3. Tela, e os ramos do Binga, do Dodo e do Daniel. Medir. **Feita.** Na luta, os quadrados de ação ganham a cor do ramo mais avançado.
-4. Os outros seis heróis. Medir.
+4. Os outros seis heróis. Medir. **Feita.**
 5. Acerto da vida dos inimigos, com a campanha inteira simulada de novo.
 
 A etapa 5 depende das respostas dos testadores da 0.5.0. Acertar a dificuldade antes delas seria fazer a conta duas vezes.

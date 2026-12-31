@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="TreeBranchData" format=3]
+
+[ext_resource type="Script" path="res://core/combat/tree_branch_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/combat/tree_node_data.gd" id="node"]
+[ext_resource type="Script" path="res://core/combat/skill_change.gd" id="change"]
+[ext_resource type="Resource" path="res://data/skills/jato_de_tinta.tres" id="jato_de_tinta"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_jato_de_tinta.png" id="icone_1"]
+[ext_resource type="Resource" path="res://data/skills/trocar_cartucho.tres" id="trocar_cartucho"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_cartucho.png" id="icone_2"]
+[ext_resource type="Resource" path="res://data/skills/recarga_pirata.tres" id="recarga_pirata"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_pirata.png" id="icone_3"]
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_tanque_grande.png" id="icone_4"]
+
+[sub_resource type="Resource" id="mudanca_1_1"]
+script = ExtResource("change")
+skill = ExtResource("jato_de_tinta")
+property = "power"
+multiplier = 1.05
+
+[sub_resource type="Resource" id="no_1"]
+script = ExtResource("node")
+display_name = "Jato de Tinta"
+icon = ExtResource("icone_1")
+before = "Dano de sempre."
+after = "Dano 5% maior."
+changes = Array[ExtResource("change")]([SubResource("mudanca_1_1")])
+
+[sub_resource type="Resource" id="mudanca_2_1"]
+script = ExtResource("change")
+skill = ExtResource("trocar_cartucho")
+property = "magic_cost"
+add = -2.0
+
+[sub_resource type="Resource" id="no_2"]
+script = ExtResource("node")
+display_name = "Trocar Cartucho"
+short_name = "Cartucho"
+icon = ExtResource("icone_2")
+before = "Custa 8 de magia."
+after = "Custa 6 de magia."
+needed_skill = ExtResource("trocar_cartucho")
+changes = Array[ExtResource("change")]([SubResource("mudanca_2_1")])
+
+[sub_resource type="Resource" id="mudanca_3_1"]
+script = ExtResource("change")
+skill = ExtResource("recarga_pirata")
+property = "heal_per_drink"
+add = 0.03
+description = "Troca cada efeito bebido por 19% da vida."
+
+[sub_resource type="Resource" id="no_3"]
+script = ExtResource("node")
+display_name = "Recarga Pirata"
+icon = ExtResource("icone_3")
+before = "Cura 16% por efeito."
+after = "Cura 19% por efeito."
+needed_skill = ExtResource("recarga_pirata")
+changes = Array[ExtResource("change")]([SubResource("mudanca_3_1")])
+
+[sub_resource type="Resource" id="ficha_4_1"]
+script = ExtResource("change")
+property = "lab:maximum"
+add = 1.0
+
+[sub_resource type="Resource" id="no_4"]
+script = ExtResource("node")
+display_name = "Tanque Grande"
+icon = ExtResource("icone_4")
+before = "Guarda 2 doses de cada tinta."
+after = "Guarda 3 doses de cada tinta."
+sheet_changes = Array[ExtResource("change")]([SubResource("ficha_4_1")])
+
+[resource]
+script = ExtResource("1")
+id = &"anderson_manutencao"
+display_name = "Manutenção"
+color = Color(0.435, 0.878, 0.878, 1)
+nodes = Array[ExtResource("node")]([SubResource("no_1"), SubResource("no_2"), SubResource("no_3"), SubResource("no_4")])

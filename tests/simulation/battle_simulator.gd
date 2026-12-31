@@ -190,7 +190,7 @@ func _can_break(battle: Battle, enemy: BattleEnemy) -> bool:
 	if enemy.concentration <= 0.0:
 		return false
 	var hero: BattleHero = battle.hero
-	var power: float = hero.data.basic_attack.power if hero.hand == null else hero.hand.at(0).skill.power
+	var power: float = hero.data.basic_attack.power if hero.hand == null else hero.data.card_skill(hero.hand.at(0)).power
 	var hit: float = power * hero.attack() / (hero.attack() + enemy.defense())
 	return enemy.concentration <= hit * battle.actions_left
 
@@ -255,7 +255,8 @@ func _card_score(battle: Battle, card: CardData) -> float:
 	var hand: CardHand = battle.hero.hand
 	var enemy: BattleEnemy = battle.enemies[_target(battle)]
 	var alive: int = battle.enemies.filter(func(other: BattleEnemy) -> bool: return other.is_alive()).size()
-	var score: float = card.skill.power
+	var blow: SkillData = battle.hero.data.card_skill(card)
+	var score: float = blow.power
 	match hand.combo_with(card):
 		CardHand.Combo.ALL_SAME:
 			score *= battle.hero.data.deck.same_multiplier
@@ -265,10 +266,10 @@ func _card_score(battle: Battle, card: CardData) -> float:
 			# Repetir a cor aproxima a trinca.
 			if card in hand.sequence():
 				score += 8.0
-	if card.skill.curse != null and not enemy.has_curse(card.skill.curse.status):
+	if blow.curse != null and not enemy.has_curse(blow.curse.status):
 		score += 25.0 if enemy.intent().is_heavy else 8.0
-	if battle.hero.data.magic - battle.hero.magic >= card.skill.magic_restored:
-		score += card.skill.magic_restored * 2.0
+	if battle.hero.data.magic - battle.hero.magic >= blow.magic_restored:
+		score += blow.magic_restored * 2.0
 	return score
 
 
