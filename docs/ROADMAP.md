@@ -72,7 +72,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **9c. Tela da forja** e as armas do Binga, do Dodo e do Daniel.
   - [x] **9d. Os outros seis heróis** e a medição final.
 - [ ] **10. Árvore de habilidades.** Subir de nível dá pontos, e o jogador escolhe em que o herói é especialista (ver `ARVORE.md`).
-  - [ ] **10a. Regras:** pontos, ramos, save e testes, sem tela.
+  - [x] **10a. Regras:** pontos, ramos, save e testes, sem tela.
   - [ ] **10b. Tela da árvore** e os ramos do Binga, do Dodo e do Daniel, com as Maestrias deles.
   - [ ] **10c. Os outros seis heróis** e a medição.
   - [ ] **10d. Vida dos inimigos** a partir da região 2, com a campanha simulada de novo. Espera as respostas dos testadores (8c).

@@ -21,6 +21,7 @@ var keepsake: KeepsakeData
 var meal: MealData
 var meal_fights: int = 0
 var forge: WeaponForge
+var tree: SkillTree
 
 var _base: HeroBattleData
 var _config: CampaignConfig
@@ -40,7 +41,9 @@ func _init(base: HeroBattleData, config: CampaignConfig) -> void:
 	items = config.starting_items.duplicate()
 	_equipped = base.skills.slice(0, config.equipped_limit)
 	forge = WeaponForge.new(base.weapon_paths, config.forge, _cleared)
-	forge.weapon_changed.connect(_on_weapon_changed)
+	forge.weapon_changed.connect(_on_equipment_changed)
+	tree = SkillTree.new(base.tree_branches, config.tree)
+	tree.tree_changed.connect(_on_equipment_changed)
 	_refresh_stats()
 	recover(1.0)
 
@@ -271,6 +274,7 @@ func snapshot() -> ProgressSnapshot:
 	saved.stitches = _stitches.duplicate()
 	saved.cleared = _cleared.duplicate()
 	forge.save_to(saved)
+	tree.save_to(saved)
 	return saved
 
 
@@ -295,6 +299,8 @@ func restore(saved: ProgressSnapshot) -> void:
 	# Sem trocar a lista: a forja lê a mesma.
 	_cleared.assign(saved.cleared)
 	forge.restore(saved)
+	_update_tree()
+	tree.restore(saved)
 	keepsake = _config.keepsake_by_id(saved.keepsake)
 	meal = _config.meal_by_id(saved.meal) if saved.meal_fights > 0 else null
 	meal_fights = mini(saved.meal_fights, meal.fights) if meal != null else 0
@@ -321,7 +327,8 @@ func _gain_experience(amount: int) -> bool:
 	return true
 
 
-func _on_weapon_changed() -> void:
+# A arma ou a árvore mudou.
+func _on_equipment_changed() -> void:
 	_refresh_stats()
 	magic = mini(magic, stats.magic)
 
@@ -337,7 +344,12 @@ func _learnable() -> Array[SkillData]:
 	return skills
 
 
+func _update_tree() -> void:
+	tree.follow(level, known_skills() + ([_base.basic_attack] as Array[SkillData]))
+
+
 func _refresh_stats() -> void:
+	_update_tree()
 	var ratio: float = _config.stat_ratio(level)
 	stats = _base.duplicate()
 	var carried: KeepsakeData = worn(keepsake) if keepsake != null else null
@@ -349,7 +361,12 @@ func _refresh_stats() -> void:
 	stats.weapon = forge.weapon()
 	if stats.weapon != null:
 		stats.magic = maxi(0, stats.magic + stats.weapon.magic_change)
+	stats.magic += tree.magic_change()
 	stats.attack = roundf(_base.attack * ratio)
 	stats.defense = roundf(_base.defense * ratio)
 	# Sempre na ordem em que aprendeu, para o menu da batalha não mudar de lugar.
-	stats.skills = known_skills().filter(is_equipped)
+	# Uma lista nova: a de stats ainda é a da ficha.
+	var carried_skills: Array[SkillData] = []
+	carried_skills.assign(known_skills().filter(is_equipped).map(tree.improved))
+	stats.skills = carried_skills
+	stats.basic_attack = tree.improved(_base.basic_attack)

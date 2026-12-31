@@ -14,6 +14,7 @@ extends Resource
 ## Preço de cada costura na lembrança, em ordem.
 @export var stitch_prices: Array[int] = []
 @export var forge: ForgeConfig
+@export var tree: SkillTreeConfig
 
 ## Todas as lembranças da Terra, na ordem da lista da fogueira.
 @export var keepsakes: Array[KeepsakeData] = []

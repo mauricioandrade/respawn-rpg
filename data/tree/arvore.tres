@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="SkillTreeConfig" format=3]
+
+[ext_resource type="Script" path="res://core/progress/skill_tree_config.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+levels_per_point = 2
+node_costs = Array[int]([1, 1, 2, 3])

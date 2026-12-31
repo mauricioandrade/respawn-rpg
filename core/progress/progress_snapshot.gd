@@ -29,6 +29,8 @@ var weapon_path: StringName
 var weapon_level: int = 0
 var is_weapon_tempered: bool = false
 var spent_relics: int = 0
+## Nós acesos em cada ramo da árvore, pelo id dele. Vazio nos saves de antes dela.
+var tree: Dictionary[StringName, int] = {}
 
 
 func to_dictionary() -> Dictionary:
@@ -54,6 +56,7 @@ func to_dictionary() -> Dictionary:
 		"weapon_level": weapon_level,
 		"is_weapon_tempered": is_weapon_tempered,
 		"spent_relics": spent_relics,
+		"tree": tree,
 	}
 
 
@@ -67,8 +70,9 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 			return null
 	if not source.get("is_weapon_tempered", false) is bool:
 		return null
-	if not source.get("stitches", {}) is Dictionary:
-		return null
+	for key: String in ["stitches", "tree"]:
+		if not source.get(key, {}) is Dictionary:
+			return null
 	if source["level"] < 1.0 or not source.get("items") is Dictionary:
 		return null
 	for key: String in ["skills", "cleared"]:
@@ -106,6 +110,11 @@ static func from_dictionary(source: Dictionary) -> ProgressSnapshot:
 		if not _is_amount(stitched[id]):
 			return null
 		snapshot.stitches[StringName(id)] = int(stitched[id])
+	var lit: Dictionary = source.get("tree", {})
+	for id: String in lit:
+		if not _is_amount(lit[id]):
+			return null
+		snapshot.tree[StringName(id)] = int(lit[id])
 	for id: String in source["items"]:
 		if not _is_amount(source["items"][id]):
 			return null

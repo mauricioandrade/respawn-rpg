@@ -28,6 +28,7 @@
 [ext_resource type="Resource" path="res://data/gear/vela_reserva.tres" id="vela_reserva"]
 [ext_resource type="Resource" path="res://data/gear/receita_do_avo.tres" id="receita_do_avo"]
 [ext_resource type="Resource" path="res://data/forge/forja.tres" id="forge"]
+[ext_resource type="Resource" path="res://data/tree/arvore.tres" id="tree"]
 
 [resource]
 script = ExtResource("1")
@@ -41,6 +42,7 @@ gear = Array[ExtResource("gear")]([ExtResource("moeda_da_sorte"), ExtResource("b
 bag_slots = 4
 stitch_prices = Array[int]([150, 350])
 forge = ExtResource("forge")
+tree = ExtResource("tree")
 keepsakes = Array[ExtResource("keepsake")]([ExtResource("flanela_do_posto"), ExtResource("caneta_vermelha"), ExtResource("headset"), ExtResource("boleto_vencido"), ExtResource("cracha_do_mercado"), ExtResource("foto_da_ex"), ExtResource("carimbo"), ExtResource("cartucho_reserva"), ExtResource("garrafa_de_whey")])
 heroes_to_finish = Array[StringName]([&"binga", &"dodo", &"daniel", &"gustavo", &"serginho", &"rael", &"mauricio", &"anderson", &"pedro"])
 equipped_limit = 4

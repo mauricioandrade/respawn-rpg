@@ -31,6 +31,8 @@ extends Resource
 @export var weapon_paths: Array[WeaponPathData] = []
 ## Como a arma está hoje. Quem põe é o progresso. null: a de sempre.
 @export var weapon: WeaponData
+## Os ramos da árvore de habilidades.
+@export var tree_branches: Array[TreeBranchData] = []
 
 
 ## O que as peças somam na cura dos itens.

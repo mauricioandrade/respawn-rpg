@@ -122,14 +122,15 @@ Metas em Aventura, no nível 20 e com a própria lembrança:
 O jogador simulado não planeja bem Pena, cartas e tintas, como a forja mostrou. Nos ramos do Mauricio, do Pedro e do Anderson, quem decide é gente jogando.
 
 ## No código
-- `SkillTreeData`, `BranchData` e `NodeData` em `core/progress/`, com um `.tres` por ramo em `data/tree/`. Sem `if` por herói.
-- Nó de habilidade troca a habilidade por uma versão melhorada, que é outro `.tres`, como a costura faz com a lembrança. A maioria dos nós não pede regra nova.
-- As Maestrias pedem regra nova. Cada regra serve a qualquer herói.
-- O save guarda só os nós acesos. Os pontos saem do nível, então **campanha antiga já chega com os pontos para gastar**. Save sem o campo abre com a árvore vazia.
+- `TreeBranchData`, `TreeNodeData` e `SkillChange` em `core/combat/`, ao lado da arma da forja. `SkillTree` e `SkillTreeConfig` em `core/progress/`. Um `.tres` por ramo em `data/tree/`, e os pontos e custos em `data/tree/arvore.tres`. Sem `if` por herói.
+- O nó guarda só **o que muda** na habilidade: o campo, quanto soma e quanto multiplica. Assim dois ramos podem melhorar a mesma, como a Flechada do Gustavo em Pontaria e em Fuga. Uma habilidade melhorada pronta em `.tres` apagaria a melhoria do outro ramo.
+- A mudança vale também para os jeitos de usar (beber e arremessar). As cartas do Pedro e as tintas do Anderson entram na etapa 4.
+- As Maestrias pedem regra nova na luta, e cada uma entra junto com o ramo dela. Cada regra serve a qualquer herói.
+- O save guarda só quantos nós estão acesos em cada ramo. Os pontos saem do nível, então **campanha antiga já chega com os pontos para gastar**. Save sem o campo abre com a árvore vazia.
 
 ## Etapas
 1. Prévia da tela com a árvore do Binga, em imagem, para aprovar o desenho. **Aprovada.**
-2. Regras, save e testes, sem tela.
+2. Regras, save e testes, sem tela. **Feita.** Os ramos de verdade entram na etapa 3, então o jogo ainda não muda.
 3. Tela, e os ramos do Binga, do Dodo e do Daniel. Medir.
 4. Os outros seis heróis. Medir.
 5. Acerto da vida dos inimigos, com a campanha inteira simulada de novo.
