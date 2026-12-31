@@ -61,8 +61,8 @@ func test_village_gate_opens_only_after_the_boar() -> void:
 func test_battles_inside_the_school_use_its_scenery() -> void:
 	for id: String in ["room_2c", "room_2d", "room_2e", "room_2f", "room_2g", "room_2h", "room_2i", "room_2j"]:
 		assert_eq(_open(id).battle_stage, SCHOOL_STAGE, id)
-	for id: String in ["room_1b", "room_2b"]:
-		assert_eq(_open(id).battle_stage, BattleRequest.DEFAULT_STAGE, id)
+	assert_eq(_open("room_1b").battle_stage, BattleRequest.DEFAULT_STAGE)
+	assert_eq(_open("room_2b").battle_stage, "res://scenes/battle/battle_vila.tscn", "o pátio luta de noite")
 	assert_true(ResourceLoader.exists(SCHOOL_STAGE))
 
 

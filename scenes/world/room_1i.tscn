@@ -18,6 +18,7 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter"]
 [ext_resource type="PackedScene" path="res://scenes/world/chest.tscn" id="chest"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 16)
@@ -33,6 +34,9 @@ size = Vector3(1, 4, 12)
 
 [node name="Room1I" instance=ExtResource("room_pac")]
 ambience = ExtResource("fundo")
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Ground" parent="."]
 surface_material_override/0 = ExtResource("ground_mirrored_mat")

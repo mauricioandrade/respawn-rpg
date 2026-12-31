@@ -22,6 +22,7 @@
 [ext_resource type="Resource" path="res://data/examine/placa_vila.tres" id="placa_vila_tres"]
 [ext_resource type="Resource" path="res://data/examine/balanco.tres" id="balanco_tres"]
 [ext_resource type="Resource" path="res://data/examine/amarelinha_vila.tres" id="amarelinha_vila_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/vila.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2a_png")
@@ -84,14 +85,18 @@ ambience = ExtResource("fundo")
 music = ExtResource("musica")
 opening = ExtResource("2a_chegada_tres")
 opening_id = &"2a_chegada"
+battle_stage = "res://scenes/battle/battle_vila.tscn"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.5, 0.32, 1)
-light_energy = 2.2
+light_color = Color(0.5, 0.78, 0.95, 1)
+light_energy = 1.3
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(0.86, 0.78, 1, 1)
-light_energy = 0.62
+light_color = Color(0.86, 0.88, 1, 1)
+light_energy = 0.6
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")

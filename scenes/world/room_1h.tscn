@@ -19,6 +19,7 @@
 [ext_resource type="Resource" path="res://data/enemies/javali_de_musgo.tres" id="javali_de_musgo_tres"]
 
 [ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="BoxShape3D" id="route_shape"]
 size = Vector3(2.4, 4, 0.5)
@@ -43,6 +44,9 @@ opening = ExtResource("1h_chegada_tres")
 opening_id = &"1h_chegada"
 closing = ExtResource("1h_fim_tres")
 closing_encounter = &"1h_javali"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.36, 0.2, 1)

@@ -44,6 +44,9 @@
 [ext_resource type="Resource" path="res://data/examine/porta_laboratorio.tres" id="porta_laboratorio_tres"]
 [ext_resource type="Resource" path="res://data/examine/porta_quadra.tres" id="porta_quadra_tres"]
 [ext_resource type="Resource" path="res://data/examine/mapa_mundi.tres" id="mapa_mundi_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/escola.tscn" id="backdrop_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/dark_ceiling.tscn" id="dark_ceiling_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lamp_glow.tscn" id="lamp_glow_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2d_png")
@@ -209,13 +212,16 @@ music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_escola.tscn"
 
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
+
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.62, 0.4, 1)
-light_energy = 1.5
+light_color = Color(0.5, 0.74, 0.95, 1)
+light_energy = 0.7
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(1, 0.9, 0.86, 1)
-light_energy = 0.85
+light_color = Color(0.92, 0.88, 1, 1)
+light_energy = 0.5
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")
@@ -248,6 +254,15 @@ use_collision = true
 size = Vector3(60, 5.6, 0.4)
 material = SubResource("plaster")
 cast_shadow = 0
+
+[node name="DarkCeiling" parent="Props" instance=ExtResource("dark_ceiling_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.85, -7.5)
+
+[node name="LampGlow1" parent="Props" instance=ExtResource("lamp_glow_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 2.78, -2.35)
+
+[node name="LampGlow2" parent="Props" instance=ExtResource("lamp_glow_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2.78, -2.35)
 
 [node name="Skirting" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0.25, -7.34)
@@ -382,8 +397,8 @@ material = SubResource("bulb")
 [node name="LampLight1" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -4, 4.4, -1.8)
 light_color = Color(1, 0.82, 0.5, 1)
-light_energy = 2.2
-omni_range = 8.0
+light_energy = 3.74
+omni_range = 12
 
 [node name="LampCord2" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 5.9, -2.4)
@@ -406,8 +421,8 @@ material = SubResource("bulb")
 [node name="LampLight2" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 4.4, -1.8)
 light_color = Color(1, 0.82, 0.5, 1)
-light_energy = 2.2
-omni_range = 8.0
+light_energy = 3.74
+omni_range = 12
 
 [node name="SchoolDesk1" parent="Props" instance=ExtResource("school_desk_tscn")]
 transform = Transform3D(0.82534, 0, 0.56464, 0, 1, 0, -0.56464, 0, 0.82534, 11, 0, 5.4)

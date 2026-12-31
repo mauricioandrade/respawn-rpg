@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/shop_ui.tscn" id="shop_ui_tscn"]
 [ext_resource type="Resource" path="res://data/shops/cogu.tres" id="cogu_loja"]
 [ext_resource type="Resource" path="res://data/dialogues/1f_cogu.tres" id="cogu_story"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1f_png")
@@ -65,6 +66,9 @@ roughness = 0.2
 [node name="Room1F" instance=ExtResource("room_tscn")]
 opening = ExtResource("1f_chegada_tres")
 opening_id = &"1f_chegada"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.5, 0.3, 1)

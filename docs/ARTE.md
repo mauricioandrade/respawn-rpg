@@ -75,6 +75,21 @@ A cliente e o marido, as toras, a serraria, o quarto de estudo, o posto da guard
 
 Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a engrenagem e os sons deles saem de `tools/impressora_e_academia.py`. Os alunos são inventados, sem referência em ninguém.
 
+## Céu e luz de cada região
+`scenes/world/ambience.tscn` tem o sol e a luz da frente. O resto (céu, neblina, lago, morros, castelo e partículas) é o fundo, uma cena de `scenes/world/backdrops/` escolhida em `Ambience.backdrop`. O palco da luta usa o mesmo fundo da sala, e `tests/world/test_ambience.gd` confere.
+
+| Fundo | Onde | Clima |
+|---|---|---|
+| `mata` | Região 1 | Pôr do sol com nuvens, castelo longe |
+| `vila` | 2A e 2B, luta em `battle_vila.tscn` | Noite de lua com neblina |
+| `escola` | 2C a 2J | A mesma noite nas janelas, sem neblina dentro |
+| `deserto` | Região 3 | Sol pálido, poeira e fumaça de óleo |
+| `entardecer` | Torre e castelo, onde não há outro por cima | O pôr do sol do protótipo |
+
+- O castelo cresce de uma região para a outra.
+- Sala fechada leva `props/dark_ceiling.tscn` em cima da parede, senão o céu aparece. As lâmpadas levam `lamp_glow.tscn`, e as janelas da escola, `moon_beam.tscn`.
+- As cores do céu (`region_sky.gdshader`) são lineares: valores baixos já ficam claros na tela.
+
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lodo Devorador, o Corvo Carniceiro e o Javali Flagelo saem de `tools/inimigos_mata.py`, em 12 quadros; o Javali com o musgo seco é uma troca de cor. Os lobos saem de `tools/inimigos.py`, junto com a gosma e o corvo pequenos, que só aparecem nos finais. O Presa-Rubra tem desenho próprio.
 

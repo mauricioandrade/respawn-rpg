@@ -24,6 +24,7 @@
 [ext_resource type="Resource" path="res://data/enemies/diabrete_da_brasa.tres" id="diabrete_da_brasa_tres"]
 [ext_resource type="Resource" path="res://data/enemies/borra_do_tanque.tres" id="borra_do_tanque_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/3c_borra.tres" id="3c_borra_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3c_png")
@@ -204,13 +205,16 @@ music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_deserto.tscn"
 
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
+
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.6, 0.3, 1)
-light_energy = 2.7
+light_color = Color(1, 0.8, 0.5, 1)
+light_energy = 3
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(1, 0.8, 0.68, 1)
-light_energy = 0.62
+light_color = Color(1, 0.82, 0.64, 1)
+light_energy = 0.6
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")

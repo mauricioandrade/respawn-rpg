@@ -16,6 +16,7 @@
 [ext_resource type="Resource" path="res://data/examine/ruinas.tres" id="examine_ruinas"]
 [ext_resource type="Resource" path="res://data/examine/lanterna.tres" id="examine_lanterna"]
 [ext_resource type="Resource" path="res://data/dialogues/1a_despertar.tres" id="opening"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 16)
@@ -33,6 +34,9 @@ size = Vector3(1, 4, 12)
 ambience = ExtResource("fundo")
 opening = ExtResource("opening")
 opening_id = &"1a_despertar"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Ground" parent="."]
 surface_material_override/0 = ExtResource("ground_mirrored_mat")

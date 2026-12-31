@@ -1,0 +1,50 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scenes/world/shaders/veil.gdshader" id="veil_sha"]
+
+[sub_resource type="ShaderMaterial" id="mat0"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.01, 0.01, 0.025, 1)
+shader_parameter/bottom_color = Color(0.01, 0.01, 0.025, 1)
+shader_parameter/side_fade = 0
+
+[sub_resource type="QuadMesh" id="mesh0"]
+material = SubResource("mat0")
+size = Vector2(64, 6)
+
+[sub_resource type="ShaderMaterial" id="mat1"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.01, 0.01, 0.025, 1)
+shader_parameter/bottom_color = Color(0.17, 0.155, 0.235, 1)
+shader_parameter/side_fade = 0
+
+[sub_resource type="QuadMesh" id="mesh1"]
+material = SubResource("mat1")
+size = Vector2(64, 2.5)
+
+[sub_resource type="ShaderMaterial" id="mat2"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.03, 0.03, 0.08, 0.75)
+shader_parameter/bottom_color = Color(0.03, 0.03, 0.08, 0)
+shader_parameter/side_fade = 0
+
+[sub_resource type="QuadMesh" id="mesh2"]
+material = SubResource("mat2")
+size = Vector2(64, 2.6)
+
+[node name="DarkCeiling" type="Node3D"]
+
+[node name="Dark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0, 0, 1, 0, 5.2, 0.05)
+cast_shadow = 0
+mesh = SubResource("mesh0")
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0, 0, 1, 0, 0.95, 0.1)
+cast_shadow = 0
+mesh = SubResource("mesh1")
+
+[node name="Shade" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, -0.0000, 0, 0.0000, 1.0000, 0, 0, 0, 1, 0, -1.3, 0.72)
+cast_shadow = 0
+mesh = SubResource("mesh2")

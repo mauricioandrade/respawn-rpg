@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/pillar.tscn" id="pillar"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/pillar_broken.tscn" id="pillar_broken"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/tree.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
 size = Vector2(56, 28)
@@ -42,6 +43,7 @@ size = Vector2(120, 60)
 script = ExtResource("main")
 
 [node name="Ambience" parent="." instance=ExtResource("ambience")]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Ground" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)

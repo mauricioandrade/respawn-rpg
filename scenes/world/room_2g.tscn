@@ -26,6 +26,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/gate_bars.tscn" id="gate_bars_tscn"]
 [ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
 [ext_resource type="Resource" path="res://data/examine/portao_dos_fundos.tres" id="portao_dos_fundos_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/escola.tscn" id="backdrop_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/dark_ceiling.tscn" id="dark_ceiling_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/moon_beam.tscn" id="moon_beam_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2g_png")
@@ -88,13 +91,16 @@ opening_id = &"2g_chegada"
 closing = ExtResource("2g_fim_tres")
 closing_encounter = &"2g_diretora"
 
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
+
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.42, 0.36, 1)
-light_energy = 1.7
+light_color = Color(0.5, 0.74, 0.95, 1)
+light_energy = 0.79
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(0.9, 0.78, 1, 1)
-light_energy = 0.75
+light_color = Color(0.92, 0.88, 1, 1)
+light_energy = 0.44
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")
@@ -127,6 +133,12 @@ use_collision = true
 size = Vector3(19.6, 6, 0.4)
 material = SubResource("planks2")
 cast_shadow = 0
+
+[node name="DarkCeiling" parent="Props" instance=ExtResource("dark_ceiling_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.25, -7.5)
+
+[node name="MoonBeam1" parent="Props" instance=ExtResource("moon_beam_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1.9, -6.6)
 
 [node name="WallLow1" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9, 0.95, -7.6)

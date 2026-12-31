@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://data/examine/mural.tres" id="mural_tres"]
 [ext_resource type="Resource" path="res://data/examine/sino.tres" id="sino_tres"]
 [ext_resource type="Resource" path="res://data/examine/amarelinha.tres" id="amarelinha_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1a_dodo_png")
@@ -48,6 +49,9 @@ radial_segments = 12
 [node name="Room1A" instance=ExtResource("room_tscn")]
 opening = ExtResource("1a_escola_tres")
 opening_id = &"1a_despertar"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.68, 0.34, 1)

@@ -80,9 +80,12 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
   - [x] **10d. Inimigos mais fortes** a partir da região 2, com a campanha simulada de novo já com a árvore.
 
 ## Próximas fases (propostas, a decidir)
-Nada aqui começou nem foi aprovado. A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
-- [ ] **11. Upgrade visual.** Céu e luz por região, câmera da luta, ícones no menu e, depois, heróis com mais quadros.
-- [ ] **12. Mecânica.** Luta em 2x e o botão na hora do golpe ("No Ponto").
+A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
+- [ ] **11. Upgrade visual.** Só a primeira parte foi aprovada.
+  - [x] **11a. Céu e luz** da mata, da vila, da escola e do deserto, no mapa e nas lutas.
+  - [ ] **11b. Câmera da luta** e ícones no menu.
+  - [ ] **11c. Heróis com mais quadros,** um de cada vez.
+- [ ] **12. Mecânica,** a decidir. Luta em 2x e o botão na hora do golpe ("No Ponto").
 
 ## Primeiro prompt para o Claude Code
 ```

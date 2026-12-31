@@ -32,6 +32,7 @@
 [ext_resource type="Script" path="res://scenes/world/seal_gate.gd" id="seal_gate_gd_n"]
 [ext_resource type="Resource" path="res://data/dialogues/1c_portao.tres" id="1c_portao_tres_n"]
 [ext_resource type="Resource" path="res://data/examine/portao_lacrado.tres" id="portao_lacrado_tres_n"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="BoxShape3D" id="route_shape"]
 size = Vector3(2.4, 4, 0.5)
@@ -59,6 +60,9 @@ size = Vector3(38, 4, 2)
 size = Vector3(1, 4, 16)
 
 [node name="Room1C" instance=ExtResource("room_tscn")]
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.6, 0.27, 1)

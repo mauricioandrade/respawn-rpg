@@ -28,6 +28,7 @@
 [ext_resource type="Resource" path="res://data/enemies/inspetor_de_osso.tres" id="inspetor_de_osso_tres"]
 [ext_resource type="Resource" path="res://data/enemies/fiscal_de_prova.tres" id="fiscal_de_prova_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/2b_fiscal.tres" id="2b_fiscal_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/vila.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2b_png")
@@ -120,14 +121,18 @@ opening = ExtResource("2b_inspetor_tres")
 opening_id = &"2b_inspetor"
 closing = ExtResource("2b_fim_tres")
 closing_encounter = &"2b_inspetor"
+battle_stage = "res://scenes/battle/battle_vila.tscn"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.52, 0.36, 1)
-light_energy = 2.3
+light_color = Color(0.5, 0.78, 0.95, 1)
+light_energy = 1.36
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(0.86, 0.8, 1, 1)
-light_energy = 0.62
+light_color = Color(0.86, 0.88, 1, 1)
+light_energy = 0.6
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")

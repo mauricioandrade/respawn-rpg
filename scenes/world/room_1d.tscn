@@ -36,6 +36,7 @@
 [ext_resource type="Script" path="res://scenes/world/crates_gate.gd" id="crates_gate_gd_n"]
 [ext_resource type="Resource" path="res://data/dialogues/1d_escada.tres" id="1d_escada_tres_n"]
 [ext_resource type="Resource" path="res://data/examine/janela_alta.tres" id="janela_alta_tres_n"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="AtlasTexture" id="spirit"]
 atlas = ExtResource("daniel_sheet")
@@ -57,6 +58,9 @@ size = Vector3(1, 4, 14)
 
 
 [node name="Room1D" instance=ExtResource("room_pac")]
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="GasPump" parent="Props" instance=ExtResource("gas_pump_pac")]
 transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -9.5, 0, -3.6)

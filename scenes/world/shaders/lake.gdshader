@@ -4,6 +4,9 @@ render_mode unshaded, shadows_disabled;
 
 uniform vec3 near_color : source_color = vec3(0.33, 0.38, 0.62);
 uniform vec3 far_color : source_color = vec3(0.98, 0.62, 0.45);
+// Reflexo do sol ou da lua na água.
+uniform vec3 path_color = vec3(1.8, 0.95, 0.35);
+uniform vec3 path_glow = vec3(0.5, 0.22, 0.08);
 uniform vec3 sun_position = vec3(-0.2, 0.085, -1.0);
 
 varying vec3 world;
@@ -37,7 +40,7 @@ void fragment() {
 	color *= mix(1.0, 1.5, smoothstep(0.5, 0.62, ripple));
 	float aside = normalize(to_pixel.xz).x - normalize(sun_position.xz).x;
 	float path = exp(-aside * aside * 170.0);
-	color += vec3(1.8, 0.95, 0.35) * path * smoothstep(0.46, 0.66, ripple + path * 0.09);
-	color += vec3(0.5, 0.22, 0.08) * path * 0.5;
+	color += path_color * path * smoothstep(0.46, 0.66, ripple + path * 0.09);
+	color += path_glow * path * 0.5;
 	ALBEDO = color;
 }

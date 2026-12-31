@@ -15,6 +15,7 @@
 [ext_resource type="Resource" path="res://data/examine/lapide.tres" id="lapide_tres"]
 [ext_resource type="Resource" path="res://data/examine/castelo.tres" id="castelo_tres"]
 [ext_resource type="Resource" path="res://data/examine/mausoleu.tres" id="mausoleu_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1a_daniel_png")
@@ -50,6 +51,9 @@ rings = 4
 [node name="Room1A" instance=ExtResource("room_tscn")]
 opening = ExtResource("1a_cemiterio_tres")
 opening_id = &"1a_despertar"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.46, 0.36, 1)

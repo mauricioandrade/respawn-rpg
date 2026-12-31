@@ -17,6 +17,7 @@
 [ext_resource type="Resource" path="res://data/examine/feno.tres" id="feno_tres"]
 [ext_resource type="Resource" path="res://data/examine/fiado.tres" id="fiado_tres"]
 [ext_resource type="Resource" path="res://data/examine/espantalho.tres" id="espantalho_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_1a_gustavo_png")
@@ -50,6 +51,9 @@ size = Vector3(1, 2, 0.8)
 [node name="Room1A" instance=ExtResource("room_tscn")]
 opening = ExtResource("1a_celeiro_tres")
 opening_id = &"1a_despertar"
+
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
 
 [node name="Sun" parent="Ambience"]
 light_color = Color(1, 0.62, 0.3, 1)

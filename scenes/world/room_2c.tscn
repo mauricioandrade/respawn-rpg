@@ -29,6 +29,10 @@
 [ext_resource type="Script" path="res://scenes/world/talk_spot.gd" id="talk_spot_gd"]
 [ext_resource type="Texture2D" path="res://assets/texturas/recado_giz.png" id="recado_png"]
 [ext_resource type="Resource" path="res://data/dialogues/2c_recado.tres" id="recado_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/escola.tscn" id="backdrop_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/dark_ceiling.tscn" id="dark_ceiling_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/lamp_glow.tscn" id="lamp_glow_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/moon_beam.tscn" id="moon_beam_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2c_png")
@@ -86,13 +90,16 @@ music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_escola.tscn"
 
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
+
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.62, 0.4, 1)
-light_energy = 1.5
+light_color = Color(0.5, 0.74, 0.95, 1)
+light_energy = 0.7
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(1, 0.9, 0.86, 1)
-light_energy = 0.85
+light_color = Color(0.92, 0.88, 1, 1)
+light_energy = 0.5
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")
@@ -125,6 +132,27 @@ use_collision = true
 size = Vector3(16.6, 5.2, 0.4)
 material = SubResource("plaster")
 cast_shadow = 0
+
+[node name="DarkCeiling" parent="Props" instance=ExtResource("dark_ceiling_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.45, -6.5)
+
+[node name="LampGlow1" parent="Props" instance=ExtResource("lamp_glow_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 2.18, -2.55)
+
+[node name="LampGlow2" parent="Props" instance=ExtResource("lamp_glow_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 2.18, -2.55)
+
+[node name="LampGlow3" parent="Props" instance=ExtResource("lamp_glow_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 2.18, -2.55)
+
+[node name="MoonBeam1" parent="Props" instance=ExtResource("moon_beam_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 1.9, -5.6)
+
+[node name="MoonBeam2" parent="Props" instance=ExtResource("moon_beam_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -5.6)
+
+[node name="MoonBeam3" parent="Props" instance=ExtResource("moon_beam_pac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 1.9, -5.6)
 
 [node name="WallLow1" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12, 0.95, -6.6)
@@ -439,8 +467,8 @@ material = SubResource("bulb")
 [node name="LampLight1" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -6, 3.8, -2)
 light_color = Color(1, 0.82, 0.5, 1)
-light_energy = 2.2
-omni_range = 8.0
+light_energy = 3.74
+omni_range = 12
 
 [node name="LampCord2" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 5.3, -2.6)
@@ -463,8 +491,8 @@ material = SubResource("bulb")
 [node name="LampLight2" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 3.8, -2)
 light_color = Color(1, 0.82, 0.5, 1)
-light_energy = 2.2
-omni_range = 8.0
+light_energy = 3.74
+omni_range = 12
 
 [node name="LampCord3" type="CSGBox3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.6, 5.3, -2.6)
@@ -487,8 +515,8 @@ material = SubResource("bulb")
 [node name="LampLight3" type="OmniLight3D" parent="Props"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.6, 3.8, -2)
 light_color = Color(1, 0.82, 0.5, 1)
-light_energy = 2.2
-omni_range = 8.0
+light_energy = 3.74
+omni_range = 12
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.6)

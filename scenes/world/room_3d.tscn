@@ -50,6 +50,7 @@
 [ext_resource type="Script" path="res://scenes/world/talk_spot.gd" id="talk_spot_gd"]
 [ext_resource type="Texture2D" path="res://assets/texturas/recado_cano.png" id="recado_png"]
 [ext_resource type="Resource" path="res://data/dialogues/3d_recado.tres" id="recado_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3d_png")
@@ -336,13 +337,16 @@ ambience = ExtResource("fundo")
 music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop_pac")
+
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.6, 0.3, 1)
-light_energy = 2.7
+light_color = Color(1, 0.8, 0.5, 1)
+light_energy = 3
 
 [node name="FrontLight" parent="Ambience"]
-light_color = Color(1, 0.8, 0.68, 1)
-light_energy = 0.62
+light_color = Color(1, 0.82, 0.64, 1)
+light_energy = 0.6
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")
