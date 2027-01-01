@@ -27,7 +27,7 @@ func test_closed_rooms_have_a_ceiling() -> void:
 
 
 func test_ambience_adds_its_backdrop() -> void:
-	for look: String in ["entardecer", "mata", "vila", "escola", "deserto"]:
+	for look: String in ["entardecer", "mata", "vila", "escola", "deserto", "torre"]:
 		var ambience: Ambience = (load("res://scenes/world/ambience.tscn") as PackedScene).instantiate()
 		ambience.backdrop = load(BACKDROPS % look)
 		add_child_autofree(ambience)
@@ -53,3 +53,8 @@ func _rooms() -> Array[String]:
 		if file.begins_with("room_") and file.ends_with(".tscn"):
 			found.append("res://scenes/world/" + file)
 	return found
+
+
+func test_the_tower_entrance_is_at_dusk() -> void:
+	var room: Node = autofree((load("res://scenes/world/room_4a.tscn") as PackedScene).instantiate())
+	assert_eq(_backdrop_of(room), BACKDROPS % "torre")

@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="enemy_data_gd"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/despachante_do_alem.tres" id="despachante_do_alem_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/backdrops/torre.tscn" id="backdrop"]
 [ext_resource type="Resource" path="res://data/dialogues/4a_despachante.tres" id="4a_despachante_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
@@ -128,13 +129,16 @@ step_sound = ExtResource("passo_ladrilho_wav")
 opening = ExtResource("4a_chegada_tres")
 opening_id = &"4a_chegada"
 
+[node name="Ambience" parent="."]
+backdrop = ExtResource("backdrop")
+
 [node name="Sun" parent="Ambience"]
-light_color = Color(1, 0.5, 0.42, 1)
-light_energy = 1.5
+light_color = Color(0.72, 0.42, 0.74, 1)
+light_energy = 1.0
 
 [node name="FrontLight" parent="Ambience"]
 light_color = Color(0.74, 0.76, 1, 1)
-light_energy = 0.85
+light_energy = 0.7
 
 [node name="Ground" parent="."]
 surface_material_override/0 = SubResource("ground_material")

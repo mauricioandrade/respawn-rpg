@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scenes/world/shaders/region_sky.gdshader" id="sky_sha"]
+[ext_resource type="Shader" path="res://scenes/world/shaders/lake.gdshader" id="lake_sha"]
+[ext_resource type="Script" path="res://scenes/world/props/ridge.gd" id="ridge_scr"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/castle.tscn" id="castle_pac"]
+[ext_resource type="Shader" path="res://scenes/world/shaders/veil.gdshader" id="veil_sha"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_sha")
+shader_parameter/sun_position = Vector3(-0.12, 0.02, -1)
+shader_parameter/horizon_color = Vector3(0.26, 0.06, 0.09)
+shader_parameter/middle_color = Vector3(0.05, 0.022, 0.11)
+shader_parameter/top_color = Vector3(0.012, 0.012, 0.06)
+shader_parameter/middle_height = 0.13
+shader_parameter/top_height = 0.32
+shader_parameter/disc_color = Vector3(1.5, 1.6, 1.35)
+shader_parameter/disc_size = 1.0
+shader_parameter/halo_color = Vector3(0.3, 0.08, 0.04)
+shader_parameter/clouds = 0.5
+shader_parameter/cloud_light = Vector3(0.16, 0.05, 0.1)
+shader_parameter/cloud_dark = Vector3(0.02, 0.01, 0.045)
+shader_parameter/stars = 0.7
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+process_mode = 2
+radiance_size = 0
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.46, 0.74, 1)
+ambient_light_energy = 0.55
+reflected_light_source = 1
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.6
+glow_bloom = 0.05
+glow_hdr_threshold = 1.05
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.24, 0.11, 0.26, 1)
+fog_density = 0.62
+fog_sky_affect = 0.0
+fog_depth_curve = 1.0
+fog_depth_begin = 28.0
+fog_depth_end = 170.0
+
+[sub_resource type="ShaderMaterial" id="lake_material"]
+shader = ExtResource("lake_sha")
+shader_parameter/near_color = Color(0.1, 0.07, 0.2, 1)
+shader_parameter/far_color = Color(0.45, 0.2, 0.3, 1)
+shader_parameter/path_color = Vector3(0.6, 0.25, 0.25)
+shader_parameter/path_glow = Vector3(0.1, 0.03, 0.03)
+
+[sub_resource type="PlaneMesh" id="lake_mesh"]
+material = SubResource("lake_material")
+size = Vector2(420, 150)
+
+[sub_resource type="ShaderMaterial" id="veil_material0"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.5, 0.4, 0.68, 0)
+shader_parameter/bottom_color = Color(0.5, 0.4, 0.68, 0.22)
+
+[sub_resource type="QuadMesh" id="veil_mesh0"]
+material = SubResource("veil_material0")
+size = Vector2(70, 2.6)
+
+[sub_resource type="ShaderMaterial" id="veil_material1"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.5, 0.4, 0.68, 0)
+shader_parameter/bottom_color = Color(0.5, 0.4, 0.68, 0.22)
+
+[sub_resource type="QuadMesh" id="veil_mesh1"]
+material = SubResource("veil_material1")
+size = Vector2(70, 3.6)
+
+[sub_resource type="ShaderMaterial" id="veil_material2"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.5, 0.4, 0.68, 0)
+shader_parameter/bottom_color = Color(0.5, 0.4, 0.68, 0.22)
+
+[sub_resource type="QuadMesh" id="veil_mesh2"]
+material = SubResource("veil_material2")
+size = Vector2(70, 4.6)
+
+[sub_resource type="StandardMaterial3D" id="mote_material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.2, 1.4, 2.2, 0.8)
+billboard_mode = 1
+
+[sub_resource type="QuadMesh" id="mote_mesh"]
+material = SubResource("mote_material")
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="Gradient" id="mote_fade"]
+offsets = PackedFloat32Array(0, 0.2, 0.8, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="Backdrop" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Lake" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.25, -82)
+cast_shadow = 0
+mesh = SubResource("lake_mesh")
+
+[node name="FarRidge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -150)
+cast_shadow = 0
+script = ExtResource("ridge_scr")
+hills = Array[Vector3]([Vector3(-70, 34, 15), Vector3(62, 30, 14), Vector3(14, 20, 4)])
+base_height = 1.4
+color = Color(0.24, 0.1, 0.24, 1)
+
+[node name="MiddleRidge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -112)
+cast_shadow = 0
+script = ExtResource("ridge_scr")
+hills = Array[Vector3]([Vector3(-52, 20, 9), Vector3(48, 19, 8.6), Vector3(95, 30, 13), Vector3(-100, 30, 14)])
+base_height = -0.6
+color = Color(0.14, 0.07, 0.19, 1)
+
+[node name="NearRidge" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -74)
+cast_shadow = 0
+script = ExtResource("ridge_scr")
+hills = Array[Vector3]([Vector3(-37, 11, 6.5), Vector3(39, 12, 6), Vector3(-70, 20, 10), Vector3(72, 20, 9)])
+base_height = -2.0
+color = Color(0.09, 0.05, 0.15, 1)
+
+[node name="Castle" parent="." instance=ExtResource("castle_pac")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 20, 0.5, -108)
+
+[node name="Mist1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, -5.5)
+cast_shadow = 0
+mesh = SubResource("veil_mesh0")
+
+[node name="Mist2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, -9.5)
+cast_shadow = 0
+mesh = SubResource("veil_mesh1")
+
+[node name="Mist3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -13.5)
+cast_shadow = 0
+mesh = SubResource("veil_mesh2")
+
+[node name="Motes" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 3)
+cast_shadow = 0
+amount = 26
+lifetime = 9.0
+preprocess = 9.0
+mesh = SubResource("mote_mesh")
+emission_shape = 3
+emission_box_extents = Vector3(16, 4.5, 7)
+direction = Vector3(0.894427, 0.447214, 0)
+spread = 25.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 0.112
+initial_velocity_max = 0.313
+color_ramp = SubResource("mote_fade")
