@@ -42,6 +42,8 @@ func _on_used() -> void:
 func _on_battle_ended(request: BattleRequest) -> void:
 	if not request.is_challenge:
 		return
+	(owner as Room).hero.stop()
+	await SceneRouter.settle()
 	var all: Array[SwappedRecordData] = records.open_to(GameState.hero_or_default().id)
 	if all.all(func(record: SwappedRecordData) -> bool: return GameState.progress.is_cleared(record.id)):
 		await _say_once(farewell, farewell_id)

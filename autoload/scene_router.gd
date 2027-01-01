@@ -2,6 +2,8 @@ extends CanvasLayer
 ## Troca de sala e entrada em batalha com um fade curto.
 ## O jogo fica pausado até a cena nova estar pronta.
 
+signal _change_finished
+
 const FADE_SECONDS: float = 0.25
 ## Ponto de chegada ao lado da fogueira, em toda sala de acampamento.
 const CAMP_SPAWN: StringName = &"Camp"
@@ -78,6 +80,12 @@ func _judge(request: BattleRequest) -> void:
 		request.report = null
 
 
+## Use com await antes de oferecer uma escolha que muda de cena: durante a troca, outra troca é ignorada.
+func settle() -> void:
+	if _is_changing:
+		await _change_finished
+
+
 func _change_scene(path: String, arrive: Callable) -> void:
 	if _is_changing:
 		return
@@ -94,6 +102,7 @@ func _change_scene(path: String, arrive: Callable) -> void:
 	get_tree().paused = false
 	await _fade_to(0.0)
 	_is_changing = false
+	_change_finished.emit()
 
 
 func _fade_to(alpha: float) -> void:

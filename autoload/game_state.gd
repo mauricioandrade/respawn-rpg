@@ -21,6 +21,7 @@ const FIRST_SPAWN: StringName = &"Start"
 const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")
 const ACHIEVEMENTS: AchievementList = preload("res://data/achievements/lista.tres")
 const BESTIARY: Bestiary = preload("res://data/bestiary/livro.tres")
+const SWAPPED_RECORDS: SwappedRecordList = preload("res://data/challenges/fichas.tres")
 const DEFAULT_HERO: HeroData = preload("res://data/heroes/binga.tres")
 
 var hero: HeroData
@@ -117,6 +118,10 @@ func open_bestiary() -> BestiaryRecord:
 		var result: SaveResult = saves.read(hero_id)
 		if result.status == SaveResult.Status.OK and result.data.progress != null:
 			has_new = BESTIARY.fill_from(record, hero_id, result.data.progress.cleared) or has_new
+			for enemy: StringName in SWAPPED_RECORDS.beaten_in(result.data.progress.cleared):
+				if not record.has_defeated(enemy):
+					record.defeat(enemy)
+					has_new = true
 		if finished.has_finished(hero_id):
 			has_new = BESTIARY.fill_from(record, hero_id, BESTIARY.finished_encounters) or has_new
 	if has_new:

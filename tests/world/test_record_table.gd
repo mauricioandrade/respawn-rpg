@@ -138,6 +138,32 @@ func test_coming_back_opens_the_table_at_the_same_record() -> void:
 	assert_eq((_screen(room).get_node("Panel/List") as RowList).pointed_index(), 7)
 
 
+## Uma ficha escolhida com a tela ainda clareando não abriria a luta, e o herói ficaria preso.
+func test_the_table_waits_for_the_room_to_appear() -> void:
+	GameState.progress.clear(KING)
+	GameState.progress.clear(&"5i_mesa")
+	var room := _open()
+	var request := BattleRequest.new([load("res://data/enemies/hepson.tres")], "", Vector3.ZERO)
+	request.encounter_id = &"ficha_hepson"
+	request.is_challenge = true
+	SceneRouter._is_changing = true
+	room.resume_after_battle(request, Battle.Outcome.DEFEAT)
+	await wait_process_frames(3)
+	assert_false(_screen(room).visible)
+	assert_true(room.hero.is_busy())
+	SceneRouter._is_changing = false
+	SceneRouter._change_finished.emit()
+	await wait_process_frames(2)
+	assert_true(_screen(room).visible)
+
+
+func test_the_book_recovers_the_wins_from_the_save() -> void:
+	GameState.progress.clear(&"ficha_hepson")
+	GameState.record_arrival(WorldRooms.path("room_5i"), &"Camp")
+	assert_true(GameState.open_bestiary().has_defeated(&"hepson"))
+	assert_false(GameState.open_bestiary().has_defeated(&"vraunelas"))
+
+
 func test_the_table_closes_the_story_after_the_eighth() -> void:
 	GameState.progress.clear(KING)
 	GameState.progress.clear(&"5i_mesa")
@@ -157,17 +183,24 @@ func test_the_table_closes_the_story_after_the_eighth() -> void:
 
 
 ## Ganhando ou perdendo, ele sai como entrou. O Tarkrysio leva moedas a cada golpe.
-func test_nothing_is_lost_and_nothing_is_gained(params: Array = use_parameters([[1.0, Battle.Outcome.VICTORY], [99999.0, Battle.Outcome.DEFEAT]])) -> void:
+func test_nothing_is_lost_and_nothing_is_gained(params: Array = use_parameters([
+	["aventura", false, 1.0, Battle.Outcome.VICTORY], ["aventura", false, 99999.0, Battle.Outcome.DEFEAT],
+	["historia", true, 99999.0, Battle.Outcome.DEFEAT],
+])) -> void:
+	_begin(&"pedro", params[0])
 	var progress: HeroProgress = GameState.progress
-	progress.coins = 500
+	progress.coins = 2000
+	progress.acquire(GameState.CONFIG.gear[0])
 	progress.eat(GameState.CONFIG.meals[0])
 	progress.life = 11.0
 	progress.magic = 3
 	var before: Dictionary = _state(progress)
 	var foe: EnemyData = (load("res://data/challenges/fichas/tarkrysio.tres") as SwappedRecordData).enemy_for(&"pedro")
-	foe.life = params[0]
+	foe.life = params[2]
 	GameState.battle = BattleRequest.new([foe], WorldRooms.path("room_5i"), Vector3.ZERO)
 	GameState.battle.is_challenge = true
+	# A segunda derrota do modo História também volta para a mesa.
+	GameState.battle.is_retry = params[1]
 	Engine.time_scale = FAST
 	var scene: BattleScene = (load("res://scenes/battle/battle_castelo.tscn") as PackedScene).instantiate()
 	scene.teaches = false
@@ -175,8 +208,10 @@ func test_nothing_is_lost_and_nothing_is_gained(params: Array = use_parameters([
 	scene.leave_defeated = func() -> void: _left = ["fogueira"]
 	add_child_autofree(scene)
 	assert_eq(scene.battle.hero.life, scene.battle.hero.max_life, "entra inteiro")
+	scene.battle.items.clear()
+	scene.battle.spent_gear = GameState.CONFIG.gear[0]
 	await _play(scene)
-	assert_eq(_left, [params[1]])
+	assert_eq(_left, [params[3]])
 	assert_eq(_state(progress), before)
 
 
@@ -185,6 +220,7 @@ func _state(progress: HeroProgress) -> Dictionary:
 	return {
 		"vida": saved.life, "magia": saved.magic, "moedas": saved.coins, "itens": saved.items, "nivel": saved.level,
 		"experiencia": saved.experience, "marmita": saved.meal_fights, "venceu": saved.cleared,
+		"pecas": saved.gear, "pecas gastas": saved.spent_gear,
 	}
 
 
