@@ -125,18 +125,6 @@ def corpo(v,p):
     if p.get('fx'): p['fx'](c)
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
-def corte(c):
-    q=[(9,36),(-3,44),(-9,56),(-8,70),(1,80)]; q=[(float(a),float(b)) for a,b in np.array(spline([(2,-20)]+q+[(30,90)],6))[6:31]]; c.l(q,2.6,'crm',3); c.l([(x+2,y) for x,y in q[5:20]],1.2,'st',6)
-    for x,y in((-14,44),(-17,56),(-12,68),(-15,76),(-3,82)): c.px(x,y,'fire',4); c.px(x+1,y-1,'fire',3)
-def faisca(x,y):
-    def f(c):
-        for a,b in((-6,-3),(-3,-7),(3,-6),(6,-2),(-7,2),(5,4)): c.l([(x+a*.5,y+b*.5),(x+a,y+b)],1,'fire',4)
-    return f
-# 0-1 guarda, 2-4 ataque, 5 dano, 6-7 preparando, 8 soltando
-LUTA=[dict(hf=(24,65),wa=-.75,hb=(42,66),st=.7,lean=-1),dict(hf=(24,65),wa=-.75,hb=(42,66),st=.7,lean=-1,bob=1,giro=.24),
- dict(hf=(45,47),wa=.5,hb=(54,58),lean=4,st=.3,giro=.1),dict(hf=(17,61),wa=-1.75,hb=(26,67),lean=-7,ext=1,st=1,giro=.3,fx=corte),dict(hf=(20,70),wa=-2.1,hb=(38,68),lean=-5,st=.8,giro=.2),
- dict(hf=(33,67),wa=-.2,hb=(55,62),lean=6,st=-.5),
- dict(hf=(25,56),wa=-.1,hb=(36,62),lean=1,st=.5),dict(hf=(25,54),wa=-.1,hb=(36,60),lean=1,st=.5,giro=.24,fx=faisca(23,37)),dict(hf=(17,58),wa=-1.45,hb=(54,58),lean=-5,ext=1,st=1,giro=.12)]
 def anda(v,i,terra=False):
     st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra,giro=i*.12)
     if v=='s' and not terra: p.update(hf=(26+st*2,68),wa=-.75)
@@ -147,4 +135,3 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     sheet(anda).save(f'{A}/herois/rael.png'); sheet(lambda v,i:anda(v,i,True)).save(f'{A}/herois/rael_terra.png')
     retrato().save(f'{A}/retratos/rael.png'); retrato(True).save(f'{A}/retratos/rael_terra.png')
-    b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/rael_batalha.png')
