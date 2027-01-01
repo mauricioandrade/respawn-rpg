@@ -16,6 +16,10 @@
 [ext_resource type="Texture2D" path="res://assets/texturas/cacto.png" id="cacto_png"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/barrel.tscn" id="barrel_tscn"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_pieces.tres" id="desert_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_bits.tres" id="desert_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/sand_wind.tscn" id="sand_wind_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="floor"]
 albedo_texture = ExtResource("ground_texture")
@@ -694,6 +698,22 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.8, 0, -5.9)
 
 [node name="Barrel2" parent="Props" instance=ExtResource("barrel_tscn")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, 9.9, 0, -5.6)
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-16, -9, 0, 1.4), Vector4(5.4, -9.4, 2, 1.4), Vector4(17.6, -9.4, 0, -1.4), Vector4(-6.6, -5.6, 4, 0.6), Vector4(0.8, -5.6, 5, 0.7)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 16
+frames = Array[int]([0, 1, 2, 3, 4, 6])
+area = Rect2(-13, -6, 26, 3)
+ground = ExtResource("ground_texture")
+
+[node name="SandWind" parent="Props" instance=ExtResource("sand_wind_tscn")]
 
 [node name="Stage" type="Node3D" parent="."]
 

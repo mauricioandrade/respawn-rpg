@@ -25,6 +25,10 @@
 [ext_resource type="Resource" path="res://data/enemies/diabrete_da_brasa.tres" id="diabrete_da_brasa_tres"]
 [ext_resource type="Resource" path="res://data/enemies/escaravelho_blindado.tres" id="escaravelho_blindado_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_pieces.tres" id="desert_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_bits.tres" id="desert_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/embers.tscn" id="embers_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3f_png")
@@ -844,6 +848,23 @@ emission_box_extents = Vector3(1.4, 0, 0.5)
 gravity = Vector3(0, 0.04, 0)
 direction = Vector3(0, 1, 0)
 initial_velocity_max = 0.05
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-17, -9, 2, 1.2), Vector4(17.6, -9, 0, -1.2), Vector4(-11, 9, 6, 0.5), Vector4(-4.6, 9.3, 1, 0.75), Vector4(4.2, 9, 3, 0.45), Vector4(11.6, 9.2, 5, 0.75)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 32
+frames = Array[int]([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 5, 5])
+area = Rect2(-17, -6.6, 34, 13.2)
+ground = ExtResource("chao_3f_png")
+random_seed = 102
+
+[node name="Embers" parent="Props" instance=ExtResource("embers_tscn")]
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.6)

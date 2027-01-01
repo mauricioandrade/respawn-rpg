@@ -27,6 +27,10 @@
 [ext_resource type="Resource" path="res://data/enemies/boi_de_carga.tres" id="boi_de_carga_tres"]
 [ext_resource type="Resource" path="res://data/enemies/minhoca_de_graxa.tres" id="minhoca_de_graxa_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_pieces.tres" id="desert_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_bits.tres" id="desert_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tumbleweed.tscn" id="tumbleweed_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3j_png")
@@ -369,6 +373,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9, 0, -4)
 script = ExtResource("examine_point_gd")
 data = ExtResource("ossos_da_tempestade_tres")
 radius = 1.8
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(1.4, -10, 2, 1.35), Vector4(4.4, -9.6, 1, 1.2), Vector4(-7.4, 9.2, 5, 0.75), Vector4(0, 8.9, 4, 0.42), Vector4(7, 9.3, 1, 0.75)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 23
+frames = Array[int]([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 6])
+area = Rect2(-13, -5.6, 26, 12.2)
+ground = ExtResource("chao_3j_png")
+random_seed = 106
+
+[node name="Tumbleweed" parent="Props" instance=ExtResource("tumbleweed_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -7.6)
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.4)

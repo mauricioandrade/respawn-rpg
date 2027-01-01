@@ -25,6 +25,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/diabrete_da_brasa.tres" id="diabrete_da_brasa_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_pieces.tres" id="desert_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_bits.tres" id="desert_bits_mat"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3i_png")
@@ -552,6 +555,21 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -7.8, 0, -3.4)
 script = ExtResource("examine_point_gd")
 data = ExtResource("barris_do_poco_tres")
 radius = 1.8
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-5.8, -10.4, 2, 1.25), Vector4(7.4, -9.4, 7, 1), Vector4(-8.4, 9.2, 1, 0.75), Vector4(-2, 9, 5, 0.7), Vector4(4.4, 9, 6, -0.5), Vector4(9.6, 9.3, 1, -0.7)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 23
+frames = Array[int]([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 6])
+area = Rect2(-13, -5.6, 26, 12.2)
+ground = ExtResource("chao_3i_png")
+random_seed = 105
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 2.4)

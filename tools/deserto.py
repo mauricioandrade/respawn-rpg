@@ -141,6 +141,68 @@ def bau_viajante():
     c=S(56,44); c.f([(4,2),(52,2),(50,20),(6,20)],'wood',-.4,3,False); c.f([(7,5),(49,5),(48,19),(8,19)],'lou',.1,3,False); c.f([(2,20),(54,20),(52,44),(4,44)],'wood',.6,4,False)
     for x in(12,44): c.f([(x-2,20),(x+2,20),(x+2,44),(x-2,44)],'au',.2,2,False)
     c.f([(12,14),(26,12),(27,20),(12,20)],'crm',.6,3,False); c.f([(28,10),(38,10),(38,20),(28,20)],'pap',.8,3,False); c.e(43,15,3.6,4.6,'au',1.2); c.f([(25,26),(31,26),(31,32),(25,32)],'au',.8,2,False); return c.out()
+R.update(arn=hexs('5a3a28 7c5236 a07246 bd905a d4aa72 e6c894'),rch=hexs('3a1c18 5e2e22 8a4630 b0623e cc8450 e2a872'),pal=hexs('4a3018 765024 a47c38 cca656 e6cc84'),fer=hexs('241c20 46302c 744430 a05e38 c8824c'))
+def monte(c,x,y,w,h=5):
+    """areia juntada no pe de quem esta enterrado"""
+    c.f([(x-w,y+6),(x-w*.6,y-h*.35),(x-w*.1,y-h*.8),(x+w*.4,y-h*.5),(x+w,y+6)],'arn',.5,5)
+def rocha(c,p,cor='rch'):
+    """bloco de arenito com camadas: p vai do pe esquerdo ao direito, por cima"""
+    m=c.f(p,cor,.1,7,False); ys=[y for _,y in p]; a,b=min(ys),max(ys)
+    for k,y in enumerate(np.arange(a+6,b,7)):
+        for x in range(96):
+            if 0<=int(y+1.4*np.sin(x*.21+k*2))<c.h and m[int(y+1.4*np.sin(x*.21+k*2)),x] and (x*7+k*5)%11>2: c.px(x,int(y+1.4*np.sin(x*.21+k*2)),cor,1+(k%2))
+GRANDES=8
+def grande(i):
+    """pecas soltas do deserto, 96x64, com o pe na borda de baixo"""
+    c=S(96,64)
+    if i==0:
+        rocha(c,[(10,64),(14,38),(22,20),(34,10),(46,14),(52,30),(60,34),(64,64)]); rocha(c,[(50,64),(54,46),(64,36),(78,40),(86,64)]); monte(c,30,62,30); monte(c,74,63,20,4)
+    elif i==1:
+        rocha(c,[(6,64),(10,48),(24,40),(40,44),(46,64)]); rocha(c,[(38,64),(44,52),(60,46),(78,50),(88,64)]); rocha(c,[(28,64),(32,56),(42,54),(50,64)]); monte(c,48,63,42,4)
+    elif i==2:
+        c.limb((48,64),(44,40),5,4,'bo',.1); c.limb((44,40),(50,22),4,3,'bo',.2)
+        for a,b,d,w in(((44,42),(26,28),(16,30),2.6),((26,28),(22,14),(14,8),1.8),((50,24),(64,14),(76,16),2.4),((64,14),(68,4),(74,2),1.6),((50,24),(44,10),(36,3),2),((47,34),(64,32),(78,38),1.8)): c.l([a,b,d],w,'bo',3); c.l([(a[0],a[1]+1),(b[0],b[1]+1)],1,'bo',1)
+        monte(c,48,63,18,4)
+    elif i==3:
+        c.limb((14,54),(74,34),11,11,'fer',.3); c.e(75,33,7,12,'fer',.9,3); c.flat(c.ell(76,33,4.6,9),'coal',0)
+        for k in(.25,.62): x,y=14+60*k,54-20*k; c.l([(x-4,y-12),(x+4,y+12)],3,'fer',4); c.l([(x-2.6,y-12),(x+5.4,y+12)],1,'fer',1)
+        for x,y,h in((70,42,10),(74,44,14),(77,43,8)): c.l([(x,y),(x,y+h)],2,'coal',1)
+        monte(c,26,62,28,9); monte(c,70,63,20,5)
+    elif i==4:
+        c.l([(36,38),(22,34),(12,24),(10,12)],5,'bone',3); c.l([(60,38),(74,34),(84,24),(86,12)],5,'bone',3); c.l([(36,40),(22,36),(13,26)],1.4,'bone',1); c.l([(60,40),(74,36),(83,26)],1.4,'bone',1)
+        c.f([(34,32),(48,28),(62,32),(60,44),(55,60),(41,60),(36,44)],'bone',.5,6); c.flat(c.ell(41,42,3.6,4.2),'coal',0); c.flat(c.ell(55,42,3.6,4.2),'coal',0); c.l([(45,52),(46,56)],2,'coal',1); c.l([(51,52),(50,56)],2,'coal',1); c.l([(48,31),(47,38)],1,'bone',1)
+        monte(c,48,64,26,4)
+    elif i==5:
+        rng=np.random.default_rng(5)
+        for k in range(26): a=-math.pi*(.08+.84*k/25); q=18+rng.random()*18; c.l([(48+rng.integers(-7,8),62),(48+q*.6*math.cos(a),60+q*.75*math.sin(a)),(48+q*1.25*math.cos(a),62+q*math.sin(a)+3)],1.5,'pal',int(rng.integers(1,5)))
+        monte(c,48,64,16,3)
+    elif i==6:
+        c.f([(26,24),(54,16),(64,54),(34,62)],'fer',.4,9,False); c.e(40,20,14.5,5.6,'fer',.9,3,-.28); c.flat(c.ell(40,20.4,11,3.6,-.28),'coal',0)
+        for y in(32,44): c.l([(28+(y-24)*.23,y),(57+(y-24)*.26,y-8)],2.4,'fer',4); c.l([(28+(y-24)*.23,y+2),(57+(y-24)*.26,y-6)],1,'fer',0)
+        c.l([(33,24),(35,40),(34,52)],3,'coal',1); monte(c,46,63,26,8)
+    else:
+        for k in range(4):
+            x=18+k*21; c.l([(x,62),(x+(-1)**k*2,26+k%2*5)],3.4,'wood',2+k%2); c.l([(x-1,60),(x-1+(-1)**k*2,28+k%2*5)],1,'wood',4)
+        c.l([(18,36),(39,40),(60,35),(81,42)],1,'coal',2); c.l([(18,46),(39,51),(58,54)],1,'coal',2); monte(c,18,64,9,3); monte(c,60,64,12,3); monte(c,82,64,9,3)
+    return c.out()
+MIUDAS=7
+def miuda(i):
+    """miudezas do chao, 24x16: duas pedrinhas, dois capins, osso, sucata e cacto pequeno"""
+    c=S(24,16)
+    if i==0: c.e(9,12.5,5,3.4,'rch',.3); c.e(16,13.6,3,2,'rch',0)
+    elif i==1: c.e(7,13.6,2.6,1.8,'rch',.1); c.e(13,13,4,2.8,'arn',.2); c.e(19,14,1.8,1.4,'rch',0)
+    elif i in(2,3):
+        for k in range(7+i): a=-math.pi*(.14+.72*k/(6+i)); q=(8,11)[i-2]+(k*5)%4; c.l([(12,15),(12+q*.9*math.cos(a),15+q*math.sin(a)*.95)],1.2,'pal',1+(k*3)%4)
+    elif i==4: c.l([(6,13),(17,10)],2,'bone',3); c.e(5,12,1.8,1.6,'bone',.8); c.e(6,14,1.6,1.4,'bone',.5); c.e(18,9,1.8,1.5,'bone',.8); c.e(18.6,11.4,1.6,1.4,'bone',.5)
+    elif i==5: c.f([(5,14),(8,8),(17,9),(19,14)],'fer',.5,2,False); c.l([(12,9),(16,4)],1.8,'st',3); c.px(10,11,'fer',0); c.px(15,12,'fer',0)
+    else: c.e(12,10,4.6,5,'mus',.3); [c.px(x,y,'bone',3) for x,y in((10,8),(13,7),(11,11),(15,10))]; c.e(17,13,2.4,2.4,'mus',.2); c.px(12,4,'rose',3)
+    return c.out()
+def rolante():
+    """mato seco que o vento empurra, 32x32, redondo para poder girar"""
+    c=S(32,32); rng=np.random.default_rng(8)
+    for k in range(34):
+        a,b=rng.random(2)*2*math.pi; q=13-rng.random()*4; c.l([(16+q*math.cos(a),16+q*math.sin(a)),(16+5*math.cos((a+b)/2),16+5*math.sin((a+b)/2)),(16+q*math.cos(b),16+q*math.sin(b))],1.2,'pal',int(rng.integers(0,5)))
+    return c.out()
 if __name__=='__main__':
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     os.makedirs(f'{A}/texturas',exist_ok=True)
@@ -148,4 +210,5 @@ if __name__=='__main__':
     grade_piso().save(f'{A}/texturas/chao_3h.png')
     T=dict(poca_de_oleo=poca(),chapa=chapa(),cacto=fila([cacto(i) for i in(0,1)]),ossada=ossada(),aviso_fogo=aviso(),manometro=manometro(),planta_oleodutos=planta(),)
     T.update(porta_ferro=fila([porta_ferro(i) for i in(0,1)]),cerca_poco=fila([cerca(i) for i in(0,1)]),cortina_areia=fila([cortina(i) for i in(0,1)]),painel_valvulas=painel(),volante=volante(),bigorna=bigorna(),carroca=carroca(),bau_viajante=bau_viajante())
+    T.update(deserto_grandes=fila([grande(i) for i in range(GRANDES)]),deserto_miudezas=fila([miuda(i) for i in range(MIUDAS)]),mato_rolante=rolante())
     for n,q in T.items(): q.save(f'{A}/texturas/{n}.png')

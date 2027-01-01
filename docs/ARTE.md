@@ -91,6 +91,13 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 - Sala fechada leva `props/dark_ceiling.tscn` em cima da parede, senão o céu aparece. As lâmpadas levam `lamp_glow.tscn`, e as janelas da escola, `moon_beam.tscn`.
 - As cores do céu (`region_sky.gdshader`) são lineares: valores baixos já ficam claros na tela.
 
+## Peças soltas do cenário
+`scenes/world/props/scatter.gd` desenha muitas peças pelo custo de uma. Em cada sala do deserto há dois nós dele: `Pieces`, com as grandes postas à mão (`spots`: x, z, quadro e tamanho), e `Bits`, com as miudezas sorteadas só onde o chão é areia.
+- **Sem colisão:** peça grande fica fora das paredes invisíveis, atrás de onde o herói anda ou na frente, perto da câmera. Na frente, no máximo 1,3 unidade de altura, para não cobrir o herói.
+- **Dunas:** a peça assenta sozinha na duna que estiver embaixo dela.
+- **No ar:** `sand_wind.tscn` é a areia rasteira, `tumbleweed.tscn`, o mato que rola, e `embers.tscn`, as brasas da refinaria.
+- **Desenhos:** `deserto_grandes.png`, `deserto_miudezas.png` e `mato_rolante.png` saem de `tools/deserto.py`.
+
 ## Ícones da luta
 - **Habilidades:** 24x24, em `SkillData.icon`. Quem já tinha nó na árvore usa o mesmo desenho; os outros saem de `tools/habilidades.py` para `assets/habilidades/`. O menu mostra o da opção apontada.
 - **Golpes dos inimigos:** `golpes.png`, um símbolo de 9x9 por `EnemyMoveData.Kind`: espada (golpe comum), explosão (forte), estrela (magia), caveira (deixa um mal ou leva algo) e cruz (ajuda os inimigos).

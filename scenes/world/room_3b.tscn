@@ -18,6 +18,11 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
 [ext_resource type="Resource" path="res://data/enemies/minhoca_de_graxa.tres" id="minhoca_de_graxa_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/deserto.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_pieces.tres" id="desert_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/desert_bits.tres" id="desert_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/sand_wind.tscn" id="sand_wind_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tumbleweed.tscn" id="tumbleweed_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_3b_png")
@@ -551,6 +556,26 @@ emission_box_extents = Vector3(1.4, 0, 0.5)
 gravity = Vector3(0, 0.04, 0)
 direction = Vector3(0, 1, 0)
 initial_velocity_max = 0.05
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-14, -10, 0, 1.35), Vector4(-8, -10, 2, 1.25), Vector4(1.6, -10, 1, 1.3), Vector4(7.8, -9.8, 3, 1.05), Vector4(14.4, -10, 0, -1.25), Vector4(-9, 10, 1, 0.75), Vector4(-2.6, 9.7, 5, 0.6), Vector4(5.2, 9.7, 6, 0.5), Vector4(11, 10, 5, -0.75)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("desert_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 33
+frames = Array[int]([0, 0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 6])
+area = Rect2(-15, -7.6, 30, 15.2)
+ground = ExtResource("chao_3b_png")
+random_seed = 98
+
+[node name="SandWind" parent="Props" instance=ExtResource("sand_wind_tscn")]
+
+[node name="Tumbleweed" parent="Props" instance=ExtResource("tumbleweed_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -8.9)
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.4)

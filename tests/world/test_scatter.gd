@@ -1,0 +1,54 @@
+extends GutTest
+## As peças soltas do cenário ficam onde o herói não pisa e não tapam quem joga.
+
+const ROOMS: Array[String] = ["3a", "3b", "3c", "3d", "3e", "3f", "3g", "3i", "3j"]
+## Altura máxima do quadro na frente, perto da câmera. O desenho ocupa menos da metade.
+const FRONT_HEIGHT: float = 2.8
+const FRONT_Z: float = 6.0
+
+
+func _open(id: String) -> Room:
+	var room: Room = WorldRooms.quiet("room_%s" % id)
+	add_child_autofree(room)
+	return room
+
+
+## Distância até a face de dentro da parede invisível: atrás de -1, na frente de 1.
+func _wall(room: Room, side: String) -> float:
+	return absf((room.get_node("Bounds/%s" % side) as Node3D).position.z) - 1.0
+
+
+func test_big_pieces_stay_out_of_reach(id: String = use_parameters(ROOMS)) -> void:
+	var room := _open(id)
+	var pieces: Scatter = room.get_node("Props/Pieces")
+	assert_gt(pieces.spots.size(), 2)
+	var frames: float = (pieces.material_override as ShaderMaterial).get_shader_parameter("frames")
+	for spot: Vector4 in pieces.spots:
+		assert_true(spot.y < -_wall(room, "Back") or spot.y > _wall(room, "Front"), "peça no caminho: %s" % spot)
+		assert_lt(spot.z, frames, "quadro que não existe")
+		if spot.y > FRONT_Z:
+			assert_lte(absf(spot.w) * pieces.frame_size.y / Scatter.PIXELS_PER_UNIT, FRONT_HEIGHT, "alta demais na frente")
+
+
+func test_bits_fall_only_on_the_sand(id: String = use_parameters(ROOMS)) -> void:
+	var bits: Scatter = _open(id).get_node("Props/Bits")
+	var image: Image = bits.ground.get_image()
+	var drawn: Array[Vector4] = bits._drawn()
+	assert_eq(drawn.size(), bits.amount, "faltou areia para todas")
+	for piece: Vector4 in drawn:
+		assert_true(bits._is_sand(image, Vector2(piece.x, piece.y)))
+
+
+func test_pieces_stand_on_the_dunes() -> void:
+	var holder := Node3D.new()
+	add_child_autofree(holder)
+	var dune := MeshInstance3D.new()
+	var ball := SphereMesh.new()
+	ball.radius = 6.0
+	ball.height = 4.0
+	dune.mesh = ball
+	holder.add_child(dune)
+	var scatter := Scatter.new()
+	holder.add_child(scatter)
+	assert_almost_eq(scatter._dune_height(0.0, 0.0), 2.0 - Scatter.SINK, 0.001)
+	assert_eq(scatter._dune_height(20.0, 0.0), 0.0)

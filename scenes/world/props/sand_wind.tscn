@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="material"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 0.84, 0.58, 0.4)
+
+[sub_resource type="QuadMesh" id="streak"]
+material = SubResource("material")
+size = Vector2(0.55, 0.04)
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.25, 0.75, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="SandWind" type="CPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.3, 0)
+cast_shadow = 0
+amount = 70
+lifetime = 2.4
+preprocess = 2.4
+mesh = SubResource("streak")
+emission_shape = 3
+emission_box_extents = Vector3(20, 0.24, 8)
+direction = Vector3(1, 0.02, 0)
+spread = 3.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 7.0
+color_ramp = SubResource("fade")
