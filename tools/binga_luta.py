@@ -4,17 +4,11 @@
 import sys
 import armas
 from armas import *
+from luta_longa import *
 COR={'':'fire','furia':'brs','guarda':'frio','oficio':'mar'}   # fogo, rastro e brasas de cada cajado
-FOGO=[0]; OLHO=['']; CHAPEU=[True]; GIRO=[None]; CAJADO=[True]; ATRAS=[None]
+FOGO=[0]; OLHO=['']; CHAPEU=[True]; CAJADO=[True]; ATRAS=[None]
 o_staff,o_eyes,o_hat,o_head=armas.staff,H.eyes,H.hat,H.head
 
-class G(S):
-    """tela que sabe girar: as formas giram, a luz nao"""
-    def _t(s,p):
-        q=S._t(s,p); return GIRO[0](q) if GIRO[0] else q
-    def px(s,x,y,r,l):
-        if not GIRO[0]: return S.px(s,x,y,r,l)
-        (X,Y),=GIRO[0]([(x+s.g[0]+.5,y+s.g[1]+.5)]); Cv.px(s,math.floor(X),math.floor(Y),r,l)
 H.S=G
 def staff(c,h,a,fire=1):
     if not CAJADO[0] or ATRAS[0]=='feito': return
@@ -60,7 +54,6 @@ def arco(hx,hy,r0,r1,a0,a1,cauda=.5):
                 fora.append((hx+math.sin(a)*(m+d),hy-math.cos(a)*(m+d))); dentro.append((hx+math.sin(a)*(m-d),hy-math.cos(a)*(m-d)))
             c.flat(c.poly(fora+dentro[::-1],False),COR[armas.AGORA[0]],l)
     return f
-def junto(*fs): return lambda c:[f(c) for f in fs]
 def brasas(*ps): return lambda c:[c.px(x,y,COR[armas.AGORA[0]],l) for x,y,l in ps]
 def burst(x,y,k):
     f=H.burst(x,y,k)
@@ -101,9 +94,6 @@ def quadro(p,giro=None,extra=None,cajado=True):
     im=H.hero('binga','s',dict(k,fx=fx,size=(128,96),g=(24,0,1)))
     FOGO[0],OLHO[0],CHAPEU[0],GIRO[0],CAJADO[0]=0,'',True,None,True; ATRAS[0]=None
     return im
-def gira(px,py,g,dx=0,dy=0):
-    a=math.radians(g); c,s=math.cos(a),math.sin(a)
-    return lambda p:[(px+dx+(x-px)*c-(y-py)*s,py+dy+(x-px)*s+(y-py)*c) for x,y in p]
 def derrota():
     a=quadro(q(2,'dor',hf=(24,62),wa=-.03,lean=-1,bob=7,stf=1,hb=(45,67),sw=.6,hs=2.5,st=.3))      # joelhos cedem
     b=quadro(q(2,'fecha',hf=(25,56),wa=0,lean=-5,bob=13,stf=1,hb=(38,64),sw=-1,hs=4,st=.4))        # de joelhos, no cajado

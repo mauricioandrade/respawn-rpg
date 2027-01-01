@@ -142,15 +142,6 @@ def boots(c,who,v,st,B):
         for s in(-1,1):
             l=2.4 if st*s>0 else 0; x=40+s*4.6; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),3.8,3.3,'dn',b); c.limb((x,77),(x+s*.3,y-5),3.2,3,'dn',b); c.f([(x-3.4,y-12),(x+3.4,y-12),(x+3.6,y-2),(x+s+3.6,y),(x+s-3.6,y),(x-3.6,y-2)],'cr',.3+b,3,False); c.l([(x-3.4,y-11.4),(x+3.4,y-11.4)],1.6,'au',2)
 G=dict(size=(128,96),g=(24,0,1))
-def clarao(c):
-    for x,y in((1,50),(5,44),(5,56)): c.px(x,y,'au',4)
-    c.l([(-3,50),(5,50)],1,'au',5); c.l([(1,46),(1,54)],1,'au',5)
-# 0-1 guarda, 2-4 ataque, 5 dano, 6-7 mirando com calma, 8 soltando
-LUTA=[dict(hf=(26,63),hb=(46,63),st=.5),dict(hf=(26,63),hb=(46,63),st=.5,bob=1),
- dict(hf=(20,53),hb=(41,51),mira=1,puxa=12,ext=1,lean=2,st=.8,cot=(53,52)),dict(hf=(19,54),hb=(48,50),mira=1,puxa=0,fl=0,ext=1,lean=-2,st=.8,cot=(54,55)),
- dict(hf=(23,60),hb=(46,58),mira=1,fl=0,st=.6,lean=-1,cot=(51,60)),dict(hf=(34,64),hb=(50,58),wa=.4,lean=6,st=-.5),
- dict(hf=(20,51),hb=(41,49),mira=1,puxa=12,ext=1,lean=3,st=1,cot=(53,50)),dict(hf=(20,50),hb=(42,48),mira=1,puxa=13,ext=1,lean=3,st=1,sw=1.6,cot=(54,49),fx=clarao),
- dict(hf=(18,54),hb=(51,48),mira=1,puxa=0,fl=0,ext=1,lean=-4,st=1,sw=2,cot=(55,54))]
 def anda(v,i):
     st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0)
     if v=='s': p.update(hf=(26+st,64))
@@ -195,4 +186,3 @@ def retrato(k=2.35): return corpo('d',dict(size=(96,96),g=(48-40*k,48-37.5*k,k),
 if __name__=='__main__':
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     sheet(anda).save(f'{A}/herois/gustavo.png'); retrato().save(f'{A}/retratos/gustavo.png'); sheet(terra).save(f'{A}/herois/gustavo_terra.png'); retrato_terra().save(f'{A}/retratos/gustavo_terra.png')
-    b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/gustavo_batalha.png')

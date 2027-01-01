@@ -8,6 +8,7 @@ python3 binga_luta.py
 python3 dodo_luta.py
 python3 daniel_luta.py
 python3 gustavo.py
+python3 gustavo_luta.py
 python3 serginho.py
 python3 rael.py
 python3 mauricio.py
