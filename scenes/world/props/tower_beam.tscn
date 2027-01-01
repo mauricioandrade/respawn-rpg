@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scenes/world/shaders/veil.gdshader" id="veil_sha"]
+
+[sub_resource type="ShaderMaterial" id="mat0"]
+shader = ExtResource("veil_sha")
+shader_parameter/top_color = Color(0.62, 0.72, 1, 0.34)
+shader_parameter/bottom_color = Color(0.62, 0.72, 1, 0)
+shader_parameter/side_fade = 1
+
+[sub_resource type="QuadMesh" id="mesh0"]
+material = SubResource("mat0")
+size = Vector2(2.4, 6)
+
+[node name="TowerBeam" type="Node3D"]
+
+[node name="Beam" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9394, -0.3429, 0, 0.3429, 0.9394, 0, 0, 0, 1, 1, 0, 0)
+cast_shadow = 0
+mesh = SubResource("mesh0")

@@ -56,6 +56,7 @@ python3 impressora_e_academia.py
 python3 escola.py
 python3 deserto.py
 python3 torre.py
+python3 pecas_soltas.py
 python3 castelo.py
 python3 cartazes_castelo.py
 python3 placas_gastas.py

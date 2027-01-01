@@ -25,6 +25,9 @@
 [ext_resource type="Resource" path="res://data/enemies/despachante_do_alem.tres" id="despachante_do_alem_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/torre.tscn" id="backdrop"]
 [ext_resource type="Resource" path="res://data/dialogues/4a_despachante.tres" id="4a_despachante_tres"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_pieces.tres" id="tower_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_bits.tres" id="tower_bits_mat"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4a_png")
@@ -346,6 +349,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.6, 0, -5)
 
 [node name="Candles1" parent="Props" instance=ExtResource("soul_candles_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 14.2, 0, -4.8)
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-17.4, -7, 6, 0.8), Vector4(-14.6, -7, 2, 0.8), Vector4(17.6, -7, 6, -0.75), Vector4(-11.4, 8.1, 6, 0.6), Vector4(-3.6, 8.35, 2, 0.6), Vector4(4.6, 8.1, 4, 0.5), Vector4(11.6, 8.35, 6, -0.6)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 13
+frames = Array[int]([1, 1, 1, 2])
+area = Rect2(-17, -3.6, 34, 9.2)
+random_seed = 97
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.7)

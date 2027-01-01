@@ -23,6 +23,9 @@
 [ext_resource type="Resource" path="res://data/examine/balanco.tres" id="balanco_tres"]
 [ext_resource type="Resource" path="res://data/examine/amarelinha_vila.tres" id="amarelinha_vila_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/vila.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/school_pieces.tres" id="school_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/school_bits.tres" id="school_bits_mat"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2a_png")
@@ -424,6 +427,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4, 0, 5.2)
 
 [node name="Bush4" parent="Props" instance=ExtResource("bush_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 13, 0, 5.4)
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("school_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-9, 8.1, 5, 0.5), Vector4(0.6, 8.35, 1, 0.55), Vector4(8.6, 8.1, 6, 0.5)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("school_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 13
+frames = Array[int]([4, 4, 4, 0])
+area = Rect2(-17, -3.6, 34, 9.2)
+random_seed = 97
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.4)

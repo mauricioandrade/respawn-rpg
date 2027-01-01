@@ -40,6 +40,11 @@
 [ext_resource type="Resource" path="res://data/dialogues/4d_arquivo.tres" id="4d_arquivo_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/4d_elevador.tres" id="4d_elevador_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/4d_portaria.tres" id="4d_portaria_tres"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_pieces.tres" id="tower_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_bits.tres" id="tower_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/papers.tscn" id="papers_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tower_beam.tscn" id="tower_beam_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4d_png")
@@ -413,6 +418,28 @@ id = &"4d_bau"
 coins = 35
 point = NodePath("../../ExaminePoints/Chest")
 after = ExtResource("4d_bau_tres")
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-14, -7.15, 3, 0.6), Vector4(-5.8, -7.15, 1, 0.6), Vector4(5.9, -7.15, 3, 0.55), Vector4(14, -7.15, 5, -0.75), Vector4(-8, 9.1, 7, 0.6), Vector4(-0.4, 9.35, 1, 0.55), Vector4(7.2, 9.1, 0, 0.6)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 10
+frames = Array[int]([0, 0, 1, 2, 3, 4])
+area = Rect2(-14, -3.6, 28, 10.2)
+random_seed = 100
+
+[node name="LoosePapers" parent="Props" instance=ExtResource("papers_tscn")]
+
+[node name="Beam0" parent="Props" instance=ExtResource("tower_beam_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3, 2.9, -6.1)
+
+[node name="Beam1" parent="Props" instance=ExtResource("tower_beam_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 2.9, -6.1)
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -11.5, 0, 1.7)

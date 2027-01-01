@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/texturas/papel_voando.png" id="tex"]
+
+[sub_resource type="StandardMaterial3D" id="material"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+cull_mode = 2
+albedo_texture = ExtResource("tex")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="sheet"]
+material = SubResource("material")
+size = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="grow"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.12, 1), 0.0, 0.0, 0, 0, Vector2(0.88, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[node name="Papers" type="CPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -4)
+cast_shadow = 0
+amount = 9
+lifetime = 9.0
+preprocess = 9.0
+mesh = SubResource("sheet")
+emission_shape = 3
+emission_box_extents = Vector3(15, 1.4, 2)
+direction = Vector3(1, 0.1, 0)
+spread = 20.0
+gravity = Vector3(0, -0.06, 0)
+initial_velocity_min = 0.3
+initial_velocity_max = 0.8
+angular_velocity_min = -35.0
+angular_velocity_max = 35.0
+angle_min = -40.0
+angle_max = 40.0
+scale_amount_curve = SubResource("grow")

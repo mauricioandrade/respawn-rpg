@@ -28,6 +28,10 @@
 [ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="dialogue_data_gd"]
 [ext_resource type="Resource" path="res://data/dialogues/4e_teo_1.tres" id="teo_1"]
 [ext_resource type="Resource" path="res://data/dialogues/4e_teo_2.tres" id="teo_2"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_pieces.tres" id="tower_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_bits.tres" id="tower_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tower_beam.tscn" id="tower_beam_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4e_png")
@@ -208,6 +212,23 @@ point = NodePath("../../ExaminePoints/Fire")
 after = ExtResource("1f_descanso_tres")
 thought = ExtResource("thought")
 thought_id = &"4e_fogueira"
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-10.2, -6.15, 5, 0.7), Vector4(7.4, -6.15, 1, 0.6), Vector4(-5.4, 8.1, 1, 0.55), Vector4(5.4, 8.35, 7, 0.6)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 7
+frames = Array[int]([0, 0, 1, 2, 3, 4])
+area = Rect2(-9, -3.6, 18, 9.2)
+random_seed = 101
+
+[node name="Beam0" parent="Props" instance=ExtResource("tower_beam_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 2.9, -6.1)
 
 [node name="Camp" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 0, 2.6)

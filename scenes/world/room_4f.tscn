@@ -22,6 +22,11 @@
 [ext_resource type="Resource" path="res://data/enemies/guarda_da_cripta.tres" id="guarda_da_cripta_tres"]
 [ext_resource type="Resource" path="res://data/enemies/escrivao_de_chifre.tres" id="escrivao_de_chifre_tres"]
 [ext_resource type="Resource" path="res://data/enemies/carcereiro_das_almas.tres" id="carcereiro_das_almas_tres"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_pieces.tres" id="tower_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_bits.tres" id="tower_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/papers.tscn" id="papers_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tower_beam.tscn" id="tower_beam_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4f_png")
@@ -393,6 +398,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.6, 1, -5.3)
 
 [node name="Shape" type="CollisionShape3D" parent="Props/SeatsBody"]
 shape = SubResource("seatsbody_shape")
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-17, -7.15, 5, 0.75), Vector4(16.8, -7.15, 6, 0.75), Vector4(-11.8, 9.1, 6, 0.6), Vector4(-4.4, 9.35, 0, 0.6), Vector4(3.6, 9.1, 1, 0.55), Vector4(11.6, 9.35, 2, -0.6)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 13
+frames = Array[int]([0, 0, 1, 2, 3, 4])
+area = Rect2(-17, -3.6, 34, 10.2)
+random_seed = 102
+
+[node name="LoosePapers" parent="Props" instance=ExtResource("papers_tscn")]
+
+[node name="Beam0" parent="Props" instance=ExtResource("tower_beam_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 2.9, -6.1)
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.7)

@@ -1,7 +1,11 @@
 extends GutTest
 ## As peças soltas do cenário ficam onde o herói não pisa e não tapam quem joga.
 
-const ROOMS: Array[String] = ["3a", "3b", "3c", "3d", "3e", "3f", "3g", "3i", "3j"]
+const ROOMS: Array[String] = [
+	"2a", "2b", "2c", "2d", "2e", "2f", "2g", "2h", "2i", "2j",
+	"3a", "3b", "3c", "3d", "3e", "3f", "3g", "3i", "3j",
+	"4a", "4b", "4c", "4d", "4e", "4f", "4g", "4h", "4i", "4j",
+]
 ## Altura máxima do quadro na frente, perto da câmera. O desenho ocupa menos da metade.
 const FRONT_HEIGHT: float = 2.8
 const FRONT_Z: float = 6.0
@@ -30,13 +34,14 @@ func test_big_pieces_stay_out_of_reach(id: String = use_parameters(ROOMS)) -> vo
 			assert_lte(absf(spot.w) * pieces.frame_size.y / Scatter.PIXELS_PER_UNIT, FRONT_HEIGHT, "alta demais na frente")
 
 
-func test_bits_fall_only_on_the_sand(id: String = use_parameters(ROOMS)) -> void:
+func test_bits_fall_inside_the_room(id: String = use_parameters(ROOMS)) -> void:
 	var bits: Scatter = _open(id).get_node("Props/Bits")
-	var image: Image = bits.ground.get_image()
+	var image: Image = bits.ground.get_image() if bits.ground != null else null
 	var drawn: Array[Vector4] = bits._drawn()
-	assert_eq(drawn.size(), bits.amount, "faltou areia para todas")
+	assert_eq(drawn.size(), bits.amount, "faltou lugar para todas")
 	for piece: Vector4 in drawn:
-		assert_true(bits._is_sand(image, Vector2(piece.x, piece.y)))
+		assert_true(bits.area.has_point(Vector2(piece.x, piece.y)))
+		assert_true(image == null or bits._is_sand(image, Vector2(piece.x, piece.y)), "fora da areia")
 
 
 func test_pieces_stand_on_the_dunes() -> void:

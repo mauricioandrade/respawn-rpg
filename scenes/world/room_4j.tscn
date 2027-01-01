@@ -26,6 +26,11 @@
 [ext_resource type="Resource" path="res://data/enemies/vela_penada.tres" id="vela_penada_tres"]
 [ext_resource type="Resource" path="res://data/enemies/alma_na_fila.tres" id="alma_na_fila_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter_tscn"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_pieces.tres" id="tower_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/tower_bits.tres" id="tower_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/papers.tscn" id="papers_tscn"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/tower_beam.tscn" id="tower_beam_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4j_png")
@@ -314,6 +319,28 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5, 0, -5.6)
 
 [node name="Candles2" parent="Props" instance=ExtResource("soul_candles_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 11, 0, -5)
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-13.5, -7.15, 5, 0.75), Vector4(13.5, -7.15, 3, 0.6), Vector4(-7.8, 9.1, 0, 0.6), Vector4(0.2, 9.35, 1, 0.55), Vector4(7.8, 9.1, 6, -0.6)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("tower_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 10
+frames = Array[int]([0, 0, 1, 2, 3, 4])
+area = Rect2(-13, -3.6, 26, 10.2)
+random_seed = 106
+
+[node name="LoosePapers" parent="Props" instance=ExtResource("papers_tscn")]
+
+[node name="Beam0" parent="Props" instance=ExtResource("tower_beam_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 2.9, -6.1)
+
+[node name="Beam1" parent="Props" instance=ExtResource("tower_beam_tscn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8, 2.9, -6.1)
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 1.7)

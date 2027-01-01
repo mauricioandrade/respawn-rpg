@@ -22,6 +22,9 @@
 [ext_resource type="PackedScene" path="res://scenes/world/props/dark_ceiling.tscn" id="dark_ceiling_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/lamp_glow.tscn" id="lamp_glow_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/props/moon_beam.tscn" id="moon_beam_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/school_bits.tres" id="school_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/props/papers.tscn" id="papers_tscn"]
 
 [sub_resource type="StandardMaterial3D" id="floor"]
 albedo_texture = ExtResource("ground_texture")
@@ -457,6 +460,17 @@ transform = Transform3D(0.92106, 0, 0.38942, 0, 1, 0, -0.38942, 0, 0.92106, -13.
 
 [node name="SchoolDesk2" parent="Props" instance=ExtResource("school_desk_tscn")]
 transform = Transform3D(0.87758, 0, -0.47943, 0, 1, 0, 0.47943, 0, 0.87758, 13.8, 0, -3.4)
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("school_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 12
+frames = Array[int]([0, 0, 1, 2, 3, 4])
+area = Rect2(-12, -6, 24, 3)
+random_seed = 3
+
+[node name="LoosePapers" parent="Props" instance=ExtResource("papers_tscn")]
 
 [node name="Stage" type="Node3D" parent="."]
 

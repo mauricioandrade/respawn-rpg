@@ -29,6 +29,9 @@
 [ext_resource type="Resource" path="res://data/enemies/fiscal_de_prova.tres" id="fiscal_de_prova_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/2b_fiscal.tres" id="2b_fiscal_tres"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/vila.tscn" id="backdrop_pac"]
+[ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
+[ext_resource type="Material" path="res://scenes/world/materials/school_pieces.tres" id="school_pieces_mat"]
+[ext_resource type="Material" path="res://scenes/world/materials/school_bits.tres" id="school_bits_mat"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2b_png")
@@ -351,6 +354,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0, 7.2)
 
 [node name="Bush5" parent="Props" instance=ExtResource("bush_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 12.6, 0, 6.8)
+
+[node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("school_pieces_mat")
+script = ExtResource("scatter_gd")
+spots = Array[Vector4]([Vector4(-8, 8.9, 0, 0.65), Vector4(-1, 9.15, 1, 0.55), Vector4(8.6, 8.9, 5, 0.5)])
+
+[node name="Bits" type="MultiMeshInstance3D" parent="Props"]
+material_override = ExtResource("school_bits_mat")
+script = ExtResource("scatter_gd")
+frame_size = Vector2(24, 16)
+amount = 11
+frames = Array[int]([4, 4, 4, 0])
+area = Rect2(-15, -3.6, 30, 11.2)
+random_seed = 98
 
 [node name="FromLeft" type="Marker3D" parent="Spawns"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.4)
