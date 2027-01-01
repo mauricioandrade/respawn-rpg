@@ -126,7 +126,7 @@ def bolhas(pts):
         for x,y,q,r in pts: c.flat(c.ell(x,y,q,q),r,3); c.px(x-q*.4,y-q*.4,r,4)
     return f
 def anda(v,i,terra=False):
-    st=[0,1,0,-1][i]; return corpo(v,dict(st=st,bob=-1 if i==2 else 0,terra=terra))
+    st=PASSO[i]; return corpo(v,dict(st=st,bob=BOB[i],terra=terra))
 def retrato(terra=False,k=2.3): return corpo('d',dict(size=(96,96),g=(48-40*k,48-37*k,k),hf=(16,90),hb=(64,90),terra=terra))
 if __name__=='__main__':
     A=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')

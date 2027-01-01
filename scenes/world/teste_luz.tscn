@@ -171,5 +171,5 @@ shaded = true
 alpha_cut = 1
 texture_filter = 0
 texture = ExtResource("binga")
-hframes = 4
+hframes = 9
 vframes = 4

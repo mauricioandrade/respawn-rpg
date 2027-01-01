@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1")
 speed = 5.2
-frames_per_second = 8.0
+frames_per_second = 16.0

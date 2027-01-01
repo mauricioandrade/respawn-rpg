@@ -71,7 +71,7 @@ def pernas(c,v,st,B,terra):
             f=x+dx; b=-.8 if i==0 else 0; y=B-l; m=((x+f)/2-1,77); c.limb((x-.5,66),m,4.2,3.6,pant,b); c.limb(m,(f,y-5),3.5,3.1,pant,b); c.f([(f-3.2,y-q),(f+3.4,y-q),(f+3.4,y),(f-6.6,y),(f-6.4,y-2.4),(f-2.8,y-4.6)],sho,.6+b,3,False)
     else:
         for s in(-1,1):
-            l=2.4 if st*s>0 else 0; x=40+s*4.9; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),4.3,3.7,pant,b); c.limb((x,77),(x+s*.3,y-5),3.6,3.3,pant,b); c.f([(x-3.6,y-q),(x+3.6,y-q),(x+3.8,y-2),(x+s+3.8,y),(x+s-3.8,y),(x-3.8,y-2)],sho,.6+b,3,False)
+            l=2.4*max(0,min(1,st*s*1.3)); x=40+s*4.9; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),4.3,3.7,pant,b); c.limb((x,77),(x+s*.3,y-5),3.6,3.3,pant,b); c.f([(x-3.6,y-q),(x+3.6,y-q),(x+3.8,y-2),(x+s+3.8,y),(x+s-3.8,y),(x-3.8,y-2)],sho,.6+b,3,False)
 def corpo(v,p):
     c=S(*p.get('size',(80,96))); c.g=p.get('g',(0,0,1)); st=p.get('st',0); bob=p.get('bob',0); ln=p.get('lean',0); sw=p.get('sw',st); B=91; terra=p.get('terra',False)
     Y=lambda y:y+bob*(1 if y<78 else 0); T=lambda q:[(x+ln*max(0,78-y)/40,Y(y)) for x,y in q]; H=(round(ln*.9),bob)
@@ -137,7 +137,7 @@ def corpo(v,p):
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
 def anda(v,i,terra=False):
-    st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra)
+    st=PASSO[i]; p=dict(st=st,bob=BOB[i],terra=terra)
     if v=='d' and not terra: p.update(hf=(20,60+st))
     if v=='s' and not terra: p.update(hf=(26+st*2,66),wa=-.42)
     return corpo(v,p)

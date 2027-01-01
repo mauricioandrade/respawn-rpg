@@ -215,7 +215,7 @@ def boots(c,who,v,st,B):
             else: c.l([(fx-3,y-9.4),(fx+3.2,y-9.4)],1.6,'lea',4 if i else 3)
     else:
         for s in(-1,1):
-            lift=2.4 if st*s>0 else 0; x=40+s*4.6; y=B-lift; b=0 if s<0 else -.4
+            lift=2.4*max(0,min(1,st*s*1.3)); x=40+s*4.6; y=B-lift; b=0 if s<0 else -.4
             c.limb((x-s*.5,66),(x,77),3.8,3.3,pant,b); c.limb((x,77),(x+s*.3,y-5),3.2,3,sho if who=='dodo' else pant,b)
             c.f([(x-3.2,y-10),(x+3.2,y-10),(x+3.6,y-2),(x+s*1+3.6,y),(x+s*1-3.6,y),(x-3.6,y-2)],sho,.4+b,3,False)
             if who=='dodo': c.e(x,76,3.5,3.2,'st',1+b); c.px(x-1,75,'st',6); c.l([(x-3.2,y-10),(x+3.2,y-10)],1.3,'au',3)
@@ -376,9 +376,11 @@ def hero(who,v,p):
     return c.out()
 
 # ---------------- animacoes ----------------
+# Quadro 0 parado e 1 a 8 andando: abertura das pernas, altura do corpo e altura do que flutua.
+# O pe toca o chao nos quadros 2 e 6.
+PASSO=[0,.5,1,.5,0,-.5,-1,-.5,0]; BOB=[0,0,0,-1,-1,0,0,-1,-1]; PAIRA=[0,0,-1,-1,-2,-2,-1,-1,0]
 def walk(who,v,i):
-    st=[0,1,0,-1][i]; p={'st':st,'bob':-1 if st==0 and i else 0,'gy':[0,-1,-2,-1][i]}
-    if i==0: p['bob']=0
+    st=PASSO[i]; p={'st':st,'bob':BOB[i],'gy':PAIRA[i]}
     if v=='s':
         if who=='binga': p.update(hf=(22+st,65),wa=-.08+st*.04)
         if who=='dodo': p.update(hf=(30+st*3,66),wa=-1.05+st*.1,hb=(47-st*2,64))
@@ -398,7 +400,7 @@ def burst(x,y,s):
 
 # ---------------- roupas da Terra ----------------
 def terra(who,v,i):
-    c=S(80,96); st=[0,1,0,-1][i]; bob=-1 if i==2 else 0; sk=SKN[who]; Y=lambda y:y+bob
+    c=S(80,96); st=PASSO[i]; bob=BOB[i]; sk=SKN[who]; Y=lambda y:y+bob
     top={'binga':'crm','dodo':'lin','daniel':'coal'}[who]; boots(c,'x',v,st,91) if who!='daniel' else boots(c,'x',v,st,91)
     P=lambda q:[(x,Y(y)) for x,y in q]
     if v=='s': A=[((45,54),(47-st*4,66),True)]; F=[((37,54),(35+st*4,66),False)]
@@ -439,10 +441,10 @@ def portrait(who):
     return hero(who,'d',dict(pose,size=(96,96),g=(48-40*k,48-y0*k,k)))
 
 def sheet(fn):
-    """320x384: 4 passos por linha; linhas baixo, esquerda, direita, cima"""
-    im=Image.new('RGBA',(320,384))
+    """720x384: parado e 8 quadros andando por linha; linhas baixo, esquerda, direita, cima"""
+    im=Image.new('RGBA',(len(PASSO)*80,384))
     for j,v in enumerate('dssu'):
-        for i in range(4):
+        for i in range(len(PASSO)):
             a=fn(v,i); a=a.transpose(Image.FLIP_LEFT_RIGHT) if j==2 else a; im.paste(a,(i*80,j*96))
     return im
 if __name__=='__main__':

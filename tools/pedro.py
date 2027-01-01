@@ -120,7 +120,7 @@ def corpo(v,p):
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
 def anda(v,i,terra=False):
-    st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra)
+    st=PASSO[i]; p=dict(st=st,bob=BOB[i],terra=terra)
     if v=='d' and not terra: p.update(hf=(22.6,65+st))
     if v=='s' and not terra: p.update(hf=(27+st*2,65),leque=-.7)
     return corpo(v,p)

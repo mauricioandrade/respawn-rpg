@@ -140,10 +140,10 @@ def boots(c,who,v,st,B):
             f=x+dx; b=-.8 if i==0 else 0; y=B-l; m=((x+f)/2-1,77); c.limb((x-.5,66),m,3.7,3.2,'dn',b); c.limb(m,(f,y-5),3.1,2.8,'dn',b); c.f([(f-3,y-12),(f+3.2,y-12),(f+3.2,y),(f-6.4,y),(f-6.2,y-2.4),(f-2.6,y-4.6)],'cr',.3+b,3,False); c.l([(f-3,y-11.4),(f+3.2,y-11.4)],1.6,'au',2)
     else:
         for s in(-1,1):
-            l=2.4 if st*s>0 else 0; x=40+s*4.6; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),3.8,3.3,'dn',b); c.limb((x,77),(x+s*.3,y-5),3.2,3,'dn',b); c.f([(x-3.4,y-12),(x+3.4,y-12),(x+3.6,y-2),(x+s+3.6,y),(x+s-3.6,y),(x-3.6,y-2)],'cr',.3+b,3,False); c.l([(x-3.4,y-11.4),(x+3.4,y-11.4)],1.6,'au',2)
+            l=2.4*max(0,min(1,st*s*1.3)); x=40+s*4.6; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),3.8,3.3,'dn',b); c.limb((x,77),(x+s*.3,y-5),3.2,3,'dn',b); c.f([(x-3.4,y-12),(x+3.4,y-12),(x+3.6,y-2),(x+s+3.6,y),(x+s-3.6,y),(x-3.6,y-2)],'cr',.3+b,3,False); c.l([(x-3.4,y-11.4),(x+3.4,y-11.4)],1.6,'au',2)
 G=dict(size=(128,96),g=(24,0,1))
 def anda(v,i):
-    st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0)
+    st=PASSO[i]; p=dict(st=st,bob=BOB[i])
     if v=='s': p.update(hf=(26+st,64))
     if v=='d': p.update(hf=(22,64+st))
     return corpo(v,p)
@@ -160,7 +160,7 @@ def corpo_terra(v,p):
     for i,s in enumerate((1,-1)):
         b=(-.8 if i==0 else 0) if v=='s' else (0 if s<0 else -.4)
         if v=='s': x=42 if i==0 else 38; f=x+(st*5 if i==0 else -st*5); y=B-(max(0,-st) if i==0 else max(0,st))*2; m=((x+f)/2-1,77); pe=[(f-3,y-5),(f+3.2,y-5),(f+3.2,y),(f-6.4,y),(f-6.2,y-2.4)]
-        else: x=40+s*4.6; f=x+s*.3; y=B-(2.4 if st*s>0 else 0); m=(x,77); pe=[(x-3.3,y-5),(x+3.3,y-5),(x+3.5,y-2),(x+s+3.5,y),(x+s-3.5,y),(x-3.5,y-2)]
+        else: x=40+s*4.6; f=x+s*.3; y=B-(2.4*max(0,min(1,st*s*1.3))); m=(x,77); pe=[(x-3.3,y-5),(x+3.3,y-5),(x+3.5,y-2),(x+s+3.5,y),(x+s-3.5,y),(x-3.5,y-2)]
         c.limb((x-.4,66),m,4,3.4,'dn',b); c.limb(m,(f,y-5),3.3,3.1,'dn',b); c.f(pe,'lin',.2+b,3,False); c.l([(pe[-1][0],y-.4),(pe[2][0],y-.4)],1.2,'st',2)
     if v=='s':
         c.f(T([(33,51),(46.6,51),(47,60),(46.6,71),(34,71),(32.6,60)]),'lin',.2,7); q=c.f(T([(38,51),(47,51),(48,60),(48,73.6),(38.4,74.4),(37.2,62)]),'vd',.3,7); x=(38.6,47.6)
@@ -180,7 +180,7 @@ def corpo_terra(v,p):
         else: c.f(T([(32,49),(48,49),(47.4,53.6),(40,55),(32.6,53.6)]),'vd',.9,3)
         for a,b in((sf,hf),(sb,hb)): braco(a,b)
     cabeca(c,v,(0,bob)); c.T=(0,0,1); return c.out()
-def terra(v,i): return corpo_terra(v,dict(st=[0,1,0,-1][i],bob=-1 if i==2 else 0))
+def terra(v,i): return corpo_terra(v,dict(st=PASSO[i],bob=BOB[i]))
 def retrato_terra(k=2.35): return corpo_terra('d',dict(size=(96,96),g=(48-40*k,48-37.5*k,k)))
 def retrato(k=2.35): return corpo('d',dict(size=(96,96),g=(48-40*k,48-37.5*k,k),hf=(12,78),hb=(60,80)))
 if __name__=='__main__':

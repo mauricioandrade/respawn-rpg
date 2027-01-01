@@ -1,11 +1,13 @@
 class_name Hero
 extends CharacterBody3D
-## Herói no mapa: lê a entrada, anda no plano e troca o quadro da folha 4x4.
+## Herói no mapa: lê a entrada, anda no plano e troca o quadro da folha, com uma linha por direção.
 
-const COLUMNS: int = 4
+## Na folha, a coluna 0 é parado e as outras oito são o ciclo da caminhada.
+const COLUMNS: int = 9
+const CYCLE: int = 8
 const MIN_STEP: float = 0.004
-## Um pé toca o chão a cada dois quadros da folha.
-const FRAMES_PER_STEP: int = 2
+## Um pé toca o chão a cada quatro quadros da folha, no segundo e no sexto.
+const FRAMES_PER_STEP: int = 4
 
 @export var walk: WalkConfig
 @export var wears_earth_clothes: bool = false
@@ -80,9 +82,11 @@ func _process(_delta: float) -> void:
 
 
 func _steps() -> int:
-	return int(_walk_time * walk.frames_per_second + 1.0) / FRAMES_PER_STEP
+	return int(_walk_time * walk.frames_per_second + FRAMES_PER_STEP - 1.0) / FRAMES_PER_STEP
 
 
 func _show_frame() -> void:
-	var column: int = int(_walk_time * walk.frames_per_second) % COLUMNS
+	var column: int = 0
+	if _walk_time > 0.0:
+		column = 1 + int(_walk_time * walk.frames_per_second) % CYCLE
 	_sprite.frame = facing * COLUMNS + column

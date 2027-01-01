@@ -75,7 +75,7 @@ def pernas(c,v,st,B,terra):
             if not terra: c.f([(f-4.2,y-13),(f+4,y-13),(f+3.6,y-8.6),(f-.4,y-7),(f-4,y-8.6)],'fer',.4+b,3)
     else:
         for s in(-1,1):
-            l=2.4 if st*s>0 else 0; x=40+s*5.8; y=B-l; b=.1 if s<0 else -.4; c.limb((x-s*.5,68),(x,78),5.2,4.6,pant,b); c.limb((x,78),(x+s*.3,y-5),4.3,3.8,pant,b); c.f([(x-4,y-q),(x+4,y-q),(x+4.2,y-2),(x+s+4.2,y),(x+s-4.2,y),(x-4.2,y-2)],sho,.5+b,3,False)
+            l=2.4*max(0,min(1,st*s*1.3)); x=40+s*5.8; y=B-l; b=.1 if s<0 else -.4; c.limb((x-s*.5,68),(x,78),5.2,4.6,pant,b); c.limb((x,78),(x+s*.3,y-5),4.3,3.8,pant,b); c.f([(x-4,y-q),(x+4,y-q),(x+4.2,y-2),(x+s+4.2,y),(x+s-4.2,y),(x-4.2,y-2)],sho,.5+b,3,False)
             if not terra: c.f([(x-4.4,y-13),(x+4.4,y-13),(x+4,y-8.6),(x,y-7),(x-4,y-8.6)],'fer',.4+b,3)
 def coracao(c,x,y,k):
     for s in(-1,1): c.flat(c.ell(x+s*k*.5,y-k*.2,k*.62,k*.6),'crm',3)
@@ -126,7 +126,7 @@ def corpo(v,p):
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
 def anda(v,i,terra=False):
-    st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra,giro=i*.12)
+    st=PASSO[i]; p=dict(st=st,bob=BOB[i],terra=terra,giro=i*.12)
     if v=='s' and not terra: p.update(hf=(26+st*2,68),wa=-.75)
     return corpo(v,p)
 def retrato(terra=False,k=2.1): return corpo('d',dict(size=(96,96),g=(48-40*k,48-39*k,k),hf=(14,84),hb=(66,84),wa=-9,terra=terra))

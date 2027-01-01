@@ -63,7 +63,7 @@ def pernas(c,v,st,B,terra=False):
             if not terra: c.l([(f-3,y-8),(f+3.2,y-8)],1.2,'lar',3)
     else:
         for s in(-1,1):
-            l=2.4 if st*s>0 else 0; x=40+s*4.9; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),4.8,4,pant,b); c.limb((x,77),(x+s*.3,y-5),3.5,3.2,pant,b); q=5 if terra else 12; c.f([(x-3.5,y-q),(x+3.5,y-q),(x+3.7,y-2),(x+s+3.7,y),(x+s-3.7,y),(x-3.7,y-2)],sho,.5+b,3,False)
+            l=2.4*max(0,min(1,st*s*1.3)); x=40+s*4.9; y=B-l; b=0 if s<0 else -.4; c.limb((x-s*.5,66),(x,77),4.8,4,pant,b); c.limb((x,77),(x+s*.3,y-5),3.5,3.2,pant,b); q=5 if terra else 12; c.f([(x-3.5,y-q),(x+3.5,y-q),(x+3.7,y-2),(x+s+3.7,y),(x+s-3.7,y),(x-3.7,y-2)],sho,.5+b,3,False)
             if not terra: c.l([(x-3.5,y-8),(x+3.5,y-8)],1.2,'lar',3)
 R['pneuS']=R['gra']
 def corpo(v,p):
@@ -131,7 +131,7 @@ def corpo(v,p):
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
 def anda(v,i,terra=False):
-    st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra)
+    st=PASSO[i]; p=dict(st=st,bob=BOB[i],terra=terra)
     if v=='s' and not terra: p.update(hf=(27+st*2,65),wa=-2.0,hb=(47-st*2,64),wb=-2.2)
     if v=='d' and not terra: p.update(hf=(21.6,66+st),wa=-.35,hb=(58.4,66-st),wb=.35)
     return corpo(v,p)
