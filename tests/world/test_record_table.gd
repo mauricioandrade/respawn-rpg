@@ -332,10 +332,12 @@ func test_finishing_keeps_the_best_and_gives_the_achievement() -> void:
 	for turns: int in [90, 80, 120]:
 		_asked[0].run.wins = 6
 		_asked[0].run.turns = turns
+		GameState.finish_queue(turns)
 		room.resume_after_battle(_asked[0], Battle.Outcome.VICTORY)
 		await wait_process_frames(2)
 		_queue_list(room).chosen.emit(0)
 		await wait_process_frames(2)
+		assert_eq((_screen(room).get_node("Panel/List") as RowList).pointed_index(), 9, "aponta a saída")
 		_pick(room, 9)
 		await wait_process_frames(2)
 	assert_eq(GameState.challenges.read().best_turns(&"pedro"), 80)
@@ -349,6 +351,9 @@ func test_a_queue_fight_uses_only_the_copy(params: Array = use_parameters([[1.0,
 	var before: Dictionary = _state(GameState.progress)
 	var run := QueueRun.new(load("res://data/challenges/fila.tres"), GameState.hero, GameState.progress.snapshot(), GameState.CONFIG)
 	run.progress.life = 40.0
+	run.progress.magic = 7
+	run.progress.coins = 123
+	run.wins = 5
 	var foe: EnemyData = run.next_enemy()
 	foe.life = params[0]
 	GameState.battle = BattleRequest.new([foe], WorldRooms.path("room_5i"), Vector3.ZERO)
@@ -360,10 +365,13 @@ func test_a_queue_fight_uses_only_the_copy(params: Array = use_parameters([[1.0,
 	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
 	add_child_autofree(scene)
 	assert_eq(scene.battle.hero.life, 40.0, "entra como saiu da luta anterior")
+	assert_eq(scene.battle.hero.magic, 7)
+	assert_eq(scene.battle.purse, 123)
 	scene.battle.items.clear()
 	await _play(scene)
 	assert_eq(_left, [Battle.Outcome.VICTORY if params[1] else Battle.Outcome.DEFEAT])
-	assert_eq(run.wins, int(params[1]))
+	assert_eq(run.wins, 5 + int(params[1]))
+	assert_eq(GameState.challenges.read().best_turns(&"pedro"), run.turns if params[1] else 0, "gravado ainda na luta")
 	assert_eq(run.is_lost, not params[1])
 	if params[1]:
 		assert_true(run.progress.items.is_empty(), "o que gastou continua gasto")

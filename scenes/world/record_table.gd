@@ -86,10 +86,9 @@ func _new_run() -> QueueRun:
 func _follow(run: QueueRun) -> void:
 	var room := owner as Room
 	room.hero.stop()
-	if run.is_finished():
-		GameState.finish_queue(run.turns)
 	if not await queue_screen.ask(run, GameState.challenges.read().best_turns(GameState.hero_or_default().id)):
-		_choose(records.open_to(GameState.hero_or_default().id).size())
+		# Quem terminou sai da mesa se continuar apertando, em vez de cair em outra fila.
+		_choose(records.open_to(GameState.hero_or_default().id).size() + int(run.is_finished()))
 		return
 	if run.is_lost:
 		run = _new_run()

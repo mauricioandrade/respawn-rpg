@@ -51,6 +51,9 @@ func test_each_hero_has_the_six_in_order(hero: StringName = use_parameters(World
 		var foe: EnemyData = stage.enemy_for(hero)
 		assert_gt(foe.life, 0.0)
 		assert_null(foe.talk)
+		assert_eq(foe.attack, stage.attack if stage.attack > 0.0 else stage.source_for(hero).attack)
+		assert_eq(foe.defense, stage.defense if stage.defense > 0.0 else stage.source_for(hero).defense)
+		assert_eq(foe.broken_defense, stage.broken_defense if stage.broken_defense > 0.0 else stage.source_for(hero).broken_defense)
 		assert_eq(stage.source_for(hero).life, life, "a ficha da campanha não muda")
 
 
@@ -60,8 +63,12 @@ func test_what_was_spent_stays_spent_until_the_campfire() -> void:
 	var run := QueueRun.new(QUEUE, _hero(&"pedro"), campaign.snapshot(), CONFIG)
 	assert_eq(run.progress.life, run.progress.stats.life, "começa inteiro")
 	for fight: int in 2:
-		run.record(_battle(run, 30.0))
-		assert_lt(run.progress.life, run.progress.stats.life * 0.5)
+		var battle := _battle(run, 30.0)
+		battle.hero.magic = 2
+		run.record(battle)
+		var stats: HeroBattleData = run.progress.stats
+		assert_almost_eq(run.progress.life, 30.0 + stats.life * CONFIG.victory_life_ratio, 0.01)
+		assert_eq(run.progress.magic, 2 + roundi(stats.magic * CONFIG.victory_magic_ratio))
 		assert_true(run.progress.items.is_empty())
 		assert_true(run.progress.snapshot().gear.is_empty(), "a peça gasta fica gasta")
 		assert_false(run.is_at_camp())
@@ -115,3 +122,8 @@ func test_the_record_survives_the_file_and_garbage() -> void:
 	assert_false(broken.has_finished(&"rael"))
 	assert_eq(broken.best_turns(&"binga"), 70)
 	assert_false(ChallengeRecord.from_dictionary({"queue_turns": []}).has_finished(&"binga"))
+
+
+func test_the_first_three_come_back_stronger() -> void:
+	for stage: QueueStageData in QUEUE.stages.slice(0, 3):
+		assert_gt(stage.enemy_for(&"pedro").attack, stage.enemy.attack)

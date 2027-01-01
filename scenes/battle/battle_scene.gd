@@ -228,6 +228,9 @@ func _run(events: Array[BattleEvent]) -> void:
 		_request.report = BattleReport.of(battle)
 		if _request.run != null:
 			_request.run.record(battle)
+			# Já gravado: fechar o jogo na tela de vitória não perde a fila inteira.
+			if _request.run.is_finished():
+				GameState.finish_queue(_request.run.turns)
 	match battle.outcome:
 		Battle.Outcome.ONGOING:
 			_ui.say("")
