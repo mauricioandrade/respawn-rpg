@@ -421,7 +421,7 @@ Quem chega ao fim em Aventura, com nível 20, árvore completa e três poções.
 
 - A meta de 30 a 50% foi dividida entre os dois casos: sem forja perto de 30%, e a forja como recompensa.
 - Quase todos caem no Rei. O Binga é a exceção: perde 4 em cada 10 tentativas no Verme.
-- História e Provação não foram medidas.
+- **História:** de 92 a 100% terminam. **Provação:** de 2 a 10% sem forja e de 12 a 37% forjado. Foram 60 tentativas por caso.
 - `tests/simulation/test_queue_balance.gd` guarda os números com folga.
 
 ## Metas para as próximas regiões
