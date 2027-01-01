@@ -157,7 +157,7 @@ music = ExtResource("musica")
 step_sound = ExtResource("som_passo")
 battle_stage = "res://scenes/battle/battle_deserto.tscn"
 opening = ExtResource("3b_minhoca_tres")
-opening_id = &"3b_minhoca"
+opening_id = &"3b_chegada"
 closing = ExtResource("3b_fim_tres")
 closing_encounter = &"3b_minhoca"
 

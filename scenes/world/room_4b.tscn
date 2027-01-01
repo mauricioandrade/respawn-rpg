@@ -84,7 +84,7 @@ battle_stage = "res://scenes/battle/battle_torre.tscn"
 music = ExtResource("regiao_4_ogg")
 step_sound = ExtResource("passo_ladrilho_wav")
 opening = ExtResource("4b_vela_tres")
-opening_id = &"4b_vela"
+opening_id = &"4b_chegada"
 closing = ExtResource("4b_fim_tres")
 closing_encounter = &"4b_vela"
 
