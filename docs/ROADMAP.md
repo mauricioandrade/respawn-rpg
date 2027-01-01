@@ -51,7 +51,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
     - [x] **Mundo e menus:** passos por tipo de piso, passagens, baús, fogueira, lições, fusões, começo de luta, falas e todas as listas.
     - [x] **Música:** título, uma por região, luta e chefe.
   - [x] **Opções:** volume da música e dos efeitos, tela cheia (F11) e sair para o início. Esc abre em qualquer lugar.
-  - [x] **Conquistas:** vinte, com aviso durante o jogo e tela própria no título (ver `GDD.md`).
+  - [x] **Conquistas:** vinte na época, com aviso durante o jogo e tela própria no título (ver `GDD.md`).
   - [x] **Mais fusões:** duas novas por herói, com as habilidades das regiões 3 e 4 (ver `GDD.md`).
   - [x] **Lembranças da Terra:** nove, uma por herói, achadas na 2E ou liberadas ao zerar, e trocadas na fogueira.
   - [x] **Falas do caminho:** pensamentos na fogueira, recados dos outros heróis, a história do Cogu e a entrega da poção (ver `FALAS.md`).
@@ -89,6 +89,8 @@ A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
   - [x] **12a. Luta em 2x,** nas opções. Só os golpes aceleram.
   - [x] **12b. "No Ponto",** o botão na hora do golpe. O desenho está em `NO_PONTO.md`.
   - [x] **12c. Livro de criaturas,** na fogueira e no título, com 50 páginas (ver `LIVRO_DE_CRIATURAS.md`).
+  - [x] **12d. Fichas Trocadas:** lutas opcionais contra os generais dos outros heróis, depois do Rei (ver `DESAFIOS.md`).
+  - [ ] **12e. Fila dos Vencidos:** os seis grandes chefes em sequência (ver `DESAFIOS.md`).
 
 ## Primeiro prompt para o Claude Code
 ```

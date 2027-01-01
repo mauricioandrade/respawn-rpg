@@ -2,6 +2,8 @@
 
 **Aprovado em 01/01/2027: os dois desafios, começando pelas Fichas Trocadas, com as 72 conversas.** É a M4 do `MELHORIAS.md`.
 
+**As Fichas Trocadas estão prontas** (regras no `GDD.md`, números no `DIFICULDADE.md`). Falta a Fila dos Vencidos, com a terceira conquista e a marca dourada.
+
 ## Em uma frase
 Quem venceu o Rei Demônio ganha dois desafios opcionais: lutar com os generais dos outros heróis e enfrentar os seis grandes chefes em sequência.
 

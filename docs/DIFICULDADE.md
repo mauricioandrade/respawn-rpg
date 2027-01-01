@@ -383,6 +383,27 @@ Apertar o botão na hora do golpe dá 5% a mais no ataque e tira 5% do que chega
 - As lutas da região 1 até o chefe continuam dentro dos limites com qualquer acerto.
 - São as lutas dos testes de cada região, com `BattleSimulator.press_chance`. `tests/simulation/test_on_time_balance.gd` guarda os números do Rei.
 
+## Fichas Trocadas
+Vida de cada general contra cada herói, achada por medição: nível 20, três poções, árvore completa, modo Aventura, sem forja, lembrança nem No Ponto. Meta: 50 a 70% de vitória.
+
+| General | Binga | Dodo | Daniel | Gustavo | Serginho | Rael | Mauricio | Anderson | Pedro |
+|---|---|---|---|---|---|---|---|---|---|
+| Seu Completa | — | 400 | 480 | 610 | 560 | 590 | 530 | 530 | 580 |
+| Tarkrysio | 880 | — | 490 | 640 | 600 | 610 | 550 | 560 | 620 |
+| Rito Jogos | 830 | 380 | — | 600 | 550 | 570 | 490 | 490 | 560 |
+| Tonho Strala | 900 | 450 | 510 | — | 590 | 600 | 560 | 580 | 640 |
+| Vraunelas | 700 | 380 | 450 | 520 | — | 530 | 460 | 480 | 520 |
+| Tokinho | 880 | 420 | 470 | 470 | 550 | — | 510 | 570 | 480 |
+| Bolsolauro | 890 | 420 | 510 | 660 | 630 | 610 | — | 580 | 620 |
+| Hepson | 880 | 410 | 490 | 630 | 590 | 600 | 540 | — | 580 |
+| Cariri | 780 | 400 | 490 | 610 | 510 | 600 | 510 | 510 | — |
+
+- **Aventura:** as 72 lutas ficaram entre 49 e 69%, com 12 a 22 turnos (300 lutas cada).
+- **Com a arma forjada até o fim,** no primeiro caminho: metade das lutas passa de 68%.
+- **História:** de 88 a 100%. **Provação:** de 5 a 48%, com metade abaixo de 23%. Nestes três casos foram 60 lutas cada, então os extremos variam bastante.
+- O Tarkrysio e o Tonho Strala se curam com as moedas que levam. Quem entra sem nenhuma moeda vence mais (de 84 a 90% contra o Tarkrysio nos três heróis medidos); de 200 a 3000, não muda nada.
+- `tests/simulation/test_swapped_records_balance.gd` guarda as 72 entre 40 e 80%.
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

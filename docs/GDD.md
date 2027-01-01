@@ -238,7 +238,7 @@ A Flanela não paga a habilidade que gasta a magia toda, e o Cartucho sempre dei
 - Zerar com os nove libera o **final verdadeiro**: ele toca sozinho depois do nono, e fica no menu da tela de início para rever.
 
 ## Conquistas
-Vinte, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
+São 22, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
 
 | Grupo | Conquista | Como ganhar |
 |---|---|---|
@@ -262,6 +262,8 @@ Vinte, iguais para todos os heróis e guardadas em `user://conquistas.json`, for
 | Desafio | Terra em Chamas | Derrubar um inimigo com o fogo do chão e vencer |
 | Secretas | Dez Vezes Vivo | Fugir dez vezes, somando as campanhas |
 | Secretas | Mais um na Lista | Perder para o Rei Demônio |
+| Desafio | Conta Alheia | Vencer o general de outro herói |
+| Desafio | Oito Nomes Riscados | Vencer os oito generais dos outros com o mesmo herói |
 
 Conquista nova é um `.tres` em `data/achievements/`, posto na `lista.tres`, com um desenho de `tools/conquistas.py`.
 
@@ -272,9 +274,20 @@ Cinquenta páginas: 39 criaturas, os nove generais, o Rival e o Rei Demônio. Ab
 - **Enfrentou e não venceu:** silhueta, nome e os golpes que já viu.
 - **Venceu:** texto, nível, todos os golpes, pontos fracos, material da forja e o comentário de um herói.
 
-Uma campanha enche 42 páginas; as outras oito são os generais dos outros heróis. Saves e finais antigos também contam. O livro não dá bônus.
+Uma campanha enche 42 páginas; as outras oito são os generais dos outros heróis, que se abrem com as Fichas Trocadas ou zerando com eles. Saves e finais antigos também contam. O livro não dá bônus.
 
 Criatura nova pede também um `.tres` em `data/bestiary/`, posto no `livro.tres`, com um desenho de `tools/bestiario.py`. O plano está em `LIVRO_DE_CRIATURAS.md`, e os textos, em `BESTIARIO.md`.
+
+## Fichas Trocadas
+Desafio opcional para quem venceu o Rei. Na mesa das nove fichas, na antessala do trono (5I), o herói luta com o general de cada um dos outros oito, na ordem que quiser e quantas vezes quiser.
+
+- Entra com a vida e a magia cheias. Depois, tudo volta ao que era: vida, moedas, itens, marmita e peças. Não dá experiência.
+- Ganhando ou perdendo, ele volta à mesa. Não dá para fugir de general.
+- Os golpes são os da campanha. Só a vida muda, acertada para cada herói.
+- A primeira luta contra cada um começa com uma conversa própria, de `CONVERSAS_DESAFIOS.md`.
+- Cada vitória abre a página do general no livro, então uma campanha só pode encher as 50.
+
+Cada general tem um `.tres` em `data/challenges/fichas/`, posto na lista `data/challenges/fichas.tres`. O plano, com a Fila dos Vencidos que ainda falta, está em `DESAFIOS.md`.
 
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.
