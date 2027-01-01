@@ -67,7 +67,7 @@ Na recomendada, Binga é quem mais sofre (11%) e Pedro, quem menos (63%). A meta
 - **Placar entre jogadores:** o jogo não tem internet.
 
 ## Em partes
-1. **Textos:** 72 provocações curtas com resposta, uma para cada herói contra cada general dos outros, mais as falas da mesa. Numa lista, para você ler e mudar antes.
+1. **Textos:** 72 provocações curtas com resposta, uma para cada herói contra cada general dos outros, mais as falas da mesa. Numa lista, em `CONVERSAS_DESAFIOS.md`, para você ler e mudar antes.
 2. **Regras, medição e testes:** os dois desafios, a vida de cada combinação e a garantia de que nada se perde.
 3. **Tela:** a mesa da 5I, o resultado, as conquistas e uma versão para testar.
 
