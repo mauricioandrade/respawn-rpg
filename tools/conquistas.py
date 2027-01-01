@@ -48,7 +48,9 @@ def oito_riscados(c):
     c.f([(3,2),(21,2),(21,22),(3,22)],'pap',.5,6,False); [c.l([(5.4+x*7.6,6+y*4.2),(10.4+x*7.6,6+y*4.2)],1.5,'coal',3) for x in range(2) for y in range(4)]; c.l([(4.6,19.6),(19.4,4.4)],2,'san',3); c.l([(4.6,4.4),(19.4,19.6)],2,'san',3)
 def fim_da_fila(c):
     [c.l([(3+x*3.6,21-x*3.2),(3+x*3.6,22)],3.2,'coal',4-x%3) for x in range(6)]; c.f([(5,12),(3,3),(8,7),(12,1),(16,7),(21,3),(19,12)],'au',.7,4,False); c.flat(c.ell(12,9,1.6,1.6),'san',3)
-TODAS=[bem_vindo,diploma,refinaria,espelho,problema_pessoal,pode_ir,ultima_conducao,fico_mais,escala_completa,hora_extra,nao_cutuque,tres_contra_um,fora_do_expediente,peso_pesado,sem_farmacia,por_um_fio,nem_encostou,piromaniaco,fujao,demitido,conta_alheia,oito_riscados,fim_da_fila]
+def o_que_ficou(c):
+    c.f([(3,12),(21,12),(20,22),(4,22)],'st',.5,5,False); c.f([(2,10),(22,10),(22,13),(2,13)],'st',1.2,2,False); c.l([(6,16),(18,16)],1.2,'st',1); c.stamp(6,0,['.########..','##########.','##.........','##.....#...','##.....##..','##########.','.##########','.......##..','.......#...'],{'#':('ama',4)})
+TODAS=[bem_vindo,diploma,refinaria,espelho,problema_pessoal,pode_ir,ultima_conducao,fico_mais,escala_completa,hora_extra,nao_cutuque,tres_contra_um,fora_do_expediente,peso_pesado,sem_farmacia,por_um_fio,nem_encostou,piromaniaco,fujao,demitido,conta_alheia,oito_riscados,fim_da_fila,o_que_ficou]
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','conquistas')
     os.makedirs(saida,exist_ok=True)
