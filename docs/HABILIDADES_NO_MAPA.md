@@ -93,7 +93,7 @@ Sem habilidade, atributo ou material novo: ninguém fica mais fraco por não pro
 - **Itens só para quem achar:** obrigariam a procurar.
 
 ## Em partes
-1. **Textos:** 5 descrições do narrador, 45 comentários (um por herói em cada lugar) e as falas do trono. Numa lista, para você ler e mudar antes.
+1. **Textos:** 5 descrições do narrador, 45 comentários (um por herói em cada lugar) e as falas do trono. Numa lista, em `TEXTOS_DOS_LUGARES.md`, para você ler e mudar antes.
 2. **Desenhos:** os 5 lugares, fechados e abertos, e os 5 objetos. Numa imagem, para você aprovar antes de entrar no jogo.
 3. **No mapa:** os lugares nas cinco salas, as nove animações, a conquista, a fala no trono, os testes e uma versão para jogar.
 
