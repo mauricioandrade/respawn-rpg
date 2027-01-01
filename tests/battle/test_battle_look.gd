@@ -147,7 +147,7 @@ func test_the_hero_cheers_when_there_is_a_pose_for_it() -> void:
 	unit.celebrate()
 	await wait_seconds(0.5)
 	assert_has([24, 25], unit.get_child(0).frame)
-	var other := _hero(load("res://assets/herois/dodo_batalha.png"))
+	var other := _hero(ImageTexture.create_from_image(Image.create_empty(1152, 96, false, Image.FORMAT_RGBA8)))
 	other.celebrate()
 	await wait_seconds(0.3)
 	assert_has([0, 1], other.get_child(0).frame)

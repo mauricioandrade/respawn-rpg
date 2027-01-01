@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 python3 herois.py
 python3 armas.py
 python3 binga_luta.py
+python3 dodo_luta.py
 python3 gustavo.py
 python3 serginho.py
 python3 rael.py

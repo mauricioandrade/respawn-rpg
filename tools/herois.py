@@ -394,12 +394,10 @@ def burst(x,y,s):
     def f(c):
         c.fill(c.poly([(x-7*s,y),(x-4*s,y-3*s),(x-4*s,y-7*s),(x,y-4*s),(x+5*s,y-7*s),(x+4*s,y-1*s),(x+8*s,y+2*s),(x+3*s,y+3*s),(x+1*s,y+7*s),(x-2*s,y+3*s),(x-6*s,y+5*s)]),'fire',5,bias=-.4,dith=0,edge=False); c.flat(c.ell(x,y,2.4*s),'fire',5)
     return f
-LONGA=('binga',)   # a folha de batalha destes sai de um gerador proprio (binga_luta.py)
+LONGA=('binga','dodo')   # a folha de batalha destes sai de um gerador proprio (<nome>_luta.py)
 def battle(who,i):
     """128x96. 0-1 guarda, 2-4 ataque, 5 dano, 6-7 canalizando, 8 soltando a magia"""
-    P={'dodo':[dict(hf=(29,64),wa=-.55,hb=(46,63),st=.5),dict(hf=(29,64),wa=-.55,hb=(46,63),st=.5,bob=1),dict(hf=(46,46),wa=.9,lean=4,stf=1,st=.3),dict(hf=(24,60),wa=-1.45,lean=-6,stf=1,ext=1,st=1,sw=2),dict(hf=(27,67),wa=-2.1,lean=-4,stf=1,st=.8),dict(hf=(36,64),wa=-.2,lean=6,st=-.5),
-         dict(hf=(23,50),wa=-.04,lean=1,stf=1,hb=(47,62),st=.4),dict(hf=(23,48),wa=-.04,lean=1,stf=1,hb=(47,62),st=.4,sw=1.2),dict(hf=(22,52),wa=-1.15,lean=-5,stf=1,ext=1,st=1,sw=2,hb=(50,60))],
-       'daniel':[dict(hf=(28,61),hb=(48,63),gy=0),dict(hf=(28,61),hb=(48,63),gy=2,bob=1),dict(hf=(35,40),lean=3,gh=(58,20),gs=1.1,bk=0),dict(hf=(20,56),lean=-4,ext=1,st=.8,gh=(12,38),gs=1.35,bk=0),dict(hf=(24,58),lean=-2,st=.5,gh=(30,20),bk=0),dict(hf=(34,62),lean=6,st=-.5,gh=(66,24),bk=0),
+    P={'daniel':[dict(hf=(28,61),hb=(48,63),gy=0),dict(hf=(28,61),hb=(48,63),gy=2,bob=1),dict(hf=(35,40),lean=3,gh=(58,20),gs=1.1,bk=0),dict(hf=(20,56),lean=-4,ext=1,st=.8,gh=(12,38),gs=1.35,bk=0),dict(hf=(24,58),lean=-2,st=.5,gh=(30,20),bk=0),dict(hf=(34,62),lean=6,st=-.5,gh=(66,24),bk=0),
          dict(hf=(27,43),hb=(53,45),lean=1,gh=(62,16),gs=1.05,bk=0),dict(hf=(26,40),hb=(54,42),lean=1,gh=(62,12),gs=1.2,bk=0,sw=1),dict(hf=(17,52),hb=(27,47),lean=-5,ext=1,st=.9,sw=2,gh=(8,22),gs=1.15,bk=0)]}[who][i]
     return hero(who,'s',dict(P,size=(128,96),g=(24,0,1)))
 
