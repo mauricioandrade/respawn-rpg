@@ -42,7 +42,11 @@ def fujao(c):
     c.f([(8,4),(15,4),(15,13),(22,16),(22,20),(8,20)],'lea',.6,6,False); c.l([(8,20.6),(22,20.6)],2,'coal',2); c.l([(8,6),(15,6)],2,'ama',3); [c.f([(8,8+y*3.4),(1+y*1.6,6+y*3.6),(8,11+y*3)],'cam',.7,2,False) for y in range(3)]
 def demitido(c):
     c.f([(4,2),(20,2),(20,22),(4,22)],'pap',.5,5,False); [c.l([(7,y),(17,y)],1.2,'coal',3) for y in(6,9,12)]; c.l([(6,19),(18,15)],4.4,'san',2); c.l([(8,18.4),(16,15.7)],1.3,'cam',4)
-TODAS=[bem_vindo,diploma,refinaria,espelho,problema_pessoal,pode_ir,ultima_conducao,fico_mais,escala_completa,hora_extra,nao_cutuque,tres_contra_um,fora_do_expediente,peso_pesado,sem_farmacia,por_um_fio,nem_encostou,piromaniaco,fujao,demitido]
+def conta_alheia(c):
+    c.f([(2,3),(13,3),(13,17),(2,17)],'pap',-.1,4,False); c.f([(10,7),(22,7),(22,22),(10,22)],'pap',.6,5,False); [c.l([(12.6,y),(19.4,y)],1.2,'coal',3) for y in(15.4,18.6)]; c.e(16,11.2,2.4,2.4,'san',.6,3); [c.l([(4,y),(8,y)],1.2,'coal',3) for y in(7,10.4)]
+def oito_riscados(c):
+    c.f([(3,2),(21,2),(21,22),(3,22)],'pap',.5,6,False); [c.l([(5.4+x*7.6,6+y*4.2),(10.4+x*7.6,6+y*4.2)],1.5,'coal',3) for x in range(2) for y in range(4)]; c.l([(4.6,19.6),(19.4,4.4)],2,'san',3); c.l([(4.6,4.4),(19.4,19.6)],2,'san',3)
+TODAS=[bem_vindo,diploma,refinaria,espelho,problema_pessoal,pode_ir,ultima_conducao,fico_mais,escala_completa,hora_extra,nao_cutuque,tres_contra_um,fora_do_expediente,peso_pesado,sem_farmacia,por_um_fio,nem_encostou,piromaniaco,fujao,demitido,conta_alheia,oito_riscados]
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets','conquistas')
     os.makedirs(saida,exist_ok=True)
