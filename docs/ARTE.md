@@ -38,8 +38,8 @@ Inimigos (768x96), virados para a direita: só os 6 primeiros.
 - Cada animação é um `EffectData` em `data/effects/`, montado com peças (`EffectStep`): desenho, luz, fagulhas, tremor. Uma habilidade nova pode juntar peças de outras.
 - Para ver tudo: abrir `scenes/battle/teste_habilidades.tscn` e apertar F6.
 
-## Folha de caminhada (320x384)
-Colunas: parado, passo A, parado, passo B. Linhas: baixo, esquerda, direita, cima. Uns 8 quadros por segundo.
+## Folha de caminhada (720x384)
+Colunas: parado e mais 8 quadros andando. Linhas: baixo, esquerda, direita, cima. Uns 16 quadros por segundo; o pé toca o chão nos quadros 2 e 6.
 
 ## Tiles em `base.png` (8 colunas)
 Linha 1: grama ×4 (a quarta tem flores), terra ×3, água. Linha 2: piso de pedra ×3, parede ×3, laje ×2.
@@ -92,11 +92,11 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 - As cores do céu (`region_sky.gdshader`) são lineares: valores baixos já ficam claros na tela.
 
 ## Peças soltas do cenário
-`scenes/world/props/scatter.gd` desenha muitas peças pelo custo de uma. Em cada sala do deserto há dois nós dele: `Pieces`, com as grandes postas à mão (`spots`: x, z, quadro e tamanho), e `Bits`, com as miudezas sorteadas só onde o chão é areia.
+`scenes/world/props/scatter.gd` desenha muitas peças pelo custo de uma. Em cada sala da escola, do deserto e da torre há dois nós dele: `Pieces`, com as grandes postas à mão (`spots`: x, z, quadro e tamanho), e `Bits`, com as miudezas sorteadas dentro de uma área. No deserto elas só caem na areia. A Sala das Válvulas (3H) não tem nenhum dos dois.
 - **Sem colisão:** peça grande fica fora das paredes invisíveis, atrás de onde o herói anda ou na frente, perto da câmera. Na frente, no máximo 1,3 unidade de altura, para não cobrir o herói.
 - **Dunas:** a peça assenta sozinha na duna que estiver embaixo dela.
-- **No ar:** `sand_wind.tscn` é a areia rasteira, `tumbleweed.tscn`, o mato que rola, e `embers.tscn`, as brasas da refinaria.
-- **Desenhos:** `deserto_grandes.png`, `deserto_miudezas.png` e `mato_rolante.png` saem de `tools/deserto.py`.
+- **No ar:** `sand_wind.tscn` é a areia rasteira, `tumbleweed.tscn`, o mato que rola, `embers.tscn`, as brasas da refinaria, e `papers.tscn`, as folhas soltas da escola e da torre. O luar das janelas é `moon_beam.tscn` na escola e `tower_beam.tscn` na torre.
+- **Desenhos:** `deserto_grandes.png`, `deserto_miudezas.png` e `mato_rolante.png` saem de `tools/deserto.py`; `escola_*`, `torre_*` e `papel_voando.png`, de `tools/pecas_soltas.py`.
 
 ## Ícones da luta
 - **Habilidades:** 24x24, em `SkillData.icon`. Quem já tinha nó na árvore usa o mesmo desenho; os outros saem de `tools/habilidades.py` para `assets/habilidades/`. O menu mostra o da opção apontada.
