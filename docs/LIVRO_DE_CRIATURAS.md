@@ -77,7 +77,7 @@ Dificuldade, recompensas e lutas ficam iguais. O livro não dá bônus por pági
 - **Testes:** todo inimigo tem página, toda luta do mapa está na lista certa, os textos cabem na tela e um save antigo enche o livro.
 
 ## Em partes
-1. **Textos:** as 50 páginas numa lista, para você ler e mudar o que quiser.
+1. **Textos:** as 50 páginas numa lista, em `BESTIARIO.md`, para você ler e mudar o que quiser.
 2. **Regras e testes:** registro, golpes vistos e saves antigos.
 3. **Tela:** o livro na fogueira e no título, com uma versão para você testar.
 
