@@ -8,6 +8,7 @@ var _screen: AchievementsUI
 
 func before_each() -> void:
 	GameState.achievements = AchievementRepository.new(DIRECTORY + "/conquistas.json")
+	GameState.bestiary = BestiaryRepository.new(DIRECTORY + "/criaturas.json")
 	GameState.endings = EndingRepository.new(DIRECTORY + "/finais.json")
 	_screen = (load("res://scenes/ui/achievements_ui.tscn") as PackedScene).instantiate()
 	add_child_autofree(_screen)
@@ -16,6 +17,7 @@ func before_each() -> void:
 func after_each() -> void:
 	get_tree().paused = false
 	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
+	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
 	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
 	if DirAccess.dir_exists_absolute(DIRECTORY):
 		for file: String in DirAccess.get_files_at(DIRECTORY):
@@ -27,7 +29,7 @@ func _press(action: StringName) -> void:
 	var event := InputEventAction.new()
 	event.action = action
 	event.pressed = true
-	(_screen.get_node("Panel/Grid") as AchievementGrid)._unhandled_input(event)
+	(_screen.get_node("Panel/Grid") as IconGrid)._unhandled_input(event)
 
 
 func _text(label: String) -> String:

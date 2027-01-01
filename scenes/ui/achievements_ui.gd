@@ -8,7 +8,7 @@ const SECRET_TEXT: String = "Conquista secreta. Descubra jogando."
 var _facts: AchievementFacts
 
 @onready var _count: Label = $Panel/Count
-@onready var _grid: AchievementGrid = $Panel/Grid
+@onready var _grid: IconGrid = $Panel/Grid
 @onready var _name: Label = $Panel/Name
 @onready var _progress: Label = $Panel/Progress
 @onready var _details: Label = $Panel/Details
@@ -29,13 +29,18 @@ func open() -> void:
 	GameState.refresh_achievements()
 	_facts = GameState.achievement_facts()
 	var list: AchievementList = GameState.ACHIEVEMENTS
-	var unlocked: Array[bool] = []
+	var icons: Array[Texture2D] = []
+	var states: Array[IconGrid.State] = []
 	for item: AchievementData in list.items:
-		unlocked.append(_facts.record.has(item.id))
+		icons.append(item.icon)
+		if _facts.record.has(item.id):
+			states.append(IconGrid.State.OPEN)
+		else:
+			states.append(IconGrid.State.UNKNOWN if item.is_secret else IconGrid.State.SHADOW)
 	_count.text = "%d de %d" % [list.unlocked_count(_facts.record), list.items.size()]
 	get_tree().paused = true
 	show()
-	_grid.show_items(list.items, unlocked)
+	_grid.show_icons(icons, states)
 
 
 func close() -> void:

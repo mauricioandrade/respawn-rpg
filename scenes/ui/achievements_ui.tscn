@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scenes/ui/hint_label.gd" id="hint_label"]
 [ext_resource type="Script" path="res://scenes/ui/achievements_ui.gd" id="main"]
 [ext_resource type="Script" path="res://scenes/ui/pixel_panel.gd" id="panel"]
-[ext_resource type="Script" path="res://scenes/ui/achievement_grid.gd" id="grid"]
+[ext_resource type="Script" path="res://scenes/ui/icon_grid.gd" id="grid"]
 [ext_resource type="Theme" path="res://scenes/ui/pixel_theme.tres" id="theme"]
 
 [node name="AchievementsUI" type="CanvasLayer"]
