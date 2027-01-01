@@ -2,6 +2,9 @@ class_name Battle
 extends RefCounted
 ## Batalha por turnos de um herói contra 1 a 3 inimigos.
 ## Cada chamada devolve os eventos do que aconteceu, na ordem.
+## Com waits_for_press, para em cada golpe até resume() dizer se o botão foi apertado na hora.
+
+signal _pressed
 
 enum Outcome { ONGOING, VICTORY, DEFEAT, FLED }
 
@@ -22,6 +25,10 @@ var items_used: int = 0
 var burned_down: int = 0
 ## A peça que levantou o herói nesta luta, e que por isso acabou. null: nenhuma.
 var spent_gear: GearData
+## Desligado, ninguém precisa chamar resume(), e todo golpe sai como sem o aperto.
+var waits_for_press: bool = false
+## O último evento devolvido é o golpe que espera o aperto.
+var is_waiting: bool = false
 
 var _mode: ModeData
 var _config: CombatConfig
@@ -34,6 +41,12 @@ var _is_turn_fresh: bool = false
 var _dealt: float = 0.0
 # Quanto do golpe em andamento sai, por causa dos males do herói.
 var _strength: float = 1.0
+# O que o aperto na hora certa muda no golpe em andamento.
+var _press_attack: float = 1.0
+var _press_defense: float = 1.0
+var _is_on_time: bool = false
+# Um aperto por ação, mesmo que ela jogue várias cartas.
+var _has_asked: bool = false
 # Neste turno alguém bate mais forte em quem tem a barra alta: a cobrança dela espera.
 var _is_charge_held: bool = false
 
@@ -85,9 +98,27 @@ func start() -> Array[BattleEvent]:
 
 ## Faz uma ação do herói. Na última do turno, espíritos e inimigos agem em seguida.
 func act(action: BattleAction) -> Array[BattleEvent]:
-	if not is_valid(action):
+	if is_waiting or not is_valid(action):
 		push_error("Ação inválida na batalha.")
 		return []
+	_perform(action)
+	return _take_events()
+
+
+## Continua do golpe em que parou.
+func resume(is_on_time: bool) -> Array[BattleEvent]:
+	if not is_waiting:
+		push_error("Nenhum golpe espera o botão.")
+		return []
+	is_waiting = false
+	_is_on_time = is_on_time
+	_pressed.emit()
+	return _take_events()
+
+
+func _perform(action: BattleAction) -> void:
+	_has_asked = false
+	_press_attack = 1.0
 	if action.skill == null or not hero.is_free(action.skill):
 		actions_left -= 1
 		_is_turn_fresh = false
@@ -95,7 +126,7 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 		BattleAction.Kind.SKILL:
 			_dealt = 0.0
 			hero.spend_free_use(action.skill)
-			_use_skill(action.skill, action.target, action.card)
+			await _use_skill(action.skill, action.target, action.card)
 			_remember(action.skill)
 			if _dealt > 0.0:
 				_end_ailments(hero.take_hit_ailments())
@@ -113,10 +144,26 @@ func act(action: BattleAction) -> Array[BattleEvent]:
 			_emit(BattleEvent.Type.FLOOR_LIT)
 			_change_floor(FloorData.Effect.LIGHT)
 		BattleAction.Kind.FLEE:
-			_flee()
+			await _flee()
 	if outcome == Outcome.ONGOING and actions_left == 0:
-		_finish_turn()
-	return _take_events()
+		await _finish_turn()
+
+
+# Logo depois do evento do golpe, porque é na animação dele que o botão vale.
+func _ask_press(bonus: float) -> float:
+	if not waits_for_press:
+		return 1.0
+	is_waiting = true
+	await _pressed
+	return bonus if _is_on_time else 1.0
+
+
+# skill: a que dá o dano. Quem está sem força nenhuma não tem o que melhorar.
+func _ask_attack_press(skill: SkillData, extra_power: float = 0.0) -> void:
+	if _has_asked or _strength <= 0.0 or not _deals_damage(skill, extra_power):
+		return
+	_has_asked = true
+	_press_attack = await _ask_press(_config.on_time_attack)
 
 
 func is_valid(action: BattleAction) -> bool:
@@ -325,7 +372,7 @@ func _begin_turn() -> void:
 		actions_left = 0
 		var cause: StringName = stun.status if stun != null else &""
 		_emit(BattleEvent.Type.TURN_LOST, BattleEvent.HERO, BattleEvent.HERO, 0.0, cause)
-		_finish_turn()
+		await _finish_turn()
 	else:
 		actions_left = maxi(1, _config.actions_per_turn - owed)
 		_is_turn_fresh = true
@@ -343,7 +390,7 @@ func _finish_turn() -> void:
 		return
 	# Antes da vez deles: a que trancarem agora vale o próximo turno inteiro.
 	_announce_unlock(hero.age_lock())
-	_enemies_attack()
+	await _enemies_attack()
 	if outcome != Outcome.ONGOING:
 		return
 	_floor_burns()
@@ -370,7 +417,7 @@ func _finish_turn() -> void:
 	if barrier != null:
 		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, barrier.data.status)
 	_announce_intents()
-	_begin_turn()
+	await _begin_turn()
 
 
 func _use_skill(skill: SkillData, target: int, card: int) -> void:
@@ -386,6 +433,9 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	var gauge_kept: int = gauge_spent if hero.spares_gauge() else floori(gauge_spent * skill.gauge_returned)
 	var extra_power: float = skill.power_per_gauge * gauge_spent + skill.power_per_magic * hero.magic_cost(skill)
 	_emit(BattleEvent.Type.ACTION, BattleEvent.HERO, _target_mark(skill, target), float(is_crooked), skill.id)
+	# A flecha torta só acerta depois do ricochete.
+	if not is_crooked:
+		await _ask_attack_press(skill, extra_power)
 	_pay_magic(skill)
 	_change_gauge(skill.gauge_gain - gauge_spent + gauge_kept)
 	_spend_inks(skill)
@@ -406,7 +456,7 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 	for drink: DrinkData in skill.extra_drinks:
 		_add_dose(ActiveDrink.new(drink, true))
 	if skill.card_use != SkillData.CardUse.NONE:
-		_use_cards(skill, target, card)
+		await _use_cards(skill, target, card)
 		return
 	if skill.next_card != null:
 		hero.hand.mark(skill.next_card)
@@ -437,6 +487,7 @@ func _use_skill(skill: SkillData, target: int, card: int) -> void:
 		multiplier *= hero.weapon.ricochet_multiplier
 		targets = [hit]
 		_emit(BattleEvent.Type.RICOCHET, BattleEvent.HERO, hit)
+		await _ask_attack_press(skill, extra_power)
 	if skill.bounces > 0:
 		_bounce(skill, target, multiplier, extra_power)
 		return
@@ -676,7 +727,7 @@ func _use_cards(skill: SkillData, target: int, index: int) -> void:
 	for i: int in played.size():
 		var strength: float = skill.card_strength - skill.card_falloff * i
 		# Quem caiu no meio da chuva passa a vez de alvo para o próximo.
-		_play_card(played[i], target if can_reach(target) else _first_reachable(), strength)
+		await _play_card(played[i], target if can_reach(target) else _first_reachable(), strength)
 		if outcome != Outcome.ONGOING:
 			return
 
@@ -690,6 +741,7 @@ func _play_card(card: CardData, target: int, card_strength: float) -> void:
 		BattleEvent.ALL_ENEMIES if hits_all else target, combo, card.id
 	)
 	var skill: SkillData = hero.data.card_skill(card)
+	await _ask_attack_press(skill)
 	_change_magic(roundi(skill.magic_restored * strength))
 	if combo == CardHand.Combo.ALL_SAME and skill.heal_on_same > 0.0 and hero.life < hero.max_life:
 		_emit(BattleEvent.Type.HEAL, BattleEvent.HERO, BattleEvent.HERO, hero.heal(hero.max_life * skill.heal_on_same))
@@ -815,7 +867,7 @@ func _damage_enemy(
 	target: int, power: float, element: float = 1.0, concentration_multiplier: float = 1.0, is_summon: bool = false
 ) -> void:
 	element *= enemies[target].taken_multiplier() * hero.bonus_multiplier(enemies[target])
-	element *= 1.0 if is_summon else hero.hit_multiplier() * _strength
+	element *= 1.0 if is_summon else hero.hit_multiplier() * _strength * _press_attack
 	var damage: float = _calculator.calculate(power, hero.attack(), enemies[target].defense(), element) * cover_of(target)
 	_hurt_enemy(target, damage, BattleEvent.Type.DAMAGE, &"", concentration_multiplier)
 
@@ -879,7 +931,7 @@ func _throw(item: ItemData, target: int) -> void:
 # Os inimigos ainda agem antes de o herói escapar.
 func _flee() -> void:
 	actions_left = 0
-	_enemies_attack()
+	await _enemies_attack()
 	if outcome == Outcome.ONGOING:
 		_finish(Outcome.FLED)
 
@@ -997,7 +1049,7 @@ func _enemies_attack() -> void:
 		if not enemies[i].is_alive():
 			continue
 		var life_before: float = hero.life
-		var has_struck: bool = _enemy_attacks(i)
+		var has_struck: bool = await _enemy_attacks(i)
 		if not hero.is_alive():
 			_stand_up()
 		if not hero.is_alive():
@@ -1067,8 +1119,10 @@ func _enemy_attacks(index: int) -> bool:
 		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, broken)
 	var strikes: bool = power > 0.0 or move.life_ratio > 0.0
 	if strikes:
+		_press_defense = await _ask_press(_config.on_time_defense)
 		var share: float = _share_of_life(move, used) * growth
 		var blow: float = _hit_hero(index, move, power * growth, share)
+		_press_defense = 1.0
 		_burn_on_barrier(index, blow)
 	if not enemy.is_alive():
 		return true
@@ -1198,7 +1252,7 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float, life_share: float)
 	var shelter: float = hero.shelter(_config.defend_multiplier)
 	var protection: float = hero.summon_protection()
 	protection *= shelter * (1.0 + hero.exposure) * hero.taken_multiplier() * enemies[index].hit_multiplier()
-	protection *= hero.weight_of_marks(enemies[index].marks)
+	protection *= hero.weight_of_marks(enemies[index].marks) * _press_defense
 	var damage: float = 0.0
 	if move.life_ratio > 0.0:
 		damage = life_share * _mode.enemy_damage_multiplier * protection

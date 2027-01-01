@@ -23,6 +23,7 @@ func test_what_is_written_comes_back() -> void:
 	data.ambience = 7
 	data.moves_camera = false
 	data.has_fast_battles = true
+	data.has_timed_press = false
 	assert_eq(data.write(PATH), OK)
 	assert_eq(SettingsData.read(PATH).to_dictionary(), data.to_dictionary())
 

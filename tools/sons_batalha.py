@@ -18,7 +18,7 @@ from sintese import RATE, Bank, band, bell, fall, mix, moving_band, noise, squar
 SOFTER = {
     "cursor": 9, "confirma": 6, "volta": 7, "negado": 6, "papel": 4, "baque": 5,
     "vento": 4, "tonto": 6, "estado": 4, "aura": 4, "gotas": 3, "golpe_forte": -3, "explosao": -2,
-    "balao": 9, "conjura_fogo": 7, "conjura_agua": 7, "conjura_sombra": 7, "conjura_luz": 9, "conjura_papel": 7, "conjura_metal": 8,
+    "balao": 9, "no_ponto": 7, "conjura_fogo": 7, "conjura_agua": 7, "conjura_sombra": 7, "conjura_luz": 9, "conjura_papel": 7, "conjura_metal": 8,
     "conjura_raio": 8, "conjura_natureza": 7,
 }
 # As versões de um golpe pesam o mesmo.
@@ -448,6 +448,11 @@ def derrota_batalha():
 @sound
 def balao():
     return mix((0, fall(sweep(380, 900, 0.07, 0.7), 26, 0.004)), (0, fall(band(noise(0.02, 58), 1500, 8000), 160) * 0.3))
+
+
+@sound
+def no_ponto():
+    return mix((0, bell(1319, 0.3, 11) * 0.7), (0.05, bell(1976, 0.4, 9)))
 
 
 # ---- menus ----

@@ -32,6 +32,7 @@ var _camera: Camera3D
 var _plates: Array[EnemyPlate] = []
 var _is_waiting: bool = false
 var _balloon := SpeechBalloon.new()
+var _ring: PressRing
 
 @onready var menu: BattleMenu = $Screen/Menu
 @onready var status: BattleStatus = $Screen/Status
@@ -52,14 +53,17 @@ var _balloon := SpeechBalloon.new()
 @onready var _ending_hint_top: float = _ending_hint.position.y
 
 
-func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorData) -> void:
+func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, config: CombatConfig) -> void:
 	_camera = camera
 	_hero_name.text = hero_data.display_name
 	_screen.add_child(_balloon)
 	# Atrás do quadro de fim de luta.
 	_screen.move_child(_balloon, _ending.get_index())
+	_ring = PressRing.new(config)
+	_screen.add_child(_ring)
+	_screen.move_child(_ring, _ending.get_index())
 	status.setup(battle.hero, hero_data.accent)
-	menu.setup(battle, ground)
+	menu.setup(battle, config.ground)
 	menu.description_changed.connect(func(text: String) -> void: _description.text = text)
 	menu.icon_changed.connect(_show_icon)
 	menu.target_pointed.connect(_point_at)
@@ -123,6 +127,16 @@ func say(text: String) -> void:
 ## O herói fala sem parar a luta. Devolve quanto tempo a frase fica.
 func speak(text: String, head: Vector3) -> float:
 	return _balloon.say(text, _to_screen(head))
+
+
+## Abre o anel do No Ponto. Devolve quanto o golpe espera antes de começar.
+func open_ring(seconds: float, pace: float, unit: BattleUnit) -> float:
+	return _ring.begin(seconds, pace, func() -> Vector2: return _to_screen(unit.point(0.5)))
+
+
+## Na hora em que o golpe acerta: o botão foi apertado no ponto?
+func close_ring() -> bool:
+	return await _ring.land()
 
 
 ## Com a luta acelerada, o balão ainda dá tempo de ler.

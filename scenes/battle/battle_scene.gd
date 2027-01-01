@@ -47,6 +47,7 @@ const HEAL_SOUND: AudioStream = preload("res://assets/sons/batalha/cura.wav")
 const BOOST_SOUND: AudioStream = preload("res://assets/sons/batalha/reforco.wav")
 const AILMENT_SOUND: AudioStream = preload("res://assets/sons/batalha/estado.wav")
 const COIN_SOUND: AudioStream = preload("res://assets/sons/batalha/moeda.wav")
+const ON_TIME_SOUND: AudioStream = preload("res://assets/sons/batalha/no_ponto.wav")
 const SHELL_SOUND: AudioStream = preload("res://assets/sons/batalha/casco.wav")
 const THREAT_SOUND: AudioStream = preload("res://assets/sons/batalha/ameaca.wav")
 const DIVE_SOUND: AudioStream = preload("res://assets/sons/batalha/mergulho.wav")
@@ -62,6 +63,7 @@ const LOCKED_STATUS: StringName = &"trancado"
 const DRAINED_COLOR := Color(0.62, 0.88, 1.0)
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const EXECUTED_TEXT: String = "Cumpra-se!"
+const ON_TIME_TEXT: String = "No Ponto!"
 const DODGED_TEXT: String = "Não achou!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.NONE: "!",
@@ -71,6 +73,7 @@ const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 const DAMAGE := Color("fff3a6")
 const HURT := Color("ff8d5a")
 const HEAL := Color("9be07f")
+const ON_TIME := Color("ffe27a")
 
 ## Trocáveis nos testes, para acabar a luta sem mudar de cena.
 var leave: Callable = SceneRouter.return_from_battle
@@ -101,6 +104,9 @@ var _doses: Dictionary[StringName, int] = {}
 # Em golpe que pega todos, os resultados saem quase juntos.
 var _pace: float = 1.0
 var _is_animating: bool = false
+# O golpe que vai ser animado espera o botão, e o que o jogador fez.
+var _asks_press: bool = false
+var _is_on_time: bool = false
 # Quanto esta luta já acelerou o relógio do jogo.
 var _speed: float = 1.0
 
@@ -134,7 +140,7 @@ func _ready() -> void:
 	_place_units()
 	add_child(_dialogue)
 	_chatter = BattleChatter.new(_hero_data.battle_lines, CHATTER, has_boss, GameState.last_battle_moment, rng)
-	_ui.setup(_hero_data, battle, _camera, CONFIG.ground)
+	_ui.setup(_hero_data, battle, _camera, CONFIG)
 	_ui.status.show_branch(GameState.progress.tree.leading_branch())
 	_ui.menu.action_chosen.connect(_on_action_chosen)
 	_ui.say("")
@@ -142,6 +148,8 @@ func _ready() -> void:
 		var boss: int = _request.enemies.find_custom(func(enemy: EnemyData) -> bool: return enemy.is_boss)
 		_camera.stand_before(_enemy_units[boss].position)
 	Settings.changed.connect(_refresh_speed)
+	Settings.changed.connect(_refresh_press)
+	_refresh_press()
 	await get_tree().process_frame
 	_animate(true)
 	_greet()
@@ -210,8 +218,10 @@ func _on_action_chosen(action: BattleAction) -> void:
 
 func _run(events: Array[BattleEvent]) -> void:
 	_animate(true)
-	for event: BattleEvent in events:
-		await _play(event)
+	await _play_all(events)
+	# A batalha para em cada golpe, até saber do botão.
+	while battle.is_waiting:
+		await _play_all(battle.resume(_is_on_time))
 	_animate(false)
 	if battle.outcome != Battle.Outcome.ONGOING:
 		_request.report = BattleReport.of(battle)
@@ -237,6 +247,34 @@ func _run(events: Array[BattleEvent]) -> void:
 			leave.call(battle.outcome)
 		Battle.Outcome.DEFEAT:
 			await _show_defeat()
+
+
+func _play_all(events: Array[BattleEvent]) -> void:
+	_is_on_time = false
+	for i: int in events.size():
+		_asks_press = battle.is_waiting and i == events.size() - 1
+		await _play(events[i])
+	_asks_press = false
+
+
+# O efeito de um golpe, com o anel por cima quando a batalha espera o botão.
+func _play_blow(source: BattleUnit, targets: Array[BattleUnit]) -> void:
+	if not _asks_press or targets.is_empty():
+		await _effects.play(_effect, source, targets)
+		return
+	var delay: float = _ui.open_ring(_effect.hit_time, _speed, targets[0])
+	if delay > 0.0:
+		await _pause(delay)
+	await _effects.play(_effect, source, targets)
+	_is_on_time = await _ui.close_ring()
+	if _is_on_time:
+		AudioBus.play(ON_TIME_SOUND)
+		var index: int = _enemy_units.find(targets[0])
+		_ui.pop_number(_head(index) + Vector3.DOWN * 0.7, ON_TIME_TEXT, ON_TIME)
+
+
+func _refresh_press() -> void:
+	battle.waits_for_press = Settings.data.has_timed_press
 
 
 # Só os golpes correm: menu, conversa e fim de luta ficam no tempo normal.
@@ -278,7 +316,7 @@ func _talk_once(id: StringName, dialogue: DialogueData) -> void:
 func _teach() -> void:
 	if not teaches or battle.turn == _taught_turn or battle.actions_left < CONFIG.actions_per_turn:
 		return
-	var lesson: BattleLesson = LESSONS.next_for(GameState.progress)
+	var lesson: BattleLesson = LESSONS.next_for(GameState.progress, Settings.data.has_timed_press)
 	if lesson == null:
 		return
 	_taught_turn = battle.turn
@@ -398,7 +436,7 @@ func _play(event: BattleEvent) -> void:
 			_ui.status.set_aim(int(event.amount) as BattleHero.Aim)
 		BattleEvent.Type.RICOCHET:
 			_effect = _hero_data.battle.aim.ricochet_effect
-			await _effects.play(_effect, _hero_unit, [_enemy_units[event.target]])
+			await _play_blow(_hero_unit, [_enemy_units[event.target]])
 		BattleEvent.Type.STATUS_ADDED:
 			var status: StatusData = _status(event.key)
 			AudioBus.play(AILMENT_SOUND)
@@ -642,7 +680,7 @@ func _play_action(event: BattleEvent) -> void:
 		if returned != null and battle.hero.last_skill_damage > 0.0 and returned.effect != null:
 			_ui.say("%s devolve %s!" % [enemy.data.display_name, returned.display_name])
 			_effect = returned.effect
-		await _effects.play(_effect, _enemy_units[event.source], [_hero_unit])
+		await _play_blow(_enemy_units[event.source], [_hero_unit])
 	elif _item != null:
 		_ui.say("%s usa %s." % [_hero_data.display_name, _item.display_name])
 		_effect = _item.effect
@@ -657,7 +695,7 @@ func _play_action(event: BattleEvent) -> void:
 		var units: Array[BattleUnit] = _units_hit(event.target)
 		if _skill.required_status != &"":
 			units = units.filter(func(unit: BattleUnit) -> bool: return unit.has_status(_skill.required_status))
-		await _effects.play(_effect, _hero_unit, units)
+		await _play_blow(_hero_unit, units)
 
 
 func _play_card(event: BattleEvent) -> void:
@@ -667,7 +705,7 @@ func _play_card(event: BattleEvent) -> void:
 	_pace = AREA_PACE if event.target == BattleEvent.ALL_ENEMIES else 1.0
 	_ui.say("Carta %s%s" % [card.display_name.to_lower(), COMBO_SHOUTS[combo]])
 	_effect = battle.hero.data.card_skill(card).effect
-	await _effects.play(_effect, _hero_unit, _units_hit(event.target))
+	await _play_blow(_hero_unit, _units_hit(event.target))
 
 
 func _change_doses(status: StringName, difference: int, weighs: bool) -> void:

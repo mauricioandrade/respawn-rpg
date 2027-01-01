@@ -8,10 +8,10 @@ extends Resource
 
 
 ## null: não há mais o que ensinar.
-func next_for(progress: HeroProgress) -> BattleLesson:
+func next_for(progress: HeroProgress, has_press: bool = true) -> BattleLesson:
 	if progress.level > last_level:
 		return null
 	for lesson: BattleLesson in lessons:
-		if not progress.is_cleared(lesson.id):
+		if not progress.is_cleared(lesson.id) and (has_press or not lesson.is_about_press):
 			return lesson
 	return null

@@ -7,7 +7,7 @@ Apertar o botão na hora em que o golpe acerta dá **um pouco mais de dano** no 
 
 ## Como funciona
 - **Um aperto por golpe.** Só o primeiro conta, para não valer apertar sem parar.
-- **O botão é o de confirmar:** Enter, E, Espaço ou o botão de baixo do controle.
+- **O botão é o de confirmar:** Enter, E, Espaço o botão de baixo do controle ou o clique do mouse.
 - **O sinal:** um anel fino se fecha no alvo e encosta nele na hora certa. Sem clarão.
 - **A janela:** 0,20 segundo, de 0,15 antes do impacto a 0,05 depois. Em 2x ela continua com 0,20 segundo de relógio.
 - **Acertou:** aparece "No Ponto!", com um som próprio.

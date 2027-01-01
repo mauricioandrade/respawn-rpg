@@ -132,6 +132,16 @@ func test_the_battle_speed_is_remembered() -> void:
 	assert_false(SettingsData.read(PATH).has_fast_battles)
 
 
+func test_the_timed_press_starts_on_and_can_be_turned_off() -> void:
+	assert_true(Settings.data.has_timed_press)
+	Options.open()
+	for i: int in OptionsUI.Row.TIMED_PRESS:
+		_press(&"move_down")
+	_press(&"move_right")
+	assert_false(SettingsData.read(PATH).has_timed_press)
+	assert_string_contains(Options._texts()[OptionsUI.Row.TIMED_PRESS], "não")
+
+
 ## Cada opção tem a sua ajuda, e todas as linhas cabem antes dela.
 func test_every_row_fits_above_the_help() -> void:
 	assert_eq(OptionsUI.DETAILS.size(), OptionsUI.Row.size())

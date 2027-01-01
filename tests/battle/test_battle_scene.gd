@@ -984,3 +984,51 @@ func test_the_balloon_lasts_the_same_in_a_fast_battle() -> void:
 	assert_true(balloon.visible)
 	balloon._process(seconds)
 	assert_false(balloon.visible)
+
+
+## O botão na hora chega à regra: o golpe sai mais forte, e a tela diz por quê.
+func test_a_press_on_time_makes_the_blow_stronger() -> void:
+	var dealt: Array[float] = []
+	for presses: bool in [false, true]:
+		var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 900.0)])
+		var interface: BattleUI = scene.get_node("BattleUI")
+		await _menu(interface.menu)
+		scene.battle._calculator._config = scene.battle._config.duplicate()
+		scene.battle._calculator._config.min_variation = 1.0
+		scene.battle._calculator._config.max_variation = 1.0
+		_press(interface.menu, &"ui_accept")
+		if interface.menu.visible:
+			_press(interface.menu, &"ui_accept")
+		assert_true(interface._ring._is_open)
+		assert_eq(scene.battle.enemies[0].life, 900.0, "o dano espera o botão")
+		while not interface._ring._has_landed:
+			await get_tree().process_frame
+		if presses:
+			_press(interface._ring, &"ui_accept")
+			var texts: Array = interface._screen.get_children().filter(
+				func(node: Node) -> bool: return node is Label and (node as Label).text == BattleScene.ON_TIME_TEXT
+			)
+			assert_eq(texts.size(), 1)
+		await _menu(interface.menu)
+		dealt.append(900.0 - scene.battle.enemies[0].life)
+		scene.free()
+	assert_almost_eq(dealt[1], dealt[0] * BattleScene.CONFIG.on_time_attack, 0.01)
+
+
+func test_turned_off_there_is_no_ring() -> void:
+	Settings.data.has_timed_press = false
+	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 900.0)])
+	scene.teaches = true
+	var interface: BattleUI = scene.get_node("BattleUI")
+	assert_false(scene.battle.waits_for_press)
+	assert_eq(BattleScene.LESSONS.next_for(GameState.progress, false).id, &"licao_luta_basico")
+	GameState.progress.clear(&"licao_luta_basico")
+	assert_eq(BattleScene.LESSONS.next_for(GameState.progress, false).id, &"licao_luta_heroi")
+	scene.teaches = false
+	await _menu(interface.menu)
+	_press(interface.menu, &"ui_accept")
+	assert_false(interface._ring._is_open)
+	await _menu(interface.menu)
+	Settings.data.has_timed_press = true
+	Settings.changed.emit()
+	assert_true(scene.battle.waits_for_press, "ligar no meio vale na hora")

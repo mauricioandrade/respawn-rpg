@@ -51,6 +51,11 @@ func toggle_battle_speed() -> void:
 	_save()
 
 
+func toggle_timed_press() -> void:
+	data.has_timed_press = not data.has_timed_press
+	_save()
+
+
 func toggle_fullscreen() -> void:
 	data.is_fullscreen = not data.is_fullscreen
 	_save()

@@ -216,7 +216,9 @@ Uma lição por turno, cada uma uma vez na campanha e só até o nível 3. Se a 
 
 **Turno 1, aviso:** "Embaixo do nome do inimigo está o golpe que ele dará neste turno. Leia antes de escolher." / "Você faz duas ações, e só depois ele age. Contra um golpe forte, use uma delas para Defender."
 
-**Turno 2, o herói explica a própria regra:**
+**Turno 2, aviso do No Ponto:** "Um anel fecha no alvo de cada golpe. Aperte o botão de confirmar quando ele encostar, e o seu golpe dói um pouco mais." / "No golpe do inimigo, o anel fecha em você, e acertar segura um pouco do dano. Errar não custa nada." Não aparece para quem desligou o No Ponto.
+
+**Turno 3, o herói explica a própria regra:**
 
 | Herói | Primeira caixa | Segunda caixa |
 |---|---|---|
