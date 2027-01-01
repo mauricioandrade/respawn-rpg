@@ -10,6 +10,7 @@ python3 daniel_luta.py
 python3 gustavo.py
 python3 gustavo_luta.py
 python3 serginho.py
+python3 serginho_luta.py
 python3 rael.py
 python3 mauricio.py
 python3 anderson.py

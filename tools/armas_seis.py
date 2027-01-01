@@ -119,7 +119,7 @@ def arma(k,t=48):
     if QUEM=='anderson': m=z(1.6); bico(k,c,m+2,m,0)
     if QUEM=='pedro': m=z(1.7); M.leque(c,(m,m+8),0)
     return c.out()
-LONGAS=('gustavo',)   # a luta destes sai de <nome>_luta.py, em 26 quadros
+LONGAS=('gustavo','serginho')   # a luta destes sai de <nome>_luta.py, em 26 quadros
 def folhas(k):
     AGORA[0]=k
     if QUEM in LONGAS: return sheet(M.anda),importlib.import_module(QUEM+'_luta').folha(LUZ[k],LUZ[k])

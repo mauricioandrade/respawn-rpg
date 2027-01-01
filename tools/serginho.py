@@ -130,16 +130,6 @@ def corpo(v,p):
     if p.get('fx'): p['fx'](c)
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
-def cortes(c):
-    for k in(0,7): c.l([(2-k*.4,44+k),(10,54+k),(22,58+k)],2,'st',5); c.l([(4-k*.4,46+k),(12,55+k)],1,'st',6)
-def brilho(x,y):
-    def f(c): c.l([(x-4,y),(x+4,y)],1,'au',5); c.l([(x,y-4),(x,y+4)],1,'au',5)
-    return f
-# 0-1 guarda, 2-4 ataque, 5 dano, 6-7 preparando, 8 soltando
-LUTA=[dict(hf=(25,61),wa=-1.1,hb=(43,58),wb=-1.3,st=.7,lean=-1),dict(hf=(25,61),wa=-1.1,hb=(43,58),wb=-1.3,st=.7,lean=-1,bob=1),
- dict(hf=(44,52),wa=.9,hb=(52,56),wb=.6,lean=3,st=.3),dict(hf=(19,58),wa=-1.5,hb=(26,64),wb=-1.7,lean=-7,ext=1,st=1,sw=2.4,fx=cortes),dict(hf=(24,66),wa=-2.2,hb=(40,62),wb=-1.9,lean=-4,st=.8,sw=1),
- dict(hf=(35,63),wa=.2,hb=(51,59),wb=.6,lean=6,st=-.5),
- dict(hf=(29,50),wa=-.3,hb=(41,50),wb=.3,lean=1,st=.5),dict(hf=(29,48),wa=-.3,hb=(41,48),wb=.3,lean=1,st=.5,sw=1.4,fx=brilho(35,28)),dict(hf=(18,53),wa=-1.5,hb=(51,52),wb=1.0,lean=-5,ext=1,st=1,sw=2)]
 def anda(v,i,terra=False):
     st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra)
     if v=='s' and not terra: p.update(hf=(27+st*2,65),wa=-2.0,hb=(47-st*2,64),wb=-2.2)
@@ -151,4 +141,3 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     sheet(anda).save(f'{A}/herois/serginho.png'); sheet(lambda v,i:anda(v,i,True)).save(f'{A}/herois/serginho_terra.png')
     retrato().save(f'{A}/retratos/serginho.png'); retrato(True).save(f'{A}/retratos/serginho_terra.png')
-    b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/serginho_batalha.png')
