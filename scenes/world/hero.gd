@@ -8,6 +8,7 @@ const CYCLE: int = 8
 const MIN_STEP: float = 0.004
 ## Um pé toca o chão a cada quatro quadros da folha, no segundo e no sexto.
 const FRAMES_PER_STEP: int = 4
+const STEP_ASIDE_SECONDS: float = 0.4
 
 @export var walk: WalkConfig
 @export var wears_earth_clothes: bool = false
@@ -68,6 +69,12 @@ func stop_and_face(place: Vector3) -> void:
 	stop()
 	var direction: Vector3 = place - global_position
 	facing = Facing.from_movement(Vector2(direction.x, direction.z), facing)
+
+
+## Use com await. Sai da frente de algo que vai se mexer e fica olhando.
+func step_aside(place: Vector3, look_at_place: Vector3) -> void:
+	await create_tween().tween_property(self, "global_position", place, STEP_ASIDE_SECONDS).finished
+	stop_and_face(look_at_place)
 
 
 func resume() -> void:

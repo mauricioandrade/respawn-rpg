@@ -3,8 +3,6 @@ extends Node3D
 ## Passagem que só abre para quem tem a habilidade de mapa certa. Aberta, continua aberta.
 ## Cada tipo de passagem estende esta classe e anima do seu jeito.
 
-const STEP_ASIDE_SECONDS: float = 0.4
-
 @export var id: StringName
 ## Precisa ser igual a map_ability do herói.
 @export var ability: StringName
@@ -56,8 +54,7 @@ func _step_aside(hero: Hero) -> void:
 	var aside: Marker3D = get_node_or_null("Aside")
 	if aside == null:
 		return
-	await create_tween().tween_property(hero, "global_position", aside.global_position, STEP_ASIDE_SECONDS).finished
-	hero.stop_and_face(global_position)
+	await hero.step_aside(aside.global_position, global_position)
 
 
 func _open() -> void:

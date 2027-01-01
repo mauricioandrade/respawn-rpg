@@ -145,7 +145,7 @@ func test_each_hero_opens_one_way_and_learns_there(params: Array = use_parameter
 	var again: Room = WorldRooms.quiet("room_4d")
 	add_child_autofree(again)
 	assert_true((again.get_node("Exits/" + params[1]) as RoomExit).monitoring, "continua aberta na volta")
-	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, SchoolDoor.OPEN_FRAME)
+	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, DoorOpening.OPEN_FRAME)
 	var room: Room = WorldRooms.quiet(params[3])
 	add_child_autofree(room)
 	assert_not_null(crossroads.get_node_or_null("Spawns/%s" % (room.get_node("Exits/Left") as RoomExit).target_spawn))

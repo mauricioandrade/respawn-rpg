@@ -136,7 +136,7 @@ func test_each_hero_opens_one_door_and_learns_there(params: Array = use_paramete
 	assert_almost_eq(opened.position, closed_door.position, Vector3.ONE * 0.001, "os trancos não tiram a porta do lugar")
 	var again := _open("room_2d")
 	assert_true((again.get_node("Exits/" + params[1]) as RoomExit).monitoring, "continua aberta na volta")
-	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, SchoolDoor.OPEN_FRAME)
+	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, DoorOpening.OPEN_FRAME)
 	assert_eq(
 		_sprites(again.get_node("Props/Door" + params[1])), _sprites(crossroads.get_node("Props/Door" + params[1])),
 		"a porta aberta fica igual na volta"
