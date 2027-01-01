@@ -12,6 +12,8 @@ const TAGGED: StringName = &"etiquetado"
 
 ## Se run_path gasta os pontos da árvore a cada nível. Um terço das campanhas segue cada ramo.
 var uses_tree: bool = false
+## Quantos golpes ele acerta No Ponto, de 0 a 1. Em 0, é quem desligou.
+var press_chance: float = 0.0
 
 var _config: CombatConfig = load("res://data/combat_config.tres")
 var _potion: ItemData = load("res://data/items/pocao.tres")
@@ -137,6 +139,10 @@ func _equip(progress: HeroProgress, build: Array[StringName]) -> void:
 
 
 func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> void:
+	# Sorteio à parte, para o aperto não mudar o resto da luta.
+	var hand := RandomNumberGenerator.new()
+	hand.seed = hash(rng.state)
+	battle.waits_for_press = press_chance > 0.0
 	battle.start()
 	while battle.outcome == Battle.Outcome.ONGOING and battle.turn <= MAX_TURNS:
 		var action: BattleAction
@@ -168,6 +174,8 @@ func _fight(battle: Battle, strategy: Callable, rng: RandomNumberGenerator) -> v
 		if not battle.is_valid(action):
 			action = BattleAction.defend()
 		battle.act(action)
+		while battle.is_waiting:
+			battle.resume(hand.randf() < press_chance)
 
 
 # O que a loja vende além da poção, cada um na hora dele. null: não é hora de nenhum.

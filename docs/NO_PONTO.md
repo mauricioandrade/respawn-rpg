@@ -39,6 +39,8 @@ Medido com o jogador simulado de sempre, no nível e com as builds dos testes, c
 - **Ataque e defesa pesam igual:** 10% só no ataque ou só na defesa dão 58% contra o Rei, acertando metade.
 - Foram 1.000 lutas por herói contra o Javali e 400 contra o Rei. Os chefes do meio não foram medidos.
 
+A medição final, com os chefes das cinco regiões, está em `DIFICULDADE.md`.
+
 ## Os dois caminhos
 **A. 5% e 5%, sem mexer nos inimigos (recomendado).** Quem acerta metade fica logo acima da meta, e quem acerta tudo ainda perde um terço das vezes para o Rei. Quem desliga joga exatamente o jogo de hoje. O ponto fraco: num golpe de 30 são só 1 ou 2 de dano, então a graça vem mais do anel, do som e do aviso do que do número.
 

@@ -366,6 +366,23 @@ As metas das regiões foram medidas **sem** lembrança. A coluna do general já 
 - Com todos os heróis, a média sobe de 4 a 14 pontos contra os generais, e 20 com o Cartucho Reserva: os generais usam muitos estados ruins. Contra o Mercador, ele não muda nada.
 - A primeira versão era mais forte, e seis baixaram: Caneta, Boleto, Crachá, Foto, Carimbo e Garrafa.
 
+## No Ponto
+Apertar o botão na hora do golpe dá 5% a mais no ataque e tira 5% do que chega. Os inimigos não mudaram, e as outras tabelas deste documento valem para quem joga sem ele. Aqui, a média de vitórias dos nove heróis em Aventura, pela parte dos golpes acertada na hora:
+
+| Chefe | Sem apertar | Acerta metade | 8 em 10 | Todos | Meta |
+|---|---|---|---|---|---|
+| 1. Javali Flagelo | 86% | 91% | 92% | 94% | 75 a 90% |
+| 2. Diretora | 69% | 80% | 84% | 87% | 65 a 80% |
+| 3. Verme | 67% | 76% | 79% | 81% | 60 a 75% |
+| 4. Rival | 60% | 70% | 76% | 79% | 50 a 65% |
+| 5. Generais | 59% | 71% | 77% | 79% | |
+| 5. Rei Demônio | 47% | 59% | 64% | 67% | 40 a 55% |
+
+- **Na Provação**, acertar metade soma de 9 a 15 pontos: o Rei vai de 24% para 33%, e de 40% para quem acerta todos. História já ficava perto de 100%.
+- **Passar da meta foi aceito:** é a recompensa de quem acerta, e o Rei ainda vence uma em cada três de quem não erra nenhum.
+- As lutas da região 1 até o chefe continuam dentro dos limites com qualquer acerto.
+- São as lutas dos testes de cada região, com `BattleSimulator.press_chance`. `tests/simulation/test_on_time_balance.gd` guarda os números do Rei.
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|
