@@ -51,7 +51,7 @@ Nove trabalhadores brasileiros morrem de jeitos ridículos. Um Deus sem paciênc
 - 36 fusões, 108 melhorias na árvore e 27 armas, tudo dividido entre os nove
 - Criaturas opcionais em todas as regiões, para quem quiser desafio
 - 19 finais: dois por herói e um verdadeiro, para quem zerar com todos
-- 22 conquistas e nove lembranças da Terra, que mudam o jeito de lutar
+- 23 conquistas e nove lembranças da Terra, que mudam o jeito de lutar
 - Um livro com 50 criaturas, que se enche com o que você enfrenta e vale para todos os heróis
 - Música, sons e arte feitos para o jogo, gerados por código em `tools/`
 

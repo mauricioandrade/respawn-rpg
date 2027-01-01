@@ -90,7 +90,7 @@ A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
   - [x] **12b. "No Ponto",** o botão na hora do golpe. O desenho está em `NO_PONTO.md`.
   - [x] **12c. Livro de criaturas,** na fogueira e no título, com 50 páginas (ver `LIVRO_DE_CRIATURAS.md`).
   - [x] **12d. Fichas Trocadas:** lutas opcionais contra os generais dos outros heróis, depois do Rei (ver `DESAFIOS.md`).
-  - [ ] **12e. Fila dos Vencidos:** os seis grandes chefes em sequência (ver `DESAFIOS.md`).
+  - [x] **12e. Fila dos Vencidos:** os seis grandes chefes em sequência (ver `DESAFIOS.md`).
 
 ## Primeiro prompt para o Claude Code
 ```

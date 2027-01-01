@@ -404,6 +404,26 @@ Vida de cada general contra cada herói, achada por medição: nível 20, três 
 - O Tarkrysio e o Tonho Strala se curam com as moedas que levam. Quem entra sem nenhuma moeda vence mais (de 84 a 90% contra o Tarkrysio nos três heróis medidos); de 200 a 3000, não muda nada.
 - `tests/simulation/test_swapped_records_balance.gd` guarda as 72 entre 40 e 80%.
 
+## Fila dos Vencidos
+Quem chega ao fim em Aventura, com nível 20, árvore completa e três poções. Forjado é com a arma no último nível do primeiro caminho e a própria lembrança. São 150 tentativas por caso, então cada número pode variar uns 8 pontos.
+
+| Herói | Sem forja | Forjado | Turnos |
+|---|---|---|---|
+| Binga | 31% | 51% | 37 a 41 |
+| Dodo | 25% | 50% | 35 a 38 |
+| Daniel | 29% | 52% | 33 a 35 |
+| Gustavo | 35% | 61% | 36 a 42 |
+| Serginho | 37% | 57% | 47 a 50 |
+| Rael | 27% | 44% | 39 a 41 |
+| Mauricio | 43% | 65% | 35 a 39 |
+| Anderson | 41% | 65% | 40 a 42 |
+| Pedro | 25% | 58% | 35 a 37 |
+
+- A meta de 30 a 50% foi dividida entre os dois casos: sem forja perto de 30%, e a forja como recompensa.
+- Quase todos caem no Rei. O Binga é a exceção: perde 4 em cada 10 tentativas no Verme.
+- História e Provação não foram medidas.
+- `tests/simulation/test_queue_balance.gd` guarda os números com folga.
+
 ## Metas para as próximas regiões
 | Região | Vitória no chefe (Aventura, primeira tentativa) | Turnos |
 |---|---|---|

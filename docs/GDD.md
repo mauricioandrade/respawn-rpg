@@ -238,7 +238,7 @@ A Flanela não paga a habilidade que gasta a magia toda, e o Cartucho sempre dei
 - Zerar com os nove libera o **final verdadeiro**: ele toca sozinho depois do nono, e fica no menu da tela de início para rever.
 
 ## Conquistas
-São 22, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
+São 23, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
 
 | Grupo | Conquista | Como ganhar |
 |---|---|---|
@@ -264,6 +264,7 @@ São 22, iguais para todos os heróis e guardadas em `user://conquistas.json`, f
 | Secretas | Mais um na Lista | Perder para o Rei Demônio |
 | Desafio | Conta Alheia | Vencer o general de outro herói |
 | Desafio | Oito Nomes Riscados | Vencer os oito generais dos outros com o mesmo herói |
+| Desafio | O Fim da Fila | Terminar a Fila dos Vencidos |
 
 Conquista nova é um `.tres` em `data/achievements/`, posto na `lista.tres`, com um desenho de `tools/conquistas.py`.
 
@@ -287,7 +288,19 @@ Desafio opcional para quem venceu o Rei. Na mesa das nove fichas, na antessala d
 - A primeira luta contra cada um começa com uma conversa própria, de `CONVERSAS_DESAFIOS.md`.
 - Cada vitória abre a página do general no livro, então uma campanha só pode encher as 50.
 
-Cada general tem um `.tres` em `data/challenges/fichas/`, posto na lista `data/challenges/fichas.tres`. O plano, com a Fila dos Vencidos que ainda falta, está em `DESAFIOS.md`.
+Cada general tem um `.tres` em `data/challenges/fichas/`, posto na lista `data/challenges/fichas.tres`. O plano está em `DESAFIOS.md`.
+
+## Fila dos Vencidos
+O outro desafio da mesa: Javali, Diretora, Verme, Rival, o próprio general e o Rei, em sequência.
+
+- Os três primeiros voltam com a força do fim do jogo. Todos têm menos vida que na campanha, acertada para cada herói.
+- Vida, magia, itens e peças gastos continuam gastos na luta seguinte. Como em toda vitória, volta um pouco de vida e magia.
+- **Fogueira no meio:** depois do Verme, tudo volta a como estava no começo.
+- Entre uma luta e outra, dá para desistir. Perder acaba a fila, e a próxima começa do Javali. A segunda chance do modo História não vale aqui.
+- O herói luta com uma cópia do progresso: a campanha não muda em nada.
+- O menor total de turnos de cada herói fica em `user://desafios.json`, e quem termina ganha uma coroa ao lado de "Zerado".
+
+Os chefes e as vidas estão em `data/challenges/fila.tres`.
 
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.
