@@ -83,7 +83,7 @@ Meta da primeira versão jogável: fases 0 a 5, com a região 1 completa para um
 A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
 - [ ] **11. Upgrade visual.** Só a primeira parte foi aprovada.
   - [x] **11a. Céu e luz** da mata, da vila, da escola e do deserto, no mapa e nas lutas.
-  - [ ] **11b. Câmera da luta** e ícones no menu.
+  - [x] **11b. Câmera da luta,** ícones no menu, símbolos nos golpes e o anoitecer da torre.
   - [ ] **11c. Heróis com mais quadros,** um de cada vez.
 - [ ] **12. Mecânica,** a decidir. Luta em 2x e o botão na hora do golpe ("No Ponto").
 

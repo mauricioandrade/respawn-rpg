@@ -84,11 +84,19 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 | `vila` | 2A e 2B, luta em `battle_vila.tscn` | Noite de lua com neblina |
 | `escola` | 2C a 2J | A mesma noite nas janelas, sem neblina dentro |
 | `deserto` | Região 3 | Sol pálido, poeira e fumaça de óleo |
-| `entardecer` | Torre e castelo, onde não há outro por cima | O pôr do sol do protótipo |
+| `torre` | 4A, a entrada | Anoitecer, a última luz atrás das dunas |
+| `entardecer` | Castelo, prólogos e título, onde não há outro por cima | O pôr do sol do protótipo |
 
 - O castelo cresce de uma região para a outra.
 - Sala fechada leva `props/dark_ceiling.tscn` em cima da parede, senão o céu aparece. As lâmpadas levam `lamp_glow.tscn`, e as janelas da escola, `moon_beam.tscn`.
 - As cores do céu (`region_sky.gdshader`) são lineares: valores baixos já ficam claros na tela.
+
+## Ícones da luta
+- **Habilidades:** 24x24, em `SkillData.icon`. Quem já tinha nó na árvore usa o mesmo desenho; os outros saem de `tools/habilidades.py` para `assets/habilidades/`. O menu mostra o da opção apontada.
+- **Golpes dos inimigos:** `golpes.png`, um símbolo de 9x9 por `EnemyMoveData.Kind`: espada (golpe comum), explosão (forte), estrela (magia), caveira (deixa um mal ou leva algo) e cruz (ajuda os inimigos).
+
+## Câmera da luta
+Começa perto do chefe e abre, se aproxima com `EffectData.zoom` e dá um tranco nos golpes com `is_big`. "Câmera viva" nas opções desliga tudo isso, tremor incluído.
 
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lodo Devorador, o Corvo Carniceiro e o Javali Flagelo saem de `tools/inimigos_mata.py`, em 12 quadros; o Javali com o musgo seco é uma troca de cor. Os lobos saem de `tools/inimigos.py`, junto com a gosma e o corvo pequenos, que só aparecem nos finais. O Presa-Rubra tem desenho próprio.

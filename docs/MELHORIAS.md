@@ -9,8 +9,8 @@ O que se vê hoje, olhando o mapa e uma luta de cada região:
 |---|---|---|---|
 | V1 (feita) | A mata, a vila e o deserto têm o mesmo pôr do sol, o mesmo lago e o mesmo castelo ao fundo. Na escola, o céu aparece por cima da parede | Céu, luz e neblina próprios de cada região, e teto ou penumbra nas salas fechadas | Médio |
 | V2 | O herói tem 2 quadros parado e 3 de ataque. Os inimigos comuns e os chefes têm 4 e 5 | Folha de batalha do herói com 12 quadros ou mais, com pose de derrota e de vitória | Grande, são nove heróis |
-| V3 | Na luta a câmera só treme | Aproximar no golpe forte, abrir na entrada do chefe e parar um instante no impacto | Pequeno |
-| V4 | A lista de habilidades da luta é só texto | Usar os ícones da árvore na lista, e um ícone para o tipo de golpe que o inimigo anuncia | Pequeno |
+| V3 (feita) | Na luta a câmera só treme | Aproximar no golpe forte, abrir na entrada do chefe e parar um instante no impacto | Pequeno |
+| V4 (feita) | A lista de habilidades da luta é só texto | Usar os ícones da árvore na lista, e um ícone para o tipo de golpe que o inimigo anuncia | Pequeno |
 | V5 | O deserto, a escola e a torre têm muito chão vazio | Mais objetos na frente e no fundo, poeira, folhas e brasas no ar, raio de luz nas janelas | Médio |
 | V6 | A caminhada tem 2 passos | 4 passos por direção | Médio |
 | V7 | O Rival usa a folha curta, a mesma do herói escurecida | Vem junto com a V2, porque ela sai da folha do herói | Junto com a V2 |
