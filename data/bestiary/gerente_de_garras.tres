@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/gerente_de_garras.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gerente_de_garras"
+display_name = "Capataz de Garras"
+region = "Castelo"
+description = "Subiu de posto sobre os que caíram. Conta os minutos dos que restam."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"5g_gerente"])
+enemy = &"gerente_de_garras"
+commenter = &"dodo"
+comment = "Chama todo mundo pelo número. Reprovado em conduta."

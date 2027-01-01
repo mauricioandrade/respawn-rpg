@@ -53,6 +53,20 @@ extends Resource
 @export var coins: int
 
 
+## Todos os golpes dele, sem repetir, na ordem em que a luta os mostra.
+func all_moves() -> Array[EnemyMoveData]:
+	var known: Array[EnemyMoveData] = []
+	var lists: Array[EnemyMoveData] = moves.duplicate()
+	for phase: EnemyPhaseData in phases:
+		lists.append_array(phase.moves)
+	if extra_move != null:
+		lists.append(extra_move)
+	for move: EnemyMoveData in lists:
+		if not known.any(func(other: EnemyMoveData) -> bool: return other.id == move.id):
+			known.append(move)
+	return known
+
+
 ## Quem tem música por etapa já começa com a da primeira.
 func song() -> AudioStream:
 	return phases[0].music if not phases.is_empty() and phases[0].music != null else music

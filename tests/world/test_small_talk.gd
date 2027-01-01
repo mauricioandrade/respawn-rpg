@@ -12,6 +12,7 @@ const LINE_LIMIT: int = 130
 func before_each() -> void:
 	GameState.saves = SaveRepository.new(SAVES)
 	GameState.achievements = AchievementRepository.new(SAVES + "/conquistas.json")
+	GameState.bestiary = BestiaryRepository.new(SAVES + "/criaturas.json")
 	DirAccess.make_dir_recursive_absolute(SAVES)
 	GameState.begin(load("res://data/heroes/binga.tres"), load("res://data/modes/aventura.tres"))
 
@@ -21,6 +22,7 @@ func after_each() -> void:
 	GameState.reset()
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
 	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
+	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
 	for file: String in DirAccess.get_files_at(SAVES):
 		DirAccess.remove_absolute(SAVES.path_join(file))
 	DirAccess.remove_absolute(SAVES)

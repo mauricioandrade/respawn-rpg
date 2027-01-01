@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/repetente.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"repetente"
+display_name = "Condenado da Última Fila"
+region = "Academia"
+description = "Ainda ocupa a mesma carteira. A prova nunca terminou para ele."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"2c_repetentes", &"2c_inspetor", &"2f_mumia", &"2j_time"])
+enemy = &"repetente"
+commenter = &"dodo"
+comment = "Eu dava meio ponto só pela presença."

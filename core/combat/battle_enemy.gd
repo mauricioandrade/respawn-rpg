@@ -197,6 +197,10 @@ func count_use(move: EnemyMoveData) -> int:
 	return used
 
 
+func used_moves() -> Array[StringName]:
+	return _uses.keys()
+
+
 func rally(multiplier: float, turns: int) -> void:
 	rally_multiplier = maxf(rally_multiplier, multiplier)
 	rally_turns_left = maxi(rally_turns_left, turns)

@@ -25,7 +25,7 @@ music = ExtResource("musica")
 
 [resource]
 script = ExtResource("3")
-id = &"rei_demonio"
+id = &"rei_binga"
 display_name = "Rei Demônio"
 is_boss = true
 denies_revival = true

@@ -60,7 +60,7 @@ func test_every_hero_meets_the_same_king_with_a_personal_offer() -> void:
 	var offers: Dictionary[StringName, bool] = {}
 	for id: StringName in HEROES:
 		var king: EnemyData = _king(id)
-		assert_eq(king.id, &"rei_demonio")
+		assert_eq(king.id, StringName("rei_%s" % id))
 		assert_eq(king.phases.map(func(phase: EnemyPhaseData) -> float: return phase.life_ratio), [1.0, 0.65, 0.3])
 		assert_eq(king.phases.map(func(phase: EnemyPhaseData) -> int: return phase.ban), [
 			EnemyPhaseData.Ban.NONE, EnemyPhaseData.Ban.ITEM, EnemyPhaseData.Ban.NONE,

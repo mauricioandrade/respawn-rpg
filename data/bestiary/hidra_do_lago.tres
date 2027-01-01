@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/hidra_do_lago.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hidra_do_lago"
+display_name = "Hidra da Água Morta"
+region = "Mata"
+description = "Cada cabeça tem uma fome. A que dorme fecha as feridas das outras."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"1i_hidra"])
+enemy = &"hidra_do_lago"
+commenter = &"rael"
+comment = "Três cabeças e nenhuma concorda. Meu coração funciona igual."

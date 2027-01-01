@@ -17,6 +17,7 @@ func before_all() -> void:
 func before_each() -> void:
 	GameState.saves = SaveRepository.new(DIRECTORY)
 	GameState.achievements = AchievementRepository.new(DIRECTORY + "/conquistas.json")
+	GameState.bestiary = BestiaryRepository.new(DIRECTORY + "/criaturas.json")
 	GameState.endings = EndingRepository.new(DIRECTORY.path_join("finais.json"))
 	_clear()
 	_chosen = []
@@ -35,6 +36,8 @@ func after_all() -> void:
 	DirAccess.remove_absolute(DIRECTORY)
 	GameState.saves = _original_saves
 	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
+	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
+	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
 	GameState.reset()
 
 

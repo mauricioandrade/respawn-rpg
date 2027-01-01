@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1")
 outcome = 2
-enemy_id = &"rei_demonio"
+enemy_ids = Array[StringName]([&"rei_binga", &"rei_dodo", &"rei_daniel", &"rei_gustavo", &"rei_serginho", &"rei_rael", &"rei_mauricio", &"rei_anderson", &"rei_pedro"])
 id = &"demitido"
 display_name = "Mais um na Lista"
 description = "Perca para o Rei Demônio."

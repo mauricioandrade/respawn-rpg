@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/dragao_da_reserva.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"dragao_da_reserva"
+display_name = "Dragão da Última Reserva"
+region = "Mata"
+description = "O último da ninhada. Bebe óleo para o fogo não se apagar por dentro."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"1d_dragao"])
+enemy = &"dragao_da_reserva"
+commenter = &"anderson"
+comment = "Combustível, sono e faísca. Esse eu nem consertei. Saí de perto."

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/cariri.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"cariri"
+display_name = "Cariri"
+region = "Castelo"
+description = "Rompeu todos os limites do corpo. O gelo entrou pelas rachaduras."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"5h_general"])
+hero_enemies = Dictionary[StringName, StringName]({
+&"pedro": &"cariri"
+})
+commenter = &"pedro"
+comment = "Forte demais e treinando sozinho! Eu sei como isso termina!"

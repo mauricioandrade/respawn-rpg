@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/guarda_da_cripta.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"guarda_da_cripta"
+display_name = "Guardião da Cripta"
+region = "Torre"
+description = "Jurou proteger os mortos. A lápide que carrega é a dele."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"4c_guarda", &"4f_escrivao", &"4i_guardas"])
+enemy = &"guarda_da_cripta"
+commenter = &"rael"
+comment = "Fica na frente e leva tudo no peito pelos outros. Queria um desses."

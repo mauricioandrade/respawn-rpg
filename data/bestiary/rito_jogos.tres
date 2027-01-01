@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/rito_jogos.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"rito_jogos"
+display_name = "Rito Jogos"
+region = "Castelo"
+description = "Veste o céu de mundos que já se apagaram. No peito, o último ainda gira."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"5h_general"])
+hero_enemies = Dictionary[StringName, StringName]({
+&"daniel": &"rito_jogos"
+})
+commenter = &"daniel"
+comment = "Ofereceu só mais uma partida. Desliguei. Doeu mais em mim."

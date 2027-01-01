@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/rival.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"rival"
+display_name = "O Rival"
+region = "Torre"
+description = "O espelho guarda quem você foi. Ele não perdoa quem seguiu em frente."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"4g_rival"])
+hero_enemies = Dictionary[StringName, StringName]({
+&"binga": &"rival_binga",
+&"dodo": &"rival_dodo",
+&"daniel": &"rival_daniel",
+&"gustavo": &"rival_gustavo",
+&"serginho": &"rival_serginho",
+&"rael": &"rival_rael",
+&"mauricio": &"rival_mauricio",
+&"anderson": &"rival_anderson",
+&"pedro": &"rival_pedro"
+})
+commenter = &"daniel"
+comment = "Ganhei de mim e perdi para mim. O ranking ficou igual."

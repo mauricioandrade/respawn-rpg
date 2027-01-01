@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/minhoca_de_graxa.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"minhoca_de_graxa"
+display_name = "Sanguessuga de Óleo"
+region = "Deserto"
+description = "Vive nas veias do deserto. Quando falta óleo, sangue serve."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"3b_minhoca", &"3c_besouro", &"3c_diabrete", &"3j_boi"])
+enemy = &"minhoca_de_graxa"
+commenter = &"gustavo"
+comment = "Suga tudo e volta no mês que vem. Uai, eu já assinei esse contrato."

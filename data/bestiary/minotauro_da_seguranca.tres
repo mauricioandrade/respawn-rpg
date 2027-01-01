@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/minotauro_da_seguranca.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"minotauro_da_seguranca"
+display_name = "Muralha de Chifres"
+region = "Castelo"
+description = "Guarda a porta desde antes de haver porta."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"5b_portao", &"5g_caveira", &"5g_cobrador"])
+enemy = &"minotauro_da_seguranca"
+commenter = &"serginho"
+comment = "Esse aí eu não empilho."

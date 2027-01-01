@@ -14,6 +14,7 @@ func before_each() -> void:
 	_record = AchievementRecord.new()
 	_endings = EndingRecord.new()
 	GameState.achievements = AchievementRepository.new(FILE)
+	GameState.bestiary = BestiaryRepository.new(DIRECTORY + "/criaturas.json")
 	GameState.endings = EndingRepository.new(DIRECTORY + "/finais.json")
 	GameState.saves = SaveRepository.new(DIRECTORY)
 
@@ -21,6 +22,7 @@ func before_each() -> void:
 func after_each() -> void:
 	GameState.reset()
 	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
+	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
 	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
 	if DirAccess.dir_exists_absolute(DIRECTORY):
@@ -124,8 +126,10 @@ func test_losing_counts_only_against_the_king() -> void:
 	lost.had_boss = true
 	lost.enemy_ids = [&"javali_de_musgo"]
 	assert_eq(_earned(_facts([], lost)), [])
-	lost.enemy_ids = [&"rei_demonio"]
-	assert_eq(_earned(_facts([], lost)), [&"demitido"])
+	for hero: StringName in GameState.CONFIG.heroes_to_finish:
+		_record = AchievementRecord.new()
+		lost.enemy_ids = [StringName("rei_%s" % hero)]
+		assert_eq(_earned(_facts([], lost)), [&"demitido"], hero)
 
 
 func test_endings() -> void:
@@ -156,7 +160,7 @@ func test_report_reads_a_real_battle() -> void:
 		battle.act(BattleAction.use_skill(battle.hero.data.basic_attack, 0))
 	var report := BattleReport.of(battle)
 	assert_eq(report.outcome, Battle.Outcome.DEFEAT)
-	assert_eq(report.enemy_ids, [&"rei_demonio"] as Array[StringName])
+	assert_eq(report.enemy_ids, [&"rei_binga"] as Array[StringName])
 	assert_true(report.had_boss)
 	assert_eq(report.items_used, 1)
 	assert_almost_eq(report.damage_taken, battle.hero.max_life, 0.01, "o golpe final só conta a vida que havia")

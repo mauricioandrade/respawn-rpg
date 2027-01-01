@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/bolsolauro.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"bolsolauro"
+display_name = "Bolsolauro"
+region = "Castelo"
+description = "O megafone cresceu para dentro do braço. Da voz dele, só restou o grito."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"5h_general"])
+hero_enemies = Dictionary[StringName, StringName]({
+&"mauricio": &"bolsolauro"
+})
+commenter = &"mauricio"
+comment = "Gritou a audiência inteira. Na ata, constou: barulho."

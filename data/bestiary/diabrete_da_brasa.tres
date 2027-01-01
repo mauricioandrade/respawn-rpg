@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="BestiaryPageData" format=3]
+
+[ext_resource type="Script" path="res://core/bestiary/bestiary_page_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/bestiario/diabrete_da_brasa.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"diabrete_da_brasa"
+display_name = "Incendiário"
+region = "Deserto"
+description = "Acende tudo o que toca. No fogo, as feridas dele se fecham."
+icon = ExtResource("2")
+encounters = Array[StringName]([&"3c_diabrete", &"3f_boi", &"3i_diabretes"])
+enemy = &"diabrete_da_brasa"
+commenter = &"binga"
+comment = "Trinta anos com a placa de não fumar, e sempre aparece um."
