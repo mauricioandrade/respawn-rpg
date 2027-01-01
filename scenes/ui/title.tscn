@@ -33,6 +33,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/title_backdrop.tscn" id="backdrop"]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/achievements_ui.tscn" id="achievements"]
+[ext_resource type="PackedScene" path="res://scenes/ui/bestiary_ui.tscn" id="bestiary"]
 
 [sub_resource type="CameraAttributesPractical" id="lens"]
 dof_blur_far_enabled = true
@@ -219,3 +220,5 @@ mouse_filter = 2
 script = ExtResource("list")
 
 [node name="Achievements" parent="." instance=ExtResource("achievements")]
+
+[node name="Bestiary" parent="." instance=ExtResource("bestiary")]

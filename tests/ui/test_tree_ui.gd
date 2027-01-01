@@ -131,7 +131,7 @@ func test_improved_descriptions_fit(id: String = use_parameters(HEROES)) -> void
 
 
 func test_the_campfire_only_offers_the_tree_to_who_has_one() -> void:
-	for case: Array in [["binga", 5], ["pedro", 5], ["", 4]]:
+	for case: Array in [["binga", 6], ["pedro", 6], ["", 5]]:
 		var hero: HeroData = load("res://data/heroes/%s.tres" % (case[0] if case[0] != "" else "pedro"))
 		if case[0] == "":
 			hero = hero.duplicate()

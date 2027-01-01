@@ -4,13 +4,14 @@ extends PixelCanvas
 
 signal _closed(choice: Choice)
 
-enum Choice { REST, SKILLS, TREE, KEEPSAKES, LEAVE }
+enum Choice { REST, SKILLS, TREE, KEEPSAKES, CREATURES, LEAVE }
 
 const ROWS: Dictionary[Choice, String] = {
 	Choice.REST: "Descansar",
 	Choice.SKILLS: "Habilidades",
 	Choice.TREE: "Árvore",
 	Choice.KEEPSAKES: "Lembranças",
+	Choice.CREATURES: "Criaturas",
 	Choice.LEAVE: "Sair",
 }
 const DETAILS: Dictionary[Choice, String] = {
@@ -18,6 +19,7 @@ const DETAILS: Dictionary[Choice, String] = {
 	Choice.SKILLS: "Troca o que leva para a luta.",
 	Choice.TREE: "Melhora o que ele já sabe.",
 	Choice.KEEPSAKES: "Troca a lembrança da Terra.",
+	Choice.CREATURES: "O que já se sabe de cada uma.",
 	Choice.LEAVE: "Segue viagem.",
 }
 const FUSION_READY: String = "Dá para criar uma nova!"

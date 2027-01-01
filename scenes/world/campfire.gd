@@ -1,6 +1,6 @@
 class_name Campfire
 extends StaticBody3D
-## Fogueira: descansa, troca as habilidades e a lembrança, melhora a árvore, e vira o lugar para onde o herói volta quando perde.
+## Fogueira: descansa, troca as habilidades e a lembrança, melhora a árvore, abre o livro de criaturas, e vira o lugar para onde o herói volta quando perde.
 
 const REST_SOUND: AudioStream = preload("res://assets/sons/mundo/descanso.wav")
 const FUSION_SOUND: AudioStream = preload("res://assets/sons/mundo/fusao.wav")
@@ -15,6 +15,7 @@ const FUSION_SOUND: AudioStream = preload("res://assets/sons/mundo/fusao.wav")
 @onready var _skills: SkillsUI = $SkillsUI
 @onready var _keepsakes: KeepsakesUI = $KeepsakesUI
 @onready var _tree: TreeUI = $TreeUI
+@onready var _bestiary: BestiaryUI = $BestiaryUI
 
 
 func _ready() -> void:
@@ -27,9 +28,11 @@ func _on_used() -> void:
 	var room := owner as Room
 	room.hero.stop()
 	var choice: CampfireMenu.Choice = await _menu.open()
-	while choice in [CampfireMenu.Choice.SKILLS, CampfireMenu.Choice.TREE, CampfireMenu.Choice.KEEPSAKES]:
+	while choice not in [CampfireMenu.Choice.REST, CampfireMenu.Choice.LEAVE]:
 		if choice == CampfireMenu.Choice.SKILLS:
 			await _choose_skills(room)
+		elif choice == CampfireMenu.Choice.CREATURES:
+			await _bestiary.open()
 		else:
 			if choice == CampfireMenu.Choice.TREE:
 				await _tree.open()

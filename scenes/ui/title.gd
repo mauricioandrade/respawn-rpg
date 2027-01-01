@@ -21,6 +21,7 @@ var choose_hero: Callable = SceneRouter.go_to_scene.bind(HERO_SELECT)
 var quit: Callable = _quit
 var open_options: Callable = Options.open
 var open_achievements: Callable = _open_achievements
+var open_bestiary: Callable = _open_bestiary
 var show_true_ending: Callable = _show_true_ending
 
 var _hero: HeroData
@@ -37,11 +38,14 @@ var _time: float = 0.0
 @onready var _menu: Control = $Screen/Menu
 @onready var _list: RowList = $Screen/Menu/List
 @onready var _achievements: AchievementsUI = $Achievements
+@onready var _bestiary: BestiaryUI = $Bestiary
 
 
 func _ready() -> void:
 	AudioBus.play_music(MUSIC)
 	_find_latest_campaign()
+	# Antes que uma campanha nova apague um save anterior ao livro de criaturas.
+	GameState.open_bestiary()
 	var texts: Array[String] = []
 	if _save != null:
 		var level: String = ", nível %d" % _save.progress.level if _save.progress != null else ""
@@ -51,15 +55,16 @@ func _ready() -> void:
 	if GameState.endings.read().has_all(GameState.CONFIG.heroes_to_finish):
 		texts.append("Final verdadeiro")
 		_actions.append(func() -> void: show_true_ending.call())
-	texts.append_array(["Novo jogo", "Conquistas", "Opções", "Sair"])
+	texts.append_array(["Novo jogo", "Conquistas", "Criaturas", "Opções", "Sair"])
 	_actions.append_array([
 		func() -> void: choose_hero.call(),
 		func() -> void: open_achievements.call(),
+		func() -> void: open_bestiary.call(),
 		func() -> void: open_options.call(),
 		func() -> void: quit.call(),
 	])
-	# Conquistas e opções abrem por cima: ninguém sai desta tela.
-	_overlays = [texts.size() - 3, texts.size() - 2]
+	# Conquistas, criaturas e opções abrem por cima: ninguém sai desta tela.
+	_overlays = [texts.size() - 4, texts.size() - 3, texts.size() - 2]
 	var enabled: Array[bool] = []
 	enabled.resize(texts.size())
 	enabled.fill(true)
@@ -124,6 +129,10 @@ func _widen_menu() -> void:
 
 func _open_achievements() -> void:
 	_achievements.open()
+
+
+func _open_bestiary() -> void:
+	_bestiary.open()
 
 
 func _show_true_ending() -> void:

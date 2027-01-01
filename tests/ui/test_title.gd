@@ -9,6 +9,7 @@ var _chosen: Array = []
 func before_each() -> void:
 	GameState.saves = SaveRepository.new(DIRECTORY)
 	GameState.endings = EndingRepository.new(DIRECTORY.path_join("finais.json"))
+	GameState.bestiary = BestiaryRepository.new(DIRECTORY.path_join("criaturas.json"))
 	_chosen = []
 
 
@@ -19,6 +20,7 @@ func after_each() -> void:
 		DirAccess.remove_absolute(DIRECTORY)
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
 	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
+	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
 
 
 func _open() -> TitleScreen:
@@ -28,6 +30,7 @@ func _open() -> TitleScreen:
 	screen.choose_hero = func() -> void: _chosen = ["escolher"]
 	screen.open_options = func() -> void: _chosen = ["opções"]
 	screen.open_achievements = func() -> void: _chosen = ["conquistas"]
+	screen.open_bestiary = func() -> void: _chosen = ["criaturas"]
 	screen.show_true_ending = func() -> void: _chosen = ["final verdadeiro"]
 	screen.quit = func() -> void: _chosen = ["sair"]
 	add_child_autofree(screen)
@@ -54,12 +57,14 @@ func _press(screen: TitleScreen, actions: Array[StringName]) -> void:
 
 func test_without_saves_only_a_new_game_or_quit() -> void:
 	var screen := _open()
-	assert_eq(_rows(screen), ["Novo jogo", "Conquistas", "Opções", "Sair"])
+	assert_eq(_rows(screen), ["Novo jogo", "Conquistas", "Criaturas", "Opções", "Sair"])
 	_press(screen, [&"ui_accept"])
 	assert_eq(_chosen, ["escolher"])
 	screen = _open()
 	_press(screen, [&"move_down", &"ui_accept"])
 	assert_eq(_chosen, ["conquistas"])
+	_press(screen, [&"move_down", &"ui_accept"])
+	assert_eq(_chosen, ["criaturas"])
 	_press(screen, [&"move_down", &"ui_accept"])
 	assert_eq(_chosen, ["opções"])
 	_press(screen, [&"move_down", &"ui_accept"])
@@ -71,9 +76,22 @@ func test_continue_opens_the_latest_campaign() -> void:
 	await wait_seconds(1.1)
 	_save(&"dodo", 4, &"historia")
 	var screen := _open()
-	assert_eq(_rows(screen), ["Continuar: Dodo, nível 4", "Novo jogo", "Conquistas", "Opções", "Sair"])
+	assert_eq(_rows(screen), ["Continuar: Dodo, nível 4", "Novo jogo", "Conquistas", "Criaturas", "Opções", "Sair"])
 	_press(screen, [&"ui_accept", &"ui_accept"])
 	assert_eq(_chosen, [&"dodo", &"historia", &"room_1d"])
+
+
+func test_old_campaigns_enter_the_book_before_a_new_one_erases_them() -> void:
+	var hero: HeroData = load("res://data/heroes/binga.tres")
+	var mode: ModeData = load("res://data/modes/aventura.tres")
+	var progress := HeroProgress.new(hero.battle, GameState.CONFIG)
+	progress.clear(&"1h_javali")
+	GameState.saves.write(SaveData.new(&"binga", &"aventura", &"room_1d", &"FromLeft", progress.snapshot()))
+	_open()
+	GameState.begin(hero, mode)
+	GameState.save()
+	GameState.reset()
+	assert_true(GameState.bestiary.read().has_defeated(&"javali_de_musgo"))
 
 
 func test_broken_saves_are_not_offered() -> void:
@@ -81,7 +99,7 @@ func test_broken_saves_are_not_offered() -> void:
 	var file: FileAccess = FileAccess.open(GameState.saves.path_for(&"dodo"), FileAccess.WRITE)
 	file.store_string("{")
 	file.close()
-	assert_eq(_rows(_open()), ["Novo jogo", "Conquistas", "Opções", "Sair"])
+	assert_eq(_rows(_open()), ["Novo jogo", "Conquistas", "Criaturas", "Opções", "Sair"])
 
 
 func test_the_longest_name_fits_the_panel() -> void:
@@ -104,9 +122,9 @@ func test_true_ending_is_offered_after_the_nine() -> void:
 	GameState.endings.write(record)
 	_save(&"binga", 2)
 	var screen := _open()
-	assert_eq(_rows(screen), ["Continuar: Binga, nível 2", "Final verdadeiro", "Novo jogo", "Conquistas", "Opções", "Sair"])
+	assert_eq(_rows(screen), ["Continuar: Binga, nível 2", "Final verdadeiro", "Novo jogo", "Conquistas", "Criaturas", "Opções", "Sair"])
 	var list: RowList = screen.get_node("Screen/Menu/List")
-	assert_lte(list.position.y + RowList.ROW * 6, (screen.get_node("Screen/Menu") as Control).size.y, "as seis linhas cabem no painel")
+	assert_lte(list.position.y + RowList.ROW * _rows(screen).size(), (screen.get_node("Screen/Menu") as Control).size.y, "todas as linhas cabem no painel")
 	_press(screen, [&"move_down", &"ui_accept"])
 	assert_eq(_chosen, ["final verdadeiro"])
 
