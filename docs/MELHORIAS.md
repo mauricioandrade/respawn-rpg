@@ -30,6 +30,8 @@ O combate já tem 2 ações, golpe anunciado, magia que se quebra, recurso próp
 | M4 | Zerar com um herói não muda a campanha do seguinte, fora as lembranças e o final verdadeiro | Desafios opcionais para quem já zerou, como enfrentar os chefes em sequência | Médio |
 | M5 | Na exploração, o herói anda, examina e abre passagem | Um uso da habilidade do herói por região, fora da rota dele, com um baú ou uma fala de prêmio | Grande |
 
+A proposta da M1, com os valores medidos, está em `NO_PONTO.md`.
+
 Começar pela **M2**, que é barata, e depois a **M1**. A M1 deve ser medida como a árvore foi: o jogador simulado acerta parte das vezes, e a chance de vencer continua nas metas de `DIFICULDADE.md`.
 
 ## Balanceamento

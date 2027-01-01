@@ -87,7 +87,7 @@ A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
   - [x] **11c. Heróis com mais quadros,** os nove, com derrota e vitória desenhadas.
 - [ ] **12. Mecânica.**
   - [x] **12a. Luta em 2x,** nas opções. Só os golpes aceleram.
-  - [ ] **12b. "No Ponto",** o botão na hora do golpe. A decidir.
+  - [ ] **12b. "No Ponto",** o botão na hora do golpe. O desenho está em `NO_PONTO.md`.
 
 ## Primeiro prompt para o Claude Code
 ```
