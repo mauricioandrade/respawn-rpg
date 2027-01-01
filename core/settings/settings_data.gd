@@ -8,6 +8,8 @@ const MAX_VOLUME: int = 10
 var is_fullscreen: bool = false
 ## A câmera da luta se aproxima e treme. Desligada, fica parada.
 var moves_camera: bool = true
+## Os golpes da luta passam no dobro da velocidade. Menus e falas não mudam.
+var has_fast_battles: bool = false
 ## De 0 (mudo) a MAX_VOLUME.
 var music: int = MAX_VOLUME:
 	set(value):
@@ -23,7 +25,7 @@ var ambience: int = MAX_VOLUME:
 
 
 func to_dictionary() -> Dictionary:
-	return {"version": VERSION, "fullscreen": is_fullscreen, "music": music, "effects": effects, "ambience": ambience, "camera": moves_camera}
+	return {"version": VERSION, "fullscreen": is_fullscreen, "music": music, "effects": effects, "ambience": ambience, "camera": moves_camera, "fast_battles": has_fast_battles}
 
 
 ## O que faltar ou vier errado fica no padrão: preferência perdida não impede ninguém de jogar.
@@ -33,6 +35,8 @@ static func from_dictionary(content: Dictionary) -> SettingsData:
 		data.is_fullscreen = content["fullscreen"]
 	if content.get("camera") is bool:
 		data.moves_camera = content["camera"]
+	if content.get("fast_battles") is bool:
+		data.has_fast_battles = content["fast_battles"]
 	if content.get("music") is float:
 		data.music = int(content["music"])
 	if content.get("effects") is float:

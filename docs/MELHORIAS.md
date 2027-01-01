@@ -25,7 +25,7 @@ O combate já tem 2 ações, golpe anunciado, magia que se quebra, recurso próp
 | # | Problema | Proposta | Tamanho |
 |---|---|---|---|
 | M1 | Depois de escolher a ação, o jogador só assiste | **No Ponto:** apertar o botão na hora do golpe dá um pouco mais de dano; na hora do golpe do inimigo, tira um pouco do que chega. Quem erra não perde nada, e dá para desligar | Médio, mais o balanceamento |
-| M2 | Lutas comuns quase nunca derrotam ninguém, e a animação tem uma velocidade só | Opção de luta em 1x ou 2x | Pequeno |
+| M2 (feita) | Lutas comuns quase nunca derrotam ninguém, e a animação tem uma velocidade só | Opção de luta em 1x ou 2x | Pequeno |
 | M3 | Não há onde rever o que cada inimigo faz | Livro de criaturas: nome, golpes já vistos, material que deixa | Médio |
 | M4 | Zerar com um herói não muda a campanha do seguinte, fora as lembranças e o final verdadeiro | Desafios opcionais para quem já zerou, como enfrentar os chefes em sequência | Médio |
 | M5 | Na exploração, o herói anda, examina e abre passagem | Um uso da habilidade do herói por região, fora da rota dele, com um baú ou uma fala de prêmio | Grande |

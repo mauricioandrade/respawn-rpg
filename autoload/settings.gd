@@ -46,6 +46,11 @@ func toggle_camera() -> void:
 	_save()
 
 
+func toggle_battle_speed() -> void:
+	data.has_fast_battles = not data.has_fast_battles
+	_save()
+
+
 func toggle_fullscreen() -> void:
 	data.is_fullscreen = not data.is_fullscreen
 	_save()

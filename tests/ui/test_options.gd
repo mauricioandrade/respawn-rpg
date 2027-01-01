@@ -119,3 +119,22 @@ func test_the_help_fits_the_panel() -> void:
 			text, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")
 		).x
 		assert_lte(width, 248.0, text)
+
+
+func test_the_battle_speed_is_remembered() -> void:
+	Options.open()
+	for i: int in OptionsUI.Row.BATTLE_SPEED:
+		_press(&"move_down")
+	_press(&"move_right")
+	assert_true(SettingsData.read(PATH).has_fast_battles)
+	assert_string_contains(Options._texts()[OptionsUI.Row.BATTLE_SPEED], "2x")
+	_press(&"ui_accept")
+	assert_false(SettingsData.read(PATH).has_fast_battles)
+
+
+## Cada opção tem a sua ajuda, e todas as linhas cabem antes dela.
+func test_every_row_fits_above_the_help() -> void:
+	assert_eq(OptionsUI.DETAILS.size(), OptionsUI.Row.size())
+	var list: Control = Options.get_node("Panel/List")
+	var help: Control = Options.get_node("Panel/Details")
+	assert_lte(list.position.y + OptionsUI.Row.size() * RowList.ROW, help.position.y)

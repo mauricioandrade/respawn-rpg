@@ -85,7 +85,9 @@ A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
   - [x] **11a. Céu e luz** da mata, da vila, da escola e do deserto, no mapa e nas lutas.
   - [x] **11b. Câmera da luta,** ícones no menu, símbolos nos golpes e o anoitecer da torre.
   - [x] **11c. Heróis com mais quadros,** os nove, com derrota e vitória desenhadas.
-- [ ] **12. Mecânica,** a decidir. Luta em 2x e o botão na hora do golpe ("No Ponto").
+- [ ] **12. Mecânica.**
+  - [x] **12a. Luta em 2x,** nas opções. Só os golpes aceleram.
+  - [ ] **12b. "No Ponto",** o botão na hora do golpe. A decidir.
 
 ## Primeiro prompt para o Claude Code
 ```

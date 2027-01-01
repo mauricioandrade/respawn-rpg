@@ -14,6 +14,9 @@ const TOP: float = 28.0
 const BASE_SECONDS: float = 1.1
 const SECONDS_PER_LETTER: float = 0.04
 
+## Velocidade da luta. A frase fica o mesmo tempo na tela em qualquer uma.
+var pace: float = 1.0
+
 var _label := Label.new()
 var _left: float = 0.0
 
@@ -43,6 +46,6 @@ func say(text: String, head: Vector2) -> float:
 
 
 func _process(delta: float) -> void:
-	_left -= delta
+	_left -= delta / pace
 	if _left <= 0.0:
 		hide()

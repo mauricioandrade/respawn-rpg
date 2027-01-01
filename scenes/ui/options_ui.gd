@@ -3,7 +3,7 @@ extends PixelCanvas
 ## Tela de opções, por cima de tudo. Abre no título, com Start ou com Esc, quando nada na tela usa o Esc.
 ## O jogo fica pausado enquanto ela está aberta.
 
-enum Row { MUSIC, EFFECTS, AMBIENCE, FULLSCREEN, CAMERA, CLOSE, LEAVE }
+enum Row { MUSIC, EFFECTS, AMBIENCE, FULLSCREEN, CAMERA, BATTLE_SPEED, CLOSE, LEAVE }
 
 const DETAILS: Array[String] = [
 	"Esquerda e direita mudam.",
@@ -11,6 +11,7 @@ const DETAILS: Array[String] = [
 	"Esquerda e direita mudam.",
 	"F11 troca a qualquer hora.",
 	"Zoom e tremor nas lutas.",
+	"As falas não aceleram.",
 	"Volta para o jogo.",
 	"Salva e volta para o título.",
 ]
@@ -64,6 +65,7 @@ func _texts() -> Array[String]:
 		"Ambiente       < %d >" % data.ambience,
 		"Tela cheia     < %s >" % ("sim" if data.is_fullscreen else "não"),
 		"Câmera viva    < %s >" % ("sim" if data.moves_camera else "não"),
+		"Ritmo da luta  < %s >" % ("2x" if data.has_fast_battles else "1x"),
 		"Voltar",
 	]
 	# No meio de uma luta ou da abertura não há onde salvar.
@@ -95,6 +97,8 @@ func _on_chosen(row: Row) -> void:
 			Settings.toggle_fullscreen()
 		Row.CAMERA:
 			Settings.toggle_camera()
+		Row.BATTLE_SPEED:
+			Settings.toggle_battle_speed()
 		_:
 			# Enter e clique sobem o volume e, no máximo, recomeçam do mudo.
 			_set_volume(row, posmod(_volume(row) + 1, SettingsData.MAX_VOLUME + 1))
@@ -105,6 +109,8 @@ func _on_adjusted(row: Row, step: int) -> void:
 		Settings.toggle_fullscreen()
 	elif row == Row.CAMERA:
 		Settings.toggle_camera()
+	elif row == Row.BATTLE_SPEED:
+		Settings.toggle_battle_speed()
 	elif row in [Row.MUSIC, Row.EFFECTS, Row.AMBIENCE]:
 		_set_volume(row, _volume(row) + step)
 	else:

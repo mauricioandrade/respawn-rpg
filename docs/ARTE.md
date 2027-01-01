@@ -98,6 +98,8 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 ## Câmera da luta
 Começa perto do chefe e abre, se aproxima com `EffectData.zoom` e dá um tranco nos golpes com `is_big`. "Câmera viva" nas opções desliga tudo isso, tremor incluído.
 
+"Ritmo da luta" nas opções passa os golpes em 2x (`BattleScene.FAST_SPEED`). Menu, conversas, gritos de chefe, balões e fim de luta ficam no tempo normal.
+
 ## Região 1
 Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lodo Devorador, o Corvo Carniceiro e o Javali Flagelo saem de `tools/inimigos_mata.py`, em 12 quadros; o Javali com o musgo seco é uma troca de cor. Os lobos saem de `tools/inimigos.py`, junto com a gosma e o corvo pequenos, que só aparecem nos finais. O Presa-Rubra tem desenho próprio.
 

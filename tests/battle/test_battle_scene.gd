@@ -948,3 +948,39 @@ func test_experienced_heroes_are_not_taught() -> void:
 	assert_not_null(BattleScene.LESSONS.next_for(GameState.progress))
 	GameState.progress.level = BattleScene.LESSONS.last_level + 1
 	assert_null(BattleScene.LESSONS.next_for(GameState.progress))
+
+
+## Em 2x correm os golpes. O menu e a saída voltam ao tempo de antes.
+func test_the_fast_battle_only_hurries_the_blows() -> void:
+	Settings.data.has_fast_battles = true
+	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 1.0)])
+	var interface: BattleUI = scene.get_node("BattleUI")
+	await _menu(interface.menu)
+	assert_eq(Engine.time_scale, FAST, "o menu não")
+	_press(interface.menu, &"ui_accept")
+	assert_eq(Engine.time_scale, FAST * BattleScene.FAST_SPEED)
+	Settings.data.has_fast_battles = false
+	Settings.changed.emit()
+	assert_eq(Engine.time_scale, FAST, "desligar no meio vale na hora")
+	Settings.data.has_fast_battles = true
+	Settings.changed.emit()
+	while not (interface.get_node("Screen/Ending") as Control).visible:
+		await get_tree().process_frame
+	assert_eq(Engine.time_scale, FAST, "o fim da luta não")
+	scene._animate(true)
+	scene.get_parent().remove_child(scene)
+	assert_eq(Engine.time_scale, FAST, "sair no meio não deixa o mapa acelerado")
+	scene.queue_free()
+	Settings.data.has_fast_battles = false
+
+
+func test_the_balloon_lasts_the_same_in_a_fast_battle() -> void:
+	var balloon := SpeechBalloon.new()
+	add_child_autofree(balloon)
+	balloon.set_process(false)
+	var seconds: float = balloon.say("Oi", Vector2.ZERO)
+	balloon.pace = BattleScene.FAST_SPEED
+	balloon._process(seconds)
+	assert_true(balloon.visible)
+	balloon._process(seconds)
+	assert_false(balloon.visible)

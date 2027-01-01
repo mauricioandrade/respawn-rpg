@@ -125,6 +125,11 @@ func speak(text: String, head: Vector3) -> float:
 	return _balloon.say(text, _to_screen(head))
 
 
+## Com a luta acelerada, o balão ainda dá tempo de ler.
+func set_pace(pace: float) -> void:
+	_balloon.pace = pace
+
+
 ## turns: quantos o fogo ainda dura.
 func show_floor(state: FloorData.State, turns: int) -> void:
 	_floor_box.visible = state != FloorData.State.CLEAN

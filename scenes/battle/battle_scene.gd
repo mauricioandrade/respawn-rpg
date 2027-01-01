@@ -15,6 +15,8 @@ const TALKED: String = "fala_%s"
 const SCOLDS: ScoldData = preload("res://data/god/broncas.tres")
 
 const AREA_PACE: float = 0.3
+## Velocidade dos golpes com a luta acelerada nas opções.
+const FAST_SPEED: float = 2.0
 ## Tempo a mais para ler cada letra do que o chefe grita.
 const READING_PACE: float = 0.02
 
@@ -98,6 +100,9 @@ var _effect: EffectData
 var _doses: Dictionary[StringName, int] = {}
 # Em golpe que pega todos, os resultados saem quase juntos.
 var _pace: float = 1.0
+var _is_animating: bool = false
+# Quanto esta luta já acelerou o relógio do jogo.
+var _speed: float = 1.0
 
 @onready var _camera: BattleCamera = $Camera3D
 @onready var _stage: Node3D = $Stage
@@ -136,7 +141,9 @@ func _ready() -> void:
 	if has_boss:
 		var boss: int = _request.enemies.find_custom(func(enemy: EnemyData) -> bool: return enemy.is_boss)
 		_camera.stand_before(_enemy_units[boss].position)
+	Settings.changed.connect(_refresh_speed)
 	await get_tree().process_frame
+	_animate(true)
 	_greet()
 	await _camera.open()
 	_speak(BattleLines.Moment.START)
@@ -172,8 +179,9 @@ func _process(_delta: float) -> void:
 		)
 
 
-# Qualquer que seja a saída, a música da luta não vai para o mapa.
+# Qualquer que seja a saída, a música e a pressa da luta não vão para o mapa.
 func _exit_tree() -> void:
+	_animate(false)
 	AudioBus.stop_music(MUSIC_FADE)
 
 
@@ -201,8 +209,10 @@ func _on_action_chosen(action: BattleAction) -> void:
 
 
 func _run(events: Array[BattleEvent]) -> void:
+	_animate(true)
 	for event: BattleEvent in events:
 		await _play(event)
+	_animate(false)
 	if battle.outcome != Battle.Outcome.ONGOING:
 		_request.report = BattleReport.of(battle)
 	match battle.outcome:
@@ -229,6 +239,21 @@ func _run(events: Array[BattleEvent]) -> void:
 			await _show_defeat()
 
 
+# Só os golpes correm: menu, conversa e fim de luta ficam no tempo normal.
+func _animate(is_animating: bool) -> void:
+	_is_animating = is_animating
+	_refresh_speed()
+
+
+func _refresh_speed() -> void:
+	var speed: float = FAST_SPEED if _is_animating and Settings.data.has_fast_battles else 1.0
+	if speed == _speed:
+		return
+	Engine.time_scale *= speed / _speed
+	_speed = speed
+	_ui.set_pace(speed)
+
+
 # Devolve quanto tempo a frase fica na tela. Zero: ele não disse nada.
 func _speak(moment: BattleLines.Moment) -> float:
 	var text: String = _chatter.line_for(moment)
@@ -244,7 +269,9 @@ func _talk_once(id: StringName, dialogue: DialogueData) -> void:
 	GameState.progress.clear(mark)
 	GameState.save()
 	_ui.say("")
+	_animate(false)
 	await _dialogue.play(dialogue)
+	_animate(true)
 
 
 # No começo do turno, antes do menu. Luta que acaba cedo deixa o resto para a próxima.
@@ -485,7 +512,7 @@ func _play(event: BattleEvent) -> void:
 			_ui.pop_number(_head(BattleEvent.HERO) + Vector3.DOWN * 0.7, _status(event.key).display_name, _status(event.key).color)
 			if _status(event.key).hint != "":
 				_ui.say(_status(event.key).hint)
-				await _pause(0.7)
+				await _pause_to_read(0.7)
 			await _pause(0.4)
 		BattleEvent.Type.AILMENT_HURT:
 			_effect = _status(event.key).hurt_effect
@@ -506,7 +533,7 @@ func _play(event: BattleEvent) -> void:
 			_enemy_units[event.source].hurt()
 			if phase.sheet != null:
 				_enemy_units[event.source].change_sheet(phase.sheet)
-			await _pause(1.0 + phase.announcement.length() * READING_PACE)
+			await _pause_to_read(1.0 + phase.announcement.length() * READING_PACE)
 		BattleEvent.Type.TURN_SKIPPED:
 			_ui.say("%s perdeu a vez!" % battle.enemies[event.source].data.display_name)
 			_ui.plate(event.source).clear_intent()
@@ -604,7 +631,7 @@ func _play_action(event: BattleEvent) -> void:
 		var move: EnemyMoveData = enemy.move_by_id(event.key)
 		if not move.taunt.is_empty():
 			_ui.say(move.taunt)
-			await _pause(1.0 + move.taunt.length() * READING_PACE)
+			await _pause_to_read(1.0 + move.taunt.length() * READING_PACE)
 			await _talk_once(move.id, move.answer)
 		_ui.say("%s usa %s!" % [enemy.data.display_name, move.display_name.trim_suffix("!")])
 		_ui.plate(event.source).clear_intent()
@@ -721,6 +748,11 @@ func _freeze(seconds: float) -> void:
 
 func _pause(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
+
+
+# O mesmo tempo de leitura, com a luta acelerada ou não.
+func _pause_to_read(seconds: float) -> void:
+	await _pause(seconds * _speed)
 
 
 func _skill_name(id: StringName) -> String:
