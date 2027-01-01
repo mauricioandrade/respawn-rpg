@@ -69,14 +69,14 @@ Unidades do mundo do jogo. O herói tem 3 a 4 de altura.
 | 1F Acampamento | 16 x 12 | Fogueira que cura e salva, Cogu vendendo poção. Quem perde volta para cá |
 | 1G Ruínas | 36 x 16 | Três batalhas: lobo, Presa-Rubra e o Minotauro Errante, que guarda a saída (tentar passar começa a luta). Duas passagens: porta presa por engrenagem (Anderson) e grade caída (Pedro). Os dois voltam uma sala, até a fogueira da 1F, para criar a fusão. Um recado ao lado de pedras em ordem de tamanho |
 | 1H Arena | 24 x 14 | Javali Flagelo |
-| 1I Margem do lago | 24 x 12 | Opcional, ligada à 1C. A Hidra da Água Morta e um baú com 40 moedas que só abre depois dela |
+| 1I Margem do lago | 24 x 12 | Opcional, ligada à 1C. A Hidra da Água Morta e um baú com 40 moedas que só abre depois dela. À esquerda, o vão entre as pedras (lugar escondido) |
 
 ## Segunda região, sala a sala
 O portão da 1H abre depois do Javali. O herói chega no nível 6 e encontra a Diretora no 9.
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 2A Portão da vila | 32 x 12 | Sem luta. Casas fechadas, balanço, amarelinha e a escola ao longe com a luz acesa |
+| 2A Portão da vila | 32 x 12 | Sem luta. Casas fechadas, balanço, amarelinha e a escola ao longe com a luz acesa. Entre a casa e o balanço, a porta do porão (lugar escondido) |
 | 2B Pátio | 28 x 16 | Um Algoz sozinho ensina a interromper magia. Na frente das janelas, o Olho do Exame, opcional |
 | 2C Corredor | 36 x 12 | Dois Condenados; Algoz com Condenado. Armários e o retrato oficial. Antes da porta do fundo, o Grimório Faminto, opcional. Um recado a giz no armário |
 | 2D Encruzilhada | 26 x 14 | Sem luta. Baú com 20 moedas, mapa e as três portas acorrentadas das rotas |
@@ -97,7 +97,7 @@ O portão dos fundos da 2G abre depois da Diretora. O herói chega no nível 10 
 | 3C Oleoduto | 36 x 12 | Aríete com Sanguessuga; Incendiário com Sanguessuga. Válvula emperrada e manômetro no vermelho. Na frente do cano, a Aberração do Tanque, opcional |
 | 3D Encruzilhada | 26 x 14 | Sem luta. Baú com 25 moedas, planta dos oleodutos e as entradas das três rotas. Um recado num adesivo de posto, no cano |
 | 3E Tanque virado | 16 x 12 | Fogueira e filial do Cogu. Quem perde volta para cá |
-| 3F Pátio da refinaria | 32 x 14 | Touro com Incendiário; Escaravelho de Guerra, a Prova da região |
+| 3F Pátio da refinaria | 32 x 14 | Touro com Incendiário; Escaravelho de Guerra, a Prova da região. À direita, um contêiner meio enterrado (lugar escondido) |
 | 3G Tanque principal | 24 x 14 | Verme da Refinaria |
 | 3H Casa das Válvulas | 24 x 14 | Rota opcional. Dois Aríetes. Canos, volantes e vapor. O painel ensina Livro Aberto (Dodo), Modo Rascunho (Anderson) ou Carga Máxima (Pedro) |
 | 3I Poço em Chamas | 24 x 14 | Rota opcional. Dois Incendiários. A torre pegando fogo ilumina a sala. A bigorna ensina Tanque Cheio (Binga), Fiado (Gustavo) ou Serra Quente (Rael) |
@@ -108,7 +108,7 @@ A passagem no fundo do tanque (3G) abre depois do Verme. O herói chega no níve
 
 | Sala | Tamanho | Conteúdo |
 |---|---|---|
-| 4A Pé da torre | 32 x 12 | Sem luta obrigatória: o Mercador de Óbitos vende atalho na chegada. Máquina de senha, quem ficou esperando e o portão, com o deserto atrás |
+| 4A Pé da torre | 32 x 12 | Sem luta obrigatória: o Mercador de Óbitos vende atalho na chegada. Máquina de senha, quem ficou esperando e o portão, com o deserto atrás. Ao lado do portão, o guarda-volumes (lugar escondido) |
 | 4B Atendimento | 28 x 16 | Um Círio dos Mortos sozinha ensina que a magia também se perde. Guichês fechados e o painel parado no 0003. No canto direito, o Ladrão de Lembranças, opcional. Um recado no verso de uma senha, na coluna |
 | 4C Corredor da fila | 36 x 12 | Guardião com Alma; Escriba com Círio. O único guichê aceso está vazio |
 | 4D Encruzilhada | 26 x 14 | Sem luta. Baú com 35 moedas e as três portas das rotas: Arquivo Morto, Elevador e Portaria |
@@ -128,7 +128,7 @@ O espelho da 4G vira passagem depois do Rival. O herói chega por volta do níve
 | 5B Portão da Frente | 24 x 14 | Entrada opcional. Muralha com Servo. Recepção com catracas, crachás que ninguém buscou e o quadro do funcionário do século. O balcão ensina Professor Titular (Dodo), Fim de Expediente (Serginho) ou Até a Falha (Pedro) |
 | 5C Fornalhas | 24 x 14 | Entrada opcional. Cobrador com Servo. Caldeiras alimentadas a relatório, esteira e canos. A caldeira ensina Completa Aí (Binga), Deu Match (Rael) ou Coquetel CMYK (Anderson) |
 | 5D Cripta | 24 x 14 | Entrada opcional. Dois Ceifadores. Arquivo de quem nunca se aposentou, em gavetas que são túmulos. A gaveta aberta ensina Conta Smurf (Daniel), Flecha Perdida (Gustavo) ou Pena Perpétua (Mauricio) |
-| 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Servo com Ceifador; Cobrador com Servo. Entre as baias, o Devorador de Nomes, gigante opcional |
+| 5E Ala do Óleo | 36 x 12 | Baias, cafeteira e café inflamável no chão. Servo com Ceifador; Cobrador com Servo. Entre as baias, o Devorador de Nomes, gigante opcional. Ao lado da cafeteira, o armário sem nome (lugar escondido) |
 | 5F Fogueira | 16 x 12 | Fogueira, última filial do Cogu e o mural com recados dos outros oito heróis |
 | 5G Ala da Guarda | 36 x 14 | Muralha com Ceifador, Muralha com Cobrador e o Capataz de Garras, a Prova da região. No fim, a porta de nove fechaduras do General, que abre depois do Capataz. Na frente das armaduras, o Regente do Abismo, gigante opcional |
 | 5H Sala do General | 28 x 14 | Fogueira na entrada e o general de quem está jogando. A decoração muda com o herói: posto (Binga), sala de aula (Dodo), arena de jogo (Daniel), mural de cobrança (Gustavo), estoque e fila do INSS (Serginho), serraria (Rael), tribunal (Mauricio), assistência técnica (Anderson) ou academia (Pedro). No fundo, a porta da antessala, que abre depois do general |

@@ -1,6 +1,6 @@
 # Textos dos lugares escondidos
 
-**Aprovados em 01/01/2027.** Ainda não estão no jogo. O plano está em `HABILIDADES_NO_MAPA.md`.
+**Aprovados em 01/01/2027.** Estão no jogo, em `data/dialogues/`. O plano está em `HABILIDADES_NO_MAPA.md`.
 
 Em cada lugar, o narrador conta o que há ali, e o herói comenta. Ninguém diz o nome do dono. Na carta, a piada pode faltar.
 

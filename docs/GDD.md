@@ -238,7 +238,7 @@ A Flanela não paga a habilidade que gasta a magia toda, e o Cartucho sempre dei
 - Zerar com os nove libera o **final verdadeiro**: ele toca sozinho depois do nono, e fica no menu da tela de início para rever.
 
 ## Conquistas
-São 23, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
+São 24, iguais para todos os heróis e guardadas em `user://conquistas.json`, fora das campanhas. O aviso aparece no alto da tela, à direita, e a lista fica em "Conquistas", no título. As secretas só mostram o nome depois de ganhas.
 
 | Grupo | Conquista | Como ganhar |
 |---|---|---|
@@ -265,8 +265,12 @@ São 23, iguais para todos os heróis e guardadas em `user://conquistas.json`, f
 | Desafio | Conta Alheia | Vencer o general de outro herói |
 | Desafio | Oito Nomes Riscados | Vencer os oito generais dos outros com o mesmo herói |
 | Desafio | O Fim da Fila | Terminar a Fila dos Vencidos |
+| Opcionais | O Que Ficou no Caminho | Abrir os cinco lugares escondidos com o mesmo herói |
 
 Conquista nova é um `.tres` em `data/achievements/`, posto na `lista.tres`, com um desenho de `tools/conquistas.py`.
+
+## Lugares escondidos
+Um por região, nas salas 1I, 2A, 3F, 4A e 5E. Qualquer herói abre com a própria habilidade de mapa, uma vez por campanha, e acha algumas moedas e uma coisa que alguém deixou ali. Quem achar as cinco as devolve no trono. Detalhes em `HABILIDADES_NO_MAPA.md`.
 
 ## Livro de criaturas
 Cinquenta páginas: 39 criaturas, os nove generais, o Rival e o Rei Demônio. Abre na fogueira e no título, em "Criaturas". É do jogador, e não da campanha: fica em `user://criaturas.json`.

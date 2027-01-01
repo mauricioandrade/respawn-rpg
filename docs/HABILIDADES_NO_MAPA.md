@@ -1,6 +1,6 @@
 # Habilidades no mapa
 
-**Aprovado em 01/01/2027: um lugar por região, com as coisas do Expedito.** É a M5 do `MELHORIAS.md`. Ainda não está no jogo.
+**Aprovado em 01/01/2027: um lugar por região, com as coisas do Expedito.** É a M5 do `MELHORIAS.md`. Está no jogo.
 
 ## Em uma frase
 Cada região ganha um lugar escondido que qualquer herói abre, cada um com a própria habilidade, e lá dentro está algo que o Expedito deixou a caminho do trono.
@@ -102,3 +102,9 @@ A parte mais trabalhosa é a terceira: cada lugar precisa abrir de nove jeitos s
 ## Decidido
 1. **Opção A:** um lugar por região, que os nove abrem.
 2. **Tema:** as coisas que o Expedito deixou.
+
+## Como ficou no código
+- **Cada lugar** é um `.tres` em `data/places/` (`HiddenPlaceData`): moedas, desenho, som, objeto e conversa. A cena é `scenes/world/hidden_place.tscn`.
+- **Os nove jeitos de abrir** são um `.tres` por habilidade em `data/ways/`, os mesmos nos cinco lugares. Quem anima é o `DoorOpening`, que as portas das rotas também usam.
+- **No trono,** o `Finale` confere os cinco lugares e guarda `5j_lugares` no save, para a entrega acontecer uma vez só.
+- **Ajuste em relação ao plano:** o Serginho abre todos com caixas, como nas rotas dele, e não com as pedras do lago.
