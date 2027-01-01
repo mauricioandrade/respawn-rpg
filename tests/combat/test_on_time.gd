@@ -165,3 +165,65 @@ func _play(battle: Battle, random_seed: int) -> PackedStringArray:
 		lines.append("%s %s %s %.4f %s" % [event.type, event.source, event.target, event.amount, event.key])
 	lines.append("%s %.4f %.4f %d" % [battle.outcome, battle.hero.life, battle.hero.magic, battle.turn])
 	return lines
+
+
+## A tela abre o anel no último evento antes da pausa, mesmo quando o golpe quebra a barreira.
+func test_pause_always_comes_right_after_the_blow() -> void:
+	var breaker: EnemyData = _enemy(5000.0)
+	breaker.moves[0].breaks_barrier = true
+	breaker.moves[0].power = 1.0
+	var has_broken: bool = false
+	for id: StringName in HEROES:
+		var battle: Battle = _battle(id, [breaker], true, 3)
+		var choices := RandomNumberGenerator.new()
+		choices.seed = 5
+		var events: Array[BattleEvent] = battle.start()
+		while battle.outcome == Battle.Outcome.ONGOING and battle.turn <= MAX_TURNS:
+			battle.hero.magic = 99.0
+			var options: Array[BattleAction] = battle.valid_actions().filter(
+				func(action: BattleAction) -> bool: return action.kind != BattleAction.Kind.FLEE
+			)
+			events = battle.act(options[choices.randi_range(0, options.size() - 1)])
+			while battle.is_waiting:
+				assert_has([Type.ACTION, Type.CARD_PLAYED, Type.RICOCHET], events[-1].type, String(id))
+				events = battle.resume(true)
+				has_broken = has_broken or events[0].type == Type.BARRIER_ENDED
+	assert_true(has_broken, "nenhuma barreira foi quebrada")
+
+
+## Acertar o botão poupa vida e não diminui o que o herói devolve.
+func test_press_does_not_weaken_the_returned_blow() -> void:
+	var compared: int = 0
+	for id: StringName in HEROES:
+		for skill: SkillData in _battle(id, [_enemy(5000.0)]).hero.data.skills:
+			var taken: Array[float] = []
+			var returned: Array[float] = []
+			for is_on_time: bool in [false, true]:
+				var battle: Battle = _battle(id, [_enemy(5000.0)])
+				battle.start()
+				battle.hero.magic = 99.0
+				var action := BattleAction.use_skill(skill)
+				if not battle.is_valid(action):
+					break
+				battle.act(action)
+				while battle.is_waiting:
+					battle.resume(false)
+				if battle.actions_left <= 0 or battle.turn > 1:
+					break
+				battle.act(BattleAction.defend())
+				var events: Array[BattleEvent] = []
+				if battle.is_waiting:
+					events = battle.resume(is_on_time)
+				taken.append(0.0)
+				returned.append(0.0)
+				for event: BattleEvent in events:
+					if event.type == Type.DAMAGE and event.target == BattleEvent.HERO:
+						taken[-1] += event.amount
+					elif event.type == Type.PUNISHED:
+						returned[-1] += event.amount
+			if returned.size() < 2 or returned[0] <= 0.0:
+				continue
+			compared += 1
+			assert_lt(taken[1], taken[0], skill.id)
+			assert_almost_eq(returned[1], returned[0], 0.01, skill.id)
+	assert_gt(compared, 2, "faltaram habilidades que devolvem")

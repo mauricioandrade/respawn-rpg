@@ -139,9 +139,10 @@ func close_ring() -> bool:
 	return await _ring.land()
 
 
-## Com a luta acelerada, o balão ainda dá tempo de ler.
+## Com a luta acelerada, o balão ainda dá tempo de ler e o anel mantém a janela.
 func set_pace(pace: float) -> void:
 	_balloon.pace = pace
+	_ring.pace = pace
 
 
 ## turns: quantos o fogo ainda dura.

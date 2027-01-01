@@ -7,7 +7,7 @@ Apertar o botão na hora em que o golpe acerta dá **um pouco mais de dano** no 
 
 ## Como funciona
 - **Um aperto por golpe.** Só o primeiro conta, para não valer apertar sem parar.
-- **O botão é o de confirmar:** Enter, E, Espaço o botão de baixo do controle ou o clique do mouse.
+- **O botão é o de confirmar:** Enter, E, Espaço, o botão de baixo do controle ou o clique do mouse.
 - **O sinal:** um anel fino se fecha no alvo e encosta nele na hora certa. Sem clarão.
 - **A janela:** 0,20 segundo, de 0,15 antes do impacto a 0,05 depois. Em 2x ela continua com 0,20 segundo de relógio.
 - **Acertou:** aparece "No Ponto!", com um som próprio.
@@ -48,12 +48,12 @@ A medição final, com os chefes das cinco regiões, está em `DIFICULDADE.md`.
 
 O caminho A pode virar o B depois. O contrário joga trabalho fora.
 
-## O que muda no código
-Hoje `Battle.act` calcula o turno inteiro de uma vez, inimigos incluídos, e só depois a tela anima. Com o botão, o resultado depende do aperto:
-- **Golpe do herói:** a tela anima até o impacto, vê se o aperto valeu e só então chama a regra, com essa informação na `BattleAction`.
-- **Golpe do inimigo:** a vez deles passa a ser calculada um golpe por vez. Esta é a parte mais delicada, porque mexe no fim do turno.
+## Como ficou no código
+- **`Battle.waits_for_press` ligado:** a batalha para em cada golpe, com `is_waiting`, e continua com `resume(valeu)`. Desligado, `act` calcula o turno inteiro de uma vez, como antes.
+- **O último evento antes da pausa é sempre o golpe** (ação, carta ou ricochete), porque é na animação dele que a tela abre o anel. Barreira que o golpe quebra só cai depois do aperto.
+- **Dano devolvido** (Livro Aberto, Frente e Verso, Dever de Casa, Atolamento) conta como se o golpe tivesse entrado inteiro, para acertar o botão nunca enfraquecer a resposta.
 - **Valores e janela** ficam em `data/combat_config.tres`. `core/` só recebe "valeu ou não", sem saber de botão nem de tempo.
-- **Golpes rápidos:** o impacto vem de 0,22 a 1,06 segundo depois do começo do golpe do inimigo, e de 0,36 a 1,33 no do herói. Em 28 dos 156 golpes de inimigo e 6 dos 44 do herói são menos de 0,45 segundo. Nesses, e em 2x, o anel precisa começar antes do golpe para dar tempo de reagir.
+- **Golpes rápidos** esperam o anel, que aparece meio segundo antes do impacto, também em 2x (`PressRing.LEAD`).
 
 ## Em partes
 1. **Regras e testes:** golpe um por vez e o bônus. Sem aperto, as simulações têm de dar os números de hoje.

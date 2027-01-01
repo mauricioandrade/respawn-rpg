@@ -44,6 +44,8 @@ var _strength: float = 1.0
 # O que o aperto na hora certa muda no golpe em andamento.
 var _press_attack: float = 1.0
 var _press_defense: float = 1.0
+## A vida que o aperto poupou no golpe. O que o herói devolve conta com ela, para acertar nunca atrapalhar.
+var _press_saved: float = 0.0
 var _is_on_time: bool = false
 # Um aperto por ação, mesmo que ela jogue várias cartas.
 var _has_asked: bool = false
@@ -1057,7 +1059,7 @@ func _enemies_attack() -> void:
 			_finish(Outcome.DEFEAT)
 			return
 		if has_struck and enemies[i].is_alive():
-			_end_hit_curses(i, life_before - hero.life)
+			_end_hit_curses(i, life_before - hero.life + _press_saved)
 		if outcome != Outcome.ONGOING:
 			return
 		_catch_breath()
@@ -1088,6 +1090,7 @@ func _stand_up() -> void:
 # Devolve false se ele não bateu: perdeu a vez ou só ajudou os outros.
 func _enemy_attacks(index: int) -> bool:
 	var enemy: BattleEnemy = enemies[index]
+	_press_saved = 0.0
 	if enemy.blocked != SkillData.IntentEffect.NONE:
 		enemy.skip_turn()
 		_emit(BattleEvent.Type.TURN_SKIPPED, index, index)
@@ -1113,13 +1116,15 @@ func _enemy_attacks(index: int) -> bool:
 		_emit(BattleEvent.Type.DODGED, index)
 		_finish_move(index, move)
 		return false
+	var strikes: bool = power > 0.0 or move.life_ratio > 0.0
+	# Antes de quebrar a barreira: a tela abre o anel no golpe, que tem de ser o último evento.
+	if strikes:
+		_press_defense = await _ask_press(_config.on_time_defense)
 	if move.breaks_barrier and hero.barrier != null:
 		var broken: StringName = hero.barrier.data.status
 		hero.barrier = null
 		_emit(BattleEvent.Type.BARRIER_ENDED, BattleEvent.HERO, BattleEvent.HERO, 0.0, broken)
-	var strikes: bool = power > 0.0 or move.life_ratio > 0.0
 	if strikes:
-		_press_defense = await _ask_press(_config.on_time_defense)
 		var share: float = _share_of_life(move, used) * growth
 		var blow: float = _hit_hero(index, move, power * growth, share)
 		_press_defense = 1.0
@@ -1224,7 +1229,7 @@ func _is_recovery_denied(target: int) -> bool:
 
 
 # Quem bateu mesmo amaldiçoado paga por isso. Quem perdeu a vez continua amaldiçoado.
-# dealt: a vida que o herói acabou de perder para ele.
+# dealt: a vida que o herói perderia para ele sem o aperto do No Ponto.
 func _end_hit_curses(index: int, dealt: float) -> void:
 	for curse: ActiveCurse in enemies[index].take_hit_curses():
 		_emit(BattleEvent.Type.CURSE_ENDED, BattleEvent.HERO, index, 0.0, curse.data.status)
@@ -1260,6 +1265,8 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float, life_share: float)
 		damage = _calculator.calculate(
 			power, enemies[index].data.attack, hero.defense(), 1.0, _mode.enemy_damage_multiplier, protection
 		)
+	var unpressed: float = damage / _press_defense
+	_press_saved += unpressed - damage
 	hero.take_damage(damage)
 	_emit(BattleEvent.Type.DAMAGE, index, BattleEvent.HERO, damage)
 	_owe_what_was_held(damage, shelter)
@@ -1273,7 +1280,7 @@ func _hit_hero(index: int, move: EnemyMoveData, power: float, life_share: float)
 	if move.ailment != null and hero.is_alive() and not hero.is_defending and not is_spared:
 		if hero.add_ailment(move.ailment):
 			_emit(BattleEvent.Type.AILMENT_ADDED, index, BattleEvent.HERO, 0.0, move.ailment.status)
-	return damage / shelter if shelter > 0.0 else 0.0
+	return unpressed / shelter if shelter > 0.0 else 0.0
 
 
 # Conta sobre a vida da ficha, para a vida a mais da nova tentativa ajudar de verdade.

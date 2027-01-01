@@ -16,7 +16,8 @@ const INK := Color(0.05, 0.04, 0.09, 0.7)
 
 var _before: float
 var _after: float
-var _pace: float = 1.0
+## Velocidade da luta. Pode mudar nas opções com o anel aberto.
+var pace: float = 1.0
 var _clock: float = 0.0
 var _impact: float = 0.0
 ## Instante do primeiro aperto. Os outros não contam.
@@ -35,8 +36,8 @@ func _init(config: CombatConfig) -> void:
 
 ## seconds: tempo até o golpe acertar, no relógio da luta. place: devolve o centro do alvo na tela.
 ## Devolve quanto o golpe precisa esperar, no mesmo relógio, para dar tempo de ver o anel.
-func begin(seconds: float, pace: float, place: Callable) -> float:
-	_pace = pace
+func begin(seconds: float, at_pace: float, place: Callable) -> float:
+	pace = at_pace
 	_place = place
 	_clock = 0.0
 	_impact = maxf(seconds / pace, LEAD)
@@ -62,7 +63,7 @@ func land() -> bool:
 func _process(delta: float) -> void:
 	if not _is_open:
 		return
-	_clock += delta / _pace
+	_clock += delta / pace
 	if _has_landed and _clock > _impact + _after:
 		judged.emit()
 		return
