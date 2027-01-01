@@ -50,6 +50,7 @@ script = ExtResource("effect")
 motion = 2
 hit_time = 0.5
 reach = 1.0
+zoom = 0.3
 hit_stop = 0.11
 leap = 0.9
 is_big = true

@@ -99,7 +99,7 @@ var _doses: Dictionary[StringName, int] = {}
 # Em golpe que pega todos, os resultados saem quase juntos.
 var _pace: float = 1.0
 
-@onready var _camera: Camera3D = $Camera3D
+@onready var _camera: BattleCamera = $Camera3D
 @onready var _stage: Node3D = $Stage
 @onready var _units: Node3D = $Stage/Units
 @onready var _spirits: SpiritGroup = $Stage/Spirits
@@ -133,8 +133,12 @@ func _ready() -> void:
 	_ui.status.show_branch(GameState.progress.tree.leading_branch())
 	_ui.menu.action_chosen.connect(_on_action_chosen)
 	_ui.say("")
+	if has_boss:
+		var boss: int = _request.enemies.find_custom(func(enemy: EnemyData) -> bool: return enemy.is_boss)
+		_camera.stand_before(_enemy_units[boss].position)
 	await get_tree().process_frame
 	_greet()
+	await _camera.open()
 	_speak(BattleLines.Moment.START)
 	_run(battle.start())
 
@@ -675,6 +679,8 @@ func _play_damage(event: BattleEvent) -> void:
 		_ui.plate(event.target).set_life(left / battle.enemies[event.target].max_life)
 		_ui.pop_number(_head(event.target), str(amount), DAMAGE, _effect.is_big)
 		_enemy_units[event.target].hurt(_effect.is_big)
+	if _effect.is_big:
+		_camera.kick()
 	await _freeze(_effect.hit_stop)
 	await _pause((0.6 if _effect.is_big else 0.42) * _pace)
 

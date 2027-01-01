@@ -55,6 +55,7 @@ drift = Vector3(0, 0.8, 0)
 script = ExtResource("effect")
 hit_time = 0.16
 dim = 0.4
+zoom = 0.3
 hit_stop = 0.1
 is_big = true
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2"), SubResource("step_3")])

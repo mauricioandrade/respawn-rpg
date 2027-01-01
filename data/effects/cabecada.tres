@@ -37,5 +37,6 @@ script = ExtResource("effect")
 motion = 2
 hit_time = 0.42
 reach = 1.0
+zoom = 0.3
 hit_stop = 0.06
 steps = Array[ExtResource("step")]([SubResource("step_1"), SubResource("step_2")])

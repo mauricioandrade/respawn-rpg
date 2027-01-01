@@ -41,6 +41,11 @@ func change_ambience(volume: int) -> void:
 	_save()
 
 
+func toggle_camera() -> void:
+	data.moves_camera = not data.moves_camera
+	_save()
+
+
 func toggle_fullscreen() -> void:
 	data.is_fullscreen = not data.is_fullscreen
 	_save()

@@ -21,6 +21,7 @@ func test_what_is_written_comes_back() -> void:
 	data.music = 3
 	data.effects = 0
 	data.ambience = 7
+	data.moves_camera = false
 	assert_eq(data.write(PATH), OK)
 	assert_eq(SettingsData.read(PATH).to_dictionary(), data.to_dictionary())
 

@@ -69,6 +69,7 @@ motion = 2
 hit_time = 0.52
 reach = 1.0
 leap = 1.2
+zoom = 0.3
 hit_stop = 0.1
 is_big = true
 dim = 0.25
