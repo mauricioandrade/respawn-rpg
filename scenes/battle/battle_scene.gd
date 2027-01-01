@@ -64,6 +64,7 @@ const DRAINED_COLOR := Color(0.62, 0.88, 1.0)
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const EXECUTED_TEXT: String = "Cumpra-se!"
 const ON_TIME_TEXT: String = "No Ponto!"
+const CHALLENGE_TEXT: String = "Um nome riscado da mesa."
 const DODGED_TEXT: String = "Não achou!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.NONE: "!",
@@ -132,8 +133,8 @@ func _ready() -> void:
 	battle = Battle.new(
 		progress.stats, progress.items, _request.enemies, _mode, CONFIG, rng, _request.is_retry
 	)
-	# A nova tentativa do modo História já começa com a vida cheia.
-	if not _request.is_retry:
+	# A nova tentativa do modo História e os desafios já começam com a vida cheia.
+	if not _request.is_retry and not _request.is_challenge:
 		battle.hero.enter_with(progress.life, progress.magic)
 	battle.purse = progress.coins
 	_stage.add_child(_floor)
@@ -326,9 +327,14 @@ func _teach() -> void:
 
 
 func _show_victory() -> void:
+	var text: String = "Venceu em %d turnos.\n" % battle.turn
+	if _request.is_challenge:
+		AudioBus.stop_music(MUSIC_FADE)
+		AudioBus.play(VICTORY_SOUND, 0.0, false)
+		await _ui.show_ending("VITÓRIA!", text + CHALLENGE_TEXT)
+		return
 	var progress: HeroProgress = GameState.progress
 	var reward: BattleReward = progress.win(battle)
-	var text: String = "Venceu em %d turnos.\n" % battle.turn
 	if reward.experience > 0:
 		text += "+%d de experiência\n" % reward.experience
 	AudioBus.stop_music(MUSIC_FADE)
@@ -353,13 +359,16 @@ func _dropped_text() -> String:
 func _show_defeat() -> void:
 	AudioBus.stop_music(MUSIC_FADE)
 	AudioBus.play(DEFEAT_SOUND, 0.0, false)
-	GameState.progress.lose(battle)
+	if not _request.is_challenge:
+		GameState.progress.lose(battle)
 	await _ui.show_ending("DEUS", SCOLDS.lines.pick_random())
 	if _mode.retry_life_bonus > 0.0 and not _request.is_retry:
 		_request.is_retry = true
 		var bonus: int = roundi(_mode.retry_life_bonus * 100.0)
 		await _ui.show_ending("DEUS", "Vai de novo, com %d%% a mais de vida. Não espalha." % bonus)
 		SceneRouter.go_to_battle(_request)
+	elif _request.is_challenge:
+		leave.call(battle.outcome)
 	else:
 		leave_defeated.call()
 

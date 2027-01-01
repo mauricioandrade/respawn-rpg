@@ -4,6 +4,10 @@ extends Node3D
 
 ## Depois da conversa que segue a vitória sobre o encontro closing_encounter.
 signal closing_ended
+## O herói chegou e a conversa da primeira visita, se havia, já passou.
+signal visited
+## Voltou de uma luta, seja qual for o resultado.
+signal battle_ended(request: BattleRequest)
 
 const STEP_BACK: float = 2.5
 const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
@@ -41,11 +45,11 @@ func _exit_tree() -> void:
 
 ## Chamado quando o herói chega andando ou pelo save, com a sala já montada.
 func begin_visit() -> void:
-	if opening == null or GameState.progress.is_cleared(opening_id):
-		return
-	await talk(opening)
-	GameState.progress.clear(opening_id)
-	GameState.save()
+	if opening != null and not GameState.progress.is_cleared(opening_id):
+		await talk(opening)
+		GameState.progress.clear(opening_id)
+		GameState.save()
+	visited.emit()
 
 
 ## Use com await. O herói fica parado até o fim da conversa.
@@ -88,6 +92,7 @@ func resume_after_battle(request: BattleRequest, outcome: Battle.Outcome) -> voi
 	if outcome == Battle.Outcome.VICTORY and closing != null and request.encounter_id == closing_encounter:
 		await talk(closing)
 		closing_ended.emit()
+	battle_ended.emit(request)
 
 
 # Atalho de desenvolvimento: enfrenta o Javali com o herói e o modo atuais.

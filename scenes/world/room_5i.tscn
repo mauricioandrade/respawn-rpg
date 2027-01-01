@@ -18,7 +18,11 @@
 [ext_resource type="Texture2D" path="res://assets/texturas/porta_trono.png" id="porta_trono_png"]
 [ext_resource type="Script" path="res://scenes/world/victory_gate.gd" id="victory_gate_gd"]
 [ext_resource type="Script" path="res://scenes/world/room_exit.gd" id="room_exit_gd"]
-[ext_resource type="Script" path="res://scenes/world/talk_spot.gd" id="talk_spot_gd"]
+[ext_resource type="Script" path="res://scenes/world/record_table.gd" id="record_table_gd"]
+[ext_resource type="Resource" path="res://data/challenges/fichas.tres" id="fichas_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/5i_mesa.tres" id="5i_mesa_tres"]
+[ext_resource type="Resource" path="res://data/dialogues/5i_mesa_fim.tres" id="5i_mesa_fim_tres"]
+[ext_resource type="PackedScene" path="res://scenes/ui/swapped_records_ui.tscn" id="swapped_records_ui_tscn"]
 [ext_resource type="Resource" path="res://data/dialogues/5i_cracha.tres" id="5i_cracha_tres"]
 [ext_resource type="Resource" path="res://data/examine/radio_da_terra.tres" id="radio_da_terra_tres"]
 [ext_resource type="Resource" path="res://data/examine/uniforme_do_posto.tres" id="uniforme_do_posto_tres"]
@@ -316,9 +320,17 @@ script = ExtResource("examine_point_gd")
 action = "Ler as fichas"
 radius = 2
 
-[node name="FilesTalk" type="Node3D" parent="Props" node_paths=PackedStringArray("point", "gate")]
+[node name="FilesTalk" type="Node3D" parent="Props" node_paths=PackedStringArray("screen", "point", "gate")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 4.4, 0, -5)
-script = ExtResource("talk_spot_gd")
+script = ExtResource("record_table_gd")
+records = ExtResource("fichas_tres")
+opens_after = &"5j_rei"
+open_action = "Abrir as fichas"
+greeting = ExtResource("5i_mesa_tres")
+greeting_id = &"5i_mesa"
+farewell = ExtResource("5i_mesa_fim_tres")
+farewell_id = &"5i_mesa_fim"
+screen = NodePath("../../SwappedRecordsUI")
 point = NodePath("../../ExaminePoints/Files")
 dialogue = ExtResource("5i_cracha_tres")
 id = &"5i_cracha"
@@ -356,5 +368,7 @@ radius = 1.9
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -10.5, 0, 1.7)
+
+[node name="SwappedRecordsUI" parent="." instance=ExtResource("swapped_records_ui_tscn")]
 
 [editable path="Ambience"]

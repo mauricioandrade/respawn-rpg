@@ -15,6 +15,8 @@ var hero_position: Vector3
 ## Cena de batalha: a sala escolhe o cenário.
 var stage: String = DEFAULT_STAGE
 var is_retry: bool = false
+## Desafio: ele entra inteiro, e depois da luta tudo volta ao que era.
+var is_challenge: bool = false
 ## Preenchido quando a luta acaba.
 var report: BattleReport
 
