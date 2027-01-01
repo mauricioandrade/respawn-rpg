@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/tokinho.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Tokinho"
+letter_pitch = 0.6
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_tokinho"
+owner = &"rael"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "O seu fogo comeu a minha floresta.",
+&"dodo": "Cada livro seu foi um dos meus filhos.",
+&"daniel": "Você nunca pisou em uma mata. Vai cair em uma.",
+&"gustavo": "O seu arco também já foi um galho vivo.",
+&"serginho": "Você empilhou os meus filhos em caixas.",
+&"mauricio": "Os seus papéis estão cheios dos meus mortos.",
+&"anderson": "Você alimenta as máquinas com a nossa pele.",
+&"pedro": "Estou de pé há mil anos. Você não vai me dobrar."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Eu nunca fumei perto de planta. Peraí. Fumei. Desculpa.",
+&"dodo": "E cada um ensinou alguém a ler. Mas eu entendo que doa.",
+&"daniel": "Pisei, sim. Em jogo. Cortei umas quatro mil árvores. Eu devia ter mentido.",
+&"gustavo": "Uai, acho que ainda é. Na hora do tiro, ele se mexe.",
+&"serginho": "Com o lado certo para cima. Sempre. Era o que eu podia fazer.",
+&"mauricio": "Reconheço a dívida. O próximo processo vai ser digital.",
+&"anderson": "Eu sempre configuro frente e verso. Não ajudou, né?",
+&"pedro": "Mil anos em pé e nenhum dia de alongamento? Está explicado!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 880.0,
+&"dodo": 420.0,
+&"daniel": 470.0,
+&"gustavo": 470.0,
+&"serginho": 550.0,
+&"mauricio": 510.0,
+&"anderson": 570.0,
+&"pedro": 480.0
+})

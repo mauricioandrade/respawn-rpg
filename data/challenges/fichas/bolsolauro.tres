@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/bolsolauro.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Bolsolauro"
+letter_pitch = 0.9
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_bolsolauro"
+owner = &"mauricio"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "Abaixe a cabeça quando eu falar!",
+&"dodo": "Ninguém precisa do que você ensina!",
+&"daniel": "Só a minha voz chega ao fim! As outras, eu calo!",
+&"gustavo": "Você foge porque é fraco!",
+&"serginho": "De joelhos, como todos!",
+&"rael": "Não preciso de ninguém! Ninguém!",
+&"anderson": "Nada sai desta sala além da minha voz!",
+&"pedro": "Mais alto! Quero ouvir você quebrar!"
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Com a bomba ligada, chefia, eu não escuto nem quem fala baixo.",
+&"dodo": "Precisa, sim. A começar por levantar a mão antes de falar.",
+&"daniel": "Microfone aberto e no máximo. Todo time tem um desses.",
+&"gustavo": "Fujo porque funciona, moço. O senhor já tentou?",
+&"serginho": "Se eu abaixar, não levanto mais. É a coluna. Não é respeito.",
+&"rael": "Quem grita isso desse tamanho está pedindo companhia.",
+&"anderson": "Sai com eco, ruído e mau contato. Deve ser o cabo.",
+&"pedro": "Grito sem técnica não levanta peso! Puxa o ar pela barriga!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 890.0,
+&"dodo": 420.0,
+&"daniel": 510.0,
+&"gustavo": 660.0,
+&"serginho": 630.0,
+&"rael": 610.0,
+&"anderson": 580.0,
+&"pedro": 620.0
+})
+half_life_line = "Mais alto! Ninguém vai ouvir você!"

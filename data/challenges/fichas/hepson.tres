@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/hepson.tres" id="3"]
+[ext_resource type="AudioStream" path="res://assets/sons/mundo/letra_metal.wav" id="4"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Hepson"
+letter_sound = ExtResource("4")
+letter_pitch = 0.7
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_hepson"
+owner = &"anderson"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "FRENTISTA DETECTADO. COMBUSTÍVEL SUFICIENTE. INICIANDO QUEIMA.",
+&"dodo": "CONTEÚDO DA AULA: VAZIO. APAGANDO PROFESSOR.",
+&"daniel": "JOGADOR DETECTADO. TEMPO DE RESPOSTA: INSUFICIENTE.",
+&"gustavo": "IMPRIMINDO COBRANÇA. PÁGINA 1 DE 9.999.",
+&"serginho": "ETIQUETA ILEGÍVEL. PRODUTO SERÁ DESTRUÍDO.",
+&"rael": "SENTIMENTO NÃO RECONHECIDO. DESCARTANDO.",
+&"mauricio": "SENTENÇA RECEBIDA. DOCUMENTO DEVORADO.",
+&"pedro": "CARGA MÁXIMA EXCEDIDA. ESMAGANDO OPERADOR."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Amigo, você bebe tinta. Se eu completar com comum, funde o motor.",
+&"dodo": "Agora você funciona? Em véspera de prova, nunca funcionou.",
+&"daniel": "Até a impressora reclama do meu lag. Beleza. Justo.",
+&"gustavo": "Moço, se faltar papel, por mim não tem pressa.",
+&"serginho": "Calma. Quando não passa, a gente digita o número na mão.",
+&"rael": "Pelo menos você avisa. As outras só visualizavam.",
+&"mauricio": "Eram três vias, e o prazo vencia hoje. Agora é pessoal.",
+&"pedro": "Passou da carga sem aquecer os rolos! Olha aí! Olha esse estalo!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 880.0,
+&"dodo": 410.0,
+&"daniel": 490.0,
+&"gustavo": 630.0,
+&"serginho": 590.0,
+&"rael": 600.0,
+&"mauricio": 540.0,
+&"pedro": 580.0
+})

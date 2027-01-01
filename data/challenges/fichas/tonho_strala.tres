@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/tonho_strala.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Tonho Strala"
+letter_pitch = 0.85
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_tonho_strala"
+owner = &"gustavo"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "Toda bomba tem dono. A sua, agora, é minha.",
+&"dodo": "Quanto vale um aluno para você? Eu aceito em parcelas.",
+&"daniel": "Você gastou o que não tinha em um mundo que não existe.",
+&"serginho": "Está tudo no lugar, menos o que você me deve.",
+&"rael": "Venha. Todos me abraçam quando precisam.",
+&"mauricio": "A sua assinatura está aqui. O sangue não prescreve.",
+&"anderson": "Eu empresto a quem não consegue parar. Você é dos meus.",
+&"pedro": "Forte assim, você aguenta uma dívida maior."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Então o turno da noite é seu. Entra às dez. Leva casaco.",
+&"dodo": "Juros é matéria do sétimo ano. E o senhor errou a conta.",
+&"daniel": "Estava em promoção. E a roupinha era linda. Não me arrependo. Mentira.",
+&"serginho": "Olha no corredor sete. Tudo que some vai parar lá.",
+&"rael": "Quatro braços e nenhum sincero. Já namorei assim.",
+&"mauricio": "Tudo prescreve. E essa firma não está reconhecida.",
+&"anderson": "Minha fila já está cheia. Pega uma senha e senta.",
+&"pedro": "Aguento! Mas só com alguém segurando a outra ponta!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 900.0,
+&"dodo": 450.0,
+&"daniel": 510.0,
+&"serginho": 590.0,
+&"rael": 600.0,
+&"mauricio": 560.0,
+&"anderson": 580.0,
+&"pedro": 640.0
+})
+half_life_line = "Eu gosto de quem me deve. É por isso que dói."

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/seu_completa.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Seu Completa"
+letter_pitch = 0.75
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_seu_completa"
+owner = &"binga"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"dodo": "Você fala o dia inteiro. Encha este copo, e fale depois.",
+&"daniel": "Vinte mil noites bebendo, e nenhuma matou a minha sede.",
+&"gustavo": "Sirva. E não me fale em pagamento.",
+&"serginho": "Tudo o que está nas prateleiras é meu. Traga.",
+&"rael": "Nada do que me deram ficou. Nem uma gota. Nem um nome.",
+&"mauricio": "Eu mando, e o mundo serve. Esta é a única lei.",
+&"anderson": "Não pare de encher. Nunca houve um limite.",
+&"pedro": "Eu engulo tudo. Vou engolir você também."
+})
+replies = Dictionary[StringName, String]({
+&"dodo": "Turma, este é um exemplo de recipiente sem fundo. Não copiem.",
+&"daniel": "Vinte mil noites acordado? Cara, eu parei na quarta.",
+&"gustavo": "Uai, moço, até que enfim alguém que também não paga.",
+&"serginho": "Limite de seis unidades por cliente. Está na placa.",
+&"rael": "Vazio desse jeito? Amigo, isso não é sede. É saudade.",
+&"mauricio": "Lei sem publicação não vale. E o senhor está babando nos autos.",
+&"anderson": "Tem limite, sim. Vem marcado do lado do reservatório. Ninguém lê.",
+&"pedro": "Ganho de massa sem planejamento! Cadê a sua nutricionista?"
+})
+lives = Dictionary[StringName, float]({
+&"dodo": 400.0,
+&"daniel": 480.0,
+&"gustavo": 610.0,
+&"serginho": 560.0,
+&"rael": 590.0,
+&"mauricio": 530.0,
+&"anderson": 530.0,
+&"pedro": 580.0
+})
+half_life_line = "Todos me serviram, e eu continuo vazio!"

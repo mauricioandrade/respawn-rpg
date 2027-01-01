@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/vraunelas.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Vraunelas"
+letter_pitch = 0.8
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_vraunelas"
+owner = &"serginho"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "Trinta anos em pé, e ainda respira. Não há doença nenhuma.",
+&"dodo": "A voz falha, as mãos tremem. Nada que impeça o trabalho.",
+&"daniel": "Dor nas costas, olhos secos. Preguiça. Próximo.",
+&"gustavo": "Você manca quando convém. Conheço o seu tipo.",
+&"rael": "Não existe dor que eu não possa negar.",
+&"mauricio": "Exaustão não consta na minha lista. Volte à mesa.",
+&"anderson": "Um raio não é motivo para parar. Está apto.",
+&"pedro": "Todo corpo quebra. Eu só assino que não quebrou."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Doutor, eu respiro gasolina. Essa parte o senhor não anotou.",
+&"dodo": "Tremem de giz, doutor. E de tentar ler a sua letra.",
+&"daniel": "É postura. Tá, é preguiça também. Mas é postura.",
+&"gustavo": "Não manco não, moço. Esse é o meu jeito de sair de fininho.",
+&"rael": "Então nega a de quinta-feira. Eu agradeço.",
+&"mauricio": "Consta na minha certidão de óbito, doutor. Junte aos autos.",
+&"anderson": "O raio discordou. E foi o laudo mais rápido que eu já recebi.",
+&"pedro": "Que horror! Avaliação física se faz olhando para o aluno!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 700.0,
+&"dodo": 380.0,
+&"daniel": 450.0,
+&"gustavo": 520.0,
+&"rael": 530.0,
+&"mauricio": 460.0,
+&"anderson": 480.0,
+&"pedro": 520.0
+})

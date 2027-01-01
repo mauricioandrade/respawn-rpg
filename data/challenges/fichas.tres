@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SwappedRecordList" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_list.gd" id="1"]
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/seu_completa.tres" id="seu_completa"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/tarkrysio.tres" id="tarkrysio"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/rito_jogos.tres" id="rito_jogos"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/tonho_strala.tres" id="tonho_strala"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/vraunelas.tres" id="vraunelas"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/tokinho.tres" id="tokinho"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/bolsolauro.tres" id="bolsolauro"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/hepson.tres" id="hepson"]
+[ext_resource type="Resource" path="res://data/challenges/fichas/cariri.tres" id="cariri"]
+
+[resource]
+script = ExtResource("1")
+items = Array[ExtResource("2")]([ExtResource("seu_completa"), ExtResource("tarkrysio"), ExtResource("rito_jogos"), ExtResource("tonho_strala"), ExtResource("vraunelas"), ExtResource("tokinho"), ExtResource("bolsolauro"), ExtResource("hepson"), ExtResource("cariri")])

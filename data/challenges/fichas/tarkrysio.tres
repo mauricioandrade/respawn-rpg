@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/tarkrysio.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Tarkrysio"
+letter_pitch = 0.7
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_tarkrysio"
+owner = &"dodo"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "Cada luz acesa neste reino custou caro. Apague a sua.",
+&"daniel": "Você não produz nada. É o primeiro corte da lista.",
+&"gustavo": "Vou tirar o que você tem. Até a última moeda.",
+&"serginho": "Metade de vocês faz o trabalho de todos. A outra metade sobra.",
+&"rael": "Tudo o que cresce custa. Por isso eu corto.",
+&"mauricio": "O orçamento não prevê a sua vaga.",
+&"anderson": "Consertar é gasto. Deixe quebrar.",
+&"pedro": "Reduzi a ração dos soldados. Os fortes aguentam."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "A do posto ninguém apaga. Já tentaram. O interruptor fica comigo.",
+&"daniel": "Já fui cortado do time titular três vezes. Eu sei o caminho do banco.",
+&"gustavo": "Boa sorte, moço. Gente com mais experiência já tentou.",
+&"serginho": "Eu já era a metade. Se cortar de novo, vira um quarto de Serginho.",
+&"rael": "Eu cortava por ofício, e me arrependi. Você corta por gosto.",
+&"mauricio": "Estou no cadastro de reserva. Eu sei esperar. O senhor, não.",
+&"anderson": "Foi o que disseram da última. Hoje ela tem três metros e me persegue.",
+&"pedro": "Cortou o carboidrato da tropa? Isso é crime contra o treino de perna!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 880.0,
+&"daniel": 490.0,
+&"gustavo": 640.0,
+&"serginho": 600.0,
+&"rael": 610.0,
+&"mauricio": 550.0,
+&"anderson": 560.0,
+&"pedro": 620.0
+})

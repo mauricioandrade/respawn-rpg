@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/rito_jogos.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Rito Jogos"
+letter_pitch = 0.55
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_rito_jogos"
+owner = &"daniel"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "Todos voltam. Você também vai querer mais uma.",
+&"dodo": "Eu tirei os alunos da sua aula. Eles nunca olharam para trás.",
+&"gustavo": "A primeira é de graça. As outras, você paga com o que sobrar.",
+&"serginho": "Você arruma o que os outros bagunçam. Aqui, você venceria.",
+&"rael": "No meu mundo, ninguém vai embora. Basta nunca parar.",
+&"mauricio": "Mais uma. Só mais uma, e você descansa.",
+&"anderson": "Sou perfeito. Nenhum erro meu é por acaso.",
+&"pedro": "Fique sentado. O seu corpo não importa aqui."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Eu só jogo dominó. E às dezoito horas eu largo no meio.",
+&"dodo": "Então era você no fundo da sala. Guarde isso e abra o caderno.",
+&"gustavo": "De graça e depois paga? Moço, eu caí nessa com um sofá.",
+&"serginho": "Já joguei. É encaixar caixa até sumir. Chamam isso de lazer.",
+&"rael": "Já ouvi essa promessa. Ela durou um feriado.",
+&"mauricio": "Essa frase já me matou uma vez. Recurso negado.",
+&"anderson": "Todo fabricante diz isso. Aí muda o nome do defeito para recurso.",
+&"pedro": "Não importa?! Levanta, alonga esse punho e repete olhando para mim!"
+})
+lives = Dictionary[StringName, float]({
+&"binga": 830.0,
+&"dodo": 380.0,
+&"gustavo": 600.0,
+&"serginho": 550.0,
+&"rael": 570.0,
+&"mauricio": 490.0,
+&"anderson": 490.0,
+&"pedro": 560.0
+})

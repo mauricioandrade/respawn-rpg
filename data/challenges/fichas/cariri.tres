@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SwappedRecordData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/swapped_record_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/speaker_data.gd" id="2"]
+[ext_resource type="Resource" path="res://data/enemies/cariri.tres" id="3"]
+
+[sub_resource type="Resource" id="voz"]
+script = ExtResource("2")
+display_name = "Cariri"
+letter_pitch = 0.65
+
+[resource]
+script = ExtResource("1")
+id = &"ficha_cariri"
+owner = &"pedro"
+enemy = ExtResource("3")
+speaker = SubResource("voz")
+taunts = Dictionary[StringName, String]({
+&"binga": "Você passou a vida parado ao lado de uma máquina.",
+&"dodo": "A dor é a única professora que eu respeito.",
+&"daniel": "Esses braços nunca levantaram nada.",
+&"gustavo": "Pare de correr e me enfrente.",
+&"serginho": "Vou partir as suas costas.",
+&"rael": "Eu congelei tudo o que me fazia fraco.",
+&"mauricio": "Descanso é para os mortos.",
+&"anderson": "Não existe limite. Só quem não aguentou."
+})
+replies = Dictionary[StringName, String]({
+&"binga": "Parado, não. Em pé. Faz doze horas disso e depois me conta.",
+&"dodo": "Conheço a colega. Falta muito, e nunca corrigiu um caderno.",
+&"daniel": "Levantei a cadeira uma vez. De raiva. Conta?",
+&"gustavo": "Correr é o meu treino, moço. Nunca faltei um dia.",
+&"serginho": "Chegou tarde. Elas já vieram com a embalagem violada.",
+&"rael": "O coração também? Puxa. E funciona? É para um amigo.",
+&"mauricio": "Eu morri e descansei. Recomendo. Cumpra-se.",
+&"anderson": "Toda semana eu troco a peça de alguém que pensa assim."
+})
+lives = Dictionary[StringName, float]({
+&"binga": 780.0,
+&"dodo": 400.0,
+&"daniel": 490.0,
+&"gustavo": 610.0,
+&"serginho": 510.0,
+&"rael": 600.0,
+&"mauricio": 510.0,
+&"anderson": 510.0
+})
