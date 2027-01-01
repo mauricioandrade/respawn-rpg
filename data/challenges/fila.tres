@@ -1,0 +1,167 @@
+[gd_resource type="Resource" script_class="QueueData" format=3]
+
+[ext_resource type="Script" path="res://core/challenges/queue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/challenges/queue_stage_data.gd" id="2"]
+[ext_resource type="Script" path="res://core/combat/enemy_data.gd" id="3"]
+[ext_resource type="Resource" path="res://data/enemies/javali_de_musgo.tres" id="javali_de_musgo"]
+[ext_resource type="Resource" path="res://data/enemies/diretora_espectral.tres" id="diretora_espectral"]
+[ext_resource type="Resource" path="res://data/enemies/verme_da_refinaria.tres" id="verme_da_refinaria"]
+[ext_resource type="Resource" path="res://data/enemies/rival_binga.tres" id="rival_binga"]
+[ext_resource type="Resource" path="res://data/enemies/rival_dodo.tres" id="rival_dodo"]
+[ext_resource type="Resource" path="res://data/enemies/rival_daniel.tres" id="rival_daniel"]
+[ext_resource type="Resource" path="res://data/enemies/rival_gustavo.tres" id="rival_gustavo"]
+[ext_resource type="Resource" path="res://data/enemies/rival_serginho.tres" id="rival_serginho"]
+[ext_resource type="Resource" path="res://data/enemies/rival_rael.tres" id="rival_rael"]
+[ext_resource type="Resource" path="res://data/enemies/rival_mauricio.tres" id="rival_mauricio"]
+[ext_resource type="Resource" path="res://data/enemies/rival_anderson.tres" id="rival_anderson"]
+[ext_resource type="Resource" path="res://data/enemies/rival_pedro.tres" id="rival_pedro"]
+[ext_resource type="Resource" path="res://data/enemies/seu_completa.tres" id="seu_completa"]
+[ext_resource type="Resource" path="res://data/enemies/tarkrysio.tres" id="tarkrysio"]
+[ext_resource type="Resource" path="res://data/enemies/rito_jogos.tres" id="rito_jogos"]
+[ext_resource type="Resource" path="res://data/enemies/tonho_strala.tres" id="tonho_strala"]
+[ext_resource type="Resource" path="res://data/enemies/vraunelas.tres" id="vraunelas"]
+[ext_resource type="Resource" path="res://data/enemies/tokinho.tres" id="tokinho"]
+[ext_resource type="Resource" path="res://data/enemies/bolsolauro.tres" id="bolsolauro"]
+[ext_resource type="Resource" path="res://data/enemies/hepson.tres" id="hepson"]
+[ext_resource type="Resource" path="res://data/enemies/cariri.tres" id="cariri"]
+[ext_resource type="Resource" path="res://data/enemies/rei_binga.tres" id="rei_binga"]
+[ext_resource type="Resource" path="res://data/enemies/rei_dodo.tres" id="rei_dodo"]
+[ext_resource type="Resource" path="res://data/enemies/rei_daniel.tres" id="rei_daniel"]
+[ext_resource type="Resource" path="res://data/enemies/rei_gustavo.tres" id="rei_gustavo"]
+[ext_resource type="Resource" path="res://data/enemies/rei_serginho.tres" id="rei_serginho"]
+[ext_resource type="Resource" path="res://data/enemies/rei_rael.tres" id="rei_rael"]
+[ext_resource type="Resource" path="res://data/enemies/rei_mauricio.tres" id="rei_mauricio"]
+[ext_resource type="Resource" path="res://data/enemies/rei_anderson.tres" id="rei_anderson"]
+[ext_resource type="Resource" path="res://data/enemies/rei_pedro.tres" id="rei_pedro"]
+
+[sub_resource type="Resource" id="javali_de_musgo"]
+script = ExtResource("2")
+enemy = ExtResource("javali_de_musgo")
+lives = Dictionary[StringName, float]({
+&"binga": 315.0,
+&"dodo": 175.0,
+&"daniel": 190.0,
+&"gustavo": 280.0,
+&"serginho": 225.0,
+&"rael": 255.0,
+&"mauricio": 240.0,
+&"anderson": 255.0,
+&"pedro": 260.0
+})
+attack = 62.0
+defense = 20.0
+broken_defense = 14.0
+
+[sub_resource type="Resource" id="diretora_espectral"]
+script = ExtResource("2")
+enemy = ExtResource("diretora_espectral")
+lives = Dictionary[StringName, float]({
+&"binga": 315.0,
+&"dodo": 175.0,
+&"daniel": 190.0,
+&"gustavo": 280.0,
+&"serginho": 225.0,
+&"rael": 255.0,
+&"mauricio": 240.0,
+&"anderson": 255.0,
+&"pedro": 260.0
+})
+attack = 62.0
+defense = 20.0
+
+[sub_resource type="Resource" id="verme_da_refinaria"]
+script = ExtResource("2")
+enemy = ExtResource("verme_da_refinaria")
+lives = Dictionary[StringName, float]({
+&"binga": 315.0,
+&"dodo": 175.0,
+&"daniel": 190.0,
+&"gustavo": 280.0,
+&"serginho": 225.0,
+&"rael": 255.0,
+&"mauricio": 240.0,
+&"anderson": 255.0,
+&"pedro": 260.0
+})
+attack = 62.0
+defense = 20.0
+
+[sub_resource type="Resource" id="rival"]
+script = ExtResource("2")
+hero_enemies = Dictionary[StringName, ExtResource("3")]({
+&"binga": ExtResource("rival_binga"),
+&"dodo": ExtResource("rival_dodo"),
+&"daniel": ExtResource("rival_daniel"),
+&"gustavo": ExtResource("rival_gustavo"),
+&"serginho": ExtResource("rival_serginho"),
+&"rael": ExtResource("rival_rael"),
+&"mauricio": ExtResource("rival_mauricio"),
+&"anderson": ExtResource("rival_anderson"),
+&"pedro": ExtResource("rival_pedro")
+})
+lives = Dictionary[StringName, float]({
+&"binga": 265.0,
+&"dodo": 210.0,
+&"daniel": 250.0,
+&"gustavo": 300.0,
+&"serginho": 225.0,
+&"rael": 250.0,
+&"mauricio": 225.0,
+&"anderson": 220.0,
+&"pedro": 240.0
+})
+
+[sub_resource type="Resource" id="general"]
+script = ExtResource("2")
+hero_enemies = Dictionary[StringName, ExtResource("3")]({
+&"binga": ExtResource("seu_completa"),
+&"dodo": ExtResource("tarkrysio"),
+&"daniel": ExtResource("rito_jogos"),
+&"gustavo": ExtResource("tonho_strala"),
+&"serginho": ExtResource("vraunelas"),
+&"rael": ExtResource("tokinho"),
+&"mauricio": ExtResource("bolsolauro"),
+&"anderson": ExtResource("hepson"),
+&"pedro": ExtResource("cariri")
+})
+lives = Dictionary[StringName, float]({
+&"binga": 375.0,
+&"dodo": 210.0,
+&"daniel": 230.0,
+&"gustavo": 335.0,
+&"serginho": 240.0,
+&"rael": 295.0,
+&"mauricio": 285.0,
+&"anderson": 280.0,
+&"pedro": 295.0
+})
+
+[sub_resource type="Resource" id="rei"]
+script = ExtResource("2")
+hero_enemies = Dictionary[StringName, ExtResource("3")]({
+&"binga": ExtResource("rei_binga"),
+&"dodo": ExtResource("rei_dodo"),
+&"daniel": ExtResource("rei_daniel"),
+&"gustavo": ExtResource("rei_gustavo"),
+&"serginho": ExtResource("rei_serginho"),
+&"rael": ExtResource("rei_rael"),
+&"mauricio": ExtResource("rei_mauricio"),
+&"anderson": ExtResource("rei_anderson"),
+&"pedro": ExtResource("rei_pedro")
+})
+lives = Dictionary[StringName, float]({
+&"binga": 460.0,
+&"dodo": 250.0,
+&"daniel": 275.0,
+&"gustavo": 390.0,
+&"serginho": 315.0,
+&"rael": 350.0,
+&"mauricio": 340.0,
+&"anderson": 360.0,
+&"pedro": 360.0
+})
+
+[resource]
+script = ExtResource("1")
+stages = Array[ExtResource("2")]([SubResource("javali_de_musgo"), SubResource("diretora_espectral"), SubResource("verme_da_refinaria"), SubResource("rival"), SubResource("general"), SubResource("rei")])
+wins_to_camp = 3

@@ -17,6 +17,8 @@ var stage: String = DEFAULT_STAGE
 var is_retry: bool = false
 ## Desafio: ele entra inteiro, e depois da luta tudo volta ao que era.
 var is_challenge: bool = false
+## A Fila dos Vencidos em andamento. Com ela, quem luta é a cópia do herói que ela guarda.
+var run: QueueRun
 ## Preenchido quando a luta acaba.
 var report: BattleReport
 

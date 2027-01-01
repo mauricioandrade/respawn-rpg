@@ -229,6 +229,12 @@ func keep_from(battle: Battle) -> void:
 	magic = mini(magic, stats.magic)
 
 
+## O pouco de vida e magia que volta depois de vencer.
+func catch_breath() -> void:
+	life = minf(stats.life, life + stats.life * _config.victory_life_ratio)
+	magic = mini(stats.magic, magic + roundi(stats.magic * _config.victory_magic_ratio))
+
+
 ## Perdeu a luta: o que levaram do bolso não volta.
 func lose(battle: Battle) -> void:
 	coins = maxi(0, coins - battle.stolen_coins)
@@ -244,8 +250,7 @@ func win(battle: Battle) -> BattleReward:
 			reward.experience += _config.experience_from(enemy.data, level)
 	reward.coins = roundi(reward.coins * _coin_multiplier())
 	coins += reward.coins
-	life = minf(stats.life, life + stats.life * _config.victory_life_ratio)
-	magic = mini(stats.magic, magic + roundi(stats.magic * _config.victory_magic_ratio))
+	catch_breath()
 	if _gain_experience(reward.experience):
 		reward.new_level = level
 	return reward
