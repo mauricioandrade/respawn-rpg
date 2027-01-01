@@ -19,6 +19,7 @@ func before_each() -> void:
 	GameState.achievements = AchievementRepository.new(DIRECTORY + "/conquistas.json")
 	GameState.bestiary = BestiaryRepository.new(DIRECTORY + "/criaturas.json")
 	GameState.endings = EndingRepository.new(DIRECTORY.path_join("finais.json"))
+	GameState.challenges = ChallengeRepository.new(DIRECTORY.path_join("desafios.json"))
 	_clear()
 	_chosen = []
 	_screen = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
@@ -36,6 +37,7 @@ func after_all() -> void:
 	DirAccess.remove_absolute(DIRECTORY)
 	GameState.saves = _original_saves
 	GameState.endings = EndingRepository.new(GameState.ENDINGS_FILE)
+	GameState.challenges = ChallengeRepository.new(GameState.CHALLENGES_FILE)
 	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
 	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
 	GameState.reset()
@@ -203,3 +205,16 @@ func test_finished_heroes_carry_the_badge() -> void:
 			return column.get_children().any(func(part: Node) -> bool: return part is Label and part.text == HeroSelect.FINISHED)
 	)
 	assert_eq(finished, HEROES.map(func(id: StringName) -> bool: return id == &"dodo"))
+
+
+func test_only_who_finished_the_queue_wears_the_crown() -> void:
+	var record := ChallengeRecord.new()
+	record.add(&"dodo", 80)
+	GameState.challenges.write(record)
+	var screen: HeroSelect = (load("res://scenes/ui/hero_select.tscn") as PackedScene).instantiate()
+	add_child_autofree(screen)
+	var crowned: Array[StringName] = []
+	for i: int in screen.heroes.size():
+		if screen._columns.get_child(i).get_children().any(func(part: Node) -> bool: return part is QueueMark):
+			crowned.append(screen.heroes[i].id)
+	assert_eq(crowned, [&"dodo"] as Array[StringName])

@@ -53,7 +53,7 @@ func _win() -> BattleReport:
 
 
 func test_the_list_is_complete() -> void:
-	assert_eq(LIST.items.size(), 22)
+	assert_eq(LIST.items.size(), 23)
 	var ids: Array[StringName] = []
 	for item: AchievementData in LIST.items:
 		assert_does_not_have(ids, item.id)

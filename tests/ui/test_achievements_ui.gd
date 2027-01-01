@@ -42,10 +42,11 @@ func test_shows_what_was_earned_and_hides_secrets() -> void:
 	GameState.achievements.write(record)
 	_screen.open()
 	assert_true(get_tree().paused)
-	assert_eq(_text("Count"), "1 de 22")
+	assert_eq(_text("Count"), "1 de 23")
 	assert_eq(_text("Name"), "Primeiro Sangue")
 	_press(&"move_left")
-	assert_eq(_text("Name"), "Oito Nomes Riscados")
+	assert_eq(_text("Name"), "O Fim da Fila")
+	_press(&"move_left")
 	_press(&"move_left")
 	_press(&"move_left")
 	assert_eq(_text("Name"), "???")
@@ -64,7 +65,7 @@ func test_old_endings_count_when_the_screen_opens() -> void:
 	endings.add(&"binga", &"voltar")
 	GameState.endings.write(endings)
 	_screen.open()
-	assert_eq(_text("Count"), "1 de 22")
+	assert_eq(_text("Count"), "1 de 23")
 
 
 func test_every_text_fits() -> void:

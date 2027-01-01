@@ -21,6 +21,9 @@ const FIRST_SPAWN: StringName = &"Start"
 const CONFIG: CampaignConfig = preload("res://data/campaign_config.tres")
 const ACHIEVEMENTS: AchievementList = preload("res://data/achievements/lista.tres")
 const BESTIARY: Bestiary = preload("res://data/bestiary/livro.tres")
+const CHALLENGES_FILE: String = "user://desafios.json"
+## Filas terminadas, usadas pela conquista.
+const QUEUES: StringName = &"filas"
 const SWAPPED_RECORDS: SwappedRecordList = preload("res://data/challenges/fichas.tres")
 const DEFAULT_HERO: HeroData = preload("res://data/heroes/binga.tres")
 
@@ -37,6 +40,7 @@ var saves := SaveRepository.new(SAVE_DIRECTORY)
 var ending: EndingData
 var endings := EndingRepository.new(ENDINGS_FILE)
 var achievements := AchievementRepository.new(ACHIEVEMENTS_FILE)
+var challenges := ChallengeRepository.new(CHALLENGES_FILE)
 var bestiary := BestiaryRepository.new(BESTIARY_FILE)
 
 # Última chegada a uma sala. É para onde se volta ao carregar ou ao perder.
@@ -162,6 +166,20 @@ func _unlock_achievements(facts: AchievementFacts) -> void:
 		push_error("Não consegui salvar as conquistas: %s" % error_string(error))
 	for achievement: AchievementData in earned:
 		achievement_unlocked.emit(achievement)
+
+
+## Guarda o total de turnos de quem terminou a Fila dos Vencidos, se for o melhor dele.
+func finish_queue(turns: int) -> void:
+	if hero == null:
+		return
+	var record: ChallengeRecord = challenges.read()
+	record.add(hero.id, turns)
+	var error: Error = challenges.write(record)
+	if error != OK:
+		push_error("Não consegui salvar os desafios: %s" % error_string(error))
+	var facts := achievement_facts()
+	facts.record.add_to(QUEUES)
+	_unlock_achievements(facts)
 
 
 func camp_heal_ratio() -> float:

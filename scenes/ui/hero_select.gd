@@ -36,6 +36,7 @@ var _options: Array[String] = []
 var _save: SaveResult
 var _hero_names: Array[Label] = []
 var _endings: EndingRecord = GameState.endings.read()
+var _challenges: ChallengeRecord = GameState.challenges.read()
 ## Primeiro herói à vista. A fila anda quando a escolha sai da tela.
 var _first: int = 0
 var _is_leaving: bool = false
@@ -114,6 +115,10 @@ func _add_column(index: int) -> void:
 		badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge.add_theme_color_override("font_color", GOLD)
 		column.add_child(badge)
+	if _challenges.has_finished(heroes[index].id):
+		var mark := QueueMark.new()
+		mark.position = Vector2(x + 30, 27)
+		column.add_child(mark)
 	var click_area := Control.new()
 	click_area.position = Vector2(x - 60, 32)
 	click_area.size = Vector2(120, 124)

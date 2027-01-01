@@ -11,4 +11,6 @@ func is_met(facts: AchievementFacts) -> bool:
 
 
 func progress(facts: AchievementFacts) -> Vector2i:
+	if goal <= 1:
+		return Vector2i.ZERO
 	return Vector2i(mini(facts.record.count(key), goal), goal)
