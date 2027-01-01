@@ -125,13 +125,6 @@ def bolhas(pts):
     def f(c):
         for x,y,q,r in pts: c.flat(c.ell(x,y,q,q),r,3); c.px(x-q*.4,y-q*.4,r,4)
     return f
-def aura(c):
-    for x,y,r in((25,60,'cia'),(23,46,'mag'),(52,42,'amr'),(56,56,'cia'),(55,70,'mag'),(24,74,'amr')): c.l([(x,y+3),(x,y-3)],1.4,r,3); c.px(x,y-5,r,4)
-# 0-1 guarda, 2-4 ataque (arremesso), 5 dano, 6-7 bebendo a formula, 8 soltando
-LUTA=[dict(hf=(25,61),hb=(43,62),st=.7,lean=-1),dict(hf=(25,61),hb=(43,62),st=.7,lean=-1,bob=1),
- dict(hf=(50,44),hb=(33,62),lean=5,st=.3,wa=.5),dict(hf=(17,54),hb=(48,62),lean=-7,ext=1,st=1,sw=2.4,f=0,alto=(4,48,'mag',1.05,-1),fx=bolhas(((12,43,1.4,'mag'),(16,38,1,'mag')))),dict(hf=(21,63),hb=(44,64),lean=-5,st=.8,sw=1,f=0,fx=bolhas(((-6,58,5,'mag'),(-13,50,3,'mag'),(-2,48,2.4,'cia'),(-14,64,2.2,'amr'),(-4,69,3,'mag'),(2,60,1.6,'amr')))),
- dict(hf=(35,63),hb=(51,59),lean=6,st=-.5),
- dict(hf=(28,54),hb=(47,63),lean=2,st=.4,f=0,alto=(28,48,'cia',1,.9)),dict(hf=(28,52),hb=(47,62),lean=3,st=.4,sw=1.2,f=0,alto=(28,46,'cia',1,1.1),fx=aura),dict(hf=(17,55),hb=(50,53),lean=-5,ext=1,st=1,sw=2,cor='amr',wa=-.6,fx=bolhas(((10,40,1.6,'amr'),(14,35,1.1,'amr'),(8,34,1,'amr'))))]
 def anda(v,i,terra=False):
     st=[0,1,0,-1][i]; return corpo(v,dict(st=st,bob=-1 if i==2 else 0,terra=terra))
 def retrato(terra=False,k=2.3): return corpo('d',dict(size=(96,96),g=(48-40*k,48-37*k,k),hf=(16,90),hb=(64,90),terra=terra))
@@ -140,4 +133,3 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     sheet(anda).save(f'{A}/herois/anderson.png'); sheet(lambda v,i:anda(v,i,True)).save(f'{A}/herois/anderson_terra.png')
     retrato().save(f'{A}/retratos/anderson.png'); retrato(True).save(f'{A}/retratos/anderson_terra.png')
-    b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/anderson_batalha.png')

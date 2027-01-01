@@ -16,6 +16,7 @@ python3 rael_luta.py
 python3 mauricio.py
 python3 mauricio_luta.py
 python3 anderson.py
+python3 anderson_luta.py
 python3 pedro.py
 python3 armas_seis.py
 python3 inimigos.py

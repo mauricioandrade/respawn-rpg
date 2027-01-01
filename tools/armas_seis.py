@@ -119,13 +119,11 @@ def arma(k,t=48):
     if QUEM=='anderson': m=z(1.6); bico(k,c,m+2,m,0)
     if QUEM=='pedro': m=z(1.7); M.leque(c,(m,m+8),0)
     return c.out()
-LONGAS=('gustavo','serginho','rael','mauricio')   # a luta destes sai de <nome>_luta.py, em 26 quadros
+LONGAS=('gustavo','serginho','rael','mauricio','anderson')   # a luta destes sai de <nome>_luta.py, em 26 quadros
 def folhas(k):
     AGORA[0]=k
     if QUEM in LONGAS: return sheet(M.anda),importlib.import_module(QUEM+'_luta').folha(LUZ[k],LUZ[k])
     luta=[dict(p) for p in M.LUTA]
-    if QUEM=='anderson':      # em vez de arremessar o frasco, ele dispara
-        luta[3].pop('alto'); luta[3].update(f=1,wa=0,fx=M.bolhas(((-7,50,3.4,'mag'),(-14,49,2.6,'cia'),(-20,51,2,'amr')))); luta[4].update(f=1,wa=0)
     b=Image.new('RGBA',(1152,96)); [b.paste(M.corpo('s',dict(p,**M.G)),(i*128,0)) for i,p in enumerate(luta)]
     return sheet(M.anda),b
 if __name__=='__main__':
