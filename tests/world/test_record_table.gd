@@ -14,6 +14,7 @@ func before_each() -> void:
 	GameState.saves = SaveRepository.new(SAVES)
 	GameState.achievements = AchievementRepository.new(SAVES + "/conquistas.json")
 	GameState.bestiary = BestiaryRepository.new(SAVES + "/criaturas.json")
+	GameState.challenges = ChallengeRepository.new(SAVES + "/desafios.json")
 	DirAccess.make_dir_recursive_absolute(SAVES)
 	_asked.clear()
 	_left.clear()
@@ -26,6 +27,7 @@ func after_each() -> void:
 	GameState.saves = SaveRepository.new(GameState.SAVE_DIRECTORY)
 	GameState.achievements = AchievementRepository.new(GameState.ACHIEVEMENTS_FILE)
 	GameState.bestiary = BestiaryRepository.new(GameState.BESTIARY_FILE)
+	GameState.challenges = ChallengeRepository.new(GameState.CHALLENGES_FILE)
 	for file: String in DirAccess.get_files_at(SAVES):
 		DirAccess.remove_absolute(SAVES.path_join(file))
 	DirAccess.remove_absolute(SAVES)
@@ -114,7 +116,7 @@ func test_closing_the_table_frees_the_hero() -> void:
 	var room := _open()
 	_use(room)
 	await wait_process_frames(2)
-	_pick(room, 8)
+	_pick(room, 9)
 	await wait_process_frames(2)
 	assert_false(_screen(room).visible)
 	assert_false(room.hero.is_busy())
@@ -178,7 +180,7 @@ func test_the_table_closes_the_story_after_the_eighth() -> void:
 		assert_eq(await _finish_talk(room) > 0, time == 0)
 		assert_true(_screen(room).visible)
 		assert_eq((_screen(room).get_node("Panel/Count") as Label).text, "8 de 8")
-		_pick(room, 8)
+		_pick(room, 9)
 		await wait_process_frames(2)
 
 
@@ -265,3 +267,130 @@ func test_every_owner_fits_in_the_list() -> void:
 		var list: RowList = _screen(room).get_node("Panel/List")
 		for label: Label in list.find_children("*", "Label", true, false):
 			assert_lte(label.get_minimum_size().x, list.size.x, label.text)
+
+
+func _queue_list(room: Room) -> RowList:
+	return room.get_node("QueueUI/Panel/List")
+
+
+func _open_queue() -> Room:
+	GameState.progress.clear(KING)
+	GameState.progress.clear(&"5i_mesa")
+	var room := _open()
+	_use(room)
+	await wait_process_frames(2)
+	_pick(room, 8)
+	await wait_process_frames(2)
+	assert_true((room.get_node("QueueUI") as QueueUI).visible)
+	assert_true(_asked.is_empty())
+	return room
+
+
+func test_the_queue_goes_from_fight_to_fight_until_he_gives_up() -> void:
+	var room: Room = await _open_queue()
+	_queue_list(room).chosen.emit(0)
+	await wait_process_frames(2)
+	assert_eq(_asked.size(), 1)
+	assert_eq(_asked[0].enemies[0].id, &"javali_de_musgo")
+	_asked[0].run.wins = 1
+	room.resume_after_battle(_asked[0], Battle.Outcome.VICTORY)
+	await wait_process_frames(2)
+	_queue_list(room).cancelled.emit()
+	assert_true((room.get_node("QueueUI") as QueueUI).visible, "o Esc não desiste sozinho")
+	assert_eq(_queue_list(room).pointed_index(), 1)
+	_queue_list(room).chosen.emit(0)
+	await wait_process_frames(2)
+	assert_eq(_asked[1].enemies[0].id, &"diretora_espectral")
+	assert_eq(_asked[1].run, _asked[0].run)
+	room.resume_after_battle(_asked[1], Battle.Outcome.VICTORY)
+	await wait_process_frames(2)
+	_queue_list(room).chosen.emit(1)
+	await wait_process_frames(2)
+	assert_true(_screen(room).visible, "volta para a mesa")
+	assert_eq(GameState.challenges.read().best_turns(&"pedro"), 0)
+
+
+func test_losing_starts_the_queue_over() -> void:
+	var room: Room = await _open_queue()
+	_queue_list(room).chosen.emit(0)
+	await wait_process_frames(2)
+	_asked[0].run.wins = 4
+	_asked[0].run.is_lost = true
+	room.resume_after_battle(_asked[0], Battle.Outcome.DEFEAT)
+	await wait_process_frames(2)
+	assert_string_contains((room.get_node("QueueUI/Panel/Message") as Label).text, "Cariri")
+	_queue_list(room).chosen.emit(0)
+	await wait_process_frames(2)
+	assert_eq(_asked[1].enemies[0].id, &"javali_de_musgo")
+	assert_ne(_asked[1].run, _asked[0].run)
+
+
+func test_finishing_keeps_the_best_and_gives_the_achievement() -> void:
+	var room: Room = await _open_queue()
+	_queue_list(room).chosen.emit(0)
+	await wait_process_frames(2)
+	for turns: int in [90, 80, 120]:
+		_asked[0].run.wins = 6
+		_asked[0].run.turns = turns
+		room.resume_after_battle(_asked[0], Battle.Outcome.VICTORY)
+		await wait_process_frames(2)
+		_queue_list(room).chosen.emit(0)
+		await wait_process_frames(2)
+		_pick(room, 9)
+		await wait_process_frames(2)
+	assert_eq(GameState.challenges.read().best_turns(&"pedro"), 80)
+	assert_true(GameState.achievements.read().has(&"fim_da_fila"))
+	assert_eq(_asked.size(), 1, "fechar não luta de novo")
+
+
+## Mesmo no modo História, que dá uma nova tentativa nas outras lutas.
+func test_a_queue_fight_uses_only_the_copy(params: Array = use_parameters([[1.0, true], [99999.0, false]])) -> void:
+	_begin(&"pedro", "historia")
+	var before: Dictionary = _state(GameState.progress)
+	var run := QueueRun.new(load("res://data/challenges/fila.tres"), GameState.hero, GameState.progress.snapshot(), GameState.CONFIG)
+	run.progress.life = 40.0
+	var foe: EnemyData = run.next_enemy()
+	foe.life = params[0]
+	GameState.battle = BattleRequest.new([foe], WorldRooms.path("room_5i"), Vector3.ZERO)
+	GameState.battle.is_challenge = true
+	GameState.battle.run = run
+	Engine.time_scale = FAST
+	var scene: BattleScene = (load("res://scenes/battle/battle_castelo.tscn") as PackedScene).instantiate()
+	scene.teaches = false
+	scene.leave = func(outcome: Battle.Outcome) -> void: _left = [outcome]
+	add_child_autofree(scene)
+	assert_eq(scene.battle.hero.life, 40.0, "entra como saiu da luta anterior")
+	scene.battle.items.clear()
+	await _play(scene)
+	assert_eq(_left, [Battle.Outcome.VICTORY if params[1] else Battle.Outcome.DEFEAT])
+	assert_eq(run.wins, int(params[1]))
+	assert_eq(run.is_lost, not params[1])
+	if params[1]:
+		assert_true(run.progress.items.is_empty(), "o que gastou continua gasto")
+	assert_eq(_state(GameState.progress), before)
+
+
+func test_every_queue_text_fits() -> void:
+	for hero: StringName in WorldRooms.HEROES:
+		_begin(hero)
+		var screen: QueueUI = (load("res://scenes/ui/queue_ui.tscn") as PackedScene).instantiate()
+		add_child_autofree(screen)
+		for wins: int in 7:
+			for is_lost: bool in [false, true]:
+				if is_lost and wins == 6:
+					continue
+				# A bolsa com um de cada.
+				for item: ItemData in GameState.CONFIG.items:
+					GameState.progress.items[item] = 1
+				var run := QueueRun.new(load("res://data/challenges/fila.tres"), GameState.hero, GameState.progress.snapshot(), GameState.CONFIG)
+				run.wins = wins
+				run.is_lost = is_lost
+				run.turns = 120
+				screen.ask(run, 100)
+				var lines: Dictionary[String, int] = {"Names": 6, "Status": 7, "Message": 2}
+				for name: String in lines:
+					var label: Label = screen.get_node("Panel/" + name)
+					assert_lte(label.get_line_count(), lines[name], label.text)
+					if name != "Message":
+						assert_lte(label.get_minimum_size().x, 210.0, label.text)
+				(screen.get_node("Panel/List") as RowList).chosen.emit(0)

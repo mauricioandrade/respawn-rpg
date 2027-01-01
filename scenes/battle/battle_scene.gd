@@ -64,7 +64,7 @@ const DRAINED_COLOR := Color(0.62, 0.88, 1.0)
 const STATUS_PATH: String = "res://data/status/%s.tres"
 const EXECUTED_TEXT: String = "Cumpra-se!"
 const ON_TIME_TEXT: String = "No Ponto!"
-const CHALLENGE_TEXT: String = "Um nome riscado da mesa."
+const CHALLENGE_TEXT: String = "Mais um nome riscado."
 const DODGED_TEXT: String = "Não achou!"
 const COMBO_SHOUTS: Dictionary[CardHand.Combo, String] = {
 	CardHand.Combo.NONE: "!",
@@ -129,12 +129,12 @@ func _ready() -> void:
 	AudioBus.play_music(_song(has_boss))
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	var progress: HeroProgress = GameState.progress
+	var progress: HeroProgress = GameState.progress if _request.run == null else _request.run.progress
 	battle = Battle.new(
 		progress.stats, progress.items, _request.enemies, _mode, CONFIG, rng, _request.is_retry
 	)
-	# A nova tentativa do modo História e os desafios já começam com a vida cheia.
-	if not _request.is_retry and not _request.is_challenge:
+	# A nova tentativa do modo História e as fichas trocadas já começam com a vida cheia.
+	if _request.run != null or not _request.is_retry and not _request.is_challenge:
 		battle.hero.enter_with(progress.life, progress.magic)
 	battle.purse = progress.coins
 	_stage.add_child(_floor)
@@ -226,6 +226,8 @@ func _run(events: Array[BattleEvent]) -> void:
 	_animate(false)
 	if battle.outcome != Battle.Outcome.ONGOING:
 		_request.report = BattleReport.of(battle)
+		if _request.run != null:
+			_request.run.record(battle)
 	match battle.outcome:
 		Battle.Outcome.ONGOING:
 			_ui.say("")
@@ -362,7 +364,7 @@ func _show_defeat() -> void:
 	if not _request.is_challenge:
 		GameState.progress.lose(battle)
 	await _ui.show_ending("DEUS", SCOLDS.lines.pick_random())
-	if _mode.retry_life_bonus > 0.0 and not _request.is_retry:
+	if _mode.retry_life_bonus > 0.0 and not _request.is_retry and _request.run == null:
 		_request.is_retry = true
 		var bonus: int = roundi(_mode.retry_life_bonus * 100.0)
 		await _ui.show_ending("DEUS", "Vai de novo, com %d%% a mais de vida. Não espalha." % bonus)

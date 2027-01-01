@@ -37,6 +37,10 @@ func show_rows(texts: Array[String], enabled: Array[bool], index: int = 0) -> vo
 	_point_to(index)
 
 
+func point_to(index: int) -> void:
+	_move_to(index)
+
+
 func pointed_index() -> int:
 	return _index
 

@@ -1,6 +1,6 @@
 class_name RecordTable
 extends TalkSpot
-## A mesa das nove fichas. Antes do Rei, rende uma conversa; depois dele, abre as lutas contra os generais dos outros heróis.
+## A mesa das nove fichas. Antes do Rei, rende uma conversa; depois dele, abre as Fichas Trocadas e a Fila dos Vencidos.
 
 const START_SOUND: AudioStream = preload("res://assets/sons/mundo/encontro.wav")
 
@@ -15,6 +15,8 @@ const START_SOUND: AudioStream = preload("res://assets/sons/mundo/encontro.wav")
 @export var farewell: DialogueData
 @export var farewell_id: StringName
 @export var screen: SwappedRecordsUI
+@export var queue: QueueData
+@export var queue_screen: QueueUI
 
 ## Trocável nos testes, para conferir o pedido sem mudar de cena.
 var start_battle: Callable = SceneRouter.go_to_battle
@@ -44,6 +46,9 @@ func _on_battle_ended(request: BattleRequest) -> void:
 		return
 	(owner as Room).hero.stop()
 	await SceneRouter.settle()
+	if request.run != null:
+		_follow(request.run)
+		return
 	var all: Array[SwappedRecordData] = records.open_to(GameState.hero_or_default().id)
 	if all.all(func(record: SwappedRecordData) -> bool: return GameState.progress.is_cleared(record.id)):
 		await _say_once(farewell, farewell_id)
@@ -53,17 +58,55 @@ func _on_battle_ended(request: BattleRequest) -> void:
 func _choose(index: int = 0) -> void:
 	var room := owner as Room
 	room.hero.stop()
-	var record: SwappedRecordData = await screen.choose(records.open_to(GameState.hero_or_default().id), index)
-	if record == null:
+	var hero_id: StringName = GameState.hero_or_default().id
+	var open: Array[SwappedRecordData] = records.open_to(hero_id)
+	var best: int = GameState.challenges.read().best_turns(hero_id)
+	var hint: String = QueueUI.START_TEXT + ("\nO melhor: %d turnos." % best if best > 0 else "")
+	var last_foe: EnemyData = queue.stages[-1].source_for(hero_id)
+	var chosen: int = await screen.choose(open, last_foe.battle_sheet, hint, index)
+	if chosen == SwappedRecordsUI.CLOSED:
 		room.hero.resume()
 		return
-	var hero_id: StringName = GameState.hero_or_default().id
+	if chosen == open.size():
+		_follow(_new_run())
+		return
+	var record: SwappedRecordData = open[chosen]
 	await _say_once(record.talk_for(hero_id), record.talk_mark())
 	room.hero.stop()
-	var request := BattleRequest.new([record.enemy_for(hero_id)], room.scene_file_path, room.hero.global_position)
+	var request := _request_for(record.enemy_for(hero_id))
 	request.encounter_id = record.id
+	_start(request)
+
+
+func _new_run() -> QueueRun:
+	return QueueRun.new(queue, GameState.hero_or_default(), GameState.progress.snapshot(), GameState.CONFIG)
+
+
+# Antes da primeira luta, entre uma e outra, e no fim.
+func _follow(run: QueueRun) -> void:
+	var room := owner as Room
+	room.hero.stop()
+	if run.is_finished():
+		GameState.finish_queue(run.turns)
+	if not await queue_screen.ask(run, GameState.challenges.read().best_turns(GameState.hero_or_default().id)):
+		_choose(records.open_to(GameState.hero_or_default().id).size())
+		return
+	if run.is_lost:
+		run = _new_run()
+	var request := _request_for(run.next_enemy())
+	request.run = run
+	_start(request)
+
+
+func _request_for(foe: EnemyData) -> BattleRequest:
+	var room := owner as Room
+	var request := BattleRequest.new([foe], room.scene_file_path, room.hero.global_position)
 	request.stage = room.battle_stage
 	request.is_challenge = true
+	return request
+
+
+func _start(request: BattleRequest) -> void:
 	AudioBus.play(START_SOUND, 0.0, false)
 	start_battle.call(request)
 
