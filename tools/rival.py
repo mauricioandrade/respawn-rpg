@@ -8,6 +8,7 @@ from scipy import ndimage as nd
 AQUI=os.path.dirname(os.path.abspath(__file__)); RAIZ=os.path.join(AQUI,'..')
 HEROIS='binga dodo daniel gustavo serginho rael mauricio anderson pedro'.split()
 SOMBRA=np.array([[8,7,20],[24,18,48],[46,34,86],[76,58,128],[116,98,176],[172,164,224]],float)
+LONGA=(0,1,2,3,6,7,8,10,11,12,21,22)   # da folha longa do heroi para a longa dos inimigos
 BRASA=np.array([150,255,236],float)
 def sombra(im):
     """troca a cor pela rampa da sombra e deixa um fio de luz na beirada de cima"""
@@ -19,8 +20,9 @@ def sombra(im):
     beira=m&~dentro; o[beira,:3]=(34,112,128)   # contorno que brilha, para nao confundir com o heroi
     return Image.fromarray(o)
 def folha(heroi):
-    f=Image.open(f'{RAIZ}/assets/herois/{heroi}_batalha.png').convert('RGBA'); b=Image.new('RGBA',(128*6,96))
-    for i in range(6): b.paste(sombra(f.crop((i*128,0,i*128+128,96)).transpose(Image.FLIP_LEFT_RIGHT)),(i*128,0))
+    f=Image.open(f'{RAIZ}/assets/herois/{heroi}_batalha.png').convert('RGBA')
+    usados=LONGA if f.width==128*26 else range(6); b=Image.new('RGBA',(128*len(usados),96))
+    for j,i in enumerate(usados): b.paste(sombra(f.crop((i*128,0,i*128+128,96)).transpose(Image.FLIP_LEFT_RIGHT)),(j*128,0))
     return b
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(RAIZ,'assets')

@@ -31,6 +31,7 @@ O fundo é `scenes/ui/title_backdrop.tscn`: os nove de costas num salão de masm
 
 ## Folha de batalha
 Heróis (1152x96), virados para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano, 2 canalizando e 1 soltando a magia.
+Folha longa do herói (3328x96, 26 quadros), por enquanto só o Binga, de `tools/binga_luta.py`: 4 de guarda, 1 piscando, 3 de preparo, 2 de golpe, 2 de volta, 1 de dano, 4 canalizando, 2 soltando a magia, 4 de derrota e 3 de vitória. As armas forjadas têm a mesma folha, com o rastro na cor delas. O jogo reconhece a longa pela proporção.
 Inimigos (768x96), virados para a direita: só os 6 primeiros.
 
 ## Efeitos de batalha
@@ -103,7 +104,7 @@ Os chãos das salas, o Cogu (vendedor) e o fogo saem de `tools/regiao1.py`. O Lo
 
 As criaturas mitológicas (Minotauro Errante, Hidra da Água Morta e Dragão da Última Reserva) saem de `tools/mitologicos.py`, em quadros de 224x160 com o pé a 4 px da borda de baixo. A batalha e o mapa aceitam quadro de qualquer tamanho. O dragão tem também uma folha dormindo, de 2 quadros de 176x88, usada só no mapa.
 
-**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a de todos os inimigos comuns, dos gigantes, da Diretora e do Rei Demônio: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve aos rivais; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
+**Quadros dos inimigos** (`scenes/battle/frame_set.gd`): a folha longa tem 12 e é a de todos os inimigos comuns, dos gigantes, da Diretora e do Rei Demônio: 4 parado, 5 de ataque (2 de preparo, golpe, 2 de volta), 1 de dano e 2 de derrota. A curta tem 6 (2, 3 e 1) e ainda serve aos rivais dos heróis de folha curta; nela, quem perde é girado inteiro. O jogo reconhece a folha pela proporção. As poses do meio são misturadas no próprio desenho por `tools/quadros.py`, a partir das poses-chave de cada inimigo.
 
 Os inimigos da região 2 (Algoz do Corredor, Amortalhada e Carniçal da Cozinha) saem de `tools/inimigos_escola.py`, em 12 quadros de 192x144, junto com o Repetente antigo, que só aparece no final da escola do Dodo. O Condenado da Última Fila e o Olho do Exame, criatura opcional, saem de `tools/condenado_e_olho.py`. `tools/inimigos_regiao2.py` guarda só as peças que os outros geradores reaproveitam. A Diretora Espectral sai de `tools/diretora.py`, em 12 quadros de 248x188; na derrota ela some e sobra o vestido vazio.
 

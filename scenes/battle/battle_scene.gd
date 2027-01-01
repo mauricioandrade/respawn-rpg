@@ -214,6 +214,7 @@ func _run(events: Array[BattleEvent]) -> void:
 			await _teach()
 			_ui.menu.open()
 		Battle.Outcome.VICTORY:
+			_hero_unit.celebrate()
 			await _pause(_speak(BattleLines.Moment.VICTORY))
 			await _show_victory()
 			leave.call(battle.outcome)

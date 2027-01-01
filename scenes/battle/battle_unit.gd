@@ -11,6 +11,12 @@ const COMMON_WIDTH: int = 128
 ## Do pé do desenho até a borda de baixo do quadro.
 const FOOT_MARGIN: int = 4
 const CHANNEL_SECONDS: float = 0.09
+## Depois do golpe e da magia, antes de voltar.
+const FOLLOW_SECONDS: float = 0.2
+const SETTLE_SECONDS: float = 0.35
+## Vitória: a passagem para a pose e cada quadro dela.
+const CHEER_START_SECONDS: float = 0.16
+const CHEER_SECONDS: float = 0.2
 const DASH_SECONDS: float = 0.14
 const LUNGE: float = 1.1
 ## Distância entre os dois no golpe, para um não cobrir o outro.
@@ -54,7 +60,7 @@ var _motion: Tween
 func setup(sheet: Texture2D, faces_right: bool) -> void:
 	forward = 1.0 if faces_right else -1.0
 	_sprite.texture = sheet
-	_frames = FrameSet.of_enemy(sheet) if faces_right else FrameSet.of_hero()
+	_frames = FrameSet.of_enemy(sheet) if faces_right else FrameSet.of_hero(sheet)
 	_sprite.hframes = _frames.count
 	_sprite.offset = foot_offset(sheet)
 	_sprite.pixel_size = PIXEL_SIZE
@@ -116,7 +122,9 @@ func strike(effect: EffectData, target: BattleUnit) -> void:
 	_motion.tween_property(_sprite, "position:x", -0.45 * forward, effect.hit_time - dash)
 	_motion.tween_callback(_pose.bind(_frames.strike))
 	_motion.tween_method(_dash.bind(_sprite.position, step, effect.leap), 0.0, 1.0, dash)
-	_motion.tween_interval(0.2)
+	if not _frames.follow.is_empty():
+		_motion.tween_callback(_play.bind(_frames.follow, FOLLOW_SECONDS))
+	_motion.tween_interval(FOLLOW_SECONDS)
 	_motion.tween_callback(_play.bind(_frames.recover, RECOVER_SECONDS))
 	_motion.tween_property(_sprite, "position", Vector3.ZERO, RECOVER_SECONDS)
 	_motion.tween_callback(_rest)
@@ -131,7 +139,9 @@ func cast(release_time: float) -> void:
 	_motion.tween_interval(release_time)
 	_motion.tween_callback(_pose.bind(_frames.release))
 	_motion.tween_property(_sprite, "position:x", 0.35 * forward, 0.07)
-	_motion.tween_interval(0.35)
+	if not _frames.settle.is_empty():
+		_motion.tween_callback(_play.bind(_frames.settle, SETTLE_SECONDS))
+	_motion.tween_interval(SETTLE_SECONDS)
 	_motion.tween_property(_sprite, "position:x", 0.0, 0.15)
 	_motion.tween_callback(_rest)
 
@@ -144,6 +154,17 @@ func hurt(is_big: bool = false) -> void:
 	_motion.tween_property(_sprite, "modulate", _tint, 0.12)
 	_motion.tween_property(_sprite, "position:x", 0.0, HURT_SECONDS - 0.19)
 	_motion.tween_callback(_rest)
+
+
+## Fim de luta ganha. Quem não tem a pose desenhada continua em guarda.
+func celebrate() -> void:
+	if _frames.victory.is_empty():
+		return
+	_start_motion()
+	_sprite.modulate = _tint
+	_pose(_frames.victory[0])
+	_motion.tween_property(_sprite, "position", Vector3.ZERO, CHEER_START_SECONDS)
+	_motion.tween_callback(_repeat.bind(_frames.victory.slice(1), CHEER_SECONDS))
 
 
 ## Some no chão. Os avisos continuam no lugar da cabeça.
@@ -205,7 +226,7 @@ func fall(vanishes: bool) -> void:
 	_clear_statuses()
 	_start_motion()
 	if not _frames.defeat.is_empty():
-		await _collapse()
+		await _collapse(vanishes)
 		return
 	vanishing.emit()
 	_pose(_frames.hurt)
@@ -216,12 +237,16 @@ func fall(vanishes: bool) -> void:
 	await _motion.finished
 
 
-# Queda desenhada: fica um instante no chão e some rente a ele.
-func _collapse() -> void:
+# Queda desenhada: fica um instante no chão e, se for inimigo, some rente a ele.
+func _collapse(vanishes: bool) -> void:
 	var seconds: float = DEFEAT_FRAME_SECONDS * _frames.defeat.size()
 	_play(_frames.defeat, seconds)
+	_sprite.modulate = _tint
 	_motion.tween_property(_sprite, "position", Vector3.ZERO, seconds)
 	_motion.tween_interval(DEFEAT_REST_SECONDS)
+	if not vanishes:
+		await _motion.finished
+		return
 	_motion.tween_callback(vanishing.emit)
 	_motion.tween_interval(SMOKE_SECONDS)
 	_motion.tween_property(_sprite, "scale", Vector3(1.0, 0.02, 1.0), VANISH_SECONDS)

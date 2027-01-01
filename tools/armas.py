@@ -72,11 +72,13 @@ def arma(who,k,t=48):
     if who=='daniel': c.g=(0,0,2); book(c,m/2,m/2)
     return c.out()
 def folhas(who,k):
-    AGORA[0]=k; b=Image.new('RGBA',(1152,96)); [b.paste(H.battle(who,i),(i*128,0)) for i in range(9)]
+    AGORA[0]=k; b=None
+    if who not in H.LONGA: b=Image.new('RGBA',(1152,96)); [b.paste(H.battle(who,i),(i*128,0)) for i in range(9)]
     return H.sheet(lambda v,i:H.walk(who,v,i)),b
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     os.makedirs(f'{saida}/armas',exist_ok=True)
     for who in H.SKN:
         for k in CAMINHOS[1:]:
-            arma(who,k).save(f'{saida}/armas/{who}_{k}.png'); mapa,luta=folhas(who,k); mapa.save(f'{saida}/herois/{who}_{k}.png'); luta.save(f'{saida}/herois/{who}_{k}_batalha.png')
+            arma(who,k).save(f'{saida}/armas/{who}_{k}.png'); mapa,luta=folhas(who,k); mapa.save(f'{saida}/herois/{who}_{k}.png')
+            if luta: luta.save(f'{saida}/herois/{who}_{k}_batalha.png')

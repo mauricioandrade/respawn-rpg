@@ -103,3 +103,51 @@ func test_heavy_moves_bring_the_camera_closer() -> void:
 				for move: EnemyMoveData in resource.moves:
 					if move.is_heavy and move.effect != null:
 						assert_gt(move.effect.zoom, 0.0, "%s: %s" % [file, move.display_name])
+
+
+func _hero(sheet: Texture2D) -> BattleUnit:
+	var unit := BattleUnit.new()
+	add_child_autofree(unit)
+	unit.setup(sheet, false)
+	return unit
+
+
+func test_every_hero_sheet_matches_its_frame_set() -> void:
+	for folder: String in ["res://data/heroes/", "res://data/forge/paths/"]:
+		for file: String in ResourceLoader.list_directory(folder):
+			var resource: Resource = load(folder + file)
+			if resource is HeroData or resource is WeaponPathData:
+				var sheet: Texture2D = resource.battle_sheet
+				assert_eq(Vector2i(sheet.get_size()), Vector2i(128 * FrameSet.of_hero(sheet).count, 96), file)
+
+
+func test_the_forged_weapons_keep_the_frames_of_the_hero() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/heroes"):
+		var hero: HeroData = load("res://data/heroes/" + file) as HeroData
+		if hero == null:
+			continue
+		for path: String in ["furia", "guarda", "oficio"]:
+			var weapon: WeaponPathData = load("res://data/forge/paths/%s_%s.tres" % [hero.id, path])
+			assert_eq(weapon.battle_sheet.get_width(), hero.battle_sheet.get_width(), weapon.resource_path)
+
+
+func test_the_hero_with_a_long_sheet_falls_and_stays_on_the_floor() -> void:
+	var unit := _hero(load("res://assets/herois/binga_batalha.png"))
+	watch_signals(unit)
+	await unit.fall(false)
+	var sprite: Sprite3D = unit.get_child(0)
+	assert_eq(sprite.frame, 22)
+	assert_eq(sprite.rotation.z, 0.0)
+	assert_true(unit.visible)
+	assert_signal_not_emitted(unit, "vanishing")
+
+
+func test_the_hero_cheers_when_there_is_a_pose_for_it() -> void:
+	var unit := _hero(load("res://assets/herois/binga_batalha.png"))
+	unit.celebrate()
+	await wait_seconds(0.5)
+	assert_has([24, 25], unit.get_child(0).frame)
+	var other := _hero(load("res://assets/herois/dodo_batalha.png"))
+	other.celebrate()
+	await wait_seconds(0.3)
+	assert_has([0, 1], other.get_child(0).frame)
