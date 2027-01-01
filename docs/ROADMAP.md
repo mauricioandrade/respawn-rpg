@@ -88,6 +88,7 @@ A lista completa, com o motivo de cada item, está em `MELHORIAS.md`.
 - [ ] **12. Mecânica.**
   - [x] **12a. Luta em 2x,** nas opções. Só os golpes aceleram.
   - [x] **12b. "No Ponto",** o botão na hora do golpe. O desenho está em `NO_PONTO.md`.
+  - [x] **12c. Livro de criaturas,** na fogueira e no título, com 50 páginas (ver `LIVRO_DE_CRIATURAS.md`).
 
 ## Primeiro prompt para o Claude Code
 ```

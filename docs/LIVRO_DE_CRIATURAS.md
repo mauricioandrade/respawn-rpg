@@ -1,6 +1,6 @@
 # Livro de Criaturas
 
-**Aprovado em 01/01/2027: um comentário por criatura, e golpes vistos aparecem antes de vencer.** É a M3 do `MELHORIAS.md`.
+**Feito em 01/01/2027: um comentário por criatura, e golpes vistos aparecem antes de vencer.** É a M3 do `MELHORIAS.md`.
 
 ## Em uma frase
 Cada inimigo vencido ganha uma página com desenho, golpes, pontos fracos, material e o comentário de um herói.
@@ -58,7 +58,7 @@ Quem não tem nada disso fica sem essa linha.
 - O Rival e o Rei têm uma versão por herói, mas ocupam uma página cada. O desenho é o da última versão vencida.
 
 ## Quem já tem save
-Chefe vencido não volta, então um livro vazio nunca ficaria completo numa campanha antiga. Ao carregar o save, o livro se enche com as lutas que ele já guarda como vencidas.
+Chefe vencido não volta, então um livro vazio nunca ficaria completo numa campanha antiga. Ao abrir o jogo, o livro se enche com as lutas que ele já guarda como vencidas.
 
 ## O comentário dos heróis
 **A. Um comentário por criatura, de um herói fixo (recomendado).** São 50 falas, umas cinco ou seis por herói. O herói é o que combina mais com a criatura, e o general fica com o dono dele.

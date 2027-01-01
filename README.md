@@ -52,12 +52,13 @@ Nove trabalhadores brasileiros morrem de jeitos ridículos. Um Deus sem paciênc
 - Criaturas opcionais em todas as regiões, para quem quiser desafio
 - 19 finais: dois por herói e um verdadeiro, para quem zerar com todos
 - 20 conquistas e nove lembranças da Terra, que mudam o jeito de lutar
+- Um livro com 50 criaturas, que se enche com o que você enfrenta e vale para todos os heróis
 - Música, sons e arte feitos para o jogo, gerados por código em `tools/`
 
 ## O que pode melhorar
 - **Dificuldade:** foi acertada com um jogador simulado. Falta ajustar com o que as pessoas que testam contarem.
 - **Visual:** céu e luz próprios de cada região, heróis com mais quadros de animação, câmera que participa da luta e ícones no menu de batalha.
-- **Mecânica:** apertar o botão na hora do golpe, luta em 2x, livro de criaturas e desafios para quem já zerou.
+- **Mecânica:** apertar o botão na hora do golpe, luta em 2x e desafios para quem já zerou.
 
 São propostas, ainda sem data. Os detalhes estão em [O que pode melhorar](docs/MELHORIAS.md), e o que já foi feito, no [roadmap](docs/ROADMAP.md).
 

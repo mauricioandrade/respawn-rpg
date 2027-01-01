@@ -265,5 +265,16 @@ Vinte, iguais para todos os heróis e guardadas em `user://conquistas.json`, for
 
 Conquista nova é um `.tres` em `data/achievements/`, posto na `lista.tres`, com um desenho de `tools/conquistas.py`.
 
+## Livro de criaturas
+Cinquenta páginas: 39 criaturas, os nove generais, o Rival e o Rei Demônio. Abre na fogueira e no título, em "Criaturas". É do jogador, e não da campanha: fica em `user://criaturas.json`.
+
+- **Nunca enfrentou:** o quadradinho mostra só "?".
+- **Enfrentou e não venceu:** silhueta, nome e os golpes que já viu.
+- **Venceu:** texto, nível, todos os golpes, pontos fracos, material da forja e o comentário de um herói.
+
+Uma campanha enche 42 páginas; as outras oito são os generais dos outros heróis. Saves e finais antigos também contam. O livro não dá bônus.
+
+Criatura nova pede também um `.tres` em `data/bestiary/`, posto no `livro.tres`, com um desenho de `tools/bestiario.py`. O plano está em `LIVRO_DE_CRIATURAS.md`, e os textos, em `BESTIARIO.md`.
+
 ## Fora do escopo
 Grupo jogável, multiplayer, mundo aberto, criação de itens, personagens modelados em 3D, câmera livre, dublagem, mobile.
