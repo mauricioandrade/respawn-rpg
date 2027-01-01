@@ -46,6 +46,7 @@ python3 lembrancas.py
 python3 recados.py
 python3 loja.py
 python3 materiais.py
+python3 bestiario.py
 python3 arvore.py
 python3 habilidades.py
 python3 abertura.py
