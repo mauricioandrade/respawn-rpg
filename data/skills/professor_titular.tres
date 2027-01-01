@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/professor_titular.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/professor_titular.tres" id="fx_professor_titular"]
 [ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
@@ -14,6 +15,7 @@ spares_gauge = true
 script = ExtResource("1")
 id = &"professor_titular"
 display_name = "Professor Titular"
+icon = ExtResource("icon")
 description = "Por 2 turnos, nada gasta Autoridade."
 is_once_per_battle = true
 drink = SubResource("drink")

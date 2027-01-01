@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/coquetel_cmyk.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/coquetel_cmyk.tres" id="fx_coquetel_cmyk"]
 [ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
@@ -26,6 +27,7 @@ heal_ratio = 0.04
 script = ExtResource("1")
 id = &"coquetel_cmyk"
 display_name = "Coquetel CMYK"
+icon = ExtResource("icon")
 description = "Bebe as três, fora das Doses."
 is_once_per_battle = true
 magic_cost = 8

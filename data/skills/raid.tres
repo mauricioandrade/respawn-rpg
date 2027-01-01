@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/raid.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/raid.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
@@ -25,6 +26,7 @@ effect = ExtResource("fx_espirito")
 script = ExtResource("1")
 id = &"raid"
 display_name = "Raid"
+icon = ExtResource("icon")
 description = "Completa os espíritos, e todos atacam já."
 magic_cost = 30
 summon_strength = 1.0

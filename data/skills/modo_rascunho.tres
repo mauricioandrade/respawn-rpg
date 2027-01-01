@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/modo_rascunho.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/rascunho_vermelho.tres" id="fx_rascunho_vermelho"]
 [ext_resource type="Resource" path="res://data/skills/rascunho_vermelho.tres" id="rascunho_vermelho"]
@@ -10,6 +11,7 @@
 script = ExtResource("1")
 id = &"modo_rascunho"
 display_name = "Modo Rascunho"
+icon = ExtResource("icon")
 description = "Fórmulas mais fracas, por metade da tinta."
 variants = Array[ExtResource("1")]([ExtResource("rascunho_vermelho"), ExtResource("rascunho_azul"), ExtResource("rascunho_verde")])
 effect = ExtResource("fx_rascunho_vermelho")

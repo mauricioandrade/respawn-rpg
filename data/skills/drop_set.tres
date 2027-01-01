@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/drop_set.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/drop_set.tres" id="fx"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"drop_set"
 display_name = "Drop Set"
+icon = ExtResource("icon")
 description = "Última carta 3 vezes, cada vez mais fraca."
 scope = 1
 magic_cost = 12

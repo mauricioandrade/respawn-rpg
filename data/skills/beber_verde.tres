@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_beber_verde.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/beber_verde.tres" id="fx_beber_verde"]
 [ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
@@ -14,6 +15,7 @@ heal_ratio = 0.04
 script = ExtResource("1")
 id = &"beber_verde"
 display_name = "Beber"
+icon = ExtResource("icon")
 description = "Cura 4% da vida por 3 turnos."
 effect = ExtResource("fx_beber_verde")
 drink = SubResource("drink")

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_superset.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/superset.tres" id="fx_superset"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"superset"
 display_name = "Superset"
+icon = ExtResource("icon")
 description = "A carta e a próxima, a 80% da força."
 scope = 1
 magic_cost = 9

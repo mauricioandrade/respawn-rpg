@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/black_friday.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/black_friday.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_data"]
@@ -14,6 +15,7 @@ taken_multiplier = 1.3
 script = ExtResource("1")
 id = &"black_friday"
 display_name = "Black Friday"
+icon = ExtResource("icon")
 description = "Latas. Todos sofrem +30%."
 scope = 2
 magic_cost = 9

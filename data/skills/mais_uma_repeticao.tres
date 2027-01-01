@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_mais_uma.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/mais_uma_repeticao.tres" id="fx_mais_uma_repeticao"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"mais_uma_repeticao"
 display_name = "Mais Uma!"
+icon = ExtResource("icon")
 description = "Joga de novo a última carta."
 scope = 1
 magic_cost = 9

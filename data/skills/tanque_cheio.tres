@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/binga_tanque.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/tanque_cheio.tres" id="fx_tanque_cheio"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"tanque_cheio"
 display_name = "Tanque Cheio"
+icon = ExtResource("icon")
 description = "Explode todos os Encharcados."
 scope = 2
 magic_cost = 12

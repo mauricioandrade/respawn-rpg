@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/ducha_gratis.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/ducha_gratis.tres" id="fx_ducha_gratis"]
 [ext_resource type="Script" path="res://core/combat/barrier_data.gd" id="barrier_data"]
@@ -16,6 +17,7 @@ applied_status = &"encharcado"
 script = ExtResource("1")
 id = &"ducha_gratis"
 display_name = "Ducha Grátis"
+icon = ExtResource("icon")
 description = "Barreira que queima e encharca."
 magic_cost = 12
 effect = ExtResource("fx_ducha_gratis")

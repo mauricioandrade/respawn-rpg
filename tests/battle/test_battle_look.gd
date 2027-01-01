@@ -1,5 +1,5 @@
 extends GutTest
-## Câmera da luta.
+## Câmera da luta, desenho das habilidades no menu e símbolos dos golpes.
 
 const PATH: String = "user://test_camera.json"
 const FAR := Vector3(-6.0, 0.0, 0.0)
@@ -55,6 +55,44 @@ func test_the_camera_stays_still_when_turned_off() -> void:
 	assert_almost_eq(camera.fov, 26.0, 0.001)
 	assert_eq(camera.position, Vector3.ZERO)
 	assert_eq(camera.h_offset, 0.0)
+
+
+func test_every_skill_has_an_icon_that_fits_the_box() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/skills"):
+		var skill: SkillData = load("res://data/skills/" + file)
+		assert_not_null(skill.icon, file)
+		if skill.icon != null:
+			assert_eq(skill.icon.get_size(), Vector2(24, 24), file)
+
+
+func test_skills_of_the_same_hero_do_not_share_icons() -> void:
+	for file: String in ResourceLoader.list_directory("res://data/heroes"):
+		if not file.ends_with("_batalha.tres"):
+			continue
+		var data: HeroBattleData = load("res://data/heroes/" + file)
+		var seen: Array[Texture2D] = []
+		for skill: SkillData in data.skills:
+			assert_does_not_have(seen, skill.icon, "%s: %s" % [file, skill.display_name])
+			seen.append(skill.icon)
+
+
+func test_each_move_shows_what_to_expect() -> void:
+	var move := EnemyMoveData.new()
+	move.power = 10.0
+	assert_eq(move.kind(), EnemyMoveData.Kind.STRIKE)
+	move.magic_drain = 5
+	assert_eq(move.kind(), EnemyMoveData.Kind.HEX)
+	move.is_heavy = true
+	assert_eq(move.kind(), EnemyMoveData.Kind.HEAVY)
+	move.concentration = 0.2
+	assert_eq(move.kind(), EnemyMoveData.Kind.SPELL)
+	var help := EnemyMoveData.new()
+	help.heal_ratio = 0.2
+	assert_eq(help.kind(), EnemyMoveData.Kind.SUPPORT)
+
+
+func test_the_symbol_sheet_has_one_for_each_kind() -> void:
+	assert_eq(EnemyPlate.SYMBOLS.get_width(), roundi(EnemyPlate.SYMBOL) * EnemyMoveData.Kind.size())
 
 
 func test_heavy_moves_bring_the_camera_closer() -> void:

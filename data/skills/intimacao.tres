@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_intimacao.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/intimacao.tres" id="fx_intimacao"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse"]
@@ -14,6 +15,7 @@ punish_marks = 3
 script = ExtResource("1")
 id = &"intimacao"
 display_name = "Intimação"
+icon = ExtResource("icon")
 description = "Se ele bater, sofre dano e +3 anos."
 scope = 1
 magic_cost = 5

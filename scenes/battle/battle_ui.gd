@@ -42,6 +42,8 @@ var _balloon := SpeechBalloon.new()
 @onready var _message_box: Control = $Screen/MessageBox
 @onready var _hero_name: Label = $Screen/HeroName
 @onready var _description: Label = $Screen/Description
+@onready var _icon_box: Control = $Screen/IconBox
+@onready var _icon: TextureRect = $Screen/IconBox/Icon
 @onready var _ending: Control = $Screen/Ending
 @onready var _ending_title: Label = $Screen/Ending/Title
 @onready var _ending_text: Label = $Screen/Ending/Text
@@ -59,6 +61,7 @@ func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorD
 	status.setup(battle.hero, hero_data.accent)
 	menu.setup(battle, ground)
 	menu.description_changed.connect(func(text: String) -> void: _description.text = text)
+	menu.icon_changed.connect(_show_icon)
 	menu.target_pointed.connect(_point_at)
 	for enemy: BattleEnemy in battle.enemies:
 		var plate := EnemyPlate.new()
@@ -68,6 +71,11 @@ func setup(hero_data: HeroData, battle: Battle, camera: Camera3D, ground: FloorD
 		var full: String = enemy.data.display_name
 		plate.show_name(full if battle.enemies.size() == 1 else full.get_slice(" ", 0))
 		_plates.append(plate)
+
+
+func _show_icon(icon: Texture2D) -> void:
+	_icon_box.visible = icon != null
+	_icon.texture = icon
 
 
 func plate(index: int) -> EnemyPlate:

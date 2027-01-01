@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_pena_maxima.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/pena_maxima.tres" id="fx_pena_maxima"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"pena_maxima"
 display_name = "Pena Máxima"
+icon = ExtResource("icon")
 description = "Gasta 10 anos. Derruba quem tem meia vida."
 scope = 1
 magic_cost = 5

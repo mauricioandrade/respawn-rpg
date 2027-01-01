@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/incorporar.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/incorporar.tres" id="fx_incorporar"]
 [ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
@@ -14,6 +15,7 @@ hit_multiplier = 1.5
 script = ExtResource("1")
 id = &"incorporar"
 display_name = "Incorporar"
+icon = ExtResource("icon")
 description = "1 espírito vira +50% de dano. Não gasta ação."
 magic_cost = 4
 is_free = true

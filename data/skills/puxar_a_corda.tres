@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_corda.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/puxar_a_corda.tres" id="fx_puxar_a_corda"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"puxar_a_corda"
 display_name = "Puxar a Corda"
+icon = ExtResource("icon")
 description = "Rotação no máximo. Recebe mais 5% de dano no turno."
 gauge_gain = 3
 exposure = 0.05

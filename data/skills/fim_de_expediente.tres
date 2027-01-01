@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/fim_de_expediente.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/fim_de_expediente.tres" id="fx_fim_de_expediente"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"fim_de_expediente"
 display_name = "Fim de Expediente"
+icon = ExtResource("icon")
 description = "Escapa de tudo. Enche as latas."
 is_once_per_battle = true
 magic_cost = 8

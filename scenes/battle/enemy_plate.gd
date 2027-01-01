@@ -10,6 +10,11 @@ const BAR_TOP: float = 10.0
 const INTENT_TOP: float = 18.0
 const FOCUS_STEP: float = 4.0
 const MARKS_RISE: float = 13.0
+## Um símbolo de 9x9 para cada EnemyMoveData.Kind, antes do nome do golpe.
+const SYMBOLS: Texture2D = preload("res://assets/habilidades/golpes.png")
+const SYMBOL: float = 9.0
+const SYMBOL_ROOM: float = 11.0
+const NO_SYMBOL: int = -1
 const NORMAL := Color("f6f8ff")
 const BACKDROP := Color(0.047, 0.039, 0.086, 0.72)
 const HEAVY := Color("ff8d5a")
@@ -34,6 +39,7 @@ var bar_width: float = WIDTH:
 var _ratio: float = 1.0
 # Quanto falta para a magia falhar. Negativo: não está preparando nenhuma.
 var _concentration: float = -1.0
+var _symbol: int = NO_SYMBOL
 var _name := Label.new()
 var _label := Label.new()
 var _marks := Label.new()
@@ -66,19 +72,32 @@ func show_intent(move: EnemyMoveData, extra_hits: int = 0, can_break: bool = fal
 	_label.text = "! %s !" % text if move.is_heavy else text
 	var color: Color = SPELL if move.is_spell() else NORMAL
 	_label.add_theme_color_override("font_color", HEAVY if move.is_heavy and not move.is_spell() else color)
+	_show_symbol(move.kind())
 	set_concentration(1.0 if can_break else -1.0)
 
 
 ## O golpe anunciado não vai mais sair neste turno.
 func block_intent() -> void:
 	_label.text = "Sem ação"
+	_show_symbol(NO_SYMBOL)
 	set_concentration(-1.0)
 	_label.add_theme_color_override("font_color", BLOCKED)
 
 
 func clear_intent() -> void:
 	_label.text = ""
+	_show_symbol(NO_SYMBOL)
 	set_concentration(-1.0)
+
+
+# O texto anda para a direita, e o conjunto continua no meio.
+func _show_symbol(symbol: int) -> void:
+	_symbol = symbol
+	_label.position.x = (size.x - TEXT_WIDTH + _symbol_room()) / 2.0
+
+
+func _symbol_room() -> float:
+	return SYMBOL_ROOM if _symbol != NO_SYMBOL else 0.0
 
 
 ## Marcas que o herói deixou nele, acima do nome.
@@ -101,7 +120,7 @@ func set_life(ratio: float) -> void:
 
 ## Largura do texto mais comprido da placa: o nome dele ou o golpe.
 func text_width() -> float:
-	return maxf(_width_of(_name), _width_of(_label) if _label.text != "" else 0.0)
+	return maxf(_width_of(_name), _width_of(_label) + _symbol_room() if _label.text != "" else 0.0)
 
 
 ## Quanto a placa ocupa acima do nome.
@@ -133,6 +152,10 @@ func _draw() -> void:
 		focus = focus.grow(-1.0)
 		focus.size.x = ceilf(focus.size.x * _concentration)
 		draw_rect(focus, SPELL)
+	if _symbol != NO_SYMBOL:
+		var left: float = floorf((size.x - _width_of(_label) - _symbol_room()) / 2.0) + 3.0
+		var piece := Rect2(_symbol * SYMBOL, 0.0, SYMBOL, SYMBOL)
+		draw_texture_rect_region(SYMBOLS, Rect2(left, _label.position.y - 1.0, SYMBOL, SYMBOL), piece)
 	if is_targeted:
 		for i: int in 7:
 			draw_rect(Rect2(size.x / 2.0 - 7.0 + i, bottom + 1.0 + i, 14.0 - i * 2.0, 1.0), INK)

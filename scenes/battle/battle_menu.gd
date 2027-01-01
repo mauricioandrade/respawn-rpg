@@ -5,6 +5,8 @@ extends Control
 signal action_chosen(action: BattleAction)
 signal target_pointed(index: int)
 signal description_changed(text: String)
+## Desenho da habilidade apontada, ou null.
+signal icon_changed(icon: Texture2D)
 
 const ROW: int = 11
 ## Com o óleo no chão são seis opções, e elas se apertam para caber no painel.
@@ -32,6 +34,7 @@ class Option:
 	var target: int = NO_TARGET
 	## Cor do texto quando não está escolhida.
 	var color: Color = MUTED
+	var icon: Texture2D
 
 	func _init(text: String, details: String, action: Callable, enabled: bool = true) -> void:
 		label = text
@@ -62,6 +65,7 @@ func close() -> void:
 	hide()
 	target_pointed.emit(NO_TARGET)
 	description_changed.emit("")
+	icon_changed.emit(null)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -101,6 +105,7 @@ func _show_root() -> void:
 		Option.new("Defender", "Recebe menos da metade do dano neste turno." if can_defend else BANNED, _choose.bind(BattleAction.defend()), can_defend),
 		Option.new("Fugir", flee_text, _choose.bind(BattleAction.flee()), can_flee),
 	]
+	options[0].icon = attack.icon
 	# Só aparece com óleo no chão, e por último, para as outras não mudarem de lugar.
 	if _battle.is_valid(BattleAction.light()):
 		var light_text: String = _ground.light_description % _ground.burn_turns
@@ -145,8 +150,14 @@ func _show_skills() -> void:
 			details = "Jogue uma carta antes."
 		elif skill.marks_needed > 0 and _battle.hero.can_pay(skill) and not is_ready:
 			details = "Precisa de alguém com %d de %s." % [skill.marks_needed, _battle.hero.data.marks.display_name]
-		options.append(Option.new(skill.display_name, details, _pick_skill.bind(skill), is_ready))
+		options.append(_skill_option(skill, details, is_ready))
 	_show_options(options, _show_root)
+
+
+func _skill_option(skill: SkillData, details: String, is_ready: bool) -> Option:
+	var option := Option.new(skill.display_name, details, _pick_skill.bind(skill), is_ready)
+	option.icon = skill.icon
+	return option
 
 
 func _is_ready(skill: SkillData) -> bool:
@@ -157,7 +168,7 @@ func _show_variants(skill: SkillData) -> void:
 	var options: Array[Option] = []
 	for variant: SkillData in skill.variants:
 		var details: String = SkillText.describe(variant, _battle.hero.data)
-		options.append(Option.new(variant.display_name, details, _pick_skill.bind(variant), _is_ready(variant)))
+		options.append(_skill_option(variant, details, _is_ready(variant)))
 	_show_options(options, _show_skills)
 
 
@@ -186,6 +197,7 @@ func _show_cards(skill: SkillData) -> void:
 			pick = _pick_target.bind(skill, place, not hits_all)
 		var option := Option.new(text, details, pick)
 		option.color = card.color
+		option.icon = card.skill.icon
 		options.append(option)
 	_show_options(options, _show_root)
 
@@ -242,6 +254,7 @@ func _pick_target(skill: SkillData, card: int, needs_target: bool) -> void:
 		var text: String = TARGET_TEXT % [_battle.enemies[target].data.display_name, _target_text(skill, target)]
 		var option := Option.new(short_name, text, _choose.bind(action), _battle.is_valid(action))
 		option.target = target
+		option.icon = skill.icon
 		options.append(option)
 	_show_options(options, _show_root)
 
@@ -303,6 +316,7 @@ func _select(index: int) -> void:
 		var color: Color = GOLD_LIGHT if i == index else _options[i].color
 		_labels[i].add_theme_color_override("font_color", color if _options[i].is_enabled else DISABLED)
 	description_changed.emit(_options[index].description)
+	icon_changed.emit(_options[index].icon)
 	target_pointed.emit(_options[index].target)
 
 

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/o_fiador_fugiu.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/o_fiador_fugiu.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/barrier_data.gd" id="barrier_data"]
@@ -15,6 +16,7 @@ gauge_per_life = 1.0
 script = ExtResource("1")
 id = &"o_fiador_fugiu"
 display_name = "O Fiador Fugiu"
+icon = ExtResource("icon")
 description = "2 turnos de Fiador. Próxima flecha forte."
 magic_cost = 12
 gauge_gain = 30

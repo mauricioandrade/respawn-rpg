@@ -26,6 +26,8 @@ enum CardUse {
 @export var id: StringName
 @export var display_name: String
 @export_multiline var description: String
+## Desenho de 24x24 que o menu da luta mostra.
+@export var icon: Texture2D
 ## Quem recebe a habilidade.
 @export var scope: Scope = Scope.HERO
 ## Jeitos de usar, como beber ou arremessar. Com eles, a habilidade só abre a escolha.

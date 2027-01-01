@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/formula_azul.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/beber_azul.tres" id="fx_beber_azul"]
 [ext_resource type="Resource" path="res://data/skills/beber_azul.tres" id="beber_azul"]
@@ -9,6 +10,7 @@
 script = ExtResource("1")
 id = &"formula_azul"
 display_name = "Fórmula Azul"
+icon = ExtResource("icon")
 description = "Beba: defesa. Arremesse: enfraquece."
 effect = ExtResource("fx_beber_azul")
 variants = Array[ExtResource("1")]([ExtResource("beber_azul"), ExtResource("arremessar_azul")])

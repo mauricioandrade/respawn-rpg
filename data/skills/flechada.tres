@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_flechada.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/flechada.tres" id="fx_flechada"]
 [ext_resource type="Resource" path="res://data/effects/flecha_torta.tres" id="fx_flecha_torta"]
@@ -8,6 +9,7 @@
 script = ExtResource("1")
 id = &"flechada"
 display_name = "Flechada"
+icon = ExtResource("icon")
 description = "Segue a mira e abate 12 da Dívida."
 scope = 1
 power = 36.0

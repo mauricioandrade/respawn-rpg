@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/lote_vencido.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/lote_vencido.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_data"]
@@ -14,6 +15,7 @@ attack_ratio_per_turn = 0.25
 script = ExtResource("1")
 id = &"lote_vencido"
 display_name = "Lote Vencido"
+icon = ExtResource("icon")
 description = "Latas e veneno em todos."
 scope = 2
 magic_cost = 6

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_azul.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/baralho_viciado.tres" id="fx_baralho_viciado"]
 [ext_resource type="Resource" path="res://data/cards/azul.tres" id="card"]
@@ -8,6 +9,7 @@
 script = ExtResource("1")
 id = &"viciar_azul"
 display_name = "Azul"
+icon = ExtResource("icon")
 description = "A mão vira toda azul."
 is_free = true
 magic_cost = 10

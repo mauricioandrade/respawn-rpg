@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/mauricio_sentenca.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/sentenca.tres" id="fx_sentenca"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"sentenca"
 display_name = "Sentença"
+icon = ExtResource("icon")
 description = "Gasta a Pena: cada ano aumenta o dano."
 scope = 1
 magic_cost = 5

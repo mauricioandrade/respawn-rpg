@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/pedro_marcada.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/carta_marcada.tres" id="fx_carta_marcada"]
 [ext_resource type="Resource" path="res://data/skills/marcar_vermelha.tres" id="marcar_vermelha"]
@@ -10,6 +11,7 @@
 script = ExtResource("1")
 id = &"carta_marcada"
 display_name = "Carta Marcada"
+icon = ExtResource("icon")
 description = "Escolhe a próxima carta. Não gasta ação."
 is_free = true
 magic_cost = 3

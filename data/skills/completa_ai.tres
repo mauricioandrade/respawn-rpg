@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/completa_ai.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/completa_ai.tres" id="fx_completa_ai"]
 [ext_resource type="Resource" path="res://data/effects/vapor.tres" id="fx_vapor"]
@@ -8,6 +9,7 @@
 script = ExtResource("1")
 id = &"completa_ai"
 display_name = "Completa Aí"
+icon = ExtResource("icon")
 description = "Dobra em quem está Encharcado."
 scope = 1
 is_once_per_battle = true

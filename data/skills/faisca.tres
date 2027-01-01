@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/binga_faisca.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/faisca.tres" id="fx_faisca"]
 [ext_resource type="Resource" path="res://data/effects/vapor.tres" id="fx_vapor"]
@@ -8,6 +9,7 @@
 script = ExtResource("1")
 id = &"faisca"
 display_name = "Faísca"
+icon = ExtResource("icon")
 description = "Dobro em alvo Encharcado."
 scope = 1
 magic_cost = 8

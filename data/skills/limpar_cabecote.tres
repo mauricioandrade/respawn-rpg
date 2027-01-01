@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/limpar_cabecote.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/limpar_cabecote.tres" id="fx_limpar_cabecote"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"limpar_cabecote"
 display_name = "Limpar Cabeçote"
+icon = ExtResource("icon")
 description = "Vira tinta o que bebeu. Não gasta ação."
 is_free = true
 magic_cost = 4

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/jogar_carta.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/puxar_carta.tres" id="fx_puxar_carta"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"jogar_carta"
 display_name = "Jogar Carta"
+icon = ExtResource("icon")
 description = "3 iguais: em dobro. 3 cores: acerta todos."
 scope = 1
 card_use = 1

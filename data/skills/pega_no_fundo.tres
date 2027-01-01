@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_fundo.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/pega_no_fundo.tres" id="fx_pega_no_fundo"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"pega_no_fundo"
 display_name = "Pega no Fundo"
+icon = ExtResource("icon")
 description = "Ganha 2 latas e se esconde: cada lata protege mais."
 gauge_gain = 2
 evasion = 0.35

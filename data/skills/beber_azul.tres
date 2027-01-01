@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/formula_azul.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/beber_azul.tres" id="fx_beber_azul"]
 [ext_resource type="Script" path="res://core/combat/drink_data.gd" id="drink_script"]
@@ -14,6 +15,7 @@ defense_multiplier = 1.4
 script = ExtResource("1")
 id = &"beber_azul"
 display_name = "Beber"
+icon = ExtResource("icon")
 description = "Defesa +40% por 3 turnos."
 effect = ExtResource("fx_beber_azul")
 drink = SubResource("drink")

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_beber_verde.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/arremessar_verde.tres" id="fx_arremessar_verde"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
@@ -14,6 +15,7 @@ attack_ratio_per_turn = 0.2
 script = ExtResource("1")
 id = &"arremessar_verde"
 display_name = "Arremessar"
+icon = ExtResource("icon")
 description = "Veneno: tira vida por 3 turnos."
 scope = 1
 power = 26.0

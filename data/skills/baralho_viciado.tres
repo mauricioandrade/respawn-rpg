@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/baralho_viciado.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/baralho_viciado.tres" id="fx_baralho_viciado"]
 [ext_resource type="Resource" path="res://data/skills/viciar_vermelha.tres" id="viciar_vermelha"]
@@ -10,6 +11,7 @@
 script = ExtResource("1")
 id = &"baralho_viciado"
 display_name = "Baralho Viciado"
+icon = ExtResource("icon")
 description = "Mão de uma cor só. Não gasta ação."
 is_free = true
 magic_cost = 10

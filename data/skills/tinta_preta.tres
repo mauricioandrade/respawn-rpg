@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/anderson_preta.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/tinta_preta.tres" id="fx_tinta_preta"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"tinta_preta"
 display_name = "Tinta Preta"
+icon = ExtResource("icon")
 description = "Acerta todos."
 scope = 2
 magic_cost = 10

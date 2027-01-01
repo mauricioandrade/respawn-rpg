@@ -93,6 +93,22 @@ theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
 theme_override_constants/line_spacing = 3
 autowrap_mode = 2
 
+[node name="IconBox" type="Control" parent="Screen"]
+visible = false
+offset_left = 440.0
+offset_top = 158.0
+offset_right = 474.0
+offset_bottom = 192.0
+mouse_filter = 2
+script = ExtResource("panel")
+
+[node name="Icon" type="TextureRect" parent="Screen/IconBox"]
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 29.0
+offset_bottom = 29.0
+mouse_filter = 2
+
 [node name="Ending" type="Control" parent="Screen"]
 visible = false
 offset_left = 70.0

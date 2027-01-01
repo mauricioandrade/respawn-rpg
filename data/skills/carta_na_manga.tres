@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/carta_na_manga.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/carta_na_manga.tres" id="fx_carta_na_manga"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"carta_na_manga"
 display_name = "Carta na Manga"
+icon = ExtResource("icon")
 description = "Guarda uma carta. Não gasta ação."
 is_free = true
 card_use = 2

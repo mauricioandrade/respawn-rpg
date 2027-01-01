@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_cantada.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/cantada.tres" id="fx_cantada"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse"]
@@ -13,6 +14,7 @@ hit_multiplier = 0.65
 script = ExtResource("1")
 id = &"cantada"
 display_name = "Cantada"
+icon = ExtResource("icon")
 description = "Leva um fora. O golpe dele sai 35% mais fraco."
 scope = 1
 magic_cost = 4

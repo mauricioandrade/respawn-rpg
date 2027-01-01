@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_emprestado.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/pega_emprestado.tres" id="fx_pega_emprestado"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"pega_emprestado"
 display_name = "Pega Emprestado"
+icon = ExtResource("icon")
 description = "A próxima flecha sai certa e muito forte. Dívida +35."
 steady_shots = 1
 next_shot_multiplier = 2.5

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/atolamento.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/atolamento.tres" id="fx_atolamento"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
@@ -14,6 +15,7 @@ returned_damage = 0.67
 script = ExtResource("1")
 id = &"atolamento"
 display_name = "Atolamento"
+icon = ExtResource("icon")
 description = "40% do golpe dele volta nele mesmo."
 scope = 1
 effect = ExtResource("fx_atolamento")

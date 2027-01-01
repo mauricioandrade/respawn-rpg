@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/nome_limpo.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/nome_limpo.tres" id="fx_nome_limpo"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"nome_limpo"
 display_name = "Nome Limpo"
+icon = ExtResource("icon")
 description = "Joga a Dívida nele. 2 flechas certas depois."
 scope = 1
 magic_cost = 8

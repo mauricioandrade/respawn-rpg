@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/serginho_congelado.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/preco_congelado.tres" id="fx_preco_congelado"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_script"]
@@ -14,6 +15,7 @@ taken_multiplier = 1.5
 script = ExtResource("1")
 id = &"preco_congelado"
 display_name = "Preço Congelado"
+icon = ExtResource("icon")
 description = "Golpes no alvo doem 50% a mais. 2 turnos."
 scope = 1
 magic_cost = 5

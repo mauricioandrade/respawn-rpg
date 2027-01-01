@@ -2,6 +2,15 @@ class_name EnemyMoveData
 extends Resource
 ## Golpe de um inimigo.
 
+## O que esperar dele, na ordem dos símbolos de assets/habilidades/golpes.png.
+enum Kind {
+	STRIKE,
+	HEAVY,
+	SPELL,
+	HEX, ## deixa um mal ou leva alguma coisa do herói
+	SUPPORT, ## só ajuda os inimigos
+}
+
 @export var id: StringName
 @export var display_name: String
 @export var power: float
@@ -80,6 +89,28 @@ extends Resource
 @export var burning_multiplier: float = 1.0
 ## Mergulha no óleo e fica fora de alcance até o golpe seguinte.
 @export var dives: bool
+
+
+func kind() -> Kind:
+	if is_spell():
+		return Kind.SPELL
+	if is_heavy:
+		return Kind.HEAVY
+	if not hurts() and (heal_ratio > 0.0 or rally_turns > 0):
+		return Kind.SUPPORT
+	return Kind.HEX if hexes() else Kind.STRIKE
+
+
+func hurts() -> bool:
+	return power > 0.0 or life_ratio > 0.0 or mirror_ratio > 0.0
+
+
+## Quem defende escapa destes efeitos.
+func hexes() -> bool:
+	return (
+		ailment != null or magic_drain > 0 or lock_turns > 0 or coin_ratio > 0.0
+		or empties_ink or gauge_change != 0 or mark_loss > 0.0 or discards_best_card
+	)
 
 
 func is_spell() -> bool:

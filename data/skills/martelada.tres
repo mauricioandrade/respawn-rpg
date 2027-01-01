@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/martelada.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/martelada.tres" id="fx_martelada"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"martelada"
 display_name = "Martelada"
+icon = ExtResource("icon")
 description = "Bate e soma 1 ano de Pena."
 scope = 1
 power = 36.0

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/rael_bunda.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/pe_na_bunda.tres" id="fx_pe_na_bunda"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"pe_na_bunda"
 display_name = "Pé na Bunda"
+icon = ExtResource("icon")
 description = "Gasta as marcas de todos num golpe só."
 scope = 2
 magic_cost = 12

@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/daniel_invocar.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
 [ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="3"]
@@ -25,6 +26,7 @@ effect = ExtResource("fx_espirito")
 script = ExtResource("1")
 id = &"invocar"
 display_name = "Invocar"
+icon = ExtResource("icon")
 description = "Chama um espírito por 3 turnos."
 magic_cost = 8
 summon = SubResource("spirit")

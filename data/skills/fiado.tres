@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/arvore/gustavo_fiado.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/fiado.tres" id="fx_fiado"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"fiado"
 display_name = "Fiado"
+icon = ExtResource("icon")
 description = "A próxima sai sem gastar magia. Dívida +30. Não gasta ação."
 is_free = true
 gauge_gain = 30

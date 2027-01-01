@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/espirito_bugado.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/espirito_bugado.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/summon_data.gd" id="2"]
@@ -22,6 +23,7 @@ effect = ExtResource("hit")
 script = ExtResource("1")
 id = &"espirito_bugado"
 display_name = "Espírito Bugado"
+icon = ExtResource("icon")
 description = "Espírito fraco que atrasa o golpe do alvo."
 magic_cost = 18
 summon = SubResource("spirit")

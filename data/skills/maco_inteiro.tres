@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/maco_inteiro.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/maco_inteiro.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_data"]
@@ -16,6 +17,7 @@ burst_multiplier = 2.0
 script = ExtResource("1")
 id = &"maco_inteiro"
 display_name = "Maço Inteiro"
+icon = ExtResource("icon")
 description = "Uma bituca em cada um. Molhado, dobra."
 scope = 2
 magic_cost = 18

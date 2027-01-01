@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/serra_quente.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/serra_quente.tres" id="fx_serra_quente"]
 
@@ -7,6 +8,7 @@
 script = ExtResource("1")
 id = &"serra_quente"
 display_name = "Serra Quente"
+icon = ExtResource("icon")
 description = "1 marca, ou 2 sobre o fogo."
 scope = 1
 magic_cost = 6

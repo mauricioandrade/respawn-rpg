@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="SkillData" format=3]
 
+[ext_resource type="Texture2D" path="res://assets/habilidades/divida_ativa.png" id="icon"]
 [ext_resource type="Script" path="res://core/combat/skill_data.gd" id="1"]
 [ext_resource type="Resource" path="res://data/effects/divida_ativa.tres" id="fx"]
 [ext_resource type="Script" path="res://core/combat/curse_data.gd" id="curse_data"]
@@ -16,6 +17,7 @@ defense_multiplier = 0.75
 script = ExtResource("1")
 id = &"divida_ativa"
 display_name = "Dívida Ativa"
+icon = ExtResource("icon")
 description = "+1 ano por turno e defesa 25% menor."
 scope = 1
 magic_cost = 7
