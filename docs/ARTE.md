@@ -30,8 +30,7 @@ O logo e o subtítulo saem de `tools/titulo.py` para `assets/titulo/`. As letras
 O fundo é `scenes/ui/title_backdrop.tscn`: os nove de costas num salão de masmorra em ruínas, com a tempestade e o castelo do Rei lá fora. Céu, raios, castelo, piso e corrente saem de `tools/titulo_fundo.py`. `Storm` sorteia um raio a cada 5 a 9 segundos. O clarão sobe uma vez e some devagar, sem piscar, por causa de quem é sensível à luz. Chuva e trovão usam o volume "Ambiente".
 
 ## Folha de batalha
-Heróis (1152x96), virados para a esquerda: 2 quadros de guarda, 3 de ataque, 1 de dano, 2 canalizando e 1 soltando a magia.
-Folha longa do herói (3328x96, 26 quadros), por enquanto Binga, Dodo, Daniel, Gustavo, Serginho, Rael, Mauricio e Anderson, de `tools/<nome>_luta.py`, com as peças comuns em `luta_longa.py`: 4 de guarda, 1 piscando, 3 de preparo, 2 de golpe, 2 de volta, 1 de dano, 4 canalizando, 2 soltando a magia, 4 de derrota e 3 de vitória. As armas forjadas têm a mesma folha, com o rastro na cor delas. O jogo reconhece a longa pela proporção.
+Heróis (3328x96, 26 quadros), virados para a esquerda, de `tools/<nome>_luta.py`, com as peças comuns em `luta_longa.py`: 4 de guarda, 1 piscando, 3 de preparo, 2 de golpe, 2 de volta, 1 de dano, 4 canalizando, 2 soltando a magia, 4 de derrota e 3 de vitória. As armas forjadas têm a mesma folha, com o rastro na cor delas. O jogo ainda aceita a folha curta antiga (1152x96, 9 quadros) e reconhece cada uma pela proporção.
 Inimigos (768x96), virados para a direita: só os 6 primeiros.
 
 ## Efeitos de batalha

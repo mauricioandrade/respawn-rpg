@@ -18,6 +18,7 @@ python3 mauricio_luta.py
 python3 anderson.py
 python3 anderson_luta.py
 python3 pedro.py
+python3 pedro_luta.py
 python3 armas_seis.py
 python3 inimigos.py
 python3 inimigos_mata.py

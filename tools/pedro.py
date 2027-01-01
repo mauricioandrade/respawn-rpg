@@ -119,16 +119,6 @@ def corpo(v,p):
     if p.get('fx'): p['fx'](c)
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
-def rastro(r,*ps):
-    def f(c):
-        for q in ps: c.l([(float(a),float(b)) for a,b in q],1.5,r,3); c.l([(a,b) for a,b in q][:2],1,r,4)
-    return f
-# 0-1 guarda, 2-4 ataque (carta arremessada), 5 dano, 6-7 embaralhando, 8 soltando as tres
-LUTA=[dict(hf=(24,61),leque=-.5,hb=(46,64),st=.7,lean=-1),dict(hf=(24,61),leque=-.5,hb=(46,64),st=.7,lean=-1,bob=1,sw=1.2),
- dict(hf=(42,50),leque=.6,hb=(52,60),lean=4,st=.3),dict(hf=(15,55),hb=(51,62),lean=-7,ext=1,st=1,sw=3,cartas=((1,50,'ca',-1.25,True),),fx=rastro('ca',((12,54),(6,51)),((16,51),(9,46),(4,45)))),dict(hf=(19,62),hb=(48,64),lean=-5,st=.8,sw=1.6,cartas=((-14,52,'ca',-1.5,True),),fx=rastro('ca',((-8,53),(0,56),(8,58)))),
- dict(hf=(34,64),leque=.2,hb=(53,59),lean=6,st=-.5),
- dict(hf=(28,60),hb=(38,62),lean=1,st=.5,cartas=((22,52,'cv',-.6,False),(29,46,'ca',0,False),(36,52,'cz',.6,False))),dict(hf=(28,59),hb=(38,61),lean=1,st=.5,sw=1.6,cartas=((19,45,'cv',-.5,False),(24,32,'ca',-.1,True),(17,58,'cz',-1.1,False))),
- dict(hf=(16,56),hb=(53,55),lean=-6,ext=1,st=1,sw=3,cartas=((3,40,'cv',-1,True),(-5,55,'ca',-1.5,True),(3,69,'cz',-2,True)))]
 def anda(v,i,terra=False):
     st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra)
     if v=='d' and not terra: p.update(hf=(22.6,65+st))
@@ -140,4 +130,3 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     sheet(anda).save(f'{A}/herois/pedro.png'); sheet(lambda v,i:anda(v,i,True)).save(f'{A}/herois/pedro_terra.png')
     retrato().save(f'{A}/retratos/pedro.png'); retrato(True).save(f'{A}/retratos/pedro_terra.png')
-    b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/pedro_batalha.png')
