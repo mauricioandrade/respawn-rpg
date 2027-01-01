@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ClearedAchievementData" format=3]
+
+[ext_resource type="Script" path="res://core/achievements/cleared_achievement_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/conquistas/oito_riscados.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+encounters = Array[StringName]([&"ficha_seu_completa", &"ficha_tarkrysio", &"ficha_rito_jogos", &"ficha_tonho_strala", &"ficha_vraunelas", &"ficha_tokinho", &"ficha_bolsolauro", &"ficha_hepson", &"ficha_cariri"])
+needed = 8
+id = &"oito_riscados"
+display_name = "Oito Nomes Riscados"
+description = "Vença os oito generais dos outros com o mesmo herói."
+icon = ExtResource("2")

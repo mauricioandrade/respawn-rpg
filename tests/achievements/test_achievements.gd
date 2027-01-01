@@ -53,7 +53,7 @@ func _win() -> BattleReport:
 
 
 func test_the_list_is_complete() -> void:
-	assert_eq(LIST.items.size(), 20)
+	assert_eq(LIST.items.size(), 22)
 	var ids: Array[StringName] = []
 	for item: AchievementData in LIST.items:
 		assert_does_not_have(ids, item.id)
@@ -70,6 +70,9 @@ func test_every_encounter_exists_in_the_map() -> void:
 	for file: String in DirAccess.get_files_at("res://scenes/world"):
 		if file.ends_with(".tscn"):
 			known.append(FileAccess.get_file_as_string("res://scenes/world/" + file))
+	# As lutas da mesa ficam nas fichas, e não na sala.
+	for record: SwappedRecordData in (load("res://data/challenges/fichas.tres") as SwappedRecordList).items:
+		known.append('&"%s"' % record.id)
 	for item: AchievementData in LIST.items:
 		if item is ClearedAchievementData:
 			assert_false((item as ClearedAchievementData).encounters.is_empty())

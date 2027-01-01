@@ -20,9 +20,9 @@ color = Color(0, 0, 0, 0.55)
 [node name="Panel" type="Control" parent="."]
 texture_filter = 1
 offset_left = 38.0
-offset_top = 46.0
+offset_top = 27.0
 offset_right = 442.0
-offset_bottom = 224.0
+offset_bottom = 243.0
 theme = ExtResource("theme")
 script = ExtResource("panel")
 
@@ -45,35 +45,35 @@ horizontal_alignment = 2
 offset_left = 15.0
 offset_top = 28.0
 offset_right = 389.0
-offset_bottom = 98.0
+offset_bottom = 136.0
 script = ExtResource("grid")
 
 [node name="Name" type="Label" parent="Panel"]
 offset_left = 14.0
-offset_top = 108.0
+offset_top = 146.0
 offset_right = 300.0
-offset_bottom = 116.0
+offset_bottom = 154.0
 
 [node name="Progress" type="Label" parent="Panel"]
 offset_left = 300.0
-offset_top = 108.0
+offset_top = 146.0
 offset_right = 390.0
-offset_bottom = 116.0
+offset_bottom = 154.0
 horizontal_alignment = 2
 
 [node name="Details" type="Label" parent="Panel"]
 offset_left = 14.0
-offset_top = 124.0
+offset_top = 162.0
 offset_right = 390.0
-offset_bottom = 156.0
+offset_bottom = 194.0
 theme_override_colors/font_color = Color(0.722, 0.745, 0.847, 1)
 autowrap_mode = 2
 
 [node name="Help" type="Label" parent="Panel"]
 offset_left = 14.0
-offset_top = 162.0
+offset_top = 200.0
 offset_right = 390.0
-offset_bottom = 170.0
+offset_bottom = 208.0
 theme_override_colors/font_color = Color(0.353, 0.396, 0.573, 1)
 text = "{back} Voltar"
 script = ExtResource("hint_label")
