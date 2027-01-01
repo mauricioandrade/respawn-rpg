@@ -136,17 +136,6 @@ def corpo(v,p):
     if p.get('fx'): p['fx'](c)
     c.T=(0,0,1); return c.out()
 G=dict(size=(128,96),g=(24,0,1))
-def golpe(c):
-    q=[(float(a),float(b)) for a,b in np.array(spline([(6,-18),(12,34),(-6,40),(-15,54),(-14,70),(-3,82),(30,90)],6))[6:31]]; c.l(q,2.4,'lat',4); c.l([(x+2,y) for x,y in q[5:20]],1.2,'lat',5)
-def maldicao(x,y):
-    def f(c):
-        for k in range(6): a=k*1.047; c.l([(x+7*math.cos(a),y+7*math.sin(a)),(x+9.4*math.cos(a),y+9.4*math.sin(a))],1,'bor',4)
-    return f
-# 0-1 guarda, 2-4 ataque, 5 dano, 6-7 preparando (ergue os autos), 8 soltando (arremessa)
-LUTA=[dict(hf=(22,64),wa=-.4,hb=(43,62),st=.7,lean=-1),dict(hf=(22,64),wa=-.4,hb=(43,62),st=.7,lean=-1,bob=1),
- dict(hf=(42,47),wa=.7,hb=(52,56),lean=4,st=.3),dict(hf=(22,60),wa=-1.6,hb=(28,66),lean=-7,ext=1,st=1,sw=2.4,fx=golpe),dict(hf=(24,69),wa=-2.0,hb=(40,65),lean=-5,st=.8,sw=1),
- dict(hf=(30,68),wa=-.5,hb=(52,60),lean=6,st=-.5),
- dict(hf=(28,49),wa=2.9,hb=(50,62),lean=1,st=.5,livro=(26,41,-.15)),dict(hf=(28,47),wa=2.9,hb=(50,62),lean=1,st=.5,sw=1.4,livro=(26,39,-.15),fx=maldicao(26,39)),dict(hf=(19,56),wa=2.6,hb=(51,56),lean=-6,ext=1,st=1,sw=2,livro=(4,52,-.7))]
 def anda(v,i,terra=False):
     st=[0,1,0,-1][i]; p=dict(st=st,bob=-1 if i==2 else 0,terra=terra)
     if v=='d' and not terra: p.update(hf=(20,60+st))
@@ -158,4 +147,3 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     sheet(anda).save(f'{A}/herois/mauricio.png'); sheet(lambda v,i:anda(v,i,True)).save(f'{A}/herois/mauricio_terra.png')
     retrato().save(f'{A}/retratos/mauricio.png'); retrato(True).save(f'{A}/retratos/mauricio_terra.png')
-    b=Image.new('RGBA',(1152,96)); [b.paste(corpo('s',dict(LUTA[i],**G)),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/mauricio_batalha.png')
