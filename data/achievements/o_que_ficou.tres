@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ClearedAchievementData" format=3]
+
+[ext_resource type="Script" path="res://core/achievements/cleared_achievement_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/conquistas/o_que_ficou.png" id="2"]
+
+[resource]
+script = ExtResource("1")
+encounters = Array[StringName]([&"1i_marmita", &"2a_caderno", &"3f_passagem", &"4a_senha", &"5e_carta"])
+id = &"o_que_ficou"
+display_name = "O Que Ficou no Caminho"
+description = "Ache, com o mesmo herói, as cinco coisas que alguém deixou para trás."
+icon = ExtResource("2")

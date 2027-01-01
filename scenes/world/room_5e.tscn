@@ -27,6 +27,8 @@
 [ext_resource type="Resource" path="res://data/enemies/cobrador_de_metas.tres" id="cobrador_de_metas_tres"]
 [ext_resource type="Resource" path="res://data/enemies/devorador_de_curriculos.tres" id="devorador_de_curriculos_tres"]
 [ext_resource type="Resource" path="res://data/dialogues/5e_devorador.tres" id="5e_devorador_tres"]
+[ext_resource type="PackedScene" path="res://scenes/world/hidden_place.tscn" id="hidden_place"]
+[ext_resource type="Resource" path="res://data/places/carta.tres" id="place"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5e_png")
@@ -527,6 +529,16 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("devorador_de_curricu
 patrol_range = 0.0
 challenge = ExtResource("5e_devorador_tres")
 wake_point = NodePath("../../ExaminePoints/Devourer")
+
+[node name="Hidden" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -3.6)
+script = ExtResource("examine_point_gd")
+radius = 1.8
+
+[node name="Hidden" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("hidden_place")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -5.2)
+data = ExtResource("place")
+point = NodePath("../../ExaminePoints/Hidden")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -16.5, 0, 1.7)

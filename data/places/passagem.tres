@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenPlaceData" format=3]
+
+[ext_resource type="Script" path="res://core/world/hidden_place_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lugar_conteiner.png" id="picture"]
+[ext_resource type="AudioStream" path="res://assets/sons/ranger.wav" id="open_sound"]
+[ext_resource type="Texture2D" path="res://assets/texturas/coisa_passagem.png" id="thing"]
+[ext_resource type="Resource" path="res://data/dialogues/3f_passagem.tres" id="found"]
+
+[resource]
+script = ExtResource("1")
+id = &"3f_passagem"
+coins = 30
+picture = ExtResource("picture")
+open_sound = ExtResource("open_sound")
+thing = ExtResource("thing")
+found = ExtResource("found")

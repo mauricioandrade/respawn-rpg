@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Uma marmita de lata, lavada e seca. O pano está dobrado por cima, para não pegar pó."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Lavou antes de guardar. No posto, isso só acontecia quando a pessoa ia voltar.",
+&"dodo": "Nome na tampa, apagado pelo tempo. Alguém aqui aprendeu a cuidar do que é seu.",
+&"daniel": "Eu deixo o prato na pia por três dias. Essa aqui está limpa há sei lá quanto tempo.",
+&"gustavo": "Marmita vazia eu conheço, moço. Mas vazia e cheirosa, é a primeira vez.",
+&"serginho": "Tampa para cima, longe do chão e sem umidade. Eu contratava.",
+&"rael": "Quem lava a marmita antes de ir embora pretende voltar. Ai.",
+&"mauricio": "Um recipiente, em perfeito estado. Fica registrado o capricho do proprietário.",
+&"anderson": "Fecho de metal, e ainda trava. Hoje vem de plástico e quebra na segunda.",
+&"pedro": "Quem leva comida de casa tem compromisso! Essa pessoa treinava a vida!"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "No fundo, 20 moedas."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

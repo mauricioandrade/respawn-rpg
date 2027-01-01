@@ -26,6 +26,8 @@
 [ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
 [ext_resource type="Material" path="res://scenes/world/materials/school_pieces.tres" id="school_pieces_mat"]
 [ext_resource type="Material" path="res://scenes/world/materials/school_bits.tres" id="school_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/hidden_place.tscn" id="hidden_place"]
+[ext_resource type="Resource" path="res://data/places/caderno.tres" id="place"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_2a_png")
@@ -393,7 +395,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 9.6, 0, -3.4)
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -13.4, 0, -4.6)
 
 [node name="Barrel1" parent="Props" instance=ExtResource("barrel_tscn")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.8, 0, -4.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 8.5, 0, -5.2)
 
 [node name="Tree1" parent="Props" instance=ExtResource("tree_tscn")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, -0, 0, 1.25, -19.6, 0, -7.4)
@@ -483,6 +485,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -9.4, 0, 3.4)
 script = ExtResource("examine_point_gd")
 data = ExtResource("amarelinha_vila_tres")
 radius = 1.8
+
+[node name="Hidden" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -3.1)
+script = ExtResource("examine_point_gd")
+radius = 1.8
+
+[node name="Hidden" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("hidden_place")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, -4.7)
+data = ExtResource("place")
+point = NodePath("../../ExaminePoints/Hidden")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.4)

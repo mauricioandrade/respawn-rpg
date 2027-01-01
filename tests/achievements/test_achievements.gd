@@ -53,7 +53,7 @@ func _win() -> BattleReport:
 
 
 func test_the_list_is_complete() -> void:
-	assert_eq(LIST.items.size(), 23)
+	assert_eq(LIST.items.size(), 24)
 	var ids: Array[StringName] = []
 	for item: AchievementData in LIST.items:
 		assert_does_not_have(ids, item.id)
@@ -73,6 +73,9 @@ func test_every_encounter_exists_in_the_map() -> void:
 	# As lutas da mesa ficam nas fichas, e não na sala.
 	for record: SwappedRecordData in (load("res://data/challenges/fichas.tres") as SwappedRecordList).items:
 		known.append('&"%s"' % record.id)
+	# Os lugares escondidos ficam nos dados deles, e a sala só aponta para lá.
+	for file: String in DirAccess.get_files_at("res://data/places"):
+		known.append('&"%s"' % (load("res://data/places/" + file) as HiddenPlaceData).id)
 	for item: AchievementData in LIST.items:
 		if item is ClearedAchievementData:
 			assert_false((item as ClearedAchievementData).encounters.is_empty())
@@ -91,7 +94,7 @@ func test_a_common_win_gives_only_the_first_one_and_only_once() -> void:
 
 func test_cleared_fights(params: Array = use_parameters([
 	["diploma", ["2g_diretora"]], ["refinaria", ["3g_verme"]], ["espelho", ["4g_rival"]],
-	["problema_pessoal", ["5h_general"]], ["pode_ir", ["5j_rei"]], ["nao_cutuque", ["1d_dragao"]],
+	["problema_pessoal", ["5h_general"]], ["o_que_ficou", ["1i_marmita", "2a_caderno", "3f_passagem", "4a_senha", "5e_carta"]], ["pode_ir", ["5j_rei"]], ["nao_cutuque", ["1d_dragao"]],
 	["tres_contra_um", ["1i_hidra"]], ["peso_pesado", ["5a_fornalheiro", "5e_devorador", "5g_superintendente"]],
 	["fora_do_expediente", ["1b_pedregulho", "2b_fiscal", "2c_apostila", "3a_calango", "3c_borra", "4a_despachante", "4b_ladrao"]],
 ])) -> void:

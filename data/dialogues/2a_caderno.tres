@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Um caderno com um risco por dia, de cinco em cinco. Da metade em diante, folhas em branco."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Eu contava as noites do mesmo jeito, atrás do bloco de notas fiscais.",
+&"dodo": "Cinco em cinco, sem errar um. E de repente, falta. Falta até o fim do ano.",
+&"daniel": "Sequência de login diário. Perdeu um dia e largou. Eu entendo demais.",
+&"gustavo": "Anotou tudo sem cobrar juros de ninguém. Não vai longe nesse ramo.",
+&"serginho": "Até os riscos estão alinhados. E aí param. Não gosto de quando param.",
+&"rael": "Contar os dias é coisa de quem tem alguém esperando. Eu conto até os minutos.",
+&"mauricio": "Prazo contado em dias corridos. Eu também perdi a conta do meu. E perdi mais coisa.",
+&"anderson": "Metade do caderno sem uso. Não faltou papel. Faltou outra coisa.",
+&"pedro": "Diário de treino! Todo dia, sem falhar! Por que parou? Quem deixou parar?"
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "No fundo, 25 moedas."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

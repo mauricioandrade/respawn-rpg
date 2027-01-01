@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DoorWay" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way_gd"]
+[ext_resource type="Texture2D" path="res://assets/texturas/caixa.png" id="caixa_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/tombo.wav" id="tombo_wav"]
+
+[resource]
+script = ExtResource("door_way_gd")
+ability = &"empilhar"
+action = "Empilhar"
+sheet = ExtResource("caixa_png")
+frames = 1
+pixel_size = 0.026
+path = Array[Vector3]([Vector3(-1.2, 0.42, 2.2), Vector3(0.6, 3, 1.4), Vector3(2.3, 0.42, 0.9)])
+repeats = 2
+seconds = 0.5
+step = Vector3(0, 0.83, 0)
+stays = true
+sound = ExtResource("tombo_wav")

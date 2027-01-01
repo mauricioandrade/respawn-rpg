@@ -215,7 +215,7 @@ func test_each_hero_opens_one_way_and_learns_there(params: Array = use_parameter
 	var again: Room = WorldRooms.quiet("room_5a")
 	add_child_autofree(again)
 	assert_true((again.get_node("Exits/" + params[1]) as RoomExit).monitoring, "continua aberta na volta")
-	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, SchoolDoor.OPEN_FRAME)
+	assert_eq((again.get_node("Props/Door%s/Door" % params[1]) as Sprite3D).frame, DoorOpening.OPEN_FRAME)
 	var room: Room = WorldRooms.quiet(params[3])
 	add_child_autofree(room)
 	assert_not_null(yard.get_node_or_null("Spawns/%s" % (room.get_node("Exits/Left") as RoomExit).target_spawn))
@@ -269,7 +269,7 @@ func test_the_throne_is_his_until_he_loses() -> void:
 	var after := _open("room_5j")
 	assert_true(_point(after, "God").is_active)
 	await wait_process_frames(2)
-	assert_eq(after.get_node("Props/Finale").get_child_count(), 3, "o Expedito, o Deus e a encomenda")
+	assert_eq(after.get_node("Props/Finale").get_child_count(), 4, "o Expedito, o Deus, a encomenda e o que ficou no caminho")
 	assert_false((after.get_node("Props/Finale/Gift") as Node3D).visible, "ninguém mandou nada")
 	assert_eq(after.get_node("Encounters").get_child_count(), 0)
 

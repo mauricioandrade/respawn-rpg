@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="DoorWay" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way_gd"]
+[ext_resource type="Texture2D" path="res://assets/herois/daniel.png" id="daniel_png"]
+
+[sub_resource type="AtlasTexture" id="ghost"]
+atlas = ExtResource("daniel_png")
+region = Rect2(55, 21, 16, 20)
+
+[resource]
+script = ExtResource("door_way_gd")
+ability = &"espirito"
+action = "Mandar o espírito"
+sheet = SubResource("ghost")
+frames = 1
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(-1.6, 2, 2.6), Vector3(-0.8, 2.8, 1.4), Vector3(0, 1.9, 0.2)])
+seconds = 1.1
+jolt = Vector3(0.06, 0, 0)

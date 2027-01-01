@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenPlaceData" format=3]
+
+[ext_resource type="Script" path="res://core/world/hidden_place_data.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/texturas/lugar_vao.png" id="picture"]
+[ext_resource type="AudioStream" path="res://assets/sons/desaba.wav" id="open_sound"]
+[ext_resource type="Texture2D" path="res://assets/texturas/coisa_marmita.png" id="thing"]
+[ext_resource type="Resource" path="res://data/dialogues/1i_marmita.tres" id="found"]
+
+[resource]
+script = ExtResource("1")
+id = &"1i_marmita"
+coins = 20
+picture = ExtResource("picture")
+open_sound = ExtResource("open_sound")
+thing = ExtResource("thing")
+found = ExtResource("found")

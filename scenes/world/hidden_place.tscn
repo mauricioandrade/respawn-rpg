@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/world/hidden_place.gd" id="script"]
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way"]
+[ext_resource type="Resource" path="res://data/ways/atirar.tres" id="atirar"]
+[ext_resource type="Resource" path="res://data/ways/empilhar.tres" id="empilhar"]
+[ext_resource type="Resource" path="res://data/ways/empurrar.tres" id="empurrar"]
+[ext_resource type="Resource" path="res://data/ways/espirito.tres" id="espirito"]
+[ext_resource type="Resource" path="res://data/ways/intimar.tres" id="intimar"]
+[ext_resource type="Resource" path="res://data/ways/levantar.tres" id="levantar"]
+[ext_resource type="Resource" path="res://data/ways/pingar.tres" id="pingar"]
+[ext_resource type="Resource" path="res://data/ways/queimar.tres" id="queimar"]
+[ext_resource type="Resource" path="res://data/ways/serrar.tres" id="serrar"]
+
+[node name="HiddenPlace" type="Node3D"]
+script = ExtResource("script")
+ways = Array[ExtResource("door_way")]([ExtResource("atirar"), ExtResource("empilhar"), ExtResource("empurrar"), ExtResource("espirito"), ExtResource("intimar"), ExtResource("levantar"), ExtResource("pingar"), ExtResource("queimar"), ExtResource("serrar")])
+
+[node name="Door" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, 0)
+pixel_size = 0.04
+shaded = true
+alpha_cut = 1
+texture_filter = 0
+hframes = 2
+
+[node name="Stage" type="Node3D" parent="."]
+
+[node name="Thing" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 1.2)
+pixel_size = 0.04
+alpha_cut = 1
+texture_filter = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 1.4)
+light_color = Color(1, 0.86, 0.55, 1)
+light_energy = 0.9
+omni_range = 3.2
+
+[node name="Aside" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.2, 0, 2.7)
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
+volume_db = -6.0
+
+[node name="Creak" type="AudioStreamPlayer" parent="."]
+bus = &"Efeitos"
+volume_db = -8.0
+
+[node name="Body" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.1)

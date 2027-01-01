@@ -36,6 +36,13 @@
 [ext_resource type="Texture2D" path="res://assets/npcs/deus.png" id="deus_png"]
 [ext_resource type="Texture2D" path="res://assets/texturas/pocao_embrulhada.png" id="pocao_png"]
 [ext_resource type="Resource" path="res://data/dialogues/5j_pocao.tres" id="5j_pocao_tres"]
+[ext_resource type="Resource" path="res://data/places/marmita.tres" id="place_marmita"]
+[ext_resource type="Resource" path="res://data/places/caderno.tres" id="place_caderno"]
+[ext_resource type="Resource" path="res://data/places/passagem.tres" id="place_passagem"]
+[ext_resource type="Resource" path="res://data/places/senha.tres" id="place_senha"]
+[ext_resource type="Resource" path="res://data/places/carta.tres" id="place_carta"]
+[ext_resource type="Script" path="res://core/world/hidden_place_data.gd" id="hidden_place_data"]
+[ext_resource type="Resource" path="res://data/dialogues/5j_lugares.tres" id="5j_lugares_tres"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_5j_png")
@@ -368,7 +375,7 @@ patrol_range = 0.0
 
 [node name="ChoiceUI" parent="." instance=ExtResource("choice_ui_tscn")]
 
-[node name="Finale" type="Node3D" parent="Props" node_paths=PackedStringArray("point", "choice_ui", "gift")]
+[node name="Finale" type="Node3D" parent="Props" node_paths=PackedStringArray("point", "choice_ui", "gift", "things")]
 script = ExtResource("finale_gd")
 encounter_id = &"5j_rei"
 point = NodePath("../../ExaminePoints/God")
@@ -379,6 +386,10 @@ gift = NodePath("Gift")
 gift_talk = ExtResource("5j_pocao_tres")
 gift_id = &"5j_pocao"
 gift_source = &"5f_cogu"
+places = Array[ExtResource("hidden_place_data")]([ExtResource("place_marmita"), ExtResource("place_caderno"), ExtResource("place_passagem"), ExtResource("place_senha"), ExtResource("place_carta")])
+things = NodePath("Things")
+things_talk = ExtResource("5j_lugares_tres")
+things_id = &"5j_lugares"
 
 [node name="Expedito" parent="Props/Finale" instance=ExtResource("npc_tscn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.4, 0, -0.8)
@@ -406,3 +417,40 @@ seconds_per_frame = 0.32
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.7)
 
 [editable path="Ambience"]
+
+[node name="Things" type="Node3D" parent="Props/Finale"]
+
+[node name="Lunchbox" type="Sprite3D" parent="Props/Finale/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.5, -0.7)
+pixel_size = 0.03
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+
+[node name="Notebook" type="Sprite3D" parent="Props/Finale/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 0.52, -0.7)
+pixel_size = 0.03
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+
+[node name="Ticket" type="Sprite3D" parent="Props/Finale/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0.45, -0.7)
+pixel_size = 0.03
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+
+[node name="Number" type="Sprite3D" parent="Props/Finale/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0.56, -0.7)
+pixel_size = 0.03
+shaded = true
+texture_filter = 0
+alpha_cut = 1
+
+[node name="Letter" type="Sprite3D" parent="Props/Finale/Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0.6, -0.7)
+pixel_size = 0.03
+shaded = true
+texture_filter = 0
+alpha_cut = 1

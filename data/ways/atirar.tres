@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DoorWay" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way_gd"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/flecha.png" id="flecha_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/ricochete.wav" id="ricochete_wav"]
+
+[resource]
+script = ExtResource("door_way_gd")
+ability = &"atirar"
+action = "Atirar"
+sheet = ExtResource("flecha_png")
+frames = 3
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(-2.2, 1.8, 2.7), Vector3(-3.4, 4.6, 0.6), Vector3(2.6, 5, 0.6), Vector3(0, 1.7, 0.4)])
+repeats = 1
+seconds = 1.1
+points_ahead = true
+sound = ExtResource("ricochete_wav")

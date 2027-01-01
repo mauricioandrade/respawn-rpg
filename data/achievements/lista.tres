@@ -25,7 +25,8 @@
 [ext_resource type="Resource" path="res://data/achievements/conta_alheia.tres" id="conta_alheia"]
 [ext_resource type="Resource" path="res://data/achievements/oito_riscados.tres" id="oito_riscados"]
 [ext_resource type="Resource" path="res://data/achievements/fim_da_fila.tres" id="fim_da_fila"]
+[ext_resource type="Resource" path="res://data/achievements/o_que_ficou.tres" id="o_que_ficou"]
 
 [resource]
 script = ExtResource("1")
-items = Array[ExtResource("2")]([ExtResource("bem_vindo"), ExtResource("diploma"), ExtResource("refinaria"), ExtResource("espelho"), ExtResource("problema_pessoal"), ExtResource("pode_ir"), ExtResource("ultima_conducao"), ExtResource("fico_mais"), ExtResource("escala_completa"), ExtResource("hora_extra"), ExtResource("nao_cutuque"), ExtResource("tres_contra_um"), ExtResource("fora_do_expediente"), ExtResource("peso_pesado"), ExtResource("sem_farmacia"), ExtResource("por_um_fio"), ExtResource("nem_encostou"), ExtResource("piromaniaco"), ExtResource("fujao"), ExtResource("demitido"), ExtResource("conta_alheia"), ExtResource("oito_riscados"), ExtResource("fim_da_fila")])
+items = Array[ExtResource("2")]([ExtResource("bem_vindo"), ExtResource("diploma"), ExtResource("refinaria"), ExtResource("espelho"), ExtResource("problema_pessoal"), ExtResource("pode_ir"), ExtResource("ultima_conducao"), ExtResource("fico_mais"), ExtResource("escala_completa"), ExtResource("hora_extra"), ExtResource("nao_cutuque"), ExtResource("tres_contra_um"), ExtResource("fora_do_expediente"), ExtResource("peso_pesado"), ExtResource("sem_farmacia"), ExtResource("por_um_fio"), ExtResource("nem_encostou"), ExtResource("piromaniaco"), ExtResource("fujao"), ExtResource("demitido"), ExtResource("conta_alheia"), ExtResource("oito_riscados"), ExtResource("fim_da_fila"), ExtResource("o_que_ficou")])

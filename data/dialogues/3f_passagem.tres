@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "Uma passagem de ônibus. Só de volta. O canhoto ainda está inteiro."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "O ônibus das seis e quinze. Passava na frente do posto. Nunca esperou ninguém.",
+&"dodo": "Guardou a volta separada da carteira. É o que eu mando fazer em excursão.",
+&"daniel": "Ele guardou o teletransporte para a hora certa. A hora certa não veio.",
+&"gustavo": "Passagem paga e não usada? Moço, isso me dói mais que flechada.",
+&"serginho": "Sem amassado, sem dobra. Foi a coisa mais bem guardada deste deserto.",
+&"rael": "Só de volta. Ele já tinha escolhido onde queria estar.",
+&"mauricio": "Não consta prazo de validade. Em tese, ainda embarca.",
+&"anderson": "A tinta não desbotou. Impressora antiga. Essas não mentiam.",
+&"pedro": "Voltar para casa também é meta! Meta de verdade tem data! Essa não tinha."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "No fundo, 30 moedas."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

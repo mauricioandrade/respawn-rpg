@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://core/dialogue/dialogue_data.gd" id="1"]
+[ext_resource type="Script" path="res://core/dialogue/dialogue_line.gd" id="2"]
+[ext_resource type="Resource" path="res://data/speakers/aviso.tres" id="aviso"]
+
+[sub_resource type="Resource" id="fala_1"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "A carta começa com \"chego antes do jantar\". A frase foi riscada. Não há outra."
+
+[sub_resource type="Resource" id="fala_2"]
+script = ExtResource("2")
+hero_texts = Dictionary[StringName, String]({
+&"binga": "Eu ligava para avisar que ia atrasar. Um dia, parei de ligar. Não sei por quê.",
+&"dodo": "Não tem nada para corrigir aqui.",
+&"daniel": "Já deixei gente esperando com o prato na mesa. Dessa eu não faço piada.",
+&"gustavo": "Promessa que a gente não consegue pagar. Essa é a única que pesa.",
+&"serginho": "Vou guardar do jeito que estava. Dobrada no mesmo lugar.",
+&"rael": "Eu já escrevi muita carta. Nenhuma foi tão curta. Nem tão grande.",
+&"mauricio": "Sem data, sem assinatura. Eu sei reconhecer quando alguém desistiu de recorrer.",
+&"anderson": "Não foi a caneta que falhou.",
+&"pedro": "Hoje não tem grito. Vem. A gente leva isso para ele, seja quem for."
+})
+
+[sub_resource type="Resource" id="fala_3"]
+script = ExtResource("2")
+speaker = ExtResource("aviso")
+text = "No fundo, 50 moedas."
+
+[resource]
+script = ExtResource("1")
+lines = Array[ExtResource("2")]([SubResource("fala_1"), SubResource("fala_2"), SubResource("fala_3")])

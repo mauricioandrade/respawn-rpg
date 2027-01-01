@@ -28,6 +28,8 @@
 [ext_resource type="Script" path="res://scenes/world/props/scatter.gd" id="scatter_gd"]
 [ext_resource type="Material" path="res://scenes/world/materials/tower_pieces.tres" id="tower_pieces_mat"]
 [ext_resource type="Material" path="res://scenes/world/materials/tower_bits.tres" id="tower_bits_mat"]
+[ext_resource type="PackedScene" path="res://scenes/world/hidden_place.tscn" id="hidden_place"]
+[ext_resource type="Resource" path="res://data/places/senha.tres" id="place"]
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
 albedo_texture = ExtResource("chao_4a_png")
@@ -413,6 +415,16 @@ enemies = Array[ExtResource("enemy_data_gd")]([ExtResource("despachante_do_alem_
 patrol_range = 0.0
 challenge = ExtResource("4a_despachante_tres")
 wake_point = NodePath("../../ExaminePoints/Broker")
+
+[node name="Hidden" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -3.6)
+script = ExtResource("examine_point_gd")
+radius = 1.8
+
+[node name="Hidden" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("hidden_place")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 0, -5.2)
+data = ExtResource("place")
+point = NodePath("../../ExaminePoints/Hidden")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -14.5, 0, 1.7)

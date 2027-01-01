@@ -19,6 +19,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/encounter.tscn" id="encounter"]
 [ext_resource type="PackedScene" path="res://scenes/world/chest.tscn" id="chest"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/mata.tscn" id="backdrop_pac"]
+[ext_resource type="PackedScene" path="res://scenes/world/hidden_place.tscn" id="hidden_place"]
+[ext_resource type="Resource" path="res://data/places/marmita.tres" id="place"]
 
 [sub_resource type="BoxShape3D" id="side_shape"]
 size = Vector3(2, 4, 16)
@@ -81,7 +83,7 @@ transform = Transform3D(1.1, -0, 0, 0, 1.1, 0, -0, 0, 1.1, 18, 0, 7.6)
 transform = Transform3D(1.3, -0, 0, 0, 1.3, 0, -0, 0, 1.3, 22, 0, 3)
 
 [node name="Bush1" parent="Props" instance=ExtResource("bush_pac")]
-transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -11, 0, -5.2)
+transform = Transform3D(1, -0, 0, 0, 1, 0, -0, 0, 1, -13.4, 0, -5.2)
 
 [node name="Bush2" parent="Props" instance=ExtResource("bush_pac")]
 transform = Transform3D(0.8, -0, 0, 0, 0.8, 0, -0, 0, 0.8, -7.3, 0, -5.6)
@@ -119,6 +121,16 @@ target_spawn = &"FromLake"
 
 [node name="Shape" type="CollisionShape3D" parent="Exits/Left"]
 shape = SubResource("exit_shape")
+
+[node name="Hidden" type="Marker3D" parent="ExaminePoints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -3.8)
+script = ExtResource("examine_point")
+radius = 1.8
+
+[node name="Hidden" parent="Props" node_paths=PackedStringArray("point") instance=ExtResource("hidden_place")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.6, 0, -5.4)
+data = ExtResource("place")
+point = NodePath("../../ExaminePoints/Hidden")
 
 [node name="Hero" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 1.5)

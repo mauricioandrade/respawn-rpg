@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="DoorWay" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way_gd"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/serragem.png" id="serragem_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/serrada.wav" id="serrada_wav"]
+
+[resource]
+script = ExtResource("door_way_gd")
+ability = &"serrar"
+action = "Serrar"
+sheet = ExtResource("serragem_png")
+frames = 11
+pixel_size = 0.03
+path = Array[Vector3]([Vector3(0, 1.5, 0.7)])
+repeats = 3
+seconds = 0.45
+jolt = Vector3(0.06, 0, 0)
+sound = ExtResource("serrada_wav")

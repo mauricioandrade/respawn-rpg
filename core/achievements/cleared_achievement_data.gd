@@ -1,6 +1,6 @@
 class_name ClearedAchievementData
 extends AchievementData
-## Vencer estas lutas com o mesmo herói.
+## Vencer estas lutas, ou abrir estes lugares, com o mesmo herói.
 
 @export var encounters: Array[StringName] = []
 ## Quantas delas bastam. 0: todas.

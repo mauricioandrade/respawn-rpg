@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DoorWay" format=3]
+
+[ext_resource type="Script" path="res://scenes/world/door_way.gd" id="door_way_gd"]
+[ext_resource type="Texture2D" path="res://assets/efeitos/intimacao.png" id="intimacao_png"]
+[ext_resource type="AudioStream" path="res://assets/sons/malhete.wav" id="malhete_wav"]
+
+[resource]
+script = ExtResource("door_way_gd")
+ability = &"intimar"
+action = "Ler o mandado"
+sheet = ExtResource("intimacao_png")
+frames = 8
+pixel_size = 0.041667
+path = Array[Vector3]([Vector3(0, 2.2, 0.7)])
+seconds = 1.1
+jolt = Vector3(0.08, 0, 0)
+sound = ExtResource("malhete_wav")
