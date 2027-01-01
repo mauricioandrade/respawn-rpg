@@ -71,7 +71,7 @@ def miuda_escola(i):
     if i==0: folha(c,11,10,.4)
     elif i==1: c.e(12,11.4,4.4,3.8,'pap',.4); c.l([(9,11),(12,9),(14,12)],1,'pap',1)
     elif i==2: c.l([(5,14),(17,10)],2,'au',3); c.l([(17,10),(19,9.4)],1.6,'coal',1); c.l([(4,14.4),(5,14)],2,'rose',3)
-    elif i==3: livro(c,6,11,11,'dn',4)
+    elif i==3: livro(c,6,11,11,'wood',4)
     else: c.e(8,13,3,1.6,'mus',.3); c.e(15,12,3,1.6,'wood',.8); c.e(19,14,2,1.2,'mus',.1)
     return c.out()
 def miuda_torre(i):

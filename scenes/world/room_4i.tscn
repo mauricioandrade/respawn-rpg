@@ -363,7 +363,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 5.2, 0, -5.8)
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("tower_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(-13.6, -7.15, 1, 0.6), Vector4(10.2, -7.15, 3, 0.55), Vector4(13.6, -7.15, 5, -0.75), Vector4(-8, 9.1, 3, 0.55), Vector4(0, 9.35, 1, 0.55), Vector4(7.8, 9.1, 2, -0.6)])
+spots = Array[Vector4]([Vector4(-13.6, -7.15, 1, 0.6), Vector4(10.2, -7.15, 3, 0.55), Vector4(13.6, -7.15, 5, -0.75), Vector4(-8, 9.1, 3, 0.55), Vector4(0, 9.35, 1, 0.55), Vector4(7.8, 9.1, 2, -0.54)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("tower_bits_mat")

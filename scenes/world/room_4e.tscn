@@ -216,7 +216,7 @@ thought_id = &"4e_fogueira"
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("tower_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(-10.2, -6.15, 5, 0.7), Vector4(7.4, -6.15, 1, 0.6), Vector4(-5.4, 8.1, 1, 0.55), Vector4(5.4, 8.35, 7, 0.6)])
+spots = Array[Vector4]([Vector4(-10.2, -6.15, 5, 0.7), Vector4(7.4, -6.15, 1, 0.6), Vector4(-5.4, 8.1, 1, 0.55), Vector4(5.4, 8.35, 7, 0.54)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("tower_bits_mat")

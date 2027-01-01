@@ -487,7 +487,7 @@ omni_range = 12
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("school_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(-15.4, -7.15, 2, 0.65), Vector4(-8.1, -7.15, 3, 0.5), Vector4(16.6, -7.15, 4, 0.62), Vector4(-11.6, 9.1, 0, 0.65), Vector4(-4.4, 9.35, 1, 0.55), Vector4(3.4, 9.1, 3, 0.5), Vector4(13.6, 9.35, 2, -0.6)])
+spots = Array[Vector4]([Vector4(-15.4, -7.15, 2, 0.65), Vector4(-8.1, -7.15, 3, 0.5), Vector4(16.6, -7.15, 4, 0.62), Vector4(-11.6, 9.1, 0, 0.49), Vector4(-4.4, 9.35, 1, 0.55), Vector4(3.4, 9.1, 3, 0.5), Vector4(13.6, 9.35, 2, -0.45)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("school_bits_mat")

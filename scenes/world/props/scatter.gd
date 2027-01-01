@@ -40,9 +40,9 @@ func _ready() -> void:
 		var piece: Vector4 = pieces[i]
 		var size: float = absf(piece.w)
 		var place := Vector3(piece.x, quad.size.y * size * 0.5 + _dune_height(piece.x, piece.y), piece.y)
-		mesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3(piece.w, size, size)), place))
+		mesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ONE * size), place))
 		mesh.set_instance_color(i, Color.WHITE)
-		mesh.set_instance_custom_data(i, Color(piece.z, 0.0, 0.0))
+		mesh.set_instance_custom_data(i, Color(piece.z, 1.0 if piece.w < 0.0 else 0.0, 0.0))
 	multimesh = mesh
 
 

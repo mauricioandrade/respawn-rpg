@@ -422,7 +422,7 @@ after = ExtResource("4d_bau_tres")
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("tower_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(-14, -7.15, 3, 0.6), Vector4(-5.8, -7.15, 1, 0.6), Vector4(5.9, -7.15, 3, 0.55), Vector4(14, -7.15, 5, -0.75), Vector4(-8, 9.1, 7, 0.6), Vector4(-0.4, 9.35, 1, 0.55), Vector4(7.2, 9.1, 0, 0.6)])
+spots = Array[Vector4]([Vector4(-14, -7.15, 3, 0.6), Vector4(-5.8, -7.15, 1, 0.6), Vector4(5.9, -7.15, 3, 0.55), Vector4(14, -7.15, 5, -0.75), Vector4(-8, 9.1, 7, 0.54), Vector4(-0.4, 9.35, 1, 0.55), Vector4(7.2, 9.1, 0, 0.43)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("tower_bits_mat")

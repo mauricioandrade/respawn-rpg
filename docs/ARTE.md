@@ -93,7 +93,7 @@ Os três alunos, a impressora, a loja, a academia, o laboratório, a taverna, a 
 
 ## Peças soltas do cenário
 `scenes/world/props/scatter.gd` desenha muitas peças pelo custo de uma. Em cada sala da escola, do deserto e da torre há dois nós dele: `Pieces`, com as grandes postas à mão (`spots`: x, z, quadro e tamanho), e `Bits`, com as miudezas sorteadas dentro de uma área. No deserto elas só caem na areia. A Sala das Válvulas (3H) não tem nenhum dos dois.
-- **Sem colisão:** peça grande fica fora das paredes invisíveis, atrás de onde o herói anda ou na frente, perto da câmera. Na frente, no máximo 1,3 unidade de altura, para não cobrir o herói.
+- **Sem colisão:** peça grande fica fora das paredes invisíveis, atrás de onde o herói anda ou na frente, perto da câmera. Na frente, no máximo 1,4 unidade de altura, para não cobrir o herói.
 - **Dunas:** a peça assenta sozinha na duna que estiver embaixo dela.
 - **No ar:** `sand_wind.tscn` é a areia rasteira, `tumbleweed.tscn`, o mato que rola, `embers.tscn`, as brasas da refinaria, e `papers.tscn`, as folhas soltas da escola e da torre. O luar das janelas é `moon_beam.tscn` na escola e `tower_beam.tscn` na torre.
 - **Desenhos:** `deserto_grandes.png`, `deserto_miudezas.png` e `mato_rolante.png` saem de `tools/deserto.py`; `escola_*`, `torre_*` e `papel_voando.png`, de `tools/pecas_soltas.py`.

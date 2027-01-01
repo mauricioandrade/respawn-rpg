@@ -377,7 +377,7 @@ radius = 1.8
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("desert_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(1.4, -10, 2, 1.35), Vector4(4.4, -9.6, 1, 1.2), Vector4(-7.4, 9.2, 5, 0.75), Vector4(0, 8.9, 4, 0.42), Vector4(7, 9.3, 1, 0.75)])
+spots = Array[Vector4]([Vector4(1.4, -10, 2, 1.35), Vector4(4.4, -9.6, 1, 1.2), Vector4(-7.4, 9.2, 5, 0.71), Vector4(0, 8.9, 4, 0.42), Vector4(7, 9.3, 1, 0.75)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("desert_bits_mat")

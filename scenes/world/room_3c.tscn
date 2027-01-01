@@ -543,7 +543,7 @@ transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, -0, 0, 0.9, -11.2, 0, -3.6)
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("desert_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(-16, -10, 0, 1.5), Vector4(-5.6, -10, 1, 1.9), Vector4(7.6, -9.8, 2, 1.4), Vector4(15, -10, 0, -1.5), Vector4(-14, 8.2, 5, 0.7), Vector4(-7, 8.4, 1, 0.75), Vector4(0.6, 8, 6, 0.48), Vector4(7.2, 8.2, 3, -0.42), Vector4(13.6, 8.4, 5, -0.75)])
+spots = Array[Vector4]([Vector4(-16, -10, 0, 1.5), Vector4(-5.6, -10, 1, 1.9), Vector4(7.6, -9.8, 2, 1.4), Vector4(15, -10, 0, -1.5), Vector4(-14, 8.2, 5, 0.7), Vector4(-7, 8.4, 1, 0.75), Vector4(0.6, 8, 6, 0.46), Vector4(7.2, 8.2, 3, -0.42), Vector4(13.6, 8.4, 5, -0.71)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("desert_bits_mat")

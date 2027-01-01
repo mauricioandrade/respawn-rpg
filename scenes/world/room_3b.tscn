@@ -560,7 +560,7 @@ initial_velocity_max = 0.05
 [node name="Pieces" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("desert_pieces_mat")
 script = ExtResource("scatter_gd")
-spots = Array[Vector4]([Vector4(-14, -10, 0, 1.35), Vector4(-8, -10, 2, 1.25), Vector4(1.6, -10, 1, 1.3), Vector4(7.8, -9.8, 3, 1.05), Vector4(14.4, -10, 0, -1.25), Vector4(-9, 10, 1, 0.75), Vector4(-2.6, 9.7, 5, 0.6), Vector4(5.2, 9.7, 6, 0.5), Vector4(11, 10, 5, -0.75)])
+spots = Array[Vector4]([Vector4(-14, -10, 0, 1.35), Vector4(-8, -10, 2, 1.25), Vector4(1.6, -10, 1, 1.3), Vector4(7.8, -9.8, 3, 1.05), Vector4(14.4, -10, 0, -1.25), Vector4(-9, 10, 1, 0.75), Vector4(-2.6, 9.7, 5, 0.6), Vector4(5.2, 9.7, 6, 0.46), Vector4(11, 10, 5, -0.71)])
 
 [node name="Bits" type="MultiMeshInstance3D" parent="Props"]
 material_override = ExtResource("desert_bits_mat")

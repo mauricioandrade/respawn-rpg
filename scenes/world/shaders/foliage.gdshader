@@ -11,7 +11,8 @@ uniform float bend = 0.0;
 global uniform vec3 hero_position;
 
 void vertex() {
-	UV.x = (UV.x + INSTANCE_CUSTOM.x) / frames;
+	// INSTANCE_CUSTOM.y espelha o desenho. Espelhar pela escala viraria a luz ao contrário.
+	UV.x = (mix(UV.x, 1.0 - UV.x, INSTANCE_CUSTOM.y) + INSTANCE_CUSTOM.x) / frames;
 	vec3 origin = MODEL_MATRIX[3].xyz;
 	// Só a parte de cima balança.
 	VERTEX.x += sin(TIME * 1.4 + origin.x * 0.7 + origin.z) * sway * (VERTEX.y + 0.5);
