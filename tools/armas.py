@@ -1,4 +1,4 @@
-"""Armas forjadas do Binga, do Dodo e do Daniel, uma por caminho: o icone da forja e as folhas do heroi com ela na mao.
+"""Armas forjadas do Binga, do Dodo e do Daniel, uma por caminho: o icone da forja e a folha de caminhada com ela na mao. A de batalha sai de <nome>_luta.py.
 Troca as funcoes de arma de herois.py pelas daqui. Uso: python3 tools/armas.py [pasta de assets]"""
 import sys
 import herois as H
@@ -71,14 +71,11 @@ def arma(who,k,t=48):
     if who=='dodo': sword(c,(m-11.5,m+11.5),.78)
     if who=='daniel': c.g=(0,0,2); book(c,m/2,m/2)
     return c.out()
-def folhas(who,k):
-    AGORA[0]=k; b=None
-    if who not in H.LONGA: b=Image.new('RGBA',(1152,96)); [b.paste(H.battle(who,i),(i*128,0)) for i in range(9)]
-    return H.sheet(lambda v,i:H.walk(who,v,i)),b
+def folha(who,k):
+    AGORA[0]=k; return H.sheet(lambda v,i:H.walk(who,v,i))
 if __name__=='__main__':
     saida=sys.argv[1] if len(sys.argv)>1 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')
     os.makedirs(f'{saida}/armas',exist_ok=True)
     for who in H.SKN:
         for k in CAMINHOS[1:]:
-            arma(who,k).save(f'{saida}/armas/{who}_{k}.png'); mapa,luta=folhas(who,k); mapa.save(f'{saida}/herois/{who}_{k}.png')
-            if luta: luta.save(f'{saida}/herois/{who}_{k}_batalha.png')
+            arma(who,k).save(f'{saida}/armas/{who}_{k}.png'); folha(who,k).save(f'{saida}/herois/{who}_{k}.png')

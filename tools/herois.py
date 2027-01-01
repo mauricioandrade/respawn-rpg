@@ -394,12 +394,7 @@ def burst(x,y,s):
     def f(c):
         c.fill(c.poly([(x-7*s,y),(x-4*s,y-3*s),(x-4*s,y-7*s),(x,y-4*s),(x+5*s,y-7*s),(x+4*s,y-1*s),(x+8*s,y+2*s),(x+3*s,y+3*s),(x+1*s,y+7*s),(x-2*s,y+3*s),(x-6*s,y+5*s)]),'fire',5,bias=-.4,dith=0,edge=False); c.flat(c.ell(x,y,2.4*s),'fire',5)
     return f
-LONGA=('binga','dodo')   # a folha de batalha destes sai de um gerador proprio (<nome>_luta.py)
-def battle(who,i):
-    """128x96. 0-1 guarda, 2-4 ataque, 5 dano, 6-7 canalizando, 8 soltando a magia"""
-    P={'daniel':[dict(hf=(28,61),hb=(48,63),gy=0),dict(hf=(28,61),hb=(48,63),gy=2,bob=1),dict(hf=(35,40),lean=3,gh=(58,20),gs=1.1,bk=0),dict(hf=(20,56),lean=-4,ext=1,st=.8,gh=(12,38),gs=1.35,bk=0),dict(hf=(24,58),lean=-2,st=.5,gh=(30,20),bk=0),dict(hf=(34,62),lean=6,st=-.5,gh=(66,24),bk=0),
-         dict(hf=(27,43),hb=(53,45),lean=1,gh=(62,16),gs=1.05,bk=0),dict(hf=(26,40),hb=(54,42),lean=1,gh=(62,12),gs=1.2,bk=0,sw=1),dict(hf=(17,52),hb=(27,47),lean=-5,ext=1,st=.9,sw=2,gh=(8,22),gs=1.15,bk=0)]}[who][i]
-    return hero(who,'s',dict(P,size=(128,96),g=(24,0,1)))
+# A folha de batalha dos tres sai de binga_luta.py, dodo_luta.py e daniel_luta.py.
 
 # ---------------- roupas da Terra ----------------
 def terra(who,v,i):
@@ -455,5 +450,4 @@ if __name__=='__main__':
     for d in('herois','retratos'): os.makedirs(f'{A}/{d}',exist_ok=True)
     for w in SKN:
         sheet(lambda v,i:walk(w,v,i)).save(f'{A}/herois/{w}.png'); sheet(lambda v,i:terra(w,v,i)).save(f'{A}/herois/{w}_terra.png')
-        if w not in LONGA: b=Image.new('RGBA',(1152,96)); [b.paste(battle(w,i),(i*128,0)) for i in range(9)]; b.save(f'{A}/herois/{w}_batalha.png')
         portrait(w).save(f'{A}/retratos/{w}.png')
