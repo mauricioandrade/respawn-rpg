@@ -119,6 +119,12 @@ func test_true_ending_gathers_the_nine_in_both_scenes() -> void:
 		for hero: StringName in WorldRooms.HEROES:
 			assert_has(sheets, (load("res://data/heroes/%s.tres" % hero) as HeroData).walk_sheet, hero)
 		assert_has(sheets, load("res://assets/npcs/expedito.png"))
+		for figure: EndingFigure in part.figures:
+			if "/herois/" not in figure.sheet.resource_path:
+				continue
+			assert_eq(figure.columns, Hero.COLUMNS, "a folha mudou de colunas")
+			for frame: int in figure.sequence:
+				assert_eq(frame % Hero.COLUMNS, 0, "no final ele fica parado")
 
 
 func test_card_texts_fit() -> void:
