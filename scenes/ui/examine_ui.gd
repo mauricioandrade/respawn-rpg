@@ -52,6 +52,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _open(point: ExaminePoint) -> void:
+	# Dois toques no mesmo quadro: o primeiro já usou o ponto.
+	_near = null
+	if not point.is_active:
+		return
 	if point.data == null:
 		_prompt.hide()
 		_hero.stop_and_face(point.global_position)
