@@ -10,6 +10,8 @@ signal visited
 signal battle_ended(request: BattleRequest)
 
 const STEP_BACK: float = 2.5
+## Daqui para a frente de um lugar, um inimigo tapa a vista dele.
+const IN_FRONT: float = 3.0
 const TEST_BOSS: String = "res://data/enemies/javali_de_musgo.tres"
 
 @export var hero: Hero
@@ -62,6 +64,17 @@ func talk(dialogue: DialogueData) -> void:
 ## Depois de mudar vida, moedas ou bolsa no mapa.
 func refresh_status() -> void:
 	($MapStatus as MapStatus).refresh()
+
+
+## Tira da vista quem anda entre a câmera e um lugar, enquanto algo acontece nele.
+func hide_foes_in_front_of(place: Vector3) -> void:
+	for encounter: Encounter in $Encounters.get_children():
+		encounter.visible = encounter.global_position.z < place.z + IN_FRONT
+
+
+func show_foes() -> void:
+	for encounter: Encounter in $Encounters.get_children():
+		encounter.show()
 
 
 func place_hero(spawn: StringName, facing: Facing.Direction) -> void:

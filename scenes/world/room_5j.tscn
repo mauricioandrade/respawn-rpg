@@ -421,35 +421,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, -12.5, 0, 1.7)
 [node name="Things" type="Node3D" parent="Props/Finale"]
 
 [node name="Lunchbox" type="Sprite3D" parent="Props/Finale/Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0.5, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0.5, -0.7)
 pixel_size = 0.03
 shaded = true
 texture_filter = 0
 alpha_cut = 1
 
 [node name="Notebook" type="Sprite3D" parent="Props/Finale/Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.3, 0.52, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0.52, -0.7)
 pixel_size = 0.03
 shaded = true
 texture_filter = 0
 alpha_cut = 1
 
 [node name="Ticket" type="Sprite3D" parent="Props/Finale/Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0.45, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0.45, -0.7)
 pixel_size = 0.03
 shaded = true
 texture_filter = 0
 alpha_cut = 1
 
 [node name="Number" type="Sprite3D" parent="Props/Finale/Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 0.56, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.1, 0.56, -0.7)
 pixel_size = 0.03
 shaded = true
 texture_filter = 0
 alpha_cut = 1
 
 [node name="Letter" type="Sprite3D" parent="Props/Finale/Things"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3, 0.6, -0.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0.6, -0.7)
 pixel_size = 0.03
 shaded = true
 texture_filter = 0

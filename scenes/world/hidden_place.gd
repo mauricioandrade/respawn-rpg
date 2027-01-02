@@ -54,18 +54,21 @@ func _on_used() -> void:
 	var room := owner as Room
 	point.is_active = false
 	room.hero.stop()
+	room.hide_foes_in_front_of(global_position)
 	await room.hero.step_aside(($Aside as Node3D).global_position, global_position)
 	await _opening.play()
 	($Glow as Node3D).hide()
+	await _bring_out()
+	await room.talk(data.found)
+	# Só agora: quem sai do jogo no meio encontra o lugar fechado e não perde a conversa.
 	GameState.progress.coins += data.coins
 	GameState.progress.clear(data.id)
 	GameState.save()
-	await _bring_out()
-	await room.talk(data.found)
 	room.refresh_status()
 	room.hero.stop()
 	await _hand_over(room.hero)
 	GameState.refresh_achievements()
+	room.show_foes()
 	room.hero.resume()
 
 

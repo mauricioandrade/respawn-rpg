@@ -2,7 +2,7 @@
 
 **Aprovados em 01/01/2027.** Estão no jogo, em `data/dialogues/`. O plano está em `HABILIDADES_NO_MAPA.md`.
 
-Em cada lugar, o narrador conta o que há ali, e o herói comenta. Ninguém diz o nome do dono. Na carta, a piada pode faltar.
+Em cada lugar, o narrador conta o que há ali, e o herói comenta. Ninguém diz o nome do dono. Na carta, a piada pode faltar. Depois do herói, um aviso conta as moedas: "No fundo, 20 moedas."
 
 ## 1. A marmita
 **Onde:** Margem do lago (1I)

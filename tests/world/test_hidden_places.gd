@@ -110,6 +110,52 @@ func test_opening_pays_once_and_stays_open(params: Array = use_parameters(VISITS
 	assert_eq(_place(again).get_node("Stage").get_child_count(), _place(room).get_node("Stage").get_child_count())
 
 
+func test_leaving_in_the_middle_keeps_it_closed() -> void:
+	_begin("binga")
+	var room := _enter("room_1i")
+	_point(room).used.emit()
+	var interface: DialogueUI = room.get_node("DialogueUI")
+	Engine.time_scale = FAST
+	await wait_until(func() -> bool: return interface.is_playing, TALK_TIMEOUT)
+	assert_false(GameState.progress.is_cleared(_data("room_1i").id))
+	assert_eq(GameState.progress.coins, 0)
+
+
+func test_two_presses_at_once_open_it_once() -> void:
+	_begin("rael")
+	var room := _enter("room_2a")
+	var uses: Array[bool] = []
+	_point(room).used.connect(func() -> void: uses.append(true))
+	room.hero.global_position = _point(room).global_position
+	await wait_process_frames(3)
+	var press := InputEventAction.new()
+	press.action = &"interact"
+	press.pressed = true
+	for i: int in 2:
+		(room.get_node("ExamineUI") as ExamineUI)._unhandled_input(press)
+	assert_eq(uses, [true] as Array[bool])
+	await _hear(room)
+	await wait_until(func() -> bool: return not room.hero.is_busy(), TALK_TIMEOUT)
+	assert_eq(GameState.progress.coins, _data("room_2a").coins)
+
+
+## Quem patrulha na frente some durante a cena e volta depois.
+func test_nobody_stands_in_front_of_the_scene(id: String = use_parameters(["room_3f", "room_5e"])) -> void:
+	_begin("pedro")
+	var room := _enter(id)
+	var in_front: Array = room.get_node("Encounters").get_children().filter(
+		func(foe: Encounter) -> bool: return foe.global_position.z > _place(room).global_position.z + Room.IN_FRONT
+	)
+	assert_gt(in_front.size(), 0)
+	_point(room).used.emit()
+	for foe: Encounter in in_front:
+		assert_false(foe.visible, foe.name)
+	await _hear(room)
+	await wait_until(func() -> bool: return not room.hero.is_busy(), TALK_TIMEOUT)
+	for foe: Encounter in in_front:
+		assert_true(foe.visible, foe.name)
+
+
 ## Ele sai da frente para o lugar aparecer abrindo, e não pode cair numa saída.
 func test_stepping_aside_stays_in_the_room(id: String = use_parameters(PLACES.keys())) -> void:
 	_begin("binga")
@@ -133,6 +179,21 @@ func test_the_last_one_earns_the_achievement() -> void:
 	await _hear(room)
 	await wait_until(func() -> bool: return not room.hero.is_busy(), TALK_TIMEOUT)
 	assert_true(GameState.achievements.read().has(&"o_que_ficou"))
+
+
+func test_the_potion_comes_before_the_five_things() -> void:
+	_begin("dodo")
+	for id: StringName in [&"5j_rei", &"5f_cogu"]:
+		GameState.progress.clear(id)
+	for id: String in PLACES:
+		GameState.progress.clear(_data(id).id)
+	var room := _throne()
+	room.closing_ended.emit()
+	await _hear(room)
+	assert_true(GameState.progress.is_cleared(&"5j_pocao"))
+	assert_false(GameState.progress.is_cleared(&"5j_lugares"))
+	await _hear(room)
+	assert_true(GameState.progress.is_cleared(&"5j_lugares"))
 
 
 func _throne() -> Room:
