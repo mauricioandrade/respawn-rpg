@@ -34,6 +34,7 @@
 - Rei Demônio, com o motivo da batalha crescendo a cada etapa.
 - Rival, com o tema da luta do avesso.
 - Finais e a loja do Cogu.
+- Lutas comuns: uma variação do tema por região.
 
 ### 5. Detalhes (feita)
 - Letra das falas com um som e um tom por personagem: grave para o Rei, agudo para o Cogu, com eco para o Rival. Ficam em `letter_sound` e `letter_pitch`, na ficha de quem fala.

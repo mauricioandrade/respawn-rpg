@@ -40,4 +40,4 @@ Começar pela **M2**, que é barata, e depois a **M1**. A M1 deve ser medida com
 - Quem não gasta os pontos da árvore acha o jogo mais difícil que antes. Ver se o aviso na fogueira basta.
 
 ## Som
-- A mesma música de luta toca nas cinco regiões. Uma variação por região já ajudaria.
+- **Feito:** cada região tem a própria variação da música de luta (`tools/batalhas.py`).
