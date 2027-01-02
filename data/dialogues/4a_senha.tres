@@ -12,7 +12,7 @@ text = "Uma senha de papel com o número 0001. Quem a tirou esperou de pé: o ch
 [sub_resource type="Resource" id="fala_2"]
 script = ExtResource("2")
 hero_texts = Dictionary[StringName, String]({
-&"binga": "O painel já está no três, e o número um continua aqui. Já vi gente assim de madrugada.",
+&"binga": "A fila já andou, e o número um continua aqui. Já vi gente assim de madrugada.",
 &"dodo": "Número um da chamada, e pularam. Era só dizer o nome, que ele respondia.",
 &"daniel": "Primeiro da fila, e o servidor passou o segundo. Nem eu aguentaria isso calado.",
 &"gustavo": "Chegar cedo nunca me ajudou, moço. Pelo visto, nem a ele.",

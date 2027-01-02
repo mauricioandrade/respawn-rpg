@@ -62,7 +62,7 @@ Em cada lugar, o narrador conta o que há ali, e o herói comenta. Ninguém diz 
 
 | Herói | O que diz |
 |---|---|
-| **Binga** | "O painel já está no três, e o número um continua aqui. Já vi gente assim de madrugada." |
+| **Binga** | "A fila já andou, e o número um continua aqui. Já vi gente assim de madrugada." |
 | **Dodo** | "Número um da chamada, e pularam. Era só dizer o nome, que ele respondia." |
 | **Daniel** | "Primeiro da fila, e o servidor passou o segundo. Nem eu aguentaria isso calado." |
 | **Gustavo** | "Chegar cedo nunca me ajudou, moço. Pelo visto, nem a ele." |
