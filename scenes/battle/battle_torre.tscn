@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/musica/batalha_4.ogg" id="music"]
 [ext_resource type="Script" path="res://scenes/battle/battle_scene.gd" id="main"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle_ui.tscn" id="ui"]
 [ext_resource type="Script" path="res://scenes/battle/battle_camera.gd" id="camera"]
@@ -67,6 +68,7 @@ size = Vector2(120, 60)
 
 [node name="Battle" type="Node3D"]
 script = ExtResource("main")
+music = ExtResource("music")
 
 [node name="Ambience" parent="." instance=ExtResource("ambience")]
 

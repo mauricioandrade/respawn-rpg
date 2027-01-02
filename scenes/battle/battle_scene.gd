@@ -36,7 +36,6 @@ const DEFEND_EFFECT: EffectData = preload("res://data/effects/defender.tres")
 const DEATH_EFFECT: EffectData = preload("res://data/effects/queda.tres")
 const SKIP_EFFECT: EffectData = preload("res://data/effects/sem_vez.tres")
 const BREAK_EFFECT: EffectData = preload("res://data/effects/concentracao_quebrada.tres")
-const MUSIC: AudioStream = preload("res://assets/musica/batalha.ogg")
 const BOSS_MUSIC: AudioStream = preload("res://assets/musica/chefe.ogg")
 ## A música some rápido para a vitória e a derrota aparecerem.
 const MUSIC_FADE: float = 0.4
@@ -77,6 +76,9 @@ const HEAL := Color("9be07f")
 const ON_TIME := Color("ffe27a")
 
 ## Trocáveis nos testes, para acabar a luta sem mudar de cena.
+## A música da luta comum neste cenário. Chefe e quem tem a própria não a usam.
+@export var music: AudioStream = preload("res://assets/musica/batalha_1.ogg")
+
 var leave: Callable = SceneRouter.return_from_battle
 var leave_defeated: Callable = SceneRouter.return_after_defeat
 
@@ -164,7 +166,7 @@ func _song(has_boss: bool) -> AudioStream:
 	for enemy: EnemyData in _request.enemies:
 		if enemy.song() != null:
 			return enemy.song()
-	return BOSS_MUSIC if has_boss else MUSIC
+	return BOSS_MUSIC if has_boss else music
 
 
 # Cada voz uma vez: três lobos não uivam por cima um do outro.

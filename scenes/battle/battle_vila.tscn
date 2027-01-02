@@ -1,9 +1,11 @@
 [gd_scene format=3]
 
+[ext_resource type="AudioStream" path="res://assets/musica/batalha_2.ogg" id="music"]
 [ext_resource type="PackedScene" path="res://scenes/battle/battle.tscn" id="battle_pac"]
 [ext_resource type="PackedScene" path="res://scenes/world/backdrops/vila.tscn" id="backdrop_pac"]
 
 [node name="Battle" instance=ExtResource("battle_pac")]
+music = ExtResource("music")
 
 [node name="Ambience" parent="."]
 backdrop = ExtResource("backdrop_pac")

@@ -110,6 +110,27 @@ func test_the_background_follows_between_rooms_and_stops_in_a_fight() -> void:
 	assert_false(AudioBus._ambience_player.playing)
 
 
+## O cenário da luta traz a música da região da sala.
+func test_each_region_fights_to_its_own_song() -> void:
+	var enemies: Array[EnemyData] = [load("res://data/enemies/lobo_cinzento.tres")]
+	var heard: Dictionary[String, AudioStream] = {}
+	for id: String in WorldRooms.HALF_SIZES:
+		var room := _open(id)
+		var stage: String = room.battle_stage
+		var has_fights: bool = room.get_node("Encounters").get_child_count() > 0
+		room.free()
+		if not has_fights:
+			continue
+		if not heard.has(stage):
+			GameState.battle = BattleRequest.new(enemies, "", Vector3.ZERO)
+			var fight: Node = (load(stage) as PackedScene).instantiate()
+			add_child(fight)
+			heard[stage] = AudioBus.music
+			fight.free()
+		assert_eq(heard[stage].resource_path.get_file(), "batalha_%s.ogg" % id.substr(5, 1), id)
+	assert_eq(heard.size(), 7, "todos os cenários de luta")
+
+
 func test_a_boss_has_its_own_song() -> void:
 	var enemies: Array[EnemyData] = [load("res://data/enemies/javali_de_musgo.tres")]
 	GameState.battle = BattleRequest.new(enemies, "", Vector3.ZERO)

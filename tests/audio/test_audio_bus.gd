@@ -4,6 +4,8 @@ const SOUND: AudioStream = preload("res://assets/sons/batalha/golpe.tres")
 const OTHER: AudioStream = preload("res://assets/sons/batalha/corte.tres")
 const FOLDER: String = "res://assets/sons/batalha/"
 
+const BATTLE_SONG: AudioStream = preload("res://assets/musica/batalha_1.ogg")
+
 
 func before_each() -> void:
 	AudioBus._last_played.clear()
@@ -29,9 +31,9 @@ func test_the_same_sound_plays_again_after_the_gap() -> void:
 
 
 func test_asking_for_the_same_song_does_not_restart_it() -> void:
-	AudioBus.play_music(BattleScene.MUSIC)
+	AudioBus.play_music(BATTLE_SONG)
 	var playback: AudioStreamPlayback = AudioBus._music_player.get_stream_playback()
-	AudioBus.play_music(BattleScene.MUSIC)
+	AudioBus.play_music(BATTLE_SONG)
 	assert_same(AudioBus._music_player.get_stream_playback(), playback)
 	AudioBus.stop_music(0.05)
 	await wait_seconds(0.3)
@@ -39,9 +41,9 @@ func test_asking_for_the_same_song_does_not_restart_it() -> void:
 
 
 func test_a_song_asked_during_the_fade_plays_at_full_volume() -> void:
-	AudioBus.play_music(BattleScene.MUSIC)
+	AudioBus.play_music(BATTLE_SONG)
 	AudioBus.stop_music(0.1)
-	AudioBus.play_music(BattleScene.MUSIC)
+	AudioBus.play_music(BATTLE_SONG)
 	await wait_seconds(0.3)
 	assert_true(AudioBus._music_player.playing)
 	assert_eq(AudioBus._music_player.volume_db, 0.0)
@@ -78,7 +80,7 @@ func test_the_map_song_continues_after_a_fight() -> void:
 	AudioBus._paused_at.clear()
 	AudioBus.play_music(map_song, true)
 	await wait_seconds(0.6)
-	AudioBus.play_music(BattleScene.MUSIC)
+	AudioBus.play_music(BATTLE_SONG)
 	var place: float = AudioBus._paused_at[map_song]
 	assert_gt(place, 0.2)
 	AudioBus.play_music(map_song, true)

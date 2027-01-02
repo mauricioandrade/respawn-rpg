@@ -135,7 +135,7 @@ func test_defeat_goes_back_to_last_save() -> void:
 func test_the_fight_is_heard_from_the_menu_to_the_ending() -> void:
 	watch_signals(AudioBus)
 	var scene := _open(&"dodo", [_enemy("gosma_de_musgo", 1.0)])
-	assert_eq(AudioBus.music, BattleScene.MUSIC)
+	assert_eq(AudioBus.music, scene.music)
 	await _play(scene, 0)
 	assert_null(AudioBus.music, "a vitória cala a música")
 	for sound: AudioStream in [

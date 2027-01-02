@@ -871,8 +871,9 @@ def shop():
     return song.master({"lead": 0.3, "string": 0.42, "bell": 0.2, "bass": 0.62, "viola": 0.17, "shaker": 0.45, "drum": 0.5, "coin": 0.25}, 0.075)
 
 
+# A luta comum é o tema que batalhas.py varia, uma vez por região; "batalha" só sai se for pedida.
 SONGS = {
-    "batalha": battle, "chefe": boss, "rival": rival, "titulo": title, "final": ending, "loja": shop,
+    "chefe": boss, "rival": rival, "titulo": title, "final": ending, "loja": shop,
     "regiao_1": lake, "regiao_2": school, "regiao_3": desert, "regiao_4": tower, "regiao_5": castle,
     "rei_1": lambda: king(1), "rei_2": lambda: king(2), "rei_3": lambda: king(3),
 }
@@ -884,7 +885,7 @@ if __name__ == "__main__":
     os.makedirs(folder, exist_ok=True)
     # Só as músicas pedidas depois da pasta; sem pedido, todas.
     for name in sys.argv[2:] or SONGS:
-        compose = SONGS[name]
+        compose = battle if name == "batalha" else SONGS[name]
         music = compose()
         with soundfile.SoundFile(f"{folder}/{name}.ogg", "w", RATE, 2, format="OGG", subtype="VORBIS") as out:
             # Em blocos: de uma vez só, o codificador estoura a pilha em música longa.
